@@ -2,11 +2,10 @@ import { CustomFastText, CustomView } from '@components'
 import { colors, fonts } from '@theme'
 import { translate } from '@translate'
 import { Device } from '@utils'
-import React from 'react'
+import React, { JSX } from 'react'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
-
   TextHighlight: {
     color: colors.palette.white,
     fontFamily: fonts.medium
@@ -48,10 +47,9 @@ export const styles = StyleSheet.create({
     fontSize: 14 * Device.tableScale,
     color: colors.palette.grayBE
   } as TextStyle
-
 })
 
-export const TimeBankInfoRule1 = () => (
+export const TimeBankInfoRule1 = (): JSX.Element => (
   <CustomFastText style={styles.TimeBankRuleText}>
     For every pre-flop decision, you can
     <CustomFastText style={[styles.TimeBankRuleText, styles.TextHighlight]}> avail limited extra time </CustomFastText>
@@ -59,7 +57,7 @@ export const TimeBankInfoRule1 = () => (
   </CustomFastText>
 )
 
-export const TimeBankInfoRule2 = () => (
+export const TimeBankInfoRule2 = (): JSX.Element => (
   <CustomFastText style={styles.TimeBankRuleText}>
     Simply click the
     <CustomFastText style={[styles.TimeBankRuleText, styles.TextHighlight]}> red button </CustomFastText>
@@ -67,7 +65,19 @@ export const TimeBankInfoRule2 = () => (
   </CustomFastText>
 )
 
-export const OffloadChipsDescription = (transferWinningsInfo1, transferWinningsInfo2, gameTransferLimit, gameTransferAmount) => (
+interface OffloadChipsDescriptionProps {
+  transferWinningsInfo1: string
+  transferWinningsInfo2: string
+  gameTransferLimit: number
+  gameTransferAmount: number
+}
+
+export const OffloadChipsDescription = ({
+  transferWinningsInfo1,
+  transferWinningsInfo2,
+  gameTransferLimit,
+  gameTransferAmount
+}: OffloadChipsDescriptionProps): JSX.Element => (
   <CustomFastText style={styles.OffloadDesc}>
     {transferWinningsInfo1}
     <CustomFastText style={[styles.OffloadDesc, styles.TextHighlight]}>{` ${gameTransferLimit} Big Blinds `}</CustomFastText>
@@ -75,7 +85,7 @@ export const OffloadChipsDescription = (transferWinningsInfo1, transferWinningsI
   </CustomFastText>
 )
 
-export const BombPotDoubleBoardDescription = () => (
+export const BombPotDoubleBoardDescription = (): JSX.Element => (
   <CustomView style={styles.BombPotContainer}>
     <CustomView>
       <CustomFastText style={styles.BombPotRuleHeader}>Bomb Pot</CustomFastText>

@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
   Container: {
     width: '100%',
     height: '100%',
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   TableContainer: {
@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
 
   TableBackground: {
     width: Device.tableWidth,
-    height: Device.tableHeight,
+    height: Device.tableHeight
   },
 
   TableContentContainer: {
@@ -34,13 +34,13 @@ export const styles = StyleSheet.create({
     left: 0,
     right: 0,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   TableText: {
     color: colors.palette.white,
     fontSize: 16,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   TableButton: {
@@ -57,7 +57,7 @@ export const styles = StyleSheet.create({
   TableButtonText: {
     fontSize: 13,
     fontFamily: fonts.medium,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle
 
 })

@@ -55,7 +55,12 @@ export const PokerModalMissionsCardViewComponent = memo(forwardRef((props: any, 
   )
 }))
 
-export const PokerModalMissions = observer(forwardRef((_, ref: any) => {
+export interface PokerModalMissionsRef {
+  show: (cardVariant: string, missionData: Mission) => void
+  hide: () => void
+}
+
+export const PokerModalMissions = observer(forwardRef((_, ref) => {
   const store = useStores()
   const missionsModalRef = useRef(null)
   const [cardVariant, setCardVariant] = useState('')
@@ -83,7 +88,7 @@ export const PokerModalMissions = observer(forwardRef((_, ref: any) => {
     missionsModalRef?.current?.hide()
   }).current
 
-  const navigateToTable = async () => {
+  const navigateToTable = async (): Promise<void> => {
     setIsLoading(true)
     if (cardVariant === MISSIONS_TABLE_CARD_TYPES.CONGRATS) {
       trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_MILESTONE_COMPLETED, store.AuthStore, {

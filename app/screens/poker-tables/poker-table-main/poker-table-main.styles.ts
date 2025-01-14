@@ -1,4 +1,4 @@
-import { StatusBar, StyleSheet, ViewStyle } from 'react-native'
+import {StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
   Container: {
     width: '100%',
     height: '100%',
-    backgroundColor: colors.palette.black1A,
+    backgroundColor: colors.palette.black1A
   } as ViewStyle,
 
   TableTopMenuButtonMenu: {
@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: TABS_BUTTON_POSITION,
     left: 6 * Device.tableScale,
-    zIndex: 1,
+    zIndex: 1
   },
 
   TableTopMenuButtonStat: {
@@ -38,7 +38,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: Device.tableTabsTop + 2,
     right: 6 * Device.tableScale,
-    zIndex: 1,
-  },
+    zIndex: 1
+  }
 
 })

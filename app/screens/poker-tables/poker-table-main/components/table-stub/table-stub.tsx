@@ -40,11 +40,11 @@ export const TableStub: React.FunctionComponent = observer(() => {
           store.PokerTables.openTablesInProgress
             ? null
             : <View style={styles.TableContentContainer}>
-                <CustomText style={styles.TableText}>{translate('pokerTable.noTableToShow')}</CustomText>
-                <CustomTouchableOpacity onPress={onButtonPress} style={styles.TableButton}>
-                  <CustomText style={styles.TableButtonText}>{translate('pokerTable.backToLobby')}</CustomText>
-                </CustomTouchableOpacity>
-              </View>
+              <CustomText style={styles.TableText}>{translate('pokerTable.noTableToShow')}</CustomText>
+              <CustomTouchableOpacity onPress={onButtonPress} style={styles.TableButton}>
+                <CustomText style={styles.TableButtonText}>{translate('pokerTable.backToLobby')}</CustomText>
+              </CustomTouchableOpacity>
+            </View>
         }
 
       </View>

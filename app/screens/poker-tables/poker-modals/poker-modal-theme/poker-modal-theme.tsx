@@ -55,7 +55,7 @@ interface ThemeData extends ThemeConfigData {
   selectedCardBack: number
 }
 
-interface PokerModalThemeRef {
+export interface PokerModalThemeRef {
   show: (themeConfig: ThemeConfigData) => void
   hide: () => void
 }

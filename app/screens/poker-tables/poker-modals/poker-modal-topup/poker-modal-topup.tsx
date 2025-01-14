@@ -36,6 +36,18 @@ import { PokerGameUtils } from '../../poker-table-main/utils'
 import { TAB_ITEMS } from '../poker-modal-settings/poker-modal-settings'
 import { getImage } from '@assets'
 import { RangeSliderReanimatedRef } from '../../../../components/range-slider/range-slider.reanimated/range-slider.reanimated'
+import { GameState } from '@services'
+
+export interface PokerModalTopupRef {
+  show: (gameState: GameState) => void
+  hide: () => void
+  setTopUpInput: (value: string) => void
+  setSliderContent: (value: string) => void
+  setIsLoading: (loading: boolean) => void
+  setBalance: (balance: number) => void
+  setTopUpData: (minBuyIn: number, maxBuyIn: number, isTopUpAllowed: boolean, override: boolean, topUpMessage: string, errorCode: number) => void
+  setPromoBalanceText: (value: string) => void
+}
 
 const LoaderComponent: FC = () => (
   <ActivityIndicator animating={true} color={colors.palette.lightblue} size={'large'} />

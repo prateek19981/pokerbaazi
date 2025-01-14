@@ -40,6 +40,12 @@ import {
 import { InitialChatData, MESSAGE_TYPE, PokerModalChatProps } from './poker-modal-chat.props'
 import { styles } from './poker-modal-chat.styles'
 
+export interface PokerModalChatRef {
+  show: () => void
+  hide: () => void
+  addMessage: () => void
+}
+
 const DeprecatedChat: FC = () => (
   <GenericErrorLottie
     detail={'Chat is only supported on Android Version 10 & above'}

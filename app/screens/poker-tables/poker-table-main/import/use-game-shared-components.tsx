@@ -1,5 +1,4 @@
-import React, { RefObject, useMemo, useRef } from 'react'
-
+import React, { RefObject, useMemo, useRef, JSX } from 'react'
 import { useStores } from '@models'
 import { Device } from '@utils'
 
@@ -23,13 +22,24 @@ import {
   PokerModalTopup,
   PokerModalUserInfo,
   PokerModalUserInfoRef,
-  PokerModalTransferWinnings
+  PokerModalTransferWinnings,
+  PokerModalCommonRef,
+  PersonalisedTargetRef,
+  SettingsRef,
+  PokerModalThemeRef,
+  MiniTourneyRef,
+  PokerModalChatRef,
+  PokerModalTopupRef,
+  PokerModalMissionsRef,
+  PokerModalTransferWinningsRef
 } from '../../poker-modals'
-
 import { TableTopUpButtonRef } from '../../poker-table-view/components/table-top-up-button/table-top-up-button'
 import { TableTabsRef } from '../components/table-tabs/table-tabs'
-import { ModalHandHistoryOFC, ModalHandHistoryOFCRef, ModalMenuOFC, ModalRulesOFC, ModalStatsOFC } from '../../poker-table-view-ofc/modals'
+import { ModalHandHistoryOFC, ModalHandHistoryOFCRef, ModalMenuOFC, ModalRulesOFC, ModalRulesOFCRef, ModalStatsOFC } from '../../poker-table-view-ofc/modals'
 import { ICustomImageXFadeRef } from '../../poker-table-view/components/custom-image-xfade'
+import { PokerModalStatsRef } from '../../poker-modals/poker-modal-stats/poker-modal-stats.props'
+import { PokerModalHandHistoryRef } from '../../poker-modals/poker-modal-hand-history/poker-modal-hand-history.props'
+import { ModalStatsOFCRef } from '../../poker-table-view-ofc/modals/modal-stats-ofc/modal-stats-ofc.props'
 
 interface Modal {
   show: (arg1?, arg2?, arg3?) => void
@@ -48,67 +58,76 @@ interface MenuModalOFC{
   hide: () => void
 }
 
+export interface BuyInRef {
+  show: () => void
+  hide: () => void
+}
+
 export interface SharedComponentsRef {
   menu: RefObject<Modal & MenuModal>
-  settings: RefObject<Modal>
-  theme: RefObject<Modal>
-  playerDetails: RefObject<Modal>
+  settings: RefObject<SettingsRef>
+  theme: RefObject<PokerModalThemeRef>
+  // playerDetails: RefObject<Modal>
   userInfo: RefObject<PokerModalUserInfoRef>
-  stats: RefObject<Modal>
+  stats: RefObject<PokerModalStatsRef>
   splashStats: RefObject<PokerModalSplashStatsRef>
-  miniTourney: RefObject<Modal>
-  handHistory: RefObject<Modal>
-  chat: RefObject<Modal>
+  miniTourney: RefObject<MiniTourneyRef>
+  handHistory: RefObject<PokerModalHandHistoryRef>
+  chat: RefObject<PokerModalChatRef>
   leaderboard: RefObject<PokerModalLeaderboardRef>
-  topUp: RefObject<Modal>
+  topUp: RefObject<PokerModalTopupRef>
   topUpButton: RefObject<TableTopUpButtonRef[]>
   tableTabs: RefObject<TableTabsRef>
   desk: RefObject<ICustomImageXFadeRef[]>
   background: RefObject<ICustomImageXFadeRef[]>
-  commonModal: RefObject<any>
+  commonModal: RefObject<PokerModalCommonRef>
   commonModalTableInfo: RefObject<PokerModalTableInfoRef>
-  buyIn: RefObject<any>
-  personalisedTarget: RefObject<any>
-  missions: RefObject<any>
-  ofcStats: RefObject<Modal>
+  buyIn: RefObject<BuyInRef>
+  personalisedTarget: RefObject<PersonalisedTargetRef>
+  missions: RefObject<PokerModalMissionsRef>
+  ofcStats: RefObject<ModalStatsOFCRef>
   ofcMenu: RefObject<MenuModalOFC>
-  ofcRules: RefObject<Modal>
+  ofcRules: RefObject<ModalRulesOFCRef>
   ofcHandHistory: RefObject<ModalHandHistoryOFCRef>
-  transferWinnings: RefObject<Modal>
+  transferWinnings: RefObject<PokerModalTransferWinningsRef>
 }
 
-export const useGameSharedComponents = function() {
+export const useGameSharedComponents = function(): {
+  componentsRef: SharedComponentsRef
+  modals: JSX.Element
+  hideAllModals: () => void
+} {
 
   const store = useStores()
   const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
 
   const componentsRef: SharedComponentsRef = {
     menu: useRef<Modal & MenuModal>(null),
-    settings: useRef<Modal>(null),
-    theme: useRef<Modal>(null),
-    playerDetails: useRef<Modal>(null),
+    settings: useRef<Modal & SettingsRef>(null),
+    theme: useRef<PokerModalThemeRef>(null),
+    // playerDetails: useRef<Modal>(null),
     userInfo: useRef<PokerModalUserInfoRef>(null),
-    stats: useRef<Modal>(null),
-    splashStats: useRef<Modal>(null),
-    miniTourney: useRef<Modal>(null),
-    handHistory: useRef<Modal>(null),
-    chat: useRef<Modal>(null),
-    leaderboard: useRef<Modal>(null),
-    topUp: useRef<Modal>(null),
+    stats: useRef<PokerModalStatsRef>(null),
+    splashStats: useRef<PokerModalSplashStatsRef>(null),
+    miniTourney: useRef<MiniTourneyRef>(null),
+    handHistory: useRef<PokerModalHandHistoryRef>(null),
+    chat: useRef<PokerModalChatRef>(null),
+    leaderboard: useRef<PokerModalLeaderboardRef>(null),
+    topUp: useRef<PokerModalTopupRef>(null),
     topUpButton: useRef<TableTopUpButtonRef[]>(new Array(3).fill(null)),
     tableTabs: useRef<TableTabsRef>(null),
-    commonModal: useRef<Modal>(null),
+    commonModal: useRef<PokerModalCommonRef>(null),
     commonModalTableInfo: useRef<PokerModalTableInfoRef>(null),
-    buyIn: useRef<Modal>(null),
+    buyIn: useRef<BuyInRef>(null),
     desk: useRef<ICustomImageXFadeRef[]>(new Array(3).fill(null)),
     background: useRef<ICustomImageXFadeRef[]>(new Array(3).fill(null)),
-    personalisedTarget: useRef<Modal>(null),
-    missions: useRef<Modal>(null),
-    ofcStats: useRef<Modal>(null),
+    personalisedTarget: useRef<PersonalisedTargetRef>(null),
+    missions: useRef<PokerModalMissionsRef>(null),
+    ofcStats: useRef<ModalStatsOFCRef>(null),
     ofcMenu: useRef<MenuModalOFC>(null),
-    ofcRules: useRef<Modal>(null),
+    ofcRules: useRef<ModalRulesOFCRef>(null),
     ofcHandHistory: useRef<ModalHandHistoryOFCRef>(null),
-    transferWinnings: useRef<Modal>(null),
+    transferWinnings: useRef<PokerModalTransferWinningsRef>(null)
   }
 
   const modals = useMemo(() => (

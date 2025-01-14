@@ -29,6 +29,11 @@ const Loader = (): JSX.Element => (
   </View>
 )
 
+export interface MiniTourneyRef {
+  show: () => void
+  hide: () => void
+}
+
 export const PokerModalMiniTourney = memo(forwardRef((_props: PokerModalMiniTourneyProps, ref) => {
 
   const [miniTourneyData, setMiniTourneyData] = useState<MiniTourneyData>(InitialMiniTourneyData)

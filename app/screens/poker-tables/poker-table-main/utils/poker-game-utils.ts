@@ -30,7 +30,6 @@ import { TableInfoButtonInterface, TableInfoDataInterface } from '../../poker-mo
 import { SharedComponentsRef } from '../import/use-game-shared-components'
 import { RefObject } from 'react'
 import { PokerTableUserSeatModel } from '../poker-table-main-state.props'
-
 const ofcReadySnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: false }
 const ofcGameStartingSnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: true, duration: 3000 }
 
@@ -321,18 +320,24 @@ export const PokerGameUtils = {
     }
   },
 
-  getFormattedGameBalance: (balance: number, bigBlind: number, convertToBB = true, forceRound = false, convertToKLC = true): string | number => {
+  getFormattedGameBalance: (
+    balance: number,
+    bigBlind: number,
+    convertToBB = true,
+    forceRound = false,
+    convertToKLC = true
+  ): string | number => {
     bigBlind = bigBlind || 1
 
     if (convertToBB) {
       if (balance && bigBlind) {
         if (convertToKLC) {
-          return convertNumberToCommasKLC((balance / bigBlind) || 0, false, true, forceRound) + 'BB'
+          return convertNumberToCommasKLC(balance / bigBlind || 0, false, true, forceRound) + 'BB'
         } else {
-          return addCommasToNumber(Math.floor((balance / bigBlind) || 0)) + 'BB'
+          return addCommasToNumber(Math.floor(balance / bigBlind || 0)) + 'BB'
         }
       } else {
-        return balance ? String(balance) : (bigBlind ? '0BB' : '0')
+        return balance ? String(balance) : bigBlind ? '0BB' : '0'
       }
     } else {
       if (balance) {
@@ -488,11 +493,11 @@ export const PokerGameUtils = {
       gameName = 'FreeRoll'
     } else if (gameState.isSng) {
       gameName = 'SitAndGo'
-    } else if (gameState.isTournament) {
+    } else if (gameState.isTourney || gameState.isTournament) {
       gameName = 'Tournament'
-    } else if (gameState.isPrivateTable){
+    } else if (gameState.isPrivateTable) {
       gameName = 'PrivateGame'
-    } else if (gameState.isOFC){
+    } else if (gameState.isOFC) {
       gameName = 'OpenFacePoker'
     }
 

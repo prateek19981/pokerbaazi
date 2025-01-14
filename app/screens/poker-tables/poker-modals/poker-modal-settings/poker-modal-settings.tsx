@@ -38,6 +38,10 @@ interface SettingsData {
   selectedTab: TAB_ITEMS
   activeTable: any
 }
+export interface SettingsRef {
+  show: (tab: TAB_ITEMS) => void
+  hide: () => void
+}
 
 const InitialSettingsData: SettingsData = {
   selectedTab: TAB_ITEMS.NONE,

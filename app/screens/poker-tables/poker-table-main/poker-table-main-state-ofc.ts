@@ -15,7 +15,7 @@ export class GameState {
 
   reservedSeatId = null
 
-  gameId = null
+  gameId: number | null = null
 
   gameTitle = null
 
@@ -45,7 +45,7 @@ export class GameState {
 
   coinType = COIN_TYPE.CASH
 
-  public setState(params: any) {
+  public setState(params: Partial<GameState>): this {
     if (params) {
       Object.keys(params).forEach((key) => {
         this[key] = params[key]
@@ -55,7 +55,7 @@ export class GameState {
     return this
   }
 
-  public updateGameState(event: string, params: any) {
+  public updateGameState(event: string, params: any): void {
     this.setState(params)
     Logger.log(`Data events - ${event}`, JSON.stringify(params))
     if (event === 'table-join-seat') {
@@ -110,7 +110,7 @@ export class GameState {
     }
   }
 
-  public resetGameState() {
+  public resetGameState(): void {
     const reset = {
       isOFC: true,
       userStake: null,
@@ -131,7 +131,7 @@ export class GameState {
       isTableActive: false,
       chatMessages: [],
       pointValue: 0,
-      userSeats: [],
+      userSeats: []
     }
     this.setState(reset)
   }

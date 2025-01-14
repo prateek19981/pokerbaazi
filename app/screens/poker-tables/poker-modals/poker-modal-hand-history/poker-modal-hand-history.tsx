@@ -1,12 +1,10 @@
-import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState, JSX } from 'react'
 import { ActivityIndicator, View } from 'react-native'
-
 import { CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, SwipeModal } from '@components'
 import { GameVariants, RAISE_A_BUG_NAVIGATION_FROM } from '@constants'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-
 import { useNavigation } from '@react-navigation/core'
 import { cloneDeep } from 'lodash'
 import { HandDetail, HandSummary } from './components'
@@ -24,7 +22,7 @@ import { PokerGameUtils } from '../../poker-table-main/utils'
 import { HandReplayButton } from '../../../poker-table-replayer'
 import { RaiseABugIngressButton } from '../../../raise-a-bug/components'
 
-const Loader = () => (
+const Loader = (): JSX.Element => (
   <View style={styles.LoaderContainer}>
     <ActivityIndicator color={colors.palette.white} size={'large'} />
   </View>

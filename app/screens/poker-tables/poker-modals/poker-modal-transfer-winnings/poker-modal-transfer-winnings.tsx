@@ -23,6 +23,11 @@ import { RangeSliderReanimatedRef } from 'app/components/range-slider/range-slid
 import { GameVariants } from '@constants'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
+export interface PokerModalTransferWinningsRef {
+  show: (transferableStack: number) => void
+  hide: () => void
+}
+
 interface PokerModalTransferWinningsProps {
   componentsRef: SharedComponentsRef
 }

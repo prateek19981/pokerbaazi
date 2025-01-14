@@ -3,7 +3,11 @@ import { useStores } from '@models'
 import { GAME_LIST_TYPE, COIN_TYPE, TOURNEY_TYPE, GAME_ID } from '@constants'
 import { useNavigation } from '@react-navigation/native'
 
-export const useGameTableOpen = () => {
+interface UseGameTableOpenResult {
+  navigateToGameTable: (coinType: number, bigBlind: number, miniGameTypeId: number, tournamentTypeId: number) => Promise<void>
+}
+
+export const useGameTableOpen = (): UseGameTableOpenResult => {
   const store = useStores()
   const navigation = useNavigation()
   const { practiceTableConfig } = store.AppStaticConfigStore?.cashGameConfig || {}
@@ -37,11 +41,9 @@ export const useGameTableOpen = () => {
             : ringList
 
       if (gameList?.length) {
-        const item = gameList.find(item => {
-          return item.coinType === coinType && item.bigBlind === bigBlind && item.gameId === miniGameTypeId
-        })
-        if (item) {
-          navigation.navigate('HomeCashGamesItemModal', { item })
+        const foundItem = gameList.find(item => item.coinType === coinType && item.bigBlind === bigBlind && item.gameId === miniGameTypeId)
+        if (foundItem) {
+          navigation.navigate('HomeCashGamesItemModal', { item: foundItem })
         } else {
           navigation.navigate('HomeCashGames')
         }
@@ -49,7 +51,7 @@ export const useGameTableOpen = () => {
     } else {
       navigation.navigate('HomeCashGames')
     }
-  }, [])
+  }, [ practiceTableConfig])
 
   return { navigateToGameTable }
 }

@@ -1,7 +1,18 @@
 import { Logger } from '@baazi-games/rn-services-logger'
 
-export class GameState {
+interface UserSeat {
+  seatId: number
+  stake?: number
+  cards?: string[]
+}
 
+interface BetChips {
+  seatId: number
+  amount: number
+  balance: number
+}
+
+export class GameState {
   gameId = 2
 
   gameTitle = null
@@ -10,7 +21,7 @@ export class GameState {
 
   userSeated = false
 
-  userSeats = []
+  userSeats: UserSeat[] = []
 
   userSeatId = null
 
@@ -162,13 +173,13 @@ export class GameState {
 
   isSplashThePotEnabled = false
 
-  get currentUser(): any {
-    return this.userSeats.find(user => this.userSeatId === user.seatId)
+  get currentUser(): UserSeat | undefined {
+    return this.userSeats.find((user) => this.userSeatId === user.seatId)
   }
 
   setGameState = this.setState
 
-  public setState(params: any) {
+  public setState(params: Partial<GameState>): void {
     if (params) {
       Object.keys(params).forEach((key) => {
         if (key === 'gameHandId' || key === 'lastGameResetHandId') {
@@ -179,7 +190,7 @@ export class GameState {
     }
   }
 
-  public replaceZoomGameState() {
+  public replaceZoomGameState(): void {
     const reInitialize = {
       flopState: null,
       currentBetAmount: 0,
@@ -193,29 +204,31 @@ export class GameState {
     this.setState(reInitialize)
   }
 
-  public updateGameState(event: string, params: any) {
+  public updateGameState(event: string, params: Record<string, unknown>): void {
     this.setState(params)
     Logger.log(`Data events - ${event}`, JSON.stringify(params))
     if (event === 'table-bet-chips') {
       Logger.log('gameState 1', this.userSeatId, params.betChipsInfo)
       if (params.betChipsInfo) {
-        const user = params.betChipsInfo.find((user) => user.seatId === this.userSeatId)
-        Logger.log('gameState 2', user)
+        const foundUser = (params.betChipsInfo as BetChips[]).find(
+          (user) => user.seatId === this.userSeatId
+        )
+        Logger.log('gameState 2', foundUser)
 
-        if (user) {
-          this.currentBetAmount = user.amount
+        if (foundUser) {
+          this.currentBetAmount = foundUser.amount
           this.isHandFinished = false
         }
 
-        params.betChipsInfo.forEach((user) => {
-          const userIndex = this.userSeats.findIndex((userInfo) => userInfo.seatId === user.seatId)
+        (params.betChipsInfo as BetChips[]).forEach((betUser) => {
+          const userIndex = this.userSeats.findIndex((userInfo) => userInfo.seatId === betUser.seatId)
           if (userIndex >= 0) {
-            this.userSeats[userIndex].stake = user.balance
+            this.userSeats[userIndex].stake = betUser.balance
           }
         })
       }
     } else if (event === 'table-join-seat') {
-      this.userSeats.push(params.joinSeat)
+      this.userSeats.push(params.joinSeat as UserSeat)
     } else if (event === 'table-free-seat') {
       const userPosition = this.userSeats.findIndex((user) => user.seatId === params.seatId)
       userPosition >= 0 && this.userSeats.splice(userPosition, 1)
@@ -245,10 +258,10 @@ export class GameState {
     }
     // Updating in case of zoom games
     else if (event === 'table-update-auto-sitout-status') {
-      this.isAutoSitout = params.isAutoSitout
+      this.isAutoSitout = params.isAutoSitout as boolean
     } else if (event === 'table-update-seat') {
-      if (params.seats) {
-        params.seats.forEach((user) => {
+      if (Array.isArray(params.seats)) {
+        params.seats.forEach((user: { seatId: number; balance: number }) => {
           const userIndex = this.userSeats.findIndex((userInfo) => userInfo.seatId === user.seatId)
           if (userIndex >= 0) {
             this.userSeats[userIndex].stake = user.balance

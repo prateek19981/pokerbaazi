@@ -5,7 +5,16 @@ import { observer } from 'mobx-react-lite'
 import { PortalHost } from '@gorhom/portal'
 
 import { CustomTouchableOpacity, Icon, ScreenBlockerNew, ScreenBlockerRef, StatusBar, TABS_TYPE } from '@components'
-import { AppHaptics, Device, Logger, parseString, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTapWithJustExtraParams, transformStatsEventResponse } from '@utils'
+import {
+  AppHaptics,
+  Device,
+  Logger,
+  parseString,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  trackEventCleverTapWithJustExtraParams,
+  transformStatsEventResponse
+} from '@utils'
 import { PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -26,8 +35,11 @@ import { PokerTableMainProps } from './poker-table-main.props'
 import { styles } from './poker-table-main.styles'
 import { FestivalIcon } from '../poker-table-view/components/festival-icon'
 
-export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
+interface TabViewRef {
+  setActiveTabIndex: (index: number, animated: boolean) => void
+}
 
+export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
   const hideHandHistoryModal = props?.route?.params?.hideHandHistoryModal ?? false
 
   const navigation = useNavigation()
@@ -37,10 +49,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
 
   const { isEnabled: areFestivitiesEnabled, enabledLobbyTypes } = store.AppStaticConfigStore?.festivitiesConfig || {}
-  const displayFestivities = areFestivitiesEnabled && enabledLobbyTypes && enabledLobbyTypes.includes(store.PokerTables.activeTable?.lobbyId as number)
+  const displayFestivities =
+    areFestivitiesEnabled && enabledLobbyTypes && enabledLobbyTypes.includes(store.PokerTables.activeTable?.lobbyId as number)
 
   const blockerRef = useRef<ScreenBlockerRef>(null)
-  const tableTabViewRef = useRef<any>(null)
+  const tableTabViewRef = useRef<TabViewRef>(null)
   const sharedComponents = useGameSharedComponents()
 
   const handleOpenMenu = useCallback(() => {
@@ -68,7 +81,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       isSng: gameState?.isSng,
       isTournament: gameState?.isTourney
     })
-  }, [])
+  }, [
+    store.PokerTables.activeTable,
+    sharedComponents.componentsRef.menu,
+    sharedComponents.componentsRef.ofcMenu,
+    store.AuthStore,
+    store.PokerTables.isVibrationSelected
+  ])
 
   const handleOpenStat = useCallback(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -93,7 +112,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       isSng: gameState?.isSng,
       isTournament: gameState?.isTourney
     })
-  }, [])
+  }, [
+    sharedComponents?.componentsRef?.miniTourney,
+    sharedComponents?.componentsRef?.ofcStats,
+    sharedComponents?.componentsRef?.stats,
+    store.AuthStore,
+    store.PokerTables.activeTable,
+    store.PokerTables.isVibrationSelected
+  ])
 
   const handleOpenTable = useCallback((table: PokerTableType): void => {
     requestAnimationFrame(() => {
@@ -128,19 +154,22 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
   }).current
 
-  const onActiveIndexChange = (index: string) => {
+  const onActiveIndexChange = (index: string): void => {
     store.PokerTables.setActiveTable(store.PokerTables.openTables[index])
   }
 
-  const showScreenBlocker = (message: string) => {
-    blockerRef.current?.show(message)
-    store.PokerTables.setScreenBlockerVisible(true)
-  }
+  const showScreenBlocker = useCallback(
+    (message: string): void => {
+      blockerRef.current?.show(message)
+      store.PokerTables.setScreenBlockerVisible(true)
+    },
+    [store.PokerTables]
+  )
 
-  const hideScreenBlocker = () => {
+  const hideScreenBlocker = useCallback((): void => {
     blockerRef.current?.hide()
     store.PokerTables.setScreenBlockerVisible(false)
-  }
+  }, [store.PokerTables])
 
   useFocusEffect(
     useCallback(() => {
@@ -149,47 +178,48 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       store.AudioPlayerStore.setForcePause(true)
 
-      const openTableIds = props?.route?.params?.openTableIds?.filter(id => id) || []
+      const openTableIds = props?.route?.params?.openTableIds?.filter((id) => id) || []
       ErrorHandler.addBreadcrumb(`PokerTableMain::OPENING_TABLES, roomIds:  ${openTableIds.map((id) => id.roomId).join(', ')}`)
 
       if (openTableIds.length) {
-        const tables = openTableIds.map((tableId) => store.PokerTables.openTable(tableId)).filter(table => !!table)
+        const tables = openTableIds.map((tableId) => store.PokerTables.openTable(tableId)).filter((table) => !!table)
         store.PokerTables.setActiveTable(tables[tables.length - 1])
         handleOpenTable(tables[tables.length - 1])
       }
       store.PokerTables.setOpenTablesInProgress(false)
 
-      return () => {
+      return (): void => {
         store.AudioPlayerStore.setForcePause(false)
       }
     }, [props?.route?.params?.openTableIds])
   )
 
   const processPusherEvent = useRef<PubSubEventCallbackType>((channelName, eventName, eventData) => {
-    // TODO: [Manish] to be removed after BE integration
-    console.log('----------------------------------------------------------------')
-    console.log('processPusherEvent', eventName, eventData)
-    console.log('----------------------------------------------------------------')
     if (!eventName || !eventData) return
 
     if (eventName === EVENT_CONSTANTS.CURRENT_LEADERBOARD_RANK) {
       store.PokerTables?.openTables.forEach((table: PokerTableType) => {
-        if (table.isLeaderboardEnabled && eventData.mini_game_type_ids?.includes(table.gameId) && eventData.big_blinds?.includes(table.c?.gameState?.gameBigBlind)) {
+        if (
+          table.isLeaderboardEnabled &&
+          eventData.mini_game_type_ids?.includes(table.gameId) &&
+          eventData.big_blinds?.includes(table.c?.gameState?.gameBigBlind)
+        ) {
           table.c?.fireAnimationEvent('table-details-show-leaderboard-data', eventData)
           table.c?.fireAnimationEvent('table-player-update-leaderboard-rank', eventData)
           table.setLbCurrentRank(eventData.rank || 0)
         }
       })
-
     } else if (eventName === EVENT_CONSTANTS.LEADERBOARD_TOP_PLAYERS) {
       store.PokerTables.openTables.forEach((table: PokerTableType) => {
-        if (table.isLeaderboardEnabled && eventData.mini_game_type_ids?.includes(table.gameId) && eventData.big_blinds?.includes(table.c?.gameState?.gameBigBlind)) {
+        if (
+          table.isLeaderboardEnabled &&
+          eventData.mini_game_type_ids?.includes(table.gameId) &&
+          eventData.big_blinds?.includes(table.c?.gameState?.gameBigBlind)
+        ) {
           table.c?.fireAnimationEvent('table-player-update-leaderboard-rank', eventData)
         }
       })
-
     } else if (eventName === EVENT_CONSTANTS.LEADERBOARD_WINNERS) {
-
       PubSubService.sendEvent(store.AuthStore.userId, EVENT_CONSTANTS.ALL_ACTIVE_LB_DATA)
 
       // Deleting current user from winners list if that user is excluded from showing winner animation
@@ -199,7 +229,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       }
 
       store.PokerTables.openTables.forEach((table: PokerTableType) => {
-        if (table.isLeaderboardEnabled && eventData.mini_game_type_ids?.includes(table.gameId) && eventData.big_blinds?.includes(table.c?.gameState?.gameBigBlind)) {
+        if (
+          table.isLeaderboardEnabled &&
+          eventData.mini_game_type_ids?.includes(table.gameId) &&
+          eventData.big_blinds?.includes(table.c?.gameState?.gameBigBlind)
+        ) {
           eventData.timestamp = Date.now()
 
           // Resetting previous leaderboard data
@@ -207,19 +241,19 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           table.c?.fireAnimationEvent('table-details-reset-leaderboard-data', {})
 
           table.setLbWinnerData(eventData)
-
         }
       })
-
     } else if (eventName === EVENT_CONSTANTS.CURRENT_LEADERBOARD_STATS) {
       const channelsToSubscribe: Set<string> = new Set()
       const channelsToUnsubscribe: Set<string> = new Set()
 
       store.PokerTables?.openTables.forEach((table: PokerTableType) => {
         if (table.isLeaderboardEnabled) {
-          const leaderboard = eventData.find((leaderboard: LeaderboardEventDataType) => leaderboard.mini_game_type_ids?.includes(table.gameId) && leaderboard.big_blinds?.includes(table.c?.gameState?.gameBigBlind))
+          const leaderboard = eventData.find(
+            (leaderboard: LeaderboardEventDataType) =>
+              leaderboard?.mini_game_type_ids?.includes(table.gameId) && leaderboard.big_blinds?.includes(table.c?.gameState?.gameBigBlind)
+          )
           if (leaderboard) {
-
             table.c?.fireAnimationEvent('table-details-show-leaderboard-data', leaderboard)
             table.c?.fireAnimationEvent('table-player-update-leaderboard-rank', leaderboard)
             table.setLbCurrentRank(leaderboard.rank || 0)
@@ -242,32 +276,27 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         }
       })
 
-      Logger.log(`PokerTableMain::processPusherEvent - channelsToSubscribe: ${channelsToSubscribe} channelsToUnsubscribe: ${channelsToUnsubscribe}`)
-      Array.from(channelsToUnsubscribe).forEach(channel => PubSubService.unsubscribePublicChannel(channel))
-      Array.from(channelsToSubscribe).forEach(channel => PubSubService.subscribePublicChannel(channel))
-
+      Logger.log(
+        `PokerTableMain::processPusherEvent - channelsToSubscribe: ${channelsToSubscribe} channelsToUnsubscribe: ${channelsToUnsubscribe}`
+      )
+      Array.from(channelsToUnsubscribe).forEach((channel) => PubSubService.unsubscribePublicChannel(channel))
+      Array.from(channelsToSubscribe).forEach((channel) => PubSubService.subscribePublicChannel(channel))
     } else if (eventName === EVENT_CONSTANTS.CURRENT_OFC_STATS) {
       store.MissionsStore.updateOfcRewardsStatus(eventData)
-
     } else if (eventName === EVENT_CONSTANTS.MY_MISSION_EARNED_COINS) {
       store.PersonalisedTargetStoreV2.updateMyMissionEarnedCoins(eventData)
-
     } else if (eventName === EVENT_CONSTANTS.USER_MISSION_PROGRESS) {
       store.MissionsStore.updateExistingMissionProgress(eventData)
-
     } else if (eventName === EVENT_CONSTANTS.USER_MISSION_ASSIGNED_TASK) {
       store.MissionsStore.addMissionAssignedViaPusher(eventData)
-
     } else if (eventName === EVENT_CONSTANTS.ALL_USER_MISSION_INFO) {
       store.MissionsStore.updateUserMissionsInfo(eventData)
-
     }
-
   }).current
 
   useEffect(() => {
     if (store.PokerTables?.openTables.length) {
-      ((): void => {
+      ;((): void => {
         if (store.PokerTables.isReady) {
           PubSubService.subscribeEvents(processPusherEvent)
           if (store.PokerTables.isLeaderboardTableOpen) {
@@ -291,7 +320,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     ErrorHandler.addBreadcrumb('PokerTableMain::MOUNT')
-    return () => {
+    return (): void => {
       ErrorHandler.addBreadcrumb('PokerTableMain::UNMOUNT')
     }
   }, [])
@@ -319,7 +348,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       ErrorHandler.addBreadcrumb('PokerTableMain::FOCUS')
       store.PokerTables.setFocused(true)
 
-      return () => {
+      return (): void => {
         ErrorHandler.addBreadcrumb('PokerTableMain::BLUR')
         store.PokerTables.setFocused(false)
       }
@@ -331,7 +360,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       const table = store.PokerTables.activeTable
       const gameState = table?.c?.gameState
 
-      const hardwareBackAction = () => {
+      const hardwareBackAction = (): null | boolean | undefined => {
         if (Device.isFree) {
           navigation.navigate('Home')
         } else if (gameState?.isFreeRollTourney) {
@@ -346,8 +375,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name, from: 'PokerTable' })
         } else if (store.PokerTables.isTutorialActive) {
           table.c?.fireAnimationEvent('table-open-close-tutorial-modal')
-        }
-        else {
+        } else {
           navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
         }
         return true
@@ -355,10 +383,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       const backHandler = BackHandler.addEventListener('hardwareBackPress', hardwareBackAction)
 
-      return () => {
+      return (): void => {
         backHandler.remove()
       }
-    }, [])
+    }, [navigation, store.PokerTables.activeTable, store.PokerTables.isTutorialActive])
   )
 
   useFocusEffect(
@@ -372,9 +400,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         } else if (store.PokerTables.isReconnecting) {
           // TODO [Bhavya] - Confirm if event need to be sent for ping disconnect
           trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.TABLE_DISCONNECTED, store.AuthStore, {
-            tables: JSON.stringify(store.PokerTables.openTables
-              .filter((table: PokerTableType) => table.isReconnecting)
-              .map((table: PokerTableType) => ({ roomId: table.roomId, lobbyId: table.lobbyId, serverAddress: table.serverAddress }))),
+            tables: JSON.stringify(
+              store.PokerTables.openTables
+                .filter((table: PokerTableType) => table.isReconnecting)
+                .map((table: PokerTableType) => ({ roomId: table.roomId, lobbyId: table.lobbyId, serverAddress: table.serverAddress }))
+            ),
             userName: parseString(store.AuthStore?.userNickname),
             userId: parseString(store.AuthStore?.userId)
           })
@@ -412,17 +442,47 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const renderTable = useRef(({ item }) => {
     const tableIndex = store.PokerTables.openTables.findIndex((openTable: PokerTableType) => openTable.id === item.id)
     if (item.lobbyId === LOBBY_ID.OPEN_FACE) {
-      return <PokerTableViewOFC key={item.id} tableIndex={tableIndex} sharedComponents={sharedComponents.componentsRef} hideAllModals={sharedComponents.hideAllModals}/>
+      return (
+        <PokerTableViewOFC
+          key={item.id}
+          tableIndex={tableIndex}
+          sharedComponents={sharedComponents.componentsRef}
+          hideAllModals={sharedComponents.hideAllModals}
+        />
+      )
     }
-    return <PokerTableView key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} handleJoinSimilarTable={handleJoinSimilarTable} hideAllModals={sharedComponents.hideAllModals} />
+    return (
+      <PokerTableView
+        key={item.id}
+        roomId={item.roomId}
+        sharedComponents={sharedComponents.componentsRef}
+        handleJoinSimilarTable={handleJoinSimilarTable}
+        hideAllModals={sharedComponents.hideAllModals}
+      />
+    )
   }).current
 
-  const TabsComponent = useMemo(() => <TableTabs ref={sharedComponents.componentsRef.tableTabs} onJoinSimilarPress={handleJoinSimilarTable} handleOpenTable={handleOpenTable} />, [])
+  const TabsComponent = useMemo(
+    () => (
+      <TableTabs
+        ref={sharedComponents.componentsRef.tableTabs}
+        onJoinSimilarPress={handleJoinSimilarTable}
+        handleOpenTable={handleOpenTable}
+      />
+    ),
+    []
+  )
 
   const tables = useMemo(() => {
     if (store.PokerTables.openTables.length) {
-      if (isTutorial){
-        return <PokerTableViewTutorial key={store.PokerTables.openTables[0].id} roomId={store.PokerTables.openTables[0].id} sharedComponents={sharedComponents.componentsRef} />
+      if (isTutorial) {
+        return (
+          <PokerTableViewTutorial
+            key={store.PokerTables.openTables[0].id}
+            roomId={store.PokerTables.openTables[0].id}
+            sharedComponents={sharedComponents.componentsRef}
+          />
+        )
       }
       return (
         <CustomTabView
@@ -430,7 +490,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           tabsData={store.PokerTables.openTables}
           renderScreen={renderTable}
           isCircular={true}
-          tabsType={Device.isRelease ? (Device.isIOS ? TABS_TYPE.REANIMATED_GESTURE : TABS_TYPE.REANIMATED) : store.DebuggerStore.selectedTabsType}
+          tabsType={
+            Device.isRelease ? (Device.isIOS ? TABS_TYPE.REANIMATED_GESTURE : TABS_TYPE.REANIMATED) : store.DebuggerStore.selectedTabsType
+          }
           onActiveIndexChange={onActiveIndexChange}
           TabsComponent={TabsComponent}
         />
@@ -438,7 +500,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }
 
     return <TableStub />
-
   }, [store.PokerTables.openTables.length])
 
   return (
@@ -450,14 +511,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       {!isTutorial
         ? (
           <>
-            <CustomTouchableOpacity testID='game-table-menu-icon' style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
+            <CustomTouchableOpacity testID={'game-table-menu-icon'} style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
               {displayFestivities && <FestivalIcon />}
               <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
             </CustomTouchableOpacity>
 
             {store.PokerTables.openTables.length
               ? (
-                <CustomTouchableOpacity testID='game-table-stats-icon' style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
+                <CustomTouchableOpacity testID={'game-table-stats-icon'} style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
                   {displayFestivities && <FestivalIcon />}
                   <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
                 </CustomTouchableOpacity>
