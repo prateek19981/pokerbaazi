@@ -8,6 +8,7 @@ const CACHE_AGE_MILLIS = 5 * 1000
 export type FirestoreUserDataType = {
   appSessionCount?: number
   aofBuyInCount?: number
+  wptWinnerModalSeenCount?: number
   chipsOffloadInfoPopUpCount?: number
   bombPotDoubleBoardInfoPopUpCount?: number
   ofcRewardViewCount?: number

@@ -7,7 +7,7 @@ import { Device } from '@utils'
 
 import { AnimatedNumber } from '../animated-number'
 import { CustomLinearGradient } from '../custom-linear-gradient'
-import { CustomFastText, CustomImage, CustomView } from '../custom-native-components'
+import { CustomFastText, CustomView } from '../custom-native-components'
 
 import { makeStyles } from './skill-score.styles'
 import { Tooltip } from '../../components/tooltip'
@@ -71,7 +71,7 @@ export const SkillScore: FC<ISkillScore> = (props) => {
             overlayColor={colors.palette.transparent}
             popover={<CustomFastText style={styles.InfoText}>Play at least 1 tournaments to get your POY Points</CustomFastText>}
           >
-            <CustomView style={styles.InfoIcon}>
+            <CustomView style={styles.InfoIcon} hitSlop={{ top: 15, bottom: 15, right: 15, left: 15 }}>
               <Icon name={'info-icon-big'} color={colors.palette.white} size={16} />
             </CustomView>
           </Tooltip>

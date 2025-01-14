@@ -10,7 +10,7 @@ import {
   HEADER_HEIGHT,
   HeaderAddCashButton,
   ReanimatedFlatList,
-  ScreenHeader,
+  ScreenHeader
 } from '@components'
 import {
   AppHaptics,
@@ -22,7 +22,7 @@ import {
   trackCustomBranchEvent,
   trackCustomEventFirebase,
   trackEventCleverTap,
-  trackPlotlineEvent,
+  trackPlotlineEvent
 } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -71,7 +71,7 @@ const HeaderRightComponent = observer(() => {
 })
 
 const HeaderCenterComponent = React.memo(
-  ({ specialThemeAnthemConfig } : { specialThemeAnthemConfig : { enabled: boolean, audioUri: string, audioTitle:string, isLooping:boolean, imageUri: string }}) => {
+  ({ specialThemeAnthemConfig }: { specialThemeAnthemConfig: { enabled: boolean; audioUri: string; audioTitle: string; isLooping: boolean; imageUri: string }}) => {
     if (specialThemeAnthemConfig?.enabled && specialThemeAnthemConfig.audioUri) {
       return (
         <>
@@ -83,7 +83,7 @@ const HeaderCenterComponent = React.memo(
       return <></>
     }
   },
-  () => true,
+  () => true
 )
 
 const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props) => {
@@ -112,13 +112,11 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     }
   })
 
-  const overflowHeaderAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      height: scrollY.value >= 0
-        ? HEADER_HEIGHT
-        : HEADER_HEIGHT + (-scrollY.value)
-    }
-  })
+  const overflowHeaderAnimatedStyle = useAnimatedStyle(() => ({
+    height: scrollY.value >= 0
+      ? HEADER_HEIGHT
+      : HEADER_HEIGHT + (-scrollY.value)
+  }))
 
   const navigateTo = useRef((data: DeeplinkNavigationDataType, sectionName = '', isHeader = false) => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -128,7 +126,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     }
     if (sectionName === HOME_SECTIONS.SIT_AND_GO) {
       trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore, {
-        screenName: store.NavigationState.currentRouteName,
+        screenName: store.NavigationState.currentRouteName
       })
     }
     if (sectionName === HOME_SECTIONS.VIDEOS || sectionName === HOME_SECTIONS.LEARN_VIDEOS) {
@@ -137,14 +135,14 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         store.AuthStore,
         {
           VIDEO_NAME: data?.redirectionParams?.extraParams?.title || data?.name,
-          VIDEO_URL: data?.redirectionParams?.redirectionUrl,
+          VIDEO_URL: data?.redirectionParams?.redirectionUrl
         },
-        true,
+        true
       )
       !Device.isFull &&
       trackCustomBranchEvent(TRACK_EVENTS.VIDEO_VIEWED, {
         VIDEO_NAME: data?.redirectionParams?.extraParams?.title || data?.name,
-        VIDEO_URL: data?.redirectionParams?.redirectionUrl,
+        VIDEO_URL: data?.redirectionParams?.redirectionUrl
       })
     }
 
@@ -155,13 +153,13 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       banner_name: bannerName,
       lobby_name: 'Home Screen',
       redirection: data,
-      banner_type: sectionName,
-    }, true, true)
+      banner_type: sectionName
+    }, true, true, Device?.isFree ? true : false)
 
     trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
       bannerName,
       bannerText: isHeader ? 'View All' : data.buttonText || '',
-      bannerType: sectionName,
+      bannerType: sectionName
     })
     deeplinkNavigate(data, sectionName)
   }).current
@@ -191,7 +189,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
     }
     scrollY.value = positionY
-  },[])
+  }, [])
 
   // update home screen focus state
   useFocusEffect(
@@ -202,7 +200,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         store.AppStateStore.setHomeScreenNpsVideoSliderPlaying(false)
         store.AppStateStore.setHomeScreenFocused(false)
       }
-    }, []),
+    }, [])
   )
 
   useFocusEffect(React.useCallback(() => {
@@ -236,52 +234,52 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     )
   }, [fullHomeConfig, appLanguage, appSessionCount, isM0M3User.ftdFeaturedCode])
 
-  const HeaderComponent = useMemo(() => {
-    return (
-      <View style={styles.HeaderBackgroundContainer}>
-        <Reanimated.View style={[styles.HeaderBackground, headerAnimatedStyle]} />
-        <ScreenHeader
-          rightComponent={<HeaderRightComponent />}
-          centerComponent={<HeaderCenterComponent specialThemeAnthemConfig={specialThemeAnthemConfig} />}
-          avatarImage={avatarImage}
-          activeAvatar= {activeAvatar}
-          avatarExternalImage={avatarExternalImage}
-          containerStyle={styles.HeaderContainer}
-          showUsername={!specialThemeAnthemConfig?.enabled}
-          leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
-          barStyle={isDark ? 'light-content' : 'dark-content'}
-        />
-      </View>
-    )
-  }, [avatarImage, activeAvatar, avatarExternalImage, specialThemeAnthemConfig?.enabled, isDark])
+  const HeaderComponent = useMemo(() => (
+    <View style={styles.HeaderBackgroundContainer}>
+      <Reanimated.View style={[styles.HeaderBackground, headerAnimatedStyle]} />
+      <ScreenHeader
+        rightComponent={<HeaderRightComponent />}
+        centerComponent={<HeaderCenterComponent specialThemeAnthemConfig={specialThemeAnthemConfig} />}
+        avatarImage={avatarImage}
+        activeAvatar= {activeAvatar}
+        avatarExternalImage={avatarExternalImage}
+        containerStyle={styles.HeaderContainer}
+        showUsername={!specialThemeAnthemConfig?.enabled}
+        leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
+        barStyle={isDark ? 'light-content' : 'dark-content'}
+      />
+    </View>
+  ), [avatarImage, activeAvatar, avatarExternalImage, specialThemeAnthemConfig?.enabled, isDark])
 
   return (
     <View style={styles.ImageContainer}>
       {
-        isLoading ? (
-          <HomeScreenLoader />
-        ) : (
-          <>
-            <Reanimated.View style={[styles.HeaderOverflow, overflowHeaderAnimatedStyle]} />
-            <ReanimatedFlatList
-              ref={homeScrollRef}
-              showsVerticalScrollIndicator={false}
-              showsHorizontalScrollIndicator={false}
-              refreshControl={<RefreshControl style={styles.RefreshControlStyle} refreshing={isRefreshing} tintColor={colors.palette.white} onRefresh={onRefresh} progressViewOffset={HEADER_HEIGHT} />}
-              scrollEventThrottle={16}
-              onScroll={onScrollListener}
-              contentContainerStyle={styles.SectionParentContainer}
-              horizontal={false}
-              initialNumToRender={4}
-              data={fullHomeConfig?.homeConfig?.sections || []}
-              renderItem={renderItem}
-              keyExtractor={keyExtractor}
-              onScrollToIndexFailed={onScrollToIndexFailed}
-            />
-            {showSupportButtonHome ? <ContactSupportMenu isCallEnabled={supportCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible}/> : null}
-            <HomeScreenNudges onMissionNudgePress={onMissionNudgePress}/>
-          </>
-        )
+        isLoading
+          ? (
+            <HomeScreenLoader />
+          )
+          : (
+            <>
+              <Reanimated.View style={[styles.HeaderOverflow, overflowHeaderAnimatedStyle]} />
+              <ReanimatedFlatList
+                ref={homeScrollRef}
+                showsVerticalScrollIndicator={false}
+                showsHorizontalScrollIndicator={false}
+                refreshControl={<RefreshControl style={styles.RefreshControlStyle} refreshing={isRefreshing} tintColor={colors.palette.white} onRefresh={onRefresh} progressViewOffset={HEADER_HEIGHT} />}
+                scrollEventThrottle={16}
+                onScroll={onScrollListener}
+                contentContainerStyle={styles.SectionParentContainer}
+                horizontal={false}
+                initialNumToRender={4}
+                data={fullHomeConfig?.homeConfig?.sections || []}
+                renderItem={renderItem}
+                keyExtractor={keyExtractor}
+                onScrollToIndexFailed={onScrollToIndexFailed}
+              />
+              {showSupportButtonHome ? <ContactSupportMenu isCallEnabled={supportCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible}/> : null}
+              <HomeScreenNudges onMissionNudgePress={onMissionNudgePress}/>
+            </>
+          )
       }
       {HeaderComponent}
     </View>

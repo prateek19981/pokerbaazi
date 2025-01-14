@@ -15,9 +15,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   MissionNudgeContainer: {
-    bottom: 0,
+    bottom: 20,
     borderRadius: 16,
     paddingHorizontal: 16,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: { width: 0, height: 1 },
+    shadowRadius: 4,
+    elevation: 2
   } as ViewStyle,
 
   LottieView: {

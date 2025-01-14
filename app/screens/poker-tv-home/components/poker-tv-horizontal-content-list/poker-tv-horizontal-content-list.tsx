@@ -1,7 +1,7 @@
 import { useNavigation, useRoute } from '@react-navigation/native'
 import { useStores } from '@models'
 import React, { memo, useCallback, useRef } from 'react'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { DATE_FORMAT, getCommonParams, getFormattedDate, parseString, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import {
   POKER_TV_SERIES_CONTENT_TYPE,
   POKER_TV_SERIES_LISTING_TABS,
@@ -14,6 +14,8 @@ import { FlatList } from 'react-native'
 import { styles } from './poker-tv-horizontal-content-list.styles'
 import { PokerTvShortsThumbnail } from '../../../poker-tv-shorts-list/components/poker-tv-shorts-thumbnail'
 import { CustomView, VideoComponent, ViewAllCard } from '@components'
+import { WebView } from 'react-native-webview'
+import { useState } from 'react'
 
 interface GenericListProps {
   title: string
@@ -33,20 +35,54 @@ interface GenericListProps {
   isFromNps?: boolean
 }
 
+const renderPixelEventHtml = (eventName, eventData) => `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window,document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        
+          fbq('init', '2804302879867097');
+          fbq('track', '${eventName}',${JSON.stringify(eventData)});
+          
+        </script>
+      </head>
+      <body></body>
+    </html>
+  `
+
+const getEventData = async(item, store) => (
+  {
+    videoId: item?.id,
+    videoTitle: item?.title,
+    userName: parseString(store?.AuthStore?.userNickname),
+    userId: parseString(store?.AuthStore?.userId),
+    timeStamp: parseString(getFormattedDate(Date.now(), DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)),
+    deviceParams: await getCommonParams()
+  }
+)
 const ShortsList = ({ shorts = [], title, onViewAllPress, subSeriesId, sectionTitle }) => {
   const store = useStores()
   const navigation = useNavigation()
   const keyExtractor = (item) => `poker-tv-short-item-${item?.id}`
+  const [pixelHtml, setPixelHtml] = useState('')
 
-  const ListFooterComponent = useRef(() => {
-    return shorts?.length >= 10 && <ViewAllCard onViewAllPress={onViewAllPress} type="shorts-horizontal-list" />
-  }).current
+  const ListFooterComponent = useRef(() => shorts?.length >= 10 && <ViewAllCard onViewAllPress={onViewAllPress} type="shorts-horizontal-list" />).current
 
   const renderItem = useCallback(
     ({ item }) => {
-      const onOverlayPress = () => {
+      const onOverlayPress = async() => {
         if (store?.isLobbyConnected) {
           navigation.navigate('PokerTvShorts', { shortsItem: item, subSeriesId, subSeriesName: title, seriesName: sectionTitle })
+          const eventData = await getEventData(item, store)
+          setPixelHtml(renderPixelEventHtml('PokerTV_VideoViews', eventData))
         } else {
           store.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
@@ -55,16 +91,26 @@ const ShortsList = ({ shorts = [], title, onViewAllPress, subSeriesId, sectionTi
         }
       }
       return (
-        <PokerTvShortsThumbnail
-          key={item.id}
-          shortsData={item}
-          onPress={onOverlayPress}
-          containerStyle={styles.ShortsThumbnailContainer}
-          imageCoverStyle={styles.ShortsThumbnailImage}
-        />
+        <>
+          <PokerTvShortsThumbnail
+            key={item.id}
+            shortsData={item}
+            onPress={onOverlayPress}
+            containerStyle={styles.ShortsThumbnailContainer}
+            imageCoverStyle={styles.ShortsThumbnailImage}
+          />
+          {pixelHtml !== '' && (
+            <WebView
+              originWhitelist={['*']}
+              source={{ html: pixelHtml }}
+              style={{ height: 0, width: 0 }}
+              onLoad={() => setPixelHtml('')} // Reset HTML after loading
+            />
+          )}
+        </>
       )
     },
-    [shorts, store?.isLobbyConnected],
+    [shorts, store?.isLobbyConnected, pixelHtml],
   )
 
   return (
@@ -86,16 +132,15 @@ const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId
   const navigation = useNavigation()
   const store = useStores()
   const route = useRoute()
+  const [pixelHtml, setPixelHtml] = useState('')
 
   const keyExtractor = (item) => `poker-tv-video-item-${item?.id}`
 
-  const ListFooterComponent = useRef(() => {
-    return videos?.length >= 10 && <ViewAllCard onViewAllPress={onViewAllPress} type="videos-horizontal-list" />
-  }).current
+  const ListFooterComponent = useRef(() => videos?.length >= 10 && <ViewAllCard onViewAllPress={onViewAllPress} type="videos-horizontal-list" />).current
 
   const renderItem = useCallback(
     ({ item, index }) => {
-      const onOverlayPress = () => {
+      const onOverlayPress = async() => {
         if (store?.isLobbyConnected) {
           const params = {
             video: item,
@@ -106,7 +151,11 @@ const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId
           }
           if (route.name === 'PokerTvVideoDetails') {
             navigation?.replace('PokerTvVideoDetails', params)
-          } else navigation.navigate('PokerTvVideoDetails', params)
+          } else {
+            navigation.navigate('PokerTvVideoDetails', params)
+          }
+          const eventData = await getEventData(item, store)
+          setPixelHtml(renderPixelEventHtml('PokerTV_VideoViews', eventData))
         } else {
           store.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
@@ -115,22 +164,32 @@ const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId
         }
       }
       return (
-        <VideoComponent
-          overlay={{
-            title: item?.title,
-            thumbnail: { uri: item?.thumbnailUrl },
-            duration: item?.videoDuration,
-            showProgress: true,
-            showPlayIcon: true,
-            progress: item?.percentageCompleted || 0,
-            onOverlayPress,
-          }}
-          type={'videos-horizontal-list'}
-          plotlineTestId={`${tab}_${sectionTitle}_${index}`}
-        />
+        <>
+          <VideoComponent
+            overlay={{
+              title: item?.title,
+              thumbnail: { uri: item?.thumbnailUrl },
+              duration: item?.videoDuration,
+              showProgress: true,
+              showPlayIcon: true,
+              progress: item?.percentageCompleted || 0,
+              onOverlayPress,
+            }}
+            type={'videos-horizontal-list'}
+            plotlineTestId={`${tab}_${sectionTitle}_${index}`}
+          />
+          {pixelHtml !== '' && (
+            <WebView
+              originWhitelist={['*']}
+              source={{ html: pixelHtml }}
+              style={{ height: 0, width: 0 }}
+              onLoad={() => setPixelHtml('')} // Reset HTML after loading
+            />
+          )}
+        </>
       )
     },
-    [videos, route, store?.isLobbyConnected],
+    [videos, route, store?.isLobbyConnected, pixelHtml],
   )
 
   return (

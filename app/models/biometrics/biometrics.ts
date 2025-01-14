@@ -13,6 +13,7 @@ const biometricsVolatileInstances = () => ({
 
 const biometricsProps = {
   isUserEnrolled: types.optional(types.boolean, false),
+  shouldShowBiometricDialog: types.optional(types.boolean, false)
 }
 
 const biometricsViews = (self) => ({
@@ -41,7 +42,7 @@ const biometricsActions = (self) => ({
     showSnackbar && self.rootStore.ToasterStore.showSnackbar({ status: value ? SnackbarStatus.SUCCESS : SnackbarStatus.ERROR, error: value ? 'biometrics.activated' : 'biometrics.deactivated' })
   },
 
-  onEnableBiometrics: flow(function* () {
+  onEnableBiometrics: flow(function *() {
     const biometricsResponse: BIOMETRICS_RESPONSE = yield Biometrics.checkBiometrics()
     if (biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS) {
       self.toggleBiometrics(true, true)
@@ -56,7 +57,7 @@ const biometricsActions = (self) => ({
     }
   },
 
-  enableBiometricsOnLogin: flow(function* () {
+  enableBiometricsOnLogin: flow(function *() {
     const isBiometricsConfigEnabled  = self.rootStore.AppStaticConfigStore.biometricsConfig?.enabled
     if (isBiometricsConfigEnabled) {
       const { available } = yield Biometrics.isBiometricsAvailable()
@@ -67,8 +68,13 @@ const biometricsActions = (self) => ({
           self.onEnableBiometrics()
         }
 
+        const onLaterPress = (): void => {
+          self.showBottomDialog(false)
+          self.rootStore.ToasterStore.removeBottomSheetDialog(bottomSheetId)
+        }
+
         const footerButtons: ToasterFooterButtonsInterface[] = [
-          { text: 'Later', buttonStyle: styles.LaterBiometricStyle, textStyle: styles.LaterBiometricTextStyle },
+          { text: 'Later', buttonStyle: styles.LaterBiometricStyle, textStyle: styles.LaterBiometricTextStyle, onPress: onLaterPress },
           { text: 'Secure Now', onPress: onSecurePress }
         ]
         const data: BottomSheetDialogProps = {
@@ -84,6 +90,10 @@ const biometricsActions = (self) => ({
       }
     }
   }),
+
+  showBottomDialog: (value: boolean): void => {
+    self.shouldShowBiometricDialog = value
+  }
 })
 
 export const BiometricsModel = types

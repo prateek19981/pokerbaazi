@@ -44,17 +44,17 @@ export const RAFWithReferral = observer(() => {
     setSelectedFilter
   } = store?.ReferralStore || {}
 
-  const {  
+  const {
     referrerFAQs = [],
     referralActiveListTextualBanner = '',
-    referralInactiveListTextualBanner='',
+    referralInactiveListTextualBanner = '',
     isPrivateGameBannerVisible
   } = store?.AppStaticConfigStore?.rafConfig || {}
-    
+
   const [isLoading, setIsLoading] = useState(false)
   const isSelectedFilterActive = selectedFilter === RAF_FILTER_ID.ACTIVE
   const referralData = isSelectedFilterActive ? weeklyActiveReferralList : weeklyInactiveReferralList
-  const textualBanner = isSelectedFilterActive ? referralActiveListTextualBanner: referralInactiveListTextualBanner
+  const textualBanner = isSelectedFilterActive ? referralActiveListTextualBanner : referralInactiveListTextualBanner
   const hasNext = isSelectedFilterActive ? hasNextActive : hasNextInactive
 
   const onSelectFilter = async (filterId: RAF_FILTER_ID) => {
@@ -70,7 +70,7 @@ export const RAFWithReferral = observer(() => {
     } else {
       if (!weeklyInactiveReferralList.length) {
         await fetchWeeklyReferrals(initialInactiveReferralPayload)
-      }else {
+      } else {
         clearWeeklyInactiveList()
         await fetchWeeklyReferrals(initialInactiveReferralPayload)
       }
@@ -79,17 +79,17 @@ export const RAFWithReferral = observer(() => {
   }
 
   const HeaderComponent = <ReferralListHeader
-      totalEarnings={totalEarnings}
-      totalActiveReferrals={totalActiveReferrals}
-      isActiveReferralCountZero={referralData.filter(item=>item.isExpired === false).length === 0}
-      handleFilterSelect={onSelectFilter}
-      textualBanner={textualBanner}
-      lifetimeEarningLimitReached={lifetimeEarningLimitReached}
-    />
+    totalEarnings={totalEarnings}
+    totalActiveReferrals={totalActiveReferrals}
+    isActiveReferralCountZero={referralData.filter(item => item.isExpired === false).length === 0}
+    handleFilterSelect={onSelectFilter}
+    textualBanner={textualBanner}
+    lifetimeEarningLimitReached={lifetimeEarningLimitReached}
+  />
 
-  const fetchWeeklyReferralsData = async (payload :{
-    weekly_active: boolean;
-    page_number: number;
+  const fetchWeeklyReferralsData = async (payload: {
+    weekly_active: boolean
+    page_number: number
   } | null = null) => {
     try {
       const defaultPayload = {
@@ -99,7 +99,7 @@ export const RAFWithReferral = observer(() => {
       const currentPayload = payload || defaultPayload
       await fetchWeeklyReferrals(currentPayload)
     } catch (e) {
-      Logger.log('[RAF] : fetchWeeklyReferralsData errror with payload \n', JSON.stringify(payload) , JSON.stringify(e) )
+      Logger.log('[RAF] : fetchWeeklyReferralsData errror with payload \n', JSON.stringify(payload), JSON.stringify(e) )
     }
   }
 
@@ -115,7 +115,7 @@ export const RAFWithReferral = observer(() => {
 
   const fetchCombined = async () => {
     try {
-      setIsLoading(true)  
+      setIsLoading(true)
       await fetchWeeklyRewardSlabTarget()
       await fetchWeeklyReferrals(initialActiveReferralPayload)
       await fetchWeeklyReferrals(initialInactiveReferralPayload)
@@ -126,9 +126,12 @@ export const RAFWithReferral = observer(() => {
     }
   }
 
-  useEffect(() => {
+  useFocusEffect(React.useCallback(() => {
     fetchCombined()
-  }, [])
+    return () => {
+      clearListData()
+    }
+  }, []))
 
   useFocusEffect(
     React.useCallback(() => {
@@ -138,17 +141,11 @@ export const RAFWithReferral = observer(() => {
       }
     }, [])
   )
-  useEffect(()=>{
-    return () => {
-      // clear list data
-      clearListData()
-    }
-  },[])
 
   const renderItem = React.useCallback(({ item, index }) => {
     const isCardExpired = referralData[index]?.isExpired
     if (isCardExpired) {
-      const isPreviousCardAcitve = !referralData[index-1]?.isExpired
+      const isPreviousCardAcitve = !referralData[index - 1]?.isExpired
       const isExpiredCardHeaderVisible = isCardExpired && isPreviousCardAcitve
       const isPrivateBannerVisible = isExpiredCardHeaderVisible && isPrivateGameBannerVisible
       return (
@@ -160,21 +157,21 @@ export const RAFWithReferral = observer(() => {
         />
       )
     }
-    const showPrivateBannerForActive = !hasNext && index === referralData.length-1  && totalExpiredReferrals === 0 && isPrivateGameBannerVisible
-    const extraBottomPadding = totalExpiredReferrals === 0 && index === referralData.length-1 && !isPrivateGameBannerVisible 
-    return <ActiveReferralCard 
-    activeReferralItem={item}
-    index={index}
-    isPrivateBannerVisible={showPrivateBannerForActive}
-    extraBottomPadding={extraBottomPadding}
+    const showPrivateBannerForActive = !hasNext && index === referralData.length - 1  && totalExpiredReferrals === 0 && isPrivateGameBannerVisible
+    const extraBottomPadding = totalExpiredReferrals === 0 && index === referralData.length - 1 && !isPrivateGameBannerVisible
+    return <ActiveReferralCard
+      activeReferralItem={item}
+      index={index}
+      isPrivateBannerVisible={showPrivateBannerForActive}
+      extraBottomPadding={extraBottomPadding}
     />
   }, [referralData, isPrivateGameBannerVisible, totalExpiredReferrals, hasNext ])
 
-  if(isLoading) {
-    return(
-    <CustomView style={styles.Container}>
-      <LoadProgress/>
-    </CustomView>
+  if (isLoading) {
+    return (
+      <CustomView style={styles.Container}>
+        <LoadProgress/>
+      </CustomView>
     )
   }
   return (
@@ -189,12 +186,12 @@ export const RAFWithReferral = observer(() => {
         onEndReachedThreshold={0.5}
         onEndReached={onEndReached}
         ListFooterComponent={
-          !hasNext 
-          ? <CustomView testID={RAF_PLOTLINE_TEST_ID.FAQ_CONTAINER_MY_REFERRAL} style={styles.FAQContainer}>
-            <CustomFastText testID={RAF_PLOTLINE_TEST_ID.FAQ_MY_REFERRAL} style={styles.FAQTitle}>{'FAQs'}</CustomFastText>
-            <RAFScreenFaq faqConfig={referrerFAQs} faqEventName={TRACK_EVENTS.RAF_FAQ_CLICKED} screenName={RAF_TAB_NAMES.NO_REFERRALS} />
-          </CustomView>
-          :<></>
+          !hasNext
+            ? <CustomView testID={RAF_PLOTLINE_TEST_ID.FAQ_CONTAINER_MY_REFERRAL} style={styles.FAQContainer}>
+              <CustomFastText testID={RAF_PLOTLINE_TEST_ID.FAQ_MY_REFERRAL} style={styles.FAQTitle}>{'FAQs'}</CustomFastText>
+              <RAFScreenFaq faqConfig={referrerFAQs} faqEventName={TRACK_EVENTS.RAF_FAQ_CLICKED} screenName={RAF_TAB_NAMES.NO_REFERRALS} />
+            </CustomView>
+            : <></>
         }
       />
     </CustomView>

@@ -114,7 +114,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
         if (isLoginSuccess) {
           await store.AuthStore.saveCredentials(creds.userKey, creds.pass)
           addLoginEvent(SignInMethods.SignInCredentials)
-          store.BiometricsStore.enableBiometricsOnLogin()
+          store.BiometricsStore.showBottomDialog(true)
         } else {
           setLoading(false)
         }

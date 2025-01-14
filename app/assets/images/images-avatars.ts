@@ -113,6 +113,7 @@ export const getAvatarImage = (key: AvatarImageType) => {
 
 export const getAvatarIcon = (avatarId = 1): AvatarImageType => {
 
+  avatarId = Number(avatarId % 29)
   const userAvatarConfig = StoreRef.store?.AppStaticConfigStore?.userAvatarConfig
   if (userAvatarConfig?.disabledAvatars) {
     const id = userAvatarConfig.disabledAvatars.find((id: number) => avatarId === Number(id))
@@ -121,10 +122,6 @@ export const getAvatarIcon = (avatarId = 1): AvatarImageType => {
 
   if (isValidAvatarImageType(`tutorial_image_avatar_${avatarId}`)) {
     return `tutorial_image_avatar_${avatarId}` as AvatarImageType
-  }
-
-  if (avatarId < 1001 || avatarId > 1010) {
-    avatarId = Number(avatarId % 29)
   }
 
   if (isValidAvatarImageType(`image_avatar_${avatarId}`)) {

@@ -7,7 +7,7 @@ export const shuffledConfig = {
   shuffledStartDate: '2024-12-16',
   forceFetchDate: '2024-12-14',
   forceFetchShuffledAvatarDate: '2024-12-14',
-  badgeExpiryDate: '2024-12-30',
+  badgeExpiryDate: '2025-01-31',
   avatarBadgeMapping: {
     1001: 'THE PACK LEADER',
     1002: 'THE CHIP MAGNET',

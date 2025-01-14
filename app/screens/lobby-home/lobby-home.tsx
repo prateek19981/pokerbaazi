@@ -159,6 +159,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   useLinking()
 
   useEffect(() => {
+    if (store.BiometricsStore.shouldShowBiometricDialog) {
+      store.BiometricsStore.enableBiometricsOnLogin()
+    }
+  }, [store.AppStateStore.appSessionCount, store.BiometricsStore.shouldShowBiometricDialog, store.BiometricsStore])
+
+  useEffect(() => {
     (async (): Promise<void> => {
       if (isBiometricVerified) {
         playHomeMusic()
@@ -187,15 +193,22 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
         // Init plotline
         initPlotline(navigation, store)
-        store.TournamentWinnersStore.shouldShowWinnerModal()
-        store.TournamentWinnersStore.shouldShowGoatWinnerModal()
-        store.TournamentWinnersStore.shouldShowWPTWinnerModal()
       }
     })()
   }, [isBiometricVerified])
 
   useEffect(() => {
     if (isBiometricVerified) {
+      if (store.AppStaticConfigStore?.wptTournamentWinnersConfig?.enabled && Boolean(store.AppStateStore.fsUserData)){
+        store.TournamentWinnersStore.shouldShowWinnerModal()
+        store.TournamentWinnersStore.shouldShowGoatWinnerModal()
+        store.TournamentWinnersStore.shouldShowWPTWinnerModal()
+      }
+    }
+  }, [isBiometricVerified, Boolean(store.AppStateStore.fsUserData)])
+
+  useEffect(() => {
+    if (isBiometricVerified && store.AppStateStore.fsUserData) {
       if (store.AppStaticConfigStore?.shuffledConfig?.enabled) {
         store.PokerShuffledStore.shouldShowShuffledIngressModal()
         store.PokerShuffledStore.shouldShowAddedAvatarsModal()
@@ -205,7 +218,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     if (!isTournamentsDataAvailable && store.AppStateStore.fsUserData) {
       store.TrophyCabinetStore.setLastAddedSession()
     }
-  }, [isBiometricVerified, isShuffledDataAvailable, isShuffledVisible, store.AuthStore?.avatarId, store.AppStateStore?.fsUserData])
+  }, [isBiometricVerified, isShuffledDataAvailable, isShuffledVisible, store.AuthStore?.avatarId, Boolean(store.AppStateStore.fsUserData)])
 
   useEffect(() => {
     if ((store.AppStateStore.tourneyGraphQLEnabled || store.AppStateStore.freerollGraphQLEnabled) && store.AuthStore.userNickname) {

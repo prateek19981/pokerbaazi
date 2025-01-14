@@ -156,6 +156,7 @@ const pokerShuffledActions = (self) => ({
 
   shouldShowShuffledIngressModal: () => {
 
+    self.ingressSeenCount = self.rootStore.AppStateStore.fsUserData.shuffledIngressSeenCount ?? 0
     const { homeScreenFocused } = self.rootStore.AppStateStore
     const shuffledConfig = self.rootStore.AppStaticConfigStore?.shuffledConfig
     const currentDateStr = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) // Current date-time
@@ -193,11 +194,12 @@ const pokerShuffledActions = (self) => ({
         isSixHoursPassedAfterIngressModalLastShown &&
         isIngressSeenOnceButShuffledNotSeen &&
         isCurrentDateBeforeBadgesExpiryDate &&
-        !(StoreRef.store.AppStateStore.wptWinnerModalSeenCount < StoreRef.store.AppStaticConfigStore.wptTournamentWinnersConfig.wptWinnerModalVisibilityConfig.maxShowCount)
+        !(self.rootStore.AppStateStore.fsUserData?.wptWinnerModalSeenCount < self.rootStore.AppStaticConfigStore.wptTournamentWinnersConfig.wptWinnerModalVisibilityConfig.maxShowCount)
 
     if (isShuffledIngressVisible) {
       self.toggleIngressModalVisible(true)
       self.ingressSeenCount = self.ingressSeenCount + 1
+      self.rootStore.AppStateStore.updateUserFireStoreData({ shuffledIngressSeenCount: self.ingressSeenCount })
       self.ingressSeenDateTime = currentDateStr
 
     } else {
@@ -206,6 +208,7 @@ const pokerShuffledActions = (self) => ({
   },
 
   shouldShowAddedAvatarsModal: () => {
+    self.shuffledBadgeSeenCount = self.rootStore.AppStateStore.fsUserData.shuffledBadgeSeenCount ?? 0
     const shuffledConfig = self.rootStore.AppStaticConfigStore?.shuffledConfig
     const { homeScreenFocused } = self.rootStore.AppStateStore
 
@@ -249,6 +252,7 @@ const pokerShuffledActions = (self) => ({
     if (isShuffledBadgeAvatarModalVisible) {
       self.toggleAvatarBadgeChangeSheetVisibility(true)
       self.shuffledBadgeSeenCount = self.shuffledBadgeSeenCount + 1
+      self.rootStore.AppStateStore.updateUserFireStoreData({ shuffledBadgeSeenCount: self.shuffledBadgeSeenCount })
       self.shuffledBadgeSeenDateTime = currentDateStr
     } else {
       self.toggleAvatarBadgeChangeSheetVisibility(false)
@@ -266,9 +270,11 @@ const pokerShuffledActions = (self) => ({
   switchToShuffledAvatarTooltipShown: (): void => {
     self.switchToShuffledAvatarTooltipSeenTime = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
     self.switchToShuffledAvatarTooltipSeenCount = self.switchToShuffledAvatarTooltipSeenCount + 1
+    self.rootStore.AppStateStore.updateUserFireStoreData({ switchToShuffledAvatarTooltipSeenCount: self.switchToShuffledAvatarTooltipSeenCount })
   },
 
   shouldShowSwitchToShuffledAvatarTooltip: (): boolean => {
+    self.switchToShuffledAvatarTooltipSeenCount =  self.rootStore.AppStateStore.fsUserData.switchToShuffledAvatarTooltipSeenCount ?? 0
     const shuffledConfig = self.rootStore.AppStaticConfigStore?.shuffledConfig
     if (
       shuffledConfig?.enabled &&
@@ -302,6 +308,7 @@ const pokerShuffledActions = (self) => ({
   },
 
   shouldShowShuffledBadgeExpiredModal: () => {
+    self.shuffledExpiryBadgeCount = self.rootStore.AppStateStore.fsUserData.shuffledExpiryBadgeCount ?? 0
     const { homeScreenFocused } = self.rootStore.AppStateStore
     const shuffledConfig = self.rootStore.AppStaticConfigStore?.shuffledConfig
     const avatarId = self.rootStore.AuthStore?.avatarId
@@ -330,6 +337,7 @@ const pokerShuffledActions = (self) => ({
     if (isShuffledBadgeExpiredModalVisible) {
       self.toggleAvatarBadgeExpirySheetVisbility(true)
       self.shuffledExpiryBadgeCount = self.shuffledExpiryBadgeCount + 1
+      self.rootStore.AppStateStore.updateUserFireStoreData({ shuffledExpiryBadgeCount: self.shuffledExpiryBadgeCount })
     } else {
       self.toggleAvatarBadgeExpirySheetVisbility(false)
     }

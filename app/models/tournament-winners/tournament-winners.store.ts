@@ -111,14 +111,16 @@ const tournamentWinnersActions = (self: any) => ({
      * 1. The current date should be less than what is defined in the config
      * 2. The current modal seen count should be less than what is defined in the config
      */
+    const fsUserData = StoreRef.store.AppStateStore.fsUserData
+    const seenCount = fsUserData?.wptWinnerModalSeenCount ?? 0
 
     // Check 1 and 2:
     const { maxShowCount, maxShowDate } = StoreRef.store.AppStaticConfigStore.wptTournamentWinnersConfig.wptWinnerModalVisibilityConfig
     if (
-      StoreRef.store.AppStateStore.wptWinnerModalSeenCount < maxShowCount &&
+      seenCount < maxShowCount &&
       StoreRef.store.AppStateStore.wptWinnerModalSeenDate <= maxShowDate
     ) {
-      StoreRef.store.AppStateStore.setWPTWinnerModalSeenCount(StoreRef.store.AppStateStore.wptWinnerModalSeenCount + 1)
+      StoreRef.store.AppStateStore.updateUserFireStoreData({ wptWinnerModalSeenCount: seenCount + 1 })
       StoreRef.store.AppStateStore.setWPTWinnerModalSeenDate(formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD))
       self.showWPTTournamentWinnersModal = true
       return
@@ -135,5 +137,5 @@ export const TournamentWinnersModel = types
   .volatile(() => ({
     showTournamentWinnersModal: false,
     showGoatTournamentWinnersModal: false,
-    showWPTTournamentWinnersModal: true
+    showWPTTournamentWinnersModal: false
   }))

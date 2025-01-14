@@ -111,6 +111,7 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore): JSX.Element =
     case 'PokerTV': {
       return (
         <LobbyTabs.Screen
+          navigationKey={tabItem.name}
           key={tabItem.name}
           name="PokerTV"
           getComponent={() => getScreen('PokerTvHome')}
@@ -123,6 +124,7 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore): JSX.Element =
     case 'LearnPoker': {
       return (
         <LobbyTabs.Screen
+          navigationKey={tabItem.name}
           key={tabItem.name}
           name="PokerTV"
           getComponent={() => getScreen('PokerTvHome')}

@@ -171,7 +171,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<GuestLoginMobileNum
         store.AppStateStore.setAppSessionCount(0)
         addRegisterEvent(SignInMethods.SignInTrueCaller)
       }
-      store.BiometricsStore.enableBiometricsOnLogin()
+      store.BiometricsStore.showBottomDialog(true)
     }
     setTrueCallerLoading(false)
   }
