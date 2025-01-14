@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   UpdateNudgeContainer: {
-    bottom: 0,
+    bottom: 0
   } as ViewStyle,
 
   MissionNudgeContainer: {
@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
 
   CarousalContainer: {
     position: 'absolute',
-    bottom: Device.isIOS ? Device.insetBottom + 45 : 58,
+    bottom: Device.isIOS ? Device.insetBottom + 45 : 58
   } as ViewStyle,
 
   ViewButtonContainer: {
@@ -51,5 +51,5 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     lineHeight: 15,
     marginRight: 2
-  } as TextStyle,
+  } as TextStyle
 })

@@ -8,7 +8,7 @@ import { translate } from '@translate'
 import { styles } from './biometrics.styles'
 
 const biometricsVolatileInstances = () => ({
-  isUserBiometricAuthenticated: false,
+  isUserBiometricAuthenticated: false
 })
 
 const biometricsProps = {
@@ -31,7 +31,7 @@ const biometricsViews = (self) => ({
   },
   get shouldCheckBiometrics() {
     return !self.isUserBiometricAuthenticated && self.hasUserEnrolledForBiometrics
-  },
+  }
 })
 
 const biometricsActions = (self) => ({

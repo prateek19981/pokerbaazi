@@ -7,7 +7,7 @@ import {
   POKER_TV_SERIES_LISTING_TABS,
   POKER_TV_SERIES_NAVIGATION_TYPE,
   SNACKBAR_STATUS,
-  TITLE_TYPE,
+  TITLE_TYPE
 } from '@constants'
 import { PokerTvSectionHeader } from '../poker-tv-section-header/poker-tv-section-header'
 import { FlatList } from 'react-native'
@@ -86,7 +86,7 @@ const ShortsList = ({ shorts = [], title, onViewAllPress, subSeriesId, sectionTi
         } else {
           store.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
-            error: `pokerTv.errorNetworkPlayingVideoRedirect`,
+            error: 'pokerTv.errorNetworkPlayingVideoRedirect'
           })
         }
       }
@@ -103,6 +103,7 @@ const ShortsList = ({ shorts = [], title, onViewAllPress, subSeriesId, sectionTi
             <WebView
               originWhitelist={['*']}
               source={{ html: pixelHtml }}
+              // eslint-disable-next-line react-native/no-inline-styles
               style={{ height: 0, width: 0 }}
               onLoad={() => setPixelHtml('')} // Reset HTML after loading
             />
@@ -110,7 +111,7 @@ const ShortsList = ({ shorts = [], title, onViewAllPress, subSeriesId, sectionTi
         </>
       )
     },
-    [shorts, store?.isLobbyConnected, pixelHtml],
+    [shorts, store?.isLobbyConnected, pixelHtml]
   )
 
   return (
@@ -159,7 +160,7 @@ const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId
         } else {
           store.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
-            error: `pokerTv.errorNetworkPlayingVideoRedirect`,
+            error: 'pokerTv.errorNetworkPlayingVideoRedirect'
           })
         }
       }
@@ -173,7 +174,7 @@ const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId
               showProgress: true,
               showPlayIcon: true,
               progress: item?.percentageCompleted || 0,
-              onOverlayPress,
+              onOverlayPress
             }}
             type={'videos-horizontal-list'}
             plotlineTestId={`${tab}_${sectionTitle}_${index}`}
@@ -182,6 +183,7 @@ const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId
             <WebView
               originWhitelist={['*']}
               source={{ html: pixelHtml }}
+              // eslint-disable-next-line react-native/no-inline-styles
               style={{ height: 0, width: 0 }}
               onLoad={() => setPixelHtml('')} // Reset HTML after loading
             />
@@ -189,7 +191,7 @@ const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId
         </>
       )
     },
-    [videos, route, store?.isLobbyConnected, pixelHtml],
+    [videos, route, store?.isLobbyConnected, pixelHtml]
   )
 
   return (
@@ -226,7 +228,7 @@ const GenericList = (props: GenericListProps) => {
   const navigateToShortsListing = () => {
     trackEventCleverTap(TRACK_EVENTS.VIEW_ALL, store.AuthStore, {
       series_name: sectionTitle,
-      subseries_name: item.title,
+      subseries_name: item.title
     })
     navigation.navigate('PokerTvShortsList', { navigationType: POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES, subSeriesId: item?.id })
   }
@@ -234,7 +236,7 @@ const GenericList = (props: GenericListProps) => {
   const navigateToVideoListing = () => {
     trackEventCleverTap(TRACK_EVENTS.VIEW_ALL, store.AuthStore, {
       series_name: sectionTitle,
-      subseries_name: item.title,
+      subseries_name: item.title
     })
     navigation.navigate('PokerTvVideosList', { navigationType: POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES, subSeriesId: item?.id, isNps: isFromNps })
   }
@@ -266,25 +268,27 @@ const GenericList = (props: GenericListProps) => {
           navigateTo={handleNavigation}
         />
       )}
-      {listType === POKER_TV_SERIES_CONTENT_TYPE.VIDEOS ? (
-        <VideosList
-          tab={tab}
-          videos={item?.videos}
-          sectionId={sectionId}
-          subSeriesId={item.id}
-          sectionTitle={sectionTitle}
-          onViewAllPress={handleNavigation}
-          isFromNps={isFromNps}
-        />
-      ) : (
-        <ShortsList
-          shorts={item?.shorts}
-          subSeriesId={item.id}
-          title={title}
-          sectionTitle={sectionTitle}
-          onViewAllPress={handleNavigation}
-        />
-      )}
+      {listType === POKER_TV_SERIES_CONTENT_TYPE.VIDEOS
+        ? (
+          <VideosList
+            tab={tab}
+            videos={item?.videos}
+            sectionId={sectionId}
+            subSeriesId={item.id}
+            sectionTitle={sectionTitle}
+            onViewAllPress={handleNavigation}
+            isFromNps={isFromNps}
+          />
+        )
+        : (
+          <ShortsList
+            shorts={item?.shorts}
+            subSeriesId={item.id}
+            title={title}
+            sectionTitle={sectionTitle}
+            onViewAllPress={handleNavigation}
+          />
+        )}
       {showListHeader && <CustomView style={styles.Gap} />}
     </>
   )

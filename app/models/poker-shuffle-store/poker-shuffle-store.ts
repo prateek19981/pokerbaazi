@@ -237,7 +237,7 @@ const pokerShuffledActions = (self) => ({
       isShuffledBadgeModalShownLessThanTwice,
       isSixHoursPassedAfterShuffledBadgeModalSeen,
       isOnceToggledShuffledAvatar,
-      isCurrentDateBeforeBadgesExpiryDate,
+      isCurrentDateBeforeBadgesExpiryDate
     })}`)
 
     const isShuffledBadgeAvatarModalVisible = homeScreenFocused

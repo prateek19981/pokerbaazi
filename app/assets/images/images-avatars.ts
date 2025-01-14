@@ -45,7 +45,7 @@ export const AllAvatarImages = [
   'tutorial_image_avatar_102',
   'tutorial_image_avatar_103',
   'tutorial_image_avatar_104',
-  'tutorial_image_avatar_105',
+  'tutorial_image_avatar_105'
 ] as const
 export type AvatarImageType = typeof AllAvatarImages[number]
 export const isValidAvatarImageType = (x: any): x is AvatarImageType => AllAvatarImages.includes(x)
