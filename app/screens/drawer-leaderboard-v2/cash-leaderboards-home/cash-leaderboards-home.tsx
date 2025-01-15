@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomScrollView, CustomText, ScreenHeader, TwoLineHeader } from '@components'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { GAME_TILES, LeaderboardGameType, leaderboardGameTypes } from '@constants'
 import { useStores } from '@models'
 
@@ -75,13 +75,13 @@ export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer
         <CustomScrollView contentContainerStyle={styles.Container}>
           <TwoLineHeader title="Cash Game" subtitle="Leaderboards" containerStyle={styles.headerContainer} />
           <LeaderboardCarousel isLoading={loading} />
-          {leaderboardGameTypes?.map(({ id, title, subtitle, img, primaryColor, secondaryColor }) => (
+          {leaderboardGameTypes?.map(({ id, title, subtitle, imgKeyName, primaryColor, secondaryColor }) => (
             <GameTile
               key={id}
               id={id}
               title={title}
               subtitle={subtitle}
-              image={img}
+              image={images[imgKeyName]}
               winnings={totalEarnings}
               primaryColor={primaryColor}
               secondaryColor={secondaryColor}
