@@ -1,10 +1,12 @@
 import { flow, types } from 'mobx-state-tree'
+
 import { LOBBY_TYPE, TOURNEY_LIST_STATUS, TOURNEY_VARIANT } from '@constants'
+import { Api } from '@services'
+import { settleAllPromises } from '@utils'
+
 import { defaultFilterValues, HomeTourneyFilterModel } from './home-tourney-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
-import { Api } from '@services'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
-import { settleAllPromises } from '@utils'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 /**

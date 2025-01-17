@@ -41,6 +41,17 @@ export enum TOURNEY_LISTING_STATUS {
   REGISTERED = 'REGISTERED',
 }
 
+export const REGISTERED_TOURNEY_LISTING_STATUS_ORDER = {
+  SEATING: 0,
+  LATE_REG: 1,
+  STARTED: 2,
+  REGISTERED: 3,
+  FINISHED: 4,
+  CANCELLED: 5,
+  REGISTERING: 6,
+  ANNOUNCED: 7
+}
+
 export const TOURNEY_STATUS = {
   'Register': 1,
   'Un-Register': 2,

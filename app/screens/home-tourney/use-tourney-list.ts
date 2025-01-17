@@ -1,10 +1,10 @@
-import { useStores } from '@models'
-import { Queries, useQuery } from '@services'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { useEffect, useRef } from 'react'
-
-import { TourneyTab } from './constants'
-
 import { ApolloQueryResult } from '@apollo/client'
+
+import { StoreRef, useStores } from '@models'
+import { REGISTERED_TOURNEY_LISTING_STATUS_ORDER } from '@constants'
+import { Queries, useQuery } from '@services'
 
 const tourneyStatuses = ['ANNOUNCED', 'STARTING_NEXT', 'STARTING_LATER', 'STARTED', 'LATE_REG', 'FINISHED']
 
@@ -19,20 +19,52 @@ interface TournamentListData {
 }
 
 interface UseTourneyListGraphQLType {
-  data: TournamentListData | undefined
+  data?: TournamentListData
+  error?: Error
   fetchTourneys: () => Promise<ApolloQueryResult<TournamentListData>>
+}
+
+export enum LobbyType {
+  TOURNAMENT= 'TOURNAMENT',
+  FREE_ROLL= 'FREE_ROLL',
+  TOURNAMENT_REGISTERED = 'TOURNAMENT_REGISTERED',
+  FREE_ROLL_REGISTERED='FREE_ROLL_REGISTERED'
 }
 
 const QUERY_MAP = {
   TOURNAMENT: Queries.GET_TOURNEY_LIST,
-  TOURNAMENT_REGISTERED: Queries.GET_TOURNEY_LIST,
+  TOURNAMENT_REGISTERED: Queries.GET_REGISTERED_TOURNEY_LIST,
   FREE_ROLL: Queries.GET_FREEROLL_LIST,
-  FREE_ROLL_REGISTERED: Queries.GET_FREEROLL_LIST
+  FREE_ROLL_REGISTERED: Queries.GET_REGISTERED_FREEROLL_LIST
 }
 
-type LobbyType = keyof typeof QUERY_MAP
+export enum TourneyTab {
+  ALL_NO_FILTER = 'ALL_NO_FILTER',
+  ALL = 'ALL',
+  SATELLITES = 'SATELLITES',
+  SPECIAL1 = 'SPECIAL1',
+  SPECIAL2 = 'SPECIAL2',
+}
 
-export const useTourneyListGraphQL = (lobbyType: LobbyType): UseTourneyListGraphQLType => {
+export const getIsTourneyGraphQLEnabled = (lobbyType: LobbyType): boolean => {
+  if ([LobbyType.TOURNAMENT, LobbyType.TOURNAMENT_REGISTERED].includes(lobbyType)) {
+    return !!StoreRef.store?.AppStateStore.tourneyGraphQLEnabled
+  } else if ([LobbyType.FREE_ROLL, LobbyType.FREE_ROLL_REGISTERED].includes(lobbyType)) {
+    return !!StoreRef.store?.AppStateStore.freerollGraphQLEnabled
+  }
+  return false
+}
+
+export const getIsNGETourneyEnabled = (lobbyType: LobbyType): boolean => {
+  if ([LobbyType.TOURNAMENT, LobbyType.TOURNAMENT_REGISTERED].includes(lobbyType)) {
+    return !!StoreRef.store?.AppStateStore.ngeTourneyEnabled
+  } else if ([LobbyType.FREE_ROLL, LobbyType.FREE_ROLL_REGISTERED].includes(lobbyType)) {
+    return !!StoreRef.store?.AppStateStore.ngeFreerollEnabled
+  }
+  return false
+}
+
+export const useTourneyListGraphQL = (lobbyType: LobbyType, onError: FunctionType): UseTourneyListGraphQLType => {
   const store = useStores()
 
   const { data, error, refetch } = useQuery(QUERY_MAP[lobbyType], {
@@ -48,7 +80,7 @@ export const useTourneyListGraphQL = (lobbyType: LobbyType): UseTourneyListGraph
     const registeredTourneys: TourneyType[] = []
 
     if (data?.listTournaments?.tournamentList) {
-      if (!store.AppStateStore.graphQLNGEListingEnabled) {
+      if (!getIsNGETourneyEnabled(lobbyType)) {
         tourneyStatuses.forEach((tourneyStatus) => {
           data.listTournaments.tournamentList[tourneyStatus]?.forEach((tourney: TourneyType) => {
             if (!tourney.isNGE) {
@@ -74,14 +106,32 @@ export const useTourneyListGraphQL = (lobbyType: LobbyType): UseTourneyListGraph
         tourney.satelliteCount =
           allTourneys?.filter((findTourney: TourneyType) => findTourney.parentTournamentId === tourney.tourneyId).length || 0
       })
-      store.HomeTourneysListStore.setRegisteredTourneyList(registeredTourneys)
-      store.HomeTourneysListStore.setList(allTourneys)
+      if (registeredTourneys.length) {
+        registeredTourneys.sort((regTourney1, regTourney2) => {
+          if (REGISTERED_TOURNEY_LISTING_STATUS_ORDER[regTourney1.status] < REGISTERED_TOURNEY_LISTING_STATUS_ORDER[regTourney2.status]) {
+            return -1
+          } else if (REGISTERED_TOURNEY_LISTING_STATUS_ORDER[regTourney1.status] === REGISTERED_TOURNEY_LISTING_STATUS_ORDER[regTourney2.status]) {
+            return regTourney2.startTime - regTourney1.startTime
+          }
+          return 1
+        })
+      }
+      if (allTourneys.length) {
+        store.HomeTourneysListStore.setRegisteredTourneyList(registeredTourneys)
+        store.HomeTourneysListStore.setList(allTourneys)
+      } else {
+        onError()
+        Logger.error('UseTourneyList::useTourneyListGraphQL - Error: Empty list', '')
+      }
     }
-  }, [data, store.AppStateStore.graphQLNGEListingEnabled])
+  }, [data, store.AppStateStore.ngeTourneyEnabled, store.AppStateStore.ngeFreerollEnabled])
 
   useEffect(() => {
     if (error) {
-      store.HomeTourneysListStore.setFailed(true)
+      // Not showing error for GraphQL instead using OGE as fallback
+      // store.HomeTourneysListStore.setFailed(true)
+      onError?.()
+      Logger.error('UseTourneyList::useTourneyListGraphQL - Error: ', error)
     } else {
       store.HomeTourneysListStore.setFailed(false)
     }
@@ -94,10 +144,10 @@ export const useTourneyListGraphQL = (lobbyType: LobbyType): UseTourneyListGraph
   return { data, fetchTourneys }
 }
 
-export const useRegisteredTourneyGraphQL = (lobbyType: LobbyType): UseTourneyListGraphQLType => {
+export const useRegisteredTourneyGraphQL = (lobbyType: LobbyType, onError: FunctionType): UseTourneyListGraphQLType => {
   const store = useStores()
 
-  const { data, refetch } = useQuery(QUERY_MAP[lobbyType], {
+  const { data, error, refetch } = useQuery(QUERY_MAP[lobbyType], {
     variables: { Tab: TourneyTab.ALL_NO_FILTER },
     errorPolicy: 'ignore',
     fetchPolicy: 'no-cache'
@@ -108,7 +158,7 @@ export const useRegisteredTourneyGraphQL = (lobbyType: LobbyType): UseTourneyLis
   useEffect(() => {
     const registeredTourneys: TourneyType[] = []
     if (data?.listTournaments?.tournamentList?.REGISTERED) {
-      if (!store.AppStateStore.graphQLNGEListingEnabled) {
+      if (!getIsNGETourneyEnabled(lobbyType)) {
         data.listTournaments.tournamentList.REGISTERED.forEach((tourney: TourneyType) => {
           if (!tourney.isNGE) registeredTourneys.push(tourney)
         })
@@ -117,7 +167,14 @@ export const useRegisteredTourneyGraphQL = (lobbyType: LobbyType): UseTourneyLis
       }
       store.HomeTourneysListStore.setRegisteredTourneyList(registeredTourneys)
     }
-  }, [data, store.AppStateStore.graphQLNGEListingEnabled])
+  }, [data, store.AppStateStore.ngeTourneyEnabled, store.AppStateStore.ngeFreerollEnabled])
+
+  useEffect(() => {
+    if (error) {
+      onError?.()
+      Logger.error('UseTourneyList::useRegisteredTourneyGraphQL - Error: ', error)
+    }
+  }, [error])
 
   return { data, fetchTourneys }
 }

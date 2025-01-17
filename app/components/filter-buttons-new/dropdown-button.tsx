@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { JSX, useCallback, useEffect, useState } from 'react'
 import { ImageStyle, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { cloneDeep } from 'lodash'
@@ -10,18 +10,16 @@ import { useStores } from '@models'
 
 import { buyInFilterValues } from '../../screens/home-tourney-filter-modal/home-tourney-filter-modal.presets'
 import { makeStyles } from './filter-buttons-new.styles'
-import { BuyIn } from '../../screens/home-tourney-v2/constants'
 
 interface FilterData {
   key: string
   title: string
-  label: BuyIn
 }
 interface AnimatedDropdownButtonProps {
   displayTitle?: string
   dropDownData: FilterData[]
   index: number
-  icon?: string
+  icon?: CustomImageSourceType
   iconStyle?: ImageStyle
   isSng?: boolean
   filterDetails: any
@@ -55,7 +53,7 @@ export const DropdownButton = observer((props: AnimatedDropdownButtonProps) => {
     setIsSelected(buyInLow || buyInMid || buyInHigh)
   }, [buyInLow, buyInMid, buyInHigh])
 
-  const onPressApplyFilter = useCallback((value: boolean, key: string, label: BuyIn) => {
+  const onPressApplyFilter = useCallback((value: boolean, key: string) => {
     trackCustomEventFirebase(TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED, store.AuthStore, {
       filterName: 'buyIn',
       filterValue: key
@@ -63,13 +61,13 @@ export const DropdownButton = observer((props: AnimatedDropdownButtonProps) => {
     filterDetails.applyFilter({ [key]: value })
   }, [])
 
-  const renderPopover = () => (
+  const renderPopover = (): JSX.Element => (
     <View style={styles.DropDownContentContainer}>
-      {dropDownData.map(({ key, title, label }, index) => {
-        const isSelected = form[key]
+      {dropDownData.map(({ key, title }, itemIndex: number) => {
+        const itemSelected: boolean = form[key]
         return (
-          <CustomTouchableOpacity key={`key-${index}`} style={styles.DropDownItem} onPress={() => onPressApplyFilter(!isSelected, key, label)}>
-            <Icon name={isSelected ? 'checkbox-checked' : 'checkbox-unchecked'} size={20} color={colors.palette.white} />
+          <CustomTouchableOpacity key={`key-${itemIndex}`} style={styles.DropDownItem} onPress={() => onPressApplyFilter(!itemSelected, key)}>
+            <Icon name={itemSelected ? 'checkbox-checked' : 'checkbox-unchecked'} size={20} color={colors.palette.white} />
             <CustomText style={styles.SelectionTitle}>{title}</CustomText>
           </CustomTouchableOpacity>
         ) })}

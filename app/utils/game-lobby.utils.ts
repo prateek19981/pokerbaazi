@@ -1,15 +1,15 @@
-import { Alert, InteractionManager } from 'react-native'
-import { CommonActions, StackActions } from '@react-navigation/native'
 import { Device } from '@baazi-games/rn-utils-device'
 
 import { COIN_TYPE, FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, GAME_TYPE, GameVariants, LOBBY_ID, OFPGameVariants } from '@constants'
-import { translate } from '@translate'
 import { StoreRef } from '@models'
+import { CommonActions, StackActions } from '@react-navigation/native'
+import { translate } from '@translate'
+import { Alert, InteractionManager } from 'react-native'
+import { OpenTableType } from '../types/table'
+import { RootNavigation } from './navigation'
+import { RequestTrace, TRACE_TYPE } from './request-trace'
 
 import { PLOTLINE_EVENTS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent } from './track-events'
-import { RequestTrace, TRACE_TYPE } from './request-trace'
-import { RootNavigation } from './navigation'
-import { OpenTableType } from '../types/table'
 
 export const GameLobbyUtils = {
 
@@ -39,7 +39,7 @@ export const GameLobbyUtils = {
     Alert.alert(translate('commonMessages.maximumTableOpened'), translate('commonMessages.3TablesAllowed'), [
       {
         text: translate('commonMessages.gotoMyTables'),
-        onPress: (): void => { GameLobbyUtils.navigateToTableNavigator() }
+        onPress: (): void => GameLobbyUtils.navigateToTableNavigator()
       },
       { text: translate('commonMessages.continue'), onPress: (): null => null }
     ])
@@ -51,7 +51,7 @@ export const GameLobbyUtils = {
     }
 
     if (StoreRef?.store?.AppStateStore?.shouldShowRGModal() && item.coinTypeId !== COIN_TYPE.PRACTICE) {
-      const {smallBlind, bigBlind, gameId} = item
+      const { smallBlind, bigBlind, gameId } = item
       StoreRef?.store?.AppStateStore?.showRGModal(false, undefined, smallBlind, bigBlind, gameId)
       return
     }
@@ -170,14 +170,15 @@ export const GameLobbyUtils = {
       }
       GameLobbyUtils.navigateToTableNavigator(openTableIds, true)
     } else {
-      Alert.alert(
-        translate('commonMessages.maximumTableOpened'),
-        translate('commonMessages.3TablesAllowed'),
-        [
-          { text: translate('commonMessages.gotoMyTables'), onPress: (): void => { GameLobbyUtils.navigateToTableNavigator() } },
-          { text: translate('commonMessages.continue'), onPress: (): null => null }
-        ]
-      )
+      Alert.alert(translate('commonMessages.maximumTableOpened'), translate('commonMessages.3TablesAllowed'), [
+        {
+          text: translate('commonMessages.gotoMyTables'),
+          onPress: (): void => {
+            GameLobbyUtils.navigateToTableNavigator()
+          }
+        },
+        { text: translate('commonMessages.continue'), onPress: (): null => null }
+      ])
     }
   },
 
@@ -210,21 +211,19 @@ export const GameLobbyUtils = {
         numberOfSeats: item.maxPlayers
       })
       if (item) {
-        trackCustomEventFirebase(TRACK_EVENTS.OFC_TABLE_SELECTED, StoreRef.store?.AuthStore,
-          {
-            buyIn: item.minBuyIn,
-            pointValue: item.pointValue,
-            currentPlayersCount: item.playersCount,
-            maxPlayersCount: item.maxPlayers,
-            fantasyGroupId: item.fantasyGroupId,
-            gameType: OFPGameVariants[item.gameType] || OFPGameVariants[1],
-            gameName: item.tournamentName,
-            coinType: item.coinType,
-            coinTypeId: item.coinType,
-            screenName: StoreRef.store?.NavigationState.currentRouteName || '',
-            listType: GAME_LIST_TYPE.OPEN_FACE
-          }
-        )
+        trackCustomEventFirebase(TRACK_EVENTS.OFC_TABLE_SELECTED, StoreRef.store?.AuthStore, {
+          buyIn: item.minBuyIn,
+          pointValue: item.pointValue,
+          currentPlayersCount: item.playersCount,
+          maxPlayersCount: item.maxPlayers,
+          fantasyGroupId: item.fantasyGroupId,
+          gameType: OFPGameVariants[item.gameType] || OFPGameVariants[1],
+          gameName: item.tournamentName,
+          coinType: item.coinType,
+          coinTypeId: item.coinType,
+          screenName: StoreRef.store?.NavigationState.currentRouteName || '',
+          listType: GAME_LIST_TYPE.OPEN_FACE
+        })
       }
       if (item?.isPrivate) {
         Alert.alert('Private Table', translate('homeCashGame.thisIsPrivateTable'))
@@ -232,14 +231,15 @@ export const GameLobbyUtils = {
       }
       GameLobbyUtils.navigateToTableNavigator(openTableIds, true)
     } else {
-      Alert.alert(
-        translate('commonMessages.maximumTableOpened'),
-        translate('commonMessages.3TablesAllowed'),
-        [
-          { text: translate('commonMessages.gotoMyTables'), onPress: (): void => { GameLobbyUtils.navigateToTableNavigator() } },
-          { text: translate('commonMessages.continue'), onPress: (): null => null }
-        ]
-      )
+      Alert.alert(translate('commonMessages.maximumTableOpened'), translate('commonMessages.3TablesAllowed'), [
+        {
+          text: translate('commonMessages.gotoMyTables'),
+          onPress: (): void => {
+            GameLobbyUtils.navigateToTableNavigator()
+          }
+        },
+        { text: translate('commonMessages.continue'), onPress: (): null => null }
+      ])
     }
   },
 
@@ -307,7 +307,7 @@ export const GameLobbyUtils = {
       RootNavigation.navigate(goBackRoute, goBackRouteParams)
       RootNavigation.setParams({ goBackRoute: null, goBackRouteParams: null } as never)
     } else {
-      RootNavigation.dispatch((state) => (CommonActions.reset({ ...state, history: [] })))
+      RootNavigation.dispatch((state) => CommonActions.reset({ ...state, history: [] }))
       RootNavigation.navigate('LobbyNavigator')
     }
     return true

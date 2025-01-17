@@ -44,13 +44,8 @@ export type FirestoreOutageDataType = {
   isDismissable: boolean
 }
 
-export type FirestoreTournamentConfigType = {
-  graphQLListingEnabled: boolean
-  graphQLNGEListingEnabled: boolean
-}
-
 export type FirestoreGlobalAppConfigType = {
-  fsTournamentConfig?: FirestoreTournamentConfigType
+  configVersion?: number
 }
 
 type FireStoreCacheType = {
@@ -116,7 +111,7 @@ export const Firestore = {
         }
       }
       const onError = (error: Error): void => ErrorHandler.addBreadcrumb(`Firestore::getGlobalAppConfigData - error: ${error}`)
-      return firestore().collection('global_data').doc(String('app_config')).onSnapshot(onResultHandler, onError)
+      return firestore().collection('global_data').doc(String('mobile_app_config')).onSnapshot(onResultHandler, onError)
 
     } catch (error) {
       ErrorHandler.addBreadcrumb(`Firestore::getGlobalAppConfigData - error: ${error}`)

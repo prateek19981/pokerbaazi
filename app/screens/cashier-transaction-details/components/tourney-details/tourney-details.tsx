@@ -1,12 +1,14 @@
+import React, { JSX } from 'react'
+
 import { CardView, CashierTransactionListItem, CustomLottieView, CustomScrollView, CustomText, CustomTouchableOpacity, CustomView } from '@components'
 import { useTheme } from '@theme'
-import React from 'react'
-import { makeStyles } from './tourney-details.styles'
 import { PRIZE_TYPES, TOURNAMENT_BUY_IN_KEYS, TOURNAMENT_SUB_TYPES, TransactionType } from '@constants'
 import { Lotties, SVGS } from '@assets'
 import { convertNumberToCommasKLC } from '@utils'
+
 import { TransactionStatusBreakup } from '../../../cashier-transactions-v2/components/transaction-status-breakup/transaction-status-breakup'
 import { TransactionId } from '../transaction-id'
+import { makeStyles } from './tourney-details.styles'
 
 export const TourneyDetails = (props) => {
   const { colors } = useTheme()
@@ -24,7 +26,7 @@ export const TourneyDetails = (props) => {
     tournamentTotalBuyInCount,
     tournamentTicketSource,
     amount,
-    prizePool,
+    prizePool
   } = transactionDetails
 
   const isTourneyRefund =
@@ -34,7 +36,7 @@ export const TourneyDetails = (props) => {
 
   const tournamentDisplayEndTime = new Date(transactionDetails.displayEndTime)
 
-  const renderTournamentRankBadge = (rank) => {
+  const renderTournamentRankBadge = (rank: number): JSX.Element | null => {
     if (rank > 3 || rank < 1) return null
     return (
       <CustomView style={styles.TournamentRankBadge}>
@@ -54,11 +56,13 @@ export const TourneyDetails = (props) => {
           amountType={cashierTransactionListItemData.amountType}
         />
 
-        {isTourneyRefund ? (
-          <CustomView style={styles.TransactionStatusBreakupContainer}>
-            <TransactionStatusBreakup data={statusConfig} transaction={transaction} StatusTextStyle={styles.StatusTextStyle} />
-          </CustomView>
-        ) : null}
+        {isTourneyRefund
+          ? (
+            <CustomView style={styles.TransactionStatusBreakupContainer}>
+              <TransactionStatusBreakup data={statusConfig} transaction={transaction} StatusTextStyle={styles.StatusTextStyle} />
+            </CustomView>
+          )
+          : null}
 
         {isTourneyRefund && transaction.transType !== 'bounty_win' && (
           <CustomView style={styles.TourneyDetailsContainer}>
@@ -95,8 +99,8 @@ export const TourneyDetails = (props) => {
                         {isTournamentBuyIn && statusConfig.dropDownList?.length > 0
                           ? statusConfig.dropDownList[0].label
                           : `${tournamentTicketSource !== 'BuyIn' ? 'Re-entries/Re-buy' : 'My Buy-In'} ${
-                              tournamentTotalBuyInCount > 1 ? ' (x' + tournamentTotalBuyInCount + ')' : ''
-                            }`}
+                            tournamentTotalBuyInCount > 1 ? ' (x' + tournamentTotalBuyInCount + ')' : ''
+                          }`}
                       </CustomText>
                     </CustomView>
                   </CustomView>
@@ -120,7 +124,7 @@ export const TourneyDetails = (props) => {
             {!!tournamentTotalEntries && !!tournamentRank && !!prizePool && (
               <CustomView style={styles.TourneyItemsContainer}>
                 <CustomView style={[styles.TourneyItems, styles.TotalEntries]}>
-                  <SVGS.IcPlayer style={[styles.TourneyItemsIcon,styles.marginImage]} />
+                  <SVGS.IcPlayer style={[styles.TourneyItemsIcon, styles.marginImage]} />
                   <CustomText style={styles.TourneyDetailsValue}>{tournamentTotalEntries}</CustomText>
                   <CustomText style={styles.TourneyDetailsSubHeading}>{'Total Entries'}</CustomText>
                 </CustomView>
@@ -141,7 +145,7 @@ export const TourneyDetails = (props) => {
                 </CustomView>
                 <CustomView style={styles.TourneyItemsGap} />
                 <CustomView style={[styles.TourneyItems, styles.PrizePool]}>
-                  <SVGS.Trophy style={[styles.TourneyItemsIcon,styles.marginImage]} />
+                  <SVGS.Trophy style={[styles.TourneyItemsIcon, styles.marginImage]} />
                   <CustomText style={styles.TourneyDetailsValue}>
                     {'₹'}
                     {convertNumberToCommasKLC(prizePool)}

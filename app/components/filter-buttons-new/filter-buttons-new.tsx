@@ -10,15 +10,16 @@ import { buyInDropDownFilters, LOBBY_TYPE } from '@constants'
 
 import { FilterButton } from './filter-button.nonanimated'
 import { DropdownButton } from './dropdown-button'
+import { IFilterButtonRef } from './filter-button.props.ts'
 
 import { makeStyles } from './filter-buttons-new.styles'
 
 interface FilterType {
-  key?: string
+  key: string
   enabled?: boolean
-  order?: number
+  order: number
   title?: string
-  icon?: string
+  icon?: CustomImageSourceType
   iconStyle?: ImageStyle
   label?: string
 }
@@ -44,8 +45,8 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
   const navigation = useNavigation()
   const isFocused = useIsFocused()
 
-  const mainButtonRef = useRef(null)
-  const childButtonsRef = useRef<any>({}).current
+  const mainButtonRef = useRef<IFilterButtonRef>(null)
+  const childButtonsRef = useRef<{[key: string]: IFilterButtonRef | null}>({}).current
 
   const filterValues = useMemo(() => filters
     .map((filter: FilterType) => ({ ...filter, value: !!filterDetails[filter.key] }))
@@ -66,7 +67,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
     mainButtonRef?.current?.toggleFilter(totalFilterCount ? 1 : 0)
   }, [totalFilterCount]))
 
-  const onPressButtonFilter = async (filterKey: string, value: boolean) => {
+  const onPressButtonFilter = async (filterKey: string, value: boolean): Promise<void> => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
 
     if (filterKey === 'categoryMyTourneys') {

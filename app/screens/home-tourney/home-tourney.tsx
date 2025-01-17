@@ -28,12 +28,11 @@ import { translate } from '@translate'
 import { HomeTourneyTopNavigator } from '../../navigation/home-tourney-navigator'
 
 import { HomeTourneyFilterModal } from '../home-tourney-filter-modal/home-tourney-filter-modal'
-import { TOURNAMENT_SCHEDULE } from './constants'
-import { HomeTourneyV1 } from './home-tourney-v1'
-import { HomeTourneyV2 } from './home-tourney-v2'
+import { HomeTourneyListingGetter } from './components/home-tourney-listing-getter'
 
 import { HomeTourneyProps, TourneyComponentRef } from './home-tourney.props'
 import { FILTERS_CONTAINER_HEIGHT, makeStyles } from './home-tourney.styles'
+import { getIsTourneyGraphQLEnabled, LobbyType } from './use-tourney-list.ts'
 
 const customProps = {
   title: 'Tournaments',
@@ -42,6 +41,8 @@ const customProps = {
 }
 
 const FILTER_SHOW_HIDE_DURATION = 250
+
+export const TOURNAMENT_SCHEDULE = 'Tournament Schedule'
 
 const dropDownData = [
   {
@@ -107,7 +108,7 @@ export const HomeTourney: FC<HomeTourneyProps> = observer((props) => {
   const navigation = useNavigation()
 
   const store = useStores()
-  const graphQLListingEnabled = store.AppStateStore.graphQLListingEnabled
+
   const tournamentTabsData = store?.AppConfigStore?.tournamentTabs
   const { isFailed, filteredList, plsList, nlpList, satelliteList, registeredTourneyList } = store.HomeTourneysListStore
   const showBanners = store.AppStaticConfigStore.tournamentConfig?.showBanners
@@ -123,11 +124,13 @@ export const HomeTourney: FC<HomeTourneyProps> = observer((props) => {
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
+  const [listingAPIFailed, setListingAPIFailed] = useState(false)
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors)
 
   const positionY = useSharedValue<number>(0)
+  const tourneyGraphQLEnabled = !listingAPIFailed && getIsTourneyGraphQLEnabled(LobbyType.TOURNAMENT)
 
   const tabs = [
     {
@@ -291,8 +294,6 @@ export const HomeTourney: FC<HomeTourneyProps> = observer((props) => {
     }
   }).current
 
-  const HomeTourneyComponent = graphQLListingEnabled ? HomeTourneyV2 : HomeTourneyV1
-
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -303,12 +304,14 @@ export const HomeTourney: FC<HomeTourneyProps> = observer((props) => {
       />
       <View style={styles.FiltersListParentContainer}>
         {AnimatedFilters}
-        <HomeTourneyComponent
-          ref={tourneyRef}
-          listType={'TOURNAMENT'}
+        <HomeTourneyListingGetter
+          tourneyRef={tourneyRef}
+          listType={LobbyType.TOURNAMENT}
           setRefreshing={setRefreshing}
           setIsLoading={setIsLoading}
+          setListingAPIFailed={setListingAPIFailed}
           lobbyType={LOBBY_TYPE.TOURNEY}
+          tourneyGraphQLEnabled={tourneyGraphQLEnabled}
         />
         <HomeTourneyTopNavigator
           tabs={tabs}
@@ -316,31 +319,33 @@ export const HomeTourney: FC<HomeTourneyProps> = observer((props) => {
           {...props}
           renderScreen={(_props, tab) => (
             <>
-              {isFailed ? (
-                <GenericErrorLottie
-                  detail={translate('emptyStateMessages.noInternetAvailable')}
-                  actionText={translate('emptyStateMessages.actionTextTryAgain')}
-                  lottieSource={images.image_no_internet}
-                  isLottie={false}
-                  isImage={true}
-                  onPress={() => tourneyRef.current?.fetchTourneyList(false)}
-                />
-              ) : (
-                <TourneyList
-                  onScrollListener={onScrollListener}
-                  tabFocused={isFocused}
-                  tourneyList={tab.list}
-                  onRefresh={onTourneyRefresh}
-                  isRefreshing={isRefreshing}
-                  isPlaceholderVisible={isLoading}
-                  listType={GAME_LIST_TYPE.TOURNAMENT}
-                  banners={showBanners ? store?.AppConfigStore?.tournamentList : []}
-                  registeredTourneyList={registeredTourneyList}
-                  lobbyType={LOBBY_TYPE.TOURNEY}
-                  isSearchFilterEnabled={store.HomeTourneysListStore.filterDetails.isSearchFilterEnabled}
-                  isNewListing={graphQLListingEnabled}
-                />
-              )}
+              {isFailed
+                ? (
+                  <GenericErrorLottie
+                    detail={translate('emptyStateMessages.noInternetAvailable')}
+                    actionText={translate('emptyStateMessages.actionTextTryAgain')}
+                    lottieSource={images.image_no_internet}
+                    isLottie={false}
+                    isImage={true}
+                    onPress={() => tourneyRef.current?.fetchTourneyList(false)}
+                  />
+                )
+                : (
+                  <TourneyList
+                    onScrollListener={onScrollListener}
+                    tabFocused={isFocused}
+                    tourneyList={tab.list}
+                    onRefresh={onTourneyRefresh}
+                    isRefreshing={isRefreshing}
+                    isPlaceholderVisible={isLoading}
+                    listType={GAME_LIST_TYPE.TOURNAMENT}
+                    banners={showBanners ? store?.AppConfigStore?.tournamentList : []}
+                    registeredTourneyList={registeredTourneyList}
+                    lobbyType={LOBBY_TYPE.TOURNEY}
+                    isSearchFilterEnabled={store.HomeTourneysListStore.filterDetails.isSearchFilterEnabled}
+                    isNewListing={tourneyGraphQLEnabled}
+                  />
+                )}
             </>
           )}
         />

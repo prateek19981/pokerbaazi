@@ -3,13 +3,14 @@ import { useIsFocused } from '@react-navigation/native'
 
 import { useStores } from '@models'
 
-import { TourneyComponentProps, TourneyComponentRef } from './home-tourney.props'
+import { TourneyComponentProps, TourneyComponentRef } from '../../home-tourney.props'
+import { LobbyType } from '../../use-tourney-list'
 
 export const HomeTourneyV1: FC<TourneyComponentProps> = forwardRef((props, ref: ForwardedRef<TourneyComponentRef>) => {
 
   const store = useStores()
   const isFocused = useIsFocused()
-  const onlyRegistered = ['TOURNAMENT_REGISTERED', 'FREE_ROLL_REGISTERED'].includes(props.listType)
+  const onlyRegistered = [LobbyType.TOURNAMENT_REGISTERED, LobbyType.FREE_ROLL_REGISTERED].includes(props.listType)
 
   const { setRefreshing, setIsLoading } = props
 

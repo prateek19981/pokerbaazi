@@ -1,4 +1,4 @@
-import React, { ReactElement, useCallback, useEffect, useRef } from 'react'
+import React, { JSX, ReactElement, useCallback, useEffect, useRef } from 'react'
 import { View, ViewStyle } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -18,27 +18,23 @@ import { makeStyles } from './sng-list-compact.styles'
 
 interface SngListCompactProps {
   showCustomScrollbar?: boolean
-  sngList?: any
+  sngList?: TourneyType[]
   HeaderComponent?: ReactElement
   containerStyle?: ViewStyle
   PlotlineWidgetTop?: ReactElement | null
   PlotlineWidgetBottom?: ReactElement | null
 }
 
-const FooterComponent = (props: any) => {
-  const { styles, onPress } = props
-
-  return (
-    <CustomTouchableOpacity style={styles.FooterContainer} onPress={onPress}>
-      <CustomText style={styles.FooterText}>More Sit & Go's</CustomText>
-      <CustomText style={styles.FooterText}>For You</CustomText>
-      <View style={styles.FooterContainerButton}>
-        <CustomText style={styles.FooterTextButton}>View All</CustomText>
-      </View>
-    </CustomTouchableOpacity>
-  )
-}
-export const SngListCompact = observer((props:SngListCompactProps) => {
+const FooterComponent = ({ styles, onPress }): JSX.Element => (
+  <CustomTouchableOpacity style={styles.FooterContainer} onPress={onPress}>
+    <CustomText style={styles.FooterText}>{'More Sit & Go\'s'}</CustomText>
+    <CustomText style={styles.FooterText}>For You</CustomText>
+    <View style={styles.FooterContainerButton}>
+      <CustomText style={styles.FooterTextButton}>View All</CustomText>
+    </View>
+  </CustomTouchableOpacity>
+)
+export const SngListCompact = observer((props: SngListCompactProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
@@ -55,7 +51,7 @@ export const SngListCompact = observer((props:SngListCompactProps) => {
   } = props
 
   useEffect(() => {
-    (async () => {
+    (async (): Promise<void> => {
       if (isFocused && store.isLobbyConnected) {
         await store.HomeSitAndGoListStore.fetchHomeSngList(LOBBY_TYPE.SNG)
       }
@@ -66,8 +62,8 @@ export const SngListCompact = observer((props:SngListCompactProps) => {
     AudioPlayer.playClickSound()
     trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_TOURNEY_CLICKED, store.AuthStore,
       {
-        tourneyName: tourney.tourneyName || "",
-        tourneyId: tourney.tourneyId || "",
+        tourneyName: tourney.tourneyName || '',
+        tourneyId: tourney.tourneyId || '',
         screenName: store.NavigationState.currentRouteName
       }
     )
@@ -85,7 +81,7 @@ export const SngListCompact = observer((props:SngListCompactProps) => {
     })
   }).current
 
-  const onViewAllSng = () => {
+  const onViewAllSng = (): void => {
     AudioPlayer.playClickSound()
     trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore,
       {
@@ -95,22 +91,18 @@ export const SngListCompact = observer((props:SngListCompactProps) => {
     navigation.navigate('HomeSitAndGo')
   }
 
-  const renderSitAndGoItem = useCallback(({ item: sngItem }) => {
-    return (
-      <SngListCompactItem tourney={sngItem} onPress={onTourneyPress} />
-    )
-  }, [sngList])
+  const renderSitAndGoItem = useCallback(({ item: sngItem }) => (
+    <SngListCompactItem tourney={sngItem} onPress={onTourneyPress} />
+  ), [sngList])
 
-  const EmptyListComponent = () => {
-    return config.ENABLE_SHIMMER_PLACEHOLDER
-      ? <CustomShimmerPlaceholder style={styles.ShimmerStyle} count={2} containerStyle={styles.ShimmerContainer} />
-      : (
-        <View style={styles.ShimmerContainer}>
-          <View style={styles.ShimmerStyle} />
-          <View style={styles.ShimmerStyle} />
-        </View>
-        )
-  }
+  const EmptyListComponent = (): JSX.Element => config.ENABLE_SHIMMER_PLACEHOLDER
+    ? <CustomShimmerPlaceholder style={styles.ShimmerStyle} count={2} containerStyle={styles.ShimmerContainer} />
+    : (
+      <View style={styles.ShimmerContainer}>
+        <View style={styles.ShimmerStyle} />
+        <View style={styles.ShimmerStyle} />
+      </View>
+    )
 
   return (
     <>
@@ -119,7 +111,7 @@ export const SngListCompact = observer((props:SngListCompactProps) => {
         {HeaderComponent}
         <CustomHorizontalList
           testID='games-lobby-tournaments-sng-horizontal-list'
-          keyExtractor={(_, index:number) => (`SIT_AND_GO-${String(index)}`)}
+          keyExtractor={(_, index: number) => (`SIT_AND_GO-${String(index)}`)}
           containerStyle={styles.SectionBannerContainer}
           contentContainerStyle={styles.SngScrollableView}
           scrollEnabled={sngList?.length > 1}

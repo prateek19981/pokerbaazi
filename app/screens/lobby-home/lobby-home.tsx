@@ -191,8 +191,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isBiometricVerified, isShuffledDataAvailable, isShuffledVisible, store.AuthStore?.avatarId])
 
   useEffect(() => {
-    store.AppStateStore.graphQLListingEnabled && store.AuthStore.userNickname && store.AuthStore.joinTourMainLobby()
-  }, [store.AppStateStore.graphQLListingEnabled, store.AuthStore.userNickname])
+    (store.AppStateStore.tourneyGraphQLEnabled || store.AppStateStore.freerollGraphQLEnabled) && store.AuthStore.userNickname && store.AuthStore.joinTourMainLobby()
+  }, [store.AppStateStore.tourneyGraphQLEnabled && store.AppStateStore.freerollGraphQLEnabled, store.AuthStore.userNickname])
 
   useEffect(() => {
     if (isFocused) {

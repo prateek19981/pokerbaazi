@@ -2,8 +2,10 @@ export const tournamentConfig = {
   showBanners: false,
   timeHelperTemplate: '',
   timeHelperTemplateReplaceKey: '__TIME_DURATION__',
-  graphQLListingEnabled: false,
-  graphQLNGEListingEnabled: false,
+  tourneyGraphQLEnabled: false,
+  ngeTourneyEnabled: false,
+  freerollGraphQLEnabled: false,
+  ngeFreerollEnabled: false,
   wptIdentifier: 'wpto#',
   wptTrophyIdentifiers: [
     'wpto#4',

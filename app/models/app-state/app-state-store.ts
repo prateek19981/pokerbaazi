@@ -5,7 +5,6 @@ import {
   ErrorHandler,
   Firestore,
   FirestoreGlobalAppConfigType,
-  FirestoreTournamentConfigType,
   FirestoreUserDataType,
   FirestoreUserDataTypeKeys,
   Logger
@@ -79,7 +78,7 @@ type AppStatePropsType = ModelProperties & {
   poyLeaderboardHomeModalSeenDate: string
 
   // App configs
-  fsTournamentConfig: FirestoreTournamentConfigType
+  configVersion: number
 }
 
 type AppStateVolatileType = {
@@ -142,8 +141,10 @@ type AppStateViewsType = {
   ofcTipGameTypeCount: number
   chipsOffloadInfoTooltipCount: number
   equityOutsTooltipCount: number
-  graphQLListingEnabled: boolean
-  graphQLNGEListingEnabled: boolean
+  tourneyGraphQLEnabled: boolean
+  ngeTourneyEnabled: boolean
+  freerollGraphQLEnabled: boolean
+  ngeFreerollEnabled: boolean
   isBombPotEnabled: boolean
   reKycDate: string
 }
@@ -238,7 +239,10 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   },
 
   setGlobalAppConfigFireStoreData: (data: FirestoreGlobalAppConfigType): void => {
-    Object.keys(data).forEach((key) => (self[key] = data[key]))
+    if (self.configVersion !== data.configVersion) {
+      self.configVersion = data.configVersion || 0
+      self.rootStore.AppStaticConfigStore.fetchAppStaticConfig(true)
+    }
   },
 
   fetchUserFireStoreData: (): (() => void) | null => Firestore.getUserData(self.setUserFireStoreData),
@@ -868,14 +872,20 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return self.fsUserData?.equityOutsTooltipCount || 0
   },
 
-  get graphQLListingEnabled(): boolean {
-    return self.fsTournamentConfig?.graphQLListingEnabled || self.rootStore.AppStaticConfigStore.tournamentConfig?.graphQLListingEnabled
+  get tourneyGraphQLEnabled(): boolean {
+    return self.rootStore.AppStaticConfigStore.tournamentConfig?.tourneyGraphQLEnabled
   },
 
-  get graphQLNGEListingEnabled(): boolean {
-    return (
-      self.fsTournamentConfig?.graphQLNGEListingEnabled || self.rootStore.AppStaticConfigStore.tournamentConfig?.graphQLNGEListingEnabled
-    )
+  get ngeTourneyEnabled(): boolean {
+    return self.rootStore.AppStaticConfigStore.tournamentConfig?.ngeTourneyEnabled
+  },
+
+  get freerollGraphQLEnabled(): boolean {
+    return self.rootStore.AppStaticConfigStore.tournamentConfig?.freerollGraphQLEnabled
+  },
+
+  get ngeFreerollEnabled(): boolean {
+    return self.rootStore.AppStaticConfigStore.tournamentConfig?.ngeFreerollEnabled
   },
 
   get isBombPotEnabled(): boolean {
@@ -923,11 +933,11 @@ export const AppStateModel = types
     goatWinnerModalSeenCount: 0,
     wptWinnerModalSeenDate: '',
     wptWinnerModalSeenCount: 0,
-    fsTournamentConfig: types.optional(types.frozen(), null),
     reKycModalSeenDate: '',
     festivitiesLastDisplayTime: 0,
     poyLeaderBoardScreenCount: 0,
-    poyLeaderboardHomeModalSeenDate: ''
+    poyLeaderboardHomeModalSeenDate: '',
+    configVersion: 0
   })
   .volatile(() => ({
     fsUserData: null,

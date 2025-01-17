@@ -1,4 +1,5 @@
 import { LOBBY_TYPE } from '@constants'
+import { LobbyType } from './use-tourney-list'
 
 export type TourneyComponentRef = {
   fetchTourneyList: FunctionType
@@ -16,9 +17,10 @@ export type HomeTourneyProps ={
   setIsLoading: FunctionType
 }
 
-export type TourneyComponentProps ={
-  listType: 'TOURNAMENT' | 'FREE_ROLL' | 'TOURNAMENT_REGISTERED' | 'FREE_ROLL_REGISTERED'
+export type TourneyComponentProps = {
+  listType: LobbyType
   lobbyType: LOBBY_TYPE
   setRefreshing: FunctionType
   setIsLoading: FunctionType
+  onError: FunctionType
 }

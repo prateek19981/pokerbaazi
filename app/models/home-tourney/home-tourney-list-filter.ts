@@ -1,5 +1,5 @@
 import { checkUpcomingTourney } from '@baazi-games/js-common-utils'
-import { LOBBY_TYPE, TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS, TOURNEY_VARIANT } from '@constants'
+import { LOBBY_TYPE, TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS } from '@constants'
 import { Instance, types } from 'mobx-state-tree'
 
 const buyInLow = { min: 0, max: 100 }
@@ -260,9 +260,9 @@ export const HomeTourneyFilterModel = types
         return isAllowed
       })
       self.sortList(filteredList, onlyCompleted)
-      return !type || type === TOURNEY_VARIANT.ALL
-        ? filteredList
-        : filteredList.filter((item) => item.type?.includes(type) || item.tabs?.includes(type))
+      return type
+        ? filteredList.filter((item) => item.type?.includes(type) || item.tabs?.includes(type))
+        : filteredList
     }
   }))
   .actions((self) => ({

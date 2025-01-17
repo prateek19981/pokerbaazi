@@ -1,21 +1,22 @@
 import React, { FC, JSX, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { FlatList, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomShimmerPlaceholder, GenericErrorLottie, LoadProgress, ScreenHeader, TourneyListItem } from '@components'
+import { CustomFlashList, CustomShimmerPlaceholder, GenericErrorLottie, LoadProgress, ScreenHeader, TourneyListItem } from '@components'
 import { config } from '@config'
 import { GAME_LIST_TYPE, LOBBY_TYPE } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { images } from '@utils'
+import { TOURNEY_CARD_HEIGHT } from '../../components/tourney/tourney-list-item/tourney-list-item.styles'
 
 import { SngListItem } from '../home-sit-and-go/components/sng-list-item/sng-list-item'
-import { HomeTourneyV1 } from '../home-tourney/home-tourney-v1'
-import { HomeTourneyV2 } from '../home-tourney/home-tourney-v2'
+import { HomeTourneyListingGetter } from '../home-tourney/components'
 
 import { TourneyComponentRef } from '../home-tourney/home-tourney.props'
+import { getIsTourneyGraphQLEnabled, LobbyType } from '../home-tourney/use-tourney-list.ts'
 import { makeStyles } from './home-tourney-registered.styles'
 
 export interface TourneyRegisteredProps {
@@ -39,7 +40,6 @@ export const HomeTourneyRegistered: FC<TourneyRegisteredProps> = observer((props
 
   const isSng = lobbyType === LOBBY_TYPE.SNG
   const registeredTourneyList = store.HomeTourneysListStore.registeredTourneyList
-  const graphQLListingEnabled = !isSng && store.AppStateStore.graphQLListingEnabled
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -47,6 +47,9 @@ export const HomeTourneyRegistered: FC<TourneyRegisteredProps> = observer((props
   const tourneyRef = useRef<TourneyComponentRef>(null)
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
+  const [listingAPIFailed, setListingAPIFailed] = useState(false)
+
+  const tourneyGraphQLEnabled = !isSng && !listingAPIFailed && getIsTourneyGraphQLEnabled(LobbyType.TOURNAMENT)
 
   const goBack = (): void => {
     navigation.goBack()
@@ -80,7 +83,7 @@ export const HomeTourneyRegistered: FC<TourneyRegisteredProps> = observer((props
     if (isSng) {
       return <SngListItem tourney={item} onPress={onTourneyPress} />
     } else {
-      return <TourneyListItem tourney={item} onPress={onTourneyPress} isNewListing={graphQLListingEnabled} />
+      return <TourneyListItem tourney={item} onPress={onTourneyPress} isNewListing={tourneyGraphQLEnabled} />
     }
   }
 
@@ -98,16 +101,16 @@ export const HomeTourneyRegistered: FC<TourneyRegisteredProps> = observer((props
     />
   )
 
-  const HomeTourneyComponent = graphQLListingEnabled ? HomeTourneyV2 : HomeTourneyV1
-
   return (
     <View style={styles.Container}>
       <ScreenHeader title={customProps.title} />
-      <HomeTourneyComponent
-        ref={tourneyRef}
-        listType={lobbyType === LOBBY_TYPE.PRACTICE_GAME ? 'FREE_ROLL' : 'TOURNAMENT'}
+      <HomeTourneyListingGetter
+        tourneyRef={tourneyRef}
+        listType={lobbyType === LOBBY_TYPE.PRACTICE_GAME ? LobbyType.FREE_ROLL_REGISTERED : LobbyType.TOURNAMENT_REGISTERED}
         setRefreshing={setRefreshing}
         setIsLoading={setIsLoading}
+        tourneyGraphQLEnabled={tourneyGraphQLEnabled}
+        setListingAPIFailed={setListingAPIFailed}
         lobbyType={lobbyType}
       />
       {isLoading && !isRefreshing
@@ -117,8 +120,9 @@ export const HomeTourneyRegistered: FC<TourneyRegisteredProps> = observer((props
             : <LoadProgress />
         )
         : (
-          <FlatList
+          <CustomFlashList
             data={registeredTourneyList}
+            estimatedItemSize={TOURNEY_CARD_HEIGHT}
             renderItem={renderListItem}
             refreshing={isRefreshing}
             onRefresh={onTourneyRefresh}

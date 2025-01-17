@@ -8,12 +8,11 @@ import { observer } from 'mobx-react-lite'
 import React, { FC, useMemo, useRef, useState } from 'react'
 import { Keyboard, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
 import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-
-import { HomeTourneyV1 } from './home-tourney-v1'
-import { HomeTourneyV2 } from './home-tourney-v2'
+import { HomeTourneyListingGetter } from './components'
 
 import { TourneyComponentRef } from './home-tourney.props'
 import { FILTERS_CONTAINER_HEIGHT, makeStyles } from './home-tourney.styles'
+import { getIsTourneyGraphQLEnabled, LobbyType } from './use-tourney-list'
 
 export interface TourneyFinishedProps {
   route: {
@@ -27,11 +26,13 @@ const FILTER_SHOW_HIDE_DURATION = 250
 
 export const HomeTourneyFinished: FC<TourneyFinishedProps> = observer((props) => {
   const store = useStores()
-  const graphQLListingEnabled = store.AppStateStore.graphQLListingEnabled
+
   const { isFailed, finishedList } = store.HomeTourneysListStore
   const { lobbyType } = props.route.params
+  const [listingAPIFailed, setListingAPIFailed] = useState(false)
 
-  const FinishedTourneyComponent = graphQLListingEnabled ? HomeTourneyV2 : HomeTourneyV1
+  const listType = lobbyType === LOBBY_TYPE.PRACTICE_GAME ? LobbyType.FREE_ROLL : LobbyType.TOURNAMENT
+  const tourneyGraphQLEnabled = !listingAPIFailed && getIsTourneyGraphQLEnabled(listType)
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -101,11 +102,13 @@ export const HomeTourneyFinished: FC<TourneyFinishedProps> = observer((props) =>
       <ScreenHeader title={'Finished Tournaments'} titleStyle={styles.FinishedTitleStyle} />
       <View style={styles.FiltersListParentContainer}>
         {AnimatedFilters}
-        <FinishedTourneyComponent
-          ref={tourneyRef}
-          listType={lobbyType === LOBBY_TYPE.PRACTICE_GAME ? 'FREE_ROLL' : 'TOURNAMENT'}
+        <HomeTourneyListingGetter
+          tourneyRef={tourneyRef}
+          listType={listType}
+          tourneyGraphQLEnabled={tourneyGraphQLEnabled}
           setRefreshing={setRefreshing}
           setIsLoading={setIsLoading}
+          setListingAPIFailed={setListingAPIFailed}
           lobbyType={lobbyType}
         />
         {isFailed && !finishedList?.length
@@ -131,7 +134,7 @@ export const HomeTourneyFinished: FC<TourneyFinishedProps> = observer((props) =>
               lobbyType={LOBBY_TYPE.TOURNEY}
               isSearchFilterEnabled={store.HomeTourneysListStore.filterDetails.isSearchFilterEnabled}
               onlyCompleted={true}
-              isNewListing={graphQLListingEnabled}
+              isNewListing={tourneyGraphQLEnabled}
             />
           )}
       </View>

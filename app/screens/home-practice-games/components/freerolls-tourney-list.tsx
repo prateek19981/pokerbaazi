@@ -10,8 +10,8 @@ import React, { FC, useEffect, useMemo, useRef, useState } from 'react'
 import { Keyboard, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
 import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
-import { HomeTourneyV1 } from '../../home-tourney/home-tourney-v1'
-import { HomeTourneyV2 } from '../../home-tourney/home-tourney-v2'
+import { HomeTourneyListingGetter } from '../../home-tourney/components'
+import { getIsTourneyGraphQLEnabled, LobbyType } from '../../home-tourney/use-tourney-list.ts'
 import { FILTERS_CONTAINER_HEIGHT, makeStyles } from './freerolls-tourney-list.styles'
 
 import { FreerollComponentRef } from './home-tourney.props'
@@ -21,14 +21,14 @@ const FILTER_SHOW_HIDE_DURATION = 250
 export const FreerollsTourneyList: FC = observer(() => {
   const store = useStores()
 
-  const graphQLListingEnabled = store.AppStateStore.graphQLListingEnabled
-
   const { freerollList, isFailed, registeredTourneyList } = store.HomeTourneysListStore
   const tourneyRef = useRef<FreerollComponentRef>(null)
   const isFocused = useIsFocused()
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
+  const [listingAPIFailed, setListingAPIFailed] = useState(false)
+
   const isFiltersVisible = useRef(true)
   const scrollYPosition = useRef(0)
   const positionY = useSharedValue<number>(0)
@@ -37,6 +37,8 @@ export const FreerollsTourneyList: FC = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const showBanners = store.AppStaticConfigStore.practiceGamesConfig?.showBanners && !store.AppStaticConfigStore.playStoreHideDetails
+
+  const tourneyGraphQLEnabled = !listingAPIFailed && getIsTourneyGraphQLEnabled(LobbyType.FREE_ROLL)
 
   const filtersContainerStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: positionY.value }]
@@ -79,36 +81,39 @@ export const FreerollsTourneyList: FC = observer(() => {
     }
   }).current
 
-  const AnimatedFilters = useMemo(() => (
-    <View style={styles.FiltersContainer} pointerEvents={'box-none'}>
-      <Reanimated.View style={[styles.FiltersAnimatedContainer, filtersContainerStyle]}>
-        <FilterButtonsNew
-          filterDetails={store.HomeTourneysListStore.filterDetails}
-          filters={FREEROLL_FILTERS}
-          eventName={TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED}
-          lobbyType={LOBBY_TYPE.PRACTICE_GAME}
-          showViewAll={false}
-        />
-        <FilterSearchInput onSearchFilter={onSearchFilter} placeholder={translate('tourney.searchInputPlaceholder')} />
-      </Reanimated.View>
-    </View>
-  ), [isDark, isFocused])
+  const AnimatedFilters = useMemo(
+    () => (
+      <View style={styles.FiltersContainer} pointerEvents={'box-none'}>
+        <Reanimated.View style={[styles.FiltersAnimatedContainer, filtersContainerStyle]}>
+          <FilterButtonsNew
+            filterDetails={store.HomeTourneysListStore.filterDetails}
+            filters={FREEROLL_FILTERS}
+            eventName={TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED}
+            lobbyType={LOBBY_TYPE.PRACTICE_GAME}
+            showViewAll={false}
+          />
+          <FilterSearchInput onSearchFilter={onSearchFilter} placeholder={translate('tourney.searchInputPlaceholder')} />
+        </Reanimated.View>
+      </View>
+    ),
+    [isDark, isFocused]
+  )
 
   useEffect(() => {
     showFilters()
   }, [isFocused])
 
-  const FreerollsComponent = graphQLListingEnabled ? HomeTourneyV2 : HomeTourneyV1
-
   return (
     <CustomView style={styles.Container}>
       {AnimatedFilters}
-      <FreerollsComponent
-        ref={tourneyRef}
-        listType={'FREE_ROLL'}
+      <HomeTourneyListingGetter
+        tourneyRef={tourneyRef}
+        listType={LobbyType.FREE_ROLL}
         setRefreshing={setRefreshing}
         setIsLoading={setIsLoading}
+        setListingAPIFailed={setListingAPIFailed}
         lobbyType={LOBBY_TYPE.PRACTICE_GAME}
+        tourneyGraphQLEnabled={tourneyGraphQLEnabled}
       />
       {isFailed
         ? (
@@ -132,7 +137,7 @@ export const FreerollsTourneyList: FC = observer(() => {
             listType={GAME_LIST_TYPE.FREE_ROLL}
             registeredTourneyList={registeredTourneyList}
             lobbyType={LOBBY_TYPE.PRACTICE_GAME}
-            isNewListing={graphQLListingEnabled}
+            isNewListing={tourneyGraphQLEnabled}
             onScrollListener={onScrollListener}
           />
         )}
