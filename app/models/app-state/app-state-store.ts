@@ -741,9 +741,6 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.nudgeModalData = []
     self.outageDismissedScreens = []
     self.completedTxnNudgeModalData = []
-    self.reKycModalSeenDate = ''
-    self.poyLeaderBoardScreenCount = 0
-    self.poyLeaderboardHomeModalSeenDate = ''
   }
 })
 
