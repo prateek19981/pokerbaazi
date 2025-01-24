@@ -34,10 +34,12 @@ import {
   WPTWinnerPopupModal,
   PoyLeaderboardUpdationModal,
   ScreenBlockerRef,
-  PersonalisedTargetsClaimableRewardModal
+  PersonalisedTargetsClaimableRewardModal,
+  NpcFreeRollModal,
+  NpcGlorificationModal
 } from '@components'
 import { colors } from '@theme'
-import { getScreen, PtHandsPlayed } from '@screens'
+import { getScreen } from '@screens'
 import { TdsDeductionModal } from '../../screens/tax-ledger-reset/components/tds-deduction-modal/tds-deduction-modal'
 
 const LobbyStack = createNativeStackNavigator()
@@ -260,6 +262,8 @@ const AppModals = observer(() => {
                 <PoyLeaderboardUpdationModal />
                 <PersonalisedTargetsClaimableRewardModal />
                 <PersonalisedTargetsBottomModalV2 />
+                <NpcFreeRollModal/>
+                <NpcGlorificationModal/>
               </>
           }
         </>
@@ -521,6 +525,10 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="WPTWinners" getComponent={() => getScreen('WPTWinners')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="WPTWinnersAllEvents" getComponent={() => getScreen('WPTWinnersAllEvents')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="WPTWinnersFinalTable" getComponent={() => getScreen('WPTWinnersFinalTable')} options={styles.mainScreenConfig} />
+
+          {/* NPC */}
+          <LobbyStack.Screen name="NpcAllStateLeaderboard" getComponent={() => Screens.AllStateLeaderboard} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="NpcLeaderboard" getComponent={() => Screens.NpcScreen} options={styles.mainScreenConfig} />
 
           {/** Storybook for non-release modes */}
           {StoryBook}

@@ -94,6 +94,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
     store.UserStore.updateReKycStatus()
     store.UserStore.shouldShowReKycModal()
+
+    //NPC
+    store.NPCStore.shouldShowNpcModals()
+
     // Poker Shuffled fetch data
     if (store.AppStaticConfigStore?.shuffledConfig?.enabled ) {
       store.PokerShuffledStore.fetchUserShuffledData()

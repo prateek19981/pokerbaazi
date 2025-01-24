@@ -30,6 +30,34 @@ export type FirestoreUserDataType = {
   account_status?: string
   kyc_expiry_date?: string
   personalisedTarget?: ObjectType[]
+  npc_freeroll_prize?: {
+    tournament_id: number
+    tournament_name: string
+    gtd_amount: number
+    start_datetime: string
+    total_registered_players: number
+    buy_in_amount: number
+    status: string
+    server_id: number
+    server_url: string
+    first_rank_prize: number
+  }
+  npc_prize?: {
+    username: string
+    location: string
+    img: number
+    active_avatar: string
+    avatar_external_image?: string
+    points: number
+    rank: number
+    prize: string
+    medals: {
+      total: number
+      gold: number
+      silver: number
+      bronze: number
+    }
+  }
 }
 
 export type FirestoreUserDataTypeKeys = keyof FirestoreUserDataType

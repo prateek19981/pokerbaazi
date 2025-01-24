@@ -43,6 +43,7 @@ export const CustomFlashList = memo((props: CustomFlashListProps) => {
     keyboardShouldPersistTaps = 'never',
     onViewableItemsChanged,
     extraData,
+    scrollEnabled = true,
     horizontal = false
   } = props
 
@@ -100,6 +101,7 @@ export const CustomFlashList = memo((props: CustomFlashListProps) => {
           keyboardShouldPersistTaps={keyboardShouldPersistTaps}
           onViewableItemsChanged={onViewableItemsChanged}
           extraData={extraData}
+          scrollEnabled={scrollEnabled}
         />
       </View>
       {isLoading ? <LoaderComponent /> : null}

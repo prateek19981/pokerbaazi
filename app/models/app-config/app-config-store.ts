@@ -60,6 +60,7 @@ const appStaticActions = (self: any) => ({
         const bannersToPreload: string[] = []
 
         if (data.poyLb) self.poyLb = getActiveBanners(data.poyLb)
+        if (data.npcBanner) self.npcBanner = getActiveBanners(data.npcBanner)
         if (data.tournamentList) self.tournamentList = getActiveBanners(data.tournamentList)
         if (data.sitAndGoList) self.sitAndGoList = getActiveBanners(data.sitAndGoList)
         if (data.freerollList) self.freeRollList = getActiveBanners(data.freerollList)
@@ -195,6 +196,7 @@ const appStaticActions = (self: any) => ({
 
 export const AppConfigData = {
   poyLb: [],
+  npcBanner: [],
   tournamentList: [],
   sitAndGoList: [],
   freeRollList: [],
@@ -258,6 +260,7 @@ export const AppConfigModel = types
   .model('AppConfig', {
     tournamentList: types.maybe(types.frozen()),
     poyLb: types.maybe(types.frozen()),
+    npcBanner: types.maybe(types.frozen()),
     sitAndGoList: types.maybe(types.frozen()),
     freeRollList: types.maybe(types.frozen()),
     privateTablesList: types.maybe(types.frozen()),

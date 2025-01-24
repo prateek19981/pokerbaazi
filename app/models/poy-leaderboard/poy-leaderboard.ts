@@ -75,13 +75,13 @@ export const PoyLeaderboardModel = types
     updatePoyHomeModalVisible: (value): void => {
       self.poyHomeModalVisible = value
     },
-    fetchPoyLeaderboardUserLists: flow(function* () {
+    fetchPoyLeaderboardUserLists: flow(function *() {
       try {
         const { poyLeaderboardConfig } = self.rootStore.AppStaticConfigStore
         const isPreCaseActive = isPreCase(poyLeaderboardConfig)
         if (!isPreCaseActive) {
           const params = { leaderboard_id: self.leaderboardId }
-          const { msg } = yield Api.getPoyLeaderboardUsers(params)
+          const { msg } = yield Api.getCommonLeaderboardUsers(params)
           self.userList = msg?.userList
           self.isUserListFetched = true
           self.currentUser = msg?.currentUserData
@@ -92,11 +92,11 @@ export const PoyLeaderboardModel = types
           self.isUserListFetched = true
           return {}
         }
-      } catch (e) {
+      } catch {
         Logger.log(`Fetch leaderBoard users list: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
       }
     }),
-    fetchPoyUserData: flow(function* (noOfDays = 1) {
+    fetchPoyUserData: flow(function *(noOfDays = 1) {
       try {
         const { poyLeaderboardConfig } = self.rootStore.AppStaticConfigStore
         const isPreCaseActive = isPreCase(poyLeaderboardConfig)
@@ -110,14 +110,14 @@ export const PoyLeaderboardModel = types
         } else {
           return false
         }
-      } catch (e) {
+      } catch {
         Logger.log(`Fetch poy leaderboard data: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
         return false
       }
     }),
-    fetchSkillScoreData: flow(function* () {
+    fetchSkillScoreData: flow(function *() {
       try {
-        const formatDate = (date) => {
+        const formatDate = (date): string => {
           const d = new Date(date),
             month = d.getMonth() + 1,
             day = d.getDate(),
@@ -131,7 +131,7 @@ export const PoyLeaderboardModel = types
         const payload = { end_date: formatDate(d) }
         const { msg } = yield Api.getSkillScoreData(payload)
         self.user3DayData = msg
-      } catch (e) {
+      } catch {
         Logger.log(`Fetch poy skillScore data: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
       }
     })

@@ -644,6 +644,17 @@ export const TRACK_EVENTS = {
   POY_NUDGE_CLICKED: 'poy_nudge_clicked',
   POY_PAGE_CLICKED: 'poy_page_clicked',
 
+  // NPC Leaderboard
+  NPC_QUESTION_MARK_CLICKED: 'npc_question_mark_clicked',
+  NPC_TABS_CLICKED: 'npc_tabs_clicked',
+  NPC_SCORE_INFO_CLICKED: 'npc_score_info_clicked',
+  NPC_PLAYER_CARD_CLICKED: 'npc_player_card_clicked',
+  NPC_TOURNAMENT_LEADERBOARD_CLICKED: 'npc_tournament_leaderboard_clicked',
+  NPC_STATE_SELECTED: 'npc_state_selected',
+  NPC_KYC_BUTTON_CLICKED: 'npc_kyc_button_clicked',
+  NPC_STATE_RANK_CARD_CLICKED: 'npc_state_rank_card_clicked',
+  NPC_VIEW_ALL_STATE_RANKING_CLICKED: 'npc_view_all_state_ranking_clicked',
+
   ...PERSONALISED_TARGET_EVENTS,
   ...PERSONALISED_TARGET_EVENTS_V2,
   ...TRUECALLER_EVENTS,

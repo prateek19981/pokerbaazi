@@ -1528,5 +1528,11 @@
   "header":"Unexpected Error Occured!",
   "descriptionHeader":"We have reported this to our team!",
   "descriptionMessage":"Try restarting the app!"
+  },
+  "npc": {
+    "branchShareFeature": "share",
+    "branchShareGenericChannel": "social-media",
+    "branchShareCampaign": "app_npc_winner_share",
+    "branchShareDesktopUrl": "https://www.pokerbaazi.com/promotions"
   }
 }

@@ -91,6 +91,11 @@ export * from './ofc-rewards/all-ofc-screen'
 export * from './ofc-claim-reward-popup'
 export * from './poy-leaderboard'
 
+export * from './india-leaderboard'
+export * from './npc-screen'
+
+export * from './all-state-leaderboard'
+
 export * from './missions'
 export * from './start-tutorial'
 export * from './poker-shots'

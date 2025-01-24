@@ -1,0 +1,280 @@
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-common-leaderboard-users.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-common-leaderboard-users.ts
+new file mode 100644
+index 0000000..7d5a960
+--- /dev/null
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-common-leaderboard-users.ts
+@@ -0,0 +1,84 @@
++import { config } from '../config'
++import ApiService from '../network/api-service'
++import { API_PATH, API_OK } from '../network/api-constants'
++import { getQueryString } from '../utils'
++
++export class GetCommonLeaderboardUsers implements BaseApiHandler {
++  /**
++   * Function to invoke GET API to fetch common leaderboard users
++   * @param params
++   */
++  async invoke(params, transformResponse?: TransformResponseType): Promise<APIResult> {
++    const isCash = params.gameType === 'cash'
++    const queryString = getQueryString(params)
++    const apiPath = API_PATH.RETRIEVE_COMMON_LEADERBOARD_USERS
++    const result = await ApiService.getInstance().get(
++      `${apiPath}?${queryString}`,
++      {
++        baseURL: config.POKER_PROMOTION,
++        transformResponse: transformResponse ? transformResponse : this.transformResponse,
++      },
++    )
++    const { data = {}, kind = '' } = result
++    if (kind === API_OK) {
++      return { kind, msg: data }
++    } else {
++      throw new Error(result)
++    }
++  }
++  /** func to transform fetch common-leaderboard-users response */
++  transformResponse = (result): CommonLeaderboardUsersResponse => {
++    if (result?.status === 'fail') return result
++    const { data = {} } = result?.response || {}
++
++    const {
++      state_leaderboards: stateLeaderboards = [],
++      users: users = [],
++      current_user: currentUser,
++      end_date: endDate,
++      name
++    } = data
++
++    const getUserData = (item) => {
++      return ({
++        userId: item.user_id,
++        username: item.username,
++        location: item.location,
++        img: item.img,
++        activeAvatar: item.active_avatar,
++        avatarExternalImage: item.avatar_external_image,
++        points: item.points,
++        rank: item.rank,
++        prize: item.prize,
++        rankJump: item.rank_jump,
++        scoreJump: item.score_jump,
++        isKycDone: item.is_kyc_done,
++        isQualified: item.is_qualified,
++        medals: item.medals
++      })
++    }
++
++    const getStateLB = (item) => {
++      return ({
++        name: item.name,
++        leaderboardId: item.leaderboard_id,
++        rank: item.rank,
++        medals: item.medals,
++        icons: item.icons,
++        isWinnerState: item.is_winner_state
++      })
++    }
++
++    const userList = users.map(getUserData)
++
++    const stateLB = stateLeaderboards.map(getStateLB)
++
++    return {
++      stateLeaderboards: stateLB,
++      userList,
++      currentUserData: getUserData(currentUser),
++      endDate,
++      name
++    }
++  }
++}
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-leaderboard-users-medals.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-leaderboard-users-medals.ts
+new file mode 100644
+index 0000000..12a4900
+--- /dev/null
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-leaderboard-users-medals.ts
+@@ -0,0 +1,45 @@
++import { config } from '../config'
++import { API_OK, API_PATH } from '../network/api-constants'
++import ApiService from '../network/api-service'
++import { getQueryString } from '../utils'
++
++export class GetLeaderboardUsersMedals implements BaseApiHandler {
++  /**
++   * Function to invoke GET API to fetch users data
++   * @param params
++   */
++  async invoke(params, transformResponse?: TransformResponseType): Promise<APIResult> {
++    const queryString = getQueryString(params)
++    const apiPath = API_PATH.RETRIEVE_NPC_LEADERBOARD_USER_DATA
++    const result = await ApiService.getInstance().get(
++      `${apiPath}?${queryString}`,
++      {
++        baseURL: config.POKER_PROMOTION,
++        transformResponse: transformResponse ? transformResponse : this.transformResponse,
++      },
++    )
++    const { data = {}, kind = '' } = result
++    if (kind === API_OK) {
++      return { kind, msg: data }
++    } else {
++      throw new Error(result)
++    }
++  }
++  /** func to transform fetch users data response */
++  transformResponse = (result): UsersMedalsResponse => {
++    if (result?.status === 'fail') return result
++    const { data = {} } = result?.response || {}
++    const { list = [] } = data
++
++    const getDetails = (item) => {
++      return ({
++        name: item.tournament_name,
++        medal: item.medal
++      })
++    }
++
++    return {
++      medals: list.map(getDetails),
++    }
++  }
++}
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+index 5f79e48..452225a 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+@@ -79,7 +79,7 @@ export const API_PATH = {
+   WALLET_DOWNLOAD_FINANCIAL_STATEMENT: '/v1/user/ledger/financial-statement',
+   RETRIEVE_WITHDRAWABLE_BREAKUP: '/user/withdrawable-breakup',
+   RETRIEVE_WITHDRAWABLE_BREAKUP_V2: '/v2/user/withdrawable-breakup',
+-  RETRIEVE_LEADERBOARD: 'v3/leaderboard',
++  RETRIEVE_LEADERBOARD: 'v4/leaderboard',
+   RETRIEVE_LEADERBOARD_V2: '/v2/leaderboard',
+   RETRIEVE_LEADERBOARD_V3: '/promotion/v3/leaderboard',
+   RETRIEVE_MY_LEADERBOARDS_V2: 'v2/leaderboard/user/my-leaderboards',
+@@ -88,7 +88,8 @@ export const API_PATH = {
+   RETRIEVE_LEADERBOARD_USERS: '/leaderboard/users',
+   RETRIEVE_LEADERBOARD_USERS_V2: '/v2/leaderboard/users',
+   RETRIEVE_LEADERBOARD_USERS_V3: '/promotion/v3/leaderboard/users',
+-  RETRIEVE_POY_LEADERBOARD_USERS: '/v3/leaderboard/users',
++  RETRIEVE_COMMON_LEADERBOARD_USERS: '/v3/leaderboard/users',
++  RETRIEVE_NPC_LEADERBOARD_USER_DATA: 'v4/leaderboard/npc-played-tournament-details',
+   RETRIEVE_ALL_ACTIVE_PROMOTIONS: '/v1/all-active-promotions',
+   RETRIEVE_LEADERBOARD_FOR_TABLE_V2: '/v2/leaderboard/active-game-table-lb',
+   RETRIEVE_LEADERBOARD_FOR_TABLE_V3: '/promotion/v3/leaderboard/active-game-table-lb',
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api.ts b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+index 647e4f5..37c0604 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+@@ -1,4 +1,5 @@
+-import { GetPoyLeaderboardUsers } from '../api-invokes/get-poy-leaderboard-users'
++import { GetLeaderboardUsersMedals } from '../api-invokes/get-leaderboard-users-medals'
++import { GetCommonLeaderboardUsers } from '../api-invokes/get-common-leaderboard-users'
+ import { GetSkillScoreData } from '../api-invokes/get-skill-score-data'
+ import { DeleteAccountUser } from '../api-invokes/delete-account-user'
+ import { SendDeleteAccountOTP } from '../api-invokes/send-delete-account-otp'
+@@ -746,15 +747,21 @@ export class Api {
+   static async getLeaderboardUsers(payload: LeaderBoardUsersRequest, transformResponse?: TransformResponseType): Promise<APIResult> {
+     return new GetLeaderboardUsers().invoke( payload, transformResponse )
+   }
+-
+   /**
+-   * Get POY Leaderboard data
++   * Get Leaderboard data
+    */
+ 
+-  static async getPoyLeaderboardUsers(payload: LeaderBoardUsersRequest, transformResponse?: TransformResponseType): Promise<APIResult> {
+-    return new GetPoyLeaderboardUsers().invoke( payload, transformResponse )
++  static async getCommonLeaderboardUsers(payload: LeaderBoardUsersRequest, transformResponse?: TransformResponseType): Promise<APIResult> {
++    return new GetCommonLeaderboardUsers().invoke( payload, transformResponse )
+   }
+ 
++  /**
++   * Get NPC Leaderboard user data
++   */
++
++  static async getLeaderboardUsersMedals(payload: UsersMedalRequest, transformResponse?: TransformResponseType): Promise<APIResult> {
++    return new GetLeaderboardUsersMedals().invoke( payload, transformResponse )
++  }
+ 
+   /**
+    * Get Leaderboard data
+diff --git a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+index aafd72c..4acb489 100644
+--- a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
++++ b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+@@ -1357,7 +1357,14 @@ interface LeaderboardUserData {
+   prize: number
+ }
+ 
+-interface PoyLeaderboardUserData {
++interface IMedals {
++  total: number
++  gold: number
++  silver: number
++  bronze: number
++}
++
++interface CommonLeaderboardUserData {
+   userId: number
+   rank: number
+   img: number
+@@ -1367,21 +1374,42 @@ interface PoyLeaderboardUserData {
+   username: string
+   points: number
+   prize: number
+-  rankJump: number
+-  scoreJump: number
++  rankJump?: number
++  scoreJump?: number
+   leaderboardId: number
++  isKycDone?: boolean
++  isQualified?: boolean
++  medals?: IMedals
++}
++
++interface StateLbData {
++  name: string
++  leaderboardId: number
++  rank: number
++  icons: ObjectInterface
++  medals: IMedals
++  isWinnerState: boolean
+ }
+ 
+-interface PoyLeaderboardUsersResponse {
+-  userList: PoyLeaderboardUserData[]
+-  currentUserData: {} | PoyLeaderboardUserData
++interface CommonLeaderboardUsersResponse {
++  stateLeaderboards: StateLbData[]
++  userList: CommonLeaderboardUserData[]
++  currentUserData: {} | CommonLeaderboardUserData
+   endDate: string
+   name: string
+ }
++
+ interface AllActivePromotionsResponse {
+-  currentUserPoyData : {} | PoyLeaderboardUserData
++  currentUserPoyData : {} | CommonLeaderboardUserData
+ }
+ 
++interface IMedal {
++  name: string
++  medal: string
++}
++interface UsersMedalsResponse {
++  medals: IMedal[]
++}
+ enum TopUsersRankOption {
+   ONE = 'rank1',
+   TWO = 'rank2',
+@@ -2434,6 +2462,9 @@ type UpdateProfileDetailsRequest = commonRequestParamsType & {
+   avatar_img?: number
+ }
+ 
++interface UsersMedalRequest {
++  user_id: number
++}
+ interface LeaderBoardUsersRequest {
+   leaderboard_id?: number
+   group_id?: string

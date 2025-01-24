@@ -208,6 +208,11 @@ export const LeaderboardTournamentList = ({ listData, listType }) => {
   const onPress = (item, index) => {
     trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_TOURNAMENT_DASHBOARD_CLICKED, store.AuthStore, { leaderboard_name: item.name }, true)
     const { text, isIntervalActive = false, finished = false, isAfterStartTime } = getLeaderboardTournamentDetails(item, isDark)
+    if (item?.pointCriteria === 'npc_points') {
+      store.NPCStore.updateNpcLeaderboardId(item?.leaderboards[0]?.id)
+      navigation.navigate('NpcLeaderboard')
+      return
+    }
     if (item?.pointCriteria === 'poy_points') {
       navigation.navigate('PoyLeaderboardInfo')
       return

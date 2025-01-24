@@ -150,6 +150,8 @@ type AppStateViewsType = {
   isBombPotEnabled: boolean
   reKycDate: string
   personalisedTargets: ObjectType[]
+  npcFreerollPrize: ObjectType
+  npcPrize: ObjectType
 }
 
 type AppStateActionsType = ModelActions & {
@@ -697,7 +699,8 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
 
   updatePoyLeaderboardHomeModalSeenDate: (): void => {
     const currentDate = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD)
-    if (currentDate != self.poyLeaderboardHomeModalSeenDate) self.poyLeaderboardHomeModalSeenDate = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD)
+    if (currentDate != self.poyLeaderboardHomeModalSeenDate)
+      self.poyLeaderboardHomeModalSeenDate = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD)
   },
 
   updatePoyLeaderBoardScreenCount: (count): void => {
@@ -706,6 +709,14 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
 
   updateTournamentCompletedWidgetViewCount: (count): void => {
     self.tournamentCompletedWidgetViewCount = count
+  },
+
+  deleteNpcFreerollData: (): void => {
+    self.deleteUserFireStoreData(['npc_freeroll_prize'])
+  },
+
+  deleteNpcPrizeData: (): void => {
+    self.deleteUserFireStoreData(['npc_prize'])
   },
 
   clearAppStateData: (): void => {
@@ -917,6 +928,14 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get personalisedTargets(): ObjectType[] {
     return self.fsUserData?.personalisedTarget || []
+  },
+
+  get npcFreerollPrize():  ObjectType {
+    return self.fsUserData?.npc_freeroll_prize || {}
+  },
+
+  get npcPrize(): ObjectType {
+    return self.fsUserData?.npc_prize || {}
   }
 })
 

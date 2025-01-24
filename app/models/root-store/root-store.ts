@@ -74,6 +74,7 @@ import { PokerPuzzleAuthStoreModel } from '../poker-puzzle'
 import { PokerTvModel } from '../poker-tv-store'
 import { TimerModel } from '../timer'
 import { PoyLeaderboardModel } from '../poy-leaderboard'
+import { NPCModel } from '../npc'
 import { HomePrivateGamesV2Model } from '../home-private-games-v2'
 import { PlotlineStore } from '../plotline-store'
 import { AppInboxModel } from '../app-inbox'
@@ -158,6 +159,7 @@ const rootStoreProps = {
   BuyinModalStore: types.optional(BuyinModalModel, {}),
   TimerStore: types.optional(TimerModel, {}),
   PoyLeaderboardStore: types.optional(PoyLeaderboardModel, {}),
+  NPCStore: types.optional(NPCModel, {}),
   OfcRewardsStore: types.optional(OfcRewardsModel, {}),
 
   PokerPuzzleAuthStore: types.optional(PokerPuzzleAuthStoreModel, {}),

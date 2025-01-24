@@ -92,6 +92,7 @@ import { pokerTeamProConfig } from './pokerteampro-config'
 import { npsUserConfig } from './nps-user-config.ts'
 import { personalisedTargetConfig } from './personalised-target-config'
 import { fraudConfig } from './static-fraud-config'
+import { npcConfig } from './npc-config.ts'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -183,6 +184,7 @@ export const AppStaticConfigData = {
   shuffledConfig,
   npsUserConfig,
   fraudConfig,
+  npcConfig
 }
 
 export enum AppTheme {
@@ -415,7 +417,8 @@ export const AppStaticConfigModel = types
     pokerTeamProConfig: types.frozen(AppStaticConfigData.pokerTeamProConfig),
     shuffledConfig: types.frozen(AppStaticConfigData.shuffledConfig),
     npsUserConfig: types.frozen(AppStaticConfigData.npsUserConfig),
-    fraudConfig: types.frozen(AppStaticConfigData.fraudConfig)
+    fraudConfig: types.frozen(AppStaticConfigData.fraudConfig),
+    npcConfig: types.frozen(AppStaticConfigData.npcConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

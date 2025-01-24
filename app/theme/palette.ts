@@ -189,6 +189,8 @@ export const palette = {
   grey676: '#676973',
   grey1D: '#1D222F',
   graybluish57: '#21264A91',
+  grey09: 'rgba(233, 233, 233, 0.09)',
+  grey040: 'rgba(233, 233, 233, 0.40)',
 
   whiteFF: '#FFFAFA',
   whiteDF: '#DFDFDF',
@@ -371,6 +373,8 @@ export const palette = {
   black171: '#171D27',
   black1D2: '#1D2532',
   black2F3: '#2F3642',
+  black0C: '#0C0603',
+  black1515: '#151515',
 
   white: '#ffffff',
   whiteF29: '#FFFFFF29',
@@ -575,6 +579,7 @@ export const palette = {
   grey9D66: '#9D9D9D66',
   grey9D33: '#9D9D9D33',
   grey2A: '#2A3340',
+  goldenFF: '#FFE2B5',
 
   orangeFFF: '#FFFFCC',
   orangeE3: '#FFF4E3',
@@ -1342,6 +1347,12 @@ export const palette = {
   yellowAE7: '#AE7B24',
   yellowFEA: '#FEEA95',
   yellowD9C: '#D9CD9C',
+  yellowF1: '#F1D663',
+  yellowE1C: '#E1C469',
+  yellowB6: '#B68E4A',
+  yellow016: 'rgba(182, 142, 74, 0.16)',
+  yellow24: 'rgba(182, 142, 74, 0.24)',
+  yellow28: 'rgba(182, 142, 74, 0.28)',
 
   blue041B: '#041b6714',
   cyan2C: '#2C98FF',
@@ -1416,6 +1427,11 @@ export const palette = {
   goldF5D: '#F5D7B8',
   platinum: '#3F3F3F',
   gold9A: '#FEEB9A',
+  gold8E: '#F5CB8E',
+  gold7F: '#EBD47F',
+  gold4A: '#B68E4A',
+  gold8F: '#F6CC8F',
+  gold40: 'rgba(182,142,74,0.4)',
 
   primaryColor: '#0076E3',
   almostTransparent: 'rgba(0,0,0,0.01)',
@@ -1507,5 +1523,5 @@ export const palette = {
 
   grey001: 'rgba(255, 255, 255, 0.01)',
   brown010: 'rgba(153, 153, 153, 0.10)',
-  white16: 'rgba(122, 124, 125, 0.16)',
+  white16: 'rgba(122, 124, 125, 0.16)'
 }

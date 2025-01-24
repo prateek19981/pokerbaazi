@@ -563,7 +563,44 @@ export const AllImages = [
   'image_pt_faq_icon',
   'image_nps_bottom_icon_dark',
   'image_nps_bottom_icon_light',
-  'image_nps_video_thumbnail'
+  'image_nps_video_thumbnail',
+  // NPC
+  'image_npc_gold_info',
+  'image_npc_header_bg',
+  'image_npc_arrow_down',
+  'image_npc_list_plane_badge',
+  'image_npc_no_data_bg',
+  'image_npc_flight_icon',
+  'image_npc_no_data',
+  'image_npc_medal_bronze',
+  'image_npc_medal_gold',
+  'image_npc_medal_silver',
+  'image_gold_medal',
+  'image_silver_medal',
+  'image_bronze_medal',
+  'image_npc_medals',
+  'image_npc_freeroll_bg',
+  'image_npc_cash_golden',
+  'image_npc_cash_silver',
+  'image_npc_medals_golden',
+  'image_npc_medals_silver',
+  'image_npc_all_state_lb_header',
+  'image_npc_golden_star',
+  'image_npc_silver_star',
+  'image_npc_medal_bg',
+  'image_npc_header_silver',
+  'image_npc_header_golden',
+  'image_npc_ticket',
+  'npc_share_image',
+  'npc_player_golden_avatar',
+  'npc_player_silver_avatar',
+  'image_npc_glorification_bg',
+  'image_npc_trophy_qualified',
+  'image_npc_trophy_icon',
+  'image_npc_trophy',
+  'image_npc_congrats_glare',
+  'image_npc_congrats_glow'
+
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -1092,6 +1129,42 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'image_mega_reward_gradient_text': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/mega-reward-gradient-text.webp`)
     case 'image_checkered_flag': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/checkered-flag.webp`)
     case 'image_pt_faq_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/pt-faq-icon.webp`)
+    // NPC
+    case 'image_npc_no_data_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/no-data-bg.webp`)
+    case 'image_npc_flight_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/flight-icon.webp`)
+    case 'image_npc_no_data': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/no-data-image.webp`)
+    case 'image_npc_medal_bronze': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medal-bronze.webp`)
+    case 'image_npc_medal_gold': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medal-gold.webp`)
+    case 'image_npc_medal_silver': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medal-silver.webp`)
+    case 'image_npc_arrow_down': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-arrow-down.webp`)
+    case 'image_npc_list_plane_badge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/list-plane-badge.webp`)
+    case 'image_gold_medal':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medal-gold.webp`)
+    case 'image_silver_medal':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medal-silver.webp`)
+    case 'image_bronze_medal':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medal-bronze.webp`)
+    case 'image_npc_medals':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-medals.webp`)
+    case 'image_npc_freeroll_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-free-roll.webp`)
+    case 'image_npc_cash_golden':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/cash-golden.webp`)
+    case 'image_npc_cash_silver':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/cash-silver.webp`)
+    case 'image_npc_medals_golden':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medals-golden.webp`)
+    case 'image_npc_medals_silver':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medals-silver.webp`)
+    case 'image_npc_header_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/header-bg.webp`)
+    case 'image_npc_all_state_lb_header':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-all-state-lb-header.webp`)
+    case 'image_npc_gold_info':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/gold-info.webp`)
+    case 'image_npc_golden_star':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/golden-star.webp`)
+    case 'image_npc_silver_star':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/silver-star.webp`)
+    case 'image_npc_medal_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-medal-bg.webp`)
+    case 'image_npc_header_silver':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-header-silver.webp`)
+    case 'image_npc_header_golden':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-header-golden.webp`)
+    case 'image_npc_ticket':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-ticket.webp`)
+    case 'npc_share_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/share-icon.webp`)
+    case 'npc_player_golden_avatar': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-player-golden-avatar.webp`)
+    case 'npc_player_silver_avatar': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-player-silver-avatar.webp`)
+    case 'image_npc_glorification_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-glorification-bg.webp`)
+    case 'image_npc_trophy_qualified': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-trophy-qualified.webp`)
+    case 'image_npc_trophy': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-trophy.webp`)
+    case 'image_npc_trophy_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/trophy-icon.webp`)
+    case 'image_npc_congrats_glare': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/congrats-glare.webp`)
+    case 'image_npc_congrats_glow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/congrats-glow.webp`)
 
     default: return null
   }

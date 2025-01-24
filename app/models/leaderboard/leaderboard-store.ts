@@ -114,7 +114,7 @@ const leaderboardActions = (self) => ({
         }
       }
       self.isLoading = false
-      return { success: true, promotionList: self.cashLeaderboardData }
+      return { success: true, promotionList: self.cashLeaderboardData, tournamentLeaderboardData: self.tournamentLeaderboardData }
     } catch (error) {
       self.isLoading = false
       if (!hideError) {
