@@ -44,6 +44,7 @@ export interface RangeSliderReanimatedProps {
   thumbWidth?: number
   thumbHeight?: number
   customSliderStyle?: StyleProp<ViewStyle>
+  customSliderFrontStyle?: StyleProp<ViewStyle>
   maxMinIntValue?: number
   minMaxIntValue?: number
   getPointerTextValue?: (isMinValue: boolean, minValue: number, maxValue: number, single: boolean, sliderValue: number) => string
@@ -86,6 +87,7 @@ export const RangeSliderReanimated = forwardRef(
       thumbWidth = 44,
       thumbHeight = 22,
       customSliderStyle,
+      customSliderFrontStyle = {},
       customThumbStyle = {},
       maxMinIntValue = 0,
       minMaxIntValue = 0,
@@ -360,7 +362,7 @@ export const RangeSliderReanimated = forwardRef(
             <Animated.View style={[styles.SliderContainer, containerStyle, { width: sliderWidth + (isVertical ? POSITION_OFFSET : 0) }]}>
               <>
                 <CustomView style={[styles.SliderBack, { width: sliderWidth, height: POSITION_OFFSET }, customSliderStyle]} />
-                <Animated.View style={[sliderStyle, styles.SliderFront, { height: POSITION_OFFSET }, customSliderStyle]} />
+                <Animated.View style={[sliderStyle, styles.SliderFront, { height: POSITION_OFFSET }, customSliderStyle, customSliderFrontStyle]} />
               </>
               {(!single || showMinValue) && (
                 <PanGestureHandler onGestureEvent={single ? undefined : minPositionGestureHandler}>
