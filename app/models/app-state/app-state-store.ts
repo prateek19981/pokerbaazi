@@ -73,6 +73,7 @@ type AppStatePropsType = ModelProperties & {
   goatWinnerModalSeenCount: number
   wptWinnerModalSeenDate: string
   wptWinnerModalSeenCount: number
+  tournamentCompletedWidgetViewCount: number
   reKycModalSeenDate: string
   poyLeaderBoardScreenCount: number
   poyLeaderboardHomeModalSeenDate: string
@@ -697,6 +698,10 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.poyLeaderBoardScreenCount = count
   },
 
+  updateTournamentCompletedWidgetViewCount: (count): void => {
+    self.tournamentCompletedWidgetViewCount = count
+  },
+
   clearAppStateData: (): void => {
     self.appSessionCount = 0
     self.lastSessionTimeStamp = 0
@@ -945,6 +950,7 @@ export const AppStateModel = types
     goatWinnerModalSeenCount: 0,
     wptWinnerModalSeenDate: '',
     wptWinnerModalSeenCount: 0,
+    tournamentCompletedWidgetViewCount: types.optional(types.number, 0),
     reKycModalSeenDate: '',
     festivitiesLastDisplayTime: 0,
     poyLeaderBoardScreenCount: 0,

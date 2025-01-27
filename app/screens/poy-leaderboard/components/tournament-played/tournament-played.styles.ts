@@ -1,4 +1,3 @@
-import { Device } from '@baazi-games/rn-utils-device'
 import { createStyleSheet, fonts } from '@theme'
 import { TextStyle, ViewStyle } from 'react-native'
 
@@ -14,13 +13,27 @@ export const makeStyles = createStyleSheet((colors) => ({
     shadowColor: colors.palette.black10,
     shadowOffset: {
       width: 4,
-      height: 4,
+      height: 4
     },
     shadowOpacity: 1,
     shadowRadius: 20,
     elevation: 4.5,
-    paddingBottom: 20,
+    paddingBottom: 20
   } as ViewStyle,
+
+  CustomLottieView: {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+
+  CustomLottie: {
+    width: 300,
+    height: 300,
+    position: 'absolute',
+    bottom: 14,
+    zIndex: 2
+  },
 
   TournamentGradient: {
     flex: 1,
@@ -52,7 +65,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     lineHeight: 18,
     marginLeft: 2,
     fontFamily: fonts.medium,
-    color: colors.palette.black212,
+    color: colors.palette.black212
   },
 
   MessageTextBox: {
@@ -60,9 +73,12 @@ export const makeStyles = createStyleSheet((colors) => ({
     marginTop: 16
   } as ViewStyle,
 
+  MessageBoxView: {
+    position: 'absolute'
+    // bottom: -Device.screenWidth * 0.28,
+  } as ViewStyle,
+
   MessageBox: {
-    position: 'absolute',
-    bottom: -Device.screenWidth * 0.04,
     paddingHorizontal: 4,
     paddingVertical: 6,
     width: 320,

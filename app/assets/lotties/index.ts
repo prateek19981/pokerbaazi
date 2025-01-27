@@ -197,6 +197,7 @@ export const Lotties = {
   /** OFC */
   OFCFantasy: { uri: 'fantasy_lottie.lottie' },
   OfcConfettie: require('./json/ofc-confetti.json'),
+  PoyConfetti: require('./json/poy-confetti.json'),
 
   CoinAnimation: require('./json/coin-animation.json'),
   LoaderDots: require('./json/loader-dots.json'),

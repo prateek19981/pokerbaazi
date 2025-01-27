@@ -21,7 +21,6 @@ export const PoyLeaderboardUpdationModal: React.FC = observer(() => {
   const { username, location, points, rank, rankJump, scoreJump, prize, img } = currentUserModalData
   const isInItm = prize != '' && prize != '0'
   const currentRouteName = store.NavigationState.currentRouteName
-  if (currentRouteName != 'Home') return
 
   const isRankUp = rankJump > 0
   const onModalHide = (): void => {
@@ -46,6 +45,7 @@ export const PoyLeaderboardUpdationModal: React.FC = observer(() => {
 
   const backgroundImage = getBackgroundImage()
 
+  if (currentRouteName != 'Home') return
   return (
     <SwipeModal
       tag={'ReKycModal'}

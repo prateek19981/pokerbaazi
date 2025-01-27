@@ -10,14 +10,15 @@ export const makeStyles = createStyleSheet((colors) => ({
   } as ViewStyle,
 
   ProgressBar: {
-    width: 174,
-    height: 180
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 90
   } as ViewStyle,
 
   LabelContainer: {
     position: 'absolute',
-    top: 36,
-    left: 28,
+    top: 35,
+    left: 27,
     alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
@@ -36,6 +37,10 @@ export const makeStyles = createStyleSheet((colors) => ({
     height: 24,
     width: 24
   } as ImageStyle,
+
+  AnimatedNumberContainer: {
+    paddingBottom: 8
+  } as ViewStyle,
 
   LabelText: {
     color: colors.palette.black212,

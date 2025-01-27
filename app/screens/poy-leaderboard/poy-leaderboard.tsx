@@ -1,4 +1,5 @@
 import { getImage } from '@assets'
+import { Device } from '@baazi-games/rn-utils-device'
 import {
   CustomImage,
   CustomText,
@@ -18,7 +19,7 @@ import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
-import Reanimated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
+import Reanimated, { runOnJS, useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 import {
   FaqSection,
   ForMoreUpdate,
@@ -34,8 +35,11 @@ import InfoPageModal from './components/info-page-modals/info-page-modal.tsx'
 
 import { makeStyles } from './poy-leadboard.styles.ts'
 
+export interface IPoyTournamentRef {
+  updateIsPlayLottie: (stats: boolean) => void
+}
 interface ClaimDetailsProps {
-  route: { params: { disableAnimation?: boolean; goBackRoute?: string; goBackRouteParams?: any } }
+  route: { params: { disableAnimation?: boolean; goBackRoute?: string; goBackRouteParams?: ObjectType } }
 }
 
 export const PoyLeaderboard: FunctionComponent<ClaimDetailsProps> = observer(({ route }) => {
@@ -47,7 +51,12 @@ export const PoyLeaderboard: FunctionComponent<ClaimDetailsProps> = observer(({ 
   const { poyLeaderboardConfig } = store.AppStaticConfigStore
   const { preCase, duringCase, mainScreen } = poyLeaderboardConfig
   const { endsDate } = preCase || {}
-  const { poyLeaderBoardScreenCount, updatePoyLeaderBoardScreenCount } = store.AppStateStore
+  const {
+    poyLeaderBoardScreenCount,
+    updatePoyLeaderBoardScreenCount,
+    tournamentCompletedWidgetViewCount,
+    updateTournamentCompletedWidgetViewCount
+  } = store.AppStateStore
   const { poyLb = [] } = store.AppConfigStore
   const isPreCaseActive = isPreCase(poyLeaderboardConfig)
   const {
@@ -62,24 +71,60 @@ export const PoyLeaderboard: FunctionComponent<ClaimDetailsProps> = observer(({ 
   const [isLoading, setIsLoading] = useState(false)
   const [reloadScreen, setReloadScreen] = useState('start')
 
+  const fetchData = async (): Promise<void> => {
+    if (!isPreCaseActive) {
+      setIsLoading(true)
+      await fetchSkillScoreData()
+      setIsLoading(false)
+    }
+  }
   useEffect(() => {
-    (async (): Promise<void> => {
-      if (!isPreCaseActive) {
-        setIsLoading(true)
-        await fetchSkillScoreData()
-        setIsLoading(false)
-      }
-    })()
+    fetchData()
   }, [isPreCaseActive])
   useEffect(() => (): void => updatePoyLeaderBoardScreenCount(poyLeaderBoardScreenCount + 1), [])
 
+  const sectionsList = (isPreCaseActive ? preCase : duringCase).sectionsOrder.map((key) => ({
+    key,
+    ...(poyLeaderboardConfig?.sections[key] || {})
+  }))
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
   const scrollY = useSharedValue(0, true)
+  const [tournamentPlayedLayout, setTournamentPlayedLayout] = useState({ height: 0, width: 0, x: 0, y: 0 })
+  const poyTournamentCountRef = useRef<IPoyTournamentRef>(null)
+  const isLottiePlayed = useRef(false)
 
-  const onScrollListener = useAnimatedScrollHandler(({ contentOffset: { y } }) => {
-    scrollY.value = y
+  const calculateLottieFlag = (y): void => {
+    const tournamentPlayed = user3DayData.tournamentPlayed
+    const { tournamentRequired = 120, timesToShow120tournamentAnimation = 2 } = sectionsList[SECTION_NAMES.TOURNAMENT_PLAYED] || {}
+    if (
+      tournamentPlayedLayout.height &&
+      tournamentPlayed >= tournamentRequired &&
+      tournamentCompletedWidgetViewCount < timesToShow120tournamentAnimation &&
+      !isLottiePlayed?.current
+    ) {
+      const startPosition =
+        tournamentPlayedLayout?.y +
+        Device.screenWidth * mainScreen?.headerImageRatio -
+        (Device.screenHeight - tournamentPlayedLayout.height * 0.8)
+      const endPosition =
+        tournamentPlayedLayout?.y + Device.screenWidth * mainScreen?.headerImageRatio + tournamentPlayedLayout.height * 0.3
+      if (y >= startPosition && y <= endPosition) {
+        isLottiePlayed.current = true
+        poyTournamentCountRef?.current?.updateIsPlayLottie(true)
+      }
+    }
+  }
+
+  const onScrollListener = useAnimatedScrollHandler({
+    onScroll: (event) => {
+      scrollY.value = event.contentOffset.y
+    },
+    onEndDrag: (event) => {
+      ;('worklet')
+      runOnJS(calculateLottieFlag)(event.contentOffset.y)
+    }
   })
 
   const [whatElementY, setWhatElementY] = useState({ y: 0, height: 0 })
@@ -93,10 +138,6 @@ export const PoyLeaderboard: FunctionComponent<ClaimDetailsProps> = observer(({ 
   const eventFunction = (cta: string): void => {
     trackEventCleverTap(TRACK_EVENTS.POY_PAGE_CLICKED, store?.AuthStore, { cta: cta })
   }
-  const sectionsList = (isPreCaseActive ? preCase : duringCase).sectionsOrder.map((key) => ({
-    key,
-    ...(poyLeaderboardConfig?.sections[key] || {})
-  }))
 
   useFocusEffect(() => {
     if (isOpenedFromUserListInfo && scrollViewRef?.current) {
@@ -154,6 +195,7 @@ export const PoyLeaderboard: FunctionComponent<ClaimDetailsProps> = observer(({ 
         return !isUserListFetched || userList.length
           ? (
             <TournamentPlayed
+              poyTournamentCountRef={poyTournamentCountRef}
               key={item.key}
               title={item.title}
               unlockPoints={item.unlockPoints}
@@ -163,6 +205,10 @@ export const PoyLeaderboard: FunctionComponent<ClaimDetailsProps> = observer(({ 
               completeMessage1={item.completeMessage1}
               completeMessage2={item.completeMessage2}
               user3DayData={user3DayData}
+              setTournamentPlayedLayout={setTournamentPlayedLayout}
+              updateTournamentCompletedWidgetViewCount={updateTournamentCompletedWidgetViewCount}
+              tournamentCompletedWidgetViewCount={tournamentCompletedWidgetViewCount}
+              timesToShow120tournamentAnimation={item?.timesToShow120tournamentAnimation || 2}
             />
           )
           : null

@@ -1,4 +1,3 @@
-import { Device } from '@baazi-games/rn-utils-device'
 import { createStyleSheet, fonts } from '@theme'
 import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
 

@@ -77,6 +77,7 @@ export const poyLeaderboardConfig = {
     TOURNAMENT_PLAYED: {
       title: 'Tournaments Played This Year',
       tournamentRequired: 120,
+      timesToShow120tournamentAnimation: 2,
       unlockPoints: '50',
       unlockPointsTitle: 'POY Points',
       message1: 'Play 120 tournaments &',
