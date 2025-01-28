@@ -7,7 +7,7 @@ import { Storage } from '@baazi-games/rn-utils-storage'
 import { BottomSheetDialogProps } from '@components'
 import { ChatBot, RNBranch } from '@services'
 import { config } from '@config'
-import { StoreRef } from '@models'
+import { defaultTourneyFilterValues, StoreRef } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { GameLobbyUtils, RootNavigation } from '@utils'
@@ -76,6 +76,34 @@ const handleCleverTapEvent = (source: string): void => {
 }
 
 const handleLobbyListingNavigation = (route: string, params?: ExtraParamsType, replace = false): void => {
+
+  if (route === 'HomeTourney' && params && parseBool(params.filters) && StoreRef.store) {
+    StoreRef.store.HomeTourneysListStore.filterDetails.resetFilter()
+    StoreRef.store.HomeTourneysListStore.filterDetails.applyFilter({
+      buyInHigh: parseBool(params.buyInHigh) || defaultTourneyFilterValues.buyInHigh,
+      buyInLow: parseBool(params.buyInLow) || defaultTourneyFilterValues.buyInLow,
+      buyInMid: parseBool(params.buyInMid) || defaultTourneyFilterValues.buyInMid,
+      categoryFeatured: parseBool(params.categoryFeatured) || defaultTourneyFilterValues.categoryFeatured,
+      categoryHideSatellites: parseBool(params.categoryHideSatellites) || defaultTourneyFilterValues.categoryHideSatellites,
+      categoryStarted: parseBool(params.categoryStarted) || defaultTourneyFilterValues.categoryStarted,
+      categoryUpcoming: parseBool(params.categoryUpcoming) || defaultTourneyFilterValues.categoryUpcoming,
+      formatAll: parseBool(params.formatAll) || defaultTourneyFilterValues.formatAll,
+      formatFreezeOut: parseBool(params.formatFreezeOut) || defaultTourneyFilterValues.formatFreezeOut,
+      formatKnockOut: parseBool(params.formatKnockOut) || defaultTourneyFilterValues.formatKnockOut,
+      formatLiveTournaments: parseBool(params.formatLiveTournaments) || defaultTourneyFilterValues.formatLiveTournaments,
+      formatMultiFlight: parseBool(params.formatMultiFlight) || defaultTourneyFilterValues.formatMultiFlight,
+      formatReBuyAddOn: parseBool(params.formatReBuyAddOn) || defaultTourneyFilterValues.formatReBuyAddOn,
+      formatReEntry: parseBool(params.formatReEntry) || defaultTourneyFilterValues.formatReEntry,
+      formatTimeBomb: parseBool(params.formatTimeBomb) || defaultTourneyFilterValues.formatTimeBomb,
+      formatWinTheButtons: parseBool(params.formatWinTheButtons) || defaultTourneyFilterValues.formatWinTheButtons,
+      gameTypePlo: parseBool(params.gameTypePlo) || defaultTourneyFilterValues.gameTypePlo,
+      gameTypeTexas: parseBool(params.gameTypeTexas) || defaultTourneyFilterValues.gameTypeTexas,
+      maxBuyIn: +(params.maxBuyIn || 0) || defaultTourneyFilterValues.maxBuyIn,
+      minBuyIn: +(params.minBuyIn || 0) || defaultTourneyFilterValues.minBuyIn,
+      sortBy: params.sortBy || defaultTourneyFilterValues.sortBy
+    })
+  }
+
   if (replace) {
     RootNavigation.dispatch(StackActions.replace(route, params))
   } else {

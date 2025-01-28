@@ -52,6 +52,28 @@ type ExtraParamsType = {
   gameListType?: string
   screen?: string
   triggerEvent?: string | ObjectType
+  buyInHigh?: string
+  buyInLow?: string
+  buyInMid?: string
+  filters?: boolean
+  categoryFeatured?: string
+  categoryHideSatellites?: string
+  categoryStarted?: string
+  categoryUpcoming?: string
+  formatAll?: string
+  formatFreezeOut?: string
+  formatKnockOut?: string
+  formatLiveTournaments?: string
+  formatMultiFlight?: string
+  formatReBuyAddOn?: string
+  formatReEntry?: string
+  formatTimeBomb?: string
+  formatWinTheButtons?: string
+  gameTypePlo?: string
+  gameTypeTexas?: string
+  maxBuyIn?: string
+  minBuyIn?: string
+  sortBy?: string
 }
 
 type RedirectionParamsType = {

@@ -22,7 +22,7 @@ export const category = {
   hideSatellites: { label: 'Last Registration', defaultValue: false }
 }
 
-export const defaultFilterValues = {
+export const defaultTourneyFilterValues = {
   sortBy: SortByEnum.TIME_ASCENDING,
   gameTypeTexas: false,
   gameTypePlo: false,
@@ -267,10 +267,10 @@ export const HomeTourneyFilterModel = types
   }))
   .actions((self) => ({
     resetFilter: (): void => {
-      Object.assign(self, defaultFilterValues)
+      Object.assign(self, defaultTourneyFilterValues)
     },
 
-    applyFilter: (filterData: { [key: string]: string }): void => {
+    applyFilter: (filterData: { [key: string]: string | boolean| number }): void => {
       Object.assign(self, filterData)
     }
   }))

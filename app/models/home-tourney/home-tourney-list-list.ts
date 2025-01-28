@@ -4,7 +4,7 @@ import { LOBBY_TYPE, TOURNEY_LIST_STATUS, TOURNEY_VARIANT } from '@constants'
 import { Api } from '@services'
 import { settleAllPromises } from '@utils'
 
-import { defaultFilterValues, HomeTourneyFilterModel } from './home-tourney-list-filter'
+import { defaultTourneyFilterValues, HomeTourneyFilterModel } from './home-tourney-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -93,7 +93,7 @@ export const HomeTourneyListModel = types
   .extend(withEnvironment)
   .extend(withRootStore)
   .props({
-    filterDetails: types.optional(HomeTourneyFilterModel, defaultFilterValues)
+    filterDetails: types.optional(HomeTourneyFilterModel, defaultTourneyFilterValues)
   })
   .volatile(() => ({
     list: [] as TourneyType[],
