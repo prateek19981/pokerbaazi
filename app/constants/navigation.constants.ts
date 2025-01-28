@@ -135,8 +135,17 @@ export const FooterTabsMain: TabItemsData = {
   NpsHomeScreen: {
     iconActive: 'footer-nps-active',
     iconInactive: 'footer-nps-inactive',
-    label: '',
-    key: 'nps-home'
+    key: 'nps-home',
+    label: 'NPS',
+    isDark: true,
+    isLottie: true,
+    lottieLight: Lotties.NPSHomeLight,
+    lottieDark: Lotties.NPSHomeDark,
+    lottieSpeed: 1,
+    lottieStyle: {
+      height: 20,
+      width: 20
+    }
   },
   Winners: {
     iconActive: 'footer-winners-active',
@@ -275,7 +284,8 @@ export const MESSAGE_TYPE = {
   NAVIGATION: 'NAVIGATION',
   GA_EVENT: 'GA_EVENT',
   CT_EVENT: 'CT_EVENT',
-  REFRESH_TOKEN: 'REFRESH_TOKEN'
+  REFRESH_TOKEN: 'REFRESH_TOKEN',
+  GO_BACK: 'GO_BACK'
 }
 
 export const POKER_TV_TABS = {

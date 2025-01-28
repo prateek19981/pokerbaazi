@@ -44,7 +44,8 @@ export const getActiveRouteName = (state: NavigationState | PartialState<Navigat
 
 export const getTabOptions = (tabItem: TabItem, tabBarBadgeValue: number|null = null): ScreenOptionsType => ({
   tabBarTestID: `test-${tabItem.key}`,
-  tabBarStyle: tabItem.label ? { position: 'absolute' } : { display: 'none' },
+  tabBarStyle: tabItem.label ? { position: 'absolute',  borderTopWidth: 0, }
+    : { display: 'none',  borderTopWidth: 0 },
   tabBarIcon: ({ focused }) => <TabBarIcon focused={focused} tabItem={tabItem} />,
   tabBarLabel: ({ focused }) => <TabBarLabel focused={focused} tabItem={tabItem} />,
   tabBarLabelPosition: 'below-icon',
@@ -85,8 +86,15 @@ export const schoolTabBarListeners = (screenName: string): {tabPress: () => void
   }
 })
 
-export const mainTabBarListeners = (): {tabPress: () => void} => ({
-  tabPress: (): void => {
-    AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
+export const mainTabBarListeners = ({ navigation, route }) => ({
+  tabPress: (e) => {
+    const state = navigation.getState()
+    const currentRoute = state.routes[state.index].name
+
+    if (currentRoute === route.name) {
+      e.preventDefault()
+    } else {
+      AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
+    }
   }
 })

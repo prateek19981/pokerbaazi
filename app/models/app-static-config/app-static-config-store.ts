@@ -18,7 +18,7 @@ import { allinOrFoldGameConfig } from './allin-fold-game-config'
 import { appInboxConfig } from './app-inbox-config'
 import { appReviewConfig } from './app-review-config'
 import { badBeatCounterConfig } from './bad-beat-counter-config'
-import { bottomTabsConfig } from './bottom-tabs-config'
+import { bottomTabsConfigV2 } from './bottom-tabs-config'
 import { cashGameConfig } from './cash-game-config'
 import { bombPotConfig } from './bomb-pot-config'
 import { facebookPictureConfig } from './facebook-picture-config'
@@ -104,7 +104,7 @@ export const AppStaticConfigData = {
     homeBanners: {}
   },
   biometricsConfig,
-  bottomTabsConfig,
+  bottomTabsConfigV2,
   cashGameConfig,
   bombPotConfig,
   cashierConfig,
@@ -336,7 +336,7 @@ export const AppStaticConfigModel = types
     ),
     baseHomeConfig: types.frozen(AppStaticConfigData.baseHomeConfig),
     biometricsConfig: types.frozen(AppStaticConfigData.biometricsConfig),
-    bottomTabsConfig: types.frozen(AppStaticConfigData.bottomTabsConfig),
+    bottomTabsConfigV2: types.frozen(AppStaticConfigData.bottomTabsConfigV2),
     cashGameConfig: types.frozen(AppStaticConfigData.cashGameConfig),
     bombPotConfig: types.frozen(AppStaticConfigData.bombPotConfig),
     cashierConfig: types.frozen(AppStaticConfigData.cashierConfig),

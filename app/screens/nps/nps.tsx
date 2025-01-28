@@ -190,7 +190,7 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
 
   return (
     <CustomView style={styles.Container}>
-      <ScreenHeader title={'National Poker Series 2025'} containerStyle={styles.HeaderContainer} titleStyle={styles.HeaderTitle}/>
+      <ScreenHeader title={'National Poker Series 2025'} containerStyle={styles.HeaderContainer} titleStyle={styles.HeaderTitle} leftComponent={<></>}/>
       {isLoading
         ? <ShimmerLoader isShimmer={false} color={colors.palette.white008} /> :
         <CustomFlatList

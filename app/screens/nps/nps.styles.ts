@@ -12,7 +12,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ContentContainer: {
-    flexGrow: 1
+    flexGrow: 1,
+    paddingBottom: 60
   } as ViewStyle,
 
   HeaderContainer: {

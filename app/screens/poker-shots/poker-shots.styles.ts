@@ -21,7 +21,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 0,
     opacity: 0.99,
     minHeight: 1,
-    height: Device.screenHeight - Device.statusBarHeight - (Device.insetBottom + 44),
+    height: Device.screenHeight - Device.statusBarHeight,
     backgroundColor: colors.pokerShotsPrimaryColor,
   } as ViewStyle,
 })

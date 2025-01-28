@@ -11,11 +11,13 @@ import {
   CustomTouchable,
   CustomView,
   ReanimatedCarousel,
-  CustomVideo
+  CustomVideo,
+  CustomImage
 } from '@components'
 import { ViewStyle } from 'react-native'
 import { styles } from './nps-video-carousel.styles'
 import { ResizeMode } from 'react-native-video'
+import { getImage } from '@assets'
 
 interface NPSVideoCarouselProps {
   list: Array<DeeplinkNavigationDataType>
@@ -36,6 +38,8 @@ interface NPSVideoCarouselProps {
 export const NPSVideoCarousel: React.FunctionComponent<NPSVideoCarouselProps> = React.memo((props) => {
   const [activeIndex, setActiveIndex] = useState<number>(0)
   const isFocused = useIsFocused()
+  const [videoLoading, setVideoLoading] = useState<boolean[]>(Array(props.list.length).fill(true))
+  const videoRefs = useRef<Array<any>>([])
   const { containerStyle = {}, paginationContainer = {}, list = [], showPagination = false, width = Device.screenWidth, autoPlay = false, showShadow = false, isEnabled = true, loop = true, testID = '', bannerType = '', order = 0 } = props
   if (!list.length) return null
 
@@ -54,6 +58,22 @@ export const NPSVideoCarousel: React.FunctionComponent<NPSVideoCarouselProps> = 
       ))}
     </CustomView>
   )
+  const handleLoadStart = useCallback((index: number) => {
+    setVideoLoading((prev) => {
+      const updated = [...prev]
+      updated[index] = true
+      return updated
+    })
+  }, [])
+
+  const handleLoadComplete = useCallback((index: number) => {
+    setVideoLoading((prev) => {
+      const updated = [...prev]
+      updated[index] = false
+      return updated
+    })
+    videoRefs.current[index]?.playAsync()
+  }, [])
 
   const getHeight = useCallback((): number =>
     (width * 9) / 16 // 16:9 aspect ratio
@@ -86,7 +106,15 @@ export const NPSVideoCarousel: React.FunctionComponent<NPSVideoCarouselProps> = 
         activeOpacity={activeOpacity}
         style={[styles.SectionBanner, order === 1 ? styles.SectionBottomStroke : styles.SectionStroke, showShadow && styles.SectionBannerShadow, { width: order !== 1 ? width - 1 : width, height: getHeight() }]}
       >
+        {videoLoading[index] && (
+          <CustomImage
+            source={getImage('image_nps_video_thumbnail') }
+            style={[styles.CarouselImage, { height: getHeight() }]}
+            resizeMode="cover"
+          />
+        )}
         <CustomVideo
+          ref={(ref) => (videoRefs.current[index] = ref)}
           playInBackground={true}
           muted={true}
           resizeMode={ResizeMode.COVER}
@@ -99,6 +127,8 @@ export const NPSVideoCarousel: React.FunctionComponent<NPSVideoCarouselProps> = 
           key={`${item?.id}`}
           useTextureView={false}
           disableFocus={true}
+          onLoadStart={() => handleLoadStart(index)}
+          onLoad={() => handleLoadComplete(index)}
         />
       </CustomTouchable>
     )

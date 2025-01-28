@@ -167,6 +167,8 @@ export const Lotties = {
   FooterPokerTv: { uri: 'footer_poker_tv.lottie' },
   FooterLearnPoker: { uri: 'footer_learn_poker.lottie' },
   FooterPokerShots: { uri: 'footer_poker_shots.lottie' },
+  NPSHomeLight: { uri: 'nps_active.lottie' },
+  NPSHomeDark: { uri: 'nps_inactive.lottie' },
 
   /** Others */
   AppUpdates: { uri: 'update.lottie' },

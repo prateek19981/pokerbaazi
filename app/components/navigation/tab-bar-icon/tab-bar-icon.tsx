@@ -15,7 +15,7 @@ const TabBarIconComponent: React.FunctionComponent<TabBarIconProps> = (props) =>
 
   switch (tabItem.key) {
     case FooterTabsMain.NpsHomeScreen.key:
-      return <TabBarIconNps />
+      return <TabBarIconNps tabItem={tabItem} focused={focused}/>
     case FooterTabsSchool.PracticeGames.key:
       return <TabBarIconFreeGames focused={focused}/>
     default:

@@ -1,8 +1,8 @@
-export const bottomTabsConfig = {
+export const bottomTabsConfigV2 = {
   tabs: [
     { name: 'Home' },
     { name: 'PokerTV' },
-    { name: 'PokerShots' },
+    { name: 'NpsHomeScreen' },
     { name: 'Cashier' },
     { name: 'More' }
   ],

@@ -3,7 +3,7 @@ import { View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 import WebView from 'react-native-webview'
-import { useFocusEffect } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 
 import { config } from '@config'
 import { ApiService, getNewFirebaseToken, Logger } from '@services'
@@ -18,8 +18,9 @@ interface PokerShotsProps {
   route?: ObjectType
 }
 
-export const PokerShots = observer((props:PokerShotsProps) => {
+export const PokerShots = observer((props: PokerShotsProps) => {
   const store = useStores()
+  const navigation = useNavigation()
 
   const { screenName = '' } = props.route.params || {}
 
@@ -39,8 +40,13 @@ export const PokerShots = observer((props:PokerShotsProps) => {
   const handleBrowserMessage = async ({ nativeEvent: { data: message } }) => {
     try {
       const params: DeeplinkNavigationDataType = JSON.parse(message)
-
-      if (params.type === MESSAGE_TYPE.GA_EVENT) {
+      if (params.type === MESSAGE_TYPE.GO_BACK) {
+        if (webViewRef.current?.canGoBack) {
+          webViewRef.current.goBack()
+        } else {
+          navigation.goBack()
+        }
+      } else if (params.type === MESSAGE_TYPE.GA_EVENT) {
         if (params.eventName) {
           trackCustomEventFirebase(params.eventName, store.AuthStore, params.eventParams || {})
         }
@@ -70,33 +76,31 @@ export const PokerShots = observer((props:PokerShotsProps) => {
     store.UserStore.updatePokerShotsLastLogin()
   })
 
-  return useMemo(() => {
-    return (
-      <View style={styles.Container}>
-        <View style={styles.Header} />
-        <Animated.View style={[styles.WebViewContainer, webViewAnimatedStyle]}>
-          <WebView
-            ref={webViewRef}
-            source={{ uri, method: 'GET' }}
-            javaScriptEnabled={true}
-            domStorageEnabled={true}
-            startInLoadingState={true}
-            originWhitelist={['*']}
-            onMessage={handleBrowserMessage}
-            style={styles.WebView}
-            androidLayerType={'hardware'}
-            onLoadEnd={onLoadingFinished}
-            onLoadError={onLoadingFinished}
-            allowsFullscreenVideo={true}
-            // For media autoplay
-            mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
-            showsHorizontalScrollIndicator={false}
-            showsVerticalScrollIndicator={false}
-            textInteractionEnabled={false}
-            webviewDebuggingEnabled={!Device.isRelease}
-          />
-        </Animated.View>
-      </View>
-    )
-  }, [uri])
+  return useMemo(() => (
+    <View style={styles.Container}>
+      <View style={styles.Header} />
+      <Animated.View style={[styles.WebViewContainer, webViewAnimatedStyle]}>
+        <WebView
+          ref={webViewRef}
+          source={{ uri, method: 'GET' }}
+          javaScriptEnabled={true}
+          domStorageEnabled={true}
+          startInLoadingState={true}
+          originWhitelist={['*']}
+          onMessage={handleBrowserMessage}
+          style={styles.WebView}
+          androidLayerType={'hardware'}
+          onLoadEnd={onLoadingFinished}
+          onLoadError={onLoadingFinished}
+          allowsFullscreenVideo={true}
+          // For media autoplay
+          mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
+          showsHorizontalScrollIndicator={false}
+          showsVerticalScrollIndicator={false}
+          textInteractionEnabled={false}
+          webviewDebuggingEnabled={!Device.isRelease}
+        />
+      </Animated.View>
+    </View>
+  ), [uri])
 })

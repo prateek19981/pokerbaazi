@@ -560,7 +560,10 @@ export const AllImages = [
   'image_profile_drawer_bg',
   'image_mega_reward_gradient_text',
   'image_checkered_flag',
-  'image_pt_faq_icon'
+  'image_pt_faq_icon',
+  'image_nps_bottom_icon_dark',
+  'image_nps_bottom_icon_light',
+  'image_nps_video_thumbnail'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -1049,6 +1052,9 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     // NPS
     case 'image_nps_rank_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/rank.webp`)
     case 'image_nps_terms_conditions': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-terms-conditions.webp`)
+    case 'image_nps_bottom_icon_dark':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-bottom-tab-dark.webp`)
+    case 'image_nps_bottom_icon_light':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-bottom-tab-light.webp`)
+    case 'image_nps_video_thumbnail':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-video-section-thumbnail.webp`)
 
     // Personalised Target
     case 'personalized_targets': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/personalized-targets.webp`)

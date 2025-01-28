@@ -23,9 +23,7 @@ export const NPSModel = types
   .extend(withRootStore)
   .volatile(() => ({
     npsHomeSectionsConfig: [],
-    npsShortVideo: {},
-    npsGridVideo: {},
-    npsLinearVideo: {}
+    activeTabData: {}
   }))
   .actions((self) => ({
     getNPSHomeSectionsConfig: flow(function *() {
@@ -47,7 +45,9 @@ export const NPSModel = types
         self.rootStore.onApiError({ error, defaultError: '', sentryLogText: 'getNPSHomeSectionsData' })
       }
     }),
-
+    setActiveTabData(data: object) {
+      self.activeTabData = data
+    },
     fetchNpsSections: flow(function *(
       sectionId: number,
       sectionType: 'series' | 'sub_series',

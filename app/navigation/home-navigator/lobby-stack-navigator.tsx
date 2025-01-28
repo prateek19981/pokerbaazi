@@ -143,6 +143,17 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore): JSX.Element =
         />
       )
     }
+    case 'NpsHomeScreen': {
+      return (
+        <LobbyTabs.Screen
+          key={tabItem.name}
+          name="NPS"
+          getComponent={() => getScreen('NPS')}
+          options={{ ...getTabOptions(FooterTabsMain.NpsHomeScreen, null), ...(tabItem.options || {}) }}
+          listeners={mainTabBarListeners}
+        />
+      )
+    }
 
     default: {
       return (
@@ -163,7 +174,7 @@ const LobbyTabsNavigator = !Device.isFull
   : observer((props) => {
     const store = useStores()
 
-    const homeBottomTabs = store.AppStaticConfigStore.bottomTabsConfig?.tabs || DEFAULT_TABS
+    const homeBottomTabs = store.AppStaticConfigStore.bottomTabsConfigV2?.tabs || DEFAULT_TABS
 
     return (
       <LobbyTabs.Navigator
