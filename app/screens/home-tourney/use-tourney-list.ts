@@ -85,11 +85,13 @@ export const useTourneyListGraphQL = (lobbyType: LobbyType, onError: FunctionTyp
           data.listTournaments.tournamentList[tourneyStatus]?.forEach((tourney: TourneyType) => {
             if (!tourney.isNGE) {
               allTourneys.push(tourney)
-              if (tourneyStatus === 'REGISTERED') {
-                registeredTourneys.push(tourney)
-              }
             }
           })
+        })
+        data.listTournaments.tournamentList?.REGISTERED?.forEach((tourney: TourneyType) => {
+          if (!tourney.isNGE) {
+            registeredTourneys.push(tourney)
+          }
         })
       } else {
         tourneyStatuses.forEach((tourneyStatus) => {

@@ -131,17 +131,23 @@ export const MyRegisteredTourneyListCompactComponent: FC<MyRegisteredTourneyList
   return (
     <View style={styles.SectionContainer}>
       <SectionHeader onPress={onPress} title={title} />
-      <CustomHorizontalList
-        testID="games-lobby-tournaments-my-tourney-compact-horizontal-list"
-        keyExtractor={(_, index) => `MY_TOURNAMENT-${String(index)}`}
-        containerStyle={styles.SectionBannerContainer}
-        contentContainerStyle={styles.ScrollableView}
-        scrollEnabled={true}
-        data={registeredTourneyList}
-        renderItem={renderItem}
-        ListEmptyComponent={EmptyListComponent}
-        showIndicator={showCustomScrollbar && registeredTourneyList?.length > 1}
-      />
+      {
+        registeredTourneyList.length > 1
+          ? (
+            <CustomHorizontalList
+              testID="games-lobby-tournaments-my-tourney-compact-horizontal-list"
+              keyExtractor={(_, index) => `MY_TOURNAMENT-${String(index)}`}
+              containerStyle={styles.SectionBannerContainer}
+              contentContainerStyle={styles.ScrollableView}
+              scrollEnabled={true}
+              data={registeredTourneyList}
+              renderItem={renderItem}
+              ListEmptyComponent={EmptyListComponent}
+              showIndicator={showCustomScrollbar && registeredTourneyList?.length > 1}
+            />
+          )
+          : renderItem({ item: registeredTourneyList[0] })
+      }
     </View>
   )
 }
