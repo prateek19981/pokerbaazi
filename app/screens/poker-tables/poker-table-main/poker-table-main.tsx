@@ -353,6 +353,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           })
 
           if (missionsEnabled) {
+            PubSubService.sendEvent(EVENT_CONSTANTS.JOIN_TABLE_MISSION)
             PubSubService.sendEvent(EVENT_CONSTANTS.ALL_USER_MISSION_INFO)
           }
 

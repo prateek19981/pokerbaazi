@@ -13,7 +13,11 @@ export const CENTRIFUGE_EVENT_NAMES = {
   [EVENT_CONSTANTS.CURRENT_LEADERBOARD_STATS]: 'current_leaderboard_stats_v2:LB#',
   [EVENT_CONSTANTS.JOIN_TABLE_OFC]: 'client-join_table_ofc:OFC#',
   [EVENT_CONSTANTS.CURRENT_OFC_STATS]: 'current_ofc_stats:OFC#',
-  [EVENT_CONSTANTS.MY_MISSION_EARNED_COINS]: 'my_mission_earned_coins:PT#'
+  [EVENT_CONSTANTS.MY_MISSION_EARNED_COINS]: 'my_mission_earned_coins:PT#',
+  [EVENT_CONSTANTS.JOIN_TABLE_MISSION]: 'client-join_table_missions:UM#',
+  [EVENT_CONSTANTS.USER_MISSION_PROGRESS]: 'user_mission_progress:UM#',
+  [EVENT_CONSTANTS.ALL_USER_MISSION_INFO]: 'all-user-mission-info:UM#',
+  [EVENT_CONSTANTS.USER_MISSION_ASSIGNED_TASK]: 'user-mission-assigned-task:UM#'
 }
 
 const CONNECTION_STATES = {

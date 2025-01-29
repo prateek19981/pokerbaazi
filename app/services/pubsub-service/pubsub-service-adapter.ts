@@ -36,7 +36,8 @@ export enum EVENT_CONSTANTS {
   USER_MISSION_ASSIGNED_TASK = 'user-mission-assigned-task',
   ALL_USER_MISSION_INFO = 'all-user-mission-info',
   JOIN_TABLE_OFC = 'join_table_ofc',
-  CURRENT_OFC_STATS = 'current_ofc_stats'
+  CURRENT_OFC_STATS = 'current_ofc_stats',
+  JOIN_TABLE_MISSION = 'join_table_missions',
 }
 
 export enum EVENT_SERVICES {
