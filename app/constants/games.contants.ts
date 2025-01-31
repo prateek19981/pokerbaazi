@@ -201,8 +201,8 @@ export enum TOURNEY_TYPE {
 }
 
 export enum TOURNEY_TYPE_DESC {
-  CASH = 'Ring',
-  ZOOM = 'Zoom',
+  CASH = 'Cash',
+  ZOOM = 'Flash',
   ALL_IN = 'ALL-IN OR FOLD'
 }
 

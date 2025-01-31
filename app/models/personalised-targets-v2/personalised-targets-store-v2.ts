@@ -244,8 +244,8 @@ const personalisedTargetActions = (self) => ({
           const isMiniGameType = gameTypes.find(gameType => gameType.minigameTypeId === table.gameId)
           const isStake = stakes.replace(/\s/g, '').split(',')?.find(stake => stake === `${gameSmallBlind}/${gameBigBlind}`)
           const isOFPpoint = ofpPoints.replace(/\s/g, '').split(',')?.find(points => points === `${pointValue}`)
-          const isGameFormat = gameFormat.split(',')?.find(format => format === `${tournamentType}`)
-          if ((isMiniGameType || isGameFormat) && ((!isOFC && isStake) || (isOFC && isOFPpoint))) {
+          const isGameFormat = gameFormat.includes(`${tournamentType}`)
+          if (isMiniGameType && isGameFormat && ((!isOFC && isStake) || (isOFC && isOFPpoint))) {
             return target
           }
         } catch (e) {
