@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 
 import { CustomButton, CustomImage, CustomLottieView, CustomScrollView, CustomText, CustomView, EmailDialog } from '@components'
-import { images } from '@utils'
+import { debounce, images } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './digilocker-details.styles'
@@ -19,6 +19,7 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const { onClickLetsBegin, onBackButtonPress } = props
+  const debounceOnClickLetsBegin = debounce(onClickLetsBegin, 500)
   const [showEmail, setShowEmail] = useState(false)
   const store = useStores()
   const { kycActiveWorkflow, kycIsUnableToFetch, reKycStatus, reKycWorkflow } = store.UserStore
@@ -73,9 +74,9 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
               <CustomImage source={getImage('image_kyc_digilocker_img')} style={styles.LockIcon} />
               <CustomText style={styles.LockIconText}>Why Digilocker?</CustomText>
             </CustomView>
-            <CustomText
-              style={styles.DescriptionText}
-            >{'Digilocker automatically verifies the documents that are needed to complete your KYC verification on PokerBaazi.'}</CustomText>
+            <CustomText style={styles.DescriptionText}>
+              {'Digilocker automatically verifies the documents that are needed to complete your KYC verification on PokerBaazi.'}
+            </CustomText>
             <CustomView style={[styles.Row, styles.GreenStrip]}>
               <CustomView style={styles.ShieldCircle}>
                 <CustomImage source={getImage('image_kyc_shield')} style={styles.ShieldImage} />
@@ -87,9 +88,9 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
           <CustomView style={styles.MakeSureContainer}>
             <CustomView style={styles.Row}>
               <CustomImage source={getImage('image_kyc_info')} style={styles.InfoIcon} />
-              <CustomText
-                style={styles.InfoIconText}
-              >{'Please ensure that Aadhaar Card & PAN \nCard are selected in the final screen.'}</CustomText>
+              <CustomText style={styles.InfoIconText}>
+                {'Please ensure that Aadhaar Card & PAN \nCard are selected in the final screen.'}
+              </CustomText>
             </CustomView>
             <CustomView style={styles.IssuedContainer}>
               <CustomView style={styles.Row}>
@@ -133,12 +134,12 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
               type="solid"
               style={styles.ProceedButton}
               titleStyle={styles.ProceedButtonText}
-              onPress={onClickLetsBegin}
+              onPress={debounceOnClickLetsBegin}
             />
           </CustomView>
         </CustomView>
       </CustomScrollView>
-      <EmailDialog isVisible={showEmail} onModalHide={() => setShowEmail(false)} onBackButtonPress={onBackButtonPress} />
+      <EmailDialog placeHolders={{}} isVisible={showEmail} onModalHide={() => setShowEmail(false)} onBackButtonPress={onBackButtonPress} />
     </>
   )
 })

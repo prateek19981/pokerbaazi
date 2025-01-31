@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { observer } from 'mobx-react-lite'
 
 import { CustomButton, CustomImage, CustomScrollView, CustomText, CustomView, ReanimatedCarousel } from '@components'
-import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { debounce, Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './selfie-details.styles'
@@ -64,6 +64,7 @@ export const SelfieDetails: React.FC = observer(() => {
   }
 
   const onCaptureSelfie = async (kycDoc, attemptCount = 0): Promise<void> => {
+    console.log('onCaptureSelfie callll')
     setLoading(true)
     let base64 = ''
     if (kycDoc.selfie.faceMatch && kycDoc.address.imageUrl) {
@@ -87,15 +88,21 @@ export const SelfieDetails: React.FC = observer(() => {
   }
 
   const launchSdk = async (): Promise<void> => {
+    setLoading(true)
     if (docDetails.selfie.attemptCount >= kycConfig.maxKycAttemptCount) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'kycAttemptExhausted' })
+      setLoading(false)
     } else {
       const result = await checkPermissionCamera()
       if (result) {
         onCaptureSelfie(docDetails, 0)
+      } else {
+        setLoading(false)
       }
     }
   }
+
+  const debounceLaunchSdk = debounce(() => launchSdk(), 500)
   const Pagination: React.FC = () => (
     <View style={styles.PaginationContainer}>
       {data.map((_, index) => (
@@ -143,11 +150,11 @@ export const SelfieDetails: React.FC = observer(() => {
             titleStyle={styles.ProceedButtonText}
             isLoading={isLoading}
             loaderColor={colors.palette.white}
-            onPress={launchSdk}
+            onPress={debounceLaunchSdk}
           />
         </CustomView>
       </CustomScrollView>
-      <CameraPermissionDialog handleSubmit={launchSdk} />
+      <CameraPermissionDialog handleSubmit={debounceLaunchSdk} />
     </>
   )
 })
