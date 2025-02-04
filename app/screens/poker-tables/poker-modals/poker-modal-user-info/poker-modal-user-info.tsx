@@ -226,7 +226,7 @@ export const PokerModalUserInfo = forwardRef((_, ref: ForwardedRef<PokerModalUse
 
   const onPressShotsLogo = useRef(() => {
     hide()
-    navigation.navigate('LobbyNavigator', { screen: 'PokerShots' })
+    navigation.navigate('PokerShots')
 
     const gameState = currentTable.current?.c?.gameState
     if (gameState) {

@@ -10,7 +10,7 @@ export const PoweredBy: FC = () => {
   const navigation = useNavigation()
 
   const onPoweredByPress = (): void => {
-    navigation.navigate('LobbyNavigator', { screen: 'PokerShots' })
+    navigation.navigate('PokerShots')
   }
 
   return (
