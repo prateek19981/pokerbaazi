@@ -8,6 +8,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ImageContainer: {
     flex: 1,
     width: Device.screenWidth,
+    paddingBottom: Device.isIOS ? 36 : 0,
   } as ImageStyle,
 
   Container: {

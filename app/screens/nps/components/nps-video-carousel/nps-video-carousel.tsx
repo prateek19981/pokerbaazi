@@ -1,6 +1,6 @@
 import { config } from '@config'
 import { StoreRef } from '@models'
-import { useIsFocused } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import {
   deeplinkNavigate,
   Device, TRACK_EVENTS, trackEventCleverTap
@@ -18,6 +18,7 @@ import { ViewStyle } from 'react-native'
 import { styles } from './nps-video-carousel.styles'
 import { ResizeMode } from 'react-native-video'
 import { getImage } from '@assets'
+import { POKER_VIDEO_DETAILS_FROM_TYPE } from '@constants'
 
 interface NPSVideoCarouselProps {
   list: Array<DeeplinkNavigationDataType>
@@ -38,6 +39,7 @@ interface NPSVideoCarouselProps {
 export const NPSVideoCarousel: React.FunctionComponent<NPSVideoCarouselProps> = React.memo((props) => {
   const [activeIndex, setActiveIndex] = useState<number>(0)
   const isFocused = useIsFocused()
+  const navigation = useNavigation()
   const [videoLoading, setVideoLoading] = useState<boolean[]>(Array(props.list.length).fill(true))
   const videoRefs = useRef<Array<any>>([])
   const { containerStyle = {}, paginationContainer = {}, list = [], showPagination = false, width = Device.screenWidth, autoPlay = false, showShadow = false, isEnabled = true, loop = true, testID = '', bannerType = '', order = 0 } = props
@@ -76,7 +78,7 @@ export const NPSVideoCarousel: React.FunctionComponent<NPSVideoCarouselProps> = 
   }, [])
 
   const getHeight = useCallback((): number =>
-    (width * 9) / 16 // 16:9 aspect ratio
+    width / 1.29
   , [width])
 
   const renderItem = ({ item, index }): React.ReactElement => {
@@ -89,7 +91,29 @@ export const NPSVideoCarousel: React.FunctionComponent<NPSVideoCarouselProps> = 
         banner_name: item.name,
         banner_type: bannerType
       })
-      navigateTo(item)
+      if ( item?.redirectionParams?.extraParams?.video) {
+        const videoString = item?.redirectionParams?.extraParams?.video
+
+        let video
+        if (typeof videoString === 'string') {
+          try {
+            video = JSON.parse(videoString)
+          } catch (error) {
+            console.error('Invalid JSON format:', error)
+            video = videoString
+          }
+        } else {
+          video = videoString
+        }
+        const params = {
+          video: video,
+          from: POKER_VIDEO_DETAILS_FROM_TYPE.other
+        }
+        navigation.navigate('PokerTvVideoDetails', params)
+      } else {
+
+        navigateTo(item)
+      }
     }).current
 
     const animationType = useMemo(() => Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY, [])
@@ -116,7 +140,7 @@ export const NPSVideoCarousel: React.FunctionComponent<NPSVideoCarouselProps> = 
         <CustomVideo
           ref={(ref) => (videoRefs.current[index] = ref)}
           playInBackground={true}
-          muted={true}
+          isMuted={true}
           resizeMode={ResizeMode.COVER}
           source={{ uri: videoUrl }}
           shouldPlay={index === activeIndex && isFocused}

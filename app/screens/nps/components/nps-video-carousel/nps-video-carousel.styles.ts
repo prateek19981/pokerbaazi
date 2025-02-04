@@ -9,8 +9,9 @@ export const styles = StyleSheet.create({
 
   SectionBanner: {
     backgroundColor: colors.palette.white008,
-    borderRadius: 16,
-    overflow: 'hidden'
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16,
+    overflow: 'hidden',
   } as ViewStyle,
 
   SectionStroke: {

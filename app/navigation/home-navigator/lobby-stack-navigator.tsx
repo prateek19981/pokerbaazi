@@ -522,11 +522,17 @@ export const LobbyStackNavigator = !Device.isFull
           {/* NPS Tournament */}
           <LobbyStack.Screen name="NpsStoriesList" getComponent={() => getScreen('NpsStoriesList')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="NpsHomeScreen" getComponent={() => getScreen('NPS')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="NpsNewUpdates" getComponent={() => getScreen('NPSNewUpdates')} options={styles.mainScreenConfig} />
 
           {/*WPT Tournament Winners*/}
           <LobbyStack.Screen name="WPTWinners" getComponent={() => getScreen('WPTWinners')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="WPTWinnersAllEvents" getComponent={() => getScreen('WPTWinnersAllEvents')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="WPTWinnersFinalTable" getComponent={() => getScreen('WPTWinnersFinalTable')} options={styles.mainScreenConfig} />
+
+          {/* NPS Winners */}
+          <LobbyStack.Screen name="NPSDailyWinners" getComponent={() => getScreen('NPSDailyWinners')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="NPSSearchDailyWinners" getComponent={() => getScreen('NPSSearchDailyWinners')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="NPSWinnersFinalTable" getComponent={() => getScreen('NPSWinnersFinalTable')} options={styles.mainScreenConfig} />
 
           {/* NPC */}
           <LobbyStack.Screen name="NpcAllStateLeaderboard" getComponent={() => Screens.AllStateLeaderboard} options={styles.mainScreenConfig} />

@@ -20,7 +20,9 @@ const TabBarBackgroundComponent: React.FunctionComponent<TabBarBackgroundProps> 
   const { isDark } = useTheme()
   const store = useStores()
   const { tabItem } = props
-  store.NPSStore.setActiveTabData(tabItem)
+  React.useEffect(() => {
+    store.NPSStore.setActiveTabData(tabItem)
+  }, [tabItem])
   const isRealDark = tabItem.isDark ?? isDark
   const backgroundColor = isRealDark ? darkColors.bottomTabNavigatorBackgroundColor : colors.bottomTabNavigatorBackgroundColor
 

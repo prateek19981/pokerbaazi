@@ -23,6 +23,9 @@ export const palette = {
   pink252: 'rgb(252,239,240)',
   pinkFDF: '#FDF0F9',
   turquoiseBF: '#19C6BF',
+  brownC27: '#C2721529',
+  brownFBA: '#FBA92829',
+  brownFFB: '#FFFBEA14',
   brownD01: '#4C2D01',
   brownC01: '#2F1C01',
   brownD4: '#D4604F',
@@ -86,6 +89,7 @@ export const palette = {
   purple73: 'rgba(73, 42, 105, 0.10)',
 
   grey0D0D: '#0D0D13',
+  grey7A7: '#7A7C7D1F',
   greyBorderE6: '#e6e6ec3d',
   grey53: '#535353',
   greyCD: '#CDCDCD',
@@ -154,6 +158,7 @@ export const palette = {
   greyShadow: '#0000000f',
   grey838383: '#838383',
   greyE9E: '#E9E9E9',
+  greyE9E2: '#E9E9E929',
   greyFF: '#FFFCAB',
   greyF9E: '#FFF9E9',
   grey373: '#373A3D',
@@ -228,6 +233,7 @@ export const palette = {
   gray62: '#624174',
   gray34: '#343434',
   grey0A: '#0A0C1788',
+  black0F0: '#0F0B06',
   black1619: '#161930',
   black16: '#160900',
   blackTransparent: '#00000000',
@@ -332,6 +338,7 @@ export const palette = {
   black110: '#110203',
   black06: '#060807',
   black02: 'rgba(153, 153, 153, 0.2)',
+  black2820: '#282010',
   black190: '#190F06',
   black19: '#193B4D',
   black04: '#190E04',
@@ -373,6 +380,7 @@ export const palette = {
   black171: '#171D27',
   black1D2: '#1D2532',
   black2F3: '#2F3642',
+  black102: '#000102',
   black0C: '#0C0603',
   black1515: '#151515',
 
@@ -531,6 +539,7 @@ export const palette = {
   greyC8: '#C8C8C8',
   grey909: '#909293',
   greyD3D: '#D3D3D4',
+  greyD3D30: 'rgba(211, 211, 212, 0.3)',
   gre7A7: '#7A7C7D',
   grey81: '#818181',
   greyD9: '#D9D9D9',
@@ -1105,6 +1114,7 @@ export const palette = {
   red2652: '#FF8F2652',
   red8F26: '#FF8F26',
   redAE3: '#AE340F',
+  redAE32: '#AE340F29',
   redAE6: '#AE6930',
   red12: 'rgba(174, 52, 15, 0.12)',
   redCC0: '#CC0000',
@@ -1199,6 +1209,7 @@ export const palette = {
   redC21: '#8D2C21',
   redA9: '#A92A21',
   red0813: '#800813',
+  redBrownAE: '#AE340F1F',
 
   yellow4DA: '#FCF4DA',
   yellowAE: '#FFEDAE',
@@ -1528,5 +1539,7 @@ export const palette = {
 
   grey001: 'rgba(255, 255, 255, 0.01)',
   brown010: 'rgba(153, 153, 153, 0.10)',
+  white16: 'rgba(122, 124, 125, 0.16)',
+  golden8f: '#F6CC8F',
   white16: 'rgba(122, 124, 125, 0.16)'
 }

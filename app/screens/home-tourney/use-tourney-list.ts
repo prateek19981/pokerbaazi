@@ -193,3 +193,21 @@ export const useRegisteredTourneyGraphQL = (lobbyType: LobbyType, onError: Funct
 
   return { data, fetchTourneys }
 }
+
+export const useFeaturedTourneyListGraphQL = (lobbyType: LobbyType, onError: FunctionType): UseTourneyListGraphQLType => {
+
+  const { data, error, refetch } = useQuery(QUERY_MAP[lobbyType], {
+    variables: { Tab: TourneyTab.SPECIAL2, Category: ['FEATURED'] },
+    errorPolicy: 'ignore',
+    fetchPolicy: 'no-cache'
+  })
+
+  const fetchTourneys = useRef(async () => await refetch({ Tab: TourneyTab.SPECIAL2 })).current
+
+  if (error) {
+    onError?.()
+    Logger.error('UseTourneyList::useFeaturedTourneyListGraphQL - Error: ', error)
+  }
+
+  return { data, fetchTourneys }
+}

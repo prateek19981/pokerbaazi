@@ -1,3 +1,4 @@
 export const npsUserConfig = {
-  enabled: false
+  enabled: false,
+  winnersEnabled: false
 }

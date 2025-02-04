@@ -25,6 +25,7 @@ import {
 import { openFullInternalBrowser } from './in-app-browser'
 import { dialPhoneNumber } from './phone-number'
 import { TRACK_EVENTS, trackEventCleverTap } from './track-events'
+import { POKER_VIDEO_DETAILS_FROM_TYPE } from '@constants'
 
 const LOBBY_LISTING_SCREENS = [...CASH_LOBBY_LISTING_SCREENS, ...TOURNEY_LISTING_SCREENS, ...PRACTICE_LOBBY_LISTING_SCREENS]
 
@@ -183,12 +184,36 @@ export const deeplinkNavigate = async (item: DeeplinkNavigationDataType, source 
     }
     const trimmedRedirectionUrl = item.redirectionParams?.redirectionUrl?.trim()
     const navigationScreen = SCREEN_MAPPING[trimmedRedirectionUrl] || trimmedRedirectionUrl
+    // handling for getting stringified video object from back office
+    const isPokerTvVideoDetailsRedirection = trimmedRedirectionUrl === 'PokerTvVideoDetails'
+    const pokerTvVideoDetailsExtraParams: ObjectType = {}
+    if (isPokerTvVideoDetailsRedirection) {
+      const extraParams = item.redirectionParams.extraParams
+      if (extraParams?.video) {
+        const videoString = item?.redirectionParams?.extraParams?.video || ''
+        let video
+        if (typeof videoString === 'string') {
+          try {
+            video = JSON.parse(videoString)
+          } catch (error) {
+            console.error('Invalid JSON format:', error)
+            video = videoString
+          }
+        } else {
+          video = videoString
+        }
+        pokerTvVideoDetailsExtraParams.video = video
+        pokerTvVideoDetailsExtraParams.from = POKER_VIDEO_DETAILS_FROM_TYPE.other
+      }
+    }
+    const params = isPokerTvVideoDetailsRedirection ? pokerTvVideoDetailsExtraParams : item.redirectionParams.extraParams
+
     RootNavigation.navigate(
       navigationScreen, {
         source,
         inviteCode: item.redirectionParams.inviteCode ? item.redirectionParams.inviteCode : '',
         signUpCode: item.redirectionParams.signUpCode ? item.redirectionParams.signUpCode : '',
-        ...item.redirectionParams.extraParams
+        ...params
       }
     )
   } else if (item.redirectionType === REDIRECTION_TYPE.WEBLINK && item.redirectionParams.redirectionUrl) {

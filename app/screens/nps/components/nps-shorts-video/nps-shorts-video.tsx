@@ -69,6 +69,10 @@ export const NpsShortsVideo: React.FunctionComponent<NpsShortsVideoProps> = obse
   )
 
   const navigationTo = (): void => {
+    trackEventCleverTap(TRACK_EVENTS.NPS_DURING_CTA_CLICKED, store.AuthStore, {
+      banner_name: sectionName,
+      cta: sectionTitle
+    })
     navigation.navigate('NpsStoriesList', { subSeriesId })
   }
   const ItemSeparatorComponent = () => (

@@ -229,6 +229,8 @@ export * from './pt-shimmer'
 export * from './personalised-targets-claimable-reward-modal'
 export * from './personalised-targets-profile-drawer-tile-v2'
 export * from './pt-timer'
+//NPS Winner component
+export * from './nps-header-background'
 export * from './npc-item'
 export * from './npc-glorification-modal'
 export * from './npc-freeroll-modal'

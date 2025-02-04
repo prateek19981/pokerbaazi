@@ -1,4 +1,5 @@
 import React, { ReactElement, useCallback, useEffect, useRef, useState } from 'react'
+import {  useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 
 import { Device } from '@baazi-games/rn-utils-device'
@@ -7,16 +8,17 @@ import { translate } from '@translate'
 import { images } from '@utils'
 import { colors } from '@theme'
 import {
-  CustomFlatList,
   CustomPlotlineWidget,
   CustomView,
   GenericErrorLottie,
-  ScreenHeader,
+  ReanimatedFlatList,
+  ScreenHeaderScrollable,
+  ScreenHeaderScrollableOverflow,
   ShimmerLoader
 } from '@components'
 import { getActiveBanners } from '../../models/app-config'
 import { NPSSectionType } from '../../models/nps'
-import { NPSCarousel, NPSRank, NPSLeadersPromotionsCarousel, NPSLinearVideo, NPSGridVideo, NpsFooter, NpsShortsVideo, NPSVideoCarousel } from './components'
+import { NPSCarousel, NPSRank, NPSLeadersPromotionsCarousel, NPSLinearVideo, NPSGridVideo, NpsFooter, NpsShortsVideo, NPSVideoCarousel, NPSFloatingButton, NPSWinners, NpsNpcRank, NpsFeaturedTournament, NpsForMoreUpdate, NpsShortsLinearVideo, NPSNewUpdatesSection } from './components'
 
 import { styles } from './nps.styles.ts'
 
@@ -25,8 +27,17 @@ type NPSProps = object
 export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
 
   const store = useStores()
+  const scrollY = useSharedValue(0, true)
+  const [otherIngress, setOtherIngress] = useState(false)
 
-  const { npsHomeSectionsConfig } = store.NPSStore
+  const scrollViewRef = useRef(null)
+
+  const onScrollListener = useAnimatedScrollHandler(({ contentOffset: { y } }) => {
+    scrollY.value = y
+  })
+
+  const { npsHomeSectionsConfig, activeTabData } = store.NPSStore
+
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false)
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const homeSectionsBanners = useRef(null)
@@ -40,6 +51,11 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
     })()
   }, [store.NPSStore])
 
+  useEffect(() => {
+    const backBtn = activeTabData && activeTabData?.key !== 'nps-home'
+    setOtherIngress(backBtn)
+  }, [activeTabData])
+
   const fetchSectionData = (sectionName: string): DeeplinkNavigationDataType[] => getActiveBanners(homeSectionsBanners.current?.[sectionName] || [])
 
   const renderSection = useCallback(({ item }): React.ReactElement | null => {
@@ -47,6 +63,43 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
 
     if (sectionType === 'banner') {
       switch (sectionGridType) {
+        case NPSSectionType.NpcRank:
+          return (
+            <>
+              <NpsNpcRank
+                npcData={data}
+                sectionTitle={sectionTitle}
+                sectionDesc={sectionDesc}
+              />
+              <CustomPlotlineWidget testID={'nps_dynamic_leaderboard_banner_bottom'} />
+            </>
+          )
+        case NPSSectionType.FeaturedTurnament:
+          return (
+            <>
+              <NpsFeaturedTournament
+                featuredData={data}
+                sectionTitle={sectionTitle}
+                sectionDesc={sectionDesc}
+              />
+              <CustomPlotlineWidget testID={'nps_dynamic_leaderboard_banner_bottom'} />
+            </>
+          )
+        case NPSSectionType.NpsWinner:
+          return (
+            <NPSWinners
+              sectionTitle={sectionTitle}
+              sectionDesc={sectionDesc}
+            />
+          )
+        case NPSSectionType.NpsForMoreUpdate:
+          return (
+            <NpsForMoreUpdate
+              npsForMoreData={data}
+              sectionTitle={sectionTitle}
+            />
+          )
+
         case NPSSectionType.Carousel:
           return (
             <>
@@ -54,12 +107,13 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
                 containerStyle={styles.NPSBanner}
                 list={fetchSectionData(sectionName)}
                 showImage={true}
-                height={198}
+                height={278}
                 showPagination={true}
                 showShadow={true}
                 testID={'hero-banner'}
                 bannerType={sectionName}
                 order={order}
+                sectionGridType={sectionGridType}
               />
               <CustomPlotlineWidget testID={'nps_home_hero_banner_bottom'} />
             </>
@@ -72,11 +126,11 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
                 showPagination={true}
                 autoPlay={true}
                 showShadow={true}
-                testID={'video-carousel'}
+                testID={'hero-banner'}
                 bannerType={sectionName}
                 order={order}
               />
-              <CustomPlotlineWidget testID={'nps_home_video_carousel_bottom'} />
+              <CustomPlotlineWidget testID={'nps_home_hero_banner_bottom'} />
             </>
           )
         case NPSSectionType.ImagePlaceholder:
@@ -143,6 +197,10 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
       }
     } else if (sectionType === 'video') {
       switch (sectionGridType) {
+        case NPSSectionType.NewUpdates:
+          return (
+            <NPSNewUpdatesSection updatesData={data}  sectionTitle={sectionTitle} sectionName={sectionName} />
+          )
         case NPSSectionType.LinearVideo:
           return (
             <>
@@ -163,6 +221,10 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
               <NpsShortsVideo shortsData={data}  sectionTitle={sectionTitle} sectionName={sectionName} />
               <CustomPlotlineWidget testID={'nps_home_bottom_shorts_bottom'} />
             </>
+          )
+        case NPSSectionType.ShortsLinearVideo:
+          return (
+            <NpsShortsLinearVideo shortsData={data}  sectionTitle={sectionTitle} sectionName={sectionName} />
           )
         default:
           return null
@@ -188,23 +250,37 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
 
   const ListFooterComponent = (): React.ReactElement => <NpsFooter title={'NPS 2025: Terms & Conditions'}/>
 
+  const list = store.AppStaticConfigStore?.npsUserConfig?.buttonList || []
+
   return (
     <CustomView style={styles.Container}>
-      <ScreenHeader title={'National Poker Series 2025'} containerStyle={styles.HeaderContainer} titleStyle={styles.HeaderTitle} leftComponent={<></>}/>
+      <ScreenHeaderScrollableOverflow scrollY={scrollY} />
       {isLoading
         ? <ShimmerLoader isShimmer={false} color={colors.palette.white008} /> :
-        <CustomFlatList
+        <ReanimatedFlatList
+          ref={scrollViewRef}
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.ContentContainer}
+          onScroll={onScrollListener}
+          contentContainerStyle={(list.length > 0) ? styles.ContentContainerWithButton : styles.ContentContainer}
           refreshing={isRefreshing}
           onRefresh={onRefresh}
           data={npsHomeSectionsConfig}
           renderItem={renderSection}
-          keyExtractor={item => item.order.toString()}
+          keyExtractor={(item, index) => `${item.order}_${index}`}
+          // ListHeaderComponent={ListHeaderComponent}
           ListEmptyComponent={ListEmptyComponent}
           ListFooterComponent={ListFooterComponent}
         />
       }
+      <ScreenHeaderScrollable
+        scrollY={scrollY}
+        dividerOffset={120}
+        title={'National Poker Series 2025'}
+        scrollableHeaderBackgroundStyle={styles.ScrollableHeaderStyle}
+        titleStyle={styles.HeaderTitle}
+        {...(otherIngress ? {} : { leftComponent: <></> })}
+      />
+      { (list?.length > 0) && <NPSFloatingButton isTab={!otherIngress} />}
     </CustomView>
   )
 })

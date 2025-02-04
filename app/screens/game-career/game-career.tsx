@@ -2,7 +2,7 @@ import { CustomFastText, CustomTouchableOpacity, ScreenHeader, SkillCardTutorial
 import { CAREER_TAB_ITEMS } from '@constants'
 import { DefaultCareerData, useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { CareerStatsType, SHOTS_GAME_STATS_GAME_TYPE, UserCareerStatsData } from '@services'
+import { CareerStatsFilterType, CareerStatsType, SHOTS_GAME_STATS_GAME_TYPE, UserCareerStatsData } from '@services'
 
 import { SVGS } from '@assets'
 import { useTheme } from '@theme'
@@ -28,6 +28,7 @@ interface LobbyGameProfilePropsProps {
       from?: string
       goBackRoute?: string
       goBackRouteParams?: ObjectType
+      initialCareerTab?: string
     }
   }
 }
@@ -54,12 +55,15 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
     ? route?.params?.initialTab
     : CAREER_TAB_ITEMS.TourCareer
 
+  const initialCareerTab = route?.params?.initialCareerTab === 'nps' ? CareerStatsFilterType.NPS : CareerStatsFilterType.ALL_TIME
+
   const [activeTab, setActiveTab] = useState<CAREER_TAB_ITEMS>(initialTab)
   const [careerData, setCareerData] = useState<UserCareerStatsData>(DefaultCareerData)
   const [selfCareerData, setSelfCareerData] = useState<UserCareerStatsData>(DefaultCareerData)
   const [isCareerDataLoading, setIsCareerDataLoading] = useState<boolean>(true)
   const isInitialDataFetchedRef = useRef<boolean>(false)
   const [showSkillCardTutorial, setShowSkillCardTutorial] = useState<boolean>(store.AppStateStore.showSkillCardTutorial)
+  const [selectedTournamentCareerTopFilter, setSelectedTournamentCareerTopFilter] = useState<string>(initialCareerTab)
 
   const tabScrollRef = useRef<ScrollView>(null)
   const cashCareerDataRef = useRef<UserCareerStatsData | null>(null)

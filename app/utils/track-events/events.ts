@@ -393,11 +393,18 @@ export const TRACK_EVENTS = {
   NPS_SCHEDULE_BUTTON_CLICK: 'nps_schedule_button_click',
   NPS_LEADERBOARD_CLICK: 'nps_leaderboard_click',
   NPS_REG_NOW_CLICK: 'nps_reg_now_click',
-  NPS_SCREEN_TERMS_CONDITION_CLICKED: 'nps_screen_terms_condition_clicked',
-  NPS_SCREEN_BANNER_CLICKED: 'nps_screen_banner_clicked',
-  NPS_SCREEN_VIDEO_CLICKED: 'nps_screen_video_clcked',
+  NPS_SCREEN_TERMS_CONDITION_CLICKED: 'nps_during_screen_terms_condition_clicked',
+  NPS_SCREEN_BANNER_CLICKED: 'nps_during_screen_banner_clicked',
+  NPS_SCREEN_VIDEO_CLICKED: 'nps_during_screen_video_clcked',
   NPS_SCREEN_STORIES_CLICKED: 'nps_screen_stories_clicked',
   NPS_PLAYER_STORIES_VIDEO_CLICKED: 'nps_player_stories_video_clicked',
+  NPS_DURING_CTA_CLICKED: 'nps_during_cta_clicked',
+  NPS_DURING_FLOATER_BUTTON_CLICKED: 'nps_during_floater_button_clicked',
+
+  // NPS Winners Events
+  NPS_WINNER_CALENDER_CLICKED: 'nps_winner_calendar_clicked',
+  NPS_WINNER_USER_CLICKED: 'nps_winner_user_clicked',
+  NPS_WINNER_FT_CLICKED: 'nps_winner_ft_clicked',
 
   // New Deposit Flow Events
   CASHIER_TAB_CLICK: 'cashier_tab_click',

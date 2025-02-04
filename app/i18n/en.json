@@ -1228,7 +1228,27 @@
     "npsPodiumStatement1": "Each NPS Tournament will give Gold, Silver and Bronze medals to its top 3 Finishers.",
     "npsPodiumStatement2": "Podium Leaderboard Formula: Weightage of Gold medal is 10 points, Silver is 5 Points and that of Bronze is 2 points. In case of multiple users having the same points in the Podium Leaderboard, the criteria used to find leaderboard winners will be:",
     "TnCTitle": "NPS: Terms & Conditions",
-    "read": "Read"
+    "read": "Read",
+    "featured": "FEATURED",
+    "npsDailyWinners": {
+      "npsTitle": "NPS",
+      "header": "NPS WINNERS",
+      "selectDate": "Select Date",
+      "yesterday": "Yesterday",
+      "finalTable": "Final Table"
+    },
+    "searchTournaments": {
+      "header": "Search",
+      "placeholder": "Search by tournament name...",
+      "noDataTitle": "No Tournament Found",
+      "noDataInfo": "Check the tournament name or try again"
+    },
+    "finalTable": {
+      "header": "Final Table",
+      "noDataTitle": "Something went wrong!",
+      "noDataInfo": "Try again after sometime",
+      "actionText": "Try Again"
+    }
   },
   "missions": {
     "playCashGame": "Play Cash Game",

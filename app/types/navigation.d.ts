@@ -74,6 +74,7 @@ type ExtraParamsType = {
   maxBuyIn?: string
   minBuyIn?: string
   sortBy?: string
+  video?: ObjectType
 }
 
 type RedirectionParamsType = {

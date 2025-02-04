@@ -125,6 +125,7 @@ export * from './raf-without-referral'
 export * from './raf-referred-by'
 export * from './game-career/components/game-career-player-rank/game-career-player-rank'
 export * from './nps'
+export * from './nps-new-updates'
 
 export const AllScreens = [
   // App Launch Screens
@@ -210,7 +211,6 @@ export const AllScreens = [
   'WPTWinners',
   'WPTWinnersAllEvents',
   'WPTWinnersFinalTable',
-
   // PokerSchool Screens
   'PokerSchoolChapter',
   'PokerSchoolCourses',
@@ -228,7 +228,12 @@ export const AllScreens = [
   'PokerShuffledSavedFrames',
   'PokerShuffled',
   'NPS',
-  'NpsStoriesList'
+  'NpsStoriesList',
+  // NPS Winners
+  'NPSDailyWinners',
+  'NPSSearchDailyWinners',
+  'NPSWinnersFinalTable',
+  'NPSNewUpdates'
 ] as const
 export type ScreenType = (typeof AllScreens)[number]
 
@@ -415,6 +420,15 @@ const getScreenResource = (key: ScreenType): JSX.Element => {
       return require('./nps/nps').NPS
     case 'NpsStoriesList':
       return require('./nps-stories-list/nps-stories-list').NpsStoriesList
+    // NPS winners
+    case 'NPSDailyWinners':
+      return require('./nps-daily-winners/nps-daily-winners').NPSDailyWinners
+    case 'NPSSearchDailyWinners':
+      return require('./nps-search-daily-winners/nps-search-daily-winners').NPSSearchDailyWinners
+    case 'NPSWinnersFinalTable':
+      return require('./nps-winners-final-table/nps-winners-final-table').NPSWinnersFinalTable
+    case 'NPSNewUpdates':
+      return require('./nps-new-updates/nps-new-updates').NPSNewUpdates
   }
 }
 

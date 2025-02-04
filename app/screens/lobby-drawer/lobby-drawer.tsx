@@ -174,6 +174,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <CustomText style={styles.MenuItemText}>Wallet</CustomText>
             </CustomTouchableOpacity>
           )}
+
           {Device.isFull && (
             <CustomTouchableOpacity testID="lobby-drawer-hand-history" style={styles.Button} onPress={onHandHistoryPress}>
               <HandHistoryIcon fill={colors.inverseBlackWhiteColor} />
@@ -229,6 +230,19 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <CustomText style={styles.MenuItemText}>National Poker Series 2025</CustomText>
             </CustomTouchableOpacity>)
             : null}
+          {Device.isFull && store.AppStaticConfigStore?.npsUserConfig?.winnersEnabled && (
+            <CustomTouchableOpacity
+              testID={'lobby-drawer-nps-daily-winners'}
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('NPSDailyWinners')}
+            >
+              <CustomView style={styles.NPSContainer}>
+                <NPSDrawer width={20} height={20} />
+                <CustomText style={styles.NPSSubtitle}>NPS</CustomText>
+              </CustomView>
+              <CustomText style={styles.MenuItemText}>NPS Daily Winners</CustomText>
+            </CustomTouchableOpacity>
+          )}
           {Device.isFull && store.AppStaticConfigStore?.shuffledConfig?.enabled && store.PokerShuffledStore?.isShuffledDataAvailable && (
             <CustomTouchableOpacity testID={'lobby-drawer-shuffled'} style={styles.Button} onPress={onShuffledPress}>
               <SVGS.ShuffledIcon height={20} width={20} style={styles.MenuIconColor} />

@@ -525,6 +525,20 @@ export const AllImages = [
   // NPS
   'image_nps_rank_bg',
   'image_nps_terms_conditions',
+  // nps daily winner
+  'nps_daily_winner_background',
+  'nps_logo',
+  'winners_gradient_text',
+  'nps_gold_medal',
+  'nps_silver_medal',
+  'nps_bronze_medal',
+  'nps_deal',
+  'gold_ring',
+  'silver_ring',
+  'bronze_ring',
+  'gold_label',
+  'silver_label',
+  'bronze_label',
 
   //Personalised Target
   'image_hand_coin_icon',
@@ -563,6 +577,15 @@ export const AllImages = [
   'image_pt_faq_icon',
   'image_nps_bottom_icon_dark',
   'image_nps_bottom_icon_light',
+  'image_nps_video_thumbnail',
+  'image_nps_npc_background',
+  'image_nps_npc_usercard',
+  'image_nps_npc_gold',
+  'image_nps_npc_silver',
+  'image_nps_npc_bronze',
+  'image_nps_featured_medal',
+  'image_nps_more-section-arrow',
+  'image_nps_more-section-instagram',
   'image_nps_video_thumbnail',
   // NPC
   'image_npc_gold_info',
@@ -1097,7 +1120,29 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'image_nps_terms_conditions': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-terms-conditions.webp`)
     case 'image_nps_bottom_icon_dark':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-bottom-tab-dark.webp`)
     case 'image_nps_bottom_icon_light':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-bottom-tab-light.webp`)
-    case 'image_nps_video_thumbnail':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-video-section-thumbnail.webp`)
+    case 'image_nps_video_thumbnail':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-video-section-thumbnail_new.webp`)
+    case 'nps_daily_winner_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-daily-winners-background.webp`)
+    case 'nps_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-logo.webp`)
+    case 'winners_gradient_text': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/winners-gradient-text.webp`)
+    case 'nps_gold_medal': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/gold-medal.webp`)
+    case 'nps_silver_medal': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/silver-medal.webp`)
+    case 'nps_bronze_medal': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/bronze-medal.webp`)
+    case 'nps_deal': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/deal.webp`)
+    case 'gold_label': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/gold-label.webp`)
+    case 'silver_label': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/silver-label.webp`)
+    case 'bronze_label': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/bronze-label.webp`)
+
+    case 'gold_ring': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-rings/gold-ring.webp`)
+    case 'silver_ring': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-rings/silver-ring.webp`)
+    case 'bronze_ring': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-rings/bronze-ring.webp`)
+    case 'image_nps_npc_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/npc-background.webp`)
+    case 'image_nps_npc_usercard': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/npc-usercard.webp`)
+    case 'image_nps_npc_gold': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/medal-gold.webp`)
+    case 'image_nps_npc_silver': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/medal-silver.webp`)
+    case 'image_nps_npc_bronze': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/medal-bronze.webp`)
+    case 'image_nps_featured_medal': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-featured-medal.webp`)
+    case 'image_nps_more-section-arrow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/more-section-arrow.webp`)
+    case 'image_nps_more-section-instagram': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/more-section-instagram.webp`)
 
     // Personalised Target
     case 'personalized_targets': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/personalized-targets.webp`)

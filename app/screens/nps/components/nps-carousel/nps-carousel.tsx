@@ -1,11 +1,11 @@
 import { config } from '@config'
 import { StoreRef } from '@models'
-import { useIsFocused } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import {
   deeplinkNavigate,
   Device, TRACK_EVENTS, trackEventCleverTap
 } from '@utils'
-import React, { useMemo, useRef, useState } from 'react'
+import React, { useCallback, useMemo, useRef, useState } from 'react'
 import {
   AnimationType,
   CustomImage,
@@ -15,6 +15,8 @@ import {
 } from '@components'
 import { ViewStyle } from 'react-native'
 import { styles } from './nps-carousel.styles.ts'
+import { POKER_VIDEO_DETAILS_FROM_TYPE } from '@constants'
+import { NPSSectionType } from './../../../../models/nps'
 
 interface NPSCarouselProps {
   list: Array<DeeplinkNavigationDataType>
@@ -29,12 +31,14 @@ interface NPSCarouselProps {
   testID?: string
   bannerType?: string
   order?: number
+  sectionGridType?: string
 }
 
 export const NPSCarousel: React.FunctionComponent<NPSCarouselProps> = (props) => {
   const [activeIndex, setActiveIndex] = useState<number>(0)
   const isFocused = useIsFocused()
-  const { containerStyle = {}, paginationContainer = {}, list = [], showPagination = false, showImage = false, height = 0, width = Device.screenWidth, showShadow = false, isEnabled = true, testID = '', bannerType = '', order = 0 } = props
+  const navigation = useNavigation()
+  const { containerStyle = {}, paginationContainer = {}, list = [], showPagination = false, showImage = false, height = 0, width = Device.screenWidth, showShadow = false, isEnabled = true, testID = '', bannerType = '', order = 0, sectionGridType = '' } = props
 
   if (!list.length) return null
 
@@ -45,6 +49,9 @@ export const NPSCarousel: React.FunctionComponent<NPSCarouselProps> = (props) =>
     activeItemIndex = Math.round(activeItemIndex) % list.length
     setActiveIndex(activeItemIndex)
   }
+  const getHeight = useCallback((): number =>
+    sectionGridType === NPSSectionType.Carousel ? width / 1.29 : height
+  , [width])
 
   const Pagination = (): React.ReactElement => (
     <CustomView style={{...styles.PaginationContainer, ...paginationContainer}}>
@@ -78,7 +85,7 @@ export const NPSCarousel: React.FunctionComponent<NPSCarouselProps> = (props) =>
         animationType={animationType}
         onPress={onItemPress}
         activeOpacity={activeOpacity}
-        style={[styles.SectionBanner, order === 1 ? styles.SectionBottomStroke : styles.SectionStroke, showShadow && styles.SectionBannerShadow, { width: order !== 1 ? width - 1 : width, height }]}
+        style={[sectionGridType === NPSSectionType.Carousel ? styles.SectionIntoBanner : styles.SectionBanner, order === 1 ? styles.SectionBottomStroke : styles.SectionStroke, showShadow && styles.SectionBannerShadow, { width: order !== 1 ? width - 1 : width, height: getHeight() }]}
       >
         {showImage ? <CustomImage style={styles.CarouselImage} source={{ uri: item.imageUri }} resizeMode={'stretch'}/> : null}
       </CustomTouchable>
@@ -91,7 +98,7 @@ export const NPSCarousel: React.FunctionComponent<NPSCarouselProps> = (props) =>
         enabled={isEnabled && isAutoPlay}
         loop={isAutoPlay}
         width={width}
-        height={height}
+        height={getHeight()}
         autoPlayInterval={2000}
         autoPlay={isAutoPlay && isFocused}
         data={list}

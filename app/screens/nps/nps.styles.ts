@@ -1,5 +1,11 @@
 import { colors } from '@theme'
+import { Device } from '@utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
+export const WIDTH = Device.screenWidth
+export const HEIGHT = Device.screenHeight
+export const HEIGHT_SCALE  = Device.windowHeight / 800
+export const WIDTH_SCALE = Device.windowWidth / 360
 
 export const styles = StyleSheet.create({
   Container: {
@@ -16,12 +22,13 @@ export const styles = StyleSheet.create({
     paddingBottom: 60
   } as ViewStyle,
 
-  HeaderContainer: {
-    backgroundColor: colors.palette.black00
+  ContentContainerWithButton: {
+    flexGrow: 1,
+    paddingBottom: Device.isIOS ? 120 : 110
   } as ViewStyle,
 
   NPSBanner: {
-    height: 198
+    height: Device.screenWidth / 1.29
   } as ViewStyle,
 
   CarouselContainer: {
@@ -30,6 +37,10 @@ export const styles = StyleSheet.create({
 
   SpacePaginationContainer: {
     bottom: 0
+  } as ViewStyle,
+
+  ScrollableHeaderStyle: {
+    backgroundColor: colors.palette.black
   } as ViewStyle
 
 })

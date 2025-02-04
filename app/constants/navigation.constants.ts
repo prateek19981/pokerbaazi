@@ -336,7 +336,7 @@ export const BottomTabScreens = [
   'Home', 'Cashier', 'More', 'MyCareerTab', 'PokerShots',  POKER_TV_TABS.learn.name, POKER_TV_TABS.pokerTv.name,
   'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
   'LeaderboardInfo', 'LeaderboardUserStats', 'PersonalisedTargetSummary',
-  'Referral', RAF_TAB_NAMES.MY_REFERRALS, RAF_TAB_NAMES.NO_REFERRALS, RAF_TAB_NAMES.REFERRED_BY
+  'Referral', RAF_TAB_NAMES.MY_REFERRALS, RAF_TAB_NAMES.NO_REFERRALS, RAF_TAB_NAMES.REFERRED_BY, 'NPS'
 ]
 
 if (Device.isSchool) {

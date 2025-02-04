@@ -106,6 +106,10 @@ export const NPSLinearVideo: React.FunctionComponent<NpsLinearVideoProps> = obse
   }
 
   const navigationTo = (): void => {
+    trackEventCleverTap(TRACK_EVENTS.NPS_DURING_CTA_CLICKED, store.AuthStore, {
+      banner_name: sectionName,
+      cta: sectionTitle
+    })
     navigation.navigate('PokerTvVideosList', { navigationType: POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES, subSeriesId: subSeriesId, isNps: true })
   }
 

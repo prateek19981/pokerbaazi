@@ -71,7 +71,7 @@ export const styles = StyleSheet.create({
   TimeTextParent: {
     paddingHorizontal: 4,
     height: 16,
-    backgroundColor: colors.palette.gray26,
+    backgroundColor: colors.palette.blueW8,
     justifyContent: 'center',
     alignSelf: 'flex-end',
     borderRadius: 4,

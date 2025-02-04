@@ -103,7 +103,10 @@ const NormalScreens = [
   PT_HOME_TAB_TYPES.COMPLETED,
   'PersonalisedTargetsCoinsHistory',
   'PersonalisedTargetsHandsPlayed',
-  'PersonalisedTargetsAllRewards'
+  'PersonalisedTargetsAllRewards',
+  'NPSDailyWinners',
+  'NPSSearchDailyWinners',
+  'NPSWinnersFinalTable'
 ]
 
 const MinimisedScreens = [
@@ -140,7 +143,11 @@ const MinimisedScreens = [
   PT_HOME_TAB_TYPES.COMPLETED,
   'PersonalisedTargetsCoinsHistory',
   'PersonalisedTargetsHandsPlayed',
-  'PersonalisedTargetsAllRewards'
+  'PersonalisedTargetsAllRewards',
+  'NPS',
+  'NPSDailyWinners',
+  'NPSSearchDailyWinners',
+  'NPSWinnersFinalTable'
 ]
 
 const ScreensWithCustomBottomSpace = {
@@ -254,7 +261,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     if ((!emailVerified && currentRouteName === 'RaiseABug') || isUploading || isGoBackModalVisible) {
       return 100 // out of viewport
     }
-    return isBottomTab ? -45 : hasCustomBottomSpace ? ScreensWithCustomBottomSpace[currentRouteName] : 0
+    return isBottomTab ? -68 : hasCustomBottomSpace ? ScreensWithCustomBottomSpace[currentRouteName] : 0
   }, [emailVerified, currentRouteName, isBottomTab, hasCustomBottomSpace, isUploading, isGoBackModalVisible])
 
   const containerStyle = { transform: [{ translateY }, { translateX }] }

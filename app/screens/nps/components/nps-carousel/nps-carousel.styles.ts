@@ -12,15 +12,21 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
     overflow: 'hidden'
   } as ViewStyle,
+  SectionIntoBanner: {
+    backgroundColor: colors.palette.white008,
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16,
+    overflow: 'hidden'
+  } as ViewStyle,
 
   SectionStroke: {
-    borderWidth: 0.5,
+    // borderWidth: 0.5,
     borderColor: colors.palette.black8004
   } as ViewStyle,
 
   SectionBottomStroke: {
     borderRadius: 0,
-    borderBottomWidth: 0.5,
+    borderBottomWidth: 0,
     borderColor: colors.palette.black8004
   } as ViewStyle,
 
