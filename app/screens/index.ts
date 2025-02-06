@@ -1,7 +1,6 @@
 import { JSX } from 'react'
 
 export * from './drawer-my-info/drawer-my-info'
-export * from './drawer-my-info-modal/drawer-my-info-modal'
 export * from './drawer-hand-history/drawer-hand-history'
 export * from './drawer-hand-history-session/drawer-hand-history-session'
 export * from './drawer-hand-history-item-modal/drawer-hand-history-item-modal'

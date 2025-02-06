@@ -2,8 +2,8 @@
 import Clipboard from '@react-native-clipboard/clipboard'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import React, { FC, JSX, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, ScrollView, View } from 'react-native'
+import React, { FC, JSX, RefObject, useEffect, useMemo, useRef, useState } from 'react'
+import { Alert, ScrollView, TextInput, View } from 'react-native'
 import Share from 'react-native-share'
 import * as FileSystem from 'expo-file-system'
 
@@ -16,6 +16,7 @@ import { useTheme } from '@theme'
 import { translate } from '@translate'
 
 import { AppTheme } from '../../models/app-static-config'
+import { DURATION_BLOCKS } from '../poker-tables/poker-table-view/poker-table-view.config.ts'
 import { makeStyles } from './app-debug.styles'
 
 enum DebugMenuItem {
@@ -57,6 +58,7 @@ enum ResetCountType {
   BOMB_INFO = 'bomb-info-popup-count',
   AIC_INFO = 'aic-info-popup-count',
   CHIPS_INFO = 'chips-offload-info-popup-count',
+  ML_TIP_SELF_ROW = 'mini-lobby-tip-self-row',
   OFP_TIP_AP = 'ofp-tip-automatic-placement-count',
   OFP_TIP_CT = 'ofp-tip-card-tracker',
   OFP_REWARD_VIEW = 'ofp-reward-count',
@@ -68,10 +70,22 @@ enum ResetCountType {
   SKILL_CARD_FLIP_TIP = 'skill-card-flip-tip',
   RIT_M = 'run-it-multiple-times',
   RIT_PLUS_ONE = 'rit-plus-one',
-  EV_CASHOUT = 'ev-cashout'
+  EV_CASHOUT = 'ev-cashout',
+  FLOP_FLIP_SPEED = 'flop-slip-speed',
+  FLOP_DELAY = 'flop-delay',
+  FLOP_SPREAD_SPEED = 'flop-spread-speed',
+  TURN_FLIP_SPEED = 'turn-slip-speed'
 }
 
+const BoardCardsSpeedItems: ResetCountType[] = [
+  ResetCountType.FLOP_FLIP_SPEED,
+  ResetCountType.FLOP_DELAY,
+  ResetCountType.FLOP_SPREAD_SPEED,
+  ResetCountType.TURN_FLIP_SPEED
+]
+
 const ResetCountItems: ResetCountType[] = [
+  ...BoardCardsSpeedItems,
   ResetCountType.SESSION,
   ResetCountType.AOF_INFO,
   ResetCountType.RABBIT_TAP,
@@ -87,6 +101,7 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.BOMB_INFO,
   ResetCountType.AIC_INFO,
   ResetCountType.CHIPS_INFO,
+  ResetCountType.ML_TIP_SELF_ROW,
   ResetCountType.OFP_TIP_AP,
   ResetCountType.OFP_TIP_CT,
   ResetCountType.OFP_REWARD_VIEW,
@@ -154,10 +169,8 @@ export const AppDebug = observer(() => {
   const [activeTab, setActiveTab] = useState(DebugTabsType.SETTINGS)
   const [nativeData, setNativeData] = useState<CTUserSegment | null>(null)
 
-  const appSessionCountRef = useRef(null)
-
   const { biometricsConfig, ngeEnvConfig, gameTableComponentsConfig } = store.AppStaticConfigStore
-  const { isM0M3User, appSessionCount, resetNotificationValues, selectedNGECashEnvironment, selectedNGETourneyEnvironment, debugNewTourneyDetailsDesign } = store.AppStateStore
+  const { isM0M3User, appSessionCount, resetNotificationValues, selectedNGECashEnvironment, selectedNGETourneyEnvironment, debugNewTourneyDetailsDesign, flopFlip, flopDelay, flopSpread, turnFlip } = store.AppStateStore
   const { displaySegments, userConfigSegment } = store.AppConfigStore
   const {
     showResourceUsageModal,
@@ -177,6 +190,17 @@ export const AppDebug = observer(() => {
     softUpdateStatus
   } = store.DebuggerStore
   const appSessionCountValueRef = useRef(appSessionCount || 0)
+
+  // START: Temporary for dynamic board card delays and speeds
+  const flopFlipRef = useRef<TextInput>(null)
+  const flopDelayRef = useRef<TextInput>(null)
+  const flopSpreadRef = useRef<TextInput>(null)
+  const turnFlipRef = useRef<TextInput>(null)
+  const flopFlipValueRef = useRef(flopFlip || DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_FLIP)
+  const flopDelayValueRef = useRef(flopDelay || DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD_DELAY)
+  const flopSpreadValueRef = useRef(flopSpread || DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD)
+  const turnFlipValueRef = useRef(turnFlip || DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP)
+  // END: Temporary for dynamic board card delays and speeds
 
   const navigateTo = useRef((item: MenuItem) => {
     deeplinkNavigate(item)
@@ -435,6 +459,36 @@ export const AppDebug = observer(() => {
       onPress: store.DebuggerStore.toggleNetworkLogging,
       value: networkLoggingEnabled
     },
+    // START: Temporary for dynamic board card delays and speeds
+    {
+      key: ResetCountType.FLOP_FLIP_SPEED,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Flop Flip Speed',
+      onPress: undefined,
+      value: undefined
+    },
+    {
+      key: ResetCountType.FLOP_DELAY,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Flop Delay',
+      onPress: undefined,
+      value: undefined
+    },
+    {
+      key: ResetCountType.FLOP_SPREAD_SPEED,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Flop Spread Speed',
+      onPress: undefined,
+      value: undefined
+    },
+    {
+      key: ResetCountType.TURN_FLIP_SPEED,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Turn Flip',
+      onPress: undefined,
+      value: undefined
+    },
+    // END: Temporary for dynamic board card delays and speeds
     {
       key: 'new-tourney-details-design',
       type: DebugMenuItem.TOGGLE,
@@ -544,6 +598,13 @@ export const AppDebug = observer(() => {
       key: ResetCountType.CHIPS_INFO,
       type: DebugMenuItem.TOGGLE,
       title: 'Reset Chips Offload Popup',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.ML_TIP_SELF_ROW,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Reset MiniLobby Self Row Tip',
       onPress: onPressMoM3,
       value: isM0M3User
     },
@@ -908,6 +969,24 @@ export const AppDebug = observer(() => {
     appSessionCountValueRef.current = Number(text)
   }
 
+  // START: Temporary for dynamic board card delays and speeds
+  const handleFlopFlipChange = (text: string): void => {
+    flopFlipValueRef.current = Number(text)
+  }
+
+  const handleFlopDelayChange = (text: string): void => {
+    flopDelayValueRef.current = Number(text)
+  }
+
+  const handleFlopSpreadChange = (text: string): void => {
+    flopSpreadValueRef.current = Number(text)
+  }
+
+  const handleTurnFlipChange = (text: string): void => {
+    turnFlipValueRef.current = Number(text)
+  }
+  // END: Temporary for dynamic board card delays and speeds
+
   const onPressAppSessionCountSave = (): void => {
     store.AppStateStore.setAppSessionCount(Number(appSessionCountValueRef.current))
     store.AppStaticConfigStore.fetchAppStaticConfig(true, store.AppStateStore.userSessionType, store.AppStateStore.userSessionType)
@@ -937,6 +1016,10 @@ export const AppDebug = observer(() => {
     store.AppStateStore.setEVCashoutInfoPopupCount(0)
   }
 
+  const resetMiniLobbySelfRowTip = (): void => {
+    store.AppStateStore.setIsMiniLobbySelfRowTipVisible(true)
+  }
+
   const resetOFCTipGameTypeCount = (): void => {
     store.AppStateStore.setOFCTipGameTypeCount(0)
   }
@@ -956,6 +1039,48 @@ export const AppDebug = observer(() => {
   const resetOFCTipCardTrackerMessage = (): void => {
     store.AppStateStore.setIsOFPCardTrackerTipVisible(true)
   }
+
+  // START: Temporary for dynamic board card delays and speeds
+  const onPressFlopFlipSave = (): void => {
+    store.AppStateStore.setFlopFlip(Number(flopFlipValueRef.current))
+  }
+
+  const onPressFlopFlipReset = (): void => {
+    flopFlipValueRef.current = DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_FLIP
+    store.AppStateStore.setFlopFlip(DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_FLIP)
+    flopFlipRef.current?.setNativeProps({ text: `${DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_FLIP}` })
+  }
+
+  const onPressFlopDelaySave = (): void => {
+    store.AppStateStore.setFlopDelay(Number(flopDelayValueRef.current))
+  }
+
+  const onPressFlopDelayReset = (): void => {
+    flopDelayValueRef.current = DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD_DELAY
+    store.AppStateStore.setFlopDelay(DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD_DELAY)
+    flopDelayRef.current?.setNativeProps({ text: `${DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD_DELAY}` })
+  }
+
+  const onPressFlopSpreadSave = (): void => {
+    store.AppStateStore.setFlopSpread(Number(flopSpreadValueRef.current))
+  }
+
+  const onPressFlopSpreadReset = (): void => {
+    flopSpreadValueRef.current = DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD
+    store.AppStateStore.setFlopSpread(DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD)
+    flopSpreadRef.current?.setNativeProps({ text: `${DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD}` })
+  }
+
+  const onPressTurnFlipSave = (): void => {
+    store.AppStateStore.setTurnFlip(Number(turnFlipValueRef.current))
+  }
+
+  const onPressTurnFlipReset = (): void => {
+    turnFlipValueRef.current = DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP
+    store.AppStateStore.setTurnFlip(DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP)
+    turnFlipRef.current?.setNativeProps({ text: `${DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP}` })
+  }
+  // END: Temporary for dynamic board card delays and speeds
 
   useEffect((): void => {
     if (activeTab === DebugTabsType.SEGMENT) {
@@ -1013,6 +1138,9 @@ export const AppDebug = observer(() => {
       case ResetCountType.STP_INFO_SHEET:
         onPress = resetSplashThePotInfoSheet
         break
+      case ResetCountType.ML_TIP_SELF_ROW:
+        onPress = resetMiniLobbySelfRowTip
+        break
       case ResetCountType.OFP_TIP_RF:
         onPress = resetOFCTipReFantasyCount
         break
@@ -1057,6 +1185,63 @@ export const AppDebug = observer(() => {
           </CustomTouchableOpacity>
         </View>
       )
+    } else if (BoardCardsSpeedItems.includes(props.type as ResetCountType)) {
+      // START: Temporary for dynamic board card delays and speeds
+      let placeholder: string = ''
+      let onChangeText: ((text: string) => void) | undefined = undefined
+      let onPressSave: (() => void) | undefined = undefined
+      let onPressReset: (() => void) | undefined = undefined
+      let flopTextInputRef: (RefObject<TextInput>) | null = null
+      switch (props.type as ResetCountType) {
+        case ResetCountType.FLOP_FLIP_SPEED:
+          placeholder = String(flopFlipValueRef.current)
+          onChangeText = handleFlopFlipChange
+          onPressSave = onPressFlopFlipSave
+          onPressReset = onPressFlopFlipReset
+          flopTextInputRef = flopFlipRef
+          break
+        case ResetCountType.FLOP_DELAY:
+          placeholder = String(flopDelayValueRef.current)
+          onChangeText = handleFlopDelayChange
+          onPressSave = onPressFlopDelaySave
+          onPressReset = onPressFlopDelayReset
+          flopTextInputRef = flopDelayRef
+          break
+        case ResetCountType.FLOP_SPREAD_SPEED:
+          placeholder = String(flopSpreadValueRef.current)
+          onChangeText = handleFlopSpreadChange
+          onPressSave = onPressFlopSpreadSave
+          onPressReset = onPressFlopSpreadReset
+          flopTextInputRef = flopSpreadRef
+          break
+        case ResetCountType.TURN_FLIP_SPEED:
+          placeholder = String(turnFlipValueRef.current)
+          onChangeText = handleTurnFlipChange
+          onPressSave = onPressTurnFlipSave
+          onPressReset = onPressTurnFlipReset
+          flopTextInputRef = turnFlipRef
+          break
+      }
+      return (
+        <View style={styles.AppSessionContainer}>
+          <CustomTextInput
+            ref={flopTextInputRef}
+            placeholder={placeholder}
+            onChangeText={onChangeText}
+            style={styles.FlopSpeedInput}
+            keyboardType={'number-pad'}
+            maxLength={4}
+            placeholderTextColor={colors.inverseBlackWhiteColor}
+          />
+          <CustomPressable onPress={onPressSave} style={styles.FlopSave}>
+            <CustomFastText style={styles.FlopSaveResetText}>Save</CustomFastText>
+          </CustomPressable>
+          <CustomPressable onPress={onPressReset} style={[styles.FlopSave, styles.FlopReset]}>
+            <CustomFastText style={styles.FlopSaveResetText}>Reset</CustomFastText>
+          </CustomPressable>
+        </View>
+      )
+      // END: Temporary for dynamic board card delays and speeds
     }
 
     return (
@@ -1064,7 +1249,6 @@ export const AppDebug = observer(() => {
         <CustomTextInput
           placeholder={String(appSessionCountValueRef.current)}
           onChangeText={handleValueChange}
-          ref={appSessionCountRef}
           style={styles.MenuItemInput}
           keyboardType={'number-pad'}
           maxLength={4}

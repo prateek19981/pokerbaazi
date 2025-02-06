@@ -270,12 +270,14 @@ export const PokerModalHandHistory = memo(
                     <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
                     <CustomFastText style={styles.HeaderText}>{'Hand History'}</CustomFastText>
                   </View>
-                  <RaiseABugIngressButton handInfo={handInfo} variant={RAISE_A_BUG_NAVIGATION_FROM.TABLE} playerDetails={playerDetails} />
-                  {!disableHandTagging && data?.handHistory?.length
-                    ? (
-                      <HandTagging handHistory={data?.handHistory} currentHandIndex={handIndex} isTourney={table?.isTourney} isUserPartOfHand={isUserPartOfHand} />
-                    )
-                    : null}
+                  <View style={styles.HeaderOptionsContainer}>
+                    {!disableHandTagging
+                      ? (
+                        <HandTagging handHistory={data?.handHistory} currentHandIndex={handIndex} isTourney={table?.isTourney} isUserPartOfHand={isUserPartOfHand} />
+                      )
+                      : null}
+                    <RaiseABugIngressButton handInfo={handInfo} variant={RAISE_A_BUG_NAVIGATION_FROM.TABLE} playerDetails={playerDetails} />
+                  </View>
                 </View>
                 <View style={styles.HeaderContainer}>
                   <View style={styles.StakeContainer}>

@@ -1,3 +1,4 @@
+import { getImage } from '@assets'
 import { useStores } from '@models'
 import { BlurView } from '@react-native-community/blur'
 import { colors as defaultColors } from '@theme'
@@ -119,23 +120,28 @@ export const ScreenBlockerNew = memo(forwardRef((props: ScreenBlockerProps, ref:
   return (
     <View style={[styles.Container, Device.isAndroid && { backgroundColor }]}>
       {Device.isIOS ? <BlurView style={styles.BlurView} blurType={'dark'} blurAmount={10} /> : null}
+      <View style={styles.TopViewContainer}>
+        <AppLogo pbIcon={'white'} showSubTitle={false} logoStyle={styles.AppLogo} />
+      </View>
 
-      <AppLogo pbIcon={'white'} showSubTitle={false} containerStyle={styles.AppLogoContainer} />
-      <ActivityIndicator color={defaultColors.palette.white} size={'large'} />
-
-      <CustomFastText style={styles.MessageText}>{blockerMessage}</CustomFastText>
-
-      <View style={styles.FairPlayContainer}>
-        <CustomImage style={styles.BulbImage} source={images.image_bulb} />
-        <CustomFastText style={styles.FairPlayText}>{blockerFairPlayMessage}</CustomFastText>
+      <View style={styles.MiddleViewContainer}>
+        <ActivityIndicator color={defaultColors.palette.white} size={'large'} />
+        {/*<CustomLottieView autoPlay={true} loop={true} speed={1} source={Lotties.LoaderV3Chip} style={styles.LoaderLottie} />*/}
+        <CustomFastText style={styles.MessageText}>{blockerMessage}</CustomFastText>
       </View>
 
       <View style={styles.BottomViewContainer}>
-        <View style={styles.SecuredByContainer}>
-          <CustomImage source={images.tick_circle} style={styles.TickIcon} />
-          <CustomFastText style={styles.SecuredByText}>{translate('pokerTable.securedBy')}</CustomFastText>
+        <View style={styles.FairPlayContainer}>
+          <CustomImage style={styles.BulbImage} source={images.image_bulb} />
+          <CustomFastText style={styles.FairPlayText} numberOfLines={3}>{blockerFairPlayMessage}</CustomFastText>
         </View>
-        <CustomImage style={styles.FairPlayImage} source={images.baazi_fair_play} contentFit={'contain'} />
+        <View style={styles.SecuredByParentContainer}>
+          <View style={styles.SecuredByContainer}>
+            <CustomImage source={images.tick_circle} style={styles.TickIcon} />
+            <CustomFastText style={styles.SecuredByText}>{translate('pokerTable.securedBy')}</CustomFastText>
+          </View>
+          <CustomImage style={styles.FairPlayImage} source={getImage('baazi_fair_play')} contentFit={'contain'} />
+        </View>
         <View style={styles.ButtonContainer}>
           {isButtonVisible
             ? (

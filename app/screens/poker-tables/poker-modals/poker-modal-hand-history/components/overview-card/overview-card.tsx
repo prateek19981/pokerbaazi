@@ -63,7 +63,7 @@ interface HoleCardsProp {
 const HoleCards = ({ holeCards, style, frontCardType, backCardType }: HoleCardsProp): JSX.Element => {
   const cards: ReactElement[] = []
   for (let i = 0; i < holeCards.length; i++) {
-    cards.push(<IconCard key={`key${i}`} deckType={holeCards[i] !== 'CB' ? frontCardType : backCardType} cardType={holeCards[i]} style={[styles.CardIcon, styles.AbsolutePosition, { left: i * 15 }]} />)
+    cards.push(<IconCard key={`key${i}`} deckType={holeCards[i] !== 'CB' ? frontCardType : backCardType} cardType={holeCards[i]} style={[styles.CardIcon, styles.AbsolutePosition, { left: i * 17 }]} />)
   }
   return <CustomView style={[styles.HoleCardsContainer, style]}>{cards}</CustomView>
 }

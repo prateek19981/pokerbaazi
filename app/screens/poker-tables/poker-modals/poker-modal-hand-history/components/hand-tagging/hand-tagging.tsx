@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
-import { CustomFastText, CustomImage, CustomTouchableOpacity, Tooltip, TooltipRef } from '@components'
+import { AnimationType, CustomFastText, CustomImage, CustomPressable, CustomTouchableOpacity, Tooltip, TooltipRef } from '@components'
 import { getImage } from '@assets'
 import { colors } from '@theme'
+import { FadeIn } from 'react-native-reanimated'
 import { styles } from './hand-tagging.styles'
 import { useStores } from '@models'
 import { HandTaggingModal } from '@baazi-games/poker-shots/app/components/hand-listing-card/hand-tagging-modal/hand-tagging-modal'
@@ -97,9 +98,9 @@ export const HandTagging = (props: HandTaggingProps) => {
           width={200}
           popover={<CustomFastText style={styles.HandTagToolTipText}>{tooltipMessage}</CustomFastText>}
         >
-          <CustomTouchableOpacity style={styles.HandTagButton} onPress={() => setShowTaggingModal(true)}>
+          <CustomPressable animationType={AnimationType.OPACITY} useRn={false} animated={true} entering={FadeIn} style={styles.HandTagButton} onPress={() => setShowTaggingModal(true)}>
             <CustomImage source={getImage(isCurrentHandTagged ? 'hand_tag_check' : 'hand_tag_uncheck')} style={styles.HandTagImage} />
-          </CustomTouchableOpacity>
+          </CustomPressable>
         </Tooltip>
       </View>
       {showTaggingModal

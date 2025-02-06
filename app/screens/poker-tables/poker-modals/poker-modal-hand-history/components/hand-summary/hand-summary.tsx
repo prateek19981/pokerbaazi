@@ -34,7 +34,7 @@ const HoleCards = (props: HoleCards): JSX.Element => {
         key={`key${i}`}
         deckType={holeCards[i] === 'CB' ? backCardType : frontCardType}
         cardType={holeCards[i]}
-        style={[styles.CardIcon, styles.AbsolutePosition, { left: i * 15 }]}
+        style={[styles.CardIcon, styles.AbsolutePosition, { left: i * 17 }]}
       />
     )
   }
@@ -45,6 +45,12 @@ export const EVCashoutTag = ({ style }: { style?: ViewStyle }): JSX.Element => (
   <CustomView style={[styles.EVCashoutTagContainer, { ...style }]}>
     <CustomImage source={getImage('ev_cashout')} style={styles.EVCashoutImage} />
     <CustomFastText style={styles.EVCashoutText}>EV Cashout</CustomFastText>
+  </CustomView>
+)
+
+export const SplashTag = ({ style, isMegaSplash = false }: { style?: ViewStyle; isMegaSplash?: boolean }): JSX.Element => (
+  <CustomView style={[styles.SplashTagContainer, { ...style }]}>
+    <CustomFastText style={styles.SplashTypeText}>{isMegaSplash ? 'Mega Splash' : 'Splash'}</CustomFastText>
   </CustomView>
 )
 
@@ -67,9 +73,10 @@ export const HandSummary = memo((props: HandSummaryProps) => {
   const communityCardsSecondBoard = isDoubleBoard ? communityCardsDoubleBoard : communityCardsRIT
 
   const table = store.PokerTables.activeTable as PokerTableType
-
-  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
-  const { frontCardType, backCardType } = currentTheme || {}
+  // const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
+  // const { frontCardType, backCardType } = currentTheme || {}
+  const frontCardType: DeckType = 'tabIcons'
+  const backCardType: DeckType = 'classic'
 
   return (
     <ScrollView style={styles.ScrollView} contentContainerStyle={styles.ScrollContentContainer}>
@@ -127,42 +134,36 @@ export const HandSummary = memo((props: HandSummaryProps) => {
             const isSelf = item.username === store.AuthStore.userNickname
             return (
               <CustomView key={item.username} style={styles.ItemContainer}>
-                <CustomView style={styles.PlayerInfo}>
-                  <CustomView style={[styles.EventContainer, styles.ActionText, styles.GreyBackground]}>
-                    <CustomFastText style={styles.EventText}>{playerActionText(item.userPosition)}</CustomFastText>
+                <CustomView style={styles.Item}>
+                  <CustomView style={styles.PlayerInfo}>
+                    <CustomView style={styles.NamePositionContainer}>
+                      <CustomView style={[styles.EventContainer, styles.ActionText, styles.GreyBackground]}>
+                        <CustomFastText style={styles.EventText}>{playerActionText(item.userPosition)}</CustomFastText>
+                      </CustomView>
+                      <CustomFastText numberOfLines={1} style={[styles.ItemText, styles.ItemTextName, isSelf ? styles.ItemSelfText : {}]}>
+                        {item.username}
+                      </CustomFastText>
+                    </CustomView>
+                    <CustomView style={item.holeCards.length ? styles.HoleCards : {}}>
+                      <HoleCards holeCards={item.holeCards} backCardType={backCardType} frontCardType={frontCardType} />
+                    </CustomView>
                   </CustomView>
-                  <CustomFastText numberOfLines={1} style={[styles.ItemText, isSelf && styles.ItemSelfText]}>
-                    {item.username}
-                  </CustomFastText>
-                  <CustomView style={item.holeCards.length ? styles.HoleCards : {}}>
-                    <HoleCards holeCards={item.holeCards} backCardType={backCardType} frontCardType={frontCardType} />
+                  <CustomView style={styles.ItemRightBox}>
+                    {(item?.evChopDetails?.isAvailed || item?.splashDetails?.splashDropAmount)
+                      ? (
+                        <CustomView style={styles.PlayerSpecialFeature}>
+                          {item?.evChopDetails?.isAvailed ? <EVCashoutTag /> : null}
+                          {item?.splashDetails?.splashDropAmount ? <SplashTag isMegaSplash={splashDetails?.isMegaSplash} /> : null}
+                        </CustomView>
+                      )
+                      : null}
+                    <HandText item={item} />
+                    <CustomFastText style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText]}>
+                      {`${item.winningAmount > 0 ? '+' : ''}`}
+                      {convertNumberToCommasKLC(item.winningAmount, true, false, false)} (
+                      {PokerGameUtils.getFormattedGameBalance(item.winningAmount, bigBlind, true)})
+                    </CustomFastText>
                   </CustomView>
-                </CustomView>
-                <CustomView style={styles.ItemRightBox}>
-                  {item?.evChopDetails?.isAvailed && (
-                    <EVCashoutTag />
-                  )}
-                  {item?.splashDetails?.splashDropAmount
-                    ? (
-                      <>
-                        <CustomFastText style={styles.SplashTypeText}>{`${splashDetails?.isMegaSplash ? 'Mega ' : ''}Splash`}</CustomFastText>
-                        <CustomFastText style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText]}>
-                          {`${item.winningAmount > 0 ? '+' : ''}`}
-                          {convertNumberToCommasKLC(item.winningAmount, true, false, false)} (
-                          {PokerGameUtils.getFormattedGameBalance(item.winningAmount, bigBlind, true)})
-                        </CustomFastText>
-                      </>
-                    )
-                    : (
-                      <>
-                        <HandText item={item} />
-                        <CustomFastText style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText]}>
-                          {`${item.winningAmount > 0 ? '+' : ''}`}
-                          {convertNumberToCommasKLC(item.winningAmount, true, false, false)} (
-                          {PokerGameUtils.getFormattedGameBalance(item.winningAmount, bigBlind, true)})
-                        </CustomFastText>
-                      </>
-                    )}
                 </CustomView>
               </CustomView>
             )

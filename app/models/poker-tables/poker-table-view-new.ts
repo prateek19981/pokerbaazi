@@ -1475,12 +1475,26 @@ const pokerTableViews = (self) => ({
     ) // Should ONLY play sounds if sound is selected in settings modal
   },
 
+  get isSoundAllowed(): boolean {
+    return (
+      isAlive(self) &&
+      self.rootStore.PokerTables.isSoundSelected
+    ) // Should ONLY play sounds if sound is selected in settings modal
+  },
+
   get canVibrate(): boolean {
     return (
       isAlive(self) &&
       self.rootStore.PokerTables.isReady && // Sound not vibrate if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not vibrate if we're not at PokerTableMain (e.g. on lobby)
       self.rootStore.PokerTables.activeTable === self && // Should ONLY vibrate for an active table
+      self.rootStore.PokerTables.isVibrationSelected
+    ) // Should ONLY vibrate if vibration is selected in settings modal
+  },
+
+  get isVibrationAllowed(): boolean {
+    return (
+      isAlive(self) &&
       self.rootStore.PokerTables.isVibrationSelected
     ) // Should ONLY vibrate if vibration is selected in settings modal
   },

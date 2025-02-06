@@ -1,10 +1,8 @@
-import React, { forwardRef, JSX, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { FC, forwardRef, JSX, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Image, ImageSourcePropType } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 
 import {
-  AICMemberTag,
-  AICTagTypes,
   CustomFastText,
   CustomImage,
   CustomImageSource,
@@ -17,9 +15,10 @@ import {
 import { useStores } from '@models'
 import { delay, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from '@translate'
+import { CashTableThemeItem } from '../../../../models/app-assets-config'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { styles } from './poker-modal-theme.styles'
+import { styles, TABLE_THUMB_MARGIN, TABLE_THUMB_WIDTH } from './poker-modal-theme.styles'
 import { ModalAnimation, ModalType, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import { CardType, DeckType } from '@assets'
 
@@ -46,9 +45,9 @@ const cardsThemeData: ICardTheme[] = [
 
 const cardBackThemeData: ICardTheme[] = [
   { key: 'classic', name: 'Classic', isActive: false, card: 'CB' },
-  { key: 'fullColor', name: 'Yellow', isActive: false, card: 'CB' },
-  { key: 'fourColor', name: 'Retro', isActive: false, card: 'CB' },
-  { key: 'bigFoot', name: 'Black', isActive: false, card: 'CB' }
+  { key: 'fullColor', name: 'Black', isActive: false, card: 'CB' },
+  { key: 'fourColor', name: 'Golden', isActive: false, card: 'CB' },
+  { key: 'bigFoot', name: 'Maroon', isActive: false, card: 'CB' }
 ]
 
 export interface ThemeConfigData {
@@ -71,10 +70,6 @@ export interface PokerModalThemeRef {
   hide: () => void
 }
 
-interface PokerModalThemeProps {
-  componentsRef: SharedComponentsRef
-}
-
 const InitialThemeModalData: ThemeData = {
   selectedTab: TAB_ITEMS.NONE,
   selectedTheme: 0,
@@ -87,12 +82,83 @@ const InitialThemeModalData: ThemeData = {
   isOFC: false
 }
 
+const getTableThemeScrollToOffset = (index: number): number => {
+  if (index > 1) {
+    return (index - 1) * (TABLE_THUMB_WIDTH + TABLE_THUMB_MARGIN)
+  }
+  return 0
+}
+
+interface ICustomCashTableThemeItem extends CashTableThemeItem {
+  imageSource: CustomImageSource
+}
+
+interface ITableThemesComponentProps {
+  tableThemeData:  ICustomCashTableThemeItem[]
+  themeModalData: ThemeData
+  setSelectedTheme: (selectedTheme: number) => void
+}
+
+const TableThemesComponent: FC<ITableThemesComponentProps> = (props) => {
+  const { tableThemeData, themeModalData, setSelectedTheme } = props
+  const themeScrollRef = useRef<ScrollView>(null)
+
+  const onLayout = useCallback(() => {
+    themeScrollRef.current?.scrollTo({ animated: false, x: getTableThemeScrollToOffset(themeModalData.selectedTheme) })
+  }, [themeModalData.selectedTheme])
+
+  return (
+    <ScrollView
+      ref={themeScrollRef}
+      onLayout={onLayout}
+      horizontal={true}
+      showsHorizontalScrollIndicator={false}
+    >
+      {
+        tableThemeData.map((item, index) => {
+          const isActive = index === themeModalData.selectedTheme
+          const isFirst = index === 0
+          const isLast = index === tableThemeData.length - 1
+
+          const onPress = (): void => {
+            themeScrollRef.current?.scrollTo({ animated: true, x: getTableThemeScrollToOffset(index) })
+            setSelectedTheme(index)
+          }
+
+          return (
+            <CustomPressable
+              useRn={true}
+              key={'table-theme-' + item.key}
+              onPress={onPress}
+              style={[
+                styles.Themes,
+                isActive && styles.ThemeBorderBlue,
+                isFirst && styles.FirstThemeItem,
+                isLast && styles.LastThemeItem
+              ]}
+            >
+              <CustomImage style={styles.SmallTableImg} source={item.imageSource} contentFit={'contain'} />
+              <CustomView style={styles.ThemesLabelContainer}>
+                <CustomFastText style={[styles.ThemesLabel, isActive && styles.ThemesActiveLabel]} numberOfLines={2}>{item.name}</CustomFastText>
+              </CustomView>
+            </CustomPressable>
+          )
+        })
+      }
+    </ScrollView>
+  )
+}
+
+interface PokerModalThemeProps {
+  componentsRef: SharedComponentsRef
+}
+
 export const PokerModalTheme = forwardRef((_props: PokerModalThemeProps, ref: Ref<PokerModalThemeRef>) => {
   const store = useStores()
 
   const themeTabItems = store.AppAssetsConfigStore.themeTabItems
 
-  const tableThemeData = themeTabItems.map((themeDeskItem, index) => ({ ...themeDeskItem, imageSource: images[`image_table_preview_${index + 1}`] }))
+  const tableThemeData: ICustomCashTableThemeItem[] = themeTabItems.map((themeDeskItem, index) => ({ ...themeDeskItem, imageSource: images[`image_table_preview_${index + 1}`] }))
 
   const [themeModalData, setThemeModalData] = useState<ThemeData>(InitialThemeModalData)
   const themeModalRef = useRef<SwipeModalRef>(null)
@@ -123,7 +189,7 @@ export const PokerModalTheme = forwardRef((_props: PokerModalThemeProps, ref: Re
     const selectedCardBackName = cardBackThemeData[themeModalData.selectedCardBack].name
     const selectedCardBackKey = cardBackThemeData[themeModalData.selectedCardBack].key
 
-    trackCustomEventFirebase(TRACK_EVENTS.GAME_THEME_APPLIED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_THEME_APPLIED, store.AuthStore.userTypeInfo,
       {
         tableThemeName: selectedThemeName,
         cardFrontThemeName: selectedCardsName,
@@ -167,39 +233,7 @@ export const PokerModalTheme = forwardRef((_props: PokerModalThemeProps, ref: Re
   }, [themeModalData])
 
   const TableThemes = useMemo(() => (
-    <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-      {
-        tableThemeData.map((item, index) => {
-          const isActive = index === themeModalData.selectedTheme
-          const isFirst = index === 0
-          const isLast = index === tableThemeData.length - 1
-          // TODO: [Manish] the logic to be added at the time of BE integration - Phase 2
-          const isPremiumTheme = false // !(index % 2)
-          const isAICMember = store.AICStore.aicMemberData.aicActiveMember
-          const isBasicMember = isPremiumTheme && !isAICMember
-          return (
-            <CustomPressable
-              useRn={true}
-              key={'table-theme-' + item.key}
-              disabled={isBasicMember}
-              onPress={() => setSelectedTheme(index)}
-              style={[
-                styles.Themes,
-                isActive && styles.ThemeBorderBlue,
-                isFirst && styles.FirstThemeItem,
-                isLast && styles.LastThemeItem
-              ]}
-            >
-              <CustomImage style={[styles.SmallTableImg, isPremiumTheme && !isAICMember && styles.DisabledSmallTableImg]} source={item.imageSource} contentFit={'contain'}/>
-              <CustomView style={styles.ThemesLabelContainer}>
-                <CustomFastText style={[styles.ThemesLabel, isActive && styles.ThemesActiveLabel]}>{item.name}</CustomFastText>
-              </CustomView>
-              {isPremiumTheme && <AICMemberTag isAICMember={isAICMember} type={AICTagTypes.Theme} />}
-            </CustomPressable>
-          )
-        })
-      }
-    </ScrollView>
+    <TableThemesComponent setSelectedTheme={setSelectedTheme} tableThemeData={tableThemeData} themeModalData={themeModalData} />
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ), [themeModalData])
 

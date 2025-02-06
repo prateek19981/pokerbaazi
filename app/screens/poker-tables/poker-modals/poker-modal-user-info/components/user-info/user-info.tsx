@@ -1,7 +1,6 @@
 import { getAvatarIcon, getImage } from '@assets'
 
 import {
-  AllInClubInfoPopUp,
   AnimationType,
   CustomFastText,
   CustomImage,
@@ -11,6 +10,7 @@ import {
   CustomTouchableOpacity,
   Icon,
   IconAvatar,
+  onPressAICGameInfo,
   ReanimatedCustomImage
 } from '@components'
 import { ACTIVE_AVATAR, GameVariants } from '@constants'
@@ -185,25 +185,9 @@ export const UserInfo = memo((props: UserInfoProps) => {
 
   const handleAICInfoModal = (isPowerUp = false): void => {
     const { powerUp, allInClub } = store.AppStaticConfigStore.aicConfig?.infoModalMessages || {}
-    const bottomSheetData = {
-      id: 'AllInClubInfoPopUp',
-      header: '',
-      message: '',
-      children: (
-        <AllInClubInfoPopUp
-          isAicMember={isLoggedUserAICMember}
-          isPowerUp={isPowerUp}
-          message={isPowerUp ? powerUp?.message1 : allInClub?.message1}
-          message2={isPowerUp ? powerUp?.message2 : allInClub?.message2}
-        />
-      ),
-      snapPoints: [isLoggedUserAICMember ? 200 : 270],
-      backgroundStyle: styles.BottomSheetBackgroundStyle,
-      animationConfigs: { duration: 300 },
-      containerStyle: styles.BottomSheetContainerStyle,
-      handleComponent: null
-    }
-    store?.ToasterStore.showBottomSheetDialog(bottomSheetData)
+    const message = isPowerUp ? powerUp?.message1 : allInClub?.message1
+    const message2 = isPowerUp ? powerUp?.message2 : allInClub?.message2
+    onPressAICGameInfo(true, isPowerUp, isLoggedUserAICMember, '', message, message2)
 
     // Log Event
     const table = store.PokerTables.activeTable as PokerTableType

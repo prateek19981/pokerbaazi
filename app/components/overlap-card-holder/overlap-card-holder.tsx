@@ -35,10 +35,13 @@ export const OverlapCardHolder = (props: OverlapCardHolderProps): JSX.Element =>
     isBoardCard = false,
     noCardVisible = true,
     cardDeckAlignment = 'left',
-    isDoubleBoard = false,
-    backCardType = 'classic',
-    frontCardType = 'classic'
+    isDoubleBoard = false
+    // backCardType = 'classic',
+    // frontCardType = 'classic'
   } = props
+
+  const frontCardType: DeckType = 'tabIcons'
+  const backCardType: DeckType = 'classic'
 
   const cardsData = useMemo(() => {
     const cardsIcon: React.ReactNode[][] = []

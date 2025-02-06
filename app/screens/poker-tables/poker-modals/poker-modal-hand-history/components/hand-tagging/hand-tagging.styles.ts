@@ -16,6 +16,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   HandTagButton: {
+    marginRight: 8,
     height: 32,
     width: 32,
     borderRadius: 16,

@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
 
@@ -18,32 +18,32 @@ export const styles = StyleSheet.create({
     height: BAR_HEIGHT + INSET_BOTTOM,
     justifyContent: 'space-between',
     flexDirection: 'row',
-    paddingBottom: INSET_BOTTOM,
+    paddingBottom: INSET_BOTTOM
   } as ViewStyle,
 
   LottieTextContainer: {
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'flex-start',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   NoConnectionImage: {
     height: 22,
     width: 22,
-    marginTop: 0,
-  } as ViewStyle,
+    marginTop: 0
+  } as ImageStyle,
 
   BlockerMessage: {
     flex: 1,
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 12,
-    marginHorizontal: 10,
+    marginHorizontal: 10
   } as TextStyle,
 
   ActivityIndicator: {
-    marginLeft: 10,
+    marginLeft: 10
   },
 
   ButtonContainerSecondary: {
@@ -54,13 +54,13 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.white,
     borderWidth: 1,
     flexDirection: 'row',
-    width: 60,
+    width: 60
   } as ViewStyle,
 
   ButtonText: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.white,
-  } as TextStyle,
+    color: colors.palette.white
+  } as TextStyle
 
 })

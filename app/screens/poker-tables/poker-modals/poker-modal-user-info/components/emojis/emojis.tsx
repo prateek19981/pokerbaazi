@@ -101,7 +101,7 @@ export const Emojis = memo((props: EmojisProps) => {
       <CustomTouchableOpacity disabled={item.disabled || isBasicMember} activeOpacity={1} style={styles.EmojiContainer} onPress={() => onEmojiPress(item.id)}>
         <CustomImage style={[styles.LottieIcon, isBasicMember && styles.DisabledLottieIcon]} source={getEmojiImage(item.image)} tintColor={item.disabled ? colors.palette.grey2B : null} />
         {showNewTag ? <CustomImage style={styles.EmojiNewIcon} source={getEmojiImage('emoji_image_new_tag')} /> : null}
-        {isPremiumEmoji && <AICMemberTag isAICMember={isAICMember} />}
+        {isPremiumEmoji && <AICMemberTag isDark={true} isAICMember={isAICMember} />}
       </CustomTouchableOpacity>
     )
   }).current

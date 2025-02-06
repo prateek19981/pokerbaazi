@@ -1,3 +1,4 @@
+import { Lotties } from '@assets'
 import {
   DEFAULT_DYNAMIC_DATA,
   GameState,
@@ -9,7 +10,7 @@ import {
 } from '@baazi-games/connector-services'
 import { Device } from '@baazi-games/rn-utils-device'
 
-import { AnimationType, CustomFastText, CustomPressable, GenericErrorLottie, IconHeader } from '@components'
+import { AnimationType, CustomFastText, CustomLottieView, CustomPressable, GenericErrorLottie, IconHeader } from '@components'
 import { TOURNEY_LIST_STATUS } from '@constants'
 import { useStores } from '@models'
 import { FlashList } from '@shopify/flash-list'
@@ -25,6 +26,26 @@ import { ITEM_HEIGHT } from '../ranking-list-row/ranking-list-row.styles'
 import { TabLoader } from '../tab-loader/tab-loader'
 import { styles } from './ranking-list.styles'
 import { TTourneyRequestsReturnType } from 'app/models/home-tourney-v2/tourney-details.ts'
+
+const SelfRowTip = (): JSX.Element => (
+  <CustomPressable
+    style={styles.SelfPointerLottieContainer}
+    useRn={false}
+    activeOpacity={1}
+    animated={Device.isIOS}
+    animationType={AnimationType.OPACITY}
+    entering={Device.isIOS ? FadeInDown.delay(750) : undefined}
+  >
+    <CustomLottieView
+      style={styles.SelfPointerLottie}
+      source={Lotties.TutorialFingerGesture}
+      resizeMode={'contain'}
+      loop={true}
+      autoPlay={true}
+    />
+    <CustomFastText style={styles.TipText}>{'Click on your username to scroll to your rank'}</CustomFastText>
+  </CustomPressable>
+)
 
 const EmptyList = (): JSX.Element => (
   <GenericErrorLottie
@@ -68,6 +89,7 @@ interface RankingListProps {
 
 export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {
   const { openTableWithUserId, tourneyHeaderData } = props
+  const store = useStores()
 
   const dynamicLobbyData: IDynamicLobbyData = (tourneyHeaderData.tourneyLobby?.dynamicLobbyData ||
     DEFAULT_DYNAMIC_DATA) as IDynamicLobbyData
@@ -78,6 +100,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
   const [rankList, setRankList] = useState<IRankListData[]>([])
   const [prizeList, setPrizeList] = useState<IPrizeListData[] | IWinnerListData[]>([])
   const [scrollTo, setScrollTo] = useState(0)
+  const [selfRowPointerVisible, setSelfRowPointerVisible] = useState(store.AppStateStore.isMiniLobbySelfRowTipVisible)
 
   const onScrollListener = (event: NativeSyntheticEvent<NativeScrollEvent>): void => {
     const positionY = event.nativeEvent.contentOffset.y
@@ -89,7 +112,6 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
     }
   }
 
-  const store = useStores()
   const isFinished = useMemo(
     () => Number(dynamicLobbyData?.tournamentStatus) === TOURNEY_LIST_STATUS.FINISHED,
     [dynamicLobbyData?.tournamentStatus]
@@ -160,27 +182,33 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
   const StickySelfRow = useMemo(() => {
     if (selfItem) {
       const onPress = (): void => {
+        setSelfRowPointerVisible(false)
+        store.AppStateStore.setIsMiniLobbySelfRowTipVisible(false)
         listRef.current?.scrollToIndex({ animated: true, index: getSelfClickScrollIndex(playerItemUserIndex) })
       }
+
       return (
-        <CustomPressable
-          useRn={false}
-          activeOpacity={0.9}
-          animated={Device.isIOS}
-          animationType={AnimationType.OPACITY}
-          entering={Device.isIOS ? FadeInDown : undefined}
-          style={styles.StickyContainer}
-          onPress={onPress}
-        >
-          {renderItem({ item: selfItem })}
-        </CustomPressable>
+        <>
+          {selfRowPointerVisible ? <SelfRowTip /> : null }
+          <CustomPressable
+            useRn={false}
+            activeOpacity={0.9}
+            animated={Device.isIOS}
+            animationType={AnimationType.OPACITY}
+            entering={Device.isIOS ? FadeInDown : undefined}
+            style={styles.StickyContainer}
+            onPress={onPress}
+          >
+            {renderItem({ item: selfItem })}
+          </CustomPressable>
+        </>
       )
     }
     return null
-  }, [renderItem, selfItem, playerItemUserIndex])
+  }, [renderItem, selfItem, playerItemUserIndex, selfRowPointerVisible])
 
   const onViewableItemsChanged = useCallback(({ viewableItems }) => {
-    const currentUserIndex = viewableItems.findIndex((item: { item: { userName: string } }) =>
+    const currentUserIndex = viewableItems?.findIndex((item: { item: { userName: string } }) =>
       getIsSelfUser(store.AuthStore.userNickname || '', item.item?.userName || '')
     )
     if (currentUserIndex > -1) {
@@ -212,7 +240,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
         setRankList(rankListResult?.length ? rankListResult : [])
         if (isFinished) {
           const winnerList = result[1] as IWinnerListData[]
-          setPrizeList(winnerList.length ? winnerList : [])
+          setPrizeList(winnerList?.length ? winnerList : [])
         } else {
           const prizeListData = result[1] as ICombinedPrizeListData
           setPrizeList(prizeListData?.prizeList || [])

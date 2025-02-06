@@ -1,10 +1,10 @@
 import { createStyleSheet, fonts } from '@theme'
 import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
 
-export const makeStyles = createStyleSheet((colors, _isDark) => ({
+export const makeStyles = createStyleSheet((colors, isDark) => ({
   CardContainerWrapper: {
     marginHorizontal: 16,
-    marginVertical: 8,
+    marginVertical: isDark ? 8 : 8,
     backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 12,
     borderWidth: 0.5,
@@ -35,6 +35,14 @@ export const makeStyles = createStyleSheet((colors, _isDark) => ({
   TableLeftContainer: {
     flexDirection: 'row',
     gap: 32
+  } as ViewStyle,
+
+  TableLeftSeatsContainer: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  TableValueContainer: {
+    justifyContent: 'center'
   } as ViewStyle,
 
   TableValue: {

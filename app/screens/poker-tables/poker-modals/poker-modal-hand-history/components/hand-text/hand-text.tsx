@@ -33,19 +33,27 @@ export const HandText = memo((props: HandTextProps) => {
         <CustomFastText style={[styles.EventText, { color }]}>{playerActionText('muck')}</CustomFastText>
       </View>
     )
-  } else {
-    if (item.handRank?.length) {
-      return (
-        <View style={styles.HandTextView}>
-          {item.handRank.map((hand, index) => (
-            <CustomFastText key={`${hand.rank}-${index}`} style={[styles.WinTypeText, !hand.isWin && styles.LoseTypeText]}>
-              {getFormattedPokerHandStrengthByString(String(hand.rank)).handStrength}
-              {item.handRank && index !== item.handRank.length - 1 && ','}
-            </CustomFastText>
-          ))}
-        </View>
-      )
-    }
+  } else if (item.handRank && item.handRank.length <= 2) {
+    return (
+      <View style={styles.HandTextView}>
+        {item.handRank.map((hand, index) => (
+          <CustomFastText key={`${hand.rank}-${index}`} style={[styles.WinTypeText, !hand.isWin && styles.LoseTypeText]}>
+            {getFormattedPokerHandStrengthByString(String(hand.rank)).handStrength}
+            {item.handRank && index !== item.handRank.length - 1 && ','}
+          </CustomFastText>
+        ))}
+      </View>
+    )
+  } else if (item.handRank && item.handRank?.length > 2) {
+    return (
+      <View style={styles.HandTextViewMultiple}>
+        {item.handRank.map((hand, index) =>
+          <CustomFastText key={`${hand.rank}-${index}`} style={[styles.WinTypeText, !hand.isWin && styles.LoseTypeText]}>
+            {getFormattedPokerHandStrengthByString(String(hand.rank)).handStrength}
+          </CustomFastText>
+        )}
+      </View>
+    )
   }
   return null
 })

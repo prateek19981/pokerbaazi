@@ -21,9 +21,11 @@ export const styles = StyleSheet.create({
 
   HandTextView: {
     flexDirection: 'row',
-    justifyContent: 'flex-end',
-    columnGap: 2,
-    flexWrap: 'wrap'
+    alignItems: 'flex-end'
+  } as ViewStyle,
+
+  HandTextViewMultiple: {
+    alignItems: 'flex-end'
   } as ViewStyle,
 
   WinTypeText: {

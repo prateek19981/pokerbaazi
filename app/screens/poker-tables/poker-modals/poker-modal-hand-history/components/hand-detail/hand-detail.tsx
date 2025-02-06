@@ -1,7 +1,7 @@
+import { DeckType } from '@assets'
 import React, { JSX, memo, useCallback, useRef, useState } from 'react'
 import { CustomFastText, CustomView } from '@components'
 import { FlatList, ScrollView } from '@utils'
-import { useStores } from '@models'
 import { colors } from '@theme'
 import Reanimated, { FadeIn } from 'react-native-reanimated'
 import { styles } from './hand-detail.style'
@@ -92,7 +92,6 @@ export interface HandDetailProps {
 
 export const HandDetail = memo((props: HandDetailProps) => {
   const { data, handIndex = 0 } = props
-  const store = useStores()
   const {
     roundDetails = {},
     communityCards = [],
@@ -116,8 +115,8 @@ export const HandDetail = memo((props: HandDetailProps) => {
   const communityCardsSecondBoard = isDoubleBoard ? communityCardsDoubleBoard : communityCardsRIT
   const flatListRef = useRef<FlatList>(null)
   const [selectedTab, setSelectedTab] = useState<number | null>(0)
-  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
-  const { frontCardType, backCardType } = currentTheme || {}
+  const frontCardType: DeckType = 'tabIcons'
+  const backCardType: DeckType = 'classic'
   const isScrollTriggeredByFilterClick = useRef<boolean | null>(null)
 
   const scrollToItem = (index: number): void => {

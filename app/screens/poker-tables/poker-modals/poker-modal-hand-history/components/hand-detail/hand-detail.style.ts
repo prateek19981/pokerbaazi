@@ -331,7 +331,7 @@ export const styles = StyleSheet.create({
 
   CommunityCardSecondBoardContainer: {
     flexDirection: 'row',
-    marginTop: -DEFINED_SCALE
+    marginTop: -6
   } as ViewStyle,
 
   RightHeaderBox: {

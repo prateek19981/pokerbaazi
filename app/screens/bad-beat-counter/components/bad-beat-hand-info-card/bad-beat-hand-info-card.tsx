@@ -26,13 +26,15 @@ const Card = ({ card, index, isStacked, isWin }: CardProps) => {
 
   return (
     <View style={[stackStyle, styles.CardImageContainer, cardStyle]}>
-      {card?.selected ? (
-        <CustomImage style={styles.CardImage} contentFit={'fill'} source={getPokerDeckCardImage('bigFoot', getCardType(card))} />
-      ) : (
-        <CustomImageBackground source={getPokerDeckCardImage('bigFoot', getCardType(card))} style={styles.CardImage} contentFit={'fill'}>
-          <View style={styles.Overlay}></View>
-        </CustomImageBackground>
-      )}
+      {card?.selected
+        ? (
+          <CustomImage style={styles.CardImage} contentFit={'fill'} source={getPokerDeckCardImage('tabIcons', getCardType(card))} />
+        )
+        : (
+          <CustomImageBackground source={getPokerDeckCardImage('tabIcons', getCardType(card))} style={styles.CardImage} contentFit={'fill'}>
+            <View style={styles.Overlay} />
+          </CustomImageBackground>
+        )}
     </View>
   )
 }
@@ -44,7 +46,7 @@ const EquityTag = ({ playerTag, winner, equity, isTie }) => {
       style={[
         styles.EquityContainer,
         equityStyle,
-        { backgroundColor: isTie ? colors.palette.yellow60 : winner ? colors.palette.green04 : colors.palette.redE8 },
+        { backgroundColor: isTie ? colors.palette.yellow60 : winner ? colors.palette.green04 : colors.palette.redE8 }
       ]}
     >
       <CustomFastText style={styles.EquityText}>{`${fixedToDecimal(equity, 2, true, false)}%`}</CustomFastText>
@@ -52,8 +54,8 @@ const EquityTag = ({ playerTag, winner, equity, isTie }) => {
   )
 }
 
-const DeckCards = (props : { id: string, cards: any[], isPlayerAHandWinner: boolean }) => {
-  const { id,cards, isPlayerAHandWinner  } = props
+const DeckCards = (props: { id: string; cards: any[]; isPlayerAHandWinner: boolean }) => {
+  const { id, cards, isPlayerAHandWinner  } = props
   const isCommunityCards = id === BAD_BEAT_CARD_TYPES.COMMUNITY_CARDS
   const isStacked = cards?.length > 2 && !isCommunityCards
   return (
@@ -96,7 +98,7 @@ export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = (props) =
     playerAWinPercentage,
     playerBWinPercentage,
     playerATiePercentage,
-    badBeatGivenBy,
+    badBeatGivenBy
   } = data
   const [gameTypeBannerAspectRatio, setGameTypeBannerAspectRatio] = useState(-1)
 
@@ -122,13 +124,13 @@ export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = (props) =
 
   return (
     <View style={styles.Main} testID={index === 0 ? 'bbc_hand_1' : undefined}>
-      <CustomImageBackground source={images['image_bad_beat_bg_win_loss']} style={styles.HeaderBackground}>
+      <CustomImageBackground source={images.image_bad_beat_bg_win_loss} style={styles.HeaderBackground}>
         <View style={styles.HeaderContainer}>
-          <CustomImageBackground style={styles.HeaderBanner} contentFit={'cover'} source={images['image_bad_beat_hand_info_header_left']}>
+          <CustomImageBackground style={styles.HeaderBanner} contentFit={'cover'} source={images.image_bad_beat_hand_info_header_left}>
             <CustomImage contentFit={'contain'} source={images[getHandRankIcon(playerAHandType)]} style={styles.HandRankIconLeft} />
           </CustomImageBackground>
-          <CustomImage style={styles.HeaderBannerVS} contentFit={'cover'} source={images['image_bad_beat_hand_info_header_vs']} />
-          <CustomImageBackground style={styles.HeaderBanner} contentFit={'cover'} source={images['image_bad_beat_hand_info_header_right']}>
+          <CustomImage style={styles.HeaderBannerVS} contentFit={'cover'} source={images.image_bad_beat_hand_info_header_vs} />
+          <CustomImageBackground style={styles.HeaderBanner} contentFit={'cover'} source={images.image_bad_beat_hand_info_header_right}>
             <CustomImage contentFit={'contain'} source={images[getHandRankIcon(playerBHandType)]} style={styles.HandRankIconRight} />
           </CustomImageBackground>
         </View>
@@ -166,7 +168,7 @@ export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = (props) =
       </View>
       <View style={[styles.CardsContainer, styles.Center]}>
         <CustomFastText style={[styles.CardsViewTitle, styles.Center]} numberOfLines={1}>
-          {translate(`badBeatCounter.communityCards`)}
+          {translate('badBeatCounter.communityCards')}
         </CustomFastText>
         <DeckCards id={BAD_BEAT_CARD_TYPES.COMMUNITY_CARDS} cards={communityCards} isPlayerAHandWinner={isPlayerAHandWinner}/>
         {!!playerATiePercentage && (
@@ -180,8 +182,8 @@ export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = (props) =
           <View style={styles.Row}>
             <CustomFastText style={styles.CardsViewTitle} numberOfLines={1}>
               {isUserBadBeats
-                ? playerAUsername || translate(`badBeatCounter.myCards`)
-                : playerAUsername || translate(`badBeatCounter.playerA`)}
+                ? playerAUsername || translate('badBeatCounter.myCards')
+                : playerAUsername || translate('badBeatCounter.playerA')}
             </CustomFastText>
             <EquityTag
               equity={playerAWinPercentage ?? playerAEquity}
@@ -199,8 +201,8 @@ export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = (props) =
             />
             <CustomFastText style={styles.CardsViewTitle} numberOfLines={1}>
               {isUserBadBeats
-                ? playerBUsername || translate(`badBeatCounter.opponent`)
-                : playerBUsername || translate(`badBeatCounter.playerB`)}
+                ? playerBUsername || translate('badBeatCounter.opponent')
+                : playerBUsername || translate('badBeatCounter.playerB')}
             </CustomFastText>
           </View>
         </View>
@@ -209,7 +211,7 @@ export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = (props) =
           <DeckCards id={BAD_BEAT_CARD_TYPES.PLAYER_B_CARDS} cards={playerBCards} isPlayerAHandWinner={isPlayerAHandWinner}/>
         </View>
       </View>
-      <CustomImageBackground source={images['image_bad_beat_hand_info_footer_bg']} style={styles.FooterContainer}>
+      <CustomImageBackground source={images.image_bad_beat_hand_info_footer_bg} style={styles.FooterContainer}>
         <CustomImage
           contentFit={'contain'}
           source={images[getAllInTypeIcon(roundType)]}

@@ -1,13 +1,13 @@
-import { StyleSheet, TextStyle, ViewStyle, ImageStyle, StatusBar } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
-import { MODAL_WIDTH } from '../constants'
+import { TOURNEY_MODAL_WIDTH } from '../constants'
 
 export const styles = StyleSheet.create({
   ModalContainer: {
     flex: 1,
-    width: MODAL_WIDTH,
+    width: TOURNEY_MODAL_WIDTH,
     backgroundColor: colors.palette.black0E1
   } as ViewStyle,
 
@@ -41,8 +41,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
+  HeaderOptionsContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
   HeaderTextContainer: {
     flexDirection: 'row',
+    height: 34,
     paddingHorizontal: 16,
     paddingVertical: 6,
     alignItems: 'center',

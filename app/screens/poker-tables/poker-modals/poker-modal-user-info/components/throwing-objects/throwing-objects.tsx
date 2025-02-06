@@ -54,7 +54,7 @@ export const ThrowingObjects = memo((props: ThrowingObjectsProps) => {
       <CustomTouchableOpacity disabled={isBasicMember} activeOpacity={1} onPress={() => onThrowingObjectPress(item.id)}>
         <CustomImage style={[styles.ThrowObjectIcon, isBasicMember && styles.DisabledThrowIcon]} source={getEmojiImage(item.image)} />
         {showNewTag ? <CustomImage style={styles.ThrowObjectNewIcon} source={getEmojiImage('emoji_image_new_tag')} /> : null}
-        {isPremiumEmoji && <AICMemberTag isAICMember={isAICMember} />}
+        {isPremiumEmoji && <AICMemberTag isDark={true} isAICMember={isAICMember} />}
       </CustomTouchableOpacity>
     )
   }).current

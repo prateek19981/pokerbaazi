@@ -1,12 +1,16 @@
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { POPUP_MARGIN_HORIZONTAL, POPUP_WIDTH } from '../../../screens/poker-tables/poker-modals/constants'
 import { EMOJI_WIDTH_HEIGHT } from '../../../screens/poker-tables/poker-modals/poker-modal-user-info/components/emojis/emojis.styles'
 
-export const AICGameComponentsStyles = StyleSheet.create({
+export const aicGameComponentMakeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ParentContainer: {
     flex: 1
+  } as ViewStyle,
+
+  ParentContentContainer: {
+    paddingBottom: Device.insetBottom || 16
   } as ViewStyle,
 
   AICInfoPopupBackground: {
@@ -50,7 +54,7 @@ export const AICGameComponentsStyles = StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.medium,
     textAlign: 'center',
-    color: colors.palette.grey909
+    color: isDark ? colors.palette.grey909 : colors.palette.grey90
   } as TextStyle,
 
   PopUpContainer: {
@@ -146,7 +150,7 @@ export const AICGameComponentsStyles = StyleSheet.create({
   PowerUpDescription: {
     color: colors.sideDrawerHeaderTextColorV2,
     fontSize: 14,
-    fontFamily: fonts.regular
+    fontFamily: fonts.medium
   } as TextStyle,
 
   HeaderContainer: {

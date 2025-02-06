@@ -1,10 +1,10 @@
-import React from 'react'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts, pokerTableColors } from '@theme'
-import Reanimated from 'react-native-reanimated'
 import { TOURNEY_MODAL_WIDTH } from '../../../constants'
 import { Device } from '@baazi-games/rn-utils-device'
 import { ELIMINATED_PRIZE_WIDTH, ITEM_HEIGHT, RANK_WIDTH } from '../ranking-list-row/ranking-list-row.styles'
+
+const POINTER_LOTTIE_SIZE = 36
 
 export const styles = StyleSheet.create({
   ListHeader: {
@@ -185,5 +185,34 @@ export const styles = StyleSheet.create({
     transform: [{ rotate: '90deg' }],
     alignItems: 'center',
     justifyContent: 'center'
-  } as ViewStyle
+  } as ViewStyle,
+
+  SelfPointerLottieContainer: {
+    position: 'absolute',
+    bottom: (Device.insetBottom ? Device.insetBottom : 10) + ITEM_HEIGHT + 4,
+    left: 10,
+    width: 240,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    backgroundColor: colors.palette.black75,
+    borderRadius: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 21
+  } as ViewStyle,
+
+  SelfPointerLottie: {
+    width: POINTER_LOTTIE_SIZE,
+    height: POINTER_LOTTIE_SIZE,
+    transform: [{ scale: 2 }, { rotate: '180deg' }]
+  },
+
+  TipText: {
+    flex: 1,
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 11
+  } as TextStyle
 })

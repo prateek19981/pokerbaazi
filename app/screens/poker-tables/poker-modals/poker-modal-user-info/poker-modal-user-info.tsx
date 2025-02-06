@@ -1,6 +1,6 @@
 import { CareerStatsInterface, PlayerTrophyListData } from '@baazi-games/js-api-services'
 import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
-import { ModalType, onPressSkillScoreInfo, SwipeModal } from '@components'
+import { ModalType, onPressAvatarChange, onPressSkillScoreInfo, SwipeModal } from '@components'
 import { GameVariants, TABLE_PLAYER_STATS_TAB_ITEMS } from '@constants'
 import { DefaultCareerData, IAICMemberData, IAICMultipleMemberData, PokerTableType, useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
@@ -262,10 +262,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
 
   const onEditAvatar = useRef(() => {
     hide()
-    navigation.navigate('DrawerUpdateUserAvatar', {
-      goBackRoute: 'PokerTableMain',
-      goBackRouteParams: { openTableIds: null }
-    })
+    onPressAvatarChange(undefined, true)
   }).current
 
   const onPressShotsLogo = useRef(() => {

@@ -96,14 +96,15 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
   const potsRef = useRef<number[]>([])
   const chipsRef = useRef<ChipsRef[]>([])
   const currentUserSeatedRef = useRef<boolean>(false)
+  const playShowdownSoundRef = useRef<boolean>(true)
 
   const isOutsEnabled = store.AppStaticConfigStore.isOutsEnabled(table.newGameEngine)
   const { outsTooltipCount = 2 } =  store.AppStaticConfigStore.gameTableConfig?.equityConfig || {}
   const megaSplashNotificationThresholdBB = store.AppStaticConfigStore.splashThePotConfig?.megaSplashNotificationThresholdBB || 100
 
-  const play = useCallback(async (sound: SoundType, force = false) => {
+  const play = useCallback(async (sound: SoundType, force = false, allowInactiveTable = false) => {
     try {
-      if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
+      if ((table.isAudible || (allowInactiveTable && table.isSoundAllowed)) && !store.isAppMinimized && config.ENABLE_AUDIO) {
         await AudioPlayer.playSound(sound, force)
       }
     } catch (err) {
@@ -111,9 +112,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     }
   }, [table])
 
-  const vibrate = useCallback(() => {
+  const vibrate = useCallback((allowInactiveTable = false) => {
     try {
-      if (table.canVibrate && !store.isAppMinimized) {
+      if ((table.canVibrate || (allowInactiveTable && table.isVibrationAllowed)) && !store.isAppMinimized) {
         AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Heavy)
       }
     } catch (err) {
@@ -289,6 +290,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
   }
 
   const tableInit = async (params, onCatch) => {
+
+    playShowdownSoundRef.current = true
 
     // Hide all blocks
     blocks.showHideBlocks(false, false)
@@ -618,6 +621,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
         let shouldAnimateOnReset = shouldAnimate
         flipCardResp = []
+        playShowdownSoundRef.current = true
 
         if (event === 'table-connect' || syncTable) {
           shouldAnimateOnReset = false
@@ -761,8 +765,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         const selfTimer = params.spinnerInfo.turnSeatId === gameState?.userSeatId
 
         if (selfTimer) {
-          vibrate()
-          play('playerTurn').then(() => {})
+          vibrate(true)
+          play('playerTurn', false, true)
         }
 
         try {
@@ -1463,12 +1467,25 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
       } else if (event === 'table-win-percentage') {
         const equities: IEquites = params.equities as IEquites
+        let showDrawingDead = false
         Object.keys(equities || {}).forEach((seatIndex: string) => {
           const winOuts = isOutsEnabled ? equities[seatIndex].winOuts : -1
           const tieOuts = isOutsEnabled ? equities[seatIndex].tieOuts : -1
-          const showOutsTooltip = isOutsEnabled && Number(seatIndex) === Number(gameState?.userSeatId) && store.AppStateStore.equityOutsTooltipCount < outsTooltipCount
+          const showOutsTooltip: boolean = isOutsEnabled && Number(seatIndex) === Number(gameState?.userSeatId) && store.AppStateStore.equityOutsTooltipCount < outsTooltipCount
           blocks.dealCards?.current?.showPercentage(seatIndex, equities[seatIndex].equity, equities[seatIndex].isAhead, winOuts, tieOuts, showOutsTooltip, params.isDoubleBoard)
+          if (!showDrawingDead && winOuts === 0 && tieOuts === 0) {
+            showDrawingDead = true
+          }
         })
+
+        if (showDrawingDead) {
+          play('drawingDead')
+        } else {
+          if (playShowdownSoundRef.current) {
+            play('showdown')
+            playShowdownSoundRef.current = false
+          }
+        }
       } else if (event === 'table-top-up-show-status') {
         if (params?.isTopUpSuccess) {
           sharedComponents?.topUpButton?.current?.[table.roomId]?.topUpSuccess()
@@ -1482,7 +1499,10 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         sharedComponents?.topUpButton?.current?.[table.roomId]?.setArrow(params?.isTransactionWinnings, params.transferableStack)
       } else if (event === 'table-buyout-status-show') {
         if (params?.id === GAME_MESSAGES.HAND_END_BUYOUT_SUCCESS) {
-          sharedComponents?.topUpButton?.current?.[table.roomId]?.chipsOffloadSuccess(params.transferredChips)
+          if (sharedComponents?.topUpButton?.current?.[table.roomId]?.chipsOffloadSuccess) {
+            sharedComponents.topUpButton.current[table.roomId].chipsOffloadSuccess(params.transferredChips)
+            play('delightWinning', false, true)
+          }
         } else {
           store.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.FAILURE,
@@ -1674,6 +1694,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         if (enabled && !table?.isTableClosed) {
           const { type = TourneyMicroNotificationType.NONE, data = {} } = params
           blocks.tourneyMicroNotification?.current?.show(type, data, duration )
+          if ([TourneyMicroNotificationType.PAY_JUMP, TourneyMicroNotificationType.YOUR_ARE_IN_ITM].includes(type)) {
+            play('delightWinning', false, true)
+          }
         }
 
       } else if (event === 'table-tourney-start-hide') {

@@ -99,7 +99,6 @@ export const LobbyStackNavigatorFree = !Device.isFree
           <LobbyFreeStack.Screen name="HomeTourneyRegistered" component={Screens.HomeTourneyRegistered} options={styles.mainScreenConfig} />
           <LobbyFreeStack.Screen name="BrowserView" getComponent={() => getScreen('BrowserView')} options={styles.mainScreenConfig} />
           <LobbyFreeStack.Screen name="DrawerMyInfo" component={Screens.DrawerMyInfo} options={styles.mainScreenConfig} />
-          <LobbyFreeStack.Screen name="DrawerUpdateUserAvatar" component={Screens.DrawerUpdateUserAvatar} options={styles.baseModalConfig} />
           <LobbyFreeStack.Screen name="DrawerAccountSecurity" component={Screens.DrawerAccountSecurity} options={styles.mainScreenConfig} />
           <LobbyFreeStack.Screen name="DrawerChangePassword" component={Screens.DrawerChangePassword} options={styles.mainScreenConfig} />
           <LobbyFreeStack.Screen name="UserNotifications" component={Screens.HomeNotifications} />

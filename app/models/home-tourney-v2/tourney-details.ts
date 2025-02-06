@@ -267,7 +267,7 @@ const tourneyDetailsActions = (self) => ({
 
   processDynamicLobbyData: (data: IDynamicLobbyData): void => {
     if (data) {
-      self.rootStore.PokerTables.openTables?.forEach?.((table: PokerTableType) => {
+      self.rootStore.PokerTables?.openTables?.forEach?.((table: PokerTableType) => {
         if (table.newGameEngine && table.isTourney && (table?.tourneyInfo as ICreateTourneyNGE)?.lobbyName === self.roomName) {
           table.c?.fireAnimationEvent('table-player-update-tourney-rank', data)
           table.c?.fireAnimationEvent('table-update-tournament-dynamic-data', data)

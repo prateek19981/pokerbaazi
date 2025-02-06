@@ -6,6 +6,7 @@ import { getImage, SVGS } from '@assets'
 
 import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { IconHighlightActiveTable } from '../../../icon-highlight-active-table'
+import { CashGameTableListSeatsProgress } from '../cash-game-table-list-seat-progress/cash-game-table-list-seat-progress'
 
 import { makeStyles } from './cash-game-table-list-item.styles'
 
@@ -72,13 +73,16 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection={'right'} />}
           <CustomView style={styles.TableInfoContainer}>
             <CustomView style={styles.TableLeftContainer}>
-              <CustomView>
+              <CustomView style={styles.TableValueContainer}>
                 <CustomFastText style={styles.TableValue}>{convertNumberToCommasKLC(averageStackValue, true, false, true)}</CustomFastText>
                 <CustomFastText style={styles.TableInfo}>Avg Stack</CustomFastText>
               </CustomView>
-              <CustomView>
-                <CustomFastText style={styles.TableValue}>{currentPlayersCount}/{maxPlayersCount}</CustomFastText>
-                <CustomFastText style={styles.TableInfo}>Players</CustomFastText>
+              <CustomView style={styles.TableLeftSeatsContainer}>
+                <CashGameTableListSeatsProgress currentPlayersCount={currentPlayersCount} maxPlayersCount={maxPlayersCount} />
+                <CustomView style={styles.TableValueContainer}>
+                  <CustomFastText style={styles.TableValue}>{currentPlayersCount}/{maxPlayersCount}</CustomFastText>
+                  <CustomFastText style={styles.TableInfo}>Players</CustomFastText>
+                </CustomView>
               </CustomView>
             </CustomView>
             <CustomView style={styles.TableRightContainer}>
@@ -86,7 +90,7 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
                 <CustomView style={styles.BuyInIcon}>
                   <SVGS.Money width={16} height={16} />
                 </CustomView>
-                <CustomView>
+                <CustomView style={styles.TableValueContainer}>
                   <CustomFastText style={styles.TableValue}>{minBuyIn && convertNumberToCommasKLC(minBuyIn, true, false, true)}</CustomFastText>
                   <CustomFastText style={styles.TableInfo}>Min Buy-in</CustomFastText>
                 </CustomView>

@@ -3,12 +3,17 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { Device } from '@utils'
-import { POPUP_WIDTH } from '../constants'
+import { POPUP_MARGIN_HORIZONTAL, POPUP_WIDTH } from '../constants'
 
 const FOOTER_PADDING_BOTTOM = Device.insetBottom || 14
 const FOOTER_PADDING_TOP = 10
 const FOOTER_HEIGHT = 40
 const DEFINED_SCALE = 16
+
+export const TABLE_THUMB_WIDTH = 70
+const TABLE_THUMB_HEIGHT = TABLE_THUMB_WIDTH / (180 / 300)
+export const TABLE_THUMB_MARGIN = 8
+const TABLE_THUMB_NAME_HEIGHT = 28
 
 export const styles = StyleSheet.create({
 
@@ -115,9 +120,9 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   Themes: {
-    marginHorizontal: 3,
+    marginRight: TABLE_THUMB_MARGIN,
     borderRadius: 8,
-    width: 64,
+    width: TABLE_THUMB_WIDTH,
     justifyContent: 'center',
     alignItems: 'center',
     overflow: 'hidden',
@@ -144,7 +149,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.black252,
     borderRadius: DEFINED_SCALE,
-    height: 154
+    height: TABLE_THUMB_HEIGHT + TABLE_THUMB_NAME_HEIGHT + 30
   } as ViewStyle,
 
   ThemesLabelContainer: {
@@ -152,13 +157,13 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.blueE2C,
     width: '100%',
-    paddingVertical: 6
+    height: TABLE_THUMB_NAME_HEIGHT
   } as ViewStyle,
 
   ThemesLabel: {
     fontFamily: fonts.medium,
     fontSize: 10,
-    lineHeight: 10,
+    textAlign: 'center',
     color: colors.palette.white48
   } as TextStyle,
 
@@ -207,7 +212,7 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
     width: POPUP_WIDTH,
-    marginHorizontal: (Device.screenWidth - POPUP_WIDTH) / 2,
+    marginHorizontal: POPUP_MARGIN_HORIZONTAL,
     paddingHorizontal: DEFINED_SCALE
   } as ViewStyle,
 
@@ -242,8 +247,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SmallTableImg: {
-    width: '100%',
-    height: 100
+    width: TABLE_THUMB_WIDTH,
+    height: TABLE_THUMB_HEIGHT
   } as ImageStyle,
 
   DisabledSmallTableImg: {

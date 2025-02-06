@@ -23,7 +23,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     marginHorizontal: 16,
     borderWidth: 1,
-    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E
   } as ViewStyle,
 
   AmountBlindContainer: {
@@ -31,7 +31,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignContent: 'center',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingTop: 20,
+    paddingTop: 20
   } as ViewStyle,
 
   WinAmountContainer: {
@@ -52,7 +52,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   LossAmountText: {
-    color: colors.palette.redAE,
+    color: colors.palette.redAE
   } as TextStyle,
 
   LabelText: {
@@ -60,7 +60,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
     color: isDark ? colors.palette.greyCC : colors.palette.grey92,
     lineHeight: 12,
-    marginTop: 3,
+    marginTop: 3
   } as TextStyle,
 
   BlindsContainer: {
@@ -74,7 +74,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   LabelTextCards: {
-    marginBottom: 6,
+    marginBottom: 6
   } as TextStyle,
 
   BlindIconValueContainer: {
@@ -82,7 +82,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignContent: 'center',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   BlindAmountText: {
@@ -109,7 +109,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     alignContent: 'center',
-    height: 20,
+    height: 20
   },
   Date: {
     fontSize: 10,
@@ -120,13 +120,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HoleCardsContainer: {
     flexDirection: 'row',
-    justifyContent: 'flex-start',
+    justifyContent: 'flex-start'
   } as ViewStyle,
 
   cardIcon: {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
-    borderRadius: 2,
+    borderRadius: 2
   } as ViewStyle,
 
   cardIconRitContainer: {
@@ -137,6 +137,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
     borderRadius: 2,
+    marginTop: -10
   } as ViewStyle,
 
   GameTypeBadgeText: {
@@ -144,7 +145,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'center',
     color: colors.palette.white,
     fontSize: 10,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   BlindsLabelText: {
@@ -158,7 +159,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 10,
     justifyContent: 'center',
     alignItems: 'flex-start',
-    marginBottom: 6,
+    marginBottom: 6
   } as ViewStyle,
 
   SelfCardsContainer: {
@@ -166,14 +167,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'column',
     paddingLeft: 10,
     justifyContent: 'center',
-    alignItems: 'flex-start',
+    alignItems: 'flex-start'
   } as ViewStyle,
 
   CommunityCardsContainer: {
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'flex-start',
+    alignItems: 'flex-start'
   } as ViewStyle,
 
   FlopContainer: {
@@ -202,19 +203,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 28,
     borderRadius: 4,
     overflow: 'hidden',
-    elevation: 1000,
+    elevation: 1000
   } as ViewStyle,
 
   ScoreContainer: {
     flex: 1,
-    marginTop: 18,
+    marginTop: 18
   } as ViewStyle,
 
   ScoreTitleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 10,
-    marginHorizontal: 16,
+    marginHorizontal: 16
   } as ViewStyle,
 
   ImageIcon: {
@@ -242,6 +243,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: Device.screenWidth - 32,
     marginVertical: 10,
     borderRadius: 16,
-    height: ITEM_HEIGHT,
-  } as ViewStyle,
+    height: ITEM_HEIGHT
+  } as ViewStyle
 })

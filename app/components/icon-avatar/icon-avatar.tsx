@@ -1,4 +1,4 @@
-import { AvatarImageType, getAvatarImage, getImage } from '@assets'
+import { getAvatarImage, getImage } from '@assets'
 import { ACTIVE_AVATAR } from '@constants'
 import { Logger } from '@utils'
 import { observer } from 'mobx-react-lite'
@@ -8,7 +8,7 @@ import { CustomImage, CustomImageSource } from '../custom-native-components'
 import { styles } from './icon-avatar.styles'
 
 interface IIconAvatarProps {
-  icon: AvatarImageType
+  icon: number
   style?: StyleProp<ViewStyle>
   showRing?: boolean
   activeAvatar?: ACTIVE_AVATAR
@@ -17,7 +17,7 @@ interface IIconAvatarProps {
 }
 
 export interface IIconAvatarRef {
-  setIcon: (icon: AvatarImageType, activeAvatarIcon: ACTIVE_AVATAR, avatarExternalImage: string) => void
+  setIcon: (icon: number, activeAvatarIcon: ACTIVE_AVATAR, avatarExternalImage: string) => void
 }
 
 const hideProps = { display: 'none' }
@@ -27,7 +27,7 @@ const IconAvatarComponent = forwardRef((props: IIconAvatarProps, ref: Ref<IIconA
   const { icon, style, showRing = false, avatarExternalImage = '', activeAvatar = ACTIVE_AVATAR.INTERNAL, showAic = false } = props
 
   const [avatarIconSource, setAvatarIconSource] = useState(getAvatarImage(icon))
-  const avatarIconRef = useRef<AvatarImageType>(icon)
+  const avatarIconRef = useRef<number>(icon)
   const loadingAvatarRef = useRef<ActivityIndicator>(null)
 
   const isActiveAvatarExternal = activeAvatar === ACTIVE_AVATAR.EXTERNAL
@@ -41,12 +41,12 @@ const IconAvatarComponent = forwardRef((props: IIconAvatarProps, ref: Ref<IIconA
   }
 
   const onError = (): void => {
-    setAvatarIconSource(getAvatarImage('image_avatar_1'))
+    setAvatarIconSource(getAvatarImage(1))
     Logger.log(`Error in loading FB Picture: could not load image uri: ${avatarExternalImage}`)
     loadingAvatarRef.current?.setNativeProps(hideProps)
   }
 
-  const setIcon = useRef((iconType: AvatarImageType, activeAvatarIcon: ACTIVE_AVATAR, avatarExternalImageSource: string) => {
+  const setIcon = useRef((iconType: number, activeAvatarIcon: ACTIVE_AVATAR, avatarExternalImageSource: string) => {
     let iconSource: CustomImageSource
     if (activeAvatarIcon === ACTIVE_AVATAR.EXTERNAL && avatarExternalImageSource !== '') {
       iconSource = { uri: avatarExternalImageSource }

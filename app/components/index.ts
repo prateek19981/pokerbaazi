@@ -215,6 +215,7 @@ export * from './poy-leaderboard-home-tile'
 export * from './up-down-arrow'
 
 export * from './shimmer-loader'
+export * from './avatar-popup'
 
 export * from './pt-active-target-item'
 export * from './pt-completed-target-item'

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import { ScrollView } from 'react-native-gesture-handler'
 import { RefreshControl, View } from 'react-native'
-import { convertNumberToCommasKLC, delay, Device, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { AudioPlayer, convertNumberToCommasKLC, delay, Device, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { AnimatedNumber, CustomFastText, CustomImage, CustomLottieView, CustomPressable, CustomReanimatedText, CustomTouchableOpacity, CustomView, Icon, AicStrip } from '@components'
 import { translate } from '@translate'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
@@ -104,6 +104,7 @@ export const CashBalanceSection: React.FunctionComponent<CashBalanceSectionProps
     setRewards(0)
     setRewardsTransferInProgress(false)
     await delay(750)
+    AudioPlayer.playSound('delightWinning', true)
     setWithdrawable(winAmount + commission)
     setTotal(total + commission)
   }

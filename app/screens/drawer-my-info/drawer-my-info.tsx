@@ -16,7 +16,8 @@ import {
   CustomText,
   CustomTextInput,
   Icon,
-  CustomView
+  CustomView,
+  onPressAvatarChange
 } from '@components'
 
 import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, REDIRECTION_TYPE, validate } from '@utils'
@@ -475,7 +476,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
       {
         status: DIALOG_STATE.REQUESTED,
         message: translate('userProfile.updateUsername') + ` "${newUsername}"`,
-        note: null,
+        note: '',
         buttons: [
           {
             actionText: 'CANCEL',
@@ -618,9 +619,9 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     )
                     : null}
                   <CustomText style={styles.HeadingText}>Personal Information</CustomText>
-                  <CardView style={[styles.Form, styles.FormPadding, Device.isSchool && styles.FormMargin]}>
+                  <CardView style={[styles.Form, styles.FormPadding, Device.isSchool ? styles.FormMargin : {}]}>
                     <View style={styles.AvatarWrapper}>
-                      <CustomTouchableOpacity onPress={() => navigation.navigate('DrawerUpdateUserAvatar', { goBackRoute: null })}>
+                      <CustomTouchableOpacity onPress={() => onPressAvatarChange(undefined, false)}>
                         <IconAvatar
                           style={styles.AvatarImage}
                           icon={avatarImage}

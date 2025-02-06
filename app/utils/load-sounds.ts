@@ -15,8 +15,8 @@ export const sounds = {
   zoomTableOpen: { file: 'table_open_zoom.mp3', title: 'Zoom Table Open', icon: '', count: 1 },
   betChips: { file: Device.isIOS ? 'player_action_bet.mp3' : 'player_action_bet_wav.wav', title: 'Bet Chips', icon: '', count: 3 },
   chipCollection: { file: 'chip_collection.mp3', title: 'Chip Collection', icon: '', count: 1 },
-  chipDistribution: { file: 'chip_distribution.mp3', title: 'Chip Distribution', icon: '', count: 1 },
-  chipDistributionOpponent: { file: 'chip_distribution.mp3', title: 'Winner Opponent', icon: '', count: 1 },
+  chipDistribution: { file: 'chip_distribution_v2.mp3', title: 'Chip Distribution', icon: '', count: 1 },
+  chipDistributionOpponent: { file: 'chip_distribution_opponent_v2.mp3', title: 'Winner Opponent', icon: '', count: 1 },
   playerTurn: { file: 'player_turn_act.mp3', title: 'Player Turn', icon: '', count: 1 },
   timeEnding: { file: 'player_turn_extra_time.mp3', title: 'Time Ending', icon: '', count: 1 },
   cardsDeal: { file: 'card_deal.mp3', title: 'Deal Cards', icon: '', count: 1 },
@@ -47,7 +47,10 @@ export const sounds = {
   npcGlorification: { file: 'npc_glorify.mp3', title: 'NPC Glorification', icon: '', count: 1 },
   pokerTv: { file: 'poker_tv.mp3', title: 'Poker Tv', icon: '', count: 1 },
   aicSelfPowerUp: { file: 'aic_self_power_up_sound.mp3', title: 'AIC Self Power-Up', icon: '', count: 1 },
-  aicOpponentPowerUp: { file: 'aic_opponent_power_up_sound.mp3', title: 'AIC Opponent Power-Up', icon: '', count: 1 }
+  aicOpponentPowerUp: { file: 'aic_opponent_power_up_sound.mp3', title: 'AIC Opponent Power-Up', icon: '', count: 1 },
+  showdown: { file: 'showdown.mp3', title: 'Showdown', icon: '', count: 1 },
+  drawingDead: { file: 'drawing_dead.mp3', title: 'Drawing Dead', icon: '', count: 1 },
+  delightWinning: { file: 'delight_winning.mp3', title: 'Drawing Dead', icon: '', count: 1 }
 }
 
 export type SoundType = keyof typeof sounds

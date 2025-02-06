@@ -17,6 +17,7 @@ import {
 import { DATE_FORMAT, formatDate, timeLeft, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 import moment from 'moment'
+import { DURATION_BLOCKS } from '../../screens/poker-tables/poker-table-view/poker-table-view.config.ts'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { RootViewsType, withRootStore } from '../extensions'
 import { PokerTableType } from '../poker-tables'
@@ -85,6 +86,7 @@ type AppStatePropsType = ModelProperties & {
   notificationShowAttempts: number
   isBadBeatsUnlocked: boolean
   badBeatPageVisitCount: number
+  isMiniLobbySelfRowTipVisible: boolean
   isOFPCardTrackerTipVisible: boolean
   showUserInfoPopupTournamentCareerTip: boolean
   showSkillCardTutorial: boolean
@@ -106,6 +108,13 @@ type AppStatePropsType = ModelProperties & {
   selectedNGETourneyEnvironment: string
   debugNewTourneyDetailsDesign: boolean
   gameTableHandTaggingInfoTooltipCount: number
+
+  // START: Temporary for dynamic board card delays and speeds
+  flopFlip: number
+  flopDelay: number
+  flopSpread: number
+  turnFlip: number
+  // END: Temporary for dynamic board card delays and speeds
 
   // App configs
   configVersion: number
@@ -225,6 +234,7 @@ type AppStateActionsType = ModelActions & {
   updateLastSessionDate: (newDate: string) => void
   setShowPendingTransactionModal: (value: boolean) => void
   setIsBadBeatsUnlocked: (value: boolean) => void
+  setIsMiniLobbySelfRowTipVisible: (value: boolean) => void
   setIsOFPCardTrackerTipVisible: (value: boolean) => void
   setShowSkillCardTutorial: (value: boolean) => void
   setShowSkillCardTableTutorial: (value: boolean) => void
@@ -300,11 +310,36 @@ type AppStateActionsType = ModelActions & {
   clearTournamentAwardDetails: () => void
   getUserStateRestrictedInfo: (screen?: StateRestrictionScreen) => StateRestriction
   toggleDebugNewTourneyDetailsDesign: () => void
+
+  // START: Temporary for dynamic board card delays and speeds
+  setFlopFlip: (value: number) => void
+  setFlopDelay: (value: number) => void
+  setFlopSpread: (value: number) => void
+  setTurnFlip: (value: number) => void
+  // END: Temporary for dynamic board card delays and speeds
 }
 
 export type AppStateModelType = RootViewsType & AppStatePropsType & AppStateVolatileType & AppStateViewsType & AppStateActionsType
 
 const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
+  // START: Temporary for dynamic board card delays and speeds
+  setFlopFlip: (value: number): void => {
+    self.flopFlip = value
+  },
+
+  setFlopDelay: (value: number): void => {
+    self.flopDelay = value
+  },
+
+  setFlopSpread: (value: number): void => {
+    self.flopSpread = value
+  },
+
+  setTurnFlip: (value: number): void => {
+    self.turnFlip = value
+  },
+  // END: Temporary for dynamic board card delays and speeds
+
   toggleDebugNewTourneyDetailsDesign: (): void => {
     self.debugNewTourneyDetailsDesign = !self.debugNewTourneyDetailsDesign
   },
@@ -499,6 +534,12 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   setIsBadBeatsUnlocked: (value: boolean): void => {
     if (self.isBadBeatsUnlocked !== value) {
       self.isBadBeatsUnlocked = value
+    }
+  },
+
+  setIsMiniLobbySelfRowTipVisible: (value: boolean): void => {
+    if (self.isMiniLobbySelfRowTipVisible !== value) {
+      self.isMiniLobbySelfRowTipVisible = value
     }
   },
 
@@ -1054,6 +1095,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.notificationShowAttempts = 0
     self.isBadBeatsUnlocked = false
     self.badBeatPageVisitCount = 0
+    self.isMiniLobbySelfRowTipVisible = true
     self.isOFPCardTrackerTipVisible = true
     // States for Tournament Winners Modal
     self.winnerModalSeenDate = ''
@@ -1349,6 +1391,8 @@ export const AppStateModel = types
     isBadBeatsUnlocked: false,
     badBeatPageVisitCount: 0,
     isOFPCardTrackerTipVisible: true,
+    // Tournament Helpers
+    isMiniLobbySelfRowTipVisible: true,
     // Game Career
     showUserInfoPopupTournamentCareerTip: true,
     showSkillCardTutorial: true,
@@ -1371,7 +1415,15 @@ export const AppStateModel = types
     selectedNGETourneyEnvironment: Device.isProd ? 'prod' : 'multi-cluster',
     selfLastFireLikes: types.map(types.number),
     debugNewTourneyDetailsDesign: false,
-    gameTableHandTaggingInfoTooltipCount: 0
+    gameTableHandTaggingInfoTooltipCount: 0,
+
+    // START: Temporary for dynamic board card delays and speeds
+    flopFlip: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_FLIP,
+    flopDelay: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD_DELAY,
+    flopSpread: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD,
+    turnFlip: DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP
+    // END: Temporary for dynamic board card delays and speeds
+
   })
   .volatile(() => ({
     fsUserData: null,

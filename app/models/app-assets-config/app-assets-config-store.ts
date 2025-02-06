@@ -13,7 +13,7 @@ type CashTableThemeType = {
   theme6: string
 }
 
-type CashTableThemeItem = {
+export type CashTableThemeItem = {
   key: string
   name: string
   isActive: boolean

@@ -224,6 +224,28 @@ export enum AppTheme {
   DARK = 'dark'
 }
 
+export type TAvatarGroups = {
+  [key: string]: {
+    order: number
+    isAIC?: boolean
+    showInAllAvatars: boolean
+    categoryImageUrl: string
+    avatars: ObjectTypeString
+  }
+}
+
+const DefaultAvatarGroups: TAvatarGroups = {
+  'Avatars': {
+    order: 1,
+    isAIC: false,
+    showInAllAvatars: true,
+    categoryImageUrl: '',
+    avatars: {
+      '1': ''
+    }
+  }
+}
+
 const staticConfigActions = (self): ModelActions => ({
   fetchConfig: flow(function *(segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
@@ -587,6 +609,27 @@ export const AppStaticConfigModel = types
     },
     get socialMedia(): ObjectType[] {
       return self.socialMediaConfig
+    },
+    get allAvatars(): TAvatarGroups {
+      const allAvatars: TAvatarGroups = self.userAvatarConfig.allAvatars ? { ...self.userAvatarConfig.allAvatars } : { ...DefaultAvatarGroups }
+      return Object.keys(allAvatars)
+        .sort((a, b) => allAvatars[a].order - allAvatars[b].order)
+        .reduce((obj, key) => {
+          obj[key] = allAvatars[key]
+          return obj
+        }, {})
+    },
+    get allUniqueAvatarIds(): ObjectTypeString {
+      let avatarSet = {}
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-expect-error
+      const allAvatars: TAvatarGroups = self.allAvatars
+      Object.keys(allAvatars).forEach((key: string) => {
+        if (allAvatars[key]?.avatars) {
+          avatarSet = { ...avatarSet, ...allAvatars[key].avatars }
+        }
+      })
+      return avatarSet
     }
   }))
   .actions((self) => ({

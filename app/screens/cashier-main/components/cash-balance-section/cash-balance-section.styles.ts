@@ -252,6 +252,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   RewardsLoader: {
-    height: 100
+    height: 100,
+    width: '100%'
   } as ViewStyle
 })

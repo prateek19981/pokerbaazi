@@ -1,4 +1,5 @@
 import { getFormattedPokerHandStrengthByString } from '@baazi-games/js-common-utils'
+import { StoreRef } from '@models'
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useState, FC, useEffect } from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
 import { BlockCard, BlockCardRef, BlockCardSize, BlockCardStyle, getTranslateY } from './block-card'
@@ -311,15 +312,15 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
             cardRef.setPosition(firstX, false)
             cardRef.setVisibility(true)
             await delay(50)
-            await cardRef.setFlip(false, { duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_FLIP })
-            await cardRef.setPosition(x, { delay: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD_DELAY, duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD })
+            await cardRef.setFlip(false, { duration: StoreRef?.store?.AppStateStore?.flopFlip || DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_FLIP })
+            await cardRef.setPosition(x, { delay: StoreRef?.store?.AppStateStore?.flopDelay || DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD_DELAY, duration: StoreRef?.store?.AppStateStore?.flopSpread || DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD })
             break
           case CardOpenAnimationType.Turn:
             cardRef.setFlip(true, false)
             cardRef.setPosition(x, false)
             cardRef.setVisibility(true)
             await delay(50)
-            await cardRef.setFlip(false, { duration: DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP })
+            await cardRef.setFlip(false, { duration: StoreRef?.store?.AppStateStore?.turnFlip || DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP })
             break
         }
       })

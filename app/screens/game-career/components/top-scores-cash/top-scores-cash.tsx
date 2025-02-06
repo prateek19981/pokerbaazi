@@ -57,7 +57,7 @@ const HoleCards: FC<IHoleCards> = (props) => {
       const left = overlap ? (-i * 3) : 0
       cards.push(
         <IconCard
-          deckType={'bigFoot'}
+          deckType={'tabIcons'}
           key={`key${i}`}
           cardType={renderCards[i]}
           style={[styles.cardIcon, { marginRight, left }]}
@@ -79,13 +79,13 @@ const HoleCards: FC<IHoleCards> = (props) => {
         cards.push(
           <View key={`key-rit-${i}`} style={styles.cardIconRitContainer}>
             <IconCard
-              deckType={'bigFoot'}
+              deckType={'tabIcons'}
               key={`key-rit-first-${i}`}
               cardType={renderCardsFirstRow[i]}
               style={[styles.cardIcon, { marginRight, left }]}
             />
             <IconCard
-              deckType={'bigFoot'}
+              deckType={'tabIcons'}
               key={`key-rit-second-${i}`}
               cardType={renderCardsSecondRow[i]}
               style={[styles.cardIconRIT, { marginRight, left }]}

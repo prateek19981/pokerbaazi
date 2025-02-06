@@ -9,6 +9,7 @@ export const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderColor: colors.palette.grey08,
     padding: DEFINED_SCALE,
+    paddingHorizontal: 10,
     overflow: 'hidden'
   } as ViewStyle,
 
@@ -31,13 +32,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   PlayerDetails: {
-    paddingHorizontal: DEFINED_SCALE
+    paddingHorizontal: 8
   } as ViewStyle,
 
   ItemContainer: {
     borderBottomWidth: 0.5,
     borderColor: colors.palette.gray34,
-    paddingVertical: DEFINED_SCALE,
+    paddingVertical: 14
+  } as ViewStyle,
+
+  Item: {
     flexDirection: 'row',
     justifyContent: 'space-between'
   } as ViewStyle,
@@ -60,7 +64,8 @@ export const styles = StyleSheet.create({
   PotDetails: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    padding: DEFINED_SCALE,
+    paddingHorizontal: DEFINED_SCALE,
+    paddingVertical: 10,
     alignItems: 'center',
     borderBottomWidth: 0.5,
     borderColor: colors.palette.gray34
@@ -80,8 +85,9 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ItemRightBox: {
+    marginTop: 2,
     alignItems: 'flex-end',
-    gap: 2
+    gap: 4
   } as ViewStyle,
 
   HoleCards: {
@@ -96,7 +102,7 @@ export const styles = StyleSheet.create({
 
   CommunityCardSecondBoardContainer: {
     flexDirection: 'row',
-    marginTop: -DEFINED_SCALE / 1.2
+    marginTop: -6
   } as ViewStyle,
 
   PlayerNameContainer: {
@@ -130,6 +136,13 @@ export const styles = StyleSheet.create({
     color: colors.palette.white
   } as TextStyle,
 
+  ItemTextName: {
+    marginLeft: 4,
+    fontSize: 11,
+    fontFamily: fonts.medium,
+    maxWidth: 112
+  } as TextStyle,
+
   CommunityCardsText: {
     fontFamily: fonts.semibold,
     fontSize: 12,
@@ -153,8 +166,12 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   PlayerInfo: {
-    gap: 2,
-    maxWidth: '60%'
+    gap: 2
+  } as ViewStyle,
+
+  NamePositionContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
   } as ViewStyle,
 
   PositionText: {
@@ -192,15 +209,9 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   SplashTypeText: {
-    borderColor: colors.palette.orangeE9C,
-    borderWidth: 0.5,
-    borderRadius: 4,
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-    marginBottom: 2,
-    fontSize: 8,
-    color: colors.palette.yellowD9,
-    backgroundColor: colors.palette.black1C1
+    fontSize: 9,
+    fontFamily: fonts.semibold,
+    color: colors.palette.yellowD9
   } as TextStyle,
 
   PointText: {
@@ -262,9 +273,9 @@ export const styles = StyleSheet.create({
   },
 
   EventText: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semibold,
     fontSize: 10,
-    lineHeight: DEFINED_SCALE,
+    paddingVertical: 2,
     color: colors.palette.white,
     textAlign: 'center'
   } as TextStyle,
@@ -305,7 +316,6 @@ export const styles = StyleSheet.create({
   },
 
   EVCashoutTagContainer: {
-    paddingVertical: 2,
     paddingHorizontal: 4,
     backgroundColor: colors.palette.black091,
     flexDirection: 'row',
@@ -313,10 +323,22 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
     borderRadius: 4,
-    borderWidth: 0.6,
-    maxHeight: 24,
-
+    borderWidth: 1,
+    height: 24,
     borderColor: colors.palette.blue8C4
+  } as ViewStyle,
+
+  SplashTagContainer: {
+    backgroundColor: colors.palette.black1C1,
+    borderColor: colors.palette.orangeE9C,
+    borderWidth: 1,
+    borderRadius: 4,
+    paddingHorizontal: 4,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 4,
+    height: 24
   } as ViewStyle,
 
   SplashAmount: {
@@ -356,8 +378,8 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   EVCashoutText: {
-    fontSize: 8,
-    fontFamily: fonts.medium,
+    fontSize: 9,
+    fontFamily: fonts.semibold,
     color: colors.palette.white
   } as TextStyle,
 
@@ -369,10 +391,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ActionText: {
-    width: 48
+    width: null,
+    paddingHorizontal: 4
   } as TextStyle,
 
   GreyBackground: {
     backgroundColor: colors.palette.grey3F
+  } as ViewStyle,
+
+  PlayerSpecialFeature: {
+    flexDirection: 'row',
+    gap: 8
   } as ViewStyle
 })

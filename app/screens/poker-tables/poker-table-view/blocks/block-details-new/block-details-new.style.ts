@@ -33,13 +33,10 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   BomPotText: {
-    color: colors.palette.black00,
+    color: colors.palette.whiteFF,
     fontSize: 10 * Device.tableScale,
     fontFamily: fonts.semibold,
-    opacity: 0.25,
-    textShadowColor: colors.palette.white70,
-    textShadowOffset: { width: 0, height: 0 },
-    textShadowRadius: 4 * Device.tableScale
+    opacity: DETAILS_OPACITY
   } as TextStyle,
 
   TableName: {
