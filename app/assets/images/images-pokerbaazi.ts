@@ -641,6 +641,24 @@ export const AllImages = [
   'mini_cabinet_cta_empty',
   'mini_cabinet_cta_full',
   'trophy_cta',
+
+  // NPS Career
+  'image_nps_skill_card_header_bg_dark',
+  'image_nps_skill_card_header_self_bg_dark',
+  'image_nps_timer_rectangle',
+  'image_during_bg_nps',
+  'image_2025',
+  'image_is_live_now_left_arrow',
+  'image_is_live_now_right_arrow',
+  'image_nps',
+  'image_nps_medals',
+  'image_nps_during_left_arrow',
+  'image_nps_during_right_arrow',
+  'image_nps_medal_gold',
+  'image_nps_medal_silver',
+  'image_nps_medal_bronze',
+  'image_nps_not_played',
+  'image_nps_tap_flip',
   'image_nps_video_thumbnail',
   // NPC
   'image_npc_gold_info',
@@ -1330,6 +1348,23 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'trophy_cta': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/trophy-cta.webp`)
     case 'explore_trophies_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/explore-trophies-bg.webp`)
 
+    // NPS Career
+    case 'image_2025': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-2025.webp`)
+    case 'image_during_bg_nps': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-during-bg-nps.webp`)
+    case 'image_is_live_now_left_arrow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-is-live-now-left-arrow.webp`)
+    case 'image_is_live_now_right_arrow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-is-live-now-right-arrow.webp`)
+    case 'image_nps': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps.webp`)
+    case 'image_nps_during_left_arrow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-during-left-arrow.webp`)
+    case 'image_nps_during_right_arrow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-during-right-arrow.webp`)
+    case 'image_nps_medals': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-medals.webp`)
+    case 'image_nps_skill_card_header_bg_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-skill-card-header-bg-dark.webp`)
+    case 'image_nps_skill_card_header_self_bg_dark':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-skill-card-header-self-bg-dark.webp`)
+    case 'image_nps_timer_rectangle': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-timer-rectangle.webp`)
+    case 'image_nps_medal_gold': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-medal-gold.webp`)
+    case 'image_nps_medal_silver': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-medal-silver.webp`)
+    case 'image_nps_medal_bronze': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-medal-bronze.webp`)
+    case 'image_nps_not_played': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-not-played.webp`)
+    case 'image_nps_tap_flip': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-tap-flip.webp`)
     default: return null
   }
 }

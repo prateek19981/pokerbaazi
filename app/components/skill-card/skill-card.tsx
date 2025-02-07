@@ -414,6 +414,7 @@ export const SkillCard: FC<ISkillCardProps> = (props) => {
                 ? (
                   <>
                     <CustomTouchableOpacity style={styles.SkillScoreBoardContainer} onPress={flipContainer}>
+                      <CustomImage source={getImage('image_nps_tap_flip')} style={styles.TapToFlipImage}/>
                       <CustomFastText style={styles.SkillScoreBoardText}>{'Tap to flip card'}</CustomFastText>
                     </CustomTouchableOpacity>
                     <CustomTouchableOpacity style={styles.SkillScoreBoardContainer} onPress={onPressSkillBoard} hitSlop={{right: 10, left: 10, top: 10, bottom: 10}}>
@@ -450,15 +451,15 @@ export const SkillCard: FC<ISkillCardProps> = (props) => {
             )
             : null}
         </ViewShot>
-        {isCapturingViewShot
-          ? (
-            <View style={styles.StatsDownloading}>
-              <View style={styles.StatsDownloadingInner}>
-                <ActivityIndicator size={'large'} />
-              </View>
-            </View>
-          )
-          : null}
+        {/*{isCapturingViewShot*/}
+        {/*  ? (*/}
+        {/*    <View style={styles.StatsDownloading}>*/}
+        {/*      <View style={styles.StatsDownloadingInner}>*/}
+        {/*        <ActivityIndicator size={'large'} />*/}
+        {/*      </View>*/}
+        {/*    </View>*/}
+        {/*  )*/}
+        {/*  : null}*/}
       </View>
     </>
   )

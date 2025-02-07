@@ -10,7 +10,12 @@ const LOADER_CONTAINER_HEIGHT = Device.screenHeight - HEADER_HEIGHT - CAREER_HEA
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    marginTop: 18
+    marginTop: 16
+  } as ViewStyle,
+
+  POYHomeTileContainer: {
+    marginTop: 16,
+    marginBottom: 0
   } as ViewStyle,
 
   LoaderContainer: {
@@ -103,6 +108,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FlashListContentContainer: {
     paddingTop: 16,
     paddingRight: 16
-  } as ViewStyle
+  } as ViewStyle,
 
+  EmptyListContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle
 })

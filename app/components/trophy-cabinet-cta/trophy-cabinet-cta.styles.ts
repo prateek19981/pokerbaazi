@@ -9,11 +9,10 @@ export const WIDTH_SCALE = Device.windowWidth / 360
 
 export const styles = StyleSheet.create({
   Container: {
-    marginHorizontal:16,
-    marginTop: 24 ,
+    marginHorizontal: 16,
     marginBottom: 16,
     borderRadius: 20,
-    overflow:"hidden",
+    overflow: 'hidden'
   } as ViewStyle,
   BackgroundImage: {
     flex: 1,
@@ -39,20 +38,20 @@ export const styles = StyleSheet.create({
   ButtonStyle: {
     backgroundColor: colors.palette.white,
     borderRadius: 8,
-    paddingVertical:4,
-    paddingHorizontal:16,
-    marginBottom:16,
+    paddingVertical: 4,
+    paddingHorizontal: 16,
+    marginBottom: 16,
     alignItems: 'center',
     marginTop: 16,
     flexDirection: 'row',
-    alignSelf:"flex-start",
+    alignSelf: 'flex-start'
   } as ViewStyle,
   ButtonText: {
     fontSize: 12,
     fontFamily: fonts.semibold,
     color: colors.palette.blue04,
     paddingHorizontal: 4,
-    lineHeight:24,
+    lineHeight: 24
   } as TextStyle,
   CabinetImageContainer: {
     flexGrow: 1,
@@ -62,9 +61,9 @@ export const styles = StyleSheet.create({
     maxHeight: 100 * WIDTH_SCALE
   } as ViewStyle,
   TrophyImageContainer: {
-     height:Device.horizontalScale(90),
-     width:Device.horizontalScale(88),
-     alignSelf:"flex-end",
+    height: Device.horizontalScale(90),
+    width: Device.horizontalScale(88),
+    alignSelf: 'flex-end'
   } as ViewStyle,
   TrophyImageStyle: {
     width: '100%',
@@ -75,17 +74,17 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%'
   } as ImageStyle,
-  TitleTextContainer:{ 
-    flexDirection: 'row', 
-    alignItems: 'center', 
-    width: '90%' 
+  TitleTextContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '90%'
   } as ViewStyle,
-  IconWrapper:{ 
-    marginLeft: 2, 
-    marginTop: 2 
+  IconWrapper: {
+    marginLeft: 2,
+    marginTop: 2
   } as ViewStyle,
-  ContainerWrapper:{
-    flex: 1 ,
-    marginTop:16
+  ContainerWrapper: {
+    flex: 1,
+    marginTop: 16
   }
 })

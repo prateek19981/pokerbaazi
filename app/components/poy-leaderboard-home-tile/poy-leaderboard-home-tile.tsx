@@ -7,6 +7,7 @@ import { convertNumberToCommasKLC } from '@services'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import React from 'react'
+import { ViewStyle } from 'react-native'
 import { makeStyles } from './poy-leaderboard-home-tile.styles'
 
 interface PoyLeaderboardHomeTileProps {
@@ -20,6 +21,7 @@ interface PoyLeaderboardHomeTileProps {
   winning: string
   eventFunction?: FunctionType
   isCalledFromHome?: boolean
+  containerStyle?: ViewStyle
 }
 export const PoyLeaderboardHomeTile: React.FC<PoyLeaderboardHomeTileProps> = (props: PoyLeaderboardHomeTileProps) => {
   const { colors } = useTheme()
@@ -29,7 +31,7 @@ export const PoyLeaderboardHomeTile: React.FC<PoyLeaderboardHomeTileProps> = (pr
   const { poyLeaderboardConfig } = store.AppStaticConfigStore
   const { homeTileMessage, entryPoints } = poyLeaderboardConfig
 
-  const { userName, state, points, rank, avatarImage, winning, eventFunction = (): void => {}, isCalledFromHome } = props
+  const { userName, state, points, rank, avatarImage, winning, eventFunction = (): void => {}, isCalledFromHome, containerStyle } = props
   const getRankIcon = (): ImageType => {
     switch (rank) {
       case 1:
@@ -64,7 +66,7 @@ export const PoyLeaderboardHomeTile: React.FC<PoyLeaderboardHomeTileProps> = (pr
   }
 
   return (
-    <CustomView style={styles.Container}>
+    <CustomView style={[styles.Container, containerStyle]}>
       <CustomImageBackground
         source={getImage(isCalledFromHome ? 'image_poy_home_tile_bg' : 'poy_leaderboard_career_tile')}
         style={styles.TopSubContainer}

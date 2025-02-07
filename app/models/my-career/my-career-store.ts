@@ -1,3 +1,4 @@
+import { CareerStatsFilterType } from '@baazi-games/js-api-services/src/types/poker-shots-api-types.ts'
 import { Logger } from '@baazi-games/rn-services-logger'
 import {
   Api,
@@ -15,8 +16,7 @@ import {
   ShotsOFPGameStatsRequest,
   ShotsOFPGameStatsUserData,
   TournamentScoreInterface,
-  UserCareerStatsData,
-  WinnersDataRequest
+  UserCareerStatsData
 } from '@services'
 import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -26,6 +26,12 @@ const CACHE_MAX_AGE_STATS_OFP = 5 * 60 * 1000
 const CACHE_MAX_AGE_STATS_POKER = 5 * 60 * 1000
 
 export const DefaultCareerData: UserCareerStatsData = {
+  activeStatus: false,
+  bronzeMedals: 0,
+  goldMedals: 0,
+  npsYear: '',
+  silverMedals: 0,
+  totalMedals: 0,
   userId: 0,
   userName: '',
   fullName: '',
@@ -61,7 +67,10 @@ export const MyCareerModel = types
     pokerUserStats: {},
     skillScoreSearchUsers: [] as Array<ObjectType>,
     offset: 0,
-    skillScoreSearchUsersTotalCount: 0
+    skillScoreSearchUsersTotalCount: 0,
+    NPSStaticData: {},
+    NPSFilters: [],
+    NPSSelectedFilter: 'All'
   }))
   .props({
     showGameTournamentCareerTip: types.optional(types.boolean, true)
@@ -147,26 +156,75 @@ export const MyCareerModel = types
       return self.pokerUserStats as ShotsGameStatsUserData
     }),
 
-    getCareerStats: flow(function *(userIds: number[], careerStatsTypes: CareerStatsType[]) {
-      const finalData: CareerStatsInterface = {}
+    getCareerStats: flow(function *(
+      userIds: number[],
+      filter: string, // 'all-time', 'nps', or 'poy'
+      careerStatsTypes: CareerStatsType[],
+      npsYear?: string // Optional, used only for NPS
+    ) {
+
+      const finalData: Record<string, CareerStatsInterface> = {
+        [CareerStatsFilterType.ALL_TIME]: {},
+        [CareerStatsFilterType.NPS]: {},
+        [CareerStatsFilterType.POY25]: {}
+      }
 
       const userIdsToFetch: number[] = userIds.filter((userId) => {
         let shouldFetch = false
         careerStatsTypes.forEach((infoParam) => {
-          const lastUpdated = self.winnersData?.[userId]?.lastUpdated?.[infoParam] || 0
+          const lastUpdated = self.winnersData?.[filter]?.[userId]?.lastUpdated?.[infoParam] || 0
           shouldFetch = shouldFetch || Date.now() - lastUpdated > CACHE_MAX_AGE
         })
         if (!shouldFetch) {
-          finalData[userId] = self.winnersData[userId]
+          finalData[filter][userId] = self.winnersData[filter]?.[userId]
         }
         return shouldFetch
       })
 
-      if (userIdsToFetch?.length && careerStatsTypes?.length) {
-        const payload: WinnersDataRequest = { userIds: userIdsToFetch, careerStatsTypes: careerStatsTypes }
+      if (userIdsToFetch.length && careerStatsTypes.length) {
         try {
-          const { msg } = yield Api.getWinnersData(payload)
-          const winnerUsersData: CareerStatsInterface = msg?.winnerUsersData as CareerStatsInterface
+          let payload = {}
+          let apiCall
+
+          switch (filter) {
+            case CareerStatsFilterType.NPS:
+              payload = {
+                userIds: userIdsToFetch,
+                npsYear: npsYear
+              }
+              apiCall = Api.getNPSCareer
+              break
+
+            case CareerStatsFilterType.POY25:
+              payload = {
+                userIds: userIdsToFetch,
+                isPOY: true
+              }
+              apiCall = Api.getWinnersData
+              break
+
+            case CareerStatsFilterType.ALL_TIME:
+              payload = {
+                userIds: userIdsToFetch,
+                careerStatsTypes: careerStatsTypes
+              }
+              apiCall = Api.getWinnersData
+              break
+          }
+
+          const { msg } = yield apiCall(payload)
+
+          let winnerUsersData: CareerStatsInterface
+          if (CareerStatsFilterType.NPS === filter) {
+            const { userStats = {}, staticData = {}, filters = [], selectedFilter = 'All' } = msg.npsCareerStats
+            winnerUsersData = userStats as CareerStatsInterface
+            self.NPSStaticData = staticData
+            self.NPSFilters = filters
+            self.NPSSelectedFilter = selectedFilter
+          } else {
+            winnerUsersData = msg?.winnerUsersData as CareerStatsInterface
+          }
+
           if (winnerUsersData) {
             Object.keys(winnerUsersData).forEach((userId) => {
               const recentActivities: TournamentScoreInterface[] = winnerUsersData[userId]?.recentActivities?.map(
@@ -204,21 +262,15 @@ export const MyCareerModel = types
                   }) as CashScoreInterface
               )
 
-              const lastUpdated: ICareerStatsLastUpdated = {}
-              if (winnerUsersData[userId].lastUpdated?.tournament_lifetime_details) {
-                lastUpdated.tournament_lifetime_details = winnerUsersData[userId].lastUpdated?.tournament_lifetime_details
-              }
-              if (winnerUsersData[userId].lastUpdated?.tournament_lifetime_details) {
-                lastUpdated.recent_activities = winnerUsersData[userId].lastUpdated?.recent_activities
-              }
-              if (winnerUsersData[userId].lastUpdated?.tournament_lifetime_details) {
-                lastUpdated.top_scores = winnerUsersData[userId].lastUpdated?.top_scores
-              }
-              if (winnerUsersData[userId].lastUpdated?.tournament_lifetime_details) {
-                lastUpdated.top_scores_cash = winnerUsersData[userId].lastUpdated?.top_scores_cash
+              const lastUpdated: ICareerStatsLastUpdated = {
+                tournament_lifetime_details: winnerUsersData[userId].lastUpdated?.tournament_lifetime_details || 0,
+                recent_activities: winnerUsersData[userId].lastUpdated?.recent_activities || 0,
+                top_scores: winnerUsersData[userId].lastUpdated?.top_scores || 0,
+                top_scores_cash: winnerUsersData[userId].lastUpdated?.top_scores_cash || 0
               }
 
-              finalData[userId] = {
+              // Store data inside the specific filter key
+              finalData[filter][userId] = {
                 userId: winnerUsersData[userId].userId,
                 userName: winnerUsersData[userId].userName || '',
                 fullName: winnerUsersData[userId].fullName || '',
@@ -244,15 +296,26 @@ export const MyCareerModel = types
                 skillScoreScoreDiff: winnerUsersData[userId].skillScoreScoreDiff || 0,
                 skillScoreTournamentPlayed: winnerUsersData[userId].skillScoreTournamentPlayed || 0,
                 skillScoreTPlayedPercentile: winnerUsersData[userId].skillScoreTPlayedPercentile || 0,
+                // NPS Specific Keys
+                activeStatus: winnerUsersData[userId].activeStatus,
+                npsYear: winnerUsersData[userId].npsYear || '',
+                totalMedals: winnerUsersData[userId].totalMedals || 0,
+                goldMedals: winnerUsersData[userId].goldMedals,
+                silverMedals: winnerUsersData[userId].silverMedals,
+                bronzeMedals: winnerUsersData[userId].bronzeMedals,
                 topScores,
                 recentActivities,
                 topScoresCash,
                 lastUpdated
-              } as UserCareerStatsData
-              if (self.winnersData[userId]) {
-                self.winnersData = { ...self.winnersData, [userId]: { ...self.winnersData[userId], ...finalData[userId] } }
-              } else {
-                self.winnersData = { ...self.winnersData, [userId]: finalData[userId] }
+              }
+
+              // Update self.winnersData
+              self.winnersData = {
+                ...self.winnersData,
+                [filter]: {
+                  ...(self.winnersData[filter] || {}),
+                  [userId]: finalData[filter][userId]
+                }
               }
             })
           }
@@ -261,7 +324,7 @@ export const MyCareerModel = types
           Logger.error(`Error in getCareerStats error - ${error}`, error)
         }
       }
-      return finalData
+      return finalData[filter]
     }),
 
     getSkillScoreLeaderboardData: flow(function *() {

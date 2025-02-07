@@ -287,6 +287,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row'
   } as ViewStyle,
 
+  TapToFlipImage: {
+    marginTop: 4,
+    width: 16,
+    height: 16,
+    marginRight: 4
+  } as ImageStyle,
+
   SkillScoreBoardText: {
     fontFamily: fonts.medium,
     fontSize: 12,

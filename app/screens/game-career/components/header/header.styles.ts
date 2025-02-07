@@ -1,21 +1,23 @@
 import { fonts } from '@theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-export const CAREER_HEADER_HEIGHT = 80
+export const CAREER_HEADER_HEIGHT = 63
 
 export const makeStyles = (colors: any) => StyleSheet.create({
   HeaderContainer: {
-    backgroundColor: colors.palette.black00,
+    backgroundColor: colors.palette.blue04,
     paddingHorizontal: 16,
     height: CAREER_HEADER_HEIGHT,
     justifyContent: 'center',
+    paddingTop: 17,
+    paddingBottom: 12
   } as ViewStyle,
 
   HeaderRow: {
-    height: '40%',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginBottom: 4
   } as ViewStyle,
 
   UserName: {

@@ -9,13 +9,15 @@ import { useTheme } from '@theme'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import React, { FC, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
-import { PokerModalUserInfoUtils } from '../poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
+import { DEFAULT_CAREER_STATS_TYPES, PokerModalUserInfoUtils } from '../poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
 import { Career } from './components/career/career'
 import { GameStats } from './components/game-stats/game-stats'
 
 import { Header } from './components/header/header'
 import { PoweredBy } from './components/powered-by/powered-by'
 import { TopScoresCash } from './components/top-scores-cash/top-scores-cash'
+import { TournamentCareerFilterModal } from './components/tournament-career-filter-modal/tournament-career-filter-modal.tsx'
+import { TournamentCareerFilters } from './components/tournament-career-filters/tournament-career-filters.tsx'
 
 import { makeStyles, TAB_WIDTH } from './game-career.styles'
 
@@ -51,11 +53,28 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
   const userId = route?.params?.userId || store.AuthStore.userId
   const isSelf = store.AuthStore.userId === userId
   const userName = route?.params?.userName || store.AuthStore.userNickname
+  const { NPSFilters = [], NPSSelectedFilter } = store.MyCareerStore
+
   const initialTab: CAREER_TAB_ITEMS = CAREER_TABS.includes(route?.params?.initialTab)
     ? route?.params?.initialTab
     : CAREER_TAB_ITEMS.TourCareer
 
-  const initialCareerTab = route?.params?.initialCareerTab === 'nps' ? CareerStatsFilterType.NPS : CareerStatsFilterType.ALL_TIME
+  const npsTimer = useMemo(() => store.AppStaticConfigStore.myCareerConfig?.npsTimerConfig,
+    [store.AppStaticConfigStore.myCareerConfig?.npsTimerConfig]
+  )
+
+  const currentDate = useMemo(() => new Date(), [])
+
+  const isSelectedNPSYearDuringDate = useMemo(() => {
+    if (!npsTimer) return false
+
+    const startDate = new Date(npsTimer.startDate)
+    const endDate = new Date(npsTimer.endDate)
+
+    return currentDate >= startDate && currentDate <= endDate
+  }, [npsTimer, currentDate])
+
+  const initialCareerTab = route?.params?.initialCareerTab === 'nps' || isSelectedNPSYearDuringDate ? CareerStatsFilterType.NPS : CareerStatsFilterType.ALL_TIME
 
   const [activeTab, setActiveTab] = useState<CAREER_TAB_ITEMS>(initialTab)
   const [careerData, setCareerData] = useState<UserCareerStatsData>(DefaultCareerData)
@@ -63,7 +82,10 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
   const [isCareerDataLoading, setIsCareerDataLoading] = useState<boolean>(true)
   const isInitialDataFetchedRef = useRef<boolean>(false)
   const [showSkillCardTutorial, setShowSkillCardTutorial] = useState<boolean>(store.AppStateStore.showSkillCardTutorial)
+  const [showTournamentCareerNPSYearFilter, setShowTournamentCareerNPSYearFilter] = useState<boolean>(false)
   const [selectedTournamentCareerTopFilter, setSelectedTournamentCareerTopFilter] = useState<string>(initialCareerTab)
+
+  const [selectedNPSYear, setSelectedNPSYear] = useState<string>(NPSSelectedFilter)
 
   const tabScrollRef = useRef<ScrollView>(null)
   const cashCareerDataRef = useRef<UserCareerStatsData | null>(null)
@@ -84,7 +106,9 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
 
   const getCashCareerStats = useRef(async (): Promise<UserCareerStatsData> => {
     if (!cashCareerDataRef.current) {
-      const result = await PokerModalUserInfoUtils.getCareerStats([userId], [CareerStatsType.TOP_SCORES_CASH])
+      const result = await PokerModalUserInfoUtils.getCareerStats([userId], CareerStatsFilterType.ALL_TIME, [
+        CareerStatsType.TOP_SCORES_CASH
+      ])
       const data = result?.[userId] || ({} as UserCareerStatsData)
       cashCareerDataRef.current = data
       return data
@@ -161,6 +185,12 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
       case CAREER_TAB_ITEMS.TourCareer:
         return (
           <>
+            <TournamentCareerFilters
+              selectedYear={selectedNPSYear}
+              selectedTournamentCareerTopFilter={selectedTournamentCareerTopFilter}
+              setShowTournamentCareerNPSYearFilter={setShowTournamentCareerNPSYearFilter}
+              setSelectedTournamentCareerTopFilter={setSelectedTournamentCareerTopFilter}
+            />
             <Career
               loadedCareerTabs={loadedCareerTabs}
               careerData={careerData}
@@ -169,6 +199,10 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
               isCareerDataLoading={isCareerDataLoading}
               from={route?.params?.from || ''}
               userId={userId}
+              isActiveStatus={selfCareerData?.activeStatus}
+              isNPS={selectedTournamentCareerTopFilter === CareerStatsFilterType.NPS}
+              selectedNPSYear={selectedNPSYear}
+              selectedTopFilter={selectedTournamentCareerTopFilter}
             />
             <PoweredBy />
           </>
@@ -183,7 +217,7 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
       default:
         return null
     }
-  }, [activeTab, careerData, selfCareerData, isCareerDataLoading, isSelf, userId])
+  }, [activeTab, careerData, selfCareerData, isCareerDataLoading, isSelf, userId, selectedNPSYear, showTournamentCareerNPSYearFilter, selectedTournamentCareerTopFilter])
 
   const HeaderComponent = useMemo(() =>
     <Header userName={userName} userId={userId} careerData={careerData} isCareerDataLoading={isCareerDataLoading} />,
@@ -203,13 +237,14 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
     if (Number(store.AuthStore.userId) !== Number(userId)) {
       userIds.push(Number(store.AuthStore.userId))
     }
-    const careerStatsData = await PokerModalUserInfoUtils.getCareerStats(userIds)
+    setIsCareerDataLoading(true)
+    const careerStatsData = await PokerModalUserInfoUtils.getCareerStats(userIds, selectedTournamentCareerTopFilter, DEFAULT_CAREER_STATS_TYPES, selectedNPSYear)
     setCareerData(careerStatsData?.[userId] || ({} as UserCareerStatsData))
     setSelfCareerData(careerStatsData?.[store.AuthStore.userId] || ({} as UserCareerStatsData))
     setIsCareerDataLoading(false)
     isInitialDataFetchedRef.current = true
     trackEventTab(activeTab, careerStatsData?.[store.AuthStore.userId]?.skillScore || 0)
-  }, [userId])
+  }, [userId, selectedTournamentCareerTopFilter, selectedNPSYear])
 
   useEffect(() => {
     fetchCareerData()
@@ -230,7 +265,7 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
   return (
     <View style={styles.Container}>
       <ScreenHeader
-        title={'Game Career'}
+        title={'Career'}
         containerStyle={styles.HeaderContainerStyle}
         rightComponent={rightComponent()}
         onBackButtonPress={onBackButtonPress}
@@ -253,6 +288,13 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
           <SkillCardTutorial isSelf={isSelf} careerData={careerData} selfCareerData={selfCareerData} onPress={hideSkillCardTutorial} />
         )
         : null}
+      <TournamentCareerFilterModal
+        isVisible={showTournamentCareerNPSYearFilter}
+        onModalClose={() => setShowTournamentCareerNPSYearFilter(false)}
+        selectedNPSYear={selectedNPSYear}
+        setSelectedValue={setSelectedNPSYear}
+        filters={NPSFilters}
+      />
     </View>
   )
 }

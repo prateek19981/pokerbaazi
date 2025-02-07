@@ -3,6 +3,7 @@ import { DefaultCareerData, StoreRef } from '@models'
 import {
   CareerStatsInterface,
   CareerStatsType,
+  CareerStatsFilterType,
   getOFPStatsKey,
   getPokerStatsKey,
   ISkillScoreLeaderboardData,
@@ -11,6 +12,7 @@ import {
   ShotsGameStatsUserData,
   ShotsOFPGameStatsInterface,
   ShotsOFPGameStatsUserData
+
 } from '@services'
 import {
   BadBeatSummaryData,
@@ -21,7 +23,7 @@ import {
   ScreenId
 } from '../poker-modal-user-info/poker-modal-user-info.props'
 
-const DEFAULT_CAREER_STATS_TYPES: CareerStatsType[] = [
+export const DEFAULT_CAREER_STATS_TYPES: CareerStatsType[] = [
   CareerStatsType.TOP_SCORES_TOURNAMENT,
   CareerStatsType.RECENT_SCORES_TOURNAMENT,
   CareerStatsType.TOURNAMENT_CAREER_STATS
@@ -120,14 +122,17 @@ export const PokerModalUserInfoUtils = {
 
   getCareerStats: async (
     userIds: Array<number>,
-    careerStatsTypes: CareerStatsType[] = DEFAULT_CAREER_STATS_TYPES
+    filter: string = CareerStatsFilterType.ALL_TIME,
+    careerStatsTypes: CareerStatsType[] = DEFAULT_CAREER_STATS_TYPES,
+    npsYear?: string // Only used for NPS
   ): Promise<CareerStatsInterface> => {
     if (!userIds.length || !StoreRef.store) {
       return {
         [0]: DefaultCareerData
       }
     }
-    return (await StoreRef.store.MyCareerStore.getCareerStats(userIds, careerStatsTypes)) as CareerStatsInterface
+
+    return (await StoreRef.store.MyCareerStore.getCareerStats(userIds, filter, careerStatsTypes, npsYear)) as CareerStatsInterface
   },
 
   getSkillScoreLeaderboardData: async (): Promise<ISkillScoreLeaderboardData> => (

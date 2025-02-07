@@ -37,7 +37,6 @@ import {
   PersonalisedTargetsClaimableRewardModal,
   TrophyCabinetModal,
   AwardsTrophyVideo,
-  PersonalisedTargetsClaimableRewardModal,
   NpcFreeRollModal,
   NpcGlorificationModal,
   AllInClubInvitation

@@ -94,6 +94,33 @@ export const myCareerConfig = {
         title: 'Ultimate',
         value: 17
       }
+    ],
+    gameStatsTournamentCareerFilters: [
+      {
+        desc: '',
+        key: 'all_time',
+        selected: true,
+        title: 'All time',
+        value: 0
+      },
+      {
+        desc: '',
+        key: 'nps',
+        selected: false,
+        title: 'NPS',
+        value: 1
+      },
+      {
+        desc: '',
+        key: 'poy_25',
+        selected: false,
+        title: 'POY’25',
+        value: 25
+      }
     ]
+  },
+  npsTimerConfig: {
+    startDate: '2025-02-23 00:00:00',
+    endDate: '2025-03-25 00:00:00'
   }
 }

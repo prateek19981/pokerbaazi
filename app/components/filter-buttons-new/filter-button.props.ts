@@ -12,6 +12,7 @@ export interface IFilterButtonProps {
   isInitialSelected?: boolean
   rightIconName?: string
   label?: string
+  showIcon?: boolean
 }
 
 export interface IFilterButtonRef {

@@ -12,7 +12,7 @@ export const makeStyles = (colors: any, _isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainerStyle: {
-    backgroundColor: colors.palette.black00
+    backgroundColor: colors.palette.blue04
   } as ViewStyle,
 
   SearchIcon: {
@@ -43,14 +43,15 @@ export const makeStyles = (colors: any, _isDark: boolean) => StyleSheet.create({
 
   TabsContentContainer: {
     // flex: 1,
-    paddingHorizontal: 16
+    // paddingHorizontal: 16
   } as ViewStyle,
 
   Tab: {
     justifyContent: 'center',
     alignItems: 'center',
-    width: TAB_WIDTH,
-    height: '100%'
+    // width: TAB_WIDTH,
+    height: '100%',
+    marginHorizontal: 16
   } as ViewStyle,
 
   TabTitle: {

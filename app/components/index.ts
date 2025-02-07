@@ -167,6 +167,8 @@ export * from './skill-card'
 export * from './skill-leaderboard'
 export * from './skill-card-tutorial'
 export * from './skill-card-flip-view'
+export * from './skill-card-nps-view'
+export * from './nps-skill-card'
 export * from './skill-score'
 // UI revamp components
 export * from './two-line-header'

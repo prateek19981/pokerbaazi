@@ -118,7 +118,7 @@ export const GameCareerPlayerRank: FC<GameCareerPlayerRankProps> = observer((pro
           <CustomFlatList
             style={styles.ListContainer}
             contentContainerStyle={styles.ListContentContainer}
-            keyExtractor={(item) => item.rank.toString()}
+            keyExtractor={(item) => item.userId.toString()}
             horizontal={false}
             data={skillScoreSearchUsers}
             renderItem={renderItem}

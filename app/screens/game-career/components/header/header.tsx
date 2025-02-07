@@ -55,7 +55,7 @@ const HeaderComponent: React.FunctionComponent<IHeaderProps> = (props) => {
           <SVGS.ClockFilledWhite />
           {isCareerDataLoading
             ? <ActivityIndicator color={colors.palette.white} style={styles.LoadingDetails}/>
-            : <CustomFastText style={styles.PlayingStatus}>{`Playing Since ${formatDate(careerData.regDate, DATE_FORMAT.MMM_YYYY)}`}</CustomFastText>
+            : <CustomFastText style={styles.PlayingStatus}>{`Since ${formatDate(careerData.regDate, DATE_FORMAT.MMM_YYYY)}`}</CustomFastText>
           }
         </View>
       </View>

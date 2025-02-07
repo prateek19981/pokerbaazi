@@ -21,7 +21,8 @@ const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IF
     filterKey,
     isForceDark = false,
     isInitialSelected = false,
-    rightIconName = 'header-cross'
+    rightIconName = 'header-cross',
+    showIcon = true
   } = props
   const { colors: themeColors, isDark: themeDark } = useTheme()
   const colors = isForceDark ? darkColors : themeColors
@@ -52,7 +53,7 @@ const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IF
   const iconContainerStyle = {
     width: Animated.multiply(animatedValue, 16),
     opacity: animatedValue,
-    transform: [{ scale: animatedValue }],
+    transform: [{ scale: animatedValue }]
   }
 
   const filtersContainerStyle = {
@@ -65,13 +66,13 @@ const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IF
     transform: [{ scale: Animated.subtract(1, animatedValue) }]
   }
 
-  const toggleFilter = async (value: number) => {
+  const toggleFilter = (value: number) => {
     animatedValueRef.current = value
     return new Promise((resolve) => {
       Animated.timing(animatedValue, {
         toValue: value,
         duration: ANIMATION_DURATION,
-        useNativeDriver: false,
+        useNativeDriver: false
       }).start(resolve)
     })
   }
@@ -124,14 +125,11 @@ const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IF
     >
       {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}
       <CustomAnimatedText style={[styles.TableButtonTitle, titleColorStyle]}>{title}</CustomAnimatedText>
-      <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
-        <Icon
-          name={rightIconName}
-          style={styles.TableRoundButton}
-          color={colors.filterCrossColor}
-          size={16}
-        />
-      </Animated.View>
+      {showIcon ?
+        <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
+          <Icon name={rightIconName} style={styles.TableRoundButton} color={colors.filterCrossColor} size={16} />
+        </Animated.View>
+        : null}
     </CustomPressable>
   )
 })

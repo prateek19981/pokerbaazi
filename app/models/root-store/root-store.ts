@@ -174,8 +174,7 @@ const rootStoreProps = {
 
   PokerShuffledStore: types.optional(PokerShuffledModel, {}),
   NPSStore: types.optional(NPSModel, {}),
-  TrophyCabinetStore: types.optional(AwardsAndTrophiesModel, {})
-  NPSStore: types.optional(NPSModel, {}),
+  TrophyCabinetStore: types.optional(AwardsAndTrophiesModel, {}),
   AICStore: types.optional(AICModel, {})
 
 }

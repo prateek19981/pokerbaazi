@@ -51,6 +51,8 @@ export const palette = {
   goldEA: '#FFFBEA',
   goldBF: '#BF9A01',
   goldBF5: '#BF5F00',
+  goldEBD: '#EBD47F',
+
   purple1F: '#1F1C41',
   purple7E: '#7E07AA',
   purple8C: '#6F4F8C',
