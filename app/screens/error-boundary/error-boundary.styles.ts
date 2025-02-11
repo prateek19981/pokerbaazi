@@ -5,20 +5,19 @@ export const styles = StyleSheet.create({
   MainContainer: {
     flex: 1,
     alignItems: 'center',
+    alignContent: 'center',
     backgroundColor: colors.palette.white
   } as ViewStyle,
   Header: {
-    top: Device.verticalScale(180),
     color: colors.palette.black00,
     fontSize: 20,
-    fontWeight:'400',
+    fontFamily: fonts.regular,
     textAlign: 'center',
-    lineHeight: 21,
-    marginHorizontal: 8
+    marginBottom: 24
   } as TextStyle,
   Image: {
-    height: 124,
-    width: 124
+    height: Device.screenWidth / 3,
+    width: Device.screenWidth / 3
   } as ImageStyle,
   DescriptionContainer: {
     flex: 1,
@@ -27,15 +26,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   DescriptionHeader: {
     color: colors.palette.black00,
-    fontWeight: '500',
     fontSize: 16,
-    lineHeight: 20,
     fontFamily: fonts.regular,
     textAlign: 'center'
   } as TextStyle,
   DescriptionMessage: {
     color: colors.palette.grey,
-    fontWeight: '400',
+    fontFamily: fonts.regular,
     fontSize: 12,
     textAlign: 'center'
   } as TextStyle,

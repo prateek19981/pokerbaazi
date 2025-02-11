@@ -42,7 +42,7 @@ import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 import * as RNFS from 'react-native-fs'
 import { ENV } from './constants/connector.constants'
 import { getScreen } from '@screens'
-import ErrorBoundary from './screens/ErrorBoundary/ErrorBoundary'
+import ErrorBoundary from './screens/error-boundary/error-boundary'
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
 

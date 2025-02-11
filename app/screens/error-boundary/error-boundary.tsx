@@ -1,6 +1,6 @@
 import React, { ReactNode } from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
-import { styles } from './ErrorBoundary-style'
+import { styles } from './error-boundary.styles'
 import { translate } from '@translate'
 import CodePush from 'react-native-code-push'
 import { Logger } from '@services'
@@ -42,8 +42,8 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
     if (this.state.hasError) {
       return (
         <View style={styles.MainContainer}>
-          <Text style={styles.Header}>{translate('crash.header')}</Text>
           <View style={styles.DescriptionContainer}>
+            <Text style={styles.Header}>{translate('crash.header')}</Text>
             <CustomImage source={getImage('modal_error_try_again')} style={styles.Image} resizeMode={'contain'} />
             <Text style={styles.DescriptionHeader}>{translate('crash.descriptionHeader')}</Text>
             <Text style={styles.DescriptionMessage}>{translate('crash.descriptionMessage')}</Text>
