@@ -1,10 +1,13 @@
 import React from 'react'
-import { CustomText, CustomView } from '@components'
+import { CustomImage, CustomText, CustomView } from '@components'
 import { useTheme } from '@theme'
 import { makeStyles } from './withdraw-limit-table.styles'
 import { observer } from 'mobx-react-lite'
 import { ViewStyle } from 'react-native'
 import { useStores } from '@models'
+import { getImage } from '@assets'
+import { DATE_FORMAT, getFormattedDate } from '@services'
+import { getDifferenceInDays } from '@utils'
 
 export type WithdrawLimitTableProps = {
   containerStyle: ViewStyle
@@ -21,16 +24,60 @@ export const WithdrawLimitTable = observer((props: WithdrawLimitTableProps) => {
     rateOfNormalWithdrawFee,
     rateOfInstantWithdrawalFee,
     instantWithdrawalAvailableCount,
-    instantWithdrawalMaxCount
+    instantWithdrawalMaxCount,
+    aicWithdrawData
   } = store.WithDrawStore
 
   const { withdrawSettingIconContent } = store.AppStaticConfigStore?.cashierConfig || {}
   const { standardNoWithdrawalText, standardFreeWithdrawalInitialText, standardFreeWithdrawalLaterText } = withdrawSettingIconContent
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
+  const aicMonthlyCount = aicWithdrawData?.totalWithdrawCount
+  const aicAvailableCount = aicMonthlyCount - aicWithdrawData?.usedWithdrawCount
   const instantLimits = withdrawalCountLimits?.instant
   const standardLimits = withdrawalCountLimits?.standard
+
+  const isActiveMember = aicWithdrawData?.aicMember && new Date(aicWithdrawData?.expiryDate).getTime() > Date.now()
+  const isLastMonth = getDifferenceInDays(aicWithdrawData?.expiryDate, aicWithdrawData?.validThrough) < 1
+
+  const isAicWithdrawCountExhausted = aicAvailableCount <= 0
+
+  const dateToShow = (isAicWithdrawCountExhausted && !!aicWithdrawData?.monthlyRenewDate) ?  aicWithdrawData?.monthlyRenewDate : aicWithdrawData?.validThrough
+
+  const AicInfoBlock: React.FC = () => (
+    <CustomView style={styles.AicLimitRows}>
+      <CustomView style={styles.Flex1}>
+        <CustomView style={styles.AicPrimaryContainer}>
+          <CustomImage source={getImage('image_aic_logo')} style={styles.AicIcon} />
+          <CustomText style={styles.LimitTypeText}>ALL-IN CLUB Withdrawals</CustomText>
+        </CustomView>
+        <CustomView style={styles.FeeRowStyle}>
+          <CustomText style={styles.LimitFeeText}>
+            {aicAvailableCount > 0
+              ? 'Valid untill'
+              : isLastMonth
+                ? `You’ve used all ${aicMonthlyCount} AIC FREE standard withdrawals`
+                : 'Renews on'}{' '}
+            {(!isLastMonth || aicAvailableCount > 0) && (
+              <CustomText style={styles.LimitMonthlyText}>
+                {getFormattedDate(dateToShow, DATE_FORMAT.DD_MM_YYYY)}
+              </CustomText>
+            )}
+          </CustomText>
+        </CustomView>
+      </CustomView>
+      <CustomView>
+        {!isAicWithdrawCountExhausted
+          ? (
+            <CustomText style={styles.LimitLeftText}>{`${aicAvailableCount}/${aicMonthlyCount} left`}</CustomText>
+          )
+          : (
+            <CustomText style={[styles.LimitLeftText, styles.LimitLeftRedText]}>{`${aicMonthlyCount}/${aicMonthlyCount} Used`}</CustomText>
+          )}
+      </CustomView>
+    </CustomView>
+  )
+
   if (isStandardWithdrawalChargable && !withdrawalCountLimits) {
     const normalWithdrawalAvailableCount = normalFreeMonthlyWithdrawCount - normalFreeMonthlyWithdrawConsumedCount
     const isNormalWithdrawCountExhausted = normalWithdrawalAvailableCount <= 0
@@ -87,6 +134,7 @@ export const WithdrawLimitTable = observer((props: WithdrawLimitTableProps) => {
               : null}
           </CustomView>
         </CustomView>
+        {isActiveMember && <CustomView style={styles.MarginBottom}><AicInfoBlock/></CustomView>}
       </CustomView>
     )
   }
@@ -132,6 +180,7 @@ export const WithdrawLimitTable = observer((props: WithdrawLimitTableProps) => {
         {renderLimitCell(standardLimits?.weekly.available, standardLimits?.weekly.total)}
         {renderLimitCell(standardLimits?.monthly.available, standardLimits?.monthly.total, styles.BorderBottomRightRadius)}
       </CustomView>
+      {isActiveMember && <CustomView style={styles.MarginTop}><AicInfoBlock/></CustomView>}
     </CustomView>
   )
 })

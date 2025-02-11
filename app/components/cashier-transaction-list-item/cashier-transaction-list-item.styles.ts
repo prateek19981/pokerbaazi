@@ -19,7 +19,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 16
   },
   CustomIcon: {
-    marginRight: 8,
+    marginRight: 8
   },
   Heading: {
     flex: 1,
@@ -32,7 +32,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AmountDetails: {
     flex: 1,
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   },
   BankDetailsContainer: {
     backgroundColor: colors.palette.grayF9,
@@ -66,7 +66,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     lineHeight: 18,
     marginRight: 8,
-    fontSize: 14,
+    fontSize: 14
   },
   TransactionTimeText: {
     fontSize: 10,
@@ -78,14 +78,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     color: colors.palette.black212,
     fontFamily: fonts.semibold,
-    lineHeight: 22
+    lineHeight: 17
+  },
+  StrikeAmount: {
+    fontSize: 12,
+    color: colors.palette.greyA6A,
+    fontFamily: fonts.semibold,
+    lineHeight: 17,
+    textDecorationLine: 'line-through'
   },
   BuyOutColor: {
     color: colors.palette.green0F
   },
   ProcessingFeeText: {
     color: colors.palette.black80,
-    fontSize: 10,
+    fontSize: 10
   },
   FontMedium: {
     fontFamily: fonts.medium
@@ -131,7 +138,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   GameBlindsIcon: {
     width: 16,
-    height: 16,
+    height: 16
   },
 
   GameBlinds: {
@@ -151,7 +158,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   GameTypeBadgeSuperHoldem: {
-    minWidth: 84,
+    minWidth: 84
   },
 
   GameTypeBadgeText: {
@@ -162,4 +169,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     textTransform: 'uppercase'
   },
+  AicIcon: {
+    width: 12,
+    height: 13.5,
+    paddingHorizontal: 2,
+    paddingVertical: 1.2,
+    marginRight: 4
+  },
+  AicGradient: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 4,
+    flexDirection: 'row',
+    alignItems: 'center'
+  }
 })

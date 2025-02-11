@@ -85,21 +85,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignContent: 'center',
   } as ViewStyle,
 
-  OverlayView: {
-    backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
-    zIndex: 1,
-    opacity: 1,
-    borderBottomLeftRadius: AVATAR_BASE_RADIUS / 2,
-    borderBottomRightRadius: AVATAR_BASE_RADIUS / 2,
-    position: 'absolute',
-    height: 20,
-    width: AVATAR_BASE_RADIUS,
-    left: 0,
-    bottom: 0,
-    justifyContent: 'center',
-    alignItems: 'center',
-    alignContent: 'center',
-  } as ViewStyle,
+    DisabledOverlay: {
+      borderColor: colors.palette.black60
+    } as ViewStyle,
+
+    OverlayView: {
+      backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
+      zIndex: 1,
+      opacity: 1,
+      borderBottomLeftRadius: AVATAR_BASE_RADIUS / 2,
+      borderBottomRightRadius: AVATAR_BASE_RADIUS / 2,
+      position: 'absolute',
+      height: 20,
+      width: AVATAR_BASE_RADIUS,
+      left: 0,
+      bottom: 0,
+      justifyContent: 'center',
+      alignItems: 'center',
+      alignContent: 'center'
+    } as ViewStyle,
 
   TickIcon: {
     position: 'absolute',

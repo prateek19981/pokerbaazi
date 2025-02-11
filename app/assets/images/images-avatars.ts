@@ -36,7 +36,14 @@ export const AllAvatarImages = [
   'tutorial_image_avatar_102',
   'tutorial_image_avatar_103',
   'tutorial_image_avatar_104',
-  'tutorial_image_avatar_105'
+  'tutorial_image_avatar_105',
+
+  'image_avatar_2001',
+  'image_avatar_2002',
+  'image_avatar_2003',
+  'image_avatar_2004',
+  'image_avatar_2005',
+  'image_avatar_2006'
 ] as const
 export type AvatarImageType = typeof AllAvatarImages[number]
 export const isValidAvatarImageType = (x: any): x is AvatarImageType => AllAvatarImages.includes(x)
@@ -73,11 +80,19 @@ const getAvatarResource = (key: AvatarImageType) => {
     case 'image_avatar_27': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-27.webp`)
     case 'image_avatar_28': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-28.webp`)
 
+    case 'image_avatar_2001': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-2001.webp`)
+    case 'image_avatar_2002': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-2002.webp`)
+    case 'image_avatar_2003': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-2003.webp`)
+    case 'image_avatar_2004': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-2004.webp`)
+    case 'image_avatar_2005': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-2005.webp`)
+    case 'image_avatar_2006': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-2006.webp`)
+
     case 'tutorial_image_avatar_101': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/tutorial-avatar-1.webp`)
     case 'tutorial_image_avatar_102': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/tutorial-avatar-2.webp`)
     case 'tutorial_image_avatar_103': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/tutorial-avatar-3.webp`)
     case 'tutorial_image_avatar_104': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/tutorial-avatar-4.webp`)
     case 'tutorial_image_avatar_105': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/tutorial-avatar-5.webp`)
+
     default:
       return null
   }
@@ -94,7 +109,10 @@ export const getAvatarImage = (key: AvatarImageType) => {
 
 export const getAvatarIcon = (avatarId = 1): AvatarImageType => {
 
-  avatarId = Number(avatarId % 29)
+  if (avatarId < 2001 || avatarId > 2006) {
+    avatarId = Number(avatarId % 29)
+  }
+
   const userAvatarConfig = StoreRef.store?.AppStaticConfigStore?.userAvatarConfig
   if (userAvatarConfig?.disabledAvatars) {
     const id = userAvatarConfig.disabledAvatars.find((id: number) => avatarId === Number(id))

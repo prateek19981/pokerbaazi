@@ -4,15 +4,16 @@ import { ScrollView } from 'react-native-gesture-handler'
 
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
-import { PokerTableType } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { CustomFastText, CustomTouchableOpacity } from '@components'
 
 import { PlayerPoints } from './use-game-points'
+import { OpenFaceEvents } from '@services'
 
 const styles = StyleSheet.create({
   TestContainer: {
     position: 'absolute',
-    bottom: 390 * Device.tableScale,
+    bottom: 100 * Device.tableScale,
     height: 80 * Device.tableScale,
     backgroundColor: colors.palette.black35,
     borderRadius: 10 * Device.tableScale,
@@ -56,6 +57,8 @@ const TestButton = ({ title, onPress }) => (
 )
 
 export const useGameTests = (points: PlayerPoints, blocks, modals, table?: PokerTableType) => {
+
+  const store = useStores()
 
   const dealFantasyCards = () => {
     const cards = ['5H', '5D', '2C', 'QD', '6D', 'QC', 'KH', 'KS', 'TH', '7S', 'AD', '3D', '8C', '8D']
@@ -120,49 +123,34 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     blocks.fantasyBadges.current?.getAll().forEach(fantasyBadge => fantasyBadge?.hide())
   }
 
-  const showTarget = () => {
-    blocks.personalizedTargets.current?.show()
+  const notPowerUp = () => {
+    store.AICStore.updateAicMemberData({ aicActiveMember: true, membershipExpiryDate: '2026-02-21', isPowerActive: false, powerUpEndTime: '2022-02-21' })
+    table?.c?.fireAnimationEvent(OpenFaceEvents.AicCheckPowerUpStatus, {})
   }
 
-  const hideTarget = () => {
-    blocks.personalizedTargets.current?.hide(true)
+  const selfPowerUp = () => {
+    store.AICStore.updateAicMemberData({ aicActiveMember: true, membershipExpiryDate: '2026-02-21', isPowerActive: true, powerUpEndTime: '2026-02-21' })
+    table?.c?.fireAnimationEvent(OpenFaceEvents.AicSelfPowerUp, {})
   }
 
-  const targetLive = () => {
-    blocks.personalizedTargets.current?.show({ header: 'Target Live', message: 'Check' })
+  const opponentPowerUp = () => {
+    table?.c?.fireAnimationEvent(OpenFaceEvents.AicUpdatePlayerStatus, { userName: 'user655', userId: 10655, isActiveAicMember: true, membershipExpiryDate: '2026-02-21', isPowerActive: true, powerUpEndTime: '2026-02-21', showPowerUpAnimation: true, powerUpAnimationEnded: false })
   }
 
-  const coinsAway = () => {
-    blocks.personalizedTargets.current?.show({ header: '250', message: 'Coins away' })
-  }
-
-  const expiring = () => {
-    blocks.personalizedTargets.current?.show({ header: 'Expiring Soon', message: '18h:27m' })
-  }
-
-  const claimReward = () => {
-    blocks.personalizedTargets.current?.show({ header: 'Claim Reward', message: '250 coins', achieved: true })
-  }
-
-  const resetTarget = () => {
-    blocks.personalizedTargets.current?.hide()
+  const opponentPowerDown = () => {
+    table?.c?.fireAnimationEvent(OpenFaceEvents.AicUpdatePlayerStatus, { userName: 'user655', userId: 10655, isActiveAicMember: true, membershipExpiryDate: '2026-02-21', isPowerActive: false, powerUpEndTime: '2026-02-21', showPowerUpAnimation: false, powerUpAnimationEnded: false })
   }
 
   const cachedButtons = useMemo(() => (
     <ScrollView style={styles.TestContainer} contentContainerStyle={styles.TestContentContainer}>
       <TestButton onPress={dealFantasyCards} title={'Deal Fantasy'} />
       <View style={styles.TestContainerRow}>
-        <TestButton onPress={showTarget} title="Show Target" />
-        <TestButton onPress={hideTarget} title="Hide Target" />
-        <TestButton onPress={targetLive} title="Target Live" />
+        <TestButton onPress={notPowerUp} title="Normal" />
+        <TestButton onPress={selfPowerUp} title="Self Power-Up" />
       </View>
       <View style={styles.TestContainerRow}>
-        <TestButton onPress={coinsAway} title="Coins Away" />
-        <TestButton onPress={expiring} title="Expiring" />
-        <TestButton onPress={claimReward} title="Claim" />
-      </View>
-      <View style={styles.TestContainerRow}>
-        <TestButton onPress={resetTarget} title="Reset" />
+        <TestButton onPress={opponentPowerUp} title="Opp Power-Up" />
+        <TestButton onPress={opponentPowerDown} title="Opp Power-Down" />
       </View>
       <View style={styles.TestContainerRow}>
         <TestButton onPress={startFantasyAnimation} title={'Play Fantasy Animation'} />

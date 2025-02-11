@@ -89,12 +89,16 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontSize: 10,
       color: colors.palette.grey909
     },
+    Flex1: {
+      flex: 1
+    },
     LimitMarginText: {
       marginRight: 2
     },
     LimitLeftText: {
       fontSize: 9,
-      color: colors.palette.black80
+      color: colors.palette.black80,
+      textAlign: 'right'
     },
     LimitLeftRedText: {
       color: colors.palette.redD5
@@ -114,6 +118,35 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     LimitMonthlyText: {
       fontSize: 10,
       fontFamily: fonts.bold,
-      color: colors.palette.grey909
+      color: colors.palette.grey909,
+      paddingRight: 3
+    },
+    AicIcon: {
+      width: 16,
+      height: 16,
+      marginRight: 4,
+      marginBottom: 4
+    },
+    AicLimitRows: {
+      // marginBottom: 12,
+      paddingVertical: 16,
+      paddingHorizontal: 12,
+      borderRadius: 8,
+      borderWidth: 1,
+      borderColor: colors.palette.greyE9E,
+      backgroundColor: colors.palette.grey95,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between'
+    },
+    AicPrimaryContainer: {
+      flexDirection: 'row',
+      alignItems: 'center'
+    },
+    MarginBottom: {
+      marginBottom: 12
+    },
+    MarginTop: {
+      marginTop: 16
     }
   })

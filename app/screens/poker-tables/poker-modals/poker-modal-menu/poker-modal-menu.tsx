@@ -4,6 +4,7 @@ import { ScrollView } from 'react-native-gesture-handler'
 import { useNavigation } from '@react-navigation/native'
 
 import {
+  CustomFastText,
   CustomImage,
   CustomImageRef,
   CustomText,
@@ -16,11 +17,11 @@ import {
   SwipeModal,
   SwipeModalRef
 } from '@components'
-import { AppHaptics, delay, Device, EVENT_INITIATIONS, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { AppHaptics, delay, Device, EVENT_INITIATIONS, getGameListType, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { GAME_LIST_TYPE } from '@constants'
+import { GAME_LIST_TYPE, GameVariants } from '@constants'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-menu.styles'
@@ -30,6 +31,7 @@ import { PokerTableView } from '../../../../models/poker-tables/poker-table-view
 import { GameState, Logger } from '@services'
 import { CommonModalParamsData } from '../poker-modal-common/poker-modal-common'
 import { tableDesks } from '../../poker-table-view/assets'
+import { getImage } from '@assets'
 
 const MODAL_CLOSING_DURATION = 200
 
@@ -57,6 +59,104 @@ interface ItemType {
 
 const isOFC = false
 const DEBOUNCE_DELAY = 1000
+
+interface AllInClubData {
+  aicActiveMember: boolean
+  aicMember: boolean
+  isPowerActive: boolean
+  lastMonthBenefits: number
+  membershipExpiryDate: string
+  powerUpEndTime: string
+  powerUpUsedCount: number
+  totalBenefits: number
+  totalPowerUpCount: number
+}
+
+export const PowerUpActivationContainer = ({ gameState, allInClubData, activatePowerUp }: { gameState: GameState; allInClubData: AllInClubData; activatePowerUp: () => void }) => {
+  const { aicActiveMember, isPowerActive, powerUpUsedCount, totalPowerUpCount, powerUpEndTime } = allInClubData
+
+  const getEndTime = useRef((powerUpEndTime: string): string => {
+    if (!powerUpEndTime) return 'NA'
+
+    const hoursRemaining = (new Date(powerUpEndTime).getTime() - new Date().getTime()) / (1000 * 60 * 60)
+    const absoluteHours = Math.floor(hoursRemaining)
+    if (absoluteHours < 0) return 'NA'
+
+    const minutesRemaining = (hoursRemaining - absoluteHours) * 60
+    const absoluteMinutes = Math.floor(minutesRemaining)
+    if (absoluteMinutes < 0) return 'NA'
+
+    const secondsRemaining = (minutesRemaining - absoluteMinutes) * 60
+    const absoluteSeconds = Math.floor(secondsRemaining)
+    if (absoluteSeconds < 0) return 'NA'
+
+    if (hoursRemaining > 1) {
+      return `${absoluteHours}h:${absoluteMinutes}m`
+    } else if (minutesRemaining > 1) {
+      return `${absoluteMinutes}m:${absoluteSeconds}s`
+    } else {
+      return `${absoluteSeconds}s`
+    }
+  }).current
+
+  const isPowerActivated = isPowerActive && new Date(powerUpEndTime).getTime() > new Date().getTime()
+  const remainingPowerUpCount = totalPowerUpCount - powerUpUsedCount
+  return (
+    gameState?.userSeated && !(gameState?.isPracticeGame || gameState?.isZoomGame || gameState?.isTourney) && (aicActiveMember || isPowerActivated) && <View style={styles.MenuOptionsContainer}>
+      <View style={styles.PowerUpContainer}>
+        <View style={styles.PowerUpInfoContainer}>
+          <View style={styles.PowerUpHeaderContainer}>
+            <CustomImage contentFit={'contain'} source={getImage('aic_member_icon')} style={styles.AICIcon} />
+            <CustomFastText style={styles.PowerUpHeader}>Power-Up</CustomFastText>
+          </View>
+          <View style={styles.PowerUpInfo}>
+            <CustomFastText style={styles.PowerUpInfoText}>{remainingPowerUpCount}/{totalPowerUpCount}</CustomFastText>
+            <View style={styles.PowerUpBars}>
+              {Array.from(Array(totalPowerUpCount).keys()).map(number => <View key={number} style={[styles.PowerUpBar, number < remainingPowerUpCount && styles.ActivePowerUpBar]} />)}
+            </View>
+          </View>
+        </View>
+        <CustomTouchableOpacity disabled={isPowerActivated || !remainingPowerUpCount} activeOpacity={1} onPress={activatePowerUp} style={[styles.PowerUpActionContainer, isPowerActivated && styles.RemainingTimeActionContainer]}>
+          {!isPowerActivated
+            ? <View style={styles.ActivateContainer}>
+              <CustomImage source={getImage('aic_power_up_icon')} contentFit={'contain'} style={styles.PowerUpIcon} />
+              <CustomFastText style={[styles.ActivateText, !remainingPowerUpCount && styles.DeactivateText]}>Activate</CustomFastText>
+            </View>
+            : <View style={styles.RemainingTimeContainer}>
+              <CustomFastText style={styles.RemainingText}>Ends In</CustomFastText>
+              <View style={styles.RemainingTimeBlock}>
+                <Icon name={'clock-processing'} size={10} color={colors.palette.orangeE5B} />
+                <CustomFastText style={styles.RemainingTime}>{getEndTime(powerUpEndTime)}</CustomFastText>
+              </View>
+            </View>}
+        </CustomTouchableOpacity>
+        <CustomImage style={styles.PowerUpContainerBackground} source={getImage('aic_power_up_info_background')} contentFit={'fill'} />
+      </View>
+    </View>
+  )
+}
+
+export const ActivatePowerUpPopUp = ({ handleProceed, onCancel, powerUpHours }) => (
+  <View style={styles.ParentContainer}>
+    <CustomImage style={styles.AICInfoPopupBackground} resizeMode={'contain'} source={getImage('aic_info_popup_background')} />
+    <View style={styles.HeaderContainer}>
+      <CustomImage contentFit={'contain'} source={getImage('aic_power_up_icon')} style={styles.PowerUpInfoIcon} />
+      <CustomFastText style={styles.PowerUpPopUpHeader}>{'Activate Power-Up'}</CustomFastText>
+    </View>
+    <View style={styles.PopUpContainer}>
+      <CustomFastText style={styles.PowerUpSubHeader}>Are You Ready to Power-Up?</CustomFastText>
+      <CustomFastText style={styles.PowerUpDescription}>Confirm to activate Power-up and enjoy boosted Cashback for the next {powerUpHours} hours</CustomFastText>
+    </View>
+    <View style={styles.Buttons}>
+      <CustomTouchableOpacity style={styles.ConfirmButton} onPress={onCancel}>
+        <CustomFastText style={styles.ButtonText}>Cancel</CustomFastText>
+      </CustomTouchableOpacity>
+      <CustomTouchableOpacity style={[styles.ConfirmButton, styles.Proceed]} onPress={handleProceed}>
+        <CustomFastText style={styles.ButtonText}>Confirm</CustomFastText>
+      </CustomTouchableOpacity>
+    </View>
+  </View>
+)
 
 const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = memo((props) => {
   const { activeTable, hide, settingsRef, themeRef, topUpRef, commonModalRef, componentsRef, gameState } = props
@@ -472,6 +572,51 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     item?.onPress?.()
   }
 
+  const activatePowerUp = (): void => {
+    hide()
+
+    const bottomSheetId = 'activate-power-up'
+
+    const onCancel = () => {
+      store.ToasterStore.removeBottomSheetDialog(bottomSheetId)
+      trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_POWERUP_MODAL_CLICKED, store.AuthStore, {
+        cta: 'cancel'
+      })
+    }
+
+    const handleProceed = async () => {
+      onCancel()
+      trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_POWERUP_MODAL_CLICKED, store.AuthStore, {
+        cta: 'proceed'
+      })
+      const data = await store.AICStore.postAicPowerUp()
+      if (data?.isPowerActive) {
+        activeTable.c?.fireAnimationEvent('table-aic-self-power-up', {})
+      }
+    }
+
+    const bottomSheetData = {
+      id: bottomSheetId,
+      header: '',
+      message: '',
+      children: <ActivatePowerUpPopUp onCancel={onCancel} handleProceed={handleProceed} powerUpHours={store.AppStaticConfigStore?.aicConfig?.powerUpHours} />,
+      snapPoints: [240],
+      backgroundStyle: styles.BottomSheetBackgroundStyle,
+      animationConfigs: { duration: 300 },
+      containerStyle: styles.BottomSheetContainerStyle,
+      handleComponent: null
+    }
+    store?.ToasterStore.showBottomSheetDialog(bottomSheetData)
+
+    trackEventCleverTap(TRACK_EVENTS.GAME_MENU_POWERUP_ACTIVATE_CLICKED, store.AuthStore, {
+      list_type: getGameListType(gameState),
+      game_type: GameVariants[gameState?.gameId],
+      big_blind: gameState?.gameBigBlind,
+      min_buyin: gameState?.gameMinBuyIn,
+      max_buyin: gameState?.gameMaxBuyIn
+    })
+  }
+
   return (
     <View style={styles.Container}>
       <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={onPressUserInfo}>
@@ -489,6 +634,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       </CustomTouchableOpacity>
 
       <ScrollView {...props}>
+        {!!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable && <PowerUpActivationContainer gameState={gameState} allInClubData={store.AICStore.aicMemberData} activatePowerUp={activatePowerUp} />}
         <View style={styles.MenuOptionsContainer}>
           <CustomTouchableOpacity onPress={onGoBackToLobby} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
             <Icon name={'table-drawer-back-to-lobby'} color={colors.palette.white} size={20} />

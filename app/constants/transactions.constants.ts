@@ -4,11 +4,14 @@ import { getDateDiffInMilliseconds } from '@utils'
 // constants for different Limit and Offset
 export const WALLET_TRANSACTION_CONSTANTS = {
   DEFAULT_OFFSET: 0,
-  DEFAULT_LIMIT: 20,
+  DEFAULT_LIMIT: 20
+}
+
+export const FEE_SAVED_REASON = {
+  AIC: 'AIC'
 }
 
 const DefaultConfig = {
-
   INITIATED: {
     backgroundColor: colors.palette.orange,
     showDropDown: false,
@@ -120,7 +123,6 @@ export const TransactionStatus = {
 }
 
 const WithdrawalConfig = {
-
   ...DefaultConfig,
 
   INITIATED: {
@@ -172,7 +174,7 @@ const WithdrawalConfig = {
     dropDownList: [
       {
         label: 'Instant Withdraw',
-        subLabel: `Withdrawal has been approved and is under process from bank's end`,
+        subLabel: 'Withdrawal has been approved and is under process from bank\'s end',
         type: WithdrawDropdownType.PENDING,
         // active: true,
         transType: 'instant'
@@ -184,17 +186,16 @@ const WithdrawalConfig = {
         transType: 'normal'
       }
     ]
-
   },
 
   SUCCESS: {
     ...DefaultConfig.SUCCESS,
-    showBreakup: true,
+    showBreakup: true
   },
 
   APPROVED: {
     ...DefaultConfig.APPROVED,
-    showBreakup: true,
+    showBreakup: true
   },
 
   REJECTED: {
@@ -234,7 +235,7 @@ const WithdrawalConfig = {
         type: WithdrawDropdownType.SUCCESS
       }
     ]
-  },
+  }
 }
 
 const TourneyWinRefundConfig = {
@@ -342,7 +343,8 @@ export enum BONUS_REWARD_SUB_TYPES {
   MISSION = 'mission',
   PERSONAL = 'personal',
   VOUCHER = 'voucher',
-  TOURNAMENT = 'tournament'
+  TOURNAMENT = 'tournament',
+  AIC_RAKEBACK = 'aic_rakeback'
 }
 
 const BonusConfig = {
@@ -381,7 +383,7 @@ const BonusConfig = {
         subLabel: 'Congratulations! You have cashed __TOURNAMENT__',
         active: true,
         transType: 'tournament'
-      },
+      }
     ]
   }
 }
@@ -448,10 +450,9 @@ const LeaderboardConfig = {
         subLabel: 'Your Leaderboard Prize has been added to your Reward',
         active: true,
         transType: 'commission'
-      },
+      }
     ]
-  },
-
+  }
 }
 
 export enum TransactionType {
@@ -470,10 +471,10 @@ export enum TransactionType {
   GAMEPLAY = 'game_play',
   PERSONALISED_TARGET = 'personal'
 }
-export enum TransactionSubType{
+export enum TransactionSubType {
   DEPOSIT = 'Deposit',
-  ADJUSTMENT ='Adjustment',
-  WINNINGS ='Winnings',
+  ADJUSTMENT = 'Adjustment',
+  WINNINGS = 'Winnings',
   WITHDRAW = 'Withdraw',
   WITHDRAW_FEE_REFUND = 'Withdraw_Fee_Refund',
   OFC = 'ofc'
@@ -579,11 +580,10 @@ export const TransactionsConfig = {
     requestSubType: 'all',
     amountType: '+',
     ...DefaultConfig
-  },
+  }
 }
 
-export const getTransactionStatusConfig = (type:TransactionType, status:string, transType:string) => {
-
+export const getTransactionStatusConfig = (type: TransactionType, status: string, transType: string) => {
   if (status) {
     // To convert the type and status in upper case and replace spaces and hyphens(-) to underscore(_)
     status = status.trim().toUpperCase().replaceAll(/[ -]/g, '_')
@@ -591,7 +591,7 @@ export const getTransactionStatusConfig = (type:TransactionType, status:string, 
     if (config && transType) {
       return {
         ...config,
-        dropDownList: config.dropDownList?.filter(item => item.transType === transType) || []
+        dropDownList: config.dropDownList?.filter((item) => item.transType === transType) || []
       }
     }
     return config
@@ -633,24 +633,40 @@ export const CASHIER_TRANSACTIONS_FILTERS = [
   // { title: TransactionsConfig[TransactionType.TDS].title, key: TransactionType.TDS, enabled: true, order: 6 },
   { title: TransactionsConfig[TransactionType.LEADERBOARD].title, key: TransactionType.LEADERBOARD, enabled: true, order: 7, width: 94 },
   { title: TransactionsConfig[TransactionType.REWARDS].title, key: TransactionType.REWARDS, enabled: true, order: 8, width: 71 },
-  { title: TransactionsConfig[TransactionType.TOURNEY_WIN_REFUND].title, key: TransactionType.TOURNEY_WIN_REFUND, enabled: true, order: 9, width: 130 },
-  { title: TransactionsConfig[TransactionType.PERSONALISED_TARGET].title, key: TransactionType.PERSONALISED_TARGET, enabled: true, order: 11, width: 131 }
+  {
+    title: TransactionsConfig[TransactionType.TOURNEY_WIN_REFUND].title,
+    key: TransactionType.TOURNEY_WIN_REFUND,
+    enabled: true,
+    order: 9,
+    width: 130
+  },
+  {
+    title: TransactionsConfig[TransactionType.PERSONALISED_TARGET].title,
+    key: TransactionType.PERSONALISED_TARGET,
+    enabled: true,
+    order: 11,
+    width: 131
+  }
 ]
 
-export const isTransactionFailed = (status) => {
-  return (status === TransactionStatus.FAILED || status === TransactionStatus.REJECTED)
-}
+export const isTransactionFailed = (status) => status === TransactionStatus.FAILED || status === TransactionStatus.REJECTED
 
-export const isTransactionSuccess = (status) => {
-  return status === TransactionStatus.SUCCESS || status === TransactionStatus.APPROVED
-}
+export const isTransactionSuccess = (status) => status === TransactionStatus.SUCCESS || status === TransactionStatus.APPROVED
 
-export const isTransactionInProgress = (status) => {
-  return status === TransactionStatus.IN_PROCESS || status === TransactionStatus.IN_PROCESS1 || status === TransactionStatus.PENDING || status === TransactionStatus.INITIATED
-}
+export const isTransactionInProgress = (status) => (
+  status === TransactionStatus.IN_PROCESS ||
+    status === TransactionStatus.IN_PROCESS1 ||
+    status === TransactionStatus.PENDING ||
+    status === TransactionStatus.INITIATED
+)
 export const isTdsDeducted = (statusLower) => {
-  const status = (statusLower || "").toUpperCase()
-  return status === TransactionStatus.IN_PROCESS || status === TransactionStatus.IN_PROCESS1 || status === TransactionStatus.APPROVED || status === TransactionStatus.SUCCESS
+  const status = (statusLower || '').toUpperCase()
+  return (
+    status === TransactionStatus.IN_PROCESS ||
+    status === TransactionStatus.IN_PROCESS1 ||
+    status === TransactionStatus.APPROVED ||
+    status === TransactionStatus.SUCCESS
+  )
 }
 export const isTatBreached = (processingDate) => {
   const inputDate = new Date(processingDate)
@@ -692,7 +708,7 @@ export const TRANSACTIONS_FILTERS = {
         title: 'Min to Max Amount',
         orderColumn: 'amount',
         orderType: 'asc'
-      },
+      }
     ]
   },
   [TRANSACTIONS_FILTER_TYPE.CATEGORY]: {
@@ -707,9 +723,7 @@ export const TRANSACTIONS_FILTERS = {
       {
         key: 'allTime',
         title: 'All Time',
-        getDates: () => {
-          return {}
-        }
+        getDates: () => ({})
       },
       {
         key: 'today',
@@ -752,7 +766,7 @@ export const TRANSACTIONS_FILTERS = {
 
           return {
             fromDate: lastWeekStart,
-            toDate: lastWeekEnd,
+            toDate: lastWeekEnd
           }
         }
       },
@@ -776,7 +790,7 @@ export const TRANSACTIONS_FILTERS = {
 
           return {
             fromDate: firstDayOfLastMonth,
-            toDate: lastDayOfLastMonth,
+            toDate: lastDayOfLastMonth
           }
         }
       },
@@ -800,16 +814,14 @@ export const TRANSACTIONS_FILTERS = {
 
           return {
             fromDate: firstDayOfLastSixMonths,
-            toDate: lastDayOfLastSixMonths,
+            toDate: lastDayOfLastSixMonths
           }
         }
       },
       {
         key: 'customDate',
         title: 'Custom Date',
-        getDates: () => {
-          return { }
-        }
+        getDates: () => ({})
       }
     ]
   }
@@ -822,35 +834,43 @@ export const TRANSACTIONS_FILTERS_DEFAULT_STATE = {
 }
 
 export const WITHDRAW_MESSAGES = {
-  "instant": {
-    "noFee": "Please wait, we will update the final status of your withdrawal within 10 minutes.",
-    "noFeeAfter10min": "Amount should get credited to your bank account within 3 banking days.",
-    "noFeeAfter10minDetail": "Apologies for the delay! The withdrawal amount should get credited to your bank account within 3 banking days.",
-    "fee": "If money doesn't get credited to your account in 10 min, we'll refund the fee to your PB wallet.",
-    "feeRefunded": "Instant withdrawal fee refunded to your PB wallet.",
-    "feeRefundedDetail": "Instant withdrawal fee refunded to your PB wallet as transaction took longer than 10 min. The instant withdrawal amount should get credited to your bank account within 3 banking days.",
-    "tatBreached": "Instant withdrawal pending from your bank's end.",
-    "fraudProcessing": "Your instant withdrawal is under internal verification.",
-    "fraudProcessingDetail": "Your instant withdrawal is under internal verification and should be processed by hh_mm_A_DD_MMM_YY.",
-    "failed": "Withdrawal declined and amount refunded to PB Wallet.",
-    "failedDetail": "Your withdrawal was declined and amount has been refunded to your PB Wallet. Please try placing another withdrawal or Report Issue below.",
-    "tatBreachedDetail": "Instant withdrawal pending from your bank's end. Please contact us at playerrelations@pokerbaazi.com with your updated bank statement till date.",
+  instant: {
+    noFee: 'Please wait, we will update the final status of your withdrawal within 10 minutes.',
+    noFeeAfter10min: 'Amount should get credited to your bank account within 3 banking days.',
+    noFeeAfter10minDetail: 'Apologies for the delay! The withdrawal amount should get credited to your bank account within 3 banking days.',
+    fee: 'If money doesn\'t get credited to your account in 10 min, we\'ll refund the fee to your PB wallet.',
+    feeRefunded: 'Instant withdrawal fee refunded to your PB wallet.',
+    feeRefundedDetail:
+      'Instant withdrawal fee refunded to your PB wallet as transaction took longer than 10 min. The instant withdrawal amount should get credited to your bank account within 3 banking days.',
+    tatBreached: 'Instant withdrawal pending from your bank\'s end.',
+    fraudProcessing: 'Your instant withdrawal is under internal verification.',
+    fraudProcessingDetail: 'Your instant withdrawal is under internal verification and should be processed by hh_mm_A_DD_MMM_YY.',
+    failed: 'Withdrawal declined and amount refunded to PB Wallet.',
+    failedDetail:
+      'Your withdrawal was declined and amount has been refunded to your PB Wallet. Please try placing another withdrawal or Report Issue below.',
+    tatBreachedDetail:
+      'Instant withdrawal pending from your bank\'s end. Please contact us at playerrelations@pokerbaazi.com with your updated bank statement till date.'
   },
-  "standard": {
-    "placed": "Standard withdrawal will be processed by hh_mm_A_DD_MMM_YY.",
-    "initiated": "Your standard withdrawal has been approved by us.",
-    "initiatedDetail": "Your standard withdrawal has been approved by us. The amount should get credited to your bank account within 3 banking days.",
-    "initiatedTatBreached": "Standard withdrawal pending from your bank's end.",
-    "initiatedTatBreachedDetail": "Standard withdrawal pending from your bank's end. Please contact us at playerrelations@pokerbaazi.com with your updated bank statement till date.",
-    "placedTatBreached": "Your standard withdrawal has been initiated.",
-    "placedTatBreachedDetail": "Your standard withdrawal has been initiated. The amount should get credited to your bank account within 3 banking days.",
-    "reversedFromBank": "Amount has been refunded to your PB Wallet.",
-    "reversedFromBankDetail": "Transaction declined due to some technical issue from your bank server's end. Amount has been refunded to your PB wallet. Please try placing another withdrawal.",
-    "rejected": "Withdrawal declined and amount refunded to PB Wallet.",
-    "rejectedDetail": "Your withdrawal was declined and amount has been refunded to your PB Wallet. Please try placing another withdrawal or Report Issue below.",
-    "desc": "Processed by the end of next calendar day",
-    "fraudProcessing": "Your standard withdrawal is under internal verification.",
-    "fraudProcessingDetail": "Your standard withdrawal is under internal verification and should be processed by hh_mm_A_DD_MMM_YY.",
+  standard: {
+    placed: 'Standard withdrawal will be processed by hh_mm_A_DD_MMM_YY.',
+    initiated: 'Your standard withdrawal has been approved by us.',
+    initiatedDetail:
+      'Your standard withdrawal has been approved by us. The amount should get credited to your bank account within 3 banking days.',
+    initiatedTatBreached: 'Standard withdrawal pending from your bank\'s end.',
+    initiatedTatBreachedDetail:
+      'Standard withdrawal pending from your bank\'s end. Please contact us at playerrelations@pokerbaazi.com with your updated bank statement till date.',
+    placedTatBreached: 'Your standard withdrawal has been initiated.',
+    placedTatBreachedDetail:
+      'Your standard withdrawal has been initiated. The amount should get credited to your bank account within 3 banking days.',
+    reversedFromBank: 'Amount has been refunded to your PB Wallet.',
+    reversedFromBankDetail:
+      'Transaction declined due to some technical issue from your bank server\'s end. Amount has been refunded to your PB wallet. Please try placing another withdrawal.',
+    rejected: 'Withdrawal declined and amount refunded to PB Wallet.',
+    rejectedDetail:
+      'Your withdrawal was declined and amount has been refunded to your PB Wallet. Please try placing another withdrawal or Report Issue below.',
+    desc: 'Processed by the end of next calendar day',
+    fraudProcessing: 'Your standard withdrawal is under internal verification.',
+    fraudProcessingDetail: 'Your standard withdrawal is under internal verification and should be processed by hh_mm_A_DD_MMM_YY.'
   }
 }
 
@@ -860,11 +880,24 @@ export const WITHDRAW_FETCH_TIMEOUT = 30 * 60 * 1000
 
 export const shouldFetchTransactionStatus = (transaction) => {
   const { status, date, txnType, withdrawType, feeRefundTime, feeDeducted } = transaction
-  if (!isTransactionInProgress(status) || !(txnType === TransactionType.DEPOSIT || (txnType === TransactionType.WITHDRAWALS && withdrawType === 'instant' && feeDeducted > 0))) {
+  if (
+    !isTransactionInProgress(status) ||
+    !(txnType === TransactionType.DEPOSIT || (txnType === TransactionType.WITHDRAWALS && withdrawType === 'instant' && feeDeducted > 0))
+  ) {
     return false
   }
-  const timeout = txnType === TransactionType.DEPOSIT ? DEPOSIT_FETCH_TIMEOUT : (feeRefundTime ? getDateDiffInMilliseconds(date, feeRefundTime) : WITHDRAW_FETCH_TIMEOUT)
+  const timeout =
+    txnType === TransactionType.DEPOSIT
+      ? DEPOSIT_FETCH_TIMEOUT
+      : feeRefundTime
+        ? getDateDiffInMilliseconds(date, feeRefundTime)
+        : WITHDRAW_FETCH_TIMEOUT
   return getDateDiffInMilliseconds(date, Date.now()) < timeout
 }
 
-export const DYNAMIC_CATEGORIES = [TransactionType.BONUS, TransactionType.CASHBACK, TransactionType.PERSONALISED_TARGET, TransactionType.REWARDS]
+export const DYNAMIC_CATEGORIES = [
+  TransactionType.BONUS,
+  TransactionType.CASHBACK,
+  TransactionType.PERSONALISED_TARGET,
+  TransactionType.REWARDS
+]

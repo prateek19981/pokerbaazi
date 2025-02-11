@@ -6,6 +6,7 @@ import { addCommasToNumber } from '@utils'
 import React from 'react'
 import StandardTimer from '../withdraw-timmer/standard-timmer'
 import { makeStyles } from './withdraw-list-item-footer.styles'
+import { AicSavingStrip } from '../aic-saving-strip'
 
 interface TransactionItemFooterProps {
   transaction
@@ -17,13 +18,14 @@ interface TransactionItemFooterProps {
   feeType: string
   withdrawMessages: ObjectType
   onRevertPress?: FunctionType
+  isAicWithdraw: boolean
 }
 const Mode = {
   instant: 'instant',
   normal: 'normal'
 }
 
-export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer = false, setIsStandardTimer, refreshTransactionListWithoutLoading, showRevert = false, status, feeType, onRevertPress = () => {}, withdrawMessages }: TransactionItemFooterProps) => {
+export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer = false, setIsStandardTimer, refreshTransactionListWithoutLoading, showRevert = false, status, feeType, onRevertPress = () => {}, withdrawMessages, isAicWithdraw }: TransactionItemFooterProps) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const isWithdrawReverted = status === TransactionStatus.REVERTED
@@ -78,16 +80,17 @@ export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer
             </CustomView>
           )}
       </CustomView>
+      {isAicWithdraw && <AicSavingStrip primartText={'ALL-IN CLUB Benefit'} secondaryText={'You Saved:'} amount={transaction.feeSavedAmount} showNotch={true} containerStyle={styles.AicStrip} />}
       {transaction?.tdsBonus?.isApplied ? <TdsBonus isStandardWithdraw={transaction.withdrawType === Mode.normal} containerStyle={styles.TdsBonusStyle} amountStyle={styles.TdsAmount} bonusAmount={transaction?.tdsBonus?.amount} isSuccess={isTransactionSuccess(status)} isTdsCalculated={isTdsDeducted(transaction.status)}/> : null}
       {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) && !isWithdrawReverted && (
-        <CustomView style={styles.TdsApplicable}>
+        <CustomView style={[styles.TdsApplicable, isAicWithdraw && styles.YellowBackground]}>
           <Icon name={'info-icon-cashier'} size={18} color={colors.palette.grey} style={styles.TdsApplicableIcon} />
           <CustomText style={styles.TdsText}>
             TDS will be calculated as per your tax ledger at the time of processing your request
           </CustomText>
         </CustomView>
       )}
-      <CustomView style={styles.WithdrawBankDetailsContainer}>
+      <CustomView style={[styles.WithdrawBankDetailsContainer, isAicWithdraw && styles.YellowBackground]}>
         <CustomText style={styles.BankDetailsSubText}>
           {isTransactionSuccess(status) ? 'Paid To ' : 'Paying To '}
           <CustomText style={styles.FontMedium}>

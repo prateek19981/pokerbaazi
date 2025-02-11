@@ -126,6 +126,7 @@ const authViews = (self: any) => ({
     return {
       userId: self.userId,
       username: self.userNickname,
+      userNickname: self.userNickname,
       isLoggedIn: self.isLoggedIn
     } as UserType
   }

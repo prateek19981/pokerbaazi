@@ -11,13 +11,13 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
-    zIndex: 5,
+    zIndex: 5
   } as ViewStyle,
 
   ConfettiLottie: {
     width: '100%',
     height: '100%',
-    transform: [{ scale: 1.7 }, { translateY: -30 }],
+    transform: [{ scale: 1.7 }, { translateY: -30 }]
   },
 
   TournamentRankBadge: {
@@ -27,6 +27,9 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     width: 26,
-    height: 23,
+    height: 23
   },
+  AicStripStyle: {
+    marginHorizontal: 16
+  }
 })

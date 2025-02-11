@@ -1,8 +1,9 @@
+import { parseBool } from '@baazi-games/js-common-utils'
 import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { Pressable, ViewStyle } from 'react-native'
 import Animated, { SharedValue, useAnimatedStyle } from 'react-native-reanimated'
 
-import { useStores } from '@models'
+import { IAICMemberData, useStores } from '@models'
 import { Device } from '@utils'
 import { ACTIVE_AVATAR } from '@constants'
 
@@ -15,6 +16,7 @@ import { LayoutType } from '../../import/use-game-points-layout'
 import { Seat, SeatRef, WinType, WinTypeRef, EvCashoutType, EvCashoutTypeRef, EvCashout } from './components'
 
 import { styles } from './block-player.styles'
+import { AicPowerUp, AicPowerUpRef } from './components/aic-power-up'
 
 export interface BlockPlayerProps {
   username?: string
@@ -46,6 +48,7 @@ export interface BlockPlayerRef {
   hideCrown: () => void
   isCrownVisible: () => boolean
   setEvCashoutType: (type: EvCashout) => void
+  setAICData: (aicData: IAICMemberData | undefined | null) => void
 }
 
 export interface BlockPlayersProps {
@@ -58,6 +61,8 @@ export interface BlockPlayersRef {
   getByIndex: (index: number) => BlockPlayerRef | null
   getAll: () => BlockPlayerRef[] | null[]
 }
+
+export const OPPONENT_POWER_UP_RESET_DELAY = 5000
 
 const AnimatedPress = Animated.createAnimatedComponent(Pressable)
 
@@ -75,6 +80,8 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const playerSeatRef = useRef<SeatRef>(null)
   const winTypeRef = useRef<WinTypeRef>(null)
   const evCashoutTypeRef = useRef<EvCashoutTypeRef>(null)
+
+  const aicPowerUpParticlesRef = useRef<AicPowerUpRef>(null)
 
   const params = point.params
   const seatShiftTimeline = point.seatShiftTimeline
@@ -95,6 +102,32 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         translateY: coords.translateY + 15 * Device.tableScale
       }
   })
+
+  const handleAICPowerUpParticles = useRef((aicData: IAICMemberData): void => {
+    const { showPowerUpAnimation, powerUpAnimationEnded, isTourney, isPowerActive, isOpponent } = aicData
+    const showPowerActiveParticles = parseBool(
+      showPowerUpAnimation &&
+      !isTourney &&
+      (
+        (isOpponent && isPowerActive)
+        || !isOpponent
+      )
+    )
+    const isPowerUpEnded = parseBool(powerUpAnimationEnded && isPowerActive)
+    aicPowerUpParticlesRef.current?.setAicInfo(showPowerActiveParticles, isPowerUpEnded)
+    if (isOpponent) {
+      setTimeout(() => {
+        aicPowerUpParticlesRef.current?.setAicInfo(false, false)
+      }, OPPONENT_POWER_UP_RESET_DELAY)
+    }
+  }).current
+
+  const setAICData =  useRef((aicData?: IAICMemberData | undefined | null): void => {
+    playerSeatRef.current?.setIsAICMember(aicData)
+    if (aicData) {
+      handleAICPowerUpParticles(aicData)
+    }
+  }).current
 
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
@@ -167,7 +200,9 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     setEvCashoutType: (type: EvCashout): void => {
       evCashoutTypeRef.current?.showEvCashoutType(type)
-    }
+    },
+
+    setAICData
 
   }))
 
@@ -179,6 +214,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   return (
     <>
       <AnimatedPress testID={`game-table-block-player-${seatIndex}`} style={[styles.Container, containerStyle]} onPress={onPressHandler} onLongPress={store.PokerTables.formatBalance} hitSlop={styles.HitSlop} >
+        <AicPowerUp ref={aicPowerUpParticlesRef} />
         <SeatButton ref={seatRef} />
         <WinType ref={winTypeRef} />
         <Seat ref={playerSeatRef} />

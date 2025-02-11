@@ -37,6 +37,7 @@ export const CashierMain: React.FC = observer(() => {
   const { isAmountTransferred } = store.WithDrawStore
   const { cashierBanners } = store.AppConfigStore
   const { totalBalance, commission, winAmount } = store.CashierStore
+  const aicMember = store.AICStore.aicMemberData?.aicMember
 
   const showFtdTile = !ftdBonus.ftdStatus && store.AppStaticConfigStore.cashierConfig.showFTDBanner
 
@@ -63,6 +64,7 @@ export const CashierMain: React.FC = observer(() => {
     if (store.AppStaticConfigStore.cashierConfig.showFTDBanner) {
       store.UserStore.getProfileDetails('Cashier', ['ftd_details'])
     }
+    store.UserStore.getActivePromotions('Wallet', { aic_member_data: true })
     store.CashierStore.getPendingBonus(false)
     setLoading(false)
     setWithdrawable(store.CashierStore.winAmount)
@@ -190,9 +192,10 @@ export const CashierMain: React.FC = observer(() => {
   )
 
   const snapPoints = useMemo(() => {
-    const height = commission >= 1 ? 380 : 240
+    let height = commission >= 1 ? 380 : 240
+    if (aicMember) height += 52
     return [Device.screenHeight - (height + HEADER_HEIGHT), Device.screenHeight - HEADER_HEIGHT]
-  }, [commission])
+  }, [commission, aicMember])
   const renderItem = useCallback(
     ({ item }) => {
       switch (item) {

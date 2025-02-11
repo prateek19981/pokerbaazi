@@ -254,6 +254,120 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey4D5,
     fontSize: 12,
     fontFamily: fonts.medium
-  } as TextStyle
+  } as TextStyle,
 
+  buyinRightContainer: {
+    flexDirection: 'row',
+    gap: 4,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  originalAmount: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.blackdull2,
+    marginLeft: 4,
+    textDecorationLine: 'line-through'
+  } as TextStyle,
+
+  MemberIcon: {
+    width: 24,
+    height: 24,
+    alignSelf: 'center'
+  } as ImageStyle,
+
+  BuyInPriceContainer: {
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: 23,
+    position: 'relative',
+    borderRadius: 4,
+    borderWidth: 0.2,
+    borderColor: colors.palette.blackdull,
+    paddingHorizontal: 10,
+    marginBottom: 5
+  } as ImageStyle,
+
+  DiscountChipImage: {
+    position: 'absolute',
+    bottom: 0,
+    right: 0,
+    width: 90,
+    height: '100%'
+  } as ImageStyle,
+
+  MessageContainer: {
+    backgroundColor: colors.palette.redFFF,
+    padding: 8,
+    borderWidth: 0.4,
+    borderColor: colors.palette.black10,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1
+  } as ViewStyle,
+
+  MessageInnerContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5
+  } as ViewStyle,
+
+  MessageText: {
+    color: colors.palette.orangeB01,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    textAlign: 'center'
+  } as TextStyle,
+
+  MessageSeparator: {
+    height: 0.4,
+    backgroundColor: colors.palette.black10,
+    width: '100%',
+    marginVertical: 10
+  } as ViewStyle,
+
+  MessagePriceContainer: {
+    width: '100%',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 5
+  } as ViewStyle,
+
+  MessagePriceLabel: {
+    color: colors.palette.grey373,
+    fontSize: 12,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  DiscountPriceContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5
+  } as ViewStyle,
+
+  UpdateMessageContainer: {
+    backgroundColor: colors.palette.successLight,
+    paddingTop: 18,
+    paddingBottom: 10,
+    borderWidth: 0.4,
+    borderColor: colors.palette.black10,
+    borderBottomRightRadius: 12,
+    borderBottomLeftRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: -10,
+    marginBottom: 10
+  } as ViewStyle,
+
+  UpdateMessageText: {
+    color: colors.palette.green04,
+    fontSize: 12,
+    fontFamily: fonts.semibold,
+    textAlign: 'center'
+  }
 })

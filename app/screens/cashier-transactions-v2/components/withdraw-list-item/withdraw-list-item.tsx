@@ -1,5 +1,5 @@
 import { CashierTransactionListItem, CustomImageBackground, CustomText, CustomView } from '@components'
-import { TransactionStatus, TransactionSubType, TransactionType, WITHDRAW_MESSAGES, WithdrawalType, getTransactionDetailIconType, getTransactionStatusConfig, isTatBreached, isTdsDeducted, isTransactionFailed, isTransactionInProgress, shouldFetchTransactionStatus, isInstantWithdrawDelayed } from '@constants'
+import { TransactionStatus, TransactionSubType, TransactionType, WITHDRAW_MESSAGES, WithdrawalType, getTransactionDetailIconType, getTransactionStatusConfig, isTatBreached, isTdsDeducted, isTransactionFailed, isTransactionInProgress, shouldFetchTransactionStatus, isInstantWithdrawDelayed, FEE_SAVED_REASON } from '@constants'
 import { useTheme } from '@theme'
 import React, { useCallback, useEffect, useState } from 'react'
 import { makeStyles } from './withdraw-list-item.styles'
@@ -25,8 +25,8 @@ interface WithdrawTransactionListItemProps {
 }
 
 const Mode = {
-  instant: "instant",
-  normal: "normal"
+  instant: 'instant',
+  normal: 'normal'
 }
 
 const InstantWithdrawTagAnimation = React.memo(({ showLineThrough }: { showLineThrough: boolean}) => {
@@ -34,18 +34,14 @@ const InstantWithdrawTagAnimation = React.memo(({ showLineThrough }: { showLineT
   const styles = makeStyles(colors)
   const translateX = useSharedValue(showLineThrough ? 0 : 150, true)
 
-  const animatedStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ translateX: translateX.value }]
-    }
-  })
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ translateX: translateX.value }]
+  }))
 
-  const textAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ translateX: translateX.value }],
-      opacity: translateX.value < 10 ? 1 : 0
-    }
-  })
+  const textAnimatedStyle = useAnimatedStyle(() => ({
+    transform: [{ translateX: translateX.value }],
+    opacity: translateX.value < 10 ? 1 : 0
+  }))
 
   const animateAgain = useCallback(() => {
     'worklet'
@@ -87,6 +83,7 @@ export const WithdrawListItem = React.memo((props: WithdrawTransactionListItemPr
   const isSubTypeWithdrawFeeRefund = transaction.subTypeKey === TransactionSubType.WITHDRAW_FEE_REFUND
   const isSubTypeWithdraw = transaction.subTypeKey === TransactionSubType.WITHDRAW
   const isInstantWithdraw = transaction.withdrawType === Mode.instant
+  const isAicWithdraw = transaction.feeSavedReason === FEE_SAVED_REASON.AIC
 
   const [isStandardTimer, setIsStandardTimer] = useState(false)
   const [showTimer, setShowTimer] = useState(shouldFetchTransactionStatus(transaction))
@@ -109,28 +106,30 @@ export const WithdrawListItem = React.memo((props: WithdrawTransactionListItemPr
 
   return (
     <>
-      {isWithdrawReverted ? (
-        <WithdrawRevertedAnimation
-          showWithdrawRevertedAnimation={showWithdrawRevertedAnimation}
-          cashierTransactionListItemData={cashierTransactionListItemData}
-          transaction={transaction}
-          transactionType={transactionType}
-          feeType={getFeeType}
-          status={status}
-          setShowWithdrawRevertedAnimationId={setShowWithdrawRevertedAnimationId}
-        />
-      ) : (
-        <CashierTransactionListItem
-          title={cashierTransactionListItemData.title}
-          transactionTime={cashierTransactionListItemData.time}
-          amountText={cashierTransactionListItemData.amountText}
-          amountSubText={cashierTransactionListItemData.amountSubText}
-          amountType={cashierTransactionListItemData.amountType}
-          isReward={cashierTransactionListItemData.isReward}
-          CustomIcon={TransactionIconConfig[transaction.subTypeKey]?.[getTransactionDetailIconType(status)]}
-          containerStyle={isWithdrawReverted && styles.WithdrawRevertedGap}
-        />
-      )}
+      {isWithdrawReverted
+        ? (
+          <WithdrawRevertedAnimation
+            showWithdrawRevertedAnimation={showWithdrawRevertedAnimation}
+            cashierTransactionListItemData={cashierTransactionListItemData}
+            transaction={transaction}
+            transactionType={transactionType}
+            feeType={getFeeType}
+            status={status}
+            setShowWithdrawRevertedAnimationId={setShowWithdrawRevertedAnimationId}
+          />
+        )
+        : (
+          <CashierTransactionListItem
+            title={cashierTransactionListItemData.title}
+            transactionTime={cashierTransactionListItemData.time}
+            amountText={cashierTransactionListItemData.amountText}
+            amountSubText={cashierTransactionListItemData.amountSubText}
+            amountType={cashierTransactionListItemData.amountType}
+            isReward={cashierTransactionListItemData.isReward}
+            CustomIcon={TransactionIconConfig[transaction.subTypeKey]?.[getTransactionDetailIconType(status)]}
+            containerStyle={isWithdrawReverted && styles.WithdrawRevertedGap}
+          />
+        )}
       {isSubTypeWithdraw && statusConfig.showBreakup && (
         <WithdrawListItemFooter
           transaction={transaction}
@@ -142,6 +141,7 @@ export const WithdrawListItem = React.memo((props: WithdrawTransactionListItemPr
           setIsStandardTimer={setIsStandardTimer}
           refreshTransactionListWithoutLoading={refreshTransactionListWithoutLoading}
           withdrawMessages={withdrawMessages}
+          isAicWithdraw={isAicWithdraw}
         />
       )}
 
@@ -152,7 +152,7 @@ export const WithdrawListItem = React.memo((props: WithdrawTransactionListItemPr
               ? withdrawMessages.instant.fraudProcessing
               : transaction.feeDeducted > 0
                 ? transaction.isRefunded
-                  ? isTatBreached(transaction.date) ? withdrawMessages.instant.tatBreached + " Tap to know more." : instantWithdrawMessages.feeRefunded + " Tap to know more."
+                  ? isTatBreached(transaction.date) ? withdrawMessages.instant.tatBreached + ' Tap to know more.' : instantWithdrawMessages.feeRefunded + ' Tap to know more.'
                   : instantWithdrawMessages.fee
                 : isInstantWithdrawDelayed(transaction.feeRefundTime) ? withdrawMessages.instant.noFeeAfter10min : instantWithdrawMessages.noFee}
           </CustomText>
@@ -168,10 +168,10 @@ export const WithdrawListItem = React.memo((props: WithdrawTransactionListItemPr
         </CustomView>
       )
       }
-       { isSubTypeWithdraw && transaction.withdrawType === WithdrawalType.NORMAL && (status === TransactionStatus.IN_PROCESS || status === TransactionStatus.IN_PROCESS1) && (
+      { isSubTypeWithdraw && transaction.withdrawType === WithdrawalType.NORMAL && (status === TransactionStatus.IN_PROCESS || status === TransactionStatus.IN_PROCESS1) && (
         <CustomView style={styles.InstantWithdrawMessageContainer}>
           <CustomText style={styles.WithdrawRefundText}>
-            { isTatBreached(transaction?.updatedTime) ? withdrawMessages.standard.initiatedTatBreached + " Tap to know more." : withdrawMessages.standard.initiated + " Tap to know more."}
+            { isTatBreached(transaction?.updatedTime) ? withdrawMessages.standard.initiatedTatBreached + ' Tap to know more.' : withdrawMessages.standard.initiated + ' Tap to know more.'}
           </CustomText>
 
           {showTimer && (
@@ -183,12 +183,12 @@ export const WithdrawListItem = React.memo((props: WithdrawTransactionListItemPr
             />
           )}
         </CustomView>
-       )
+      )
       }
 
       {isSubTypeWithdraw && isTransactionFailed(status) && <CustomView style={styles.FailedTextContainer}>
         <CustomText style={styles.FailedText}>
-          { transaction.withdrawType === WithdrawalType.INSTANT ? withdrawMessages.instant.failed : transaction?.previousStatus === "in-process" ? withdrawMessages.standard.reversedFromBank + " Tap to know more." : withdrawMessages.standard.rejected + " Tap to know more." }
+          { transaction.withdrawType === WithdrawalType.INSTANT ? withdrawMessages.instant.failed : transaction?.previousStatus === 'in-process' ? withdrawMessages.standard.reversedFromBank + ' Tap to know more.' : withdrawMessages.standard.rejected + ' Tap to know more.' }
         </CustomText>
       </CustomView>}
 

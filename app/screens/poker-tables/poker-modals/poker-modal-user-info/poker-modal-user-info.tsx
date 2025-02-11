@@ -1,8 +1,8 @@
 import { CareerStatsInterface, PlayerTrophyListData } from '@baazi-games/js-api-services'
 import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
-import { CustomView, ModalType, onPressSkillScoreInfo, SwipeModal } from '@components'
+import { ModalType, onPressSkillScoreInfo, SwipeModal } from '@components'
 import { GameVariants, TABLE_PLAYER_STATS_TAB_ITEMS } from '@constants'
-import { DefaultCareerData, PokerTableType, useStores } from '@models'
+import { DefaultCareerData, IAICMemberData, IAICMultipleMemberData, PokerTableType, useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { ShotsGameStatsInterface, ShotsOFPGameStatsInterface, UserCareerStatsData } from '@services'
 import { convertNumberToCommasKLC, getGameListType, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
@@ -33,7 +33,7 @@ import {
 import { styles } from './poker-modal-user-info.styles'
 import { IGetPlayerNotes, IPlayerNote, PokerModalUserInfoUtils } from './poker-modal-user-info.utils'
 import { PlayerTrophiesProps } from './components/player-trophies/player-trophies'
-import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components.tsx'
+import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
 let UserInfo: FC<UserInfoProps> | null = null
 let PlayerStats: FC<PlayerStatsProps> | null = null
@@ -73,6 +73,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
   const [statsData, setStatsData] = useState<ShotsGameStatsInterface>(InitialStatsData)
   const [ofpStatsData, setOFPStatsData] = useState<ShotsOFPGameStatsInterface>(InitialOFPStatsData)
   const [badBeatSummaryData, setBadBeatSummaryData] = useState<BadBeatSummaryData>(InitialBadBeatSummaryData)
+  const [aicData, setAicData] = useState<IAICMemberData | null>(null)
   const [editMode, setEditMode] = useState<number>(0)
   const [isAnimShown, setIsAnimShown] = useState<boolean>(false)
   const [activeTab, setActiveTab] = useState<TABLE_PLAYER_STATS_TAB_ITEMS>()
@@ -167,6 +168,16 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
     }
   }).current
 
+  const getAICData = useRef(async () => {
+    const userId = playerInfoModalDataRef.current?.userId
+    if (userId) {
+      const allInClubData: IAICMultipleMemberData | undefined = await store.AICStore.fetchUserAICData([userId])
+      if (allInClubData && allInClubData[userId]) {
+        setAicData(allInClubData[userId])
+      }
+    }
+  }).current
+
   const onModalHide = useRef(() => {
     setPlayerInfoModalData(InitialPlayerInfoData)
     setNoteData(InitialNoteData)
@@ -176,6 +187,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
     setOFPStatsData(InitialOFPStatsData)
     setEditMode(0)
     setIsAnimShown(false)
+    setAicData(null)
     noteDataRef.current = null
     currentTable.current = null
     playerInfoModalDataRef.current = null
@@ -223,7 +235,10 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
       isZoom: isZoomGame,
       runMeterValue: -1,
       lbRank,
-      skillScore: -1
+      skillScore: -1,
+      skillScoreRankDiff: 0,
+      skillScoreScoreDiff: 0,
+      skillScoreRank: 0
     }
     setPlayerInfoModalData(data)
     playerInfoModalDataRef.current = data
@@ -233,6 +248,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
     getCareerStats()
     getPlayerTrophyList()
     getGameBBCData()
+    getAICData()
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
@@ -379,6 +395,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
     if (UserInfo) {
       return (
         <UserInfo
+          aicData={aicData}
           onEditAvatar={onEditAvatar}
           onSkillScorePress={onSkillScorePress}
           onRunMeterPress={onRunMeterPress}
@@ -387,7 +404,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
       )
     }
     return null
-  }, [playerInfoModalData])
+  }, [playerInfoModalData, aicData])
 
   const PlayerStatsComponent = useMemo(() => {
     if (isOFC && !ofcStatsEnabled) return null
@@ -480,6 +497,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
         return <Emojis onEmojiPress={onEmojiPress} />
       }
     }
+    return null
   }, [isOpponent])
 
   const PlayerNotesEditComponent = useMemo(() => {
@@ -547,12 +565,9 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
         onModalHide={onModalHide}
         modalStyle={[styles.ModalStyle]}
       >
+        {UserInfoComponent}
         <View style={[styles.Container, editMode ? styles.ContainerHidden : {}]}>
-          <CustomView style={styles.InfoAndStatsWrapper}>
-            {UserInfoComponent}
-            {PlayerStatsComponent}
-          </CustomView>
-
+          {PlayerStatsComponent}
           <View style={styles.SubContainer}>
             {shouldShowPlayerTrophies
               ? (

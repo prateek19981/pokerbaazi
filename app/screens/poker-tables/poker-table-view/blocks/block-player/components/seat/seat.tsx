@@ -1,5 +1,7 @@
+import { parseBool } from '@baazi-games/js-common-utils'
+import { IAICMemberData } from '@models'
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
-import { View } from 'react-native'
+import { StyleProp, View, ViewStyle } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
 
 import { TOGGLE } from '@utils'
@@ -9,8 +11,6 @@ import { SeatAvatarAndroid, SeatAvatarIOS, SeatAvatarRef } from '../seat-avatar'
 import { SeatBadge, SeatBadgeRef } from '../seat-badge/seat-badge'
 
 import { styles } from './seat.styles'
-import { CustomImage } from '@components'
-import { getImage } from '@assets'
 import { SeatCrown } from '../seat-crown/seat-crown'
 
 export interface SeatRef {
@@ -28,12 +28,12 @@ export interface SeatRef {
   showCrown: (animate: boolean) => void
   hideCrown: () => void
   isCrownVisible: () => boolean
+  setIsAICMember: (aicData?: IAICMemberData | undefined | null) => void
 }
 
 export interface SeatProps {
-  ref: Ref<SeatRef>
   testID?: string
-  containerStyle?: any
+  containerStyle?: StyleProp<ViewStyle>
 }
 
 const SHOW_NATIVE_PROPS = { display: 'flex', style: { position: 'absolute', opacity: 1 } }
@@ -51,14 +51,13 @@ const SeatComponent = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
 
   const seatContainerRef = useRef<View>(null)
   const visibilityValueRef = useRef<boolean | undefined>(false)
-  const [showTooltipMsg, setShowTooltipMsg] = useState(false)
 
   const [crownData, setCrownData] = useState(CrownInitialData)
 
-  const showTooltip = (value: boolean): void => {
-    value = Boolean(value)
-    setShowTooltipMsg(value)
-  }
+  const setIsAICMember = useRef((aicData?: IAICMemberData | undefined | null) => {
+    seatBadgeRef.current?.setIsAICMember(aicData)
+    seatAvatarRef.current?.updateShouldShowPowerRing(parseBool(aicData?.isPowerActive) && !parseBool(aicData?.isOpponent))
+  }).current
 
   useImperativeHandle(ref, () => ({
     getUsername: (): string | undefined => seatBadgeRef.current?.getUsername(),
@@ -74,7 +73,7 @@ const SeatComponent = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
     flip: (): void => seatAvatarRef.current?.flip(),
 
     setAvatar: (avatarId: number, activeAvatar?: ACTIVE_AVATAR, avatarExternalImage?: string): void => {
-      seatAvatarRef.current?.setAvatar(avatarId, activeAvatar, avatarExternalImage)
+      seatAvatarRef.current?.setAvatar(avatarId, activeAvatar as ACTIVE_AVATAR, avatarExternalImage)
     },
 
     setLbRank: (lbRank: number): void => seatAvatarRef.current?.setLbRank(lbRank),
@@ -89,16 +88,20 @@ const SeatComponent = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
     },
 
     isCrownVisible: (): boolean => crownData.visible,
+
     showCrown: (animate: boolean): void => {
       if (!crownData.visible) {
         setCrownData({ visible: true, animate, isShowAnimation: true })
       }
     },
+
     hideCrown: (): void => {
       if (crownData.visible) {
         setCrownData({ visible: true, animate: true, isShowAnimation: false })
       }
-    }
+    },
+
+    setIsAICMember
 
   }))
 

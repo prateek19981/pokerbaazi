@@ -57,7 +57,8 @@ import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shar
 import { config } from '@config'
 import { useStores } from '@models'
 import { View } from 'react-native'
-import { BlockPersonalizedTargets, BlockPersonalizedTargetsRef } from '../../poker-table-view/blocks'
+import { BlockAllInClub, BlockPersonalizedTargets, BlockPersonalizedTargetsRef } from '../../poker-table-view/blocks'
+import { BlockAllInClubRef } from '../../poker-table-view/blocks/block-all-in-club/block-all-in-club.props'
 
 const FADE_DURATION = 500
 
@@ -95,6 +96,7 @@ export interface GameBlocks {
   cardSelectButtons: RefObject<GameCardSelectButtonsRef>
   popupMessage: RefObject<GamePopupMessageRef>
   personalizedTargets: RefObject<BlockPersonalizedTargetsRef>
+  allInClub: RefObject<BlockAllInClubRef>
 }
 
 export interface UseGameBlocks extends GameBlocks {
@@ -137,7 +139,8 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
     cardTrackerClient: useRef<IGameCardTrackerClientRef>(null),
     personalizedTargets: useRef<BlockPersonalizedTargetsRef>(null),
     cardSelectButtons: useRef(null),
-    popupMessage: useRef(null)
+    popupMessage: useRef(null),
+    allInClub: useRef(null)
   }
 
   const onBlocksLayout = useCallback(() => {
@@ -373,6 +376,7 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
         <GameEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized}/>
         {!enableCardTrackerClient && enableCardTracker ? <GameCardTracker ref={blocks.cardTracker} table={table}/> : null}
         {enableCardTrackerClient ? <GameCardTrackerClient ref={blocks.cardTrackerClient} /> : null}
+        <BlockAllInClub ref={blocks.allInClub} table={table} />
       </Animated.View>
     )
   }, [points])

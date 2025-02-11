@@ -1,10 +1,12 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
+import { parseBool } from '@baazi-games/js-common-utils'
+import { IAICMemberData } from '@models'
+import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 
 import { CustomFastText, CustomImage } from '@components'
 import { images } from '@utils'
-import { styles } from './seat-badge.styles'
-import { colors } from '@theme'
+import { AIC_BG_COLOR, AIC_BORDER_COLOR, DEFAULT_BG_COLOR, DEFAULT_BORDER_COLOR, styles } from './seat-badge.styles'
 import { View } from 'react-native'
+import { AicPowerUpBadge, AicPowerUpBadgeRef } from '../aic-power-up-badge'
 
 const SeatDividerImage = images.image_divider
 
@@ -14,29 +16,43 @@ export interface SeatBadgeRef {
   getBalance: () => string
   setBalance: (value: string) => void
   updateBorder: (color?: string | null) => void
+  setIsAICMember: (aicData?: IAICMemberData | undefined | null) => void
 }
 
-export interface SeatBadgeProps {
-  ref: Ref<SeatBadgeRef>
+const getBorderColor = (isUserAICMember: boolean, currentBorderColor: string): string => {
+  if (isUserAICMember && currentBorderColor === DEFAULT_BORDER_COLOR) {
+    return AIC_BORDER_COLOR
+  }
+  return currentBorderColor
 }
 
-const SeatBadgeComponent = forwardRef((props: SeatBadgeProps, ref: Ref<SeatBadgeRef>) => {
+const getBackgroundColor = (isUserAICMember: boolean): string => isUserAICMember ? AIC_BG_COLOR : DEFAULT_BG_COLOR
 
-  const [borderColor, setBorderColor] = useState(colors.palette.grey70)
+const SeatBadgeComponent = forwardRef((_, ref: Ref<SeatBadgeRef>) => {
+
+  const aicPowerUpBadgeRef = useRef<AicPowerUpBadgeRef>(null)
+
+  const [borderColor, setBorderColor] = useState(DEFAULT_BORDER_COLOR)
   const [badgeUsername, setBadgeUsername] = useState('')
   const [badgeBalance, setBadgeBalance] = useState({
     balance: '',
     isBB: false
   })
+  const [isUserAICMember, setIsUserAICMember] = useState<boolean>(false)
 
   const badgeDataRef = useRef({
     badgeUsername: '',
-    borderColor: colors.palette.grey70,
+    borderColor: DEFAULT_BORDER_COLOR,
     badgeBalance: {
       balance: '',
       isBB: false
-    }
+    },
+    isUserAICMember: false
   }).current
+
+  const finalBorderColor: string = useMemo(() => getBorderColor(isUserAICMember, borderColor), [borderColor, isUserAICMember])
+
+  const finalBackgroundColor: string = useMemo(() => getBackgroundColor(isUserAICMember), [isUserAICMember])
 
   const setUsername = useRef((value) => {
     value = value || ''
@@ -70,7 +86,7 @@ const SeatBadgeComponent = forwardRef((props: SeatBadgeProps, ref: Ref<SeatBadge
   }).current
 
   const updateBorder = useRef((color) => {
-    const newColor = color || colors.palette.grey70
+    const newColor = color || DEFAULT_BORDER_COLOR
 
     if (badgeDataRef.borderColor !== newColor) {
       badgeDataRef.borderColor = newColor
@@ -78,29 +94,38 @@ const SeatBadgeComponent = forwardRef((props: SeatBadgeProps, ref: Ref<SeatBadge
     }
   }).current
 
-  const getUsername = useRef(() => {
-    return badgeDataRef.badgeUsername
-  }).current
+  const setIsAICMember =  useCallback((aicData?: IAICMemberData | undefined | null): void => {
+    const value = parseBool(aicData?.aicActiveMember)
+    badgeDataRef.isUserAICMember = value
+    setIsUserAICMember(value)
+    if (aicData) {
+      const dataBorderColor = getBorderColor(value, borderColor)
+      const dataBGColor = getBackgroundColor(value)
+      aicPowerUpBadgeRef.current?.setAicMemberData({ ...aicData, borderColor: dataBorderColor, backgroundColor: dataBGColor })
+    }
+  }, [borderColor])
 
-  const getBalance = useRef(() => {
-    return badgeDataRef.badgeBalance.balance
-  }).current
+  const getUsername = useRef(() => badgeDataRef.badgeUsername).current
+
+  const getBalance = useRef(() => badgeDataRef.badgeBalance.balance).current
 
   useImperativeHandle(ref, () => ({
     getUsername,
     getBalance,
     setUsername,
     setBalance,
-    updateBorder
+    updateBorder,
+    setIsAICMember
   }))
 
   return (
-    <View style={[styles.Badge, { borderColor }]} pointerEvents={'none'}>
+    <View style={[styles.Badge, { borderColor: finalBorderColor, backgroundColor: finalBackgroundColor }]} pointerEvents={'none'}>
       <CustomFastText style={[styles.CommonBadgeText, styles.Username]} numberOfLines={1}>{badgeUsername}</CustomFastText>
       <CustomImage source={SeatDividerImage} style={styles.Divider} />
       <CustomFastText style={[styles.CommonBadgeText, styles.Balance]} numberOfLines={1}>
         {badgeBalance.balance}{badgeBalance.isBB ? <CustomFastText style={[styles.CommonBadgeText, styles.Balance, styles.AmountBB]}>BB</CustomFastText> : null}
       </CustomFastText>
+      <AicPowerUpBadge ref={aicPowerUpBadgeRef} />
     </View>
   )
 })

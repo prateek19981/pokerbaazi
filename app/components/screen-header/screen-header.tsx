@@ -116,10 +116,11 @@ const UserAvatarComponent = observer((props: any) => {
   const store = useStores()
   const { userNickname, totalPlayers } = store.AuthStore
   const { reKycStatus } = store.UserStore
+  const { aicMemberData } = store.AICStore
   const showDot = (store.UserStore.isUserAvatarDotVisible || reKycStatus )
   return (
     <CustomTouchableOpacity testID='left-drawer-avatar' style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>
-      <IconAvatar icon={avatarImage} style={styles.IconAvatar} activeAvatar = {activeAvatar} avatarExternalImage={avatarExternalImage} />
+      <IconAvatar icon={avatarImage} style={[styles.IconAvatar, aicMemberData?.aicActiveMember && styles.IconAvatarAic]} activeAvatar = {activeAvatar} avatarExternalImage={avatarExternalImage} showAic={aicMemberData?.aicActiveMember}/>
       {(isUsernameChangeAllowed || showDot) && <View style={styles.UpdateUsernameNudge} />}
       {showUsername &&
         <View style={styles.UserNameContainer}>

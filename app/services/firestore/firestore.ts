@@ -14,6 +14,7 @@ export type FirestoreUserDataType = {
   rIMultipleTimesInfoPopupCount?: number
   evCashoutInfoPopupCount?: number
   bombPotDoubleBoardInfoPopUpCount?: number
+  aicInfoPopUpCount?: number
   ofcRewardViewCount?: number
   ofcTipEnterFantasyCount?: number
   ofcTipReFantasyCount?: number

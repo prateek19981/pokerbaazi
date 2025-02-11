@@ -127,9 +127,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 16,
     width: '100%',
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'center',
     borderBottomLeftRadius: BORDER_RADIUS,
     borderBottomRightRadius: BORDER_RADIUS,
     backgroundColor: colors.palette.blueEDF
@@ -164,8 +161,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   InfoIcon: {
-    width: 10,
-    height: 10,
     marginTop: 4,
     marginLeft: 4
   } as ImageStyle,
@@ -188,10 +183,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ValueContainer: {
-    flex: 1,
+    flexDirection: 'row',
     height: '100%',
     justifyContent: 'center',
-    alignItems: 'flex-end'
+    alignItems: 'center'
   } as ViewStyle,
 
   Label: {
@@ -217,5 +212,67 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.grey909,
     fontFamily: fonts.medium,
     fontSize: 12
-  } as TextStyle
+  } as TextStyle,
+
+  StrikeThrough: {
+    textDecorationLine: 'line-through',
+    color: colors.palette.grey909,
+    fontSize: 12,
+    paddingLeft: 4,
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  AICBuyinConatainer: {
+    paddingRight: 12,
+    gap: 5,
+    backgroundColor: colors.palette.yellowrgba,
+    borderRadius: 4,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 4,
+  } as ViewStyle,
+  MemberIcon: {
+    width: 24,
+    height: 24,
+  } as ImageStyle,
+
+  AicBuyinText: {
+    color: colors.palette.gre7A7,
+    marginBottom: 4
+  } as TextStyle,
+
+  AlertContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 4,
+    height: 26,
+    gap: 4,
+    marginTop: 20
+  },
+  SuccessAlert: {
+    backgroundColor: colors.palette.successLight
+  } as ViewStyle,
+
+  ErrorAlert: {
+    backgroundColor: colors.palette.errorLight
+  } as ViewStyle,
+
+  AlertText: {
+    fontSize: 12,
+    color: colors.palette.blackdull2
+  } as TextStyle,
+
+  ToolTipTextValueStrike: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey909,
+    textDecorationLine: 'line-through',
+    marginLeft: 5
+  } as TextStyle,
+
+  DiscountChipContainer: {
+    marginTop: 15
+  } as ViewStyle
 })

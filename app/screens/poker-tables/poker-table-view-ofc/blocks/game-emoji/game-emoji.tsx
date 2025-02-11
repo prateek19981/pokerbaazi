@@ -150,7 +150,7 @@ export const GameEmoji: React.FunctionComponent<GameEmojiProps> = forwardRef((pr
 
   const showEmoji = useRef((emojiId: number, selfEmoji = false) => {
     const emojiConfig = store.AppStaticConfigStore.emojiConfig
-    if (!emojiConfig.sections[0]?.emojis?.includes(emojiId)) return null
+    if (!emojiConfig.sections[0]?.emojis?.includes(emojiId) && !emojiConfig.aicPremium?.includes(emojiId)) return null
 
     reset()
     large.value = selfEmoji ? EMOJI_SCALE.SELF_EMOJI : EMOJI_SCALE.OPPONENT_EMOJI

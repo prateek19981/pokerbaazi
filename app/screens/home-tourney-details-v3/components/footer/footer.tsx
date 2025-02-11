@@ -1,7 +1,7 @@
 import { Lotties } from '@assets'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
-import { CustomFastText, CustomLinearGradient, CustomLottieView, CustomTouchableOpacity, Icon } from '@components'
+import { CustomFastText, CustomLinearGradient, CustomLottieView, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { TourneyDetailsPresets, TTourneyDetailsPreset } from '@constants'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -72,13 +72,13 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
               onPress={onButtonPress}
               disabled={buttonDisabled || isUserError}
             >
-              <CustomFastText style={styles.ButtonTriggerTableText}>
+              <CustomText style={styles.ButtonTriggerTableText}>
                 {buttonLabel}
                 {canUserRegister && !isTicketOnly
                   ? (
-                    <CustomFastText style={[styles.ButtonTriggerBuyin, shouldShowTicketAvailability && styles.ButtonTriggerBuyinStrike]}>
+                    <CustomText style={[styles.ButtonTriggerBuyin, shouldShowTicketAvailability && styles.ButtonTriggerBuyinStrike]}>
                       ₹{totalBuyIn}
-                    </CustomFastText>
+                    </CustomText>
                   )
                   : null}
                 {shouldShowTicketAvailability && canUserRegister && !isTicketOnly
@@ -86,7 +86,7 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
                     <CustomFastText style={[styles.ButtonTriggerBuyin, styles.ButtonTriggerBuyinFreeTicket]}> Free</CustomFastText>
                   )
                   : null}
-              </CustomFastText>
+              </CustomText>
               {!buttonDisabled ? <Icon name={'ios-arrow-forward'} style={styles.ArrowIcon} size={16} color={colors.palette.white} /> : null}
             </CustomTouchableOpacity>
           )

@@ -60,11 +60,14 @@ export const makeStyles = (colors: any) =>
     },
     WithdrawFeeContainer: {
       paddingVertical: 8,
-      marginHorizontal: 16,
-      borderBottomWidth: 1,
-      borderBottomColor: colors.palette.black05,
       flexDirection: 'row',
       alignItems: 'flex-start'
+    },
+    WithdrawFeeContainerWrapper: {
+      borderBottomWidth: 1,
+      borderBottomColor: colors.palette.black05,
+      alignItems: 'flex-start',
+      marginHorizontal: 16
     },
     WithdrawBreakupDetailsContainer: {
       borderBottomWidth: 1,
@@ -175,5 +178,8 @@ export const makeStyles = (colors: any) =>
       paddingVertical: 8,
       paddingHorizontal: 16,
       color: colors.palette.blue04
+    },
+    AicSavingStrip: {
+      width: '100%'
     }
   })

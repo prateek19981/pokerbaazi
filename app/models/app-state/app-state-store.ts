@@ -141,7 +141,7 @@ type AppStateVolatileType = {
   npcSeatedUsers: FirestoreNPCSeatedUsers | null
   fsUserData: FirestoreUserDataType | null
   rgConfig: RGConfigType
-
+  isHomeAudioPlayed: boolean
 }
 
 type AppStateViewsType = {
@@ -155,6 +155,8 @@ type AppStateViewsType = {
   showRIMultipleTimesInfoPopup: boolean
   showEvCashoutInfoPopup: boolean
   bombPotDoubleBoardInfoPopUpCount: number
+  showAicInfoPopUp: boolean
+  aicInfoPopUpCount: number
   showChipsOffloadInfoTooltip: boolean
   isLastNotificationShownToday: boolean
   showOFCTipEnterFantasy: boolean
@@ -234,6 +236,7 @@ type AppStateActionsType = ModelActions & {
   setRIMultipleTimesInfoPopupCount: (value: number) => void
   updateEVCashoutInfoPopupCount: () => void
   setEVCashoutInfoPopupCount: (value: number) => void
+  setAicInfoPopUpCount: (value: number) => void
   updateChipsOffloadInfoPopUpCount: () => void
   setChipsOffloadInfoPopUpCount: (value: number) => void
   updateOFCTipEnterFantasyCount: () => void
@@ -541,16 +544,24 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.setBombPotDoubleBoardInfoPopUpCount(self.bombPotDoubleBoardInfoPopUpCount + 1)
   },
 
+  setAicInfoPopUpCount: (value: number): void => {
+    try {
+      self.updateUserFireStoreData({ aicInfoPopUpCount: value })
+    } catch (error) {
+      Logger.error(`AppStateStore::setAicInfoPopUpCount - error: ${error}`, error)
+    }
+  },
+
+  updateChipsOffloadInfoPopUpCount: (): void => {
+    self.setChipsOffloadInfoPopUpCount(self.chipsOffloadInfoPopUpCount + 1)
+  },
+
   setChipsOffloadInfoPopUpCount: (value: number): void => {
     try {
       self.updateUserFireStoreData({ chipsOffloadInfoPopUpCount: value })
     } catch (error) {
       Logger.error(`AppStateStore::setChipsOffloadInfoPopUpCount - error: ${error}`, error)
     }
-  },
-
-  updateChipsOffloadInfoPopUpCount: (): void => {
-    self.setChipsOffloadInfoPopUpCount(self.chipsOffloadInfoPopUpCount + 1)
   },
 
   setInteractiveRitInfoPopupCount: (value: number): void => {
@@ -973,6 +984,10 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     }
   },
 
+  setIsHomeAudioPlayed: (value: boolean): void => {
+    self.isHomeAudioPlayed = value
+  },
+
   clearAppStateData: (): void => {
     self.appSessionCount = 0
     self.lastSessionTimeStamp = 0
@@ -1052,6 +1067,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return self.bombPotDoubleBoardInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.bombPotConfig?.maxInfoPopUpCount ?? 3)
   },
 
+  get showAicInfoPopUp(): boolean {
+    return self.rootStore?.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable && self.aicInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.aicConfig?.aicInfoPopUpMaxCount ?? 1)
+  },
+
   get showChipsOffloadInfoPopUp(): boolean {
     return self.chipsOffloadInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.cashGameConfig?.maxInfoPopUpCount ?? 0)
   },
@@ -1121,6 +1140,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get bombPotDoubleBoardInfoPopUpCount(): number {
     return self.fsUserData?.bombPotDoubleBoardInfoPopUpCount ?? 0
+  },
+
+  get aicInfoPopUpCount(): number {
+    return self.fsUserData?.aicInfoPopUpCount ?? 0
   },
 
   get chipsOffloadInfoPopUpCount(): number {
@@ -1334,5 +1357,6 @@ export const AppStateModel = types
     sendKasperskyEvents: true,
     trophiesTutorialCount: 0,
     npcTopRankers: null,
-    npcSeatedUsers: null
+    npcSeatedUsers: null,
+    isHomeAudioPlayed: false
   }))

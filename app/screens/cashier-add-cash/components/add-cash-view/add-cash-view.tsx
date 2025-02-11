@@ -30,6 +30,7 @@ import { BreakupInfoModal } from '../../../cashier-add-cash-method/components'
 import { translate } from '@translate'
 import { ReKycStrip } from '../re-kyc-strip/re-kyc-strip'
 import { round } from 'lodash'
+import { AicMembershipCard } from '../aic-membership-card/aic-membership-card'
 
 export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDepositLoading, setIsDepositLoading, onDeposit, transactionPaymentModeDetails, isPokerBreakActive, pokerBreakEndTime, setRgStatus, isAccountBlocked }: any) => {
   const store = useStores()
@@ -417,6 +418,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
             </CustomView>
           </CustomView>
           <AddCashCardView gatewayFeeComponent={gatewayFeeComponent} setShowDepositBreakupModal={setShowDepositBreakupModal} isDepositLoading={isDepositLoading} setIsDepositLoading={setIsDepositLoading} paymentMode={paymentMode} appliedCodeError={appliedCodeError} isKycVerified={!(!kycStatus || !isKycDone)} isValidDepositAmount={isValidDepositAmount} isLimitExceeded={isLimitExceeded} isLimitExceededInitiallly={isLimitExceededInitiallly} value={value} onChangeText={onChangeText} amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} amountPlaceholder={`${available - consumed > minimumDeposit ? `Amount (${'\u20B9'}${minimumDeposit} - ${'\u20B9'}${convertNumberToCommasKLC(Math.min(perTxnLimit, available - consumed), false, true)})` : 'Enter Amount'}`} isPokerBreakActive={isPokerBreakActive} pokerBreakEndTime={pokerBreakEndTime} setRgStatus={setRgStatus} isAccountBlocked={isAccountBlocked}/>
+          {/* <AicMembershipCard/> */}
           {banners ? <TinyCarouselReanimated items={banners} from={'CashierAddCash'} showHowToPlay={false} showLb={false} paginationStyle={styles.PaginationStyle} /> : null}
           {
             promoCards?.length

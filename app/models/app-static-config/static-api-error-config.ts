@@ -576,6 +576,99 @@ export const apiErrorConfig = {
   'PAV04220002': {
     'fallbackMessage': 'Something went wrong. Please try again'
   },
+  'PAPR422042': {
+    fallbackMessage: 'USER_NOT_AIC_MEMBER'
+  },
+  'PAPR422043': {
+    fallbackMessage: 'POWER_UP_EXHAUSTED'
+  },
+  'PAPR422044': {
+    fallbackMessage: 'POWER_UP_ALREADY_ACTIVE'
+  },
+  'PAPR422045': {
+    fallbackMessage: 'TYPE_IS_REQUIRED'
+  },
+  'PAPR422046': {
+    fallbackMessage: 'OFFSET_SHOULD_BE_NUMERIC'
+  },
+  'PAPR422047': {
+    fallbackMessage: 'TYPE_IS_INVALID'
+  },
+  'PAPR422048': {
+    fallbackMessage: 'OFFSET_SHOULD_BE_POSITIVE'
+  },
+  'PAPR422049': {
+    fallbackMessage: 'ORDER_COLUMN_IS_INVALID'
+  },
+  'PAPR422050': {
+    fallbackMessage: 'ORDER_TYPE_IS_INVALID'
+  },
+  'PAPR422051': {
+    fallbackMessage: 'DATE_FIELD_IS_INVALID'
+  },
+  'PAPR422052': {
+    fallbackMessage: 'FROM_DATE_SHOULD_BE_LESS_THAN_TO_DATE'
+  },
+  'PAPR422053': {
+    fallbackMessage: 'LIMIT_SHOULD_BE_NUMERIC'
+  },
+  'PAPR422054': {
+    fallbackMessage: 'LIMIT_SHOULD_BE_INTEGER'
+  },
+  'PAPR422055': {
+    fallbackMessage: 'LIMIT_CANNOT_EXECEED_100'
+  },
+  'PAPR422056': {
+    fallbackMessage: 'LIMIT_CANNOT_BE_LESS_THAN_1'
+  },
+  'PAPR422027': {
+    fallbackMessage: 'INVALID_REQUEST'
+  },
+  'PAPR422028': {
+    fallbackMessage: 'NO_ACTIVE_SUBSCRIPTION'
+  },
+  'PAPR422029': {
+    fallbackMessage: 'ALREADY_INVITED_SOMEONE'
+  },
+  'PAPR422030': {
+    fallbackMessage: 'ALREADY_PAST_SUBSCRIBER'
+  },
+  'PAPR422031': {
+    fallbackMessage: 'REFREE_TO_SHOULD_BE_STRING'
+  },
+  'PAPR422032': {
+    fallbackMessage: 'EITHER_REFEREE_ID_OR_CONTACT_NO_REQUIRED'
+  },
+  'PAPR422033': {
+    fallbackMessage: 'INVALID_REFERED_USER'
+  },
+  'PAPR422034': {
+    fallbackMessage: 'MULTIPLE_USERS_FOUND'
+  },
+  'PAPR422035': {
+    fallbackMessage: 'PACKAGE_ID_REQUIRED'
+  },
+  'PAPR422036': {
+    fallbackMessage: 'PACKAGE_ID_MUST_BE_NUMERIC'
+  },
+  'PAPR422037': {
+    fallbackMessage: 'REFER_TO_REQUIRED'
+  },
+  'PAPR422038': {
+    fallbackMessage: 'REFER_TO_MUST_BE_NUMERIC'
+  },
+  'PAPR422039': {
+    fallbackMessage: 'ADMIN_ID_REQUIRED'
+  },
+  'PAPR422040': {
+    fallbackMessage: 'ADMIN_ID_MUST_BE_NUMERIC'
+  },
+  'PAPR422041': {
+    fallbackMessage: 'FIELD_SHOULD_BE_BOOLEAN'
+  },
+  'PAPR422057': {
+    fallbackMessage: 'REFER_TO_MUST_NOT_BE_EMPTY'
+  },
 
   'defaultErrorMessages': {
     'fallbackMessage': 'Something went wrong. Please try again',

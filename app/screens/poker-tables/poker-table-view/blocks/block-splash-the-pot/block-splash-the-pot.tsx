@@ -55,6 +55,7 @@ export const BlockSplashThePotComponent = forwardRef((props: BlockSplashThePotPr
 
   const onSplashAnimationFinished = useRef(() => {
     splashPlaceholderRef.current?.setIsVisible(VISIBLE_ELEMENT.SPLASHED)
+    table?.c?.fireAnimationEvent('table-splash-the-pot-animation-hide', {})
   }).current
 
   const handleSplashStatsOpen = useRef(() => {

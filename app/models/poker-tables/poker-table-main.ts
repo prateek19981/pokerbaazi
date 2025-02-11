@@ -668,6 +668,14 @@ const pokerTableSettingsActions = (self) => ({
     return emojiConfig?.newTag?.includes(id) && (self.emojiUsed[`emojiId-${id}`] || 0) < emojiConfig.newTagCount
   },
 
+  showAicPremiumTagOnEmoji: (id: number) => {
+    return self.rootStore.AppStaticConfigStore.emojiConfig?.aicPremium?.includes?.(id)
+  },
+
+  showAicPremiumTagOnThrowable: (id: number) => {
+    return self.rootStore.AppStaticConfigStore?.throwableConfig?.aicPremium?.includes?.(id)
+  },
+
   setThrowableFrequency: (id: number) => {
     const throwableUsed = { ...self.throwableUsed }
     throwableUsed.counter = (throwableUsed.counter || 0) + 1

@@ -45,6 +45,10 @@ export class GameState {
 
   isHandFinished = false
 
+  isSplashInProgress = false
+
+  isSelfPowerUpInProgress = false
+
   gameTotalPotAmount = null
 
   gameNumberOfSeats = 0

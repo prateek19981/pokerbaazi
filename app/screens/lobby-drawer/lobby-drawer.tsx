@@ -2,6 +2,8 @@ import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 
 import {
   CustomImage,
+  CustomImageBackground,
+  CustomLinearGradient,
   CustomPlotlineWidget,
   CustomText,
   CustomTouchableOpacity,
@@ -40,6 +42,7 @@ import { SocialMediaIcons } from './components/social-media-icons'
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
 import { MSITE_PAGES } from '../m-site/m-site-pages'
+import { getImage } from '@assets'
 
 export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const store = useStores()
@@ -61,6 +64,12 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const { isEvCashoutEnabled } = store?.AppStaticConfigStore.evCashoutConfig || {}
   const ptp = store.AppStaticConfigStore?.pokerTeamProConfig || {}
   const { currentUser } = store.PoyLeaderboardStore
+  const { aicMemberData } = store.AICStore
+  const { isAicEnabled } = store.AppStaticConfigStore.aicConfig
+
+  const aicLinearGradient = [colors.palette.brown200, colors.palette.orange61]
+  const WrapperComponent = aicMemberData?.aicActiveMember ? CustomLinearGradient : CustomView
+
   const onModalHide = useRef(() => {
     store.AppStateStore.closeAppDrawer()
   }).current
@@ -129,51 +138,56 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
       tag={'DrawerModal'}
     >
       <View style={styles.Container}>
-        <View style={styles.UserInfoContainer}>
-          <CustomTouchableOpacity style={styles.UserInfoContainerTouchable} onPress={onAvatarPress}>
-            <CustomView>
-              <IconAvatar
-                style={styles.AvatarImage}
-                icon={avatarImage}
-                activeAvatar={activeAvatar}
-                avatarExternalImage={avatarExternalImage}
-              />
-              {(isUsernameChangeAllowed || reKycStatus) && <View style={styles.UpdateUsernameNudge} />}
-            </CustomView>
-            <View style={styles.UserDetails}>
-              <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>
-                {userNickname}
-              </CustomText>
-              {isUsernameChangeAllowed
-                ? (
-                  <CustomTouchableOpacity activeOpacity={0.9} onPress={handleEditIconPress} style={styles.EditUsernameContainer}>
-                    <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.EditUsernameText]}>
-                      Edit Username
+        <WrapperComponent colors={aicLinearGradient} useAngle={true} angle={99} style={styles.UserInfoContainer}  start={{ x: 0.2, y: 0 }} end={{ x: 1, y: 1 }} locations={[0.2756, 1]}>
+          <CustomImageBackground source={aicMemberData?.aicActiveMember ? getImage('image_aic_drawer_bg') : null} resizeMode='stretch' style={styles.UserBgImageContainer}>
+            <CustomTouchableOpacity style={styles.UserInfoContainerTouchable} onPress={onAvatarPress}>
+              <CustomView>
+                <IconAvatar
+                  style={[styles.AvatarImage, aicMemberData?.aicActiveMember && styles.AvatarAicImage]}
+                  icon={avatarImage}
+                  activeAvatar={activeAvatar}
+                  avatarExternalImage={avatarExternalImage}
+                  showAic={aicMemberData?.aicActiveMember}
+                />
+                {(isUsernameChangeAllowed || reKycStatus) && <View style={styles.UpdateUsernameNudge} />}
+              </CustomView>
+              <View style={styles.UserDetails}>
+                <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>
+                  {userNickname}
+                </CustomText>
+                {isUsernameChangeAllowed
+                  ? (
+                    <CustomTouchableOpacity activeOpacity={0.9} onPress={handleEditIconPress} style={styles.EditUsernameContainer}>
+                      <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.EditUsernameText]}>
+                        Edit Username
+                      </CustomText>
+                      <CustomImage source={images.edit_icon} style={styles.EditUsernameIcon} />
+                    </CustomTouchableOpacity>
+                  )
+                  : (
+                    <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.UserNicknameProfile]}>
+                      Profile Information
                     </CustomText>
-                    <CustomImage source={images.edit_icon} style={styles.EditUsernameIcon} />
-                  </CustomTouchableOpacity>
-                )
-                : (
-                  <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.UserNicknameProfile]}>
-                    Profile Information
-                  </CustomText>
-                )}
-            </View>
-            <View style={styles.ProfileArrow}>
-              <Icon name={'more-arrow'} size={16} color={colors.palette.white} />
-            </View>
-          </CustomTouchableOpacity>
-          <CustomPlotlineWidget testID={'lobby_drawer_poy_top'} />
-          <PoyLeaderboardDrawerTile
-            rank={currentUser?.rank}
-            points={currentUser?.points}
-            rankJump={currentUser?.rankJump}
-            scoreJump={currentUser?.scoreJump}
-            onPressViewDetail={() => onPressNavigateToScreen('PoyLeaderboard')}
-            leaderboardNavigation={() => onPressNavigateToScreen('PoyLeaderboardInfo')}
-          />
-          <CustomPlotlineWidget testID={'lobby_drawer_poy_bottom'} />
-        </View>
+                  )}
+              </View>
+              <View style={styles.ProfileArrow}>
+                <Icon name={'more-arrow'} size={16} color={colors.palette.white} />
+              </View>
+            </CustomTouchableOpacity>
+            <CustomPlotlineWidget testID={'lobby_drawer_poy_top'} />
+            <PoyLeaderboardDrawerTile
+              rank={currentUser?.rank}
+              points={currentUser?.points}
+              rankJump={currentUser?.rankJump}
+              scoreJump={currentUser?.scoreJump}
+              onPressViewDetail={() => onPressNavigateToScreen('PoyLeaderboard')}
+              leaderboardNavigation={() => onPressNavigateToScreen('PoyLeaderboardInfo')}
+              isAicMember={aicMemberData?.aicActiveMember}
+            />
+            <CustomPlotlineWidget testID={'lobby_drawer_poy_bottom'} />
+            {aicMemberData?.aicActiveMember && <CustomImage source={getImage('image_aic_transparent')} style={styles.AicTransparentImage} />}
+          </CustomImageBackground>
+        </WrapperComponent>
         <View style={styles.Divider} />
         <ScrollView showsVerticalScrollIndicator={false} {...props}>
           <ProfileDrawerTileV2 onPress={() => onPressNavigateToScreen('PersonalisedTargetV2', { goBackRoute: null })} />
@@ -242,6 +256,16 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
             >
               <Icon name={'footer-winners-inactive'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Winners</CustomText>
+            </CustomTouchableOpacity>
+          )}
+          {Device.isFull && (aicMemberData?.aicMember || isAicEnabled) && (
+            <CustomTouchableOpacity
+              testID={'lobby-drawer-winners'}
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen(aicMemberData?.aicActiveMember ? 'AICDashboard' : 'AICScreen')}
+            >
+              <CustomImage source={getImage('image_aic_drawer_icon')} style={styles.AicIcon} />
+              <CustomText style={styles.MenuItemText}>ALL-IN CLUB</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && store.AppStaticConfigStore?.npsUserConfig?.enabled

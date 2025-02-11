@@ -14,19 +14,20 @@ interface PoyLeaderboardDrawerTileProps {
   scoreJump: number
   onPressViewDetail: FunctionType
   leaderboardNavigation: FunctionType
+  isAicMember: boolean
 }
 export const PoyLeaderboardDrawerTile: React.FC<PoyLeaderboardDrawerTileProps> = (props: PoyLeaderboardDrawerTileProps) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
-  const { rank, points, onPressViewDetail, leaderboardNavigation } = props
+  const { rank, points, onPressViewDetail, leaderboardNavigation, isAicMember } = props
   const store = useStores()
   const { poyLeaderboardConfig } = store.AppStaticConfigStore
   const { entryPoints } = poyLeaderboardConfig
 
   return (
     !Device.isFree ?
-      <CustomView style={styles.PoyLeaderboardRankContainer}>
-        <CustomView style={styles.PoyLeaderboardContainer}>
+      <CustomView style={[styles.PoyLeaderboardRankContainer, isAicMember && styles.TransparentBackground]}>
+        <CustomView style={[styles.PoyLeaderboardContainer, isAicMember && styles.TransparentBackground]}>
           {rank
             ? (
               <CustomView>

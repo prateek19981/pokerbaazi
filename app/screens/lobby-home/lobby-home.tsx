@@ -50,6 +50,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const styles = makeStyles(colors, isDark)
   const [isRefreshing, setRefreshing] = useState(false)
   const [isInitialConfigLoading, setIsInitialConfigLoading] = useState(true)
+  const { isHomeAudioPlayed, setIsHomeAudioPlayed } = store.AppStateStore
   const isInitialDataFetched = useRef(false)
   const isExitingApp = useRef(false)
   const isFocused = useIsFocused()
@@ -71,7 +72,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       params.push('personal_info')
     }
     await store.UserStore.getProfileDetails('Home', params)
-    await store.UserStore.getActivePromotions('Home', { personalise_target_data: true })
+    await store.UserStore.getActivePromotions('Home', { personalise_target_data: true, aic_member_data: true })
+
     await store.AuthStore.getTotalPlayersNGE()
     // TODO: Will fetch these details from Profile API once the changes are done in API
     /**
@@ -100,7 +102,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     //NPC
     store.NPCStore.shouldShowNpcModals()
     // AIC
-    store.AICStore.shouldShowInviteModal()
+    if (isHomeAudioPlayed || !(homeMusicConfig.enabled && homeMusicConfig.audioUrl && store.AudioPlayerStore.playOnLaunch))
+      store.AICStore.shouldShowInviteModal()
 
     if (store.TrophyCabinetStore?.shouldShowVideoPopUp){
       store.TrophyCabinetStore?.setIsTrophyVideoVisible(true)
@@ -124,7 +127,14 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const playHomeMusic = useCallback((): void => {
     if (homeMusicConfig.enabled && homeMusicConfig.audioUrl && store.AudioPlayerStore.playOnLaunch) {
       ExpoAudioPlayer.load(homeMusicConfig.audioUrl, false, true)
+      ExpoAudioPlayer.setProgressListener((progress) => {
+        if (progress.didJustFinish) {
+          setIsHomeAudioPlayed(true)
+          store.AICStore.shouldShowInviteModal()
+        }
+      })
     }
+    else setIsHomeAudioPlayed(true)
   }, [homeMusicConfig])
 
   const onBackPress = useRef(() => {
@@ -184,6 +194,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         // Init plotline
         initPlotline(navigation, store)
       }
+      else setIsHomeAudioPlayed(true)
     })()
   }, [isBiometricVerified])
 

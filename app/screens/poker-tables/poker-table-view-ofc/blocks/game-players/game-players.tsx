@@ -2,10 +2,13 @@ import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle,
 import { Pressable } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { UseGamePoints } from '../../import/use-game-points'
-import { Device, SoundType } from '@utils'
+import { Device, parseBool, SoundType } from '@utils'
 import { styles } from './game-players.styles'
 import { GamePoint } from '../common/common'
 import { Seat, SeatButton, SeatButtonRef, SeatRef, StatusLabels, StatusLabelsRef } from './components'
+import { AicPowerUp, AicPowerUpRef } from '../../../poker-table-view/blocks/block-player/components'
+import { OPPONENT_POWER_UP_RESET_DELAY } from '../../../poker-table-view/blocks'
+import { IAICMemberData } from '@models'
 
 const MOVE_DURATION = 250
 
@@ -29,9 +32,11 @@ export interface GamePlayerRef {
   setAvatar: (avatarId: number) => void
   getVisibility: () => boolean
   setVisibility: (value: boolean) => void
-  getSeat(): SeatButtonRef,
+  getSeat(): SeatButtonRef
   getStatus(): StatusLabelsRef
   setPosition: (value: GamePoint, cellBadgePoint: GamePoint) => void
+  updateBorder: (color?: string | null) => void
+  setAICData: (aicData: IAICMemberData | undefined | null) => void
 }
 
 export interface GamePlayersProps {
@@ -55,49 +60,44 @@ export const GamePlayer = forwardRef((props: GamePlayerProps, ref: ForwardedRef<
   const seatRef = useRef<SeatButtonRef>(null)
   const statusRef = useRef<StatusLabelsRef>(null)
   const playerSeatRef = useRef<SeatRef>(null)
+  const aicPowerUpParticlesRef = useRef<AicPowerUpRef>(null)
 
   const positionX = useSharedValue(position.x, true)
   const positionY = useSharedValue(position.y, true)
   const positionValueRef = useRef<GamePoint>(position)
 
-  const containerStyle = useAnimatedStyle(() => {
-    return Device.isIOS || blocksNotInitialized.value ? {
+  const containerStyle = useAnimatedStyle(() => Device.isIOS || blocksNotInitialized.value
+    ? {
       transform: [
         { translateX: positionX.value },
         { translateY: positionY.value },
         { scale: 0.9 }
-      ],
-    } : {
+      ]
+    }
+    : {
       translateX: positionX.value,
       translateY: positionY.value,
       scaleX: 0.9,
-      scaleY: 0.9,
-    }
-  })
+      scaleY: 0.9
+    })
 
-  const getUsername = () => {
-    return playerSeatRef.current?.getUsername()
-  }
+  const getUsername = () => playerSeatRef.current?.getUsername?.()
 
   const setUsername = (value: string) => {
-    playerSeatRef.current.setUsername(value)
+    playerSeatRef.current.setUsername?.(value)
   }
 
-  const getBalance = () => {
-    return playerSeatRef.current?.getBalance()
-  }
+  const getBalance = () => playerSeatRef.current?.getBalance?.()
 
   const setBalance = (value: string) => {
-    playerSeatRef.current?.setBalance(value)
+    playerSeatRef.current?.setBalance?.(value)
   }
 
   const setAvatar = (avatarId: number) => {
-    playerSeatRef.current?.setAvatar(avatarId)
+    playerSeatRef.current?.setAvatar?.(avatarId)
   }
 
-  const getVisibility = () => {
-    return playerSeatRef.current?.getVisibility()
-  }
+  const getVisibility = () => playerSeatRef.current?.getVisibility()
 
   const setVisibility = (value: boolean) => {
     playerSeatRef.current?.setVisibility(value)
@@ -121,6 +121,36 @@ export const GamePlayer = forwardRef((props: GamePlayerProps, ref: ForwardedRef<
     statusRef.current?.setCellBadgePoint(cellBadgePoint)
   }).current
 
+  const updateBorder = (color) => {
+    playerSeatRef.current?.updateBorder(color)
+  }
+
+  const handleAICPowerUpParticles = useRef((aicData: IAICMemberData): void => {
+    const { showPowerUpAnimation, powerUpAnimationEnded, isTourney, isPowerActive, isOpponent } = aicData
+    const showPowerActiveParticles = parseBool(
+      showPowerUpAnimation &&
+      !isTourney &&
+      (
+        (isOpponent && isPowerActive)
+        || !isOpponent
+      )
+    )
+    const isPowerUpEnded = parseBool(powerUpAnimationEnded && isPowerActive)
+    aicPowerUpParticlesRef.current?.setAicInfo(showPowerActiveParticles, isPowerUpEnded)
+    if (isOpponent) {
+      setTimeout(() => {
+        aicPowerUpParticlesRef.current?.setAicInfo(false, false)
+      }, OPPONENT_POWER_UP_RESET_DELAY)
+    }
+  }).current
+
+  const setAICData =  useRef((aicData?: IAICMemberData | undefined | null): void => {
+    playerSeatRef.current?.setIsAICMember(aicData)
+    if (aicData) {
+      handleAICPowerUpParticles(aicData)
+    }
+  }).current
+
   useImperativeHandle(ref, () => ({
     getUsername,
     setUsername,
@@ -132,6 +162,8 @@ export const GamePlayer = forwardRef((props: GamePlayerProps, ref: ForwardedRef<
     getSeat,
     getStatus,
     setPosition,
+    updateBorder,
+    setAICData
   }))
 
   const onPressHandler = useCallback(() => {
@@ -141,6 +173,7 @@ export const GamePlayer = forwardRef((props: GamePlayerProps, ref: ForwardedRef<
   return (
     <>
       <AnimatedPress testID={`game-table-ofc-block-player-${seatIndex}`} style={[styles.Container, containerStyle]} onPress={onPressHandler}>
+        <AicPowerUp ref={aicPowerUpParticlesRef} />
         <SeatButton ref={seatRef} />
         <Seat ref={playerSeatRef} />
       </AnimatedPress>
@@ -163,7 +196,7 @@ export const GamePlayers = forwardRef((props: GamePlayersProps, ref: Ref<GamePla
         const cellBadgePoint = points.cellBadgeStatus[index][0]
         player.setPosition(position, cellBadgePoint)
       })
-    },
+    }
   }))
 
   return (

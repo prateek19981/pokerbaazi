@@ -110,6 +110,12 @@ export * from './drawer-leaderboard-v2'
 // Txn Nudge Modal for dashboard
 export * from './nudge-modal/nudge-modal'
 
+export * from './aic-screen'
+export * from './aic-dashboard'
+export * from './aic-discounted-tickets'
+export * from './aic-action-history'
+export * from './aic-benefits-screen'
+
 // App Inbox
 export * from './app-inbox'
 export * from './app-inbox-tabs'

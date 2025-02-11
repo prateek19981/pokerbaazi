@@ -19,13 +19,14 @@ import {
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { AppHaptics, delay, Device, EVENT_INITIATIONS, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { AppHaptics, delay, Device, EVENT_INITIATIONS, getGameListType, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
-import { ThemeConfigData } from '../../../poker-modals'
+import { ActivatePowerUpPopUp, PowerUpActivationContainer, ThemeConfigData } from '../../../poker-modals'
 import { PokerGameUtils } from '../../../poker-table-main/utils'
 import { styles } from './modal-menu-ofc.styles'
 import { getImage } from '@assets'
+import { GameVariants } from '@constants'
 
 const MODAL_CLOSING_DURATION = 200
 
@@ -224,6 +225,51 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
     ofcRulesRef?.current?.show()
   }).current
 
+  const activatePowerUp = (): void => {
+    hide()
+
+    const bottomSheetId = 'activate-power-up'
+
+    const onCancel = () => {
+      store.ToasterStore.removeBottomSheetDialog(bottomSheetId)
+      trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_POWERUP_MODAL_CLICKED, store.AuthStore, {
+        cta: 'cancel'
+      })
+    }
+
+    const handleProceed = async () => {
+      onCancel()
+      trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_POWERUP_MODAL_CLICKED, store.AuthStore, {
+        cta: 'proceed'
+      })
+      const data = await store.AICStore.postAicPowerUp()
+      if (data) {
+        activeTable.c?.fireAnimationEvent('table-aic-self-power-up', {})
+      }
+    }
+
+    const bottomSheetData = {
+      id: bottomSheetId,
+      header: '',
+      message: '',
+      children: <ActivatePowerUpPopUp onCancel={onCancel} handleProceed={handleProceed} powerUpHours={store.AppStaticConfigStore?.aicConfig?.powerUpHours} />,
+      snapPoints: [240],
+      backgroundStyle: styles.BottomSheetBackgroundStyle,
+      animationConfigs: { duration: 300 },
+      containerStyle: styles.BottomSheetContainerStyle,
+      handleComponent: null
+    }
+    store?.ToasterStore.showBottomSheetDialog(bottomSheetData)
+
+    trackEventCleverTap(TRACK_EVENTS.GAME_MENU_POWERUP_ACTIVATE_CLICKED, store.AuthStore, {
+      list_type: getGameListType(gameState),
+      game_type: GameVariants[gameState?.gameId],
+      big_blind: gameState?.gameBigBlind,
+      min_buyin: gameState?.gameMinBuyIn,
+      max_buyin: gameState?.gameMaxBuyIn
+    })
+  }
+
   return (
     <View style={styles.Container}>
       <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={onPressUserInfo}>
@@ -239,6 +285,19 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
       <Divider style={styles.Divider} />
 
       <GestureScrollView>
+        {store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable &&
+          (store.AICStore.aicMemberData.aicActiveMember ||
+            (store.AICStore.aicMemberData?.isPowerActive &&
+              new Date(store.AICStore.aicMemberData?.powerUpEndTime).getTime() > new Date().getTime()
+            )) &&
+            gameState?.userSeated &&
+            !gameState?.isPracticeGame && <>
+          <View style={styles.PowerUpContainer}>
+            <PowerUpActivationContainer gameState={gameState} allInClubData={store.AICStore.aicMemberData} activatePowerUp={activatePowerUp} />
+          </View>
+          <Divider style={styles.Divider} />
+        </>}
+
         <CustomTouchableOpacity onPress={onGoBackToLobby} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
           <Icon name={'table-drawer-back-to-lobby'} color={colors.palette.white} size={20} />
           <CustomFastText style={styles.MenuItemText}>Back to Lobby</CustomFastText>

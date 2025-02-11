@@ -67,6 +67,9 @@ export const makeStyles = (colors: ColorsType, isDark: boolean) => StyleSheet.cr
     borderWidth: 1,
     borderColor: colors.palette.white
   },
+  IconAvatarAic: {
+    borderWidth: 0
+  },
 
   UserAvatarComponentContainer: {
     flexDirection: 'row',

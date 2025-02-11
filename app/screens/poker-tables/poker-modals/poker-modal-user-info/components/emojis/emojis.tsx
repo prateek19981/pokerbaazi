@@ -1,8 +1,8 @@
 import { FlatList } from '@utils'
-import { EmojiPreset as UserInfoEmojiPreset, getEmojiImage } from '@assets'
+import { EmojiPreset as UserInfoEmojiPreset, getEmojiImage, getImage } from '@assets'
 import React, { FC, memo, useEffect, useMemo, useRef, useState } from 'react'
 import { useStores } from '@models'
-import { CustomFastText, CustomImage, CustomTouchableOpacity, Icon } from '@components'
+import { AICMemberTag, CustomFastText, CustomImage, CustomTouchableOpacity, Icon } from '@components'
 import { IEmojiPreset } from '../../../../../../assets/images/images-emojis.ts'
 import { NO_OF_EMOJIS_PER_ROW, styles } from './emojis.styles'
 import { View } from 'react-native'
@@ -33,7 +33,7 @@ export const Emojis = memo((props: EmojisProps) => {
   const recentlyUsedEmojis = useMemo(() => {
     let recentEmojis: IEmojiPreset[] = []
     UserInfoEmojiPreset.emojis
-      .filter(emoji => emojiConfig?.sections[0]?.emojis?.includes(emoji.id))
+      .filter(emoji => emojiConfig?.sections[0]?.emojis?.includes(emoji.id) || emojiConfig?.aicPremium?.includes(emoji.id))
       .forEach(emoji => {
         if (emojisUsed[`emojiId-${emoji.id}`] > 0) {
           if (emoji) {
@@ -90,13 +90,18 @@ export const Emojis = memo((props: EmojisProps) => {
   useEffect(() => {
     store.PokerTables.setSelectedEmojiSectionId(selectedSectionId)
   }, [selectedSectionId])
-
+  const isAicEnabledForTable = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable
   const renderItem = useRef(({ item }) => {
     const showNewTag = store.PokerTables.showNewTagOnEmoji(item.id)
+    const isPremiumEmoji = store.PokerTables.showAicPremiumTagOnEmoji(item.id)
+    if (!isAicEnabledForTable && isPremiumEmoji) return
+    const isAICMember = store.AICStore.aicMemberData.aicActiveMember
+    const isBasicMember = isPremiumEmoji && !isAICMember
     return (
-      <CustomTouchableOpacity disabled={item.disabled} activeOpacity={1} style={styles.EmojiContainer} onPress={() => onEmojiPress(item.id)}>
-        <CustomImage style={styles.LottieIcon} source={getEmojiImage(item.image)} tintColor={item.disabled ? colors.palette.grey2B : null} />
+      <CustomTouchableOpacity disabled={item.disabled || isBasicMember} activeOpacity={1} style={styles.EmojiContainer} onPress={() => onEmojiPress(item.id)}>
+        <CustomImage style={[styles.LottieIcon, isBasicMember && styles.DisabledLottieIcon]} source={getEmojiImage(item.image)} tintColor={item.disabled ? colors.palette.grey2B : null} />
         {showNewTag ? <CustomImage style={styles.EmojiNewIcon} source={getEmojiImage('emoji_image_new_tag')} /> : null}
+        {isPremiumEmoji && <AICMemberTag isAICMember={isAICMember} />}
       </CustomTouchableOpacity>
     )
   }).current
@@ -124,6 +129,11 @@ export const Emojis = memo((props: EmojisProps) => {
           if (!emojiConfig?.sections[sectionKey]?.enabled) {
             return null
           }
+          const isAicEmoji = emojiConfig?.aicPremium?.includes(emojiConfig?.sections?.[sectionKey]?.imageId)
+
+          if (isAicEmoji && !isAicEnabledForTable) {
+            return null
+          }
           let imageUrl = emojiConfig?.sections[sectionKey]?.imageUrl
           if (!imageUrl) {
             const sectionConfig = UserInfoEmojiPreset.emojis.find(item => item.id === Number(emojiConfig?.sections[sectionKey]?.imageId))
@@ -141,6 +151,7 @@ export const Emojis = memo((props: EmojisProps) => {
               onPress={() => setSelectedSectionId(sectionKey)}
             >
               <CustomImage contentFit={'contain'} style={styles.LottieHeaderIcon} source={imageUrl} />
+              {isAicEmoji && <CustomImage source={getImage('aic_member_icon')} contentFit={'contain'} style={styles.EmojiAicIcon} />}
             </CustomTouchableOpacity>
           )
         })

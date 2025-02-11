@@ -8,7 +8,7 @@ export const makeStyles = (colors: any) =>
       flex: 1
     },
     TourneyDetailsContainer: {
-      marginHorizontal: 16,
+      marginHorizontal: 16
     },
 
     TourneySuccessNoteContainer: {
@@ -16,17 +16,17 @@ export const makeStyles = (colors: any) =>
       borderRadius: 8,
       backgroundColor: colors.palette.greenED,
       paddingVertical: 16,
-      paddingHorizontal: 24,
+      paddingHorizontal: 24
     },
 
     TourneySuccessNote: {
       color: colors.palette.grey373,
-      textAlign: 'center',
+      textAlign: 'center'
     },
 
     TourneyCongratsText: {
       color: colors.palette.green22,
-      fontFamily: fonts.medium,
+      fontFamily: fonts.medium
     },
 
     BuyInDetailsContainer: {
@@ -34,44 +34,44 @@ export const makeStyles = (colors: any) =>
       borderRadius: 8,
       borderColor: colors.palette.greyF2,
       borderWidth: 1,
-      marginTop: 16,
+      marginTop: 16
     },
 
     TourneyBuyIn: {
       paddingVertical: 22,
       paddingHorizontal: 26,
       flexDirection: 'row',
-      alignItems: 'center',
+      alignItems: 'center'
     },
 
     TourneyTickets: {
       paddingVertical: 16,
       paddingHorizontal: 22,
       flexDirection: 'row',
-      alignItems: 'center',
+      alignItems: 'center'
     },
 
     TourneyTicketDetails: {
-      marginLeft: 14,
+      marginLeft: 14
     },
 
     TourneyTicketsHeading: {
       color: colors.palette.black80,
-      marginTop: 6,
+      marginTop: 6
     },
 
     TourneyTicketSourceValue: {
       color: colors.palette.black212,
       fontSize: 16,
-      fontFamily: fonts.semibold,
+      fontFamily: fonts.semibold
     },
 
     TourneyTicketSubHeading: {
-      color: colors.palette.black212,
+      color: colors.palette.black212
     },
 
     TourneySeparator: {
-      color: colors.palette.greyD0,
+      color: colors.palette.greyD0
     },
 
     MyWinningsContainer: {
@@ -83,21 +83,21 @@ export const makeStyles = (colors: any) =>
       paddingVertical: 22,
       paddingHorizontal: 20,
       flexDirection: 'row',
-      alignItems: 'center',
+      alignItems: 'center'
     },
 
     MyWinningDetails: {
-      marginLeft: 12,
+      marginLeft: 12
     },
 
     BuyInDetails: {
-      marginLeft: 18,
+      marginLeft: 18
     },
 
     TourneyDetailsValue: {
       color: colors.palette.black212,
       fontSize: 16,
-      fontFamily: fonts.semibold,
+      fontFamily: fonts.semibold
     },
 
     TourneyDetailsHeading: {
@@ -105,13 +105,13 @@ export const makeStyles = (colors: any) =>
       marginTop: 4,
       fontSize: 12,
       textAlignVertical: 'center',
-      flex: 1,
+      flex: 1
     },
 
     TourneyDetailsSubHeading: {
       color: colors.palette.black80,
       marginTop: 4,
-      fontSize: 11,
+      fontSize: 11
     },
 
     ConfettiLottieContainer: {
@@ -121,22 +121,22 @@ export const makeStyles = (colors: any) =>
       width: '100%',
       height: '100%',
       alignItems: 'center',
-      justifyContent: 'center',
+      justifyContent: 'center'
     } as ViewStyle,
 
     ConfettiLottie: {
       width: '100%',
-      height: '100%',
+      height: '100%'
     },
 
     TourneyItemsGap: {
-      width: 8,
+      width: 8
     },
 
     TourneyItemsContainer: {
       marginTop: 16,
       flexDirection: 'row',
-      alignItems: 'center',
+      alignItems: 'center'
     },
 
     TourneyItems: {
@@ -147,71 +147,71 @@ export const makeStyles = (colors: any) =>
       paddingBottom: 8,
       flex: 1,
       alignItems: 'center',
-      height: '100%',
+      height: '100%'
     },
 
     TourneyItemsIcon: {
-      marginVertical: 4,
+      marginVertical: 4
     },
 
     TotalEntries: {
-      backgroundColor: colors.palette.whiteF4,
+      backgroundColor: colors.palette.whiteF4
     },
 
     MyRank: {
-      backgroundColor: colors.palette.blueF4,
+      backgroundColor: colors.palette.blueF4
     },
 
     PrizePool: {
-      backgroundColor: colors.palette.redFFF,
+      backgroundColor: colors.palette.redFFF
     },
 
     MyWinnings: {
-      backgroundColor: colors.palette.greenF9,
+      backgroundColor: colors.palette.greenF9
     },
 
     TicketContainer: {
       marginTop: 16,
-      padding: 5,
+      padding: 5
     },
 
     TicketDetailsContainer: {
       paddingHorizontal: 30,
       paddingVertical: 16,
       flexDirection: 'row',
-      alignItems: 'center',
+      alignItems: 'center'
     },
 
     MyWinningsTicket: {
       backgroundColor: colors.palette.greenF9,
       paddingVertical: 6,
-      alignItems: 'center',
+      alignItems: 'center'
     },
 
     RightContainer: {
       flex: 1,
-      paddingLeft: 19,
+      paddingLeft: 19
     } as ViewStyle,
 
     TournamentName: {
       fontFamily: fonts.medium,
       fontSize: 12,
       color: colors.palette.black212,
-      marginBottom: 9,
+      marginBottom: 9
     } as TextStyle,
 
     TournamentDate: {
       fontFamily: fonts.regular,
       fontSize: 12,
       color: colors.palette.black80,
-      marginRight: 8,
+      marginRight: 8
     } as TextStyle,
 
     TournamentTime: {
       fontFamily: fonts.regular,
       lineHeight: 16,
       fontSize: 12,
-      color: colors.palette.black2E,
+      color: colors.palette.black2E
     },
 
     TournamentRankBadge: {
@@ -219,18 +219,18 @@ export const makeStyles = (colors: any) =>
       top: -6,
       right: 2,
       flexDirection: 'row',
-      alignItems: 'center',
+      alignItems: 'center'
     },
 
     Date: {
       flexDirection: 'row',
-      alignItems: 'center',
+      alignItems: 'center'
     },
 
     Gradient: {
       borderRadius: 4,
       paddingHorizontal: 6,
-      paddingVertical: 2,
+      paddingVertical: 2
     },
 
     MarginTop: {
@@ -241,7 +241,7 @@ export const makeStyles = (colors: any) =>
     },
 
     StatusTextStyle: {
-      fontSize: 11,
+      fontSize: 11
     },
     BottomCTAContainer: {
       paddingHorizontal: 8,
@@ -287,6 +287,9 @@ export const makeStyles = (colors: any) =>
       fontFamily: fonts.medium
     },
     marginImage: {
-      marginVertical: 12,
+      marginVertical: 12
+    },
+    AicStripStyle: {
+      marginHorizontal: 16
     }
   })

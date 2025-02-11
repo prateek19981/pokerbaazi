@@ -12,6 +12,7 @@ import {
   ModalStartFantasyOFCRef
 } from '../modals'
 import { useStores } from '@models'
+import { PokerModalAicPowerUpRef, PokerModalPowerUp } from '../../poker-modals/poker-modal-power-up'
 
 export interface GameModals {
   buyIn: RefObject<ModalBuyInOFCRef>
@@ -20,6 +21,7 @@ export interface GameModals {
   commonMessage: RefObject<PokerModalCommonRef>
   info: RefObject<ModalInfoOFCRef>
   festivities: RefObject<PokerModalFestivitiesRef>
+  aicPowerUp: RefObject<PokerModalAicPowerUpRef>
 }
 
 export const useGameModals = function(table: PokerTableViewOFC, sharedComponents: SharedComponentsRef) {
@@ -32,7 +34,8 @@ export const useGameModals = function(table: PokerTableViewOFC, sharedComponents
     startFantasy: useRef(null),
     commonMessage: useRef<PokerModalCommonRef>(null),
     info: useRef(null),
-    festivities: useRef<PokerModalFestivitiesRef>(null)
+    festivities: useRef<PokerModalFestivitiesRef>(null),
+    aicPowerUp: useRef<PokerModalAicPowerUpRef>(null)
   }
 
   const cachedModals = useMemo(() => (
@@ -43,6 +46,7 @@ export const useGameModals = function(table: PokerTableViewOFC, sharedComponents
       <ModalStartFantasyOFC ref={modals.startFantasy} />
       <PokerModalCommon ref={modals.commonMessage} />
       <ModalInfoOFC ref={modals.info}/>
+      <PokerModalPowerUp ref={modals.aicPowerUp} table={table} />
       {areFestivitiesEnabled && enabledLobbyTypes && enabledLobbyTypes.includes(table.lobbyId) && <PokerModalFestivities ref={modals.festivities} />}
     </>
   ), [])

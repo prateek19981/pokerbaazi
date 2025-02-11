@@ -244,6 +244,21 @@ export const styles = StyleSheet.create({
   SmallTableImg: {
     width: '100%',
     height: 100
+  } as ImageStyle,
+
+  DisabledSmallTableImg: {
+    opacity: 0.3
+  } as ImageStyle,
+
+  FrontCardIcon: {
+    height: 68,
+    width: 48,
+    borderRadius: 6
+  } as ImageStyle,
+
+  BackCardIcon: {
+    height: 68,
+    width: 48
   } as ImageStyle
 
 })

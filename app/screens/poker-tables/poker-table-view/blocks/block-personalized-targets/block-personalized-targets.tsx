@@ -40,16 +40,16 @@ export const BlockPersonalizedTargets = observer(forwardRef((props: BlockPersona
       } else {
         trackEventCleverTap(TRACK_EVENTS.PT_GAME_TABLE_NUDGE_APPEARED, store.AuthStore, {
           case: targetData.current?.header || '',
-          listType: getGameListType(table.c?.gameState),
-          gameType: table.c?.gameState?.gameType,
-          bigBlind: table.c?.gameState?.gameBigBlind,
-          minBuyIn: table.c?.gameState?.gameMinBuyIn,
-          maxBuyIn: table.c?.gameState?.gameMaxBuyIn,
-          activePlayers: table.c?.gameState?.userSeats?.length,
-          maxPlayers: table.c?.gameState?.gameNumberOfSeats
+          listType: getGameListType(table?.c?.gameState),
+          gameType: table?.c?.gameState?.gameType,
+          bigBlind: table?.c?.gameState?.gameBigBlind,
+          minBuyIn: table?.c?.gameState?.gameMinBuyIn,
+          maxBuyIn: table?.c?.gameState?.gameMaxBuyIn,
+          activePlayers: table?.c?.gameState?.userSeats?.length,
+          maxPlayers: table?.c?.gameState?.gameNumberOfSeats
         })
         targetDetailsRef.current?.animateTarget(data)
-        table.isOFC && !isTargetActive && setIsTargetActive(true)
+        table?.isOFC && !isTargetActive && setIsTargetActive(true)
       }
       clearTimeout(timeout.current ?? undefined)
       timeout.current = setTimeout(() => {
@@ -58,7 +58,7 @@ export const BlockPersonalizedTargets = observer(forwardRef((props: BlockPersona
     } else if (!isVisible) {
       setIsVisible(true)
     }
-  }, [isVisible, table.c?.gameState, table.isOFC, store.AuthStore, isTargetActive])
+  }, [isVisible, table?.c?.gameState, table.isOFC, store.AuthStore, isTargetActive])
 
   const hide = useCallback((hideBlock: boolean = false): void => {
     if (isVisible) {
@@ -92,13 +92,13 @@ export const BlockPersonalizedTargets = observer(forwardRef((props: BlockPersona
   const navigateToPtDetails = (): void => {
     trackEventCleverTap(TRACK_EVENTS.PT_GAME_TABLE_NUDGE_CLICKED, store.AuthStore, {
       case: targetData.current?.header || 'assigned',
-      listType: getGameListType(table.c?.gameState),
-      gameType: table.c?.gameState?.gameType,
-      bigBlind: table.c?.gameState?.gameBigBlind,
-      minBuyIn: table.c?.gameState?.gameMinBuyIn,
-      maxBuyIn: table.c?.gameState?.gameMaxBuyIn,
-      activePlayers: table.c?.gameState?.userSeats?.length,
-      maxPlayers: table.c?.gameState?.gameNumberOfSeats
+      listType: getGameListType(table?.c?.gameState),
+      gameType: table?.c?.gameState?.gameType,
+      bigBlind: table?.c?.gameState?.gameBigBlind,
+      minBuyIn: table?.c?.gameState?.gameMinBuyIn,
+      maxBuyIn: table?.c?.gameState?.gameMaxBuyIn,
+      activePlayers: table?.c?.gameState?.userSeats?.length,
+      maxPlayers: table?.c?.gameState?.gameNumberOfSeats
     })
     const targetId = store.PersonalisedTargetStoreV2.getActiveTargetOnTable(table.roomId as string)
     navigation.navigate('PersonalisedTargetDetailsV2', { targetId, goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })

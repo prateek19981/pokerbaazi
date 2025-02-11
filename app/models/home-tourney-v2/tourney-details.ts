@@ -11,7 +11,8 @@ import {
   IUserDynamicLobbyData,
   IUserTourneyStatus,
   IWinnerListData,
-  NGE_GENERIC_ERROR_CODES
+  NGE_GENERIC_ERROR_CODES,
+  ITourneySubscriptionData
 } from '@baazi-games/connector-services'
 import {
   COIN_TYPE,
@@ -48,7 +49,8 @@ export enum TOURNEY_REQUESTS {
   TABLES_LIST = 'TABLES_LIST',
   PRIZE_LIST = 'PRIZE_LIST',
   WINNER_LIST = 'WINNER_LIST',
-  USER_TOURNEY_STATUS = 'USER_TOURNEY_STATUS'
+  USER_TOURNEY_STATUS = 'USER_TOURNEY_STATUS',
+  TOURNAMENT_SUBSCRIPTION_DATA = 'TOURNAMENT_SUBSCRIPTION_DATA'
 }
 
 type TRequestIdentifier = {
@@ -68,7 +70,8 @@ export const TOURNEY_REQUESTS_CACHE_DURATION: TLastFetchedTimestamps = {
   [TOURNEY_REQUESTS.TABLES_LIST]: 10 * 1000,
   [TOURNEY_REQUESTS.PRIZE_LIST]: 10 * 1000,
   [TOURNEY_REQUESTS.WINNER_LIST]: 10 * 1000,
-  [TOURNEY_REQUESTS.USER_TOURNEY_STATUS]: 0
+  [TOURNEY_REQUESTS.USER_TOURNEY_STATUS]: 0,
+  [TOURNEY_REQUESTS.TOURNAMENT_SUBSCRIPTION_DATA]: 0
 }
 
 const ErrorSnackbarOption: SnackbarOptions = {
@@ -77,7 +80,7 @@ const ErrorSnackbarOption: SnackbarOptions = {
   translate: false
 }
 
-export type TTourneyRequestsReturnType = Promise<void | undefined | IDynamicLobbyData | IRankListData[] | ITableListData[] | ICombinedPrizeListData | IWinnerListData[] | IUserTourneyStatus>[]
+export type TTourneyRequestsReturnType = Promise<void | undefined | IDynamicLobbyData | IRankListData[] | ITableListData[] | ICombinedPrizeListData | IWinnerListData[] | IUserTourneyStatus | ITourneySubscriptionData>[]
 
 const initialState = {
   satelliteList: [],
@@ -104,7 +107,8 @@ const initialState = {
   lastFetchedTimestampRankList: 0,
   lastFetchedTimestampPrizeList: 0,
   lastFetchedTimestampTableList: 0,
-  lastFetchedTimestampWinnerList: 0
+  lastFetchedTimestampWinnerList: 0,
+  discountData: {}
 }
 
 const tourneyDetailsProps = {
@@ -132,7 +136,7 @@ const tourneyDetailsHooks = (self) => ({
   },
 
   beforeDetach: (): void => {
-    Logger.info('TourneyDetailsV2::beforeDetach', self.tournamentDetails?.tourneyName, self.address, self.roomName )
+    Logger.info('TourneyDetailsV2::beforeDetach', self.address, self.roomName )
     self.room?.detachEventHandler()
     roomManager?.deleteRoom(self.roomName)
     self.connector?.leaveRoomRequest(self.roomName)
@@ -359,6 +363,12 @@ const tourneyDetailsActions = (self) => ({
     }
   },
 
+  processTourneySubscriptionData: (data: ITourneySubscriptionData): void => {
+    if (data) {
+      self.setData({ discountData: data })
+    }
+  },
+
   handleLobbyEvent: (_type: string, event: string, params: any): void => {
     Logger.info(`TourneyDetailsV2::handleLobbyEvent - event: ${event}, params: ${JSON.stringify(params)}`)
     try {
@@ -378,6 +388,8 @@ const tourneyDetailsActions = (self) => ({
         self.processRankListData(params)
       } else if (event === 'user-tourney-status') {
         self.processUserTourneyStatus(params)
+      } else if (event === 'tourney-subscription-data') {
+        self.processTourneySubscriptionData(params)
       } else if (event === 'go-to-table') {
         self.processGoToTable(params)
       }
@@ -764,9 +776,7 @@ const tourneyDetailsActions = (self) => ({
       Logger.info(`TourneyDetailsV2::getUserTourneyStatus - getUserTourneyStatus: ${self.room?.getUserTourneyStatus}`)
       if (self.room?.getUserTourneyStatus) {
         const result: IUserTourneyStatus = yield self.room.getUserTourneyStatus({ userId: self.rootStore.AuthStore.userId })
-        if (result) {
-          return result
-        }
+        return result
       }
     } catch (error) {
       Logger.error('TourneyDetailsV2::getUserTourneyStatus - error:', error)
@@ -774,11 +784,26 @@ const tourneyDetailsActions = (self) => ({
     return undefined
   }),
 
-  setTourneyRegistration: flow(function *(action: REGISTER_ACTION, ticketId?: number) {
-    Logger.info(`TourneyDetailsV2::setTourneyRegistration - action: ${action}, ticketId: ${ticketId}`)
+  getTourneySubscriptionData: flow(function *() {
+    Logger.info(`TourneyDetailsV2::getTourneySubscriptionData - connectorConnected: ${self.connector?.connected}`)
+    try {
+      yield self.joinTourneyLobby({ from: 'getTourneySubscriptionData', timestamp: Date.now() })
+      Logger.info(`TourneyDetailsV2::getTourneySubscriptionData - getTourneySubscriptionData: ${self.room?.getTourneySubscriptionData}`)
+      if (self.room?.getTourneySubscriptionData) {
+        const result: ITourneySubscriptionData = yield self.room.getTourneySubscriptionData({ userId: self.rootStore.AuthStore.userId })
+        return result
+      }
+    } catch (error) {
+      Logger.error('TourneyDetailsV2::getTourneySubscriptionData - error:', error)
+    }
+    return undefined
+  }),
+
+  setTourneyRegistration: flow(function *(action: REGISTER_ACTION, ticketId?: number, buyinAmount?: number) {
+    Logger.info(`TourneyDetailsV2::setTourneyRegistration - action: ${action}, buyinAmount: ${buyinAmount}, ticketId: ${ticketId}`)
     try {
       let method = TOURNEY_REG_TYPE.CASH
-      if ((self.tournamentDetails?.ticketAvailable && self.tournamentDetails?.isEntryTicket) || ticketId) {
+      if (ticketId) {
         method = TOURNEY_REG_TYPE.TICKETS
       }
       yield self.joinTourneyLobby({ from: 'setTourneyRegistration', timestamp: Date.now() })
@@ -791,13 +816,16 @@ const tourneyDetailsActions = (self) => ({
         toRegister,
         userTournamentStatus === TOURNEY_DETAILS_STATUS.LATE_REG,
         self.userTourneyStatusData?.isUserBurstOut,
+        buyinAmount,
         ticketId
       )
       yield self.getUserTourneyStatus()
       if (response?.success) {
         self.setRegStatus(response?.message || '')
       } else {
-        self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: response.message || '' }, { translate: false })
+        if (response.errorcode !== 6001) {
+          self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: response.message || '' }, { translate: false })
+        }
       }
       return response
     } catch (error) {

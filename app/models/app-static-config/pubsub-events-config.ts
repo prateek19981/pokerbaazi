@@ -9,7 +9,8 @@ export const pubSubEventsConfig = {
     'user-mission-assigned-task': 'pusher',
     'all-user-mission-info': 'pusher',
     'join_table_ofc': 'centrifuge',
-    'current_ofc_stats': 'centrifuge'
+    'current_ofc_stats': 'centrifuge',
+    'common': 'centrifuge'
   },
   publicEventServiceMapping: {
     'leaderboard_winners': 'centrifuge',

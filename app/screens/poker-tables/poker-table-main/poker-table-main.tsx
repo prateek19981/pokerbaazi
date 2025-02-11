@@ -16,7 +16,7 @@ import {
   trackEventCleverTapWithJustExtraParams,
   transformStatsEventResponse
 } from '@utils'
-import { PokerTableType, useStores } from '@models'
+import { IAICMemberData, PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, LOBBY_ID, TOURNEY_TYPE } from '@constants'
@@ -319,6 +319,27 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             PubSubService.sendEvent(EVENT_CONSTANTS.JOIN_TABLE)
             PubSubService.sendEvent(EVENT_CONSTANTS.ALL_ACTIVE_LB_DATA)
           }
+
+          // subscribe common:pb_public_notifications Centrifuge
+          PubSubService.subscribeEvent('common:pb_public_notifications', ({ data: eventData }) => {
+            const { userId, aicActiveMember, aicExpiryDate, powerUpActive, powerUpExpiryTime } = eventData.data
+            const aicMembershipData = store.AICStore.otherAicMemberData[userId]
+
+            store.PokerTables.openTables?.forEach?.((table: PokerTableType) => {
+              const seatId: number = table?.c?.gameState?.userSeats?.find((seat) => seat.userId === userId)?.seatId
+              const membershipData: IAICMemberData = {
+                aicActiveMember: aicActiveMember ?? aicMembershipData?.aicActiveMember ?? false,
+                membershipExpiryDate: aicExpiryDate ?? aicMembershipData?.membershipExpiryDate ?? '',
+                isPowerActive: powerUpActive ?? aicMembershipData?.isPowerActive ?? false,
+                powerUpEndTime: powerUpExpiryTime ?? aicMembershipData?.powerUpEndTime ?? '',
+                showPowerUpAnimation: true,
+                isOpponent: seatId !== table?.c?.gameState?.userSeatId
+              }
+              table?.c?.fireAnimationEvent('table-update-latest-aic-status', { seatId, userId, data: membershipData })
+            })
+
+            store.AICStore.updateOtherAicMemberData(eventData.data)
+          })
 
           if (missionsEnabled) {
             PubSubService.sendEvent(EVENT_CONSTANTS.ALL_USER_MISSION_INFO)

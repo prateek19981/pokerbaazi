@@ -5,12 +5,14 @@ import {
   IBlindStructureData,
   IDynamicLobbyData,
   ITicketsData,
-  IUserTourneyStatus
+  IUserTourneyStatus,
+  ITourneySubscriptionData
 } from '@baazi-games/connector-services'
 import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import {
   CustomFastText,
   CustomImage,
+  CustomImageBackground,
   CustomScrollView,
   CustomTouchableOpacity,
   CustomView,
@@ -26,10 +28,11 @@ import { colors, pokerTableLightColors } from '@theme'
 import { translate } from '@translate'
 import { convertNumberToCommasKLC, Device, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase } from '@utils'
 import { observer } from 'mobx-react-lite'
-import React, { forwardRef, JSX, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { forwardRef, JSX, PropsWithChildren, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { styles } from './registration-modal.styles'
+import { RegistrationMessage } from './registartion-message'
 
 export interface TourneyRegistrationModalRef {
   show: () => void
@@ -50,10 +53,32 @@ enum CHIP_NAME {
   TICKET = 'Ticket'
 }
 
+const ContainerComponent = (props: PropsWithChildren<{ isDiscounted: boolean }>): JSX.Element => {
+  if (props.isDiscounted) {
+    return (
+      <CustomImageBackground source={getImage('buy_chips_price_bg_light')} resizeMode={'stretch'} style={styles.BuyInPriceContainer}>
+        <CustomImage style={styles.DiscountChipImage} source={getImage('aic_rebuy_chip_pattern')} resizeMode="stretch" />
+        {props.children}
+      </CustomImageBackground>
+    )
+  } else {
+    return <View style={styles.InfoContainer}>{props.children}</View>
+  }
+}
+
 const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Element => {
   const { tourneyDetails, hide, visible } = props
 
   const tourneyRegistrationModalRef = useRef<SwipeModalRef>(null)
+  const [regInlineError, setRegInlineError] = useState({
+    show: false,
+    message: ''
+  })
+
+  const onModalHide = useRef(() => {
+    setRegInlineError({ show: false, message: '' })
+    hide && hide()
+  }).current
 
   const tourneyTickets: ITicketsData[] | undefined = tourneyDetails?.tourneyTickets
     ? (tourneyDetails.tourneyTickets as ITicketsData[])
@@ -83,6 +108,9 @@ const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Elem
     tournamentStatus,
     totalBuyin = 0
   } = dynamicLobbyData
+
+  const discountData: ITourneySubscriptionData = tourneyDetails?.discountData ? tourneyDetails.discountData as ITourneySubscriptionData : ({} as unknown as ITourneySubscriptionData)
+  const { subscribedMemberBuyin, isSubscriptionEnabled } = discountData
 
   const canUserRegister = [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG, TOURNEY_DETAILS_STATUS.BUY_CHIPS].includes(
     userTournamentStatus
@@ -132,6 +160,11 @@ const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Elem
     canRegisterOrUnregister = false
   }
 
+  const isAICFeatureEnabled = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTourneyLobby
+  const isAICMember = store.AICStore.aicMemberData.aicActiveMember
+  const isDiscounted = isAICFeatureEnabled && isAICMember && isSubscriptionEnabled
+  const finalBuyin = isDiscounted ? subscribedMemberBuyin : totalBuyin
+
   const register = async (): Promise<void> => {
     let action: REGISTER_ACTION
     if ([TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(userTournamentStatus)) {
@@ -152,18 +185,23 @@ const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Elem
         tournamentId,
         tournamentName,
         ticketAvailable: !!tourneyTickets?.length,
-        totalBuyin,
+        finalBuyin,
         gameType: GameVariants[gameId],
         screenName: store.NavigationState.currentRouteName || '',
         is_late_reg: tournamentStatus === TOURNEY_LIST_STATUS.LATE_REG
       }
     )
-    const result = await tourneyDetails?.setTourneyRegistration(action, selectedTicket)
+    const result = await tourneyDetails?.setTourneyRegistration(action, selectedTicket, finalBuyin)
+    setRegisterReqPending(false)
     if (!isUserRegistered && result?.success) {
       trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS)
     }
-    hide()
-    setRegisterReqPending(false)
+    if (!isUserRegistered && result?.errorcode === 6001) {
+      setRegInlineError({ show: true, message: result.message })
+      tourneyDetails.processTourneySubscriptionData({ ...discountData, isSubscriptionEnabled: false })
+      return
+    }
+    onModalHide()
   }
 
   const showTicketDescription = (name: string, description: string): void => {
@@ -196,7 +234,7 @@ const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Elem
       isVisible={visible}
       ref={tourneyRegistrationModalRef}
       tag={'TourneyRegistrationModalV2'}
-      onBackdropPress={hide}
+      onBackdropPress={onModalHide}
       showHeader={false}
       modalType={ModalType.REANIMATED}
       inOutAnimation={ModalAnimation.SPRING}
@@ -216,10 +254,21 @@ const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Elem
           <CustomFastText style={styles.BalanceAmount}>₹{convertNumberToCommasKLC(myBalance || 0, false, true, true)}</CustomFastText>
         </View>
 
-        <View style={styles.InfoContainer}>
+        {regInlineError.show && <RegistrationMessage message={regInlineError.message} buyIn={totalBuyin} discountedBuyin={subscribedMemberBuyin} />}
+        {!regInlineError.show && <ContainerComponent isDiscounted={isDiscounted}>
           <CustomFastText style={styles.InfoText}>Buy-In</CustomFastText>
-          <CustomFastText style={styles.InfoAmount}>{ticketOnlyTournament ? 'Ticket' : `₹${convertNumberToCommasKLC(totalBuyin || 0, false, true, true)}`}</CustomFastText>
-        </View>
+          <CustomView style={styles.buyinRightContainer}>
+            { isDiscounted ?
+              <>
+                <CustomImage source={getImage('aic_member_icon')} style={styles.MemberIcon} resizeMode={'contain'} />
+                <CustomFastText style={styles.InfoAmount}>₹{convertNumberToCommasKLC(subscribedMemberBuyin || 0, false, true, true)}</CustomFastText>
+                <CustomFastText style={styles.originalAmount}>{`₹${convertNumberToCommasKLC(totalBuyin, true, false, true)}`} </CustomFastText>
+              </>
+              :
+              <CustomFastText style={styles.InfoAmount}>₹{convertNumberToCommasKLC(totalBuyin || 0, false, true, true)}</CustomFastText>
+            }
+          </CustomView>
+        </ContainerComponent>}
         {canRegister && startingStack && currentBigBlind
           ? (
             <View style={styles.InfoContainer}>
@@ -250,7 +299,7 @@ const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Elem
                   </View>
                   <View>
                     <CustomFastText style={styles.MethodText}>Cash</CustomFastText>
-                    <CustomFastText style={styles.MethodAmount}>₹{convertNumberToCommasKLC(totalBuyin || 0, false, true, true)}</CustomFastText>
+                    <CustomFastText style={styles.MethodAmount}>₹{convertNumberToCommasKLC(finalBuyin || 0, false, true, true)}</CustomFastText>
                   </View>
                 </View>
                 {selectedMethod === CHIP_NAME.CASH
@@ -300,11 +349,11 @@ const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Elem
           <CustomFastText style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</CustomFastText>
         )}
         <View style={styles.ButtonContainer}>
-          <CustomTouchableOpacity onPress={hide} style={styles.CancelButton} disabled={registerReqPending}>
+          <CustomTouchableOpacity onPress={onModalHide} style={styles.CancelButton} disabled={registerReqPending}>
             <CustomFastText style={[styles.buttonText, styles.buttonTextCancel]}>Cancel</CustomFastText>
           </CustomTouchableOpacity>
           <CustomTouchableOpacity
-            onPress={canRegisterOrUnregister ? register : hide}
+            onPress={canRegisterOrUnregister ? register : onModalHide}
             style={styles.RegisterButton}
             disabled={registerReqPending}
           >

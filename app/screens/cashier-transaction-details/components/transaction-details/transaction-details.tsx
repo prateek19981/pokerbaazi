@@ -1,4 +1,4 @@
-import { PRIZE_TYPES, TOURNAMENT_BUY_IN_KEYS, TransactionStatus, TransactionSubType, TransactionType, TransactionsConfig, isTransactionFailed, isTransactionSuccess } from '@constants'
+import { BONUS_REWARD_SUB_TYPES, PRIZE_TYPES, TOURNAMENT_BUY_IN_KEYS, TransactionStatus, TransactionSubType, TransactionType, TransactionsConfig, isTransactionFailed, isTransactionSuccess } from '@constants'
 import { DATE_FORMAT, getFormattedDate } from '@utils'
 import React from 'react'
 import { BonusRewardDetails } from '../bonus-reward-details'
@@ -11,6 +11,7 @@ import { OfcRewardDetails } from '../ofc-reward-details'
 import { PersonalisedTargetDetails } from '../personalised-target-details'
 import { TourneyDetails } from '../tourney-details'
 import { WithdrawDetails } from '../withdraw-details'
+import { AicRakebackDetail } from '../aic-rakeback-detail/aic-rakeback-detail'
 
 export const TransactionDetails = (props) => {
 
@@ -54,6 +55,7 @@ export const TransactionDetails = (props) => {
   const isTournamentBuyIn = isTourneyRefund && TOURNAMENT_BUY_IN_KEYS.find((value) => transaction.transType === value) !== undefined
   const isWithdrawReverted = status === TransactionStatus.REVERTED
   const isTypeOfc = !isTypeGameplay && transaction.subTypeKey === 'ofc'
+  const isAicRakeback = transactionDetails.subTypeKey === BONUS_REWARD_SUB_TYPES.AIC_RAKEBACK
 
   const getCashierTransactionListItemData = () => {
     const title = transactionDetails.subType || transaction.subType
@@ -102,6 +104,8 @@ export const TransactionDetails = (props) => {
     return <LeaderboardDetails {...commonProps} navigateToLeaderboard={navigateToLeaderboard} isCtaButtonLoading={isCtaButtonLoading} />
   } else if (isTourneyRefund) {
     return <TourneyDetails {...commonProps} navigateToTournament={navigateToTournament} />
+  } else if (isAicRakeback){
+    return <AicRakebackDetail {...commonProps}/>
   } else if (transactionType === TransactionType.BONUS || transactionType === TransactionType.REWARDS) {
     return <BonusRewardDetails {...commonProps} />
   } else if (showCashBreakup) {

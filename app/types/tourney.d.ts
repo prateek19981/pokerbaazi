@@ -15,6 +15,8 @@ type TourneyType = {
   totalReentryCount?: number
   totalRebuyCount?: number
   buyIn: number
+  isSubscriptionEnabled: boolean
+  subscribedMemberBuyin: number
   startTime: number
   showNps: boolean
   isMultiDay: boolean

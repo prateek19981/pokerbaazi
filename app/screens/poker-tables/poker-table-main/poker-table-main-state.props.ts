@@ -308,6 +308,10 @@ export interface PokerTableState {
 
   isHandFinished: boolean
 
+  isSplashInProgress: boolean
+
+  isSelfPowerUpInProgress: boolean
+
   gameTotalPotAmount: number | null
 
   gameNumberOfSeats: number

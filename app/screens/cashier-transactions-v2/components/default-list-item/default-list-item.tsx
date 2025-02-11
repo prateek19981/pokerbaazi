@@ -10,9 +10,7 @@ interface DefaultTransactionListItemProps {
 }
 
 export const DefaultListItem = React.memo((props: DefaultTransactionListItemProps) => {
-
-  const { cashierTransactionListItemData } = props
-
+  const { cashierTransactionListItemData, transaction } = props
   return (
     <>
       <CashierTransactionListItem
@@ -22,6 +20,7 @@ export const DefaultListItem = React.memo((props: DefaultTransactionListItemProp
         amountSubText={cashierTransactionListItemData.amountSubText}
         amountType={cashierTransactionListItemData.amountType}
         isReward={cashierTransactionListItemData.isReward}
+        subTypeKey={transaction.subTypeKey}
       />
     </>
   )

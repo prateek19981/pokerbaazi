@@ -1,5 +1,10 @@
-import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData, IUserTourneyStatus } from '@baazi-games/connector-services'
-import { ITicketsData } from '@baazi-games/connector-services/connector-sfs/constants.ts'
+import {
+  DEFAULT_DYNAMIC_DATA,
+  IDynamicLobbyData,
+  ITicketsData,
+  ITourneySubscriptionData,
+  IUserTourneyStatus
+} from '@baazi-games/connector-services'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { CustomTouchableOpacity, GenericErrorLottie, IconHeader, ScreenHeader } from '@components'
 import {
@@ -117,6 +122,11 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     totalBuyin = 0
   } = dynamicLobbyData
 
+  const discountData: ITourneySubscriptionData = tourneyDetails?.discountData
+    ? (tourneyDetails.discountData as ITourneySubscriptionData)
+    : ({} as unknown as ITourneySubscriptionData)
+  const { subscribedMemberBuyin, isSubscriptionEnabled } = discountData
+
   const { isFinalDay = false, tournamentStatus = -1 } = dynamicLobbyData
 
   const [fetching, setFetching] = useState<boolean>(true)
@@ -138,6 +148,11 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
   )
 
   const buttonDetails = TourneyDetailsPresets[userTournamentStatus]
+
+  const isAICFeatureEnabled = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTourneyLobby
+  const isAICMember = store.AICStore.aicMemberData.aicActiveMember
+  const isDiscounted = isAICFeatureEnabled && isAICMember && isSubscriptionEnabled
+  const finalBuyin = isDiscounted ? subscribedMemberBuyin : totalBuyin
 
   const sendFirebaseEvent = (eventName: string): void => {
     trackCustomEventFirebase(eventName, store.AuthStore.userTypeInfo, {
@@ -224,6 +239,8 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
             promiseRequests.push(new Promise((resolve) => tourneyDetails?.getPrizeListNew(forceFetch).then(resolve)))
           } else if (request === TOURNEY_REQUESTS.WINNER_LIST) {
             promiseRequests.push(new Promise((resolve) => tourneyDetails?.getWinnerListNew(forceFetch).then(resolve)))
+          } else if (request === TOURNEY_REQUESTS.TOURNAMENT_SUBSCRIPTION_DATA) {
+            promiseRequests.push(new Promise((resolve) => tourneyDetails?.getTourneySubscriptionData().then(resolve)))
           }
         })
         await Promise.all(promiseRequests)
@@ -247,6 +264,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
   useFocusEffect(
     useCallback(() => {
       getTourneyDetails()
+      getTourneyDetails([TOURNEY_REQUESTS.TOURNAMENT_SUBSCRIPTION_DATA])
       tourneyDetails?.getTourneyTickets?.()
       fetchParentSattyData()
       return (): void => {
@@ -291,7 +309,10 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
 
   const onRetryPress = useRef(async () => {
     setFetching(true)
-    await getTourneyDetails([TOURNEY_REQUESTS.USER_TOURNEY_STATUS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA], true)
+    await getTourneyDetails(
+      [TOURNEY_REQUESTS.USER_TOURNEY_STATUS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA, TOURNEY_REQUESTS.TOURNAMENT_SUBSCRIPTION_DATA],
+      true
+    )
     setFetching(false)
   }).current
 
@@ -332,7 +353,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
                   isUserError={store?.AppStateStore?.isPokerBreakEnabled || store?.AppStateStore?.isAccountBlocked}
                   isBonusChipsAllowed={isPromoBalanceAllowed}
                   isBreak={isTourneyOnBreak}
-                  buyIn={totalBuyin}
+                  buyIn={finalBuyin}
                   isTicketOnly={registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET}
                 />
               </>

@@ -1,17 +1,58 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { POPUP_MARGIN_HORIZONTAL, POPUP_WIDTH } from '../../../constants'
 
 const BadgeSize = 20
 const BadgeMarginLeft = 6
+const AllInBadgeHeight = 22
 
 export const styles = StyleSheet.create({
+  UserContainer: {
+    paddingTop: AllInBadgeHeight / 2
+  } as ViewStyle,
+
+  UserInfoContainerParent: {
+    backgroundColor: colors.sideDrawerBackgroundColorV2
+  } as ViewStyle,
+
+  AllInClubContainer: {
+    position: 'absolute',
+    alignSelf: 'center',
+    flexDirection: 'row',
+    gap: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1,
+    height: AllInBadgeHeight
+  } as ViewStyle,
+
+  AllInClubBackground: {
+    position: 'absolute',
+    height: AllInBadgeHeight,
+    width: AllInBadgeHeight * 18,
+    resizeMode: 'contain'
+  } as ImageStyle,
+
+  AllInClubIcon: {
+    height: 24,
+    width: 20,
+    marginRight: -4
+  } as ImageStyle,
+
+  AllInClubText: {
+    fontSize: 10,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    textTransform: 'uppercase'
+  } as TextStyle,
+
   Container: {
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    marginHorizontal: 16,
+    marginVertical: 12,
+    marginTop: 24,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: colors.sideDrawerBackgroundColorV2
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   UserAvatarInfoContainer: {
@@ -66,10 +107,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   StakesContainer: {
+    marginTop: 4,
     flexDirection: 'row',
     justifyContent: 'flex-start',
-    alignItems: 'center',
-    marginTop: 2
+    alignItems: 'center'
   } as ViewStyle,
 
   UsernameContainer: {
@@ -100,12 +141,12 @@ export const styles = StyleSheet.create({
 
   StakeText: {
     color: colors.palette.yellow08,
-    fontSize: 14
+    fontSize: 12
   } as TextStyle,
 
   StakeInBBText: {
     marginLeft: 4,
-    fontSize: 14,
+    fontSize: 12,
     color: colors.palette.blueE3
   } as TextStyle,
 
@@ -147,11 +188,13 @@ export const styles = StyleSheet.create({
 
   UserInfoStatsContainer: {
     flex: 1,
-    marginLeft: 12
+    marginLeft: 12,
+    height: '100%'
   } as ViewStyle,
 
   UserStateContainer: {
-    flexDirection: 'row'
+    flexDirection: 'row',
+    flex: 1
   } as ViewStyle,
 
   CrownRing: {
@@ -159,5 +202,39 @@ export const styles = StyleSheet.create({
     width: 70,
     height: 70,
     zIndex: 3
-  } as ImageStyle
+  } as ImageStyle,
+
+  PowerUpContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 8,
+    borderWidth: 0.5,
+    height: 16,
+    borderColor: colors.palette.grey03,
+    borderRadius: 16,
+    marginTop: 6
+  } as ViewStyle,
+
+  PowerUpIcon: {
+    height: 12,
+    width: 12
+  } as ImageStyle,
+
+  PowerUpText: {
+    fontSize: 10,
+    color: colors.palette.white,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  BottomSheetBackgroundStyle: {
+    backgroundColor: colors.sideDrawerBackgroundColorV2
+  } as ViewStyle,
+
+  BottomSheetContainerStyle: {
+    width: POPUP_WIDTH,
+    marginHorizontal: POPUP_MARGIN_HORIZONTAL
+  } as ViewStyle
+
 })

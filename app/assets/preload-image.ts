@@ -43,7 +43,10 @@ export const APP_LAUNCH_PRELOAD_REMOTE_IMAGES: { [s: string]: ImageType[] } = {
     'trophy_cta',
     'explore_trophies_bg',
     'trophy_intro_video_thumbnail',
-    'trophy_welcome_video_thumbnail'
+    'trophy_welcome_video_thumbnail',
+    'image_aic_logo',
+    'image_aic_lines_bg',
+    'image_aic_invitation_bg'
   ],
   'growth': [],
   'micro-interactions': [

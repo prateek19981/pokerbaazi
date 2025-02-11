@@ -13,6 +13,8 @@ export const OthersSection = observer(() => {
   const { passwordStatus } = store.ChangePasswordStore
   const { showBonusEnquiry, fyTdsSettlementSummary } = store.CashierStore
   const { bonusExpiry = '', isBonusApplicable = false } = postSignupBonusCode
+  const { aicMemberData } = store.AICStore
+  const { isAicEnabled } = store.AppStaticConfigStore.aicConfig
 
   const { amountToBeDeducted, isDeducted } = fyTdsSettlementSummary || {}
 
@@ -24,14 +26,13 @@ export const OthersSection = observer(() => {
   return (
     <>
       <CashierSectionHeader title={translate('cashier.others')} />
-      {OTHER_SECTION_ITEMS.filter((item) => {
-        return (
-          (item.navigateTo !== 'DrawerAccountSecurity' || passwordStatus) &&
+      {OTHER_SECTION_ITEMS.filter((item) => (
+        (item.navigateTo !== 'DrawerAccountSecurity' || passwordStatus) &&
           (item.navigateTo !== 'FTDBonusDetails' || showBonusEnquiry) &&
+          (item.navigateTo !== 'AICScreen' || (isAicEnabled && !aicMemberData?.aicMember)) &&
           (item.navigateTo !== 'PostSignupBonus' || (isBonusApplicable && timer > 0)) &&
           (item.navigateTo !== 'TaxLedgerReset' || (fyTdsSettlementSummary && !isDeducted && !amountToBeDeducted))
-        )
-      }).map((item, index) => (
+      )).map((item, index) => (
         <CashierOtherItem
           testID={item.title}
           key={`${item.title}-${index}`}

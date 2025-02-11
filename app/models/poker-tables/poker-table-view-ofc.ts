@@ -1,4 +1,5 @@
 import { Reserved } from '@baazi-games/connector-services/connector-ws/methods/ofc/modals'
+import { IAICMemberData, IAICMultipleMemberData } from '@models'
 import { delay } from '@utils'
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 
@@ -203,6 +204,46 @@ const pokerTableModelHooks = (self) => ({
     // Not Handled
   }),
 
+  getGameAICStatus: flow(function *(users: StatsUsersInterface[], showPowerUpAnimation: boolean, powerUpAnimationEnded: boolean) {
+    try {
+      if (!users?.length) {
+        return
+      }
+      Logger.log(`TableStore::getGameAICStatus - roomId: ${self.serverAddress}|${self.roomId}, users: ${JSON.stringify(users)}`)
+      const userIds: number[] = []
+      users.forEach((user) => {
+        const isOpponent = self.c?.gameState.userSeatId !== user?.seatId
+        if (!self.c?.gameState.gameAnonymous || !isOpponent) {
+          userIds.push(user?.userId)
+        }
+      })
+      const usersAICData: IAICMultipleMemberData | undefined =  yield self.rootStore.AICStore.fetchUserAICData(userIds)
+
+      if (!usersAICData) {
+        return
+      }
+
+      users.forEach((user) => {
+        const data: IAICMemberData = usersAICData?.[user.userId] || ({} as IAICMemberData)
+        data.isOpponent = self.c?.gameState.userSeatId !== user?.seatId
+        data.isTourney = self.isTourney
+        const isPlayerAicMember = usersAICData?.[user.userId]?.aicActiveMember
+          ? new Date(usersAICData?.[user.userId]?.membershipExpiryDate).getTime() > new Date().getTime()
+          : false
+        const isPlayerPowerActive = usersAICData?.[user.userId]?.isPowerActive
+          ? new Date(usersAICData?.[user.userId]?.powerUpEndTime).getTime() > new Date().getTime()
+          : false
+        data.aicActiveMember = isPlayerAicMember
+        data.isPowerActive = isPlayerPowerActive
+        data.showPowerUpAnimation = showPowerUpAnimation
+        data.powerUpAnimationEnded = powerUpAnimationEnded
+        self.c?.fireAnimationEvent(OpenFaceEvents.AicUpdateLatestStatus, { seatId: user.seatId, userId: user?.userId, data, timestamp: Date.now() })
+      })
+    } catch (error) {
+      Logger.error(`TableStore::getGameAICStatus - roomId: ${self.serverAddress}|${self.roomId}, error: ${error}`, error)
+    }
+  }),
+
   replaceTable: flow(function *(roomId: number) {
     if (self.roomId !== roomId) {
       self.setReplacingTable(true)
@@ -299,7 +340,7 @@ const pokerTableModelHooks = (self) => ({
     self.connector?.cardArrangeConfirm(options.backhand, options.middlehand, options.fronthand, options.discard)
   },
 
-  serverPingListener: ({ pingDropped }: {pingDropped: boolean}) => {
+  serverPingListener: ({ pingDropped }: { pingDropped: boolean }) => {
     self.setPingDisconnect(pingDropped)
   }
 })

@@ -5,21 +5,17 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 
 import { CustomButton, CustomFastText } from '@components'
 
-import { PokerTableType, useStores } from '@models'
-import { GAME_MESSAGES, Logger } from '@services'
+import { IAICMemberData, PokerTableType, useStores } from '@models'
+import { Logger } from '@services'
 import { colors } from '@theme'
 import { Device } from '@utils'
-import { RITType } from '../../poker-modals'
-import { ROUND_NAME } from '../blocks'
 
-import { AnimatedPoint, FloatingPoint, PlayerPoints, SeatShiftAnimationType, StaticPoint } from './use-game-points'
+import { AnimatedPoint, FloatingPoint, PlayerPoints, SeatShiftAnimationType } from './use-game-points'
 import { LayoutType } from './use-game-points-layout'
 import { getPointCoordinates } from './use-game-points-native'
-import { EvCashout } from '../blocks/block-player/components'
-import { useNavigation } from '@react-navigation/native'
-import { MSITE_PAGES } from '../../../m-site/m-site-pages'
 
 const styles = StyleSheet.create({
+
   TestContainer: {
     position: 'absolute',
     bottom: 40 * Device.tableScale,
@@ -39,7 +35,8 @@ const styles = StyleSheet.create({
     marginHorizontal: 5 * Device.tableScale,
     paddingHorizontal: 5 * Device.tableScale,
     paddingVertical: 0,
-    backgroundColor: colors.palette.blue77
+    backgroundColor: colors.palette.blue77,
+    opacity: 0.8
   },
 
   TestButtonTitle: {
@@ -70,32 +67,15 @@ const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: 'center'
   }
+
 })
 
-const TestStaticPoints = (props: { points: readonly StaticPoint[]; color: string }) => {
-  const result = props.points.map((point, label) => {
-    const style = {
-      backgroundColor: props.color,
-      transform: [
-        { translateX: point.x },
-        { translateY: point.y }
-      ]
-    }
-
-    return (
-      <View style={[styles.Point, style]} key={`point-${label}`}>
-        <CustomFastText style={styles.PointLabel}>{label}</CustomFastText>
-      </View>
-    )
-  })
-
-  return <>{result}</>
-}
-
 const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly FloatingPoint[]; color: string }) => {
+
   const result: any[] = []
 
   for (let i = 0; i < props.points.length; i++) {
+
     const point = props.points[i]
     const label = i
 
@@ -122,6 +102,7 @@ const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly F
   }
 
   return <>{result}</>
+
 }
 
 const TestPerimeter = (props: { points; layoutType: LayoutType; color: string }) => props.points.tableConfig[props.layoutType].points.map((point, index) => (
@@ -140,9 +121,9 @@ const TestPerimeter = (props: { points; layoutType: LayoutType; color: string })
 ))
 
 export const useGameTests = (points: PlayerPoints, blocks, modals, table?: PokerTableType) => {
+
   const seatId = useRef(0)
   const store = useStores()
-  const navigation = useNavigation()
 
   const getNextShiftedSeatId = useCallback(() => {
     const allIds = Array(points.numberOfSeats)
@@ -168,6 +149,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       await points.shiftSeats(getNextShiftedSeatId(), type)
 
       table && table?.setShiftSeats(SEAT_SHIFT_PROGRESS.COMPLETED)
+
     } catch (err) {
       Logger.error(`Shift Seats: ${JSON.stringify({ err })}`, err)
     }
@@ -351,6 +333,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
 
     await blocks.dealCards?.current?.dealCards(false, userSeats1.userSeats, 0, 'classic')
     await blocks.dealCards?.current?.openCards(false, userSeats1.userSeats, 0, 'classic')
+
   }
 
   const showCards = async () => {
@@ -481,6 +464,50 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     table?.c.fireAnimationEvent('table-player-action-show', params)
   }
 
+  const notPowerUp = () => {
+    table.c?.fireAnimationEvent('table-update-latest-aic-status', { seatId: 0, userId: 1, data: {
+      aicActiveMember: true,
+      membershipExpiryDate: '2026-02-21',
+      isPowerActive: false,
+      powerUpEndTime: '2022-02-21'
+    } as IAICMemberData, timestamp: Date.now() })
+  }
+
+  const selfPowerUp = () => {
+    store.AICStore.updateAicMemberData({ aicActiveMember: true, membershipExpiryDate: '2026-02-21', isPowerActive: true, powerUpEndTime: '2026-02-21' })
+    table.c?.fireAnimationEvent('table-aic-self-power-up', {})
+  }
+
+  const opponentPowerUp = () => {
+    const data: IAICMemberData = {
+      aicActiveMember: true,
+      membershipExpiryDate: '',
+      isPowerActive: true,
+      powerUpEndTime: '',
+      showPowerUpAnimation: true,
+      powerUpAnimationEnded: false,
+      isOpponent: true
+    }
+    table.c?.fireAnimationEvent('table-update-latest-aic-status', { data, seatId: 5 })
+  }
+
+  const opponentPowerDown = () => {
+    const data: IAICMemberData = {
+      aicActiveMember: true,
+      membershipExpiryDate: '',
+      isPowerActive: false,
+      powerUpEndTime: '',
+      showPowerUpAnimation: false,
+      powerUpAnimationEnded: false,
+      isOpponent: true
+    }
+    table.c?.fireAnimationEvent('table-update-latest-aic-status', { data, seatId: 5 })
+  }
+
+  const showAICBenefits = () => {
+    table.c?.fireAnimationEvent('table-user-seated', { userSeated: true })
+  }
+
   const cachedButtons = useMemo(() => {
     if (table?.isTutorial) {
       return <></>
@@ -491,13 +518,18 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title="Test Action Buttons" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" /> */}
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" />
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" />*/}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" /> */}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={notPowerUp} title="Normal" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={selfPowerUp} title="Self Power-Up" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={opponentPowerUp} title="Opp Power-Up" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={opponentPowerDown} title="Opp Power-Down" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showAICBenefits} title="AIC Benefits" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />
       <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

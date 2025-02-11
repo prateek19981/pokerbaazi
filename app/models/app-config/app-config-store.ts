@@ -60,6 +60,10 @@ const appStaticActions = (self: any) => ({
         const bannersToPreload: string[] = []
 
         if (data.poyLb) self.poyLb = getActiveBanners(data.poyLb)
+        if (data.aicBanner) self.aicBanner = getActiveBanners(data.aicBanner)
+        if (data.aicEmoji) self.aicEmoji = getActiveBanners(data.aicEmoji)
+        if (data.aicTheme) self.aicTheme = getActiveBanners(data.aicTheme)
+        if (data.aicAvatar) self.aicAvatar = getActiveBanners(data.aicAvatar)
         if (data.npcBanner) self.npcBanner = getActiveBanners(data.npcBanner)
         if (data.tournamentList) self.tournamentList = getActiveBanners(data.tournamentList)
         if (data.sitAndGoList) self.sitAndGoList = getActiveBanners(data.sitAndGoList)
@@ -196,6 +200,10 @@ const appStaticActions = (self: any) => ({
 
 export const AppConfigData = {
   poyLb: [],
+  aicBanner: [],
+  aicEmoji: [],
+  aicTheme: [],
+  aicAvatar: [],
   npcBanner: [],
   tournamentList: [],
   sitAndGoList: [],
@@ -260,6 +268,10 @@ export const AppConfigModel = types
   .model('AppConfig', {
     tournamentList: types.maybe(types.frozen()),
     poyLb: types.maybe(types.frozen()),
+    aicBanner: types.maybe(types.frozen()),
+    aicEmoji: types.maybe(types.frozen()),
+    aicTheme: types.maybe(types.frozen()),
+    aicAvatar: types.maybe(types.frozen()),
     npcBanner: types.maybe(types.frozen()),
     sitAndGoList: types.maybe(types.frozen()),
     freeRollList: types.maybe(types.frozen()),

@@ -25,5 +25,10 @@ export const styles = StyleSheet.create({
     width: Device.horizontalScale(72),
     marginVertical: Device.verticalScale(5),
     marginHorizontal: Device.horizontalScale(5)
+  } as ImageStyle,
+
+  DisabledThrowIcon: {
+    opacity: 0.3
   } as ImageStyle
+
 })

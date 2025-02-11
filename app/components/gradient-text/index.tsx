@@ -9,7 +9,6 @@ interface GradientTextProps extends TextProps {
   gradientColors?: ColorValue[]
   useAngle?: boolean
   angle?: number
-  location?: Array<number>
 }
 
 const styles = StyleSheet.create({
@@ -21,7 +20,7 @@ const styles = StyleSheet.create({
 const DefaultGradientColors = [colors.palette.yellow923, colors.palette.yellowB41, colors.palette.yellow923]
 
 export const GradientText = (props: GradientTextProps) => {
-  const { gradientColors = DefaultGradientColors, useAngle = true, angle = 0, location = [0, 1] } = props
+  const { gradientColors = DefaultGradientColors, useAngle = true, angle = 0 } = props
   return (
     <MaskedView maskElement={<CustomFastText {...props} />}>
       <CustomLinearGradient

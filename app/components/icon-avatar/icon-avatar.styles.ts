@@ -11,8 +11,7 @@ export const styles = StyleSheet.create({
     height: 32,
     borderRadius: 32,
     alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden'
+    justifyContent: 'center'
   } as ViewStyle,
 
   Avatar: {
@@ -40,5 +39,17 @@ export const styles = StyleSheet.create({
     left: 27,
     bottom: 25,
     zIndex: 1
-  } as ViewStyle
+  } as ViewStyle,
+
+  AicIcon: {
+    width: '35%',
+    height: '40%',
+    position: 'absolute',
+    bottom: '-15%',
+    zIndex: 1
+  },
+  AvatarWithAic: {
+    width: '93%',
+    height: '93%'
+  }
 })

@@ -1,0 +1,141 @@
+import { CustomButton, CustomImage, CustomImageSource, CustomText, CustomView, SwipeModal } from '@components'
+import { useTheme } from '@theme'
+import React, { useState } from 'react'
+import { makeStyles } from './aic-benefits-info-modal.styles.ts'
+import { getImage } from '@assets'
+import { AicBenefitsModalType } from '@constants'
+
+const aicBenefitsModalConfig = {
+  [AicBenefitsModalType.POWER_UP]: {
+    title: 'Power-Ups',
+    info: 'Get __POWER_UP_COUNT__ Power-Ups every month to enjoy boosted Cashback for __POWER_UP_DURATION__ hours. Activate anytime and maximize your rewards.\nCashback accrued will be credited every Monday at 12 AM.',
+    image: 'image_aic_power_up_icon'
+  },
+  [AicBenefitsModalType.POWER_UP_MEMBER]: {
+    title: 'Power-Ups',
+    info: 'What is a Power-Up?\nA Power-Up is an exclusive feature that boosts your Cashback for __POWER_UP_DURATION__ hours upto __POWER_UP_COUNT__ times in a month. Accrued Cashback will be credited every Monday at 12 AM.',
+    image: 'image_aic_power_up_icon',
+    shouldBeBold: 'What is a Power-Up?'
+  },
+  [AicBenefitsModalType.DISCOUNTED_TICKETS]: {
+    title: 'Discounted Tournaments',
+    info: 'Play featured tournaments at discounted buy-ins. Discounts are pre-set at the time of tournament creation. Play more, while spending less.',
+    image: 'images_tickets_icon',
+    shouldBeBold: 'discounted buy-ins.'
+  },
+  [AicBenefitsModalType.WITHDRAWALS]: {
+    title: 'FREE Withdrawals',
+    info: 'Enjoy __WITHDRAWALS__ free standard withdrawals every month and withdraw your winnings without processing fees.\nSave more while you play more!',
+    image: 'image_withdraw_icon',
+    shouldBeBold: '__WITHDRAWALS__ free standard withdrawals'
+  },
+  [AicBenefitsModalType.RAKEBACK]: {
+    title: 'Upto __RAKEBACK__% Cashback',
+    info: 'Earn up to __RAKEBACK__% Cashback across all cash games.\nCashback accrued will be credited every Monday at 12 AM.',
+    image: 'image_rakeback_icon',
+    shouldBeBold: '__RAKEBACK__% Cashback'
+  },
+  [AicBenefitsModalType.SUPPORT]: {
+    title: 'Premium Support',
+    info: 'Experience priority support with quick, hassle-free solutions to any issue. Our dedicated support team has got you covered.',
+    image: 'images_support_icon',
+    shouldBeBold: 'priority support'
+  },
+  [AicBenefitsModalType.ACTIVATE_POWER_UP]: {
+    title: 'Activate Power-Up',
+    info: 'Are You Ready to Power-Up?\nConfirm to activate Power-up and enjoy boosted Cashback for the next __POWER_UP_DURATION__ hours',
+    image: 'image_aic_power_up_icon',
+    actionCta: true,
+    shouldBeBold: 'Are You Ready to Power-Up?'
+  }
+}
+
+const BoldedText = ({ text, shouldBeBold, BoldStyle }) => {
+  const textArray = text.split(shouldBeBold)
+  return (
+    <CustomText>
+      {textArray.map((item, index) => (
+        <CustomText key={`${index}`}>
+          {item}
+          {index !== textArray.length - 1 && (
+            <CustomText style={BoldStyle}>{shouldBeBold}</CustomText>
+          )}
+        </CustomText>
+      ))}
+    </CustomText>
+  )
+}
+
+interface IAICBenefitsInfoModal {
+  aicBenefitsModalType: AicBenefitsModalType | ''
+  onModalHide: FunctionType
+  benefitsData?: {
+    powerUpCount?: number
+    exclusiveEmojis?: boolean
+    rakebackPercentage?: number
+    discountedTicketActive?: boolean
+    freeStdWithdrawalCount?: number
+    rakebackRatioOnPowerUp?: number
+    powerUpDurationInHours?: number
+  }
+  ctaCallback?: FunctionType
+  onCancel?: FunctionType
+}
+
+export const AICBenefitsInfoModal: React.FunctionComponent<IAICBenefitsInfoModal> = (props) => {
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
+  const { aicBenefitsModalType, onModalHide, benefitsData, ctaCallback, onCancel } = props
+
+  const [isButtonLoading, setIsButtonLoading] = useState(false)
+
+  const modalData = aicBenefitsModalConfig[aicBenefitsModalType] || {}
+
+  const title = modalData.title?.replace('__WITHDRAWALS__', benefitsData?.freeStdWithdrawalCount || 3).replace('__RAKEBACK__', benefitsData?.rakebackPercentage)
+  const info = modalData.info?.replace('__WITHDRAWALS__', benefitsData?.freeStdWithdrawalCount || 3).replace('__RAKEBACK__', benefitsData?.rakebackPercentage).replace('__POWER_UP_DURATION__', benefitsData?.powerUpDurationInHours).replace('__POWER_UP_COUNT__', benefitsData?.powerUpCount)
+  const shouldBeBold = modalData.shouldBeBold?.replace('__WITHDRAWALS__', benefitsData?.freeStdWithdrawalCount || 3).replace('__RAKEBACK__', benefitsData?.rakebackPercentage)
+
+  const onProceed = async () => {
+    setIsButtonLoading(true)
+    await ctaCallback?.()
+    setIsButtonLoading(false)
+  }
+
+  return (
+    <SwipeModal
+      tag={'aicBenefitsModal'}
+      isVisible={aicBenefitsModalType !== ''}
+      onBackdropPress={onModalHide}
+      slideDirection={'bottom'}
+      onModalHide={onModalHide}
+      animationOffset={-500}
+      showHeader={false}
+      containerStyle={styles.InfoModalContainer}
+      enableSwipe={true}
+    >
+      <CustomView style={styles.InfoDetailsContainer}>
+        <CustomView style={styles.InfoHeaderRow}>
+          <CustomImage source={getImage(modalData.image)} style={styles.HeaderIcon} />
+          <CustomText style={styles.InfoTitle}>
+            {title}
+          </CustomText>
+        </CustomView>
+        <CustomView style={styles.InfoDetails}>
+          <CustomText style={styles.InfoSubTitle}>
+            {shouldBeBold
+              ? <BoldedText text={info} shouldBeBold={shouldBeBold} BoldStyle={styles.BoldStyle} />
+              : info
+            }
+          </CustomText>
+        </CustomView>
+        {modalData.actionCta ?
+          <CustomView style={styles.RowCenter}>
+            <CustomButton title={'Cancel'} type="solid" style={styles.CancelButtonStyle} titleStyle={styles.CancelButtonTextStyle} onPress={onCancel ? onCancel : onModalHide} />
+            <CustomButton title={'Confirm'} type="solid" style={styles.ProceedButtonStyle} titleStyle={styles.ButtonTextStyle} onPress={onProceed} isLoading={isButtonLoading} disabled={isButtonLoading} />
+          </CustomView>
+          : <CustomButton title={'Close'} type="solid" style={styles.ButtonStyle} titleStyle={styles.ButtonTextStyle} onPress={onModalHide} />}
+      </CustomView>
+      <CustomImage source={getImage('image_aic_benefits_modal_bg')} style={styles.HeaderBg} resizeMode={'contain'}/>
+    </SwipeModal>
+  )
+}

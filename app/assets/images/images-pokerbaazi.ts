@@ -391,6 +391,23 @@ export const AllImages = [
   'instant_withdraw_rounded_background',
   'pineapple_blue',
 
+  // ALL-In Club
+  'aic_member_icon',
+  'aic_member_background',
+  'aic_power_up_icon',
+  'aic_gaming_experience_icon',
+  'aic_info_popup_background',
+  'aic_power_up_info_background',
+  'aic_power_up_benefits_background',
+  'aic_gaming_experience_background',
+  'aic_premium',
+  'aic_locked',
+  'aic_player_power_up',
+  'aic_player_power_down',
+  'aic_power_up_avatar_ring',
+  'aic_self_power_up_border',
+  'aic_power_up_glow',
+
   //   Leaderboard
   'leaderboard_round',
   'hexagon_black',
@@ -841,8 +858,78 @@ export const AllImages = [
   'upi_logo',
   'image_npc_winner_state',
   'image_refund_ticket',
-  'image_success_tick'
+  'image_success_tick',
 
+  //AIC
+  'image_aic_card_non_member',
+  'image_aic_card_member',
+  'image_aic_card_bg',
+  'images_benefits_card_bg',
+  'images_power_up_card_bg',
+  'image_boost_icon',
+  'image_withdraw_icon',
+  'image_rakeback_icon',
+  'images_support_icon',
+  'images_tickets_icon',
+  'image_aic_letter',
+  'image_aic_pb_blue_logo',
+  'image_aic_pb_golden_logo',
+  'image_button_gradient',
+
+  'image_aic_invite_speaker',
+  'image_aic_invite_message',
+  'image_aic_icon',
+  'image_aic_invite_icon',
+  'image_aic_pb_icon',
+  'image_aic_benefits_modal_bg',
+  'image_aic_card_right_star_bg',
+  'image_aic_card_bottom_star_bg',
+  'image_aic_card_top_star_bg',
+  'image_aic_count_circle',
+  'image_aic_card_no_star_bg',
+  'image_aic_discounted_ticket_bg',
+  'image_aic_first_rank',
+  'image_aic_trophy',
+  'image_aic_money',
+  'image_aic_header_bg',
+  'image_aic_card_lines_bg',
+  'image_aic_card_right_left_lines_bg',
+  'image_aic_card_low_lines_bg',
+  'image_aic_highlight_border',
+  'image_gold_arrow',
+  'image_aic_lock_icon',
+  'image_aic_power_up_icon',
+  'image_aic_lines_down',
+  'image_aic_power_up_rakeback_icon',
+  'image_aic_clock_icon',
+  'image_aic_terms_conditions_icon',
+  'image_aic_activity_tracker',
+  'image_aic_arrow',
+  'image_aic_membership_select_bg',
+  'image_aic_logo_glow',
+  'image_aic_ring',
+  'image_discounted_tickets_bottom_bg',
+  'image_discounted_tickets_top_bg',
+  'image_aic_banner_bg',
+  'image_aic_transaction_icon',
+  'image_aic_drawer_icon',
+  'image_aic_filter_icon',
+  'image_aic_enter_icon',
+  'image_aic_gradient_traingle',
+  'image_aic_drawer_bg',
+  'image_aic_more_bg',
+  'image_aic_transparent',
+  'image_aic_savings_bg',
+
+  'aic_membership_pattern',
+  'aic_membership_chip_pattern',
+  'aic_discount_chip_bg',
+  'buy_chips_price_bg_light',
+  'aic_rebuy_chip_pattern',
+  'aic_join_now_pattern',
+  'aic_join_now_logo',
+  'aic_arrow',
+  'lock_icon'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -1237,6 +1324,31 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'ring_rank_4': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/ring-rank-4.webp`)
     case 'text_congratulations': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/text-congratulations.webp`)
     case 'avatar_ring_rank_1': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/avatar-ring-rank-1.webp`)
+
+    // All-In Club
+    case 'aic_member_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-member-icon.webp`)
+    case 'aic_member_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-member-background.webp`)
+    case 'aic_power_up_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-icon.webp`)
+    case 'aic_gaming_experience_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-gaming-experience-icon.webp`)
+    case 'aic_info_popup_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-info-popup-background.webp`)
+    case 'aic_power_up_info_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-info-background.webp`)
+    case 'aic_power_up_benefits_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-benefits-background.webp`)
+    case 'aic_gaming_experience_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-gaming-experience-background.webp`)
+    case 'aic_premium': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-premium.webp`)
+    case 'aic_locked': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-locked.webp`)
+    case 'aic_player_power_up': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-player-power-up.webp`)
+    case 'aic_player_power_down': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-player-power-down.webp`)
+    case 'aic_power_up_avatar_ring': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-avatar-ring.webp`)
+    case 'aic_self_power_up_border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-self-power-up-border.webp`)
+    case 'aic_power_up_glow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-glow.webp`)
+    case 'aic_discount_chip_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-discount-chip-bg.webp`)
+    case 'aic_membership_chip_pattern': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/membership-chip-pattern.webp`)
+    case 'buy_chips_price_bg_light': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/buy-chips-price-bg-light.webp`)
+    case 'aic_rebuy_chip_pattern': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-rebuy-chip-pattern.webp`)
+    case 'aic_join_now_pattern': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-join-now-pattern.webp`)
+    case 'aic_join_now_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-join-now-logo.webp`)
+    case 'aic_arrow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-arrow.webp`)
+    case 'lock_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/lock-icon.webp`)
 
     case 'rupee_coin_round_gradient': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/rupee-coin-round-gradient.webp`)
     case 'notes_three': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/notes-three.webp`)
@@ -1637,6 +1749,64 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'image_nps_post_three_medals': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-three-medals.webp`)
     case 'image_nps_champion': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/champion.webp`)
     case 'image_nps_fire_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-likes-fire-icon.webp`)
+    case 'image_aic_card_non_member': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-card-non-member.webp`)
+    case 'image_aic_card_member': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-card-member.webp`)
+    case 'image_aic_card_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-card-bg.webp`)
+    case 'images_benefits_card_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/benefits-cards-bg.webp`)
+    case 'images_power_up_card_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/power-up-card-bg.webp`)
+    case 'image_boost_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/boost-icon.webp`)
+    case 'image_withdraw_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/withdraw-icon.webp`)
+    case 'image_rakeback_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/rakeback-icon.webp`)
+    case 'images_support_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/support-icon.webp`)
+    case 'images_tickets_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/tickets-icon.webp`)
+    case 'image_aic_letter': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/letter.webp`)
+    case 'image_button_gradient': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/button-gradient.webp`)
+    case 'image_aic_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-icon.webp`)
+    case 'image_aic_invite_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/invite-icon.webp`)
+    case 'image_aic_pb_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-pb-icon.webp`)
+    case 'image_aic_benefits_modal_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/benefits-modal-bg.webp`)
+    case 'image_aic_card_right_star_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-card-right-star-bg.webp`)
+    case 'image_aic_card_bottom_star_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-card-bottom-star-bg.webp`)
+    case 'image_aic_card_top_star_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-card-top-star-bg.webp`)
+    case 'image_aic_count_circle': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-count-circle.webp`)
+    case 'image_aic_card_no_star_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-card-no-star-bg.webp`)
+    case 'image_aic_discounted_ticket_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/discounted-ticket-bg.webp`)
+    case 'image_aic_first_rank': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-first-rank.webp`)
+    case 'image_aic_trophy': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-trophy.webp`)
+    case 'image_aic_money': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-money.webp`)
+    case 'image_aic_header_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/header-bg.webp`)
+    case 'image_aic_card_lines_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-card-lines-bg.webp`)
+    case 'image_aic_card_right_left_lines_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-card-right-left-lines-bg.webp`)
+    case 'image_aic_pb_blue_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/pb-blue.webp`)
+    case 'image_aic_pb_golden_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/pb-golden.webp`)
+    case 'image_aic_invite_speaker': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/invite-speaker.webp`)
+    case 'image_aic_invite_message': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/invite-message.webp`)
+    case 'image_aic_card_low_lines_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-card-low-lines-bg.webp`)
+    case 'image_aic_highlight_border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-highlight-border.webp`)
+    case 'image_gold_arrow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/gold-arrow.webp`)
+    case 'image_aic_lock_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-lock-icon.webp`)
+    case 'image_aic_power_up_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/power-up-icon.webp`)
+    case 'image_aic_lines_down': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/lines-down.webp`)
+    case 'image_aic_power_up_rakeback_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/power-up-rakeback-icon.webp`)
+    case 'image_aic_clock_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-clock-icon.webp`)
+    case 'image_aic_terms_conditions_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/terms-condition-icon.webp`)
+    case 'image_aic_arrow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-arrow.webp`)
+    case 'image_aic_membership_select_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/membership-select-bg.webp`)
+    case 'image_aic_logo_glow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-logo-glow.webp`)
+    case 'image_aic_ring': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-ring.webp`)
+    case 'image_aic_activity_tracker': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-activity-tracker1.webp`)
+    case 'image_discounted_tickets_bottom_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/discounted-tickets-bottom-bg.webp`)
+    case 'image_discounted_tickets_top_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/discounted-tickets-top-bg.webp`)
+    case 'image_aic_banner_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-banner-bg.webp`)
+    case 'image_aic_transaction_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-cashier-icon.webp`)
+    case 'image_aic_drawer_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-drawer-icon.webp`)
+    case 'image_aic_filter_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-filter-icon.webp`)
+    case 'image_aic_enter_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-enter-icon.webp`)
+    case 'image_aic_gradient_traingle': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-gradient-triangle.webp`)
+    case 'image_aic_drawer_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-drawer-bg.webp`)
+    case 'image_aic_more_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-more-bg.webp`)
+    case 'image_aic_transparent': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-transparent.webp`)
+    case 'image_aic_savings_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-savings-bg.webp`)
 
     case 'tds_promotion_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-promo-icon.webp`)
     case 'tds_promotion_withdraw': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-withdraw.webp`)

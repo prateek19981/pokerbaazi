@@ -19,10 +19,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   UserInfoContainer: {
-    paddingTop: Device.statusBarHeight + 10,
-    paddingBottom: 10,
     backgroundColor: colors.palette.black1618
-  } as ViewStyle,
+  } as ImageStyle,
 
   UserInfoContainerTouchable: {
     flexDirection: 'row',
@@ -36,6 +34,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 8,
     borderWidth: 2,
     borderColor: colors.palette.white86
+  } as ImageStyle,
+
+  AvatarAicImage: {
+    borderWidth: 0
   } as ImageStyle,
 
   UserDetails: {
@@ -251,5 +253,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 6
-  } as ViewStyle
+  } as ViewStyle,
+  AicIcon: {
+    width: 20,
+    height: 22
+  },
+  AicTransparentImage: {
+    width: 64,
+    height: 78,
+    position: 'absolute',
+    bottom: -26,
+    right: '30%'
+  },
+  UserBgImageContainer: {
+    paddingTop: Device.statusBarHeight + 10,
+    paddingBottom: 10
+  } as ImageStyle
 })

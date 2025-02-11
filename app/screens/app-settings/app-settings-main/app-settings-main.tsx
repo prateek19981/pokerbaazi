@@ -4,13 +4,14 @@ import { useIsFocused, useNavigation } from '@react-navigation/native'
 import Reanimated, { runOnJS, useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, ContactSupportMenu, CustomImage, CustomText, CustomTouchableOpacity, HeaderAddCashButton, Icon, IconAvatar, PulsatingDot, ScreenHeader, Switch, CustomPressable } from '@components'
+import { CardView, ContactSupportMenu, CustomImage, CustomText, CustomTouchableOpacity, HeaderAddCashButton, Icon, IconAvatar, PulsatingDot, ScreenHeader, Switch, CustomPressable, CustomImageBackground } from '@components'
 import { Device, images, parseBool, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { palette, useTheme } from '@theme'
 import { config } from '@config'
 import { useStores } from '@models'
 
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
+import { getImage } from '@assets'
 
 interface MenuItemType {
   key: string
@@ -111,13 +112,13 @@ const SettingsRow = observer(({ item, index, menuSection, handleNavigate }: Menu
       <View style={styles.SettingsItemContainer}>
         <View testID={`${item?.key}-left-content`} style={styles.SettingsIconTitleContainer}>
           <View style={[styles.IconContainer, { backgroundColor: item.iconColor }]}>
-            <CustomImage source={images[item.iconName]} style={styles.IconImage}/>
+            <CustomImage source={images[item.iconName]} style={styles.IconImage} />
           </View>
           <CustomText style={[styles.SettingsTitleText, item.disabled && styles.SettingsTitleTextDisabled]}>{title}</CustomText>
         </View>
-        <RightComponent item={item}/>
+        <RightComponent item={item} />
       </View>
-      {index !== (optionsLength - 1) && <View style={styles.SettingsBottomBorder}/>}
+      {index !== (optionsLength - 1) && <View style={styles.SettingsBottomBorder} />}
     </CustomTouchableOpacity>
   )
 })
@@ -129,7 +130,7 @@ const SettingsSection = ({ menuSection, handleNavigate }: MenuComponentType) => 
   return (
     <View style={styles.SectionContainer} key={menuSection.key}>
       {menuSection.items.map((item: MenuItemType, index: number) => (
-        <SettingsRow key={item.key} menuSection={menuSection} item={item} index={index} handleNavigate={handleNavigate}/>
+        <SettingsRow key={item.key} menuSection={menuSection} item={item} index={index} handleNavigate={handleNavigate} />
       ))}
     </View>
   )
@@ -139,6 +140,7 @@ const ProfileSection = observer(({ menuSection, handleNavigate }: MenuComponentT
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
+  const {aicMemberData} = store.AICStore
 
   const { avatarImage, userNickname, activeAvatar, avatarExternalImage } = store.AuthStore
 
@@ -158,21 +160,23 @@ const ProfileSection = observer(({ menuSection, handleNavigate }: MenuComponentT
   return (
     <CustomPressable onPress={() => handleNavigate(item)} key={item.key}>
       <CardView testID={item.key} style={styles.ProfileContainer}>
-        <View style={styles.ProfileAvatarInformationContainer}>
-          <View style={styles.ProfileAvatarContainer}>
-            <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
+        <CustomImageBackground source={aicMemberData?.aicActiveMember ? getImage('image_aic_more_bg') : null} style={styles.ProfileAicContainer} resizeMode='stretch'>
+          <View style={styles.ProfileAvatarInformationContainer}>
+            <View style={styles.ProfileAvatarContainer}>
+              <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} showAic={aicMemberData?.aicActiveMember}/>
+            </View>
+            <View style={styles.ProfileInformationContainer}>
+              <CustomText style={styles.UserNickName}>{userNickname}</CustomText>
+              <CustomText ellipsizeMode='tail' numberOfLines={1} style={styles.UserNickNameHelper}>
+                {personalInfo}
+              </CustomText>
+              <CustomText style={styles.UserNickNameHelper}>Profile Information, Account Security</CustomText>
+            </View>
           </View>
-          <View style={styles.ProfileInformationContainer}>
-            <CustomText style={styles.UserNickName}>{userNickname}</CustomText>
-            <CustomText ellipsizeMode='tail' numberOfLines={1} style={styles.UserNickNameHelper}>
-              {personalInfo}
-            </CustomText>
-            <CustomText style={styles.UserNickNameHelper}>Profile Information, Account Security</CustomText>
+          <View style={styles.ProfileArrowContainer}>
+            <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2} />
           </View>
-        </View>
-        <View style={styles.ProfileArrowContainer}>
-          <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
-        </View>
+        </CustomImageBackground>
       </CardView>
     </CustomPressable>
   )
@@ -211,7 +215,7 @@ export const AppSettingsMain = observer(() => {
         }
       ])
     } else if (item.key === 'poker-school' && Device.isAndroid) {
-      Linking.openURL(item.navigationParams.uri).then(() => {})
+      Linking.openURL(item.navigationParams.uri).then(() => { })
     } else if (item.navigateTo) {
       if (item.key === 'responsible-gaming') {
         trackEventCleverTap(TRACK_EVENTS.RG_SECTION_CLICKED, store.AuthStore, { source: 'more-settings' })
@@ -261,9 +265,9 @@ export const AppSettingsMain = observer(() => {
       >
         {moreConfig.sections.map((menuSection: MenuSectionType) => {
           if (menuSection.key === 'profile-options') {
-            return <ProfileSection menuSection={menuSection} key={menuSection.key} handleNavigate={handleNavigate}/>
+            return <ProfileSection menuSection={menuSection} key={menuSection.key} handleNavigate={handleNavigate} />
           } else {
-            return <SettingsSection menuSection={menuSection} key={menuSection.key} handleNavigate={handleNavigate}/>
+            return <SettingsSection menuSection={menuSection} key={menuSection.key} handleNavigate={handleNavigate} />
           }
         })}
         <View style={styles.PaddingBottom} />

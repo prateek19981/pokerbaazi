@@ -21,6 +21,7 @@ export const homeConfig = {
       },
       touchableType: 'opacity'
     },
+    { key: 'AIC_STRIP', order: 15 },
     {
       buttonTextStyle: null,
       force: true,
@@ -111,6 +112,7 @@ export const homeConfig = {
         fontWeight: '700'
       }
     },
+    { key: 'AIC_TILE', order: 25 },
     {
       force: true,
       key: 'UPDATE_USERNAME',

@@ -32,15 +32,13 @@ export const BuyIn: React.FunctionComponent<BuyInProps> = observer((props) => {
   const [buyInToolTipPosition, setBuyInToolTipPosition] = useState({ top: 0, left: 0 })
   const buyInContainerRef = useRef(null)
 
-  const toolTipHeight = useMemo(() => {
-    return (buyInDetails?.length * 24) + 40
-  }, [buyInDetails?.length])
+  const toolTipHeight = useMemo(() => (buyInDetails?.length * 24) + 40, [buyInDetails?.length])
 
   const showBuyInToolTip = useRef(() => {
     buyInContainerRef.current?.measure((_x: number, _y: number, _width: number, height: number, _pageX: number, pageY: number) => {
       setBuyInToolTipPosition({
         top: pageY + TOOLTIP_ADJ + height,
-        left: 40,
+        left: 40
       })
       setBuyInToolTipVisible(true)
     })
@@ -50,42 +48,42 @@ export const BuyIn: React.FunctionComponent<BuyInProps> = observer((props) => {
     setBuyInToolTipVisible(false)
   }).current
 
-  const tooltipContentStyle = useMemo(() => {
-    return {
-      height: toolTipHeight,
-      width: TOOLTIP_WIDTH,
-      left: -20
-    } as ViewStyle
-  }, [toolTipHeight])
+  const tooltipContentStyle = useMemo(() => ({
+    height: toolTipHeight,
+    width: TOOLTIP_WIDTH,
+    left: -20
+  } as ViewStyle), [toolTipHeight])
 
-  const BuyInBreakup = () => isBuyInToolTipVisible ? (
-    <ReactNativeModal isVisible={true} onBackdropPress={hideBuyInToolTip} animationOutTiming={0} animationInTiming={300} animationIn={'fadeIn'} backdropColor={colors.palette.transparent} useNativeDriver={true}>
-      <CustomPressable
-        animated={false}
-        useRn={false}
-        style={[
-          styles.ToolTipContainer,
-          {
-            top: buyInToolTipPosition.top - (ARROW_SIZE / 2),
-            left: buyInToolTipPosition.left - ARROW_SIZE,
-          }
-        ]} onPress={hideBuyInToolTip}>
-        <View style={styles.ToolTipArrow} />
-        <View style={[styles.ToolTipContentContainer, tooltipContentStyle]}>
-          <View style={styles.ToolTipContent}>
-            {buyInDetails.map(({ value, type }, index: number) => {
-              const valueKLC = index === 4 ? `${value}%` : `₹${convertNumberToCommasKLC(Number(value), true, false, true)}`
-              return (
-                <View style={styles.RowContainerSpaced} key={type}>
-                  <CustomText style={styles.ToolTipTextType}>{type}</CustomText>
-                  <CustomText style={styles.ToolTipTextValue}>{valueKLC}</CustomText>
-                </View>
-              ) })}
+  const BuyInBreakup = () => isBuyInToolTipVisible
+    ? (
+      <ReactNativeModal isVisible={true} onBackdropPress={hideBuyInToolTip} animationOutTiming={0} animationInTiming={300} animationIn={'fadeIn'} backdropColor={colors.palette.transparent} useNativeDriver={true}>
+        <CustomPressable
+          animated={false}
+          useRn={false}
+          style={[
+            styles.ToolTipContainer,
+            {
+              top: buyInToolTipPosition.top - (ARROW_SIZE / 2),
+              left: buyInToolTipPosition.left - ARROW_SIZE
+            }
+          ]} onPress={hideBuyInToolTip}>
+          <View style={styles.ToolTipArrow} />
+          <View style={[styles.ToolTipContentContainer, tooltipContentStyle]}>
+            <View style={styles.ToolTipContent}>
+              {buyInDetails.map(({ value, type }, index: number) => {
+                const valueKLC = index === 4 ? `${value}%` : `₹${convertNumberToCommasKLC(Number(value), true, false, true)}`
+                return (
+                  <View style={styles.RowContainerSpaced} key={type}>
+                    <CustomText style={styles.ToolTipTextType}>{type}</CustomText>
+                    <CustomText style={styles.ToolTipTextValue}>{valueKLC}</CustomText>
+                  </View>
+                ) })}
+            </View>
           </View>
-        </View>
-      </CustomPressable>
-    </ReactNativeModal>
-  ) : null
+        </CustomPressable>
+      </ReactNativeModal>
+    )
+    : null
 
   return (
     <>

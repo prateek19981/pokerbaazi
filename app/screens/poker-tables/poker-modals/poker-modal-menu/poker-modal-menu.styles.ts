@@ -2,7 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
-import { MODAL_WIDTH } from '../constants'
+import { MODAL_WIDTH, POPUP_MARGIN_HORIZONTAL, POPUP_WIDTH } from '../constants'
 
 export const styles = StyleSheet.create({
   PokerMenuModal: {
@@ -80,6 +80,220 @@ export const styles = StyleSheet.create({
     marginBottom: 16,
     minWidth: 280
   } as ViewStyle,
+
+  PowerUpContainer: {
+    padding: 16,
+    minWidth: '90%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-end'
+  } as ViewStyle,
+
+  PowerUpInfoContainer: {
+    gap: 8
+  } as ViewStyle,
+
+  PowerUpHeaderContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  AICIcon: {
+    width: 40,
+    height: 40,
+    marginLeft: -10
+  } as ImageStyle,
+
+  PowerUpPopUpHeader: {
+    fontSize: 16,
+    lineHeight: 24,
+    fontFamily: fonts.semibold,
+    color: colors.palette.white
+  } as TextStyle,
+
+  PowerUpInfo: {
+    flexDirection: 'row',
+    gap: 8,
+    alignItems: 'center'
+  } as ViewStyle,
+
+  PowerUpInfoText: {
+    fontFamily: fonts.bold,
+    fontSize: 14,
+    color: colors.palette.white
+  } as TextStyle,
+
+  PowerUpBars: {
+    flexDirection: 'row',
+    gap: 4
+  } as ViewStyle,
+
+  PowerUpBar: {
+    width: 4,
+    height: 12,
+    borderRadius: 4,
+    backgroundColor: colors.palette.grey808
+  } as ViewStyle,
+
+  ActivePowerUpBar: {
+    backgroundColor: colors.palette.orangeE5B
+  } as ViewStyle,
+
+  PowerUpActionContainer: {
+    borderRadius: 6,
+    paddingVertical: 8,
+    paddingHorizontal: 11,
+    borderWidth: 0.5,
+    borderColor: colors.palette.goldCA9,
+    backgroundColor: colors.palette.grey110
+  } as ViewStyle,
+
+  RemainingTimeActionContainer: {
+    paddingVertical: 5
+  } as ViewStyle,
+
+  ActivateContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6
+  } as ViewStyle,
+
+  PowerUpIcon: {
+    height: 16,
+    width: 16
+  } as ImageStyle,
+
+  ActivateText: {
+    fontSize: 10,
+    lineHeight: 12,
+    fontFamily: fonts.semibold,
+    color: colors.palette.white
+  } as TextStyle,
+
+  DeactivateText: {
+    color: colors.palette.white48
+  } as TextStyle,
+
+  RemainingTimeContainer: {
+    alignItems: 'center'
+  } as ViewStyle,
+
+  RemainingText: {
+    color: colors.palette.whiteE6F,
+    fontFamily: fonts.regular,
+    fontSize: 8
+  } as TextStyle,
+
+  RemainingTimeBlock: {
+    flexDirection: 'row',
+    gap: 4,
+    alignItems: 'center'
+  } as ViewStyle,
+
+  RemainingTime: {
+    color: colors.palette.orangeE5B,
+    fontFamily: fonts.bold,
+    fontSize: 10
+  } as TextStyle,
+
+  PowerUpContainerBackground: {
+    right: 0,
+    height: 100,
+    width: 200,
+    position: 'absolute',
+    zIndex: -1
+  } as ImageStyle,
+
+  BottomSheetBackgroundStyle: {
+    backgroundColor: colors.sideDrawerBackgroundColorV2
+  } as ViewStyle,
+
+  BottomSheetContainerStyle: {
+    width: POPUP_WIDTH,
+    marginHorizontal: POPUP_MARGIN_HORIZONTAL
+  } as ViewStyle,
+
+  ParentContainer: {
+    flex: 1
+  } as ViewStyle,
+
+  AICInfoPopupBackground: {
+    height: 140,
+    width: 140,
+    right: 0,
+    top: -14,
+    position: 'absolute'
+  } as ImageStyle,
+
+  HeaderContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: 16,
+    gap: 8
+  } as ViewStyle,
+
+  PowerUpHeader: {
+    textAlign: 'center',
+    color: colors.sideDrawerHeaderTextColorV2,
+    fontSize: 18,
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  PowerUpInfoIcon: {
+    height: 16,
+    width: 16
+  } as ImageStyle,
+
+  PopUpContainer: {
+    marginHorizontal: 16,
+    marginBottom: 16,
+    padding: 16,
+    borderRadius: 16,
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
+    gap: 8
+  } as ViewStyle,
+
+  PowerUpSubHeader: {
+    color: colors.sideDrawerHeaderTextColorV2,
+    fontSize: 14,
+    lineHeight: 20,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  PowerUpDescription: {
+    color: colors.noteTextColor,
+    fontSize: 12,
+    lineHeight: 16,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  Buttons: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    marginHorizontal: 16,
+    marginVertical: 4
+  } as ViewStyle,
+
+  ConfirmButton: {
+    borderRadius: 8,
+    backgroundColor: colors.palette.black1A1,
+    paddingVertical: 8,
+    width: 156,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  Proceed: {
+    backgroundColor: colors.palette.green0F
+  } as ViewStyle,
+
+  ButtonText: {
+    fontSize: 14,
+    lineHeight: 24,
+    color: colors.palette.greyE9E,
+    fontFamily: fonts.medium
+  } as TextStyle,
 
   ProfileArrow: {
     flex: 1,

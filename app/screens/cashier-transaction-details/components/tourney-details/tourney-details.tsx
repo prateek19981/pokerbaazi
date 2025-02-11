@@ -9,6 +9,7 @@ import { convertNumberToCommasKLC } from '@utils'
 import { TransactionStatusBreakup } from '../../../cashier-transactions-v2/components/transaction-status-breakup/transaction-status-breakup'
 import { TransactionId } from '../transaction-id'
 import { makeStyles } from './tourney-details.styles'
+import { AicSavingStrip } from '../../../cashier-transactions-v2/components/aic-saving-strip'
 
 export const TourneyDetails = (props) => {
   const { colors } = useTheme()
@@ -54,7 +55,10 @@ export const TourneyDetails = (props) => {
           amountText={cashierTransactionListItemData.amountText}
           amountSubText={cashierTransactionListItemData.amountSubText}
           amountType={cashierTransactionListItemData.amountType}
+          amountBeforeDiscount={transactionDetails.buyInSaved ? +cashierTransactionListItemData.amountText + transaction.buyInSaved : 0}
         />
+
+        {!!transactionDetails.buyInSaved && <AicSavingStrip primartText={'ALL-IN CLUB'} secondaryText={'Buy-In Saved:'} amount={transactionDetails.buyInSaved} showNotch={false} containerStyle={styles.AicStripStyle}/>}
 
         {isTourneyRefund
           ? (

@@ -1,11 +1,11 @@
 import { getImage } from '@assets'
 import { DEFAULT_BLIND_LEVEL, DEFAULT_DYNAMIC_DATA, IBlindStructureData, IDynamicLobbyData } from '@baazi-games/connector-services'
-import { EBuyinBreakupTypes, IBuyinBreakupData } from '@baazi-games/connector-services/connector-sfs/constants.ts'
-import { CustomFastText, CustomImage, CustomImageBackground, CustomShadowedView, CustomTouchableOpacity, onPressInfo } from '@components'
+import { EBuyinBreakupTypes, IBuyinBreakupData, ITourneySubscriptionData } from '@baazi-games/connector-services/connector-sfs/constants.ts'
+import { AICBuyinModal, AicDiscountChip, CustomFastText, CustomImage, CustomImageBackground, CustomShadowedView, CustomText, CustomTouchableOpacity, CustomView, Icon, onPressInfo } from '@components'
 import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FC, useMemo } from 'react'
 import { View } from 'react-native'
@@ -16,6 +16,7 @@ import { LateRegComponentNGE } from '../late-reg/late-reg'
 import { ContentObject } from '../list-header/list-header'
 import { StartsInComponentNGE } from '../starts-in/starts-in'
 import { makeStyles } from './details-top-container.styles'
+import { useStores } from '@models'
 
 interface IDetailsTopContainerProps {
   tourneyDetails: TTourneyDetailsV2Type
@@ -24,7 +25,7 @@ interface IDetailsTopContainerProps {
 export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
+  const store = useStores()
   const { tourneyDetails } = props
 
   const stakeDetails: IBlindStructureData[] = useMemo(
@@ -52,11 +53,20 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     tourneyEndTimestamp = 0,
     regStartTimestamp = 0,
     buyInDetails = [],
-    totalBuyin = 0
+    totalBuyin = 0,
+    tournamentName
   } = dynamicLobbyData
+
+  const discountData: ITourneySubscriptionData = tourneyDetails?.discountData ? tourneyDetails.discountData as ITourneySubscriptionData : ({} as unknown as ITourneySubscriptionData)
+  const { subscribedMemberBuyin, isSubscriptionEnabled, discountedBuyInBreakup } = discountData
   const isEntryTicket: boolean = registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET
 
   const isTourneyFinished = [TOURNEY_LIST_STATUS.FINISHED].includes(tournamentStatus)
+
+  const isAICFeatureEnabled = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTourneyLobby
+  const isAICMember = store.AICStore.aicMemberData.aicMember
+  const isDiscounted = isAICFeatureEnabled && isAICMember && isSubscriptionEnabled
+  const isNonAICDiscounted = isAICFeatureEnabled && isSubscriptionEnabled && !isAICMember
 
   const getTimeValues = useMemo(() => {
     let timeTitle = ''
@@ -115,13 +125,18 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
         {transformedBuyInDetails.map(({ value, type }: IBuyinBreakupData) => {
           const valueKLC =
             type === EBuyinBreakupTypes.BOUNTY_PERCENTAGE ? `${value}%` : `₹${convertNumberToCommasKLC(Number(value), true, false, true)}`
+
+          const discountedBrekupRawVal = discountedBuyInBreakup?.[type]
+          const breakupValue = isDiscounted && discountedBrekupRawVal ? `₹${convertNumberToCommasKLC(discountedBrekupRawVal, true, false, true)}` : valueKLC
+          const shouldShowNonDiscounted = isDiscounted && discountedBrekupRawVal && discountedBrekupRawVal !== value
           return (
             <View style={styles.RowContainer} key={type}>
               <View style={styles.LabelContainer}>
                 <CustomFastText style={styles.Label}>{`${type}:`}</CustomFastText>
               </View>
               <View style={styles.ValueContainer}>
-                <CustomFastText style={styles.Value}>{valueKLC}</CustomFastText>
+                <CustomFastText style={styles.Value}>{breakupValue}</CustomFastText>
+                {shouldShowNonDiscounted ? <CustomText style={styles.ToolTipTextValueStrike}>{valueKLC}</CustomText> : null}
               </View>
             </View>
           )
@@ -137,6 +152,17 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
 
   const onBuyinInfoPress = (): void => {
     onPressInfo(BuyinBreakup, false, 'Buy-in')
+  }
+  const openAicBuyinModal = (): void => {
+    store.ToasterStore.showBottomSheetDialog({
+      id: 'AicBuyinModal',
+      children: <AICBuyinModal originalPrice={totalBuyin} discountedPrice={subscribedMemberBuyin} />,
+      handleComponent: null,
+      snapPoints: [600]
+    })
+    trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_LOBBY_AIC_INFO_CLICKED, store.AuthStore, {
+      tournament_name: tournamentName
+    })
   }
 
   const buyInContent: ContentObject[] = [
@@ -239,36 +265,56 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
         )
         : null}
       <View style={styles.BuyinPrizeInfoContainer}>
-        <CustomTouchableOpacity onPress={onBuyinInfoPress} disabled={isEntryTicket} style={styles.TimeSecondItem}>
-          <View style={styles.TimeSecondItemLeft}>
+        <CustomView style={styles.RowContainer}>
+          <CustomTouchableOpacity onPress={onBuyinInfoPress} disabled={isEntryTicket} style={styles.TimeSecondItem}>
+            <View style={styles.TimeSecondItemLeft}>
+              <View style={styles.BuyinPrizeInfoInnerContainer}>
+                <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[0].imageStyle]} source={buyInContent[0].image} />
+                {isDiscounted
+                  ?  <>
+                    <CustomFastText style={[styles.TextParagraph, buyInContent[0].valueStyle]}>{`${subscribedMemberBuyin}`}</CustomFastText>
+                    <CustomFastText style={[styles.StrikeThrough, buyInContent[0].valueStyle]}>{`₹${convertNumberToCommasKLC(buyInContent[0].value, true, false, true)}`}</CustomFastText>
+                  </>
+                  : <CustomFastText style={[styles.TextParagraph, buyInContent[0].valueStyle]}>{`${buyInContent[0].value}`}</CustomFastText>}
+              </View>
+              <View style={isDiscounted ? styles.AICBuyinConatainer : styles.BuyinLabelContainer}>
+                {isDiscounted && <CustomImage source={getImage('aic_member_icon')} style={styles.MemberIcon} resizeMode={'contain'} />}
+                <CustomFastText style={[styles.TextMinion, isDiscounted ? styles.AicBuyinText : null]}>{`${buyInContent[0].label}`}</CustomFastText>
+                <Icon name='info-icon-big' style={styles.InfoIcon} color={isDiscounted ? colors.palette.brownrgba : colors.palette.grey9D} />
+              </View>
+            </View>
+          </CustomTouchableOpacity>
+          <View style={styles.TimeSecondItem}>
             <View style={styles.BuyinPrizeInfoInnerContainer}>
-              <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[0].imageStyle]} source={buyInContent[0].image} />
-              <CustomFastText style={[styles.TextParagraph, buyInContent[0].valueStyle]}>{`${buyInContent[0].value}`}</CustomFastText>
+              <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[1].imageStyle]} source={buyInContent[1].image} />
+              <CustomFastText style={[styles.TextParagraph, buyInContent[1].valueStyle]}>{`${buyInContent[1].value}`}</CustomFastText>
             </View>
-            <View style={styles.BuyinLabelContainer}>
-              <CustomFastText style={styles.TextMinion}>{`${buyInContent[0].label}`}</CustomFastText>
-              <CustomImage style={styles.InfoIcon} source={getImage('image_info')} />
+            <CustomFastText style={styles.TextMinion}>{`${buyInContent[1].label}`}</CustomFastText>
+          </View>
+          <View style={styles.TimeSecondItem}>
+            <View style={styles.TimeSecondItemRight}>
+              <View style={styles.BuyinPrizeInfoInnerContainer}>
+                <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[2].imageStyle]} source={buyInContent[2].image} />
+                <CustomFastText style={[styles.TextParagraph, buyInContent[2].valueStyle]}>{`${buyInContent[2].value}`}</CustomFastText>
+              </View>
+              <View>
+                <CustomFastText style={styles.TextMinion}>{`${buyInContent[2].label}`}</CustomFastText>
+              </View>
             </View>
           </View>
-        </CustomTouchableOpacity>
-        <View style={styles.TimeSecondItem}>
-          <View style={styles.BuyinPrizeInfoInnerContainer}>
-            <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[1].imageStyle]} source={buyInContent[1].image} />
-            <CustomFastText style={[styles.TextParagraph, buyInContent[1].valueStyle]}>{`${buyInContent[1].value}`}</CustomFastText>
-          </View>
-          <CustomFastText style={styles.TextMinion}>{`${buyInContent[1].label}`}</CustomFastText>
-        </View>
-        <View style={styles.TimeSecondItem}>
-          <View style={styles.TimeSecondItemRight}>
-            <View style={styles.BuyinPrizeInfoInnerContainer}>
-              <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[2].imageStyle]} source={buyInContent[2].image} />
-              <CustomFastText style={[styles.TextParagraph, buyInContent[2].valueStyle]}>{`${buyInContent[2].value}`}</CustomFastText>
-            </View>
-            <View>
-              <CustomFastText style={styles.TextMinion}>{`${buyInContent[2].label}`}</CustomFastText>
-            </View>
-          </View>
-        </View>
+        </CustomView>
+        {isDiscounted ?
+          <CustomView style={[styles.AlertContainer, styles.ErrorAlert]}>
+            <Icon name='header-cross-filled' size={14} color={colors.palette.errorDark} />
+            <CustomFastText style={styles.AlertText}>Discounts Exclude Re-buys</CustomFastText>
+          </CustomView>
+          : null}
+
+        {isNonAICDiscounted ?
+          <CustomView style={styles.DiscountChipContainer}>
+            <AicDiscountChip buyIn={totalBuyin} membershipPrice={subscribedMemberBuyin} onPress={openAicBuyinModal} />
+          </CustomView>
+          : null}
       </View>
     </CustomShadowedView>
   )

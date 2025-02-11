@@ -1,6 +1,7 @@
 import { createStyleSheet, fonts } from '@theme'
 import { Device } from '@utils'
 import { TextStyle, ViewStyle, ImageStyle } from 'react-native'
+const LOTTIE_HEIGHT = (400 / 440) * Device.screenWidth
 
 export const makeStyles = createStyleSheet((colors) => ({
   SwipeContentStyle: {
@@ -12,7 +13,7 @@ export const makeStyles = createStyleSheet((colors) => ({
   },
   HeaderContainer: {
     overflow: 'visible',
-    height: Device.screenHeight / 5,
+    height: 200,
     justifyContent: 'flex-end'
   },
   PrimaryHeaderText: {
@@ -37,24 +38,27 @@ export const makeStyles = createStyleSheet((colors) => ({
   LetterContainer: {
     marginHorizontal: 24,
     paddingHorizontal: 16,
-    paddingTop: 24,
-    paddingBottom: 36,
+    paddingTop: 32,
+    paddingBottom: 32,
     borderRadius: 16,
     borderWidth: 0.4,
     borderColor: colors.palette.greyE2D,
     marginTop: 24,
-    zIndex: 5
+    zIndex: 5,
+    marginBottom: 8,
+    minHeight: Device.screenHeight * .3,
+    width: Device.screenWidth - 48
   },
   NameText: {
     color: colors.palette.goldAE,
-    fontSize: 14,
+    fontSize: 16,
     fontFamily: fonts.bold,
     lineHeight: 17,
     marginBottom: 8
   },
   LetterText: {
     color: colors.palette.gre7A7,
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: fonts.medium,
     lineHeight: 18
   },
@@ -63,9 +67,9 @@ export const makeStyles = createStyleSheet((colors) => ({
     height: 94
   },
   CenterContainer: {
-    justifyContent: 'center',
     alignItems: 'center',
-    height: Device.screenHeight * 0.6
+    minHeight: Device.screenHeight * 0.4,
+    justifyContent: 'center'
   },
   LinesHeaderBg: {
     width: '100%',
@@ -84,8 +88,8 @@ export const makeStyles = createStyleSheet((colors) => ({
     alignItems: 'center'
   },
   AicLogo: {
-    width: 38,
-    height: 43,
+    width: 63,
+    height: 72,
     position: 'absolute',
     zIndex: 10
   } as ImageStyle,
@@ -99,7 +103,8 @@ export const makeStyles = createStyleSheet((colors) => ({
     color: colors.palette.goldAE,
     fontSize: 12,
     fontFamily: fonts.medium,
-    lineHeight: 15
+    lineHeight: 15,
+    letterSpacing: 0.72
   },
   UserNameContainer: {
     borderRadius: 8,
@@ -138,19 +143,29 @@ export const makeStyles = createStyleSheet((colors) => ({
   } as ViewStyle,
   ScrollView: {
     width: '100%',
-    height: Device.screenHeight - 104
+    height: Device.screenHeight
+  },
+  ScrollContentContainerStyle: {
+    paddingBottom: 104
   },
   BottomContainer: {
     height: 104,
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.palette.white,
     paddingBottom: 34,
     paddingTop: 10,
-    width: '100%'
+    width: '100%',
+    position: 'absolute',
+    top: Device.screenHeight - 104
   } as ViewStyle,
-  ArrowDown: {
-    transform: [{ rotate: '90deg' }],
-    fontFamily: fonts.bold
-  },
+  ViewMoreContainer: {
+    height: 104,
+    backgroundColor: colors.palette.white,
+    paddingBottom: 34,
+    paddingTop: 10,
+    width: '100%',
+    position: 'absolute',
+    top: Device.screenHeight - 95
+  } as ViewStyle,
   ViewBenefitContainer: {
     justifyContent: 'center',
     alignItems: 'center'
@@ -161,42 +176,17 @@ export const makeStyles = createStyleSheet((colors) => ({
     lineHeight: 19,
     paddingBottom: 8
   } as TextStyle,
-  PowerUpCard: {
-    height: 167,
-    marginHorizontal: 16
-  },
-  CardsContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginHorizontal: 8
-  },
-  VerticleLines: {
-    marginHorizontal: 2,
-    flexDirection: 'row',
-    alignItems: 'center'
-  },
-  FirstLine: {
-    backgroundColor: colors.palette.black020,
+  Arrow: {
+    width: 8,
     height: 5,
-    width: 1,
-    marginHorizontal: 2
+    marginBottom: 6,
+    opacity: 1
+  } as ImageStyle,
+  OpacityLow: {
+    opacity: 0.5
   },
-  SecondLine: {
-    backgroundColor: colors.palette.black020,
-    height: 9,
-    width: 1,
-    marginHorizontal: 2
-  },
-  ThirdLine: {
-    backgroundColor: colors.palette.black020,
-    height: 13,
-    width: 1,
-    marginHorizontal: 2
-  },
-  RightPart: {
-    transform: [{ rotateZ: '180deg' }],
-    flexDirection: 'row',
-    alignItems: 'center'
+  OpacityMid: {
+    opacity: 0.7
   },
   HeaderRow: {
     marginVertical: 24,
@@ -216,12 +206,12 @@ export const makeStyles = createStyleSheet((colors) => ({
     fontFamily: fonts.medium
   },
   LottieContainer: {
-    width: '100%',
-    height: '100%',
+    width: Device.screenWidth,
+    height: LOTTIE_HEIGHT,
     position: 'absolute',
-    top: 10
+    top: 10 + (Device.screenHeight / 2) - 200 - LOTTIE_HEIGHT / 2
   },
-  LottieStyle: { width: '100%', height: '100%' },
+  LottieStyle: { width: '100%', height: '100%', zIndex: -1 },
   CrossIcon: {
     position: 'absolute',
     top: 44,
@@ -230,7 +220,8 @@ export const makeStyles = createStyleSheet((colors) => ({
     borderRadius: 120,
     backgroundColor: colors.palette.black008,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+
   },
   AllInClubText: {
     fontSize: 24,

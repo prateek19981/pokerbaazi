@@ -340,6 +340,11 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="HomeTourneyRegistered" getComponent={() => Screens.HomeTourneyRegistered} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="ReferralStack" getComponent={() => Screens.ReferAFriend} initialParams={RAF_FROM_OTHER_NAVIGATION} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierAddCash" getComponent={() => Screens.CashierAddCash} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="AICScreen" getComponent={() => Screens.AICScreen} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="AICDashboard" getComponent={() => Screens.AICDashboard} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="AICDiscountedTickets" getComponent={() => Screens.AICDiscountedTickets} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="AICActionHistory" getComponent={() => Screens.AICActionHistory} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="AICBenefitsScreen" getComponent={() => Screens.AICBenefitsScreen} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierOffers" getComponent={() => Screens.CashierOffers} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierTransactions" getComponent={() => Screens.CashierTransactions} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierTransactionDetails" getComponent={() => Screens.CashierTransactionDetails} options={styles.mainScreenConfig} />

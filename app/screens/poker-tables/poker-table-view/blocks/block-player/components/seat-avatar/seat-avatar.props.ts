@@ -5,7 +5,9 @@ export interface SeatAvatarRef {
   setAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage?: string) => void
   setLbRank: (lbRank: number) => void
   getLbRank: () => number | undefined
+  updateShouldShowPowerRing: (value: boolean) => void
 }
+
 export interface SeatAvatarProps {
   avatar?: number
 }

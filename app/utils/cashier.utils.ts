@@ -223,3 +223,11 @@ export const downloadFile = async (url: string, progressCallback: FunctionType =
     return false // Handle the case where download response is not successful
   }
 }
+
+export const getDifferenceInDays = (toDate: string, fromDate = ''): number => {
+  let differenceInMilliseconds
+  if (fromDate) differenceInMilliseconds = new Date(toDate).getTime() - new Date(fromDate).getTime()
+  else differenceInMilliseconds = new Date(toDate).getTime() - Date.now()
+  const differenceInDays = differenceInMilliseconds / (1000 * 60 * 60 * 24)
+  return differenceInDays
+}

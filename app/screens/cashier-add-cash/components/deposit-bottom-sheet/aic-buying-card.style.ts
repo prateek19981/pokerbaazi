@@ -1,0 +1,61 @@
+import { createStyleSheet, fonts } from '@theme'
+import { Device } from '@utils'
+import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
+
+export const makeStyles = createStyleSheet((colors) => ({
+  Container: {
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingTop: 24,
+    borderRadius: 16,
+    backgroundColor: colors.palette.white
+  } as ViewStyle,
+  Logo: { width: 46, height: 52, marginBottom: 18 } as ImageStyle,
+  HeaderPrimaryText: {
+    fontSize: 18,
+    lineHeight: 24,
+    color: colors.palette.grey373,
+    fontFamily: fonts.semibold,
+    marginBottom: 4
+  } as TextStyle,
+  HeaderSecondaryText: { fontSize: 12, lineHeight: 15, fontFamily: fonts.medium, color: colors.palette.gre7A7 } as TextStyle,
+  JoinText: {
+    fontSize: 14,
+    lineHeight: 17,
+    fontFamily: fonts.medium,
+    color: colors.palette.goldAE,
+    textAlign: 'center',
+    marginTop: 29,
+    marginBottom: 16
+  } as TextStyle,
+  CardContainer: { backgroundColor: colors.palette.whiteF3, borderRadius: 16, width: Device.screenWidth - 32, padding: 16, marginVertical: 8 } as ImageStyle,
+  CardSubContainer: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' } as ViewStyle,
+  LeftContainer: {justifyContent: 'flex-start'} as ViewStyle,
+  DiscountContainer: {paddingVertical: 4, paddingHorizontal: 8, borderRadius: 4, borderWidth: 0.4, borderColor: colors.palette.goldD8, flex: 0, alignSelf: 'flex-start'} as ViewStyle,
+  DiscountText: { fontSize: 10, lineHeight: 12, color: colors.palette.grey373, fontFamily: fonts.medium} as TextStyle,
+  MonthsText: { fontSize: 16, lineHeight: 19, color: colors.palette.grey373, fontFamily: fonts.bold, marginTop: 12 } as TextStyle,
+  PriceText: { fontSize: 14, lineHeight: 17, color: colors.palette.grey373 } as TextStyle,
+  StrikeValue: {} as TextStyle,
+  PriceContainer: {
+    paddingTop: 4
+  },
+  ValidText: {
+    fontSize: 12, lineHeight: 15, color: colors.palette.gre7A7, fontFamily: fonts.medium
+  },
+  BorderContainer: {
+    borderRadius: 16, width: '100%', padding: 2, marginVertical: 8, borderWidth: 0
+  },
+  RecommededContainer: {
+    padding: 4,
+    borderBottomLeftRadius: 4,
+    borderBottomRightRadius: 4,
+    position: 'absolute',
+    right: 20
+  } as ViewStyle,
+  RecommendText: {
+    fontSize: 10,
+    lineHeight: 12,
+    fontFamily: fonts.bold,
+    color: colors.palette.white
+  }
+}))

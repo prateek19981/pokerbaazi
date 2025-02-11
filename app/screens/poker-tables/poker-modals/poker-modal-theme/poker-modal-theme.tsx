@@ -2,7 +2,17 @@ import React, { forwardRef, JSX, Ref, useCallback, useImperativeHandle, useMemo,
 import { Image, ImageSourcePropType } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 
-import { CustomFastText, CustomImage, CustomPressable, CustomText, CustomView, IconCard, SwipeModal } from '@components'
+import {
+  AICMemberTag,
+  AICTagTypes,
+  CustomFastText,
+  CustomImage,
+  CustomPressable,
+  CustomText,
+  CustomView,
+  IconCard,
+  SwipeModal
+} from '@components'
 import { useStores } from '@models'
 import { delay, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from '@translate'
@@ -162,11 +172,15 @@ export const PokerModalTheme = forwardRef((_props: PokerModalThemeProps, ref: Re
           const isActive = index === themeModalData.selectedTheme
           const isFirst = index === 0
           const isLast = index === tableThemeData.length - 1
-
+          // TODO: [Manish] the logic to be added at the time of BE integration - Phase 2
+          const isPremiumTheme = false // !(index % 2)
+          const isAICMember = store.AICStore.aicMemberData.aicActiveMember
+          const isBasicMember = isPremiumTheme && !isAICMember
           return (
             <CustomPressable
               useRn={true}
               key={'table-theme-' + item.key}
+              disabled={isBasicMember}
               onPress={() => setSelectedTheme(index)}
               style={[
                 styles.Themes,
@@ -175,10 +189,11 @@ export const PokerModalTheme = forwardRef((_props: PokerModalThemeProps, ref: Re
                 isLast && styles.LastThemeItem
               ]}
             >
-              <CustomImage style={styles.SmallTableImg} source={item.imageSource} contentFit={'contain'}/>
+              <CustomImage style={[styles.SmallTableImg, isPremiumTheme && !isAICMember && styles.DisabledSmallTableImg]} source={item.imageSource} contentFit={'contain'}/>
               <CustomView style={styles.ThemesLabelContainer}>
                 <CustomFastText style={[styles.ThemesLabel, isActive && styles.ThemesActiveLabel]}>{item.name}</CustomFastText>
               </CustomView>
+              {isPremiumTheme && <AICMemberTag isAICMember={isAICMember} type={AICTagTypes.Theme} />}
             </CustomPressable>
           )
         })

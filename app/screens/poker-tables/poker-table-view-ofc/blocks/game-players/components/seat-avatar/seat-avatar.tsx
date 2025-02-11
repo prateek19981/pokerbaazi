@@ -3,37 +3,42 @@ import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } f
 import { CustomImage } from '@components'
 import { images } from '@utils'
 import { styles } from './seat-avatar.styles'
-import { useStores } from '@models'
 import { View } from 'react-native'
-import { getAvatarIcon, getAvatarImage } from '@assets'
+import { getAvatarIcon, getAvatarImage, getImage } from '@assets'
 
 export interface SeatAvatarRef {
   setAvatar: (avatarId: number) => void
+  updateShouldShowPowerRing: (value: boolean) => void
 }
 
 export interface SeatAvatarProps {
-  ref: Ref<SeatAvatarRef>
   avatar?: number
 }
 
 const SeatAvatarComponent = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) => {
 
   const { avatar = 1 } = props
-  const store = useStores()
 
   const [seatAvatarImage, setSeatAvatarImage] = useState(getAvatarImage(getAvatarIcon(avatar)))
+  const [seatFrame, setSeatFrame] = useState(images.image_frame_avatar)
+  const [shouldShowPowerRing, setShouldShowPowerRing] = useState<boolean>(false)
 
   const setAvatar = useRef((avatarId: number) => {
     const avatarImage = getAvatarImage(getAvatarIcon(avatarId))
     setSeatAvatarImage(avatarImage)
   }).current
 
-  useImperativeHandle(ref, () => ({ setAvatar }))
+  const updateShouldShowPowerRing = useRef((value: boolean) => {
+    setShouldShowPowerRing(value)
+    setSeatFrame(value ? getImage('aic_power_up_avatar_ring') : images.image_frame_avatar)
+  }).current
+
+  useImperativeHandle(ref, () => ({ setAvatar, updateShouldShowPowerRing }))
 
   return (
     <View style={styles.AvatarContainer}>
       <CustomImage style={styles.Avatar} contentFit={'contain'} source={seatAvatarImage} />
-      <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={images.image_frame_avatar} />
+      <CustomImage style={[styles.AvatarRing, shouldShowPowerRing && styles.PowerUpActiveRing]} contentFit={'contain'} source={seatFrame} />
     </View>
   )
 })

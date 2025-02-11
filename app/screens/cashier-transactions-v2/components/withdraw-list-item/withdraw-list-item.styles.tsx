@@ -7,7 +7,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     backgroundColor: colors.palette.greenED,
     marginHorizontal: 16,
     borderRadius: 54,
-    marginBottom: 16,
+    marginBottom: 16
   },
   WithdrawRefundText: {
     color: colors.palette.grey373,
@@ -15,7 +15,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     paddingHorizontal: 24,
     paddingVertical: 8,
     textAlign: 'center',
-    flex: 1,
+    flex: 1
   },
   InstantWithdrawMessageContainer: {
     backgroundColor: colors.palette.orange248,
@@ -23,7 +23,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     borderRadius: 54,
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 16
   },
   FailedTextContainer: {
     backgroundColor: colors.palette.pink252,
@@ -46,7 +46,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   InstantWithdrawTagContainer: {
     position: 'absolute',
-    top: -2,
+    top: 0,
     right: 0,
     zIndex: 2
   },
@@ -54,7 +54,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   InstantWithdrawBackground: {
     flexDirection: 'row',
     alignItems: 'center',
-    right: -9,
+    right: -9
   },
   InstantWithdrawText: {
     fontSize: 10,
@@ -63,7 +63,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     paddingLeft: 30,
     paddingRight: 18,
     paddingVertical: 5,
-    top: -1,
+    top: -1
   },
 
   LineThrough: {
@@ -72,13 +72,13 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   WithdrawRevertedGap: {
     marginTop: -11
   },
-  InstantWithdrawTimerMessageContainer : {
+  InstantWithdrawTimerMessageContainer: {
     backgroundColor: colors.palette.orange248,
     paddingHorizontal: 16,
     borderBottomLeftRadius: 16,
     borderBottomRightRadius: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: "space-between"
+    justifyContent: 'space-between'
   }
 })

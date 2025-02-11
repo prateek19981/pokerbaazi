@@ -271,7 +271,12 @@ const userActions = (self) => ({
   getActivePromotions: flow(function *(screenId: string, payload: ObjectType) {
     try {
       const data = yield Api.getActivePromotions(payload)
-      self.rootStore.PersonalisedTargetStoreV2.setActiveTargetsList(data.msg?.personalisedTargetData || {})
+      if (data.msg?.personalisedTargetData) self.rootStore.PersonalisedTargetStoreV2.setActiveTargetsList(data.msg?.personalisedTargetData || {})
+      if (data.msg?.aicMemberData) {
+        self.rootStore.AICStore.updateAicMemberData(data.msg?.aicMemberData || {})
+        self.rootStore.AICStore.checkAppIcon()
+      }
+
     } catch (error) {
       self.isLoadingProfileDetails = false
       self.rootStore.onApiError({ error, defaultError: 'getProfileDetailsFailed', sentryLogText: 'getProfileDetails' })

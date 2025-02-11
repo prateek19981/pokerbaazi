@@ -9,9 +9,9 @@ import * as FileSystem from 'expo-file-system'
 
 import { CustomFastText, CustomImage, CustomPressable, CustomTextInput, CustomTouchableOpacity, Icon, Switch, TABS_TYPE } from '@components'
 import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE, Device, debugNotificationPermissionGranted, PACK_VERSION, BUILD_VERSION, EXPO_RUNTIME } from '@utils'
-import { SnackbarStatus } from '@constants'
+import { APP_ICONS, SnackbarStatus } from '@constants'
 import { useStores } from '@models'
-import { CleverTap, Logger, UpdateAppIcon } from '@services'
+import { CleverTap, Logger, RNChangeIconService, UpdateAppIcon } from '@services'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 
@@ -55,6 +55,7 @@ enum ResetCountType {
   OFP_TIP_RF = 'ofp-tip-re-fantasy-count',
   OFP_TIP_EF = 'ofp-tip-enter-fantasy-count',
   BOMB_INFO = 'bomb-info-popup-count',
+  AIC_INFO = 'aic-info-popup-count',
   CHIPS_INFO = 'chips-offload-info-popup-count',
   OFP_TIP_AP = 'ofp-tip-automatic-placement-count',
   OFP_TIP_CT = 'ofp-tip-card-tracker',
@@ -84,6 +85,7 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.RIT_PLUS_ONE,
   ResetCountType.EV_CASHOUT,
   ResetCountType.BOMB_INFO,
+  ResetCountType.AIC_INFO,
   ResetCountType.CHIPS_INFO,
   ResetCountType.OFP_TIP_AP,
   ResetCountType.OFP_TIP_CT,
@@ -285,12 +287,11 @@ export const AppDebug = observer(() => {
   }
 
   const onChangeIconPress = async (): Promise<void> => {
-    const res: { [key: string]: string } | null = imageChanged ? await setDefaultIcon() : await setNewIcon()
-    if (res?.error && !res?.data) {
-      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: res?.error }, { translate: false })
-    } else {
-      setImageChanged(!imageChanged)
-    }
+    await store.AICStore.changeAppIcon(APP_ICONS.AIC)
+  }
+
+  const onDefaultIconPress = async (): Promise<void> => {
+    await store.AICStore.changeAppIcon(APP_ICONS.DEFAULT)
   }
 
   const getNativeDisplayData = async (): Promise<void> => {
@@ -517,6 +518,13 @@ export const AppDebug = observer(() => {
       key: ResetCountType.EV_CASHOUT,
       type: DebugMenuItem.TOGGLE,
       title: 'Reset EV Cashout Popup',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.AIC_INFO,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Reset AIC Popup',
       onPress: onPressMoM3,
       value: isM0M3User
     },
@@ -751,9 +759,15 @@ export const AppDebug = observer(() => {
   }
   const customItems = [
     {
+      key: 'default-app-icon',
+      type: DebugMenuItem.CUSTOM,
+      title: 'Default Icon',
+      onPress: onDefaultIconPress
+    },
+    {
       key: 'change-app-icon',
       type: DebugMenuItem.CUSTOM,
-      title: 'Change App Icon',
+      title: 'Change App Icon To AIC',
       onPress: onChangeIconPress
     }, {
       key: 'clear-async-storage',
@@ -898,6 +912,10 @@ export const AppDebug = observer(() => {
     store.AppStateStore.setBombPotDoubleBoardInfoPopUpCount(0)
   }
 
+  const resetAicPopUpCount = (): void => {
+    store.AppStateStore.setAicInfoPopUpCount(0)
+  }
+
   const resetChipsOffloadPopUpCount = (): void => {
     store.AppStateStore.setChipsOffloadInfoPopUpCount(0)
   }
@@ -977,6 +995,9 @@ export const AppDebug = observer(() => {
         break
       case ResetCountType.BOMB_INFO:
         onPress = resetBombPopUpCount
+        break
+      case ResetCountType.AIC_INFO:
+        onPress = resetAicPopUpCount
         break
       case ResetCountType.CHIPS_INFO:
         onPress = resetChipsOffloadPopUpCount

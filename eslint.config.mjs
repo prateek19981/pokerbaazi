@@ -91,7 +91,7 @@ export default [
       'react-hooks/exhaustive-deps': 'warn',
       'react-native/no-color-literals': 'error',
       'react-native/no-inline-styles': 'error',
-      'react-native/no-raw-text': ['error', { skip: ['CustomFastText', 'CustomText', 'CustomReanimatedText'] }],
+      'react-native/no-raw-text': ['error', { skip: ['CustomFastText', 'CustomReanimatedFastText', 'CustomText', 'CustomReanimatedText'] }],
       'react-native/no-single-element-style-arrays': 'error',
       'react-native/no-unused-styles': 'error',
       'react-native/sort-styles': 'off',

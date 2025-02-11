@@ -24,6 +24,7 @@ export const gameTableComponentsConfig = {
   blockSplashThePot: true,
   blockLeaderboard: true,
   blockPersonalizedTargets: true,
+  blockAllInClub: true,
 
   // Modals
   modalUserActionMain: true,
@@ -53,6 +54,7 @@ export const gameTableComponentsConfig = {
   modalRemoveChips: true,
   modalFestivities: true,
   trophyInfo: true,
+  modalAicPowerUp: true,
 
   // Tutorial specific modals
   modalUserTutorialAction: true,

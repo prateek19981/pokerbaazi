@@ -1,7 +1,7 @@
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { MODAL_WIDTH } from '../../../poker-modals/constants'
+import { MODAL_WIDTH, POPUP_MARGIN_HORIZONTAL, POPUP_WIDTH } from '../../../poker-modals/constants'
 import { Z_INDEX_MODALS } from '../../../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
@@ -167,6 +167,19 @@ export const styles = StyleSheet.create({
     colors.palette.green22,
     justifyContent: 'center',
     alignItems: 'center'
+  } as ViewStyle,
+
+  PowerUpContainer: {
+    marginTop: 16
+  } as ViewStyle,
+
+  BottomSheetBackgroundStyle: {
+    backgroundColor: colors.sideDrawerBackgroundColorV2
+  } as ViewStyle,
+  
+  BottomSheetContainerStyle: {
+    width: POPUP_WIDTH,
+    marginHorizontal: POPUP_MARGIN_HORIZONTAL
   } as ViewStyle,
 
 })

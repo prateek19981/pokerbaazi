@@ -1,11 +1,11 @@
 import { DATE_FORMAT, TRACK_EVENTS, getFormattedDate, trackEventCleverTap } from '@utils'
 import React, { useCallback, useMemo } from 'react'
 import { LeaderboardListItem } from '../leaderboad-list-item'
-import { PRIZE_TYPES, TOURNAMENT_BUY_IN_KEYS, TransactionStatus, TransactionSubType, TransactionType, TransactionsConfig, WithdrawalType, getTransactionStatusConfig, isTransactionFailed, isTransactionSuccess } from '@constants'
+import { BONUS_REWARD_SUB_TYPES, FEE_SAVED_REASON, PRIZE_TYPES, TOURNAMENT_BUY_IN_KEYS, TransactionStatus, TransactionSubType, TransactionType, TransactionsConfig, WithdrawalType, getTransactionStatusConfig, isTransactionFailed, isTransactionSuccess } from '@constants'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomLinearGradient, CustomTouchableOpacity, CustomView } from '@components'
 import { TournamentListItem } from '../tournament-list-item'
 import { useTheme } from '@theme'
 import { makeStyles } from './transaction-list-item.styles'
@@ -16,7 +16,7 @@ import { GameplayListItem } from '../gameplay-list-item'
 import { DepositListItem } from '../deposit-list-item'
 import { WithdrawListItem } from '../withdraw-list-item'
 import { OfpListItem } from '../ofp-list-item'
-import { SVGS } from '@assets'
+import { getImage, SVGS } from '@assets'
 
 export const TransactionIconConfig = {
   [TransactionSubType.DEPOSIT]: {
@@ -28,10 +28,10 @@ export const TransactionIconConfig = {
     [TransactionStatus.PENDING]: SVGS.DepositInProgress,
     [TransactionStatus.SUCCESS]: SVGS.WithdrawSuccess,
     [TransactionStatus.FAILED]: SVGS.DepositFailed,
-    [TransactionStatus.REVERTED]: SVGS.WithdrawReverted,
+    [TransactionStatus.REVERTED]: SVGS.WithdrawReverted
   },
   [TransactionSubType.WITHDRAW_FEE_REFUND]: {
-    [TransactionStatus.SUCCESS]: SVGS.WithdrawFeeRefund,
+    [TransactionStatus.SUCCESS]: SVGS.WithdrawFeeRefund
   }
 }
 
@@ -54,9 +54,7 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
   const rootStore = useStores()
   const navigation = useNavigation()
 
-  const addIndianLocaleToNumber = (number:number) => {
-    return number.toLocaleString('en-In')
-  }
+  const addIndianLocaleToNumber = (number: number) => number.toLocaleString('en-In')
 
   const statusConfig = getTransactionStatusConfig(transactionType, transaction.status, transaction.transType || transaction.creditedAs)
   const status = transaction.status?.trim().toUpperCase().replaceAll(/[ -]/g, '_')
@@ -73,6 +71,9 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
   const isTourneyRefundWithGst = (isTourneyRefund && transaction.subTypeKey === TransactionSubType.WINNINGS && processingFee)
   const isTournamentBuyIn = isTourneyRefund && TOURNAMENT_BUY_IN_KEYS.find((value) => transaction.transType === value) !== undefined
   const isTypeOfc = !isTypeGameplay && transaction.subTypeKey === 'ofc'
+  const isAicRakeback = transaction.subTypeKey === BONUS_REWARD_SUB_TYPES.AIC_RAKEBACK
+
+  const isAicWIthdrawOrTournyCard = (transaction.feeSavedReason === FEE_SAVED_REASON.AIC && !isTransactionFailed(status)) && status != TransactionStatus.REVERTED  || !!transaction.buyInSaved
 
   const amount = isTourneyRefundWithGst ? transaction.winningAmount : (transaction.netCashBack || transaction.amount)
   const availableBalance = addIndianLocaleToNumber(transaction.balance)
@@ -93,7 +94,7 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
       eventName = TRACK_EVENTS.DEPOSIT_CARD_CLICKED
       customData = {
         amount,
-        processing_fee: +((amount * transaction.gatewayFeeRate) / 100).toFixed(2) || 0,
+        processing_fee: +((amount * transaction.gatewayFeeRate) / 100).toFixed(2) || 0
       }
     } else if (transactionType === TransactionType.WITHDRAWALS) {
       eventName = TRACK_EVENTS.WITHDRAWAL_CARD_CLICKED
@@ -101,7 +102,7 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
         amount,
         processing_fee: transaction.feeDeducted || 0,
         tds: transaction.tdsDeducted || 0,
-        mode: transaction.paidMode || '',
+        mode: transaction.paidMode || ''
       }
     } else if (transactionType === TransactionType.LEADERBOARD) {
       let transformedMiniGameTypeIds = transaction?.miniGameTypeIds
@@ -114,7 +115,7 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
         game_type: transformedMiniGameTypeIds?.length ? transformedMiniGameTypeIds[0] : transaction.miniGameTypeId || '',
         big_blind: transaction?.leaderboardBlinds?.join(', ') || '',
         reward: transaction.amount || '',
-        list_type: transaction?.txnType || '',
+        list_type: transaction?.txnType || ''
       }
     } else if (transactionType === TransactionType.REWARDS) {
       let transformedMiniGameTypeIds = transaction?.miniGameTypeIds
@@ -127,7 +128,7 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
         game_type: transformedMiniGameTypeIds?.length ? transformedMiniGameTypeIds[0] : transaction.miniGameTypeId || '',
         big_blind: transaction?.leaderboardBlinds?.join(', ') || '',
         reward: transaction?.amount || 0,
-        list_type: transaction?.txnType || '',
+        list_type: transaction?.txnType || ''
       }
     }
     return { customData, eventName }
@@ -144,7 +145,7 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
       statusConfig,
       status,
       amount,
-      onRevert: () => onRevertPress(false),
+      onRevert: () => onRevertPress(false)
     })
   }, [transaction, transactionType, statusConfig, status, amount])
 
@@ -177,19 +178,32 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
   const depositCode = isSubTypeDeposit && !isTransactionFailed(status) && transaction.depositCode
   const isInstantWithdraw = transaction.withdrawType === WithdrawalType.INSTANT
 
+  const WrapperComponent = isAicWIthdrawOrTournyCard ? CustomLinearGradient : CustomView
+  const GradientColors = ['rgba(181, 137, 46, 0.10)', 'rgba(251, 236, 184, 0.10)']
   return (
+
     <CustomTouchableOpacity
-      style={[styles.Container, (!!depositCode || isInstantWithdraw) && styles.PaddingGap, (isTypeLeaderboard || isTypeOfc) && styles.GameBadgeMargin, isReward && styles.RewardContainer]}
       onPress={navigateToTransactionDetails}
       testID={`${transactionType + transaction.transId}`}
     >
-      {renderListItem()}
+      <WrapperComponent colors={GradientColors} style={[styles.Container, (!!depositCode || isInstantWithdraw) && styles.PaddingGap, (isTypeLeaderboard || isTypeOfc) && styles.GameBadgeMargin, (isReward || isAicRakeback) && styles.RewardContainer]} start={{ x: 0.0, y: 0.0 }}
+        end={{ x: 1, y: 0 }}
+        locations={[0.0986, 0.9821]}
+        useAngle={true}
+        angle={101}
+      >
+        {renderListItem()}
 
-      {(statusConfig.showDropDown || isTourneyRefund) ? (
-        <TransactionStatusBreakup data={statusConfig} transaction={transaction} />
-      ) : null}
+        {(statusConfig.showDropDown || isTourneyRefund)
+          ? (
+            <TransactionStatusBreakup data={statusConfig} transaction={transaction} isAicTourny={!!transaction.buyInSaved}/>
+          )
+          : null}
 
-      {isReward && <RewardShimmer />}
-    </CustomTouchableOpacity>
+        {isReward && <RewardShimmer />}
+        {(isAicWIthdrawOrTournyCard || isAicRakeback) && <CustomImage source={getImage('image_aic_lines_down')} style={[styles.AicLinesBg, isAicRakeback && styles.AicRakebackBg]} resizeMode={'stretch'} />}
+      </WrapperComponent>
+    </CustomTouchableOpacity >
+
   )
 })

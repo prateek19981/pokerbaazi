@@ -7,9 +7,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.grayF9,
     justifyContent: 'center',
     marginHorizontal: 16,
-    paddingVertical: 8, 
+    paddingVertical: 8,
     borderRadius: 54,
-    marginBottom: 16,
+    marginBottom: 16
   }as ViewStyle,
 
   TourneyWinBg: {
@@ -37,7 +37,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: colors.palette.grey,
     borderWidth: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   StatusCircleContainerActive: {
@@ -47,7 +47,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     borderWidth: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   StatusCircle: {
@@ -72,7 +72,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DashedLine: {
     height: 6,
     width: 1,
-    backgroundColor: colors.palette.grey,
+    backgroundColor: colors.palette.grey
   } as ViewStyle,
 
   LabelTextContainer: {
@@ -97,7 +97,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 11,
     color: colors.palette.grey373,
     textAlign: 'center',
-    paddingHorizontal: 24,
+    paddingHorizontal: 24
   },
 
   InnerPadding: {
@@ -120,12 +120,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.regular,
     flex: 1,
-    color: isDark ? colors.palette.white : colors.palette.black212,
+    color: isDark ? colors.palette.white : colors.palette.black212
   },
   WinningRowValue: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: isDark ? colors.palette.white : colors.palette.black212,
+    color: isDark ? colors.palette.white : colors.palette.black212
   },
   ProcessingRowContainer: {
     width: '100%',
@@ -143,16 +143,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.medium,
     flex: 1,
-    color: isDark ? colors.palette.white : colors.palette.black212,
+    color: isDark ? colors.palette.white : colors.palette.black212
   },
   NetAmountRowValue: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: isDark ? colors.palette.white : colors.palette.black212,
+    color: isDark ? colors.palette.white : colors.palette.black212
   },
   GreyLine: {
     width: '100%',
     height: 1,
     backgroundColor: isDark ? colors.palette.white1A : colors.palette.black0D
   },
+  YellowBackground: {
+    backgroundColor: colors.palette.yellowDF
+  }
 })

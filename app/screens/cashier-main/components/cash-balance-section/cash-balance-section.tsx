@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react'
 import { ScrollView } from 'react-native-gesture-handler'
 import { RefreshControl, View } from 'react-native'
 import { convertNumberToCommasKLC, delay, Device, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
-import { AnimatedNumber, CustomFastText, CustomImage, CustomLottieView, CustomPressable, CustomReanimatedText, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { AnimatedNumber, CustomFastText, CustomImage, CustomLottieView, CustomPressable, CustomReanimatedText, CustomTouchableOpacity, CustomView, Icon, AicStrip } from '@components'
 import { translate } from '@translate'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
@@ -63,6 +63,7 @@ export const CashBalanceSection: React.FunctionComponent<CashBalanceSectionProps
   const { birthdayMission = {} } = store.MissionsStore
   const navigation = useNavigation()
   const coinsLottieRef = useRef(null)
+  const {aicMemberData} = store.AICStore
 
   const capAnimationRotation = useSharedValue('0deg')
   const birthdayGiftTextOpacity = useSharedValue(0)
@@ -341,6 +342,7 @@ export const CashBalanceSection: React.FunctionComponent<CashBalanceSectionProps
             )
             : null}
         </View>
+        {aicMemberData?.aicMember && <AicStrip membershipExpiryDate={aicMemberData?.membershipExpiryDate} isPowerActive={aicMemberData?.isPowerActive} powerUpEndTime={aicMemberData?.powerUpEndTime} totalBenefits={aicMemberData?.totalBenefits} isAicMember={aicMemberData?.aicMember}/>}
       </View>
     </ScrollView>
   )

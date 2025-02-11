@@ -1,5 +1,45 @@
 import { gql } from '@apollo/client'
 
+const tourneyKeys = `{
+  tourneyId
+  tourneyName
+  tourneyShortName
+  lateRegEndTime
+  lateRegistrationEndTimeStamp
+  bountyTournament
+  isMultiDay
+  multiDayType
+  buyIn
+  isSubscriptionEnabled
+  subscribedMemberBuyin
+  startTime
+  gameId
+  status
+  firstRankPrize
+  serverUrl
+  lobbyName
+  playerCount
+  totalRebuyCount
+  totalReentryCount
+  winAmount
+  isEntryTicket
+  isPrizeTicket
+  prizeTicketsCount
+  timerTournament
+  parentTournamentId
+  featured
+  completionTime
+  isNGE
+  isSatellite
+  winTheButtons
+  tabs
+  isAddon
+  isRebuy
+  serverId
+  listingImg
+  detailsImg
+} `
+
 export const GET_TOURNEY_LIST = gql`
   query ListTournaments($Tab: Tab, $Category: [Category], $Format: [Format], $GameType: [GameType], $BuyIn: [BuyIn], $SortBy: SortBy, $buildType: String ) {
     listTournamentsV2(params: { tab: $Tab, category: $Category, format: $Format, gameType: $GameType, buyIn: $BuyIn, sortBy: $SortBy, lobbyType: TOURNAMENT, buildType: $buildType })

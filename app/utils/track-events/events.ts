@@ -194,6 +194,30 @@ const EV_CASHOUT_EVENTS = {
   EV_CASHOUT_TOGGLE_CLICKED: 'ev_cashout_toggle_clicked'
 }
 
+const AIC_EVENTS = {
+  AIC_INVITE_SPLASH_APPEARED: 'aic_invite_splash_appeared',
+  AIC_INVITE_VIEW_BENEFITS_CLICKED: 'aic_invite_view_benefits_clicked',
+  AIC_INVITE_DASHBOARD_CTA_CLICKED: 'aic_invite_dashboard_cta_clicked',
+  AIC_BENEFITS_INFO_CLICKED: 'aic_benefits_info_clicked',
+  AIC_WIDGET_CLICKED: 'aic_widget_clicked',
+  AIC_FAQ_CLICKED: 'aic_faq_clicked',
+  AIC_TNC_CLICKED: 'aic_tnc_clicked',
+  AIC_DB_TOURNAMENT_CLICKED: 'aic_db_tournament_clicked',
+  AIC_POWER_UP_MODAL_CLICKED: 'aic_power_up_modal_clicked',
+  AIC_DB_SAVINGS_TOGGLE_CLICKED: 'aic_db_savings_toggle_clicked',
+  AIC_DB_ALL_TIME_SAVINGS_CLICKED: 'aic_db_all_time_savings_clicked',
+  AIC_DB_HISTORY_FILTER_CLICKED: 'aic_db_history_filter_clicked',
+  AIC_DB_INVITE_SEND_CLIKED: 'aic_db_invite_send_cliked',
+  AIC_DB_INVITE_STATUS: 'aic_db_invite_status',
+  TABLE_HUD_AIC_INFO_CLICKED: 'table_hud_aic_info_clicked',
+  TABLE_HUD_POWERUP_INFO_CLICKED: 'table_hud_powerup_info_clicked',
+  GAME_MENU_POWERUP_ACTIVATE_CLICKED: 'game_menu_powerup_activate_clicked',
+  GAME_TABLE_POWERUP_MODAL_CLICKED: 'game_table_powerup_modal_clicked',
+  GAME_TABLE_AIC_BENEFITS_MODAL_VIEWED: 'game_table_aic_benefits_modal_viewed',
+  TOURNAMENT_LOBBY_AIC_INFO_CLICKED: 'tournament_lobby_aic_info_clicked',
+  TOURNAMENT_LOBBY_AIC_MODAL_JOIN_CLICKED: 'tournament_lobby_aic_modal_join_clicked'
+}
+
 export const TRACK_EVENTS = {
   RAF_INVITE_AND_EARN: 'raf_invite_and_earn',
   RAF_MORE_OPTIONS: 'raf_more_options',
@@ -700,7 +724,8 @@ export const TRACK_EVENTS = {
   ...RESPONSIBLE_GAMING_EVENTS,
   ...INTERACTIVE_RUN_IT_TWICE_EVENTS,
   ...NGE_TOURNAMENT_EVENTS,
-  ...EV_CASHOUT_EVENTS
+  ...EV_CASHOUT_EVENTS,
+  ...AIC_EVENTS
 }
 
 export const EVENT_INITIATIONS = {

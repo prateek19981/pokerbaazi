@@ -31,6 +31,7 @@ import {
   BlockOpenCardsRef,
   BlockPersonalizedTargets,
   BlockPersonalizedTargetsRef,
+  BlockAllInClub,
   BlockPlayerPlaceholder,
   BlockPlayerPlaceholderRef,
   BlockPlayers,
@@ -121,6 +122,7 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
     handStrengthMeter: useRef(null),
     splashThePot: useRef<BlockSplashThePotRef>(null),
     personalizedTargets: useRef<BlockPersonalizedTargetsRef>(null),
+    allInClub: useRef<any>(null),
     leaderboard: useRef<BlockLeaderboardRef>(null)
   }
 
@@ -223,6 +225,7 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
           {(Device.isRelease || gameTableComponentsConfig.tourneyMicroNotification) && (table.newGameEngine && table.isTourney) && <BlockTourneyMicroNotification ref={blocks.tourneyMicroNotification} table={table} points={points} />}
 
           {(Device.isRelease || gameTableComponentsConfig.blockPersonalizedTargets) && table.newGameEngine && !table.isTourney && !table.isPracticeTable && !table.isPrivateTable && <BlockPersonalizedTargets ref={blocks.personalizedTargets} table={table} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockAllInClub) && table.newGameEngine && !table.isTourney && !table.isPracticeTable && !table.isPrivateTable && <BlockAllInClub ref={blocks.allInClub} table={table} />}
         </Animated.View>
       </>
     )

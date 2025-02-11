@@ -17,6 +17,7 @@ import {
   TABLE_QUIT_REASON,
   ToasterPriority
 } from '@constants'
+import { IAICMemberData, IAICMultipleMemberData } from '@models'
 import {
   ApiService,
   ErrorHandler,
@@ -903,6 +904,46 @@ const pokerTableModelHooks = (self): ModelActions => ({
       })
     } catch (error) {
       Logger.error(`TableStore::getGamePlayerStats - roomId: ${self.serverAddress}|${self.roomId}, error: ${error}`, error)
+    }
+  }),
+
+  getGameAICStatus: flow(function *(users: StatsUsersInterface[], showPowerUpAnimation: boolean, powerUpAnimationEnded: boolean) {
+    try {
+      if (!users?.length) {
+        return
+      }
+      Logger.log(`TableStore::getGameAICStatus - roomId: ${self.serverAddress}|${self.roomId}, users: ${JSON.stringify(users)}`)
+      const userIds: number[] = []
+      users.forEach((user) => {
+        const isOpponent = self.c?.gameState.userSeatId !== user?.seatId
+        if (!self.c?.gameState.gameAnonymous || !isOpponent) {
+          userIds.push(user?.userId)
+        }
+      })
+      const usersAICData: IAICMultipleMemberData | undefined =  yield self.rootStore.AICStore.fetchUserAICData(userIds)
+
+      if (!usersAICData) {
+        return
+      }
+
+      users.forEach((user) => {
+        const data: IAICMemberData = usersAICData?.[user.userId] || ({} as IAICMemberData)
+        data.isOpponent = self.c?.gameState.userSeatId !== user?.seatId
+        data.isTourney = self.isTourney
+        const isPlayerAicMember = usersAICData?.[user.userId]?.aicActiveMember
+          ? new Date(usersAICData?.[user.userId]?.membershipExpiryDate).getTime() > new Date().getTime()
+          : false
+        const isPlayerPowerActive = usersAICData?.[user.userId]?.isPowerActive
+          ? new Date(usersAICData?.[user.userId]?.powerUpEndTime).getTime() > new Date().getTime()
+          : false
+        data.aicActiveMember = isPlayerAicMember
+        data.isPowerActive = self.isTourney ? false : isPlayerPowerActive
+        data.showPowerUpAnimation = self.isTourney ? false : showPowerUpAnimation
+        data.powerUpAnimationEnded = self.isTourney ? false : powerUpAnimationEnded
+        self.room?.fireAnimationEvent('table-update-latest-aic-status', { seatId: user.seatId, userId: user?.userId, data, timestamp: Date.now() })
+      })
+    } catch (error) {
+      Logger.error(`TableStore::getGameAICStatus - roomId: ${self.serverAddress}|${self.roomId}, error: ${error}`, error)
     }
   }),
 

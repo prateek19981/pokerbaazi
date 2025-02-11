@@ -110,7 +110,12 @@ const NormalScreens = [
   'NPSWinnersFinalTable',
   'TrophyAndCabinet',
   'TrophyEvents',
-  'LobbyMSite'
+  'LobbyMSite',
+  'AICScreen',
+  'AICDashboard',
+  'AICDiscountedTickets',
+  'AICActionHistory',
+  'AICBenefitsScreen'
 ]
 
 const MinimisedScreens = [
@@ -155,7 +160,12 @@ const MinimisedScreens = [
   'TrophyAndCabinet',
   'TrophyEvents',
   'LobbyMSite',
-  ...PokerShotsScreens
+  ...PokerShotsScreens,
+  'AICScreen',
+  'AICDashboard',
+  'AICDiscountedTickets',
+  'AICActionHistory',
+  'AICBenefitsScreen'
 ]
 
 const ScreensWithCustomBottomSpace = {

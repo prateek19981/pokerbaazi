@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import {
   CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, LoadProgress, ScreenHeader,
-  CustomView, CustomShadowedView
+  CustomView, CustomShadowedView, AICMemberTag, AICTagTypes
 } from '@components'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -18,7 +18,6 @@ import { AccessToken, GraphRequest, GraphRequestManager, LoginManager } from 're
 import { translate } from '@translate'
 import { ACTIVE_AVATAR, FETCH_PROFILE_IMAGE, SNACKBAR_STATUS } from '@constants'
 import { DrawerUpdateUserAvatarProps, AvatarImageBackgroundProps, FooterProps, ConnectFacebookProps } from './drawer-my-info-modal.props'
-import { SVGS } from '@assets'
 
 /**
  * Change avatar button
@@ -120,7 +119,7 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
   } = store.UserStore
 
   const authDetails = store.AuthStore
-  const disabledAvatars = store.AppStaticConfigStore.userAvatarConfig.disabledAvatars
+  const { disabledAvatars, aicPremium } = store.AppStaticConfigStore.userAvatarConfig
   const currentAvatarImage = store.AuthStore.avatarImage
   const currentActiveAvatar = store.AuthStore.activeAvatar
   const currentAvatarExternalImage = store.AuthStore.avatarExternalImage
@@ -131,8 +130,7 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
   const [externalImage, setExternalImage] = useState(currentAvatarExternalImage || '')
   const [fbAccessToken, setFbAccessToken] = useState(currentFbAccessToken || '')
 
-  const disabledFooter = !store.isLobbyConnected ||
-    (currentActiveAvatar === ACTIVE_AVATAR.INTERNAL && ((currentSelectedIcon === currentAvatarImage) && !isExternalImageSelected)) || (
+  const disabledFooter = (currentActiveAvatar === ACTIVE_AVATAR.INTERNAL && ((currentSelectedIcon === currentAvatarImage) && !isExternalImageSelected)) || (
     currentActiveAvatar === ACTIVE_AVATAR.EXTERNAL && isExternalImageSelected && (externalImage === currentAvatarExternalImage))
 
   const backgroundImageSource = (isExternalImageSelected && externalImage.length > 10) ? images.facebook_background : getAvatarImage(currentSelectedIcon)
@@ -147,7 +145,7 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
   const availableIcons: AvatarImageType[] = useMemo(() => (
     [...AllAvatarImages]
       .filter((avatarImageType: AvatarImageType) => avatarImageType.startsWith('image_avatar_'))
-      .filter((avatarImageType: AvatarImageType) => !disabledAvatars.length || !disabledAvatars.includes(Number(avatarImageType.replace('image_avatar_', ''))))
+      .filter((avatarImageType: AvatarImageType) => !disabledAvatars?.length || !disabledAvatars?.includes?.(Number(avatarImageType.replace('image_avatar_', ''))))
   ), [disabledAvatars])
 
   const onBackButtonPress = useRef(() => {
@@ -158,18 +156,25 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
   const renderItem = useCallback(({ item }) => {
     const isSelected = currentSelectedIcon === item && !isExternalImageSelected
     const onPress = () => {
+      console.log(item)
       setCurrentSelectedIcon(item)
       if (isExternalImageSelected || externalImage.length > 10) {
         setIsExternalImageSelected(false)
       }
     }
+    const isAicEnabledForTable = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable
+    const isPremiumAvatar = aicPremium?.includes?.(Number(item.replace('image_avatar_', '')))
+    if (!isAicEnabledForTable && isPremiumAvatar) return
+    const isAICMember = store.AICStore.aicMemberData.aicActiveMember
+    const isBasicMember = isPremiumAvatar && !isAICMember
     return (
-      <CustomTouchableOpacity onPress={onPress} style={styles.AvatarContainer}>
-        {isSelected ? <View style={styles.Overlay}/> : null}
+      <CustomTouchableOpacity disabled={isBasicMember} onPress={onPress} style={styles.AvatarContainer}>
         <IconAvatar showRing={isSelected} style={styles.AvatarImage} icon={item} />
+        {isPremiumAvatar && <AICMemberTag type={AICTagTypes.Avatar} isAICMember={isAICMember} />}
+        {isSelected || isBasicMember ? <View style={[styles.Overlay, isPremiumAvatar && !isAICMember && styles.DisabledOverlay]} /> : null}
       </CustomTouchableOpacity>
     )
-  }, [currentSelectedIcon, isExternalImageSelected, externalImage])
+  }, [currentSelectedIcon, isExternalImageSelected, externalImage, aicPremium])
 
   const onChangePress = useCallback(async () => {
     const isAvatarChanged = currentActiveAvatar === ACTIVE_AVATAR.EXTERNAL || (

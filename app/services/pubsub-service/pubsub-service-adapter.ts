@@ -51,7 +51,8 @@ export const EVENT_SERVICE_MAPPING = {
   'user-mission-assigned-task': 'pusher',
   'all-user-mission-info': 'pusher',
   'join_table_ofc': 'pusher',
-  'current_ofc_stats': 'pusher'
+  'current_ofc_stats': 'pusher',
+  'common': 'centrifuge'
 }
 
 export const PUSHER_PUBLIC_LB_CHANNEL = 'public-poker-app'

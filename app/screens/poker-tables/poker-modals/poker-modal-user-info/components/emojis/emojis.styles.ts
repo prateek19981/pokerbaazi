@@ -5,7 +5,7 @@ import { Device } from '@utils'
 
 export const NO_OF_EMOJIS_PER_ROW = 4
 const EMOJI_CONTAINER_PADDING_HORIZONTAL = 8
-const EMOJI_WIDTH_HEIGHT = (
+export const EMOJI_WIDTH_HEIGHT = (
   (
     POPUP_WIDTH - (EMOJI_CONTAINER_PADDING_HORIZONTAL * 2)
   ) / NO_OF_EMOJIS_PER_ROW
@@ -45,6 +45,14 @@ export const styles = StyleSheet.create({
     width: '100%'
   } as ImageStyle,
 
+  EmojiAicIcon: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    height: 20,
+    width: 20
+  } as ImageStyle,
+
   EmojiNewIcon: {
     height: Device.horizontalScale(30),
     width: Device.horizontalScale(30),
@@ -56,6 +64,10 @@ export const styles = StyleSheet.create({
   LottieIcon: {
     height: EMOJI_WIDTH_HEIGHT,
     width: EMOJI_WIDTH_HEIGHT
+  } as ImageStyle,
+
+  DisabledLottieIcon: {
+    opacity: 0.3
   } as ImageStyle,
 
   EmojiContainer: {

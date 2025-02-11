@@ -24,3 +24,4 @@ export * from './block-tournament-start/block-tournament-start'
 
 export * from './block-personalized-targets'
 export * from './block-tourney-micro-notification'
+export * from './block-all-in-club'

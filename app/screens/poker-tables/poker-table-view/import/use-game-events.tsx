@@ -1,10 +1,11 @@
+import { AllInClubMembershipBenefits, AICGameComponentsStyles } from '@components'
 import { autorun } from 'mobx'
 import { onSnapshot } from 'mobx-state-tree'
 import { useCallback, useEffect, useRef } from 'react'
 
 import { config } from '@config'
 import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES, TourneyMicroNotificationType } from '@constants'
-import { PokerTableType, StatsUsersInterface, useStores } from '@models'
+import { IAICMemberData, PokerTableType, StatsUsersInterface, useStores } from '@models'
 import {
   ErrorHandler,
   FLOP_STATE,
@@ -24,7 +25,7 @@ import {
 } from '@services'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, GameLobbyUtils, getGameListType, images, PLOTLINE_EVENTS, ReanimatedUtils, SoundType, trackPlotlineEvent } from '@utils'
+import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, GameLobbyUtils, getGameListType, images, PLOTLINE_EVENTS, ReanimatedUtils, SoundType, TRACK_EVENTS, trackEventCleverTap, trackPlotlineEvent } from '@utils'
 
 import { SPLASH_TAB_TYPE } from '../../poker-table-main/components'
 import { BlockDealStatusRef, BlockPlayerRef } from '../blocks'
@@ -1876,9 +1877,14 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-splash-the-pot-illusion') {
         blocks.splashThePot.current?.showSplashAnimation({ amount: 0, isMegaSplash: false })
       } else if (event === 'table-splash-the-pot-drop') {
-        blocks.splashThePot.current?.showSplashAnimation(params, true)
+        const showSplashAnimation = !gameState?.isSelfPowerUpInProgress
+        gameState.isSplashInProgress = showSplashAnimation
+        blocks.splashThePot.current?.showSplashAnimation(params, showSplashAnimation)
       } else if (event === 'table-splash-the-pot-amount') {
+        gameState.isSplashInProgress = false
         blocks.splashThePot.current?.showSplashAnimation(params, false)
+      } else if (event === 'table-splash-the-pot-animation-hide') {
+        gameState.isSplashInProgress = false
       } else if (event === 'table-mega-splash-show') {
         const dropAmountInBB = Math.round(parseInt(params?.amount || 1) / parseInt(params?.bigBlind || 1))
         if (dropAmountInBB < megaSplashNotificationThresholdBB) {
@@ -1929,7 +1935,31 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-user-seated') {
         table.setUserSeated(params.userSeated)
         if (params.userSeated) {
-          PokerGameUtils.showInfoPopup(sharedComponents, modals, table)
+          const isMember = store.AICStore.aicMemberData.aicActiveMember
+          const showAicInfoPopUp = table.newGameEngine && !table.isPrivateTable && !table.isTourney && store?.AppStateStore?.showAicInfoPopUp
+          if (isMember && showAicInfoPopUp) {
+            const bottomSheetData = {
+              header: '',
+              message: '',
+              children: <AllInClubMembershipBenefits />,
+              snapPoints: [600],
+              backgroundStyle: AICGameComponentsStyles.BottomSheetBackgroundStyle,
+              animationConfigs: { duration: 300 },
+              containerStyle: AICGameComponentsStyles.BottomSheetContainerStyle,
+              handleComponent: null
+            }
+            store?.ToasterStore.showBottomSheetDialog(bottomSheetData)
+            store?.AppStateStore?.setAicInfoPopUpCount(store.AppStateStore.aicInfoPopUpCount + 1)
+            trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_AIC_BENEFITS_MODAL_VIEWED, store.AuthStore, {
+              list_type: getGameListType(gameState),
+              game_type: GameVariants[gameState?.gameId],
+              big_blind: gameState?.gameBigBlind,
+              min_buyin: gameState?.gameMinBuyIn,
+              max_buyin: gameState?.gameMaxBuyIn
+            })
+          } else {
+            PokerGameUtils.showInfoPopup(sharedComponents, modals, table)
+          }
         }
       } else if (event === 'table-update-theme') {
         const { tableThemeId, deskType, backgroundType, isFinalTable, isMegaSplash, duration } = params
@@ -2008,6 +2038,60 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.straddle?.current.show()
       } else if (event === 'table-hide-straddle-button') {
         modals.straddle?.current.hide()
+      } else if (event === 'table-check-power-up-status') {
+        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) {
+          return
+        }
+        blocks.allInClub?.current?.calculateAndDisplayPowerUpDetails()
+        const currentUser = gameState?.userSeats.find(seat => seat.seatId === gameState?.userSeatId)
+        if (currentUser && currentUser.seatId >= 0) {
+          const aicStatusParams: { seats: Array<{ userId: number; seatId: number }>; showPowerUpAnimation: boolean; powerUpAnimationEnded: boolean } = {
+            seats: [{
+              seatId: currentUser.seatId,
+              userId: currentUser.userId
+            }],
+            showPowerUpAnimation: params?.showPowerUpAnimation ?? false,
+            powerUpAnimationEnded: params?.powerUpAnimationEnded ?? false
+          }
+          table.c.fireAnimationEvent('table-get-latest-aic-status', aicStatusParams)
+        }
+      } else if (event === 'table-aic-self-power-up') {
+        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) return
+        if (gameState.isSplashInProgress) {
+          gameState.isSelfPowerUpInProgress = false
+          return
+        }
+        gameState.isSelfPowerUpInProgress = true
+        modals.aicPowerUp?.current?.show()
+        play('aicSelfPowerUp').then(() => {})
+      } else if (event === 'table-aic-self-power-up-ended') {
+        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) return
+        gameState.isSelfPowerUpInProgress = false
+        table.c?.fireAnimationEvent('table-check-power-up-status', { showPowerUpAnimation: true, powerUpAnimationEnded: true })
+      } else if (event === 'table-get-latest-aic-status') {
+        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) {
+          return
+        }
+        if (params.seats?.length) {
+          const statsUsers: StatsUsersInterface[] = params.seats.map((user: { userId: number; seatId: number }) => ({
+            userId: user?.userId, seatId: user?.seatId
+          }))
+          table.getGameAICStatus(statsUsers, params.showPowerUpAnimation ?? false, params.powerUpAnimationEnded ?? false).then(() => {})
+        }
+      } else if (event === 'table-update-latest-aic-status') {
+        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) {
+          return
+        }
+        if ((params.seatId === 0 || params.seatId)) {
+          const player: BlockPlayerRef | null = blocks.player?.current?.getByIndex(params.seatId)
+          if (player) {
+            const aicData = params.data as IAICMemberData || (undefined as unknown as IAICMemberData)
+            player.setAICData(params.data as IAICMemberData)
+            if (aicData?.isPowerActive && aicData?.isOpponent && aicData?.showPowerUpAnimation) {
+              play('aicOpponentPowerUp')
+            }
+          }
+        }
       } else if (event === 'table-get-latest-vpip') {
         if (params.seats?.length) {
           const statsUsers: StatsUsersInterface[] = params.seats.map((user: { userId: number; seatId: number }) => ({

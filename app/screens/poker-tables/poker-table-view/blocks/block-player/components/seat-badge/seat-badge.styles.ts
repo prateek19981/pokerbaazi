@@ -4,20 +4,26 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { BADGE_DIVIDER_HEIGHT, BADGE_DIVIDER_WIDTH, BADGE_HEIGHT, BADGE_TEXT_HEIGHT, PLAYER_WIDTH } from '../../block-player.styles'
 
+export const DEFAULT_BORDER_COLOR = colors.palette.grey70
+export const AIC_BORDER_COLOR = colors.palette.brown54
+
+export const DEFAULT_BG_COLOR = colors.palette.black1
+export const AIC_BG_COLOR = colors.palette.brown28
+
 export const styles = StyleSheet.create({
   Badge: {
     zIndex: Z_INDEX_BLOCKS.PLAYER,
     position: 'absolute',
     top: PLAYER_WIDTH * 0.90,
-    backgroundColor: colors.palette.black1,
+    backgroundColor: DEFAULT_BG_COLOR,
     height: BADGE_HEIGHT,
     width: PLAYER_WIDTH,
     borderRadius: 6 * Device.tableScale,
     borderCurve: 'continuous',
     borderWidth: 1.3 * Device.tableScale,
-    borderColor: colors.palette.grey70,
+    borderColor: DEFAULT_BORDER_COLOR,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   CommonBadgeText: {
@@ -25,13 +31,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     height: BADGE_TEXT_HEIGHT,
     lineHeight: BADGE_TEXT_HEIGHT,
-    width: 60 * Device.tableScale,
+    width: 60 * Device.tableScale
   } as TextStyle,
 
   Username: {
     color: colors.palette.white,
     fontSize: 9.5 * Device.tableScale,
-    paddingHorizontal: 3 * Device.tableScale,
+    paddingHorizontal: 3 * Device.tableScale
   } as TextStyle,
 
   Balance: {
@@ -41,12 +47,12 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   AmountBB: {
-    fontSize: 8.5 * Device.tableScale,
+    fontSize: 8.5 * Device.tableScale
   } as TextStyle,
 
   Divider: {
     position: 'absolute',
     height: BADGE_DIVIDER_HEIGHT,
-    width: BADGE_DIVIDER_WIDTH,
-  },
+    width: BADGE_DIVIDER_WIDTH
+  }
 })

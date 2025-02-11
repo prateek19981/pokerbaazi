@@ -29,6 +29,10 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     marginTop: 5
   } as TextStyle,
 
+  AicStrip: {
+    marginHorizontal: 16
+  } as ViewStyle,
+
   DeductionValue: {
     fontSize: 14,
     color: colors.palette.grey373,
@@ -230,5 +234,9 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   TdsAmount: {
     fontSize: 12,
     lineHeight: 15
+  },
+
+  YellowBackground: {
+    backgroundColor: colors.palette.yellowDF
   }
 })

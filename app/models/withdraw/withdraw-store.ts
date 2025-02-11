@@ -31,6 +31,10 @@ const withdrawActions = (self) => ({
     self.tdsDetails = { ...self.tdsDetails, ...data }
   },
 
+  updateAicWithdrawData: (data) => {
+    self.aicWithdrawData = data
+  },
+
   updateWithdrawLimits: (data) => {
     self.perTransactionAmountLimit = data.per_transaction_amount_limit
     self.dailyTransactionAmountLimit = data.daily_transaction_amount_limit
@@ -84,12 +88,13 @@ const withdrawActions = (self) => ({
   getWithdrawData: flow(function *() {
     try {
       const result = yield Api.withdrawData()
-      const { account, kycStatus, balances } = result.msg
+      const { account, kycStatus, balances, aic } = result.msg
       self.rootStore.UserStore.updateAccount(account)
       self.rootStore.UserStore.updateKycStatus(kycStatus)
       self.rootStore.CashierStore.updateWithdrawableAmount(balances.withdrawable)
       self.rootStore.LockedAmountStore.updateWithdrawBalance(balances)
       self.winBalance = balances.win
+      if (aic) self.updateAicWithdrawData(aic)
 
       return result.msg
     } catch (error) {
@@ -359,6 +364,15 @@ export const WithdrawModel = types
     tdsBonusWithdrawCheck: {
       isApplied: false,
       amount: 0
+    },
+    aicWithdrawData: {
+      aicMember: false,
+      expiryDate: '',
+      totalWithdrawCount: 0,
+      usedWithdrawCount: 0,
+      validThrough: '',
+      withdrawalFeeSaved: 0,
+      monthlyRenewDate: ''
     }
   }))
   .props({

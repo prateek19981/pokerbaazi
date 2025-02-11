@@ -4,6 +4,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import { Api, getDateDiffInMilliseconds } from '@services'
 import { LIFETIME_WINNINGS_SHIMMER_TYPES, PT_MODAL_SHOWN_ON_HOME_TYPES, PT_MODAL_TYPES, TARGET_DETAILS_SHIMMER_TYPES, TOURNEY_TYPE_DESC } from '@constants'
 import { PtActiveTargetItemType } from '../../types/personalised-targets'
+import { IActivePersonalizedTarget } from '../../screens/poker-tables/poker-table-view/blocks'
 
 const personalisedTargetActions = (self) => ({
 
@@ -109,7 +110,7 @@ const personalisedTargetActions = (self) => ({
     self.activeTargets = JSON.parse(JSON.stringify(self.activeTargets))
   },
 
-  updateMyMissionMilestone: (targetId): void => {
+  updateMyMissionMilestone: (targetId): IActivePersonalizedTarget | null => {
     const activeTarget = self.activeTargets?.length && self.activeTargets.find((target) => target.targetId === targetId)
     if (activeTarget) {
       const { activeRewards } = activeTarget
@@ -120,10 +121,9 @@ const personalisedTargetActions = (self) => ({
         activeTarget.activeMilestone = activeMilestone
         self.personalisedTargetsV2 = Object.assign({}, self.personalisedTargetsV2)
         return activeMilestone
-      } else {
-        return null
       }
     }
+    return null
   },
 
   setActiveTargetsList: flow(function *(data: { active: Array<PtActiveTargetItemType>; hasTargets: boolean }) {

@@ -2,9 +2,9 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { Keyboard, View } from 'react-native'
 import Animated, { SlideInDown } from 'react-native-reanimated'
 
-import { CustomButton, CustomLinearGradient, CustomImage, CustomKeyboardAvoidingView, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { CustomButton, CustomLinearGradient, CustomImage, CustomKeyboardAvoidingView, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, Icon, CustomImageBackground } from '@components'
 import { Device, getCardImage, getCardType, getCardTypeFormLogo, payOptionImageName } from '@utils'
-import { useTheme } from '@theme'
+import { colors, useTheme } from '@theme'
 import { PaymentMethodModes, TransactionSuccessRate } from '@constants'
 import { useStores } from '@models'
 
@@ -12,6 +12,7 @@ import { BetterCVVInput } from '../../../cashier-add-cash-method/components/adde
 
 import { SVGS, getImage, Lotties } from '@assets'
 import { makeStyles } from './deposit-bottom-sheet.styles'
+import { AicBuyingCard } from './aic-buying-card'
 
 interface DepositBottomSheetProps {
   show: boolean
@@ -28,6 +29,35 @@ interface DepositBottomSheetProps {
   isValidDepositAmount: boolean
   isDepositLoading: boolean
   cvvLessSupport?: boolean
+}
+
+const AicCard = () => {
+  const styles = makeStyles(colors)
+  const gradientColors = [colors.palette.whiteT56, colors.palette.white54]
+  return (
+    <CustomView>
+      <CustomView style={styles.AicContainer}>
+        <CustomImage source={getImage('image_aic_card_low_lines_bg')} style={styles.LinesBg} />
+        <CustomView style={[styles.RowInBetween, styles.MarginBottom]}>
+          <CustomLinearGradient colors={gradientColors} useAngle={true} angle={94} style={styles.AicLogoContainer}>
+            <CustomImage source={getImage('image_aic_logo')} style={styles.AicIcon} />
+            <CustomText style={styles.AicText}>
+              ALL-IN <CustomText>CLUB</CustomText>
+            </CustomText>
+          </CustomLinearGradient>
+          <CustomText style={styles.AicAmountText}>₹1999</CustomText>
+        </CustomView>
+        <CustomView style={styles.RowInBetween}>
+          <CustomText style={styles.PrimaryText}>1-month membership</CustomText>
+          <CustomText style={styles.ValidDateText}>Valid till 7th Jan 2025</CustomText>
+        </CustomView>
+      </CustomView>
+      <CustomView style={styles.WalletContainer}>
+        <CustomText style={styles.PrimaryText}>PB Wallet Deposit</CustomText>
+        <CustomText style={styles.AicAmountText}>₹120</CustomText>
+      </CustomView>
+    </CustomView>
+  )
 }
 
 export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
@@ -81,7 +111,9 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
     <CustomKeyboardAvoidingView behavior="padding" enabled={enabledKeyboardAvoiding}>
       {show
         ? (<Animated.View entering={SlideInDown.springify().damping(17)} style={styles.SheetContainer}>
+          {/* <AicBuyingCard/> */}
           <CustomTouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()} style={styles.SheetView}>
+            {/* <AicCard /> */}
             {!!gstBonus && <CustomLinearGradient
               colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']}
               angle={180}

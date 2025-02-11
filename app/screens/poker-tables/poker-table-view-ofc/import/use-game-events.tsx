@@ -1,3 +1,4 @@
+import { AicGetLatestStatus } from '@baazi-games/connector-services'
 import { useCallback, useEffect } from 'react'
 import {
   AvailableEvent,
@@ -16,7 +17,7 @@ import { UseGameBlocks } from './use-game-blocks'
 import { GameModals } from './use-game-modals'
 import { SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { AppHaptics } from '@baazi-games/rn-utils-haptics'
-import { useStores } from '@models'
+import { IAICMemberData, StatsUsersInterface, useStores } from '@models'
 import { AudioPlayer, convertNumberToCommasKLC, GameLobbyUtils, ReanimatedUtils, RootNavigation, SoundType } from '@utils'
 import { config } from '@config'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
@@ -26,6 +27,8 @@ import { translate } from '@translate'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { PokerModalUserInfoUtils } from '../../poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
 import { InitialMessageData, ModalInfoOFCInterface } from '../modals'
+import { colors } from '@theme'
+import { GamePlayerRef } from '../blocks'
 
 export const useGameEvents = (
   table: PokerTableViewOFC,
@@ -354,13 +357,27 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.Players) {
-        params.forEach((user) => {
+        params.forEach(async (user) => {
           const player = blocks.players?.current?.getByIndex(user.seatId)
           if (player) {
             player.setUsername(user?.name)
             player.setBalance(user?.currentBalance)
             player.setAvatar(user?.avatar)
             player.setVisibility(true)
+            const aicMemberData = await store.AICStore.fetchOpponentAicMemberData(user.id)
+            if (aicMemberData) {
+              const { aicActiveMember, membershipExpiryDate, isPowerActive, powerUpEndTime } = aicMemberData
+              table.c?.fireAnimationEvent(OpenFaceEvents.AicUpdatePlayerStatus, {
+                userName: user?.name || '',
+                userId: user?.id || '',
+                isActiveAicMember: aicActiveMember,
+                membershipExpiryDate,
+                isPowerActive,
+                powerUpEndTime,
+                showPowerUpAnimation: false,
+                powerUpAnimationEnded: true
+              })
+            }
           }
         })
       }
@@ -423,6 +440,65 @@ export const useGameEvents = (
         const dealer = blocks?.dealer.current?.getPosition()
         blocks?.cards.current?.deal(dealer, params, frontCardType, backCardType)
         blocks.cardTrackerClient.current?.updateSuitsDeal(params)
+      }
+
+      else if (event === OpenFaceEvents.AicCheckPowerUpStatus) {
+        if (!gameState || !store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) {
+          return
+        }
+        blocks.allInClub?.current?.calculateAndDisplayPowerUpDetails()
+        const currentUser = gameState?.userSeats.find(seat => seat.seatId === gameState?.userSeatId)
+        if (currentUser && currentUser.seatId >= 0) {
+          const aicStatusParams: { seats: Array<{ userId: number; seatId: number }>; showPowerUpAnimation: boolean; powerUpAnimationEnded: boolean } = {
+            seats: [{
+              seatId: currentUser.seatId,
+              userId: currentUser.userId
+            }],
+            showPowerUpAnimation: params?.showPowerUpAnimation ?? false,
+            powerUpAnimationEnded: params?.powerUpAnimationEnded ?? false
+          }
+          table.c.fireAnimationEvent(OpenFaceEvents.AicGetLatestStatus, aicStatusParams)
+        }
+      }
+
+      else if (event === OpenFaceEvents.AicSelfPowerUp) {
+        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) return
+        modals.aicPowerUp?.current?.show()
+        play('aicSelfPowerUp').then(() => {})
+      }
+
+      else if (event === OpenFaceEvents.AicSelfPowerUpEnded) {
+        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) return
+        table.c?.fireAnimationEvent(OpenFaceEvents.AicCheckPowerUpStatus, { showPowerUpAnimation: true, powerUpAnimationEnded: true })
+      }
+
+      else if (event === OpenFaceEvents.AicGetLatestStatus) {
+        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) {
+          return
+        }
+        const eventParams: AicGetLatestStatus = params || {}
+        if (eventParams?.seats?.length) {
+          const statsUsers: StatsUsersInterface[] = eventParams.seats.map((user) => ({
+            userId: user?.userId, seatId: user?.seatId
+          }))
+          table.getGameAICStatus(statsUsers, params.showPowerUpAnimation ?? false, params.powerUpAnimationEnded ?? false).then(() => {})
+        }
+      }
+
+      else if (event === OpenFaceEvents.AicUpdateLatestStatus) {
+        if (!gameState || !store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) {
+          return
+        }
+        if ((params.seatId === 0 || params.seatId)) {
+          const player: GamePlayerRef | undefined = blocks.players?.current?.getByIndex(params.seatId)
+          if (player) {
+            const aicData = params.data as IAICMemberData || (undefined as unknown as IAICMemberData)
+            player.setAICData(params.data as IAICMemberData)
+            if (aicData?.isPowerActive && aicData?.isOpponent && aicData?.showPowerUpAnimation) {
+              play('aicOpponentPowerUp')
+            }
+          }
+        }
       }
 
       else if (event === OpenFaceEvents.Fantasy) {

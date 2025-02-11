@@ -13,6 +13,7 @@ interface IIconAvatarProps {
   showRing?: boolean
   activeAvatar?: ACTIVE_AVATAR
   avatarExternalImage?: string | null
+  showAic?: boolean
 }
 
 export interface IIconAvatarRef {
@@ -23,7 +24,7 @@ const hideProps = { display: 'none' }
 const showProps = { display: 'flex' }
 
 const IconAvatarComponent = forwardRef((props: IIconAvatarProps, ref: Ref<IIconAvatarRef>) => {
-  const { icon, style, showRing = false, avatarExternalImage = '', activeAvatar = ACTIVE_AVATAR.INTERNAL } = props
+  const { icon, style, showRing = false, avatarExternalImage = '', activeAvatar = ACTIVE_AVATAR.INTERNAL, showAic = false } = props
 
   const [avatarIconSource, setAvatarIconSource] = useState(getAvatarImage(icon))
   const avatarIconRef = useRef<AvatarImageType>(icon)
@@ -74,7 +75,7 @@ const IconAvatarComponent = forwardRef((props: IIconAvatarProps, ref: Ref<IIconA
       {avatarIconSource
         ? (
           <CustomImage
-            style={showRing ? styles.AvatarWithRing : styles.Avatar}
+            style={showAic ? styles.AvatarWithAic : showRing ? styles.AvatarWithRing : styles.Avatar}
             source={avatarIconSource}
             onLoad={onLoad}
             onError={onError}
@@ -82,6 +83,8 @@ const IconAvatarComponent = forwardRef((props: IIconAvatarProps, ref: Ref<IIconA
           />
         )
         : null}
+      {showAic ? <CustomImage source={getImage('image_aic_logo')} style={styles.AicIcon}/> : null}
+      {showAic ? <CustomImage source={getImage('image_aic_ring')} style={styles.AvatarFrame} resizeMode={'contain'} /> : null}
       {showRing ? <CustomImage source={getImage('avatar_ring')} style={styles.AvatarFrame} resizeMode={'contain'} /> : null}
     </View>
   )

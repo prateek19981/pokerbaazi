@@ -65,6 +65,7 @@ import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@u
 import { PokerTableType, useStores } from '@models'
 import { GameVariants } from '@constants'
 import { ModalHandStrengthMeterRef } from '../../poker-modals/poker-modal-hand-strength-meter/poker-modal-hand-strength-meter.props'
+import { PokerModalAicPowerUpRef, PokerModalPowerUp } from '../../poker-modals/poker-modal-power-up'
 
 export interface Blocks {
   show: (...args) => void
@@ -101,6 +102,7 @@ export interface Modals {
   winnerPopup: RefObject<PokerModalWinnerPopupRef>
   removeChips: RefObject<PokerModalRemoveChipsRef>
   festivities: RefObject<PokerModalFestivitiesRef>
+  aicPowerUp: RefObject<PokerModalAicPowerUpRef>
   gameMessage: RefObject<PokerModalGameMessageRef>
   tourneyMessage: RefObject<PokerModalTourneyMessageRef>
   findingOpponents: RefObject<PokerModalFindingOpponentsRef>
@@ -151,6 +153,7 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
     winnerPopup: useRef<PokerModalWinnerPopupRef>(null),
     removeChips: useRef<PokerModalRemoveChipsRef>(null),
     festivities: useRef<PokerModalFestivitiesRef>(null),
+    aicPowerUp: useRef<PokerModalAicPowerUpRef>(null),
     gameMessage: useRef<PokerModalGameMessageRef>(null),
     tourneyMessage: useRef<PokerModalTourneyMessageRef>(null),
     findingOpponents: useRef<PokerModalFindingOpponentsRef>(null),
@@ -240,7 +243,7 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
       {(Device.isRelease || gameTableComponentsConfig.modalBuyIn) && !table.isTourney && !table.isZoom && <PokerModalBuyIn ref={modals.buyIn} table={table} sharedComponents={sharedComponents}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalReBuyModal) && !table.newGameEngine && table.isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalReBuyModal) && table.newGameEngine && table.isTourney && <PokerModalRebuyNew ref={modals.rebuyNew} table={table}/>}
-      {(Device.isRelease || gameTableComponentsConfig.modalAddOnModal) && table.isTourney && <PokerModalAddon ref={modals.addOn} table={table}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalAddOnModal) && table.isTourney && <PokerModalAddon ref={modals.addOn} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalCommon ref={modals.commonMessage} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalWinnerPopup) && (table.newGameEngine || table.isTourney) && <PokerModalWinnerPopup ref={modals.winnerPopup} table={table} />}
 
@@ -249,6 +252,9 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
 
       {/* Festivities' modal */}
       {(Device.isRelease || gameTableComponentsConfig.modalFestivities) && areFestivitiesEnabled && enabledLobbyTypes && enabledLobbyTypes.includes(table.lobbyId) && <PokerModalFestivities ref={modals.festivities} />}
+
+      {/** AIC power up modal */}
+      {(Device.isRelease || gameTableComponentsConfig.modalAicPowerUp) && <PokerModalPowerUp ref={modals.aicPowerUp} table={table} />}
     </>
   ), [])
 

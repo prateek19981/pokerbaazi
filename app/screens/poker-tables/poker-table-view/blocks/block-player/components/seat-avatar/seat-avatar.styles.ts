@@ -1,4 +1,4 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { Z_INDEX_BLOCKS } from '../../../../poker-table-view.config'
 import { colors } from '@theme'
 import { PLAYER_WIDTH } from '../../block-player.styles'
@@ -25,7 +25,11 @@ export const styles = StyleSheet.create({
     width: AVATAR_RING_WIDTH,
     height: AVATAR_RING_HEIGHT,
     bottom: 0
-  },
+  } as ImageStyle,
+
+  PowerUpActiveRing: {
+    bottom: null
+  } as ImageStyle,
 
   AvatarRoundContainer: {
     width: AVATAR_SIZE,

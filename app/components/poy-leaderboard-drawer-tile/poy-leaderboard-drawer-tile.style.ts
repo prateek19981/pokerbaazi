@@ -110,5 +110,10 @@ export const makeStyles = createStyleSheet((colors) => ({
     borderRadius: 8,
     padding: 5,
     marginLeft: 4
+  },
+  TransparentBackground: {
+    backgroundColor: colors.palette.transparent,
+    borderColor: colors.palette.grey08,
+    borderWidth: 0.5
   }
 }))

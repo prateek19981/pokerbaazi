@@ -31,16 +31,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FlatListContainer: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 16
   } as ViewStyle,
 
   ProfileContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
     marginTop: 20,
-    paddingVertical: 20,
-    paddingHorizontal: 20,
     borderRadius: BORDER_RADIUS,
     backgroundColor: colors.cardViewBackgroundColor,
     shadowColor: Device.isAndroid ? colors.palette.black35 : colors.palette.shadowColor,
@@ -50,7 +45,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     },
     shadowOpacity: 0.1,
     shadowRadius: BORDER_RADIUS,
-    elevation: 14,
+    elevation: 14
+  } as ViewStyle,
+
+  ProfileAicContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderRadius: BORDER_RADIUS,
+    paddingVertical: 20,
+    paddingHorizontal: 20,
   } as ViewStyle,
 
   ProfileAvatarInformationContainer: {

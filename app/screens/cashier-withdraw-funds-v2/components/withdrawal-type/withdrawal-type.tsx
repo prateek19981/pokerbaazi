@@ -52,19 +52,20 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const withdrawCountLimitThreshold = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawCountLimitThreshold || 3
   const standardWithdrawDesc =
     store.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.standard?.desc || 'Processed by the end of next calendar day'
-  const { isStandardWithdrawalChargable, normalFreeMonthlyWithdrawCount, normalFreeMonthlyWithdrawConsumedCount, tdsBonusWithdrawCheck } = store.WithDrawStore
+  const { isStandardWithdrawalChargable, normalFreeMonthlyWithdrawCount, normalFreeMonthlyWithdrawConsumedCount, tdsBonusWithdrawCheck, aicWithdrawData } = store.WithDrawStore
   const withdrawModeCommonProps = {
     instantMaxCount,
     instantAvailableCount,
     isInstantWithdrawLimitExhausted,
     isInstantWithdrawLimitUnavailable,
     withdrawalCountLimits,
-    normalFreeMonthlyWithdrawCount,
-    normalFreeMonthlyWithdrawConsumedCount,
+    normalFreeMonthlyWithdrawCount: normalFreeMonthlyWithdrawCount + aicWithdrawData?.totalWithdrawCount,
+    normalFreeMonthlyWithdrawConsumedCount: normalFreeMonthlyWithdrawConsumedCount + aicWithdrawData?.usedWithdrawCount,
     isStandardWithdrawalChargable,
     isInstantUsed,
     isInstantWithdrawDisabled
   }
+  const isActiveMember = aicWithdrawData?.aicMember && new Date(aicWithdrawData?.expiryDate).getTime() > Date.now()
   const paymentButtonsDebounce = store.AppStaticConfigStore.cashierConfig?.paymentButtonsDebounce || 1000
   const getInstantWithdrawDetails = () => {
     const applicableFeeRate = instantWithdraw.rateOfFee
@@ -177,6 +178,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
           type={WithdrawalType.NORMAL}
           disabled={isStandardWithdrawDisable()}
           standardWithdrawRate={normalWithdrawDetails?.applicableFeeRate || 0}
+          isAicMember={isActiveMember}
           {...withdrawModeCommonProps}
         />
 

@@ -16,6 +16,13 @@ export const OTHER_SECTION_ITEMS = [
     navigateTo: 'TaxLedgerReset'
   },
   {
+    title: translate('cashier.cashierAicTitle'),
+    description: translate('cashier.cashierAicSubText'),
+    icon: 'image_aic_transaction_icon',
+    Icon1: SVGS.MyTransactionsIcon,
+    navigateTo: 'AICScreen'
+  },
+  {
     title: translate('cashier.cashierFAQ'),
     description: translate('cashier.cashierFaqDescription'),
     icon: 'image_cashier_faq',

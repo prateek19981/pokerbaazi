@@ -1,5 +1,6 @@
 import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
 import { ACTIVE_AVATAR, COIN_TYPE, CONNECT_STATUS, GAME_ID, GameVariantsCards, LOBBY_ID, SEAT_SHIFT_PROGRESS } from '@constants'
+import { IAICMemberData, IAICMultipleMemberData } from '@models'
 
 import { ErrorHandler, getPokerStatsKey, Logger, TableConnector, TOURNAMENT_STAGE } from '@services'
 import { Device } from '@utils'
@@ -224,6 +225,10 @@ const pokerTableModelHooks = (self) => ({
     } catch (error) {
       Logger.error(`TableStore::getGamePlayerStats - error: ${error}`, error)
     }
+  }),
+
+  getGameAICStatus: flow(function *(users: StatsUsersInterface[], showPowerUpAnimation: boolean, powerUpAnimationEnded: boolean) {
+    // Dummy Function
   }),
 
   replaceTable: flow(function *(roomId: number) {

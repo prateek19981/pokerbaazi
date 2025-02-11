@@ -2,8 +2,10 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const TOURNEY_CARD_TOP_HEIGHT = 106
+export const TOURNEY_MEMBER_CARD_TOP_HEIGHT = TOURNEY_CARD_TOP_HEIGHT + 26
 export const TOURNEY_CARD_BOTTOM_HEIGHT = 28
 export const TOURNEY_CARD_HEIGHT = TOURNEY_CARD_TOP_HEIGHT + TOURNEY_CARD_BOTTOM_HEIGHT
+export const TOURNEY_MEMEBER_CARD_HEIGHT = TOURNEY_CARD_HEIGHT + 26
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardContainer: {
@@ -22,13 +24,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
-    flexDirection: 'row'
+    flexDirection: 'row',
+    flex: 1
   } as ViewStyle,
 
   CardTopContainerNoBottom: {
     borderRadius: 16,
     borderCurve: 'continuous'
   } as ViewStyle,
+
+  CardTopContainerNoBottomBg: {
+    borderRadius: 16,
+    borderCurve: 'continuous'
+  } as ImageStyle,
 
   TournamentImage: {
     marginHorizontal: 6,
@@ -107,7 +115,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TournamentEntryContainer: {
     flexDirection: 'row',
-    width: '35%',
+    width: '40%',
     paddingRight: 16,
     justifyContent: 'flex-end',
     alignItems: 'center'
@@ -404,6 +412,73 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.black00,
     fontSize: 10,
     fontFamily: fonts.medium
-  } as TextStyle
+  } as TextStyle,
 
+  MemberCardContainer: {
+    height: TOURNEY_CARD_HEIGHT,
+    backgroundColor: colors.palette.yellow6F1,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
+    borderRadius: 16,
+    borderCurve: 'continuous'
+  } as ViewStyle,
+
+  AicBg: {
+    backgroundColor: colors.palette.yellow6F1
+  } as ViewStyle,
+
+  GradientContainer: {
+    marginHorizontal: 16,
+    marginBottom: -20,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
+    borderTopRightRadius: 16,
+    borderTopLeftRadius: 16,
+    borderCurve: 'continuous',
+    height: 40,
+    justifyContent: 'flex-start',
+    alignItems: 'center'
+  } as ViewStyle,
+  MemberIconContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  MemberIcon: {
+    width: 24,
+    height: 24,
+    alignSelf: 'center',
+    marginRight: 4
+  } as ImageStyle,
+  MemberShipInfoText: {
+    fontSize: 10,
+    fontFamily: fonts.semibold,
+    color: colors.palette.brown1d
+  } as TextStyle,
+
+  membershipPattern: {
+    position: 'absolute',
+    top: 0,
+    height: 100,
+    bottom: 0,
+    left: 200,
+    right: 0
+  } as ImageStyle,
+  strikeThrough: {
+    textDecorationLine: 'line-through',
+    color: colors.palette.grey909,
+    fontSize: 12,
+    paddingLeft: 4,
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  DiscountChipWrapper: {
+    marginVertical: 10,
+    marginRight: 12
+  } as ViewStyle,
+
+  infoIcon: {
+    color: colors.palette.blackd,
+    fontWeight: 'bold'
+  } as TextStyle
 })

@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     top: -Device.tableShift,
     left: -Device.tableShiftHorizontal,
     width: Device.screenWidth,
-    height: Device.screenHeight,
+    height: Device.screenHeight
   } as ViewStyle,
 
   SplashDropContainer: {

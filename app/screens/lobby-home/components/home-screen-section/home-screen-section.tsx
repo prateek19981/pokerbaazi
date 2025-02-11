@@ -14,6 +14,7 @@ import { HomeScreenFtd } from '../home-screen-ftd'
 import { SharedValue } from 'react-native-reanimated'
 import { HomeScreenOfcRewards } from '../home-screen-ofc-rewards'
 import { HomeScreenPoyLeaderboard } from '../home-screen-poy-leaderboard'
+import { AicHomeStrip, AicHomeTile } from '../home-screen-aic'
 
 export interface HomeScreenSectionProps {
   section: HomeSectionType
@@ -72,6 +73,12 @@ const HomeScreenSectionComponent: FC<HomeScreenSectionProps> = (props) => {
 
   if (section.key) {
     switch (section.key) {
+      case HOME_SECTIONS.AIC_STRIP:
+        return (<AicHomeStrip/>)
+
+      case HOME_SECTIONS.AIC_TILE:
+        return (<AicHomeTile/>)
+
       case HOME_SECTIONS.COPYRIGHT:
       case HOME_SECTIONS.TEXT_ONLY:
         return (
