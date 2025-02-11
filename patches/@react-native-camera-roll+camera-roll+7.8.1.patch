@@ -1,0 +1,19 @@
+diff --git a/node_modules/@react-native-camera-roll/camera-roll/ios/RNCCameraRoll.mm b/node_modules/@react-native-camera-roll/camera-roll/ios/RNCCameraRoll.mm
+index 7a2e07f..e07702a 100644
+--- a/node_modules/@react-native-camera-roll/camera-roll/ios/RNCCameraRoll.mm
++++ b/node_modules/@react-native-camera-roll/camera-roll/ios/RNCCameraRoll.mm
+@@ -213,6 +213,14 @@ static void requestPhotoLibraryAccess(RCTPromiseRejectBlock reject, PhotosAuthor
+         options.fetchLimit = 1;
+         PHFetchResult<PHAsset *> *createdAsset = [PHAsset fetchAssetsWithLocalIdentifiers:@[placeholder.localIdentifier]
+                                                                                   options:options];
++        // https://github.com/react-native-cameraroll/react-native-cameraroll/issues/575#issuecomment-1906102209
++        // workaround waiting for https://github.com/react-native-cameraroll/react-native-cameraroll/issues/575 to be resolved
++        if (![createdAsset isKindOfClass:[PHAsset class]]) {
++            resolve(@{
++              @"node": [NSNull null]
++            });
++            return;
++        }
+         if (createdAsset.count < 1) {
+           reject(kErrorUnableToSave, nil, nil);
+           return;
