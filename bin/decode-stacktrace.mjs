@@ -69,12 +69,11 @@ async function downloadFile(url, outputPath) {
 
 // Function to remove lines containing "0:0"
 function removeLinesWithZeroZero(data) {
-
   // Split the file content into lines
   const lines = data.split('\n')
 
   // Filter out lines containing "0:0"
-  const filteredLines = lines.filter(line => !line.includes('0:0'))
+  const filteredLines = lines.filter((line) => !line.includes('0:0'))
 
   // Join the filtered lines and write to the output file
   const cleanedData = filteredLines.join('\n')
@@ -83,7 +82,24 @@ function removeLinesWithZeroZero(data) {
 }
 
 // Function to write the minified stack trace to a file
-async function writeStackTrace(minifiedStackTrace, outputPath) {
+async function writeStackTrace(minifiedStackTrace, outputPath, platform) {
+  //modify stacktrace for ios
+  if (platform === 'ios') {
+    try {
+      minifiedStackTrace = minifiedStackTrace
+        .split('\n')
+        .map((line) => {
+          const isAvailable = line.includes('jsbundle')
+          if (isAvailable) {
+            const trimmedLine = line.substring(0, line.lastIndexOf(':')) + ')'
+            return trimmedLine
+          } else return line
+        })
+        .join('\n')
+    } catch (error) {
+      console.log(chalk.red('Failed to tranform stacktrace for ios'))
+    }
+  }
   await fs.promises.writeFile(outputPath, removeLinesWithZeroZero(minifiedStackTrace), 'utf-8')
   console.log(chalk.green(`Minified stack trace saved to: ${outputPath}`))
 }
@@ -111,22 +127,24 @@ function getAllExistingSourceMaps() {
 
   if (fs.existsSync(sourceMapDir)) {
     const platforms = fs.readdirSync(sourceMapDir)
-    platforms.filter(el => !el.includes('.txt')).forEach((platform) => {
-      const modes = fs.readdirSync(path.join(sourceMapDir, platform))
-      modes.forEach((mode) => {
-        const files = fs.readdirSync(path.join(sourceMapDir, platform, mode))
-        files.forEach((file) => {
-          if (file.endsWith('.map')) {
-            existingSourceMaps.push({
-              platform,
-              mode,
-              file,
-              fullPath: path.join(sourceMapDir, platform, mode, file)
-            })
-          }
+    platforms
+      .filter((el) => !el.includes('.txt'))
+      .forEach((platform) => {
+        const modes = fs.readdirSync(path.join(sourceMapDir, platform))
+        modes.forEach((mode) => {
+          const files = fs.readdirSync(path.join(sourceMapDir, platform, mode))
+          files.forEach((file) => {
+            if (file.endsWith('.map')) {
+              existingSourceMaps.push({
+                platform,
+                mode,
+                file,
+                fullPath: path.join(sourceMapDir, platform, mode, file)
+              })
+            }
+          })
         })
       })
-    })
   }
 
   return existingSourceMaps
@@ -164,7 +182,7 @@ async function symbolicateStackTrace({ platform, mode, version, minifiedStackTra
     }
 
     // Write the minified stack trace to a file
-    await writeStackTrace(minifiedStackTrace, stackTracePath)
+    await writeStackTrace(minifiedStackTrace, stackTracePath, platform)
 
     // Deminify the stack trace
     const deminifiedTrace = await deminifyStackTrace(finalSourceMapPath, stackTracePath)

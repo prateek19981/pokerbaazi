@@ -1523,5 +1523,10 @@
     "exploreAvatars":"Explore Avatars",
     "changeNow": "Change Now",
     "shuffled": "SHUFFLED"
+  },
+  "crash":{
+  "header":"Unexpected Error Occured!",
+  "descriptionHeader":"We have reported this to our team!",
+  "descriptionMessage":"Try restarting the app!"
   }
 }

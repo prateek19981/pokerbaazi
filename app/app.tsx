@@ -11,14 +11,38 @@ import { PortalProvider } from '@gorhom/portal'
 import { CustomSafeAreaAssets, FloatingVideo, OutageNudge, Toaster } from '@components'
 import { RootNavigator } from '@navigation'
 import { initStore, RootStore, RootStoreProvider, StoreRef } from '@models'
-import { AudioPlayer, Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, RootNavigation, Storage, RequestTrace, getUnixTimeStamp } from '@utils'
-import { ApiService, ApolloProvider, apolloClient, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging, ErrorHandler, ConnectorService, getNewFirebaseToken, getDecodedTokenResult } from '@services'
+import {
+  AudioPlayer,
+  Biometrics,
+  Device,
+  getAppInstanceId,
+  handleNotification,
+  handleNotificationClicked,
+  RootNavigation,
+  Storage,
+  RequestTrace,
+  getUnixTimeStamp
+} from '@utils'
+import {
+  ApiService,
+  ApolloProvider,
+  apolloClient,
+  addNotificationListener,
+  CleverTap,
+  initFirebaseMessaging,
+  Logger,
+  startNetworkLogging,
+  ErrorHandler,
+  ConnectorService,
+  getNewFirebaseToken,
+  getDecodedTokenResult
+} from '@services'
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 import * as RNFS from 'react-native-fs'
 import { ENV } from './constants/connector.constants'
 import { getScreen } from '@screens'
-
+import ErrorBoundary from './screens/ErrorBoundary/ErrorBoundary'
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
 
@@ -40,7 +64,6 @@ LogBox.ignoreLogs([
 let NetworkLogsComponent = null
 
 const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
-
   const [canRenderApp, setCanRenderApp] = useState(false) // #1 - Set true to trigger app JSX rendering (everything).
 
   const rootStoreRef = useRef<RootStore>(null)
@@ -49,9 +72,11 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const appStateListener = useRef((nextAppState: AppStateStatus) => {
     if (!StoreRef.store) return
     const appState = appStateRef.current
-    if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
+    if (appState !== 'active' && nextAppState === 'active') {
+      // MAXIMIZE
       StoreRef.store.setAppMinimized(false)
-    } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
+    } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') {
+      // MINIMIZE
       AudioPlayer.stopAllAudio()
       StoreRef.store.setAppMinimized(true)
     }
@@ -139,11 +164,10 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     ConnectorService.init({ configType: Device.isProd ? ENV.PROD : ENV.QA, config, ...connectorUtils })
 
     setCanRenderApp(true)
-
   }
 
   useEffect(() => {
-    (async (): Promise<void> => {
+    ;(async (): Promise<void> => {
       activateKeepAwakeAsync('PokerBaazi')
       // Very basic app initialization, preloads fonts, icons, sounds, images and services
       await appInitialize()
@@ -169,7 +193,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }, [])
 
   return useMemo(() => {
-
     // Before we show the app, we have to wait for our state to be ready. In the meantime, don't render anything.
     if (!canRenderApp) return null
 
@@ -179,28 +202,30 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     }
 
     return (
-      <GestureHandlerRootView style={GestureRootViewStyle}>
-        <ApolloProvider client={apolloClient} >
-          <RootStoreProvider value={StoreRef.store}>
-            {/* Uncomment to support dark theme */}
-            {/* <CustomThemeProvider> */}
-            <BottomSheetModalProvider>
-              <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
-                <PortalProvider>
-                  <NavigationContainer ref={RootNavigation} onStateChange={StoreRef.store?.onNavStateChange}>
-                    <RootNavigator />
-                  </NavigationContainer>
-                </PortalProvider>
-                <Toaster />
-                {NetworkLogs}
-                <OutageNudge/>
-                <FloatingVideo />
-              </CustomSafeAreaAssets.SafeAreaProvider>
-            </BottomSheetModalProvider>
-            {/* </CustomThemeProvider> */}
-          </RootStoreProvider>
-        </ApolloProvider>
-      </GestureHandlerRootView>
+      <ErrorBoundary>
+        <GestureHandlerRootView style={GestureRootViewStyle}>
+          <ApolloProvider client={apolloClient}>
+            <RootStoreProvider value={StoreRef.store}>
+              {/* Uncomment to support dark theme */}
+              {/* <CustomThemeProvider> */}
+              <BottomSheetModalProvider>
+                <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
+                  <PortalProvider>
+                    <NavigationContainer ref={RootNavigation} onStateChange={StoreRef.store?.onNavStateChange}>
+                      <RootNavigator />
+                    </NavigationContainer>
+                  </PortalProvider>
+                  <Toaster />
+                  {NetworkLogs}
+                  <OutageNudge />
+                  <FloatingVideo />
+                </CustomSafeAreaAssets.SafeAreaProvider>
+              </BottomSheetModalProvider>
+              {/* </CustomThemeProvider> */}
+            </RootStoreProvider>
+          </ApolloProvider>
+        </GestureHandlerRootView>
+      </ErrorBoundary>
     )
   }, [canRenderApp])
 })
