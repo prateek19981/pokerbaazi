@@ -54,9 +54,16 @@ export const makeStyles = (colors: any) =>
     } as ViewStyle,
 
     CreditedTextContainer: {
+      flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'flex-end',
-      marginTop: 33
+      justifyContent: 'center',
+      marginTop: 33,
+      marginBottom: 17
+    } as ViewStyle,
+
+    TicketContainer: {
+      alignItems: 'center',
+      gap: 20
     } as ViewStyle,
 
     HeadingText: {
@@ -80,23 +87,28 @@ export const makeStyles = (colors: any) =>
     } as ViewStyle,
 
     CreditedText: {
-      fontSize: 12,
+      fontSize: 16,
       lineHeight: 16,
       color: colors.palette.white
     } as TextStyle,
 
+    TextDecoration: {
+      fontSize: 16,
+      textDecorationLine: 'underline'
+    } as TextStyle,
+
     CreditedValueText: {
       fontSize: 16,
+      lineHeight: 16,
       fontFamily: fonts.bold,
-      marginTop: 4,
-      marginBottom: 12,
-      paddingHorizontal: 16,
+      paddingHorizontal: 4,
       textAlign: 'center',
       color: colors.palette.yellowFEA
     } as TextStyle,
 
     RewardContainer: {
-      flexDirection: 'row',
+      gap: 37,
+      justifyContent: 'center',
       marginHorizontal: 20
     } as ViewStyle,
 
@@ -115,9 +127,7 @@ export const makeStyles = (colors: any) =>
       color: colors.palette.white
     },
     RewardSubContainer: {
-      flex: 1,
-      maxWidth: (Device.screenWidth - 48) / 2
-
+      width: Device.screenWidth - 40
     },
     Ticket: {
       width: 52,
@@ -127,17 +137,17 @@ export const makeStyles = (colors: any) =>
       position: 'absolute',
       zIndex: 1,
       overflow: 'visible',
-      top: -28
+      top: -26
     },
     Cash: {
       width: 44,
-      height: 50,
+      height: 28,
       alignSelf: 'center',
       alignItems: 'center',
       position: 'absolute',
       zIndex: 1,
       overflow: 'visible',
-      top: -25
+      top: -14
     },
     Background: { width: '100%', height: '100%', position: 'absolute', bottom: -150 }
   })

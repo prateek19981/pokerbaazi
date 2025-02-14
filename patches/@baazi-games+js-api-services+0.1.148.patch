@@ -139,6 +139,67 @@ index 0000000..12a4900
 +    }
 +  }
 +}
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-user-target-details.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-user-target-details.ts
+index d72441e..5663cb2 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-user-target-details.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-user-target-details.ts
+@@ -23,6 +23,36 @@ export class GetUserPersonalisedTargetDetails implements BaseApiHandler {
+   transformResponse = ({ response }): (PersonalisedTargetsResponse | {}) => {
+     const personalisedTarget = response.data || {}
+ 
++    const transformTourneyDetails = ({
++      tournament_id: tourneyId,
++      server_id: serverId,
++      game_type: gameType,
++      server_url: serverUrl,
++      tournament_name: tourneyName,
++      tournament_short_name: tourneyShortName,
++      lobby_id: lobbyId,
++      buy_in: buyIn,
++      tournament_coin_type: tourneyCoinType,
++      lobby_name: lobbyName,
++      is_nge: isNGE,
++      tournament_end_date: endDate,
++      status
++    }) => ({
++      tourneyId,
++      serverId,
++      gameType,
++      serverUrl,
++      tourneyName,
++      tourneyShortName,
++      lobbyId,
++      buyIn,
++      tourneyCoinType,
++      lobbyName,
++      isNGE,
++      status,
++      endDate,
++    });
++
+     const activeRewards = personalisedTarget.active?.map((item) => ({
+       milestoneId: item.milestone_id,
+       hands: item.hands,
+@@ -31,7 +61,8 @@ export class GetUserPersonalisedTargetDetails implements BaseApiHandler {
+         type: prize.type,
+         value: prize.value,
+         tournamentName: prize.tournament,
+-        tournamentStartDate: prize.tournament_start_date
++        tournamentStartDate: prize.tournament_start_date,
++        tournamentDetails: transformTourneyDetails(prize.tournament_details || {})
+       })),
+       isMegaReward: item.is_mega_reward,
+       isMultiClaimAllowed: item.is_multi_claim_allowed,
+@@ -47,7 +78,8 @@ export class GetUserPersonalisedTargetDetails implements BaseApiHandler {
+         type: prize.type,
+         value: prize.value,
+         tournamentName: prize.tournament,
+-        tournamentStartDate: prize.tournament_start_date
++        tournamentStartDate: prize.tournament_start_date,
++        tournamentDetails: transformTourneyDetails(prize.tournament_details || {})
+       })),
+       isMegaReward: item.is_mega_reward,
+       isMultiClaimAllowed: item.is_multi_claim_allowed,
 diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
 index 5f79e48..452225a 100644
 --- a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
@@ -200,7 +261,7 @@ index 647e4f5..37c0604 100644
    /**
     * Get Leaderboard data
 diff --git a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
-index aafd72c..4acb489 100644
+index aafd72c..524a564 100644
 --- a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
 +++ b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
 @@ -1357,7 +1357,14 @@ interface LeaderboardUserData {

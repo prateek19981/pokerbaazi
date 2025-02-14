@@ -1,6 +1,18 @@
+import { SnackbarStatus, ToasterPriority } from '@constants'
+import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
 import React, { useRef, useState } from 'react'
 
-import { CustomButton, CustomImage, CustomLinearGradient, CustomLottieView, CustomLottieViewRef, CustomText, CustomView } from '@components'
+import {
+  CustomButton,
+  CustomImage,
+  CustomLinearGradient,
+  CustomLottieView,
+  CustomLottieViewRef,
+  CustomText,
+  CustomTouchableOpacity,
+  CustomView
+} from '@components'
 
 import { Lotties, getImage } from '@assets'
 import { makeStyles } from './pt-claim-screen.styles'
@@ -13,10 +25,40 @@ interface PtClaimScreenProps {
 }
 export const PtClaimScreen: React.FunctionComponent<PtClaimScreenProps> = (props) => {
   const styles = makeStyles(colors)
-  const { amount = '', continueAction, ticketCount = '' } = props.route.params || {}
+  const { amount = '', continueAction, tickets } = props.route.params || {}
+  const hitSlop = { top: 10, bottom: 10, right: 10, left: 10 }
   const [showLottie, setShowLottie] = useState(true)
 
   const lottieRef = useRef<CustomLottieViewRef>(null)
+  const navigation = useNavigation()
+  const store = useStores()
+  const onClickTournament = (tourney) => {
+    const diffInTime = new Date(tourney?.endDate).getTime() - new Date().getTime()
+    if (tourney?.endDate && diffInTime > 0) {
+      navigation.navigate('HomeTourneyDetails', {
+        tourney: {
+          tourneyId: tourney.tourneyId,
+          serverId: tourney.serverId,
+          gameType: tourney.gameType,
+          serverUrl: tourney.serverUrl,
+          tourneyName: tourney.tourneyName,
+          tourneyShortName: tourney.tourneyShortName,
+          lobbyId: tourney.lobbyId,
+          buyIn: tourney.buyIn,
+          tourneyCoinType: tourney.tourneyCoinType,
+          lobbyName: tourney.lobbyName,
+          isNGE: tourney.isNGE,
+          status: tourney.status
+        }
+      })
+    } else {
+      store.ToasterStore.showSnackbar(
+        { status: SnackbarStatus.ERROR, error: 'This tournament no longer exists.' },
+        { translate: false, priority: ToasterPriority.HIGH }
+      )
+    }
+  }
+
   return (
     <CustomView style={styles.MainContainer}>
       {showLottie && (
@@ -36,24 +78,29 @@ export const PtClaimScreen: React.FunctionComponent<PtClaimScreenProps> = (props
         <CustomText style={styles.SubHeadingText}>You unlocked</CustomText>
       </CustomView>
       <CustomView style={styles.RewardContainer}>
-        {ticketCount != '' && (
-          <CustomView style={styles.RewardSubContainer}>
-            <CustomImage source={getImage('image_tickets_icon')} style={styles.Ticket} />
-            <CustomLinearGradient colors={[colors.palette.grey001, colors.palette.brown010]} style={styles.CreditedContainer}>
-              <CustomView style={styles.CreditedTextContainer}>
-                <CustomText style={styles.CreditedText}>Ticket</CustomText>
-                <CustomText style={styles.CreditedValueText}>{`${ticketCount} Ticket${ticketCount > 1 ? 's' : ''}`}</CustomText>
-              </CustomView>
-            </CustomLinearGradient>
-          </CustomView>
-        )}
         {amount != '' && (
           <CustomView style={styles.RewardSubContainer}>
             <CustomImage source={getImage('image_cash_money_icon')} style={styles.Cash} />
             <CustomLinearGradient colors={[colors.palette.grey001, colors.palette.brown010]} style={styles.CreditedContainer}>
               <CustomView style={styles.CreditedTextContainer}>
-                <CustomText style={styles.CreditedText}>Cashback</CustomText>
                 <CustomText style={styles.CreditedValueText}>{`+ ₹${amount}`}</CustomText>
+                <CustomText style={styles.CreditedText}>Cashback</CustomText>
+              </CustomView>
+            </CustomLinearGradient>
+          </CustomView>
+        )}
+        {!!tickets.length && (
+          <CustomView style={styles.RewardSubContainer}>
+            <CustomImage source={getImage('image_tickets_icon')} style={styles.Ticket} />
+            <CustomLinearGradient colors={[colors.palette.grey001, colors.palette.brown010]} style={styles.CreditedContainer}>
+              <CustomView style={styles.CreditedTextContainer}>
+                <CustomView style={styles.TicketContainer}>
+                  {tickets.map((el, index) => (
+                    <CustomTouchableOpacity key={index} hitSlop={hitSlop} onPress={() => onClickTournament(el?.tournamentDetails)}>
+                      <CustomText style={[styles.CreditedText, styles.TextDecoration]}>{el.tournamentName}</CustomText>
+                    </CustomTouchableOpacity>
+                  ))}
+                </CustomView>
               </CustomView>
             </CustomLinearGradient>
           </CustomView>

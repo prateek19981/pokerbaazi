@@ -52,6 +52,9 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     fontSize: 14,
     flex: 1
   },
+  TextDecoration: {
+    textDecorationLine: 'underline'
+  },
   CashbackValue: {
     fontFamily: fonts.bold
   },

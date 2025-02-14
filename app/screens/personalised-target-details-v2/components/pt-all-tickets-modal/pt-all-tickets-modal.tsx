@@ -1,8 +1,11 @@
-import { CustomButton, CustomImage, CustomImageSource, CustomText, CustomView, SwipeModal } from '@components'
+import { getImage } from '@assets'
+import { CustomButton, CustomImage, CustomText, CustomTouchableOpacity, CustomView, SwipeModal } from '@components'
+import { SnackbarStatus, ToasterPriority } from '@constants'
+import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import React from 'react'
 import { makeStyles } from './pt-all-tickets-modal.styles.ts'
-import { getImage } from '@assets'
 
 interface IPtInfoModal {
   isVisible: boolean
@@ -18,6 +21,36 @@ export const PtAllTicketsModal: React.FunctionComponent<IPtInfoModal> = (props) 
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const { isVisible, onModalHide, tickets = [] } = props
+  const navigation = useNavigation()
+  const store = useStores()
+
+  const onClickTournament = (tourney) => {
+    const diffInTime = new Date(tourney?.endDate).getTime() - new Date().getTime()
+    if (tourney?.endDate && diffInTime >= 0) {
+      navigation.navigate('HomeTourneyDetails', {
+        tourney: {
+          tourneyId: tourney.tourneyId,
+          serverId: tourney.serverId,
+          gameType: tourney.gameType,
+          serverUrl: tourney.serverUrl,
+          tourneyName: tourney.tourneyName,
+          tourneyShortName: tourney.tourneyShortName,
+          lobbyId: tourney.lobbyId,
+          buyIn: tourney.buyIn,
+          tourneyCoinType: tourney.tourneyCoinType,
+          lobbyName: tourney.lobbyName,
+          isNGE: tourney.isNGE,
+          status: tourney.status
+        }
+      })
+    } else {
+      store.ToasterStore.showSnackbar(
+        { status: SnackbarStatus.ERROR, error: 'This tournament no longer exists.' },
+        { translate: false, priority: ToasterPriority.HIGH }
+      )
+    }
+  }
+  const hitSlop = { top: 10, bottom: 10, right: 10, left: 10 }
 
   return (
     <SwipeModal
@@ -37,12 +70,14 @@ export const PtAllTicketsModal: React.FunctionComponent<IPtInfoModal> = (props) 
           <CustomText style={styles.InfoTitle}>{'All Tickets'}</CustomText>
         </CustomView>
         <CustomView style={styles.InfoDetails}>
-          {tickets?.map((ticket) => (<CustomView key={ticket.tournamentName} style={styles.InfoDetailsRow}>
-            <CustomImage style={styles.CoinsIcon} source={getImage('image_tickets_icon')} resizeMode={'contain'} />
-            <CustomView style={styles.Flex1}>
-              <CustomText style={styles.InfoDetailsTitle}>{ticket.tournamentName}</CustomText>
+          {tickets?.map((ticket) => (
+            <CustomView key={ticket.tournamentName} style={styles.InfoDetailsRow}>
+              <CustomImage style={styles.CoinsIcon} source={getImage('image_tickets_icon')} resizeMode={'contain'} />
+              <CustomTouchableOpacity style={styles.Flex1} hitSlop={hitSlop} onPress={() => onClickTournament(ticket?.tournamentDetails)}>
+                <CustomText style={styles.InfoDetailsTitle}>{ticket.tournamentName}</CustomText>
+              </CustomTouchableOpacity>
             </CustomView>
-          </CustomView>))}
+          ))}
         </CustomView>
         <CustomButton title={'Okay'} type="solid" style={styles.ButtonStyle} titleStyle={styles.ButtonTextStyle} onPress={onModalHide} />
       </CustomView>

@@ -121,6 +121,7 @@ export const PersonalisedTargetDetailsV2 = observer((props: PersonalisedTargetDe
       navigation.navigate('PersonalisedTargetsClaimScreen', {
         amount: cashback,
         ticketCount: tickets?.length || 0,
+        tickets: tickets,
         continueAction: () => {
           navigation.goBack()
           if (!isVisitedClaimedRewardsScreen) {

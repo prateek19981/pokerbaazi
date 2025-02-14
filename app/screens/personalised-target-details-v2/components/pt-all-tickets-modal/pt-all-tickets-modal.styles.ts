@@ -96,6 +96,7 @@ export const makeStyles = (colors: any) =>
     InfoDetailsTitle: {
       fontSize: 14,
       lineHeight: 19,
-      color: colors.palette.black212
+      color: colors.palette.black212,
+      textDecorationLine: 'underline'
     },
   })
