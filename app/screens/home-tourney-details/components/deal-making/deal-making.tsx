@@ -6,7 +6,7 @@ import {
   CustomPressable,
   CustomText,
   CustomTouchableOpacity,
-  ReactNativeModal,
+  ReactNativeModal
 } from '@components'
 import { Device, images } from '@utils'
 import { translate } from '@translate'
@@ -50,7 +50,7 @@ export const DealMaking: React.FunctionComponent<DealMakingProps> = observer((pr
     dealContainerRef.current?.measure((x, y, width, height, pageX, pageY) => {
       setDealToolTipPosition({
         top: pageY + TOOLTIP_ADJ + height,
-        left: 40,
+        left: 40
       })
       setDealToolTipVisible(true)
     })
@@ -60,37 +60,37 @@ export const DealMaking: React.FunctionComponent<DealMakingProps> = observer((pr
     setDealToolTipVisible(false)
   }).current
 
-  const dealTooltipContentStyle = useMemo(() => {
-    return {
-      height: DEAL_TOOLTIP_HEIGHT,
-      width: DEAL_TOOLTIP_WIDTH,
-      left: -20
-    } as ViewStyle
-  }, [])
+  const dealTooltipContentStyle = useMemo(() => ({
+    minHeight: DEAL_TOOLTIP_HEIGHT,
+    width: DEAL_TOOLTIP_WIDTH,
+    left: -20
+  } as ViewStyle), [])
 
-  const DealDetails = () => isDealToolTipVisible ? (
-    <ReactNativeModal isVisible={true} onBackdropPress={hideDealToolTip} animationOutTiming={0} animationInTiming={300} animationIn={'fadeIn'} backdropColor={colors.palette.transparent} useNativeDriver={true}>
-      <CustomPressable
-        animated={false}
-        useRn={false}
-        style={[
-          styles.ToolTipContainer,
-          {
-            top: dealToolTipPosition.top - (ARROW_SIZE / 2),
-            left: dealToolTipPosition.left - ARROW_SIZE,
-          }
-        ]} onPress={hideDealToolTip}>
-        <View style={styles.ToolTipArrow} />
-        <View style={[styles.ToolTipContentContainer, dealTooltipContentStyle]}>
-          <View style={styles.ToolTipContent}>
-            <CustomText style={styles.DealBadgeTooltipText}>
-              {translate(dealMakingContinue ? `${isSng ? 'sitAndGo' : 'tourney'}.dealHigherRank` : `${isSng ? 'sitAndGo' : 'tourney'}.dealAwardedRank`)}
-            </CustomText>
+  const DealDetails = () => isDealToolTipVisible
+    ? (
+      <ReactNativeModal isVisible={true} onBackdropPress={hideDealToolTip} animationOutTiming={0} animationInTiming={300} animationIn={'fadeIn'} backdropColor={colors.palette.transparent} useNativeDriver={true}>
+        <CustomPressable
+          animated={false}
+          useRn={false}
+          style={[
+            styles.ToolTipContainer,
+            {
+              top: dealToolTipPosition.top - (ARROW_SIZE / 2),
+              left: dealToolTipPosition.left - ARROW_SIZE
+            }
+          ]} onPress={hideDealToolTip}>
+          <View style={styles.ToolTipArrow} />
+          <View style={[styles.ToolTipContentContainer, dealTooltipContentStyle]}>
+            <View style={styles.ToolTipContent}>
+              <CustomText style={styles.DealBadgeTooltipText}>
+                {translate(dealMakingContinue ? `${isSng ? 'sitAndGo' : 'tourney'}.dealHigherRank` : `${isSng ? 'sitAndGo' : 'tourney'}.dealAwardedRank`)}
+              </CustomText>
+            </View>
           </View>
-        </View>
-      </CustomPressable>
-    </ReactNativeModal>
-  ) : null
+        </CustomPressable>
+      </ReactNativeModal>
+    )
+    : null
 
   if (!isVisible) {
     return null

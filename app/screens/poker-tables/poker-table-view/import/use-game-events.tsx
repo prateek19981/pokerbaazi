@@ -1144,8 +1144,10 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             }
           }
         }
+      } else if (event === 'table-winner-popup-hide') {
+        modals.winnerPopup?.current?.hide()
       } else if (event === 'table-tournament-winner-popup-show') {
-        const { winnerPopupType, rank, prize, bounty = 0, participants, isChildTournament, ticketTournamentName, ticketTournamentStartTime, tournamentId, serverId, serverUrl } = params
+        const { winnerPopupType, rank, prize, bounty = 0, participants, isChildTournament, ticketTournamentName, ticketTournamentStartTime, tournamentId, serverId, serverUrl, isNGE, lobbyName } = params
         const { showTournamentWinnerPopups } = store.AppStaticConfigStore.gameTableConfig
 
         const response: WinnerDataInterface = {
@@ -1163,7 +1165,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
               date: ticketTournamentStartTime,
               tournamentId,
               serverId,
-              serverUrl
+              serverUrl,
+              isNGE,
+              lobbyName
             }
             : null
         }
@@ -1753,11 +1757,25 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
       } else if (event === 'table-update-theme') {
         const { tableThemeId, deskType, backgroundType, isFinalTable, isMegaSplash, duration } = params
-        const tableTheme = isFinalTable ? gameState?.finalTableThemeId : tableThemeId || 0
-        const currentTheme = table.currentTheme
 
-        let deskTheme = table.isTourney ? `tourneyDesk${tableTheme}` : currentTheme.deskType
-        let backgroundTheme = table.isTourney ? `tourneyBackground${tableTheme}` : currentTheme.backgroundType
+        const currentTheme = table.currentTheme
+        let deskTheme = currentTheme.deskType
+        let backgroundTheme = currentTheme.backgroundType
+
+        if (table.isTourney) {
+          if (table.newGameEngine) {
+            deskTheme = tableThemeId ? `tourneyDesk${tableThemeId}` : currentTheme.deskType
+            backgroundTheme = tableThemeId ? `tourneyBackground${tableThemeId}` : currentTheme.backgroundType
+          } else {
+            if (isFinalTable) {
+              deskTheme = `tourneyDesk${gameState?.finalTableThemeId || 0}`
+              backgroundTheme = `tourneyBackground${gameState?.finalTableThemeId || 0}`
+            } else if (tableThemeId) {
+              deskTheme = `tourneyDesk${tableThemeId}`
+              backgroundTheme = `tourneyBackground${tableThemeId}`
+            }
+          }
+        }
 
         if (deskType && backgroundType) {
           deskTheme = deskType

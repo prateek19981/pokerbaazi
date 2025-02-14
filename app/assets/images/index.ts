@@ -1,12 +1,18 @@
+import { CustomImageSource } from '@components'
 import { getImage } from './images-pokerbaazi'
 
-export { DeckType, CardType, CardFanType, getOFCDeckCardImage, getPokerDeckCardImage, getPokerDeckCardFanImage, AllCards } from './images-poker-cards'
-export { EmojiImageType, EmojiPreset, getEmojiImage } from './images-emojis'
-export { AvatarImageType, getAvatarIcon, getAvatarImage } from './images-avatars'
-export { ImageType, getImage, AllImages } from './images-pokerbaazi'
-export { getOFCFantasyCountImage, OFCFantasyLetters, OFCFantasyLettersType } from './images-ofc'
+export { getOFCDeckCardImage, getPokerDeckCardImage, getPokerDeckCardFanImage, AllCards, CARD_ASPECT_RATIO } from './images-poker-cards'
+export type { DeckType, CardType, CardFanType } from './images-poker-cards'
+export { EmojiPreset, getEmojiImage } from './images-emojis'
+export type { EmojiImageType } from './images-emojis'
+export { getAvatarIcon, getAvatarImage } from './images-avatars'
+export type { AvatarImageType } from './images-avatars'
+export { getImage, AllImages } from './images-pokerbaazi'
+export type { ImageType } from './images-pokerbaazi'
+export { getOFCFantasyCountImage, OFCFantasyLetters } from './images-ofc'
+export type { OFCFantasyLettersType } from './images-ofc'
 
-export const getLbRankImage = (lbRank: number) => {
+export const getLbRankImage = (lbRank: number): CustomImageSource | null => {
   lbRank = Number(lbRank)
   switch (lbRank) {
     case 1:

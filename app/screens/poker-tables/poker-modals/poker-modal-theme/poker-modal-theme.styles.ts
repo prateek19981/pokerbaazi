@@ -1,3 +1,4 @@
+import { CARD_ASPECT_RATIO } from '@assets'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
@@ -86,8 +87,8 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   CardPreviewImage: {
-    width: 48,
-    height: 68
+    height: 80,
+    width: 80 * CARD_ASPECT_RATIO
   } as ImageStyle,
 
   TabContainer: {
@@ -141,9 +142,9 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
     marginVertical: 12,
     alignItems: 'center',
-    paddingVertical: DEFINED_SCALE,
     backgroundColor: colors.palette.black252,
-    borderRadius: DEFINED_SCALE
+    borderRadius: DEFINED_SCALE,
+    height: 154
   } as ViewStyle,
 
   ThemesLabelContainer: {
@@ -168,24 +169,31 @@ export const styles = StyleSheet.create({
   CardsContainer: {
     flex: 1,
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-evenly',
     paddingHorizontal: DEFINED_SCALE
   } as ViewStyle,
 
   Cards: {
-    marginHorizontal: 3,
     borderRadius: 8,
-    width: 64,
-    height: 107,
     alignItems: 'center',
     justifyContent: 'space-between',
     overflow: 'hidden',
     borderWidth: 2,
     borderColor: colors.palette.transparent,
-    paddingTop: 8,
-    paddingBottom: 4,
+    paddingVertical: 6,
+    paddingHorizontal: 6,
     backgroundColor: colors.palette.blueE2C
   } as ViewStyle,
+
+  CardIcon: {
+    height: 76,
+    width: 76 * CARD_ASPECT_RATIO,
+    marginBottom: 10
+  } as ImageStyle,
+
+  CardIconFront: {
+    borderRadius: 6
+  } as ImageStyle,
 
   Title: {
     color: colors.palette.white,
@@ -236,17 +244,6 @@ export const styles = StyleSheet.create({
   SmallTableImg: {
     width: '100%',
     height: 100
-  } as ImageStyle,
-
-  FrontCardIcon: {
-    height: 68,
-    width: 48,
-    borderRadius: 6
-  } as ImageStyle,
-
-  BackCardIcon: {
-    height: 68,
-    width: 48
   } as ImageStyle
 
 })

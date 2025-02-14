@@ -7,8 +7,8 @@ import React, { memo} from 'react'
 import { View } from 'react-native'
 
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
-import { BlindsUpComponentNGE, BlindsUpComponentOGE } from './blinds-up'
-import { LateRegComponentNGE, LateRegComponentOGE } from './late-reg'
+import { BlindsUpComponentOGE } from './blinds-up'
+import { LateRegComponentOGE } from './late-reg'
 import Preset from './tourney-header.presets'
 import { styles } from './tourney-header.styles'
 
@@ -112,9 +112,6 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
 
   const tourneyBadge = Preset[status] || Preset[1]
 
-  const BlindsUpComponent = table?.newGameEngine ? BlindsUpComponentNGE : BlindsUpComponentOGE
-  const LateRegComponent = table?.newGameEngine ? LateRegComponentNGE : LateRegComponentOGE
-
   return (
     <View style={styles.Container}>
       <View style={styles.TourneyNameHeader}>
@@ -130,8 +127,8 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
           <View style={styles.BlindsContainer}>
             <CustomFastText style={styles.InnerHeader}>Blinds up in</CustomFastText>
             <View style={styles.BlindsUpContainer}>
-              <BlindsUpComponent nextLevelIn={nextLevelIn} isFinished={isFinished} isTourneyOnBreak={isTourneyOnBreak} />
-              {!table?.newGameEngine && nextLevelIn && !isFinished ? <Icon name={'arrow-up'} style={styles.Arrow} size={26} /> : null}
+              <BlindsUpComponentOGE nextLevelIn={nextLevelIn} isFinished={isFinished} isTourneyOnBreak={isTourneyOnBreak} />
+              {nextLevelIn && !isFinished ? <Icon name={'arrow-up'} style={styles.Arrow} size={26} /> : null}
             </View>
           </View>
           <View style={styles.NextLevelContainer}>
@@ -173,7 +170,7 @@ export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
               <View style={[styles.LateRegButton, { backgroundColor: tourneyBadge.backgroundColor }]}>
                 <CustomFastText style={[styles.Contents, styles.PD0, styles.LateRegTitle]}>{tourneyBadge.title}</CustomFastText>
               </View>
-              <LateRegComponent lateRegAvailable={lateRegAvailable} lateRegEndTime={lateRegEndTime} isTourneyOnBreak={isTourneyOnBreak} />
+              <LateRegComponentOGE lateRegAvailable={lateRegAvailable} lateRegEndTime={lateRegEndTime} isTourneyOnBreak={isTourneyOnBreak} />
               {isTourneyOnBreak && !isFinished
                 ? (
                   <CustomFastText style={[styles.Contents, styles.TourneyBreakText, styles.FS11]}>Tournament is on break</CustomFastText>

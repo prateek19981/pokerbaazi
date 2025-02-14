@@ -119,16 +119,18 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
 
   const reBuyInCount = (rebuyInCount === 9999 || (tourney.isNGE && isReentryAllowed)) ? UNLIMITED_REBUY_TEXT : rebuyInCount
 
-  const satelliteToVisible = parentTourneyDetails && parentTourneyDetails[0]
+  const parentTourney = parentTourneyDetails && parentTourneyDetails[0]
 
   const onParentTourneyPress = useRef((parentTourney: TourneyType) => {
     const pushAction = StackActions.push('HomeTourneyDetails', {
       tourney: {
         status: status,
+        isNGE: tourney.isNGE,
         tourneyId: parentTourney.tourneyId,
         serverId: parentTourney.serverId,
         gameType: parentTourney.gameType,
         serverUrl: parentTourney.serverUrl,
+        lobbyName: parentTourney.lobbyName,
         tourneyName: parentTourney.tourneyName,
         tourneyShortName: parentTourney.tourneyShortName
       }
@@ -413,7 +415,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
         <View style={styles.ContentContainer}>
           <MainContainer tourneyDetails={tourneyDetails} />
           <TimeContainer />
-          {satelliteToVisible ? <SatelliteToComponent tourney={parentTourneyDetails[0]} onPress={onParentTourneyPress} /> : null}
+          {parentTourney ? <SatelliteToComponent tourney={parentTourney} onPress={onParentTourneyPress} /> : null}
           <SecondaryContainer />
           <BlindStructureView onPress={onBlindStructurePress} />
         </View>

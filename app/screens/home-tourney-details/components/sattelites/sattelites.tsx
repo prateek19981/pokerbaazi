@@ -37,19 +37,21 @@ export const Sattelites: FC<SattelitesProps> = observer((props) => {
   const onTourneyPress = useRef((tourney) => {
     const pushAction = StackActions.push('HomeTourneyDetails', {
       tourney: {
+        isNGE: tourney.isNGE,
         status: tourney.status,
         tourneyId: tourney.tourneyId,
         serverId: tourney.serverId,
         gameType: tourney.gameType,
         serverUrl: tourney.serverUrl,
         tourneyName: tourney.tourneyName,
+        lobbyName: tourney.lobbyName,
         tourneyShortName: tourney.tourneyShortName
       }
     })
     navigation.dispatch(pushAction)
   }).current
 
-  const renderListItem = ({ item }): JSX.Element => (<TourneyListItem tourney={item} onPress={onTourneyPress} />)
+  const renderListItem = ({ item }): JSX.Element => (<TourneyListItem tourney={item} onPress={onTourneyPress} isNewListing={false} />)
 
   const getItemLayout = (_: any, index: number): { length: number; offset: number; index: number } => ({
     length: ITEM_HEIGHT,

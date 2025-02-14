@@ -169,7 +169,7 @@ export const TourneyDetailsModel = types
 
     }),
 
-    setTourneyRegistration: flow(function *(action, gameType, userName, ticketId?: string) {
+    setTourneyRegistration: flow(function *(action, gameType, userName, ticketId?: number) {
 
       const response = yield self.tourneyConnector?.setUserRegistrationStatus(action, self.tourneyId, gameType, userName)
       if (response?.success) {

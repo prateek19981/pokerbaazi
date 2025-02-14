@@ -1,4 +1,3 @@
-import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import { Logger } from '@services'
 import React, { forwardRef, JSX, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
@@ -18,9 +17,9 @@ import { translate } from '@translate'
 import { GameVariants, LOBBY_TYPE, REGISTER_ACTION, TOURNEY_DETAILS_STATUS } from '@constants'
 import { TourneyDetailsType } from '../../../../models/home-tourney-v2'
 import { styles } from './registration-modal.styles'
-import { IPokerModalRebuyNewRef } from '../../../poker-tables'
 import { getImage } from '@assets'
 import { colors } from '@theme'
+import { ITicketsData } from '@baazi-games/connector-services/connector-sfs/constants'
 
 export interface TourneyRegistrationModalRef {
   show: () => void
@@ -36,7 +35,11 @@ export interface TourneyRegistrationModalProps {
   showPromoBalanceText: boolean
   tourneyDetails: TourneyDetailsType
   userBustOut: boolean
-  onHide?: () => void
+}
+
+interface TourneyRegistrationProps extends TourneyRegistrationModalProps {
+  onHide: () => void
+  visible: boolean
 }
 
 enum CHIP_NAME {
@@ -44,17 +47,16 @@ enum CHIP_NAME {
   TICKET = 'Ticket'
 }
 
-const TourneyRegistration = (props: TourneyRegistrationModalProps): JSX.Element => {
-  const { tourney, buyIn, isUserRegistered, ticketAvailable, tourneyCoinType, showPromoBalanceText, tourneyDetails, onHide } = props
+const TourneyRegistration = (props: TourneyRegistrationProps): JSX.Element => {
+  const { tourney, buyIn, isUserRegistered, ticketAvailable, tourneyCoinType, showPromoBalanceText, tourneyDetails, onHide, visible } = props
   const store = useStores()
-  const modalRef = useRef<SwipeModalRef | IPokerModalRebuyNewRef>(null)
 
   const authDetails = store.AuthStore
   const { userBalance = 0, userPromoBalance = 0 } = authDetails
   const myBalance = showPromoBalanceText ? userBalance - userPromoBalance : userBalance
 
   const [selectedMethod, setSelectedMethod] = useState<CHIP_NAME>(CHIP_NAME.CASH)
-  const [selectedTicket, setSelectedTicket] = useState<string|null>(null)
+  const [selectedTicket, setSelectedTicket] = useState<number|null>(null)
   const [registerReqPending, setRegisterReqPending] = useState<boolean>(false)
 
   let buttonText: string
@@ -105,10 +107,6 @@ const TourneyRegistration = (props: TourneyRegistrationModalProps): JSX.Element 
     }
   }
 
-  const hide = useRef((): void => {
-    modalRef.current?.hide()
-  }).current
-
   const register = async (): Promise<void> => {
     let action: REGISTER_ACTION
     if (tourney.isNGE) {
@@ -135,7 +133,7 @@ const TourneyRegistration = (props: TourneyRegistrationModalProps): JSX.Element 
         ticketAvailable,
         buyIn,
         gameType: GameVariants[tourney.gameId] || GameVariants[tourney.gameType],
-        listType: LOBBY_TYPE[tourney.lobbyId] || tourney?.listType,
+        listType: LOBBY_TYPE[tourney.lobbyId] || tourney?.listType || '',
         screenName: store.NavigationState.currentRouteName || '',
         is_late_reg: tourney.status === 4
       }
@@ -144,16 +142,15 @@ const TourneyRegistration = (props: TourneyRegistrationModalProps): JSX.Element 
     if (!isUserRegistered && result?.success) {
       trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore)
     }
-    hide()
+    onHide()
     setRegisterReqPending(false)
   }
 
   return (
     <SwipeModal
-      isVisible={true}
+      isVisible={visible}
       tag={'PokerModalRebuy'}
-      ref={modalRef}
-      onBackdropPress={hide}
+      onBackdropPress={onHide}
       onModalHide={onHide}
       showHeader={false}
       modalType={ModalType.REANIMATED}
@@ -178,16 +175,18 @@ const TourneyRegistration = (props: TourneyRegistrationModalProps): JSX.Element 
           <CustomFastText style={styles.InfoText}>Buy-In</CustomFastText>
           <CustomFastText style={styles.InfoAmount}>₹{convertNumberToCommasKLC(buyIn || 0, false, true, true)}</CustomFastText>
         </View>
-        {canRegister && tourneyDetails?.startingStake && tourneyDetails?.bigBlind && (
-          <View style={styles.InfoContainer}>
-            <CustomFastText style={styles.InfoText}>Starting Chips</CustomFastText>
-            <CustomFastText style={styles.InfoAmount}>
-              {`${convertNumberToCommasKLC(tourneyDetails?.startingStake || 0, false, true, true)} (${convertNumberToCommasKLC(Math.round(tourneyDetails?.startingStake / tourneyDetails?.bigBlind) || 0, false, true, true)}`}
-              <CustomFastText style={[styles.InfoAmount, styles.InfoAmountBB]}>{'BB'}</CustomFastText>
-              {')'}
-            </CustomFastText>
-          </View>
-        )}
+        {canRegister && tourneyDetails?.startingStake && tourneyDetails?.bigBlind
+          ? (
+            <View style={styles.InfoContainer}>
+              <CustomFastText style={styles.InfoText}>Starting Chips</CustomFastText>
+              <CustomFastText style={styles.InfoAmount}>
+                {`${convertNumberToCommasKLC(tourneyDetails?.startingStake || 0, false, true, true)} (${convertNumberToCommasKLC(Math.round(tourneyDetails?.startingStake / tourneyDetails?.bigBlind) || 0, false, true, true)}`}
+                <CustomFastText style={[styles.InfoAmount, styles.InfoAmountBB]}>{'BB'}</CustomFastText>
+                {')'}
+              </CustomFastText>
+            </View>
+          )
+          : null}
 
         {canRegister && (!ticketAvailable || tourney.isNGE) &&
         <>
@@ -210,7 +209,7 @@ const TourneyRegistration = (props: TourneyRegistrationModalProps): JSX.Element 
             </View>
             {selectedMethod === CHIP_NAME.CASH
               ? (
-                <CustomFastText style={styles.SelectedRadioButton}>◉</CustomFastText>
+                <CustomFastText style={styles.SelectedRadioButton}>⦿</CustomFastText>
               )
               : (
                 <CustomFastText style={styles.RadioButton}>○</CustomFastText>
@@ -224,7 +223,7 @@ const TourneyRegistration = (props: TourneyRegistrationModalProps): JSX.Element 
             <View style={styles.TicketsContainer}>
               <CustomFastText style={styles.TicketTitle}>Tickets ({tourneyDetails.tickets.length} available)</CustomFastText>
               <CustomScrollView>
-                {tourneyDetails.tickets.map((ticket) => (
+                {tourneyDetails.tickets.map((ticket: ITicketsData) => (
                   <CustomTouchableOpacity
                     key={ticket.id}
                     style={[styles.TicketItem, selectedTicket === ticket.id ? styles.TicketItemSelected : {}]}
@@ -238,7 +237,7 @@ const TourneyRegistration = (props: TourneyRegistrationModalProps): JSX.Element 
                       <CustomFastText style={styles.TicketText}>{ticket.description}</CustomFastText>
                     </View>
 
-                    {selectedTicket === ticket.id && <CustomFastText style={styles.SelectedRadioButton}>◉</CustomFastText>}
+                    {selectedTicket === ticket.id && <CustomFastText style={styles.SelectedRadioButton}>⦿</CustomFastText>}
                     {selectedTicket !== ticket.id && <CustomFastText style={styles.RadioButton}>○</CustomFastText>}
                   </CustomTouchableOpacity>
                 ))}
@@ -250,10 +249,10 @@ const TourneyRegistration = (props: TourneyRegistrationModalProps): JSX.Element 
           <CustomFastText style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</CustomFastText>
         )}
         <View style={styles.ButtonContainer}>
-          <CustomTouchableOpacity onPress={hide} style={styles.CancelButton} disabled={registerReqPending}>
+          <CustomTouchableOpacity onPress={onHide} style={styles.CancelButton} disabled={registerReqPending}>
             <CustomFastText style={[styles.buttonText, styles.buttonTextCancel]}>Cancel</CustomFastText>
           </CustomTouchableOpacity>
-          <CustomTouchableOpacity onPress={canRegisterOrUnregister ? register : hide} style={styles.RegisterButton} disabled={registerReqPending}>
+          <CustomTouchableOpacity onPress={canRegisterOrUnregister ? register : onHide} style={styles.RegisterButton} disabled={registerReqPending}>
             {registerReqPending
               ? (
                 <ActivityIndicator size={'small'} color={colors.palette.white} />
@@ -283,9 +282,5 @@ export const TourneyRegistrationModal = forwardRef((props: TourneyRegistrationMo
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  if (!visible) {
-    return null
-  }
-
-  return <TourneyRegistration {...props} onHide={hide} isUserRegistered={isUserRegistered}/>
+  return <TourneyRegistration {...props} onHide={hide} isUserRegistered={isUserRegistered} visible={visible} />
 })

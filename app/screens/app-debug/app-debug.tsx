@@ -6,7 +6,7 @@ import { Alert, ScrollView, View } from 'react-native'
 import Share from 'react-native-share'
 
 import { CustomFastText, CustomImage, CustomPressable, CustomTextInput, CustomTouchableOpacity, Icon, Switch, TABS_TYPE } from '@components'
-import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE, Device, debugNotificationPermissionGranted } from '@utils'
+import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE, Device, debugNotificationPermissionGranted, PACK_VERSION, BUILD_VERSION } from '@utils'
 import { config } from '@config'
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
@@ -228,12 +228,19 @@ export const AppDebug = observer(() => {
       title: 'User Id',
       onPress: (): void => Clipboard.setString(String(store.AuthStore.userId)),
       value: String(store.AuthStore.userId)
-    }, {
+    },
+    {
       key: 'username',
       type: DebugMenuItem.TEXT,
       title: 'User Name',
       onPress: (): void => Clipboard.setString(store.AuthStore.userNickname),
       value: store.AuthStore.userNickname
+    },
+    {
+      key: 'app-version',
+      type: DebugMenuItem.TEXT,
+      title: 'App Version',
+      value: `${PACK_VERSION} (${BUILD_VERSION})`
     },
     {
       key: 'storybook',
@@ -475,75 +482,64 @@ export const AppDebug = observer(() => {
       title: 'Raise a Bug Feature',
       redirectionType: REDIRECTION_TYPE.SCREEN,
       redirectionParams: { redirectionUrl: 'RaiseABug' }
-    },
-    {
+    }, {
       key: 'storybooks',
       type: DebugMenuItem.NAVIGATION,
       title: 'Storybooks',
       redirectionType: REDIRECTION_TYPE.SCREEN,
       redirectionParams: { redirectionUrl: 'Storybook' }
-    },
-    {
+    }, {
       key: 'ofc',
       type: DebugMenuItem.NAVIGATION,
       title: 'OFP',
       redirectionType: REDIRECTION_TYPE.GAMELISTING,
       redirectionParams: { gameType: 'OFC' }
-    },
-    {
+    }, {
       key: 'poker-rush',
       type: DebugMenuItem.NAVIGATION,
       title: 'Poker Rush',
       redirectionType: REDIRECTION_TYPE.SCREEN,
       redirectionParams: { redirectionUrl: 'PokerPuzzle' }
-    },
-    {
+    }, {
       key: 'network-logs',
       type: DebugMenuItem.NAVIGATION,
       title: 'Network Logs',
       onPress: handleOpenNetworkLogs
-    },
-    {
+    }, {
       key: 'fantasy-cricket',
       type: DebugMenuItem.NAVIGATION,
       title: 'Fantasy Cricket',
       redirectionType: REDIRECTION_TYPE.SCREEN,
       redirectionParams: { redirectionUrl: 'FantasyGameView' }
-    },
-    {
+    }, {
       key: 'poker-school-introduction',
       type: DebugMenuItem.NAVIGATION,
       title: 'Poker School Introduction',
       redirectionType: REDIRECTION_TYPE.SCREEN,
       redirectionParams: { redirectionUrl: 'PokerSchoolIntro' }
-    },
-    {
+    }, {
       key: 'interactive-tutorial',
       type: DebugMenuItem.NAVIGATION,
       title: 'Interactive Tutorial',
       redirectionType: REDIRECTION_TYPE.SCREEN,
       onPress: openTutorial
-    },
-    {
+    }, {
       key: 'open-floating-player',
       type: DebugMenuItem.NAVIGATION,
       title: 'Open Floating Player',
       onPress: onOpenVideoPlayerPress
-    },
-    {
+    }, {
       key: 'dial-pad',
       type: DebugMenuItem.NAVIGATION,
       title: 'Dial Pad',
       redirectionType: REDIRECTION_TYPE.DIAL_NUMBER,
       redirectionParams: { redirectionUrl: '+919876543210' }
-    },
-    {
+    }, {
       key: 'share-logs',
       type: DebugMenuItem.NAVIGATION,
       title: 'Share Logs',
       onPress: onShareLogsPress
-    },
-    {
+    }, {
       key: 'delete-logs',
       type: DebugMenuItem.NAVIGATION,
       title: 'Delete Logs',
@@ -558,8 +554,7 @@ export const AppDebug = observer(() => {
       title: `User Segment Key - ${userConfigSegment}`,
       subTitle: '',
       onPress: store.AppConfigStore.fetchAllSegments
-    },
-    {
+    }, {
       key: 'ct-segment-data',
       type: DebugMenuItem.CUSTOM,
       title: 'Native Segment',
@@ -594,20 +589,17 @@ export const AppDebug = observer(() => {
       type: DebugMenuItem.CUSTOM,
       title: 'Change App Icon',
       onPress: onChangeIconPress
-    },
-    {
+    }, {
       key: 'clear-async-storage',
       type: DebugMenuItem.CUSTOM,
       title: 'Clear async storage',
       onPress: handleResetAsyncStorage
-    },
-    {
+    }, {
       key: 'notification permission',
       type: DebugMenuItem.CUSTOM,
       title: 'Check Notification Permission',
       onPress: handleNotificationPermission
-    },
-    {
+    }, {
       key: 'reset notification subs',
       type: DebugMenuItem.CUSTOM,
       title: 'reset notification subs',
@@ -665,36 +657,31 @@ export const AppDebug = observer(() => {
       title: 'Enable Tabs - Animated',
       onPress: (): void => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.ANIMATED),
       value: selectedTabsType === TABS_TYPE.ANIMATED
-    },
-    {
+    }, {
       key: 'enable-animated-ref-tabs',
       type: DebugMenuItem.TOGGLE,
       title: 'Enable Tabs - Animated Ref',
       onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.ANIMATED_REF),
       value: selectedTabsType === TABS_TYPE.ANIMATED_REF
-    },
-    {
+    }, {
       key: 'enable-reanimated-tabs',
       type: DebugMenuItem.TOGGLE,
       title: 'Enable Tabs - Reanimated',
       onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED),
       value: selectedTabsType === TABS_TYPE.REANIMATED
-    },
-    {
+    }, {
       key: 'enable-reanimated-gesture-tabs',
       type: DebugMenuItem.TOGGLE,
       title: 'Enable Tabs - Reanimated Gesture',
       onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED_GESTURE),
       value: selectedTabsType === TABS_TYPE.REANIMATED_GESTURE
-    },
-    {
+    }, {
       key: 'enable-default-tabs',
       type: DebugMenuItem.TOGGLE,
       title: 'Enable Tabs - Default Tab View',
       onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.DEFAULT),
       value: selectedTabsType === TABS_TYPE.DEFAULT
-    },
-    {
+    }, {
       key: 'enable-material-tabs',
       type: DebugMenuItem.TOGGLE,
       title: 'Enable Tabs - Material Tab View',
@@ -925,7 +912,7 @@ export const AppDebug = observer(() => {
                     : isToggle ?
                       <Switch style={styles.MenuItemSwitch} value={!!menuItem.value} disabled={true} />
                       : isValue
-                        ? <CustomFastText>{menuItem.value}</CustomFastText>
+                        ? <CustomFastText style={styles.MenuItemValue}>{menuItem.value}</CustomFastText>
                         : <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
                 )
                 : null}

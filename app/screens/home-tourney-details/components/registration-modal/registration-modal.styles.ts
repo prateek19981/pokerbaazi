@@ -113,6 +113,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
+  RadioButtonContainer: {
+    height: 17,
+    width: 17
+  } as ViewStyle,
+
   CashImageContainer: {
     backgroundColor: pokerTableLightColors.sideDrawerSeparatorColorV2,
     height: 32,
@@ -138,12 +143,12 @@ export const styles = StyleSheet.create({
 
   RadioButton: {
     color: colors.palette.blue04,
-    fontSize: 18
+    fontSize: 17
   } as TextStyle,
 
   SelectedRadioButton: {
     color: colors.palette.blue04,
-    fontSize: 18
+    fontSize: 20
   } as TextStyle,
 
   TicketsContainer: {

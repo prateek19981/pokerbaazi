@@ -17,8 +17,19 @@ export enum TAB_ITEMS {
   NONE = 'None'
 }
 
+export interface IMiniTourney {
+  tourneyDetails
+  playerEntriesList
+  tableList
+  prizeList
+  winnerList
+  isAddOnAvailable: boolean
+  gameLevel
+  clubbedPrizeList
+}
+
 export interface MiniTourneyData {
-  gameMiniTourney: ObjectType
+  gameMiniTourney: IMiniTourney
   gameTourneyStakeDetails: Array<any>
   rebuyEndLevel: number
   roomId: any
@@ -27,7 +38,16 @@ export interface MiniTourneyData {
 }
 
 export const InitialMiniTourneyData: MiniTourneyData = {
-  gameMiniTourney: {},
+  gameMiniTourney: {
+    tourneyDetails: {},
+    playerEntriesList: [],
+    tableList: [],
+    prizeList: [],
+    winnerList: [],
+    isAddOnAvailable: false,
+    gameLevel: 0,
+    clubbedPrizeList: []
+  },
   gameTourneyStakeDetails: [],
   roomId: null,
   rebuyEndLevel: 0,

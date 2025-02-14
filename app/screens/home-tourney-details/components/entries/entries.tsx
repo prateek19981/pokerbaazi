@@ -13,7 +13,6 @@ import { makeStyles } from './entries.styles'
 import { EntriesRow } from '../entries-row/entries-row'
 import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { ListLoader } from '../loader/loader'
 import { translate } from '@translate'
 import { ContentObject, ListHeader } from '../list-header/list-header'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
@@ -125,7 +124,7 @@ export const Entries: FC<EntriesScreenProps> = observer((props) => {
   }
 
   const renderItem = useCallback(({ item }) => {
-    let userPrize = null
+    let userPrize = undefined
     if (showPrize) {
       if (status === TOURNEY_LIST_STATUS.FINISHED) {
         userPrize = winnerList?.find((prize: { rank: number }) => Number(item.rank) === Number(prize.rank))
@@ -204,31 +203,28 @@ export const Entries: FC<EntriesScreenProps> = observer((props) => {
 
   return (
     <View style={styles.Container}>
-      {
-        isLoading
-          ? <ListLoader />
-          : <>
-            {SearchFilter}
-            <CustomFlashList
-              keyboardShouldPersistTaps = {'handled'}
-              data={playerEntriesFilteredList}
-              renderItem={renderItem}
-              estimatedItemSize={ITEM_HEIGHT}
-              ListHeaderComponent={HeaderComponent as any}
-              ListEmptyComponent={() => (
-                <View style={styles.ErrorlottieTopMargin}>
-                  <GenericErrorLottie
-                    { ...isFilterListAndEmpty ? emptyFilteredListProps : emptyPlayerListProps}
-                    actionText={''}
-                    isLottie={false}
-                    isImage={true}
-                  />
-                </View>
-              )}
-              contentContainerStyle={styles.FlatListContentContainer}
-            />
-            {currentUser ? <RenderFooter /> : null}
-          </>
+      {<>
+        {SearchFilter}
+        <CustomFlashList
+          keyboardShouldPersistTaps = {'handled'}
+          data={playerEntriesFilteredList}
+          renderItem={renderItem}
+          estimatedItemSize={ITEM_HEIGHT}
+          ListHeaderComponent={HeaderComponent as any}
+          ListEmptyComponent={() => (
+            <View style={styles.ErrorlottieTopMargin}>
+              <GenericErrorLottie
+                { ...isFilterListAndEmpty ? emptyFilteredListProps : emptyPlayerListProps}
+                actionText={''}
+                isLottie={false}
+                isImage={true}
+              />
+            </View>
+          )}
+          contentContainerStyle={styles.FlatListContentContainer}
+        />
+        {currentUser ? <RenderFooter /> : null}
+      </>
       }
     </View>
   )

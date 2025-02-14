@@ -40,18 +40,20 @@ export const PrizeList: FunctionComponent<GameTablePrizeListProps> = ({ clubbedP
   }
 
   return (
-    clubbedPrizeList?.length ? (
-      <>
-        <ListHeader />
-        <CustomFlashList
-          data={clubbedPrizeList}
-          renderItem={renderItem}
-          estimatedItemSize={ITEM_HEIGHT}
-          keyExtractor={item => String(item.rank || item.label)}
-          containerStyle={styles.ListContainer}
-          contentContainerStyle={styles.FlashListContentContainer}
-        />
-      </>
-    ) : <EmptyList/>
+    clubbedPrizeList?.length
+      ? (
+        <>
+          <ListHeader />
+          <CustomFlashList
+            data={clubbedPrizeList}
+            renderItem={renderItem}
+            estimatedItemSize={ITEM_HEIGHT}
+            keyExtractor={item => String(item.rank || item.label)}
+            containerStyle={styles.ListContainer}
+            contentContainerStyle={styles.FlashListContentContainer}
+          />
+        </>
+      )
+      : <EmptyList/>
   )
 }

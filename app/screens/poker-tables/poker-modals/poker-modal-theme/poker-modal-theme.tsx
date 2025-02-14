@@ -199,7 +199,7 @@ export const PokerModalTheme = forwardRef((_props: PokerModalThemeProps, ref: Re
               key={'card-theme-' + item.key}
               style={[styles.Cards, isActive && styles.ThemeBorderBlue]}
             >
-              <IconCard cardType={item.card} deckType={item.key} style={styles.FrontCardIcon} contentFit={'contain'}/>
+              <IconCard cardType={item.card} deckType={item.key} style={[styles.CardIcon, styles.CardIconFront]} contentFit={'contain'}/>
               <CustomText style={[styles.ThemesLabel, isActive && styles.ThemesActiveLabel]}>{item.name}</CustomText>
             </CustomPressable>
           )
@@ -221,7 +221,7 @@ export const PokerModalTheme = forwardRef((_props: PokerModalThemeProps, ref: Re
               key={'tab' + index}
               style={[styles.Cards, isActive && styles.ThemeBorderBlue]}
             >
-              <IconCard deckType={item.key} style={styles.BackCardIcon} contentFit={'contain'}/>
+              <IconCard deckType={item.key} style={styles.CardIcon} contentFit={'contain'}/>
               <CustomText style={[styles.ThemesLabel, isActive && styles.ThemesActiveLabel]}>{item.name}</CustomText>
             </CustomPressable>
           )

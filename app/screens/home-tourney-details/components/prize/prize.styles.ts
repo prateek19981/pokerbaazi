@@ -30,6 +30,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     borderWidth: 1,
     borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
+    paddingRight: 16
   } as ViewStyle,
 
   CardContainer: {
@@ -88,11 +89,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 6,
   } as ImageStyle,
 
-  TicketIconStyle: {
-    width: 16,
-    height: 16,
-    marginRight: 6,
-    transform: [{ rotate: '100deg' }]
+  SatelliteToImage: {
+    width: 30,
+    height: 30,
+    marginRight: 3
   } as ImageStyle,
 
   PodiumRankImage: {

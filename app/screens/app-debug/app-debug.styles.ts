@@ -8,13 +8,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     marginHorizontal: 20,
     borderRadius: BORDER_RADIUS,
-    backgroundColor: colors.cardViewBackgroundColor,
+    backgroundColor: colors.cardViewBackgroundColor
   } as ViewStyle,
 
   TabsContainer: {
     flexDirection: 'row',
     borderBottomWidth: 1,
-    borderColor: colors.inverseBlackWhiteColor,
+    borderColor: colors.inverseBlackWhiteColor
   } as ViewStyle,
 
   SelectedTabContainer: {
@@ -22,31 +22,31 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     borderBottomWidth: 2,
     borderColor: colors.inverseBlackWhiteColor,
-    paddingVertical: 10,
+    paddingVertical: 10
   } as ViewStyle,
 
   TabContainer: {
     flex: 1,
     alignItems: 'center',
-    paddingVertical: 10,
+    paddingVertical: 10
   } as ViewStyle,
 
   TabLabel: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   SubContainer: {
     borderRadius: BORDER_RADIUS,
-    backgroundColor: colors.cardViewBackgroundColor,
+    backgroundColor: colors.cardViewBackgroundColor
   },
 
   Toggle: {
     width: '100%',
     marginTop: 10,
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   ToggleLine: {
@@ -66,7 +66,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ToggleArrowWrap: {
     width: 14,
     height: 7,
-    overflow: 'hidden',
+    overflow: 'hidden'
   },
 
   ToggleArrow: {
@@ -74,12 +74,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 14,
     height: 14,
     borderRadius: 2,
-    backgroundColor: colors.palette.lightGrey,
+    backgroundColor: colors.palette.lightGrey
   },
 
   AppVersionLogo: {
     width: 30,
-    height: 30,
+    height: 30
   } as ImageStyle,
 
   MenuItem: {
@@ -91,26 +91,32 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderColor: isDark ? colors.palette.black2E : colors.palette.greyEB,
-    borderTopWidth: 1,
+    borderTopWidth: 1
   } as ViewStyle,
 
   TitleContainer: {
     flex: 1,
     justifyContent: 'space-between',
     marginRight: 50,
-    marginLeft: 10,
+    marginLeft: 10
   } as ViewStyle,
 
   MenuItemTitle: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   MenuItemSubTitle: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
+  } as TextStyle,
+
+  MenuItemValue: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   MenuItemIcon: {
@@ -118,7 +124,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     right: 20,
     fontSize: 16,
     lineHeight: 32,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   AppSessionContainer: {
@@ -136,7 +142,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 34,
     borderRadius: 8,
     paddingHorizontal: 10,
-    marginRight: 4,
+    marginRight: 4
   } as TextStyle,
 
   AppSessionSave: {
@@ -156,12 +162,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   MenuItemSwitch: {
     position: 'absolute',
-    right: 20,
+    right: 20
   },
 
   MenuItemHeaderContainer: {
     width: '100%',
-    backgroundColor: colors.inverseBlackWhiteColor,
+    backgroundColor: colors.inverseBlackWhiteColor
   } as ViewStyle,
 
   MenuItemHeader: {
@@ -169,7 +175,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.bold,
     color: colors.inverseWhiteBlackColor,
     marginVertical: 10,
-    textAlign: 'center',
-  } as TextStyle,
+    textAlign: 'center'
+  } as TextStyle
 
 })

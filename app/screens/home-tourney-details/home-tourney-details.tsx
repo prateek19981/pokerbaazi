@@ -147,7 +147,6 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
 
   const {
     tourneyStatus,
-    status,
     buyIn,
     isUserRegistered,
     description,
@@ -158,10 +157,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     isSng,
     isTourneyOnBreak = false,
     parentTourneyDetails = [],
-    playerEntriesList,
-    stakeDetails,
-    userBustOut = false,
-    tourneyDetails: details
+    userBustOut = false
   } = tourneyDetails || {}
 
   const [isFetchingData, setFetchingData] = useState(true)
@@ -181,9 +177,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     TOURNEY_DETAILS_STATUS.REGISTERED,
     TOURNEY_DETAILS_STATUS.TICKET_UNAVAILABLE
   ].includes(tourneyStatus)
-  const canUserRegister = [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG, TOURNEY_DETAILS_STATUS.BUY_CHIPS].includes(
-    tourneyStatus
-  )
+  const canUserRegister = [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG, TOURNEY_DETAILS_STATUS.BUY_CHIPS].includes(tourneyStatus)
 
   const buttonDetails = TourneyDetailsPresets[tourneyStatus]
 
@@ -252,7 +246,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     trackCustomEventFirebase(eventName, store.AuthStore, {
       screenName: store.NavigationState.currentRouteName || '',
       gameType: GameVariants[tourney.gameId] || GameVariants[tourney.gameType],
-      listType: LOBBY_TYPE[tourney.lobbyId] || tourney?.listType,
+      listType: LOBBY_TYPE[tourney.lobbyId] || tourney?.listType || '',
       isLateReg: tourneyStatus === TOURNEY_DETAILS_STATUS.LATE_REG
     })
     tourneyDetailsModalRef.current?.show()
@@ -350,6 +344,9 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
         break
       case 'Tables':
         tourneyDetails.getTableList()
+        break
+      case 'Prize':
+        tourneyDetails.getPrizeList()
         break
       default:
         tourneyDetails.getTourneyDetails()

@@ -292,7 +292,7 @@ export const EntriesRow: FC<EntriesScreenRowProps> = (props) => {
           onTablePress={onTablePress}
           onRowPress={onRowPress}
           walletAmount={item.walletAmount || 0}
-          rank={item.rank || ''}
+          rank={item.rank || 0}
           userName={item.userName || ''}
           bigBlind={bigBlind}
           showInBB={showInBB}

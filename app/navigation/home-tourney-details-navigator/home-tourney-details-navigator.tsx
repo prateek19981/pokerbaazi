@@ -97,7 +97,7 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
     tourneyTabs.push(TablesTab)
   }
 
-  if (satelliteTourneyCount > 0) {
+  if (satelliteTourneyCount) {
     if (NotStartedArray.includes(status)) {
       tourneyTabs.splice(1, 0, { ...SatelliteTab, label: `${satelliteTabLabel} (${satelliteTourneyCount})` })
     } else {

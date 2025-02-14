@@ -1,8 +1,7 @@
+import { CARD_ASPECT_RATIO } from '@assets'
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
-
-const cardAspectRatio = 58 / 86
 
 export const styles = StyleSheet.create({
   Container: {
@@ -11,7 +10,7 @@ export const styles = StyleSheet.create({
     borderRadius: 3 * Device.tableScale,
     borderWidth: 0,
     borderColor: colors.palette.white,
-    aspectRatio: cardAspectRatio
+    aspectRatio: CARD_ASPECT_RATIO
   } as ViewStyle,
 
   Dim: {

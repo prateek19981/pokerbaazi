@@ -1,5 +1,5 @@
 import { checkUpcomingTourney } from '@baazi-games/js-common-utils'
-import { LOBBY_TYPE, TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS } from '@constants'
+import { GAME_ID, LOBBY_TYPE, TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS } from '@constants'
 import { Instance, types } from 'mobx-state-tree'
 
 const buyInLow = { min: 0, max: 100 }
@@ -179,10 +179,12 @@ export const HomeTourneyFilterModel = types
     getGameTypeFilteredResult(item: TourneyType): boolean {
       return (
         (!self.gameTypePlo && !self.gameTypeTexas) ||
-        (self.gameTypeTexas && item.gameId === 1) ||
-        (self.gameTypeTexas && item.gameId === 18) ||
-        (self.gameTypePlo && item.gameId === 17) ||
-        (self.gameTypePlo && item.gameId === 2)
+        (self.gameTypeTexas && item.gameId === GAME_ID.HOLD_EM) ||
+        (self.gameTypeTexas && item.gameId === GAME_ID.SUPER_HOLD_EM) ||
+        (self.gameTypeTexas && item.gameId === GAME_ID.TEXAS_SIX_PLUS) ||
+        (self.gameTypePlo && item.gameId === GAME_ID.PLO_4) ||
+        (self.gameTypePlo && item.gameId === GAME_ID.PLO_5) ||
+        (self.gameTypePlo && item.gameId === GAME_ID.PLO_6)
       )
     },
     get gameTypeCounter(): number {

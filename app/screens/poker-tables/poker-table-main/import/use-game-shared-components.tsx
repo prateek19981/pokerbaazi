@@ -9,7 +9,6 @@ import {
   PokerModalLeaderboard,
   PokerModalLeaderboardRef,
   PokerModalMenu,
-  PokerModalMiniTourney,
   PokerModalMissions,
   PokerModalPersonalisedTarget,
   PokerModalSettings,
@@ -31,7 +30,8 @@ import {
   PokerModalChatRef,
   PokerModalTopupRef,
   PokerModalMissionsRef,
-  PokerModalTransferWinningsRef
+  PokerModalTransferWinningsRef,
+  PokerModalMiniTourneyWrapper
 } from '../../poker-modals'
 import { TableTopUpButtonRef } from '../../poker-table-view/components/table-top-up-button/table-top-up-button'
 import { TableTabsRef } from '../components/table-tabs/table-tabs'
@@ -141,7 +141,7 @@ export const useGameSharedComponents = function(): {
       {(Device.isRelease || gameTableComponentsConfig.modalUserInfo) && <PokerModalUserInfo ref={componentsRef.userInfo} />}
       {(Device.isRelease || gameTableComponentsConfig.modalGameTableStats) && <PokerModalStats ref={componentsRef.stats} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalGameTableSplashStats) && <PokerModalSplashStats ref={componentsRef.splashStats} componentsRef={componentsRef}/>}
-      {(Device.isRelease || gameTableComponentsConfig.modalMiniTourney) && <PokerModalMiniTourney ref={componentsRef.miniTourney} componentsRef={componentsRef}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalMiniTourney) && <PokerModalMiniTourneyWrapper ref={componentsRef.miniTourney} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalHandHistory) && <PokerModalHandHistory ref={componentsRef.handHistory} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalChat) && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalChat) && <PokerModalLeaderboard ref={componentsRef.leaderboard} componentsRef={componentsRef}/>}

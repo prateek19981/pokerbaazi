@@ -78,8 +78,8 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = (props) => {
         {item.isPrizeTicket
           ? (
             <View style={styles.ThirdItemRowContent}>
-              <Icon name={'my-tickets'} size={16} color={isDark ? colors.palette.white : colors.palette.black} style={styles.TicketIconStyle} />
-              <CustomFastText style={styles.TextPrimaryBlack}>TICKET</CustomFastText>
+              <CustomImage source={getImage('tournament_icon_satellite')} style={styles.SatelliteToImage} />
+              <CustomFastText style={styles.TextPrimaryBlack}>Ticket</CustomFastText>
             </View>
           )
           : (

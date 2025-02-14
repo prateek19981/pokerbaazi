@@ -45,7 +45,7 @@
   },
   "dependencies": {
     "@apollo/client": "3.10.6",
-    "@baazi-games/connector-services": "0.0.64",
+    "@baazi-games/connector-services": "0.0.65",
     "@baazi-games/js-api-services": "0.1.148",
     "@baazi-games/js-common-utils": "0.2.45",
     "@baazi-games/pb-shuffled": "0.0.30",

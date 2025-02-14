@@ -326,7 +326,7 @@ export const PokerGameUtils = {
     convertToBB = true,
     forceRound = false,
     convertToKLC = true
-  ): string | number => {
+  ): string => {
     bigBlind = bigBlind || 1
 
     if (convertToBB) {

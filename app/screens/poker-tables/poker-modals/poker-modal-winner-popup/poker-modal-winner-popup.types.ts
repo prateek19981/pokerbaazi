@@ -21,12 +21,12 @@ export interface WinnerDataInterface {
   message?: string
   potAmount?: number
   handId?: string | number
-  gameId?: string | number
+  gameId: string | number
   smallBlind?: number
   bigBlind?: number
   winAmount?: number
   participants?: number
-  tournamentName?: string
+  tournamentName: string
   rank?: number
   ticket?: any
   bounty?: number

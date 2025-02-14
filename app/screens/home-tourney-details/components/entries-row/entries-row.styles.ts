@@ -20,6 +20,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
   } as ViewStyle,
 
+  SatelliteToImage: {
+    width: 30,
+    height: 30,
+    marginRight: 3
+  } as ImageStyle,
+
   CardContainerFadeout: {
     opacity: 0.8
   } as ViewStyle,

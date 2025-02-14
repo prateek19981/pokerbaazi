@@ -1,5 +1,4 @@
 import React, { FunctionComponent, memo, useCallback } from 'react'
-import { Image } from 'react-native'
 import { TourneyTicketProps } from './tourney-ticket.props'
 import { CustomFastText, CustomImage, CustomTouchableOpacity, CustomView } from '@components'
 import { DATE_FORMAT, formatDate, images } from '@utils'
@@ -13,9 +12,12 @@ const TourneyTicketComponent: FunctionComponent<TourneyTicketProps> = (props) =>
 
   const handleTourneyClick = useCallback(() => {
     if (ticket) {
-      const { name: tourneyName, serverId, serverUrl, tournamentId: tourneyId } = ticket
+      const { name: tourneyName, serverId, serverUrl, lobbyName, isNGE, tournamentId: tourneyId } = ticket
       if (tourneyName && serverId && serverUrl && tourneyId) {
-        const tourney = { tourneyId, serverId, gameType, serverUrl, tourneyName, }
+        const tourney = { tourneyId, serverId, gameType, serverUrl, tourneyName }
+        navigation.navigate('HomeTourneyDetails', { tourney })
+      } else if (isNGE && tourneyName && lobbyName && serverUrl && tourneyId) {
+        const tourney = { tourneyId, lobbyName, isNGE, gameType, serverUrl, tourneyName }
         navigation.navigate('HomeTourneyDetails', { tourney })
       }
     }

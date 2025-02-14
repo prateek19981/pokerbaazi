@@ -3,7 +3,7 @@ import { flow, Instance, types } from 'mobx-state-tree'
 import { Logger, RoomHandler, roomManager } from '@services'
 
 import { withEnvironment, withRootStore } from '../extensions'
-import { GAME_ID, MAX_OPEN_TABLES, REGISTER_ACTION, SNACKBAR_STATUS, TOURNEY_DETAILS_STATUS, TOURNEY_REG_TYPE } from '@constants'
+import { GAME_ID, MAX_OPEN_TABLES, REGISTER_ACTION, SNACKBAR_STATUS, TOURNEY_DETAILS_STATUS, TOURNEY_LIST_STATUS, TOURNEY_REG_TYPE } from '@constants'
 import { GameLobbyUtils } from '@utils'
 import { Alert } from 'react-native'
 import { translate } from '@translate'
@@ -23,7 +23,7 @@ const initialState = {
   description: '',
   prizeAmount: 0,
   reEntries: 0,
-  status: null,
+  status: TOURNEY_LIST_STATUS.ANNOUNCED,
   buyIn: 0,
   startingStake: 0,
   averageStake: 0,
@@ -89,7 +89,10 @@ const initialState = {
   isReentryAllowed: false,
   bigBlind: 1,
   isBonusChipsAllowed: false,
-  isSng: false
+  isSng: false,
+  nextLevel: '',
+  nextPrizeRank: 0,
+  gameLevel: 0
 }
 
 const tourneyDetailsProps = {
@@ -108,6 +111,10 @@ const tourneyDetailsInstances = () => ({
 const tourneyDetailsViews = (self) => ({
   get isVisible(): boolean {
     return !!self.regMessage
+  },
+
+  get satelliteTourneyCount(): number {
+    return self.satelliteTourneyList.length || 0
   }
 })
 
@@ -145,7 +152,7 @@ const tourneyDetailsActions = (self) => ({
     try {
       const roomObject = self.connector?.sfs?.getRoomByName(self.roomName)
       Logger.info(`TourneyDetailsV2::roomJoinRequest - roomObject: ${roomObject}`)
-      if (!roomObject?.containsUser(self.connector.sfs.mySelf)) {
+      if (!roomObject?.containsUser(self.connector?.sfs?.mySelf)) {
         Logger.info('TourneyDetailsV2::roomJoinRequest - room not joined, will send room join request')
         const roomId = self.roomName
         const result = yield self.connector.joinRoomRequest(roomId)
@@ -153,7 +160,7 @@ const tourneyDetailsActions = (self) => ({
         Logger.info(`TourneyDetailsV2::roomJoinRequest - success: ${success}`)
         if (success) {
           self.room = roomManager.createRoom(roomId, roomId, new RoomHandler()).roomHandler
-          self.room.setRoomData(self.connector.sfs, self.connector.sfs.getRoomByName(roomId), self.address)
+          self.room.setRoomData(self.connector?.sfs, self.connector?.sfs.getRoomByName(roomId), self.address)
 
           self.detachEventHandler?.()
           self.detachEventHandler = self.room.attachEventHandler(self.handleLobbyEvent)
@@ -196,6 +203,22 @@ const tourneyDetailsActions = (self) => ({
     self.stakeDetails = data
   },
 
+  updateNextPrize: (): void => {
+    const prizeLength = self.prizeList.length
+    if (prizeLength && self.remainingPlayers) {
+      let nextPrizeItem: { rank: number; amount: number }
+      if (prizeLength <= self.remainingPlayers) {
+        nextPrizeItem = self.prizeList[prizeLength - 1]
+      } else {
+        nextPrizeItem = self.prizeList.find((prize: { rank: number }) => prize.rank === self.remainingPlayers)
+      }
+      if (nextPrizeItem) {
+        self.nextPrizeRank = nextPrizeItem.rank
+        self.nextPrize = nextPrizeItem.amount
+      }
+    }
+  },
+
   handleLobbyEvent: (type: string, event: string, params: any): void => {
     Logger.info(`TourneyDetailsV2::handleLobbyEvent - event: ${event}, params: ${JSON.stringify(params)}`)
     try {
@@ -206,34 +229,27 @@ const tourneyDetailsActions = (self) => ({
         self.setData(params.details)
         self.tourneyDetails = {...self.tourneyDetails, ...params.details}
         self.setLoading(false)
-      } else if (event === 'tourney-list-update') {
+      } else if (event === 'tourney-table-list-update') {
+        self.tableList = params.tableList
+        self.userTableMapping = params.userTableMapping
+        self.largestStake = params.largestStake
+        self.smallestStake = params.smallestStake
+      } else if (event === 'tourney-winner-list-update') {
+        self.winnerList = params.winnerList
+      } else if (event === 'tourney-prize-list-update') {
         const tourneyDetails = self.tourneyDetails
-        if (params?.firstPrize > 0 && self.remainingPlayers > 0) {
-          params?.prizeList.forEach(prize => {
-            if (prize.rank <= self.remainingPlayers) params.nextPrize = prize.amount
-          })
-          tourneyDetails.firstPrize = params.firstPrize
-          tourneyDetails.nextPrize = params.nextPrize
-          tourneyDetails.paidPlayers = params.paidPlayers
-        }
-        if (params.smallestStake || params.largestStake) {
-          tourneyDetails.smallestStake = params.smallestStake
-          tourneyDetails.largestStake = params.largestStake
-        }
-        if (params.status) {
-          tourneyDetails.status = params.status
-        }
-        self.setData({ tourneyDetails })
-        self.setData(params)
+        self.setData({ ...tourneyDetails, ...params })
+        self.updateNextPrize()
         self.setLoading(false)
       } else if (event === 'tourney-rank-list-update') {
         const entries = params.playerEntriesList
         const playerEntries: PlayerEntry[] = []
         const selfUser = self.rootStore.AuthStore.userNickname
+        let currentPlayerRank = 0
+
         entries.forEach((entry) => {
-          if (selfUser === entry.userName) {
-            self.rank = entry.rank
-            self.tourneyDetails = { ...self.tourneyDetails, rank: entry.rank }
+          if (!currentPlayerRank && selfUser === entry.userName) {
+            currentPlayerRank = entry.rank
           }
           playerEntries.push({
             rank: entry.rank,
@@ -243,7 +259,20 @@ const tourneyDetailsActions = (self) => ({
             tableId: self.userTableMapping[entry.userName] || 0
           })
         })
-        self.setData({playerEntriesList: playerEntries, remainingPlayers: params.remainingPlayers, entrants: params.entrants})
+
+        if (currentPlayerRank > params.remainingPlayers) {
+          self.rank = `${currentPlayerRank}/${params.entrants}`
+        } else {
+          self.rank = `${currentPlayerRank}/${params.remainingPlayers}`
+        }
+
+        self.setData({
+          playerEntriesList: playerEntries,
+          remainingPlayers: params.remainingPlayers,
+          entrants: params.entrants
+        })
+
+        self.updateNextPrize()
         self.setLoading(false)
 
       } else if (event === 'go-to-table') {
@@ -298,9 +327,10 @@ const tourneyDetailsActions = (self) => ({
       self.setLoading(true)
       yield self.joinTourneyLobby()
       yield self.room?.getRankList?.()
-      self.setLoading(false)
     } catch (error) {
       Logger.error('TourneyDetailsV2::getRankList - error:', error)
+    } finally {
+      self.setLoading(false)
     }
   }),
 
@@ -308,13 +338,23 @@ const tourneyDetailsActions = (self) => ({
     Logger.info(`TourneyDetailsV2::getTableList - connectorConnected: ${self.connector?.connected}`)
     try {
       yield self.joinTourneyLobby()
-      self.room?.getTableList?.()
+      yield self.room?.getTableList?.()
     } catch (error) {
       Logger.error('TourneyDetailsV2::getTableList - error:', error)
     }
   }),
 
-  setTourneyRegistration: flow(function *(action: REGISTER_ACTION, gameType?: GAME_ID, username?: string, ticketId?: string) {
+  getPrizeList: flow(function *() {
+    Logger.info(`TourneyDetailsV2::getPrizeList - connectorConnected: ${self.connector?.connected}`)
+    try {
+      yield self.joinTourneyLobby()
+      self.room?.getPrizeList?.()
+    } catch (error) {
+      Logger.error('TourneyDetailsV2::getPrizeList - error:', error)
+    }
+  }),
+
+  setTourneyRegistration: flow(function *(action: REGISTER_ACTION, gameType?: GAME_ID, username?: string, ticketId?: number) {
     Logger.info(`TourneyDetailsV2::setTourneyRegistration - action: ${action}, gameType: ${gameType}, username: ${username}`)
     try {
       let method = TOURNEY_REG_TYPE.CASH

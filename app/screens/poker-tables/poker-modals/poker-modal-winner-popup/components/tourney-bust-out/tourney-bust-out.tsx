@@ -14,17 +14,11 @@ const TourneyBustOutComponent: FunctionComponent<TourneyBustOutProps> = (props) 
   const { userNickname, avatarImage, winnerData, activeAvatar, avatarExternalImage } = props
   const { tournamentName, participants = 0, winAmount = 0, rank = 0, ticket = null, bounty = 0, gameId } = winnerData
 
-  const subHeaderTextStyle = useMemo(() => {
-    return { fontSize: 20, color: colors.palette.greyE2 }
-  }, [])
+  const subHeaderTextStyle = useMemo(() => ({ fontSize: 20, color: colors.palette.greyE2 }), [])
 
-  const footerTextStyle = useMemo(() => {
-    return { color: colors.palette.yellowEA7 }
-  }, [participants])
+  const footerTextStyle = useMemo(() => ({ color: colors.palette.yellowEA7 }), [participants])
 
-  const tourneyDetailsStyle = useMemo(() => {
-    return ticket ? { backgroundColor: null, borderWidth: 0, marginBottom: -20 } : null
-  }, [ticket, participants])
+  const tourneyDetailsStyle = useMemo(() => ticket ? { backgroundColor: null, borderWidth: 0, marginBottom: -20 } : null, [ticket, participants])
 
   return (
     <>
@@ -37,7 +31,7 @@ const TourneyBustOutComponent: FunctionComponent<TourneyBustOutProps> = (props) 
           activeAvatar={activeAvatar}
           avatarExternalImage={avatarExternalImage}
           userNickname={userNickname}
-          subHeaderText={winAmount && !ticket ? `₹${convertNumberToCommasKLC(winAmount, false, true)}` : ``}
+          subHeaderText={winAmount && !ticket ? `₹${convertNumberToCommasKLC(winAmount, false, true)}` : ''}
           subHeaderTextStyle={subHeaderTextStyle}
           bounty={!ticket && bounty}
           tourneyDetailsStyle={tourneyDetailsStyle}

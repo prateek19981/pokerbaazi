@@ -9,6 +9,7 @@ import { images } from '@utils'
 import { TableListProps } from './table-list.props'
 import { ITEM_HEIGHT, styles } from './table-list.styles'
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
+import { PokerTableViewModel } from '../../../../../../models/poker-tables/poker-table-view'
 
 const ListHeader = () => (
   <View style={[styles.HeaderContainer, styles.H30]}>
@@ -27,8 +28,8 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
 
   const renderItem = ({ item }) => {
     const disableTableOpening = item.playerCount <= 0 || item.status === 0 || item.status === 5
-    const tableNumber = table.newGameEngine ? item.id : typeof item.tableName === 'string' ? item.tableName.split('#')[1] : 0
-    const isOpenTable = table.newGameEngine ? openTablesRoomIds.includes(item.roomId) : openTablesRoomIds.includes(item.tableId)
+    const tableNumber = typeof item.tableName === 'string' ? item.tableName.split('#')[1] : 0
+    const isOpenTable = openTablesRoomIds.includes(item.tableId)
 
     const isBB = table?.isStackBB
     const minStack = PokerGameUtils.getFormattedGameBalance(item.minStake, gameState?.gameBigBlind, isBB, true).replace('BB', '')

@@ -84,8 +84,8 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
       }
     }
 
-    const isBusted = table.newGameEngine ? item.walletAmount === 0 : item.status === 0 && item.walletAmount === 0
-    const showTableIcon = !userPrize && !isBusted && item.tableId
+    const isBusted = item.status === 0 && item.walletAmount === 0
+    const showTableIcon: boolean = !userPrize && !isBusted && item.tableId
 
     if ((item.status === TOURNEY_LIST_STATUS.REGISTERING || item.status === TOURNEY_LIST_STATUS.LATE_REG) && !(item.walletAmount > 0) && !isBusted) {
       item.walletAmount = startingStake || 0

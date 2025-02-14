@@ -1,4 +1,19 @@
-import { images } from '@utils'
+import { StoreRef } from '@models'
+import { images, REMOTE_ASSETS_BASE_URL } from '@utils'
+import { getRemoteSource } from '@baazi-games/rn-utils-images'
+
+const  getTourneyThemes = () => {
+  const tourneyDesks = {}
+  const tourneyBackgrounds = {}
+  const tourneyThemeCount = StoreRef.store?.AppStaticConfigStore?.tournamentConfig?.tourneyThemeCount || 100
+  for (let themeId = 0; themeId <= tourneyThemeCount; themeId++) {
+    tourneyDesks[`tourneyDesk${themeId}`] = getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-${themeId}.webp`)
+    tourneyBackgrounds[`tourneyBackground${themeId}`] = getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-${themeId}.webp`)
+  }
+  return { tourneyDesks, tourneyBackgrounds }
+}
+
+const { tourneyDesks, tourneyBackgrounds } = getTourneyThemes()
 
 export const tableDesks = {
   classic: images.image_desk_1,
@@ -7,42 +22,12 @@ export const tableDesks = {
   retro: images.image_desk_4,
   theme5: images.image_desk_5,
   theme6: images.image_desk_6,
-  tourneyDesk0: images.image_desk_tourney_0,
-  tourneyDesk1: images.image_desk_tourney_1,
-  tourneyDesk2: images.image_desk_tourney_2,
-  tourneyDesk3: images.image_desk_tourney_3,
-  tourneyDesk4: images.image_desk_tourney_4,
-  tourneyDesk5: images.image_desk_tourney_5,
-  tourneyDesk6: images.image_desk_tourney_6,
-  tourneyDesk7: images.image_desk_tourney_7,
-  tourneyDesk8: images.image_desk_tourney_8,
-  tourneyDesk9: images.image_desk_tourney_9,
-  tourneyDesk10: images.image_desk_tourney_10,
-  tourneyDesk11: images.image_desk_tourney_11,
-  tourneyDesk12: images.image_desk_tourney_12,
-  tourneyDesk13: images.image_desk_tourney_13,
-  tourneyDesk14: images.image_desk_tourney_14,
-  tourneyDesk15: images.image_desk_tourney_15,
-  tourneyDesk16: images.image_desk_tourney_16,
-  tourneyDesk17: images.image_desk_tourney_17,
-  tourneyDesk18: images.image_desk_tourney_18,
-  tourneyDesk19: images.image_desk_tourney_19,
-  tourneyDesk20: images.image_desk_tourney_20,
-  tourneyDesk21: images.image_desk_tourney_21,
-  tourneyDesk22: images.image_desk_tourney_22,
-  tourneyDesk23: images.image_desk_tourney_23,
-  tourneyDesk24: images.image_desk_tourney_24,
-  tourneyDesk25: images.image_desk_tourney_25,
-  tourneyDesk26: images.image_desk_tourney_26,
-  tourneyDesk27: images.image_desk_tourney_27,
-  tourneyDesk28: images.image_desk_tourney_28,
-  tourneyDesk29: images.image_desk_tourney_29,
-  tourneyDesk30: images.image_desk_tourney_30,
   tourneyDeskZoom: images.image_desk_tourney_zoom,
   tourneyDeskAof: images.image_desk_tourney_aof,
   tutorialDesk1: images.image_desk_tutorial_1,
   megaSplashDesk: images.image_desk_mega_splash,
-  megaSplashDeskAof: images.image_desk_mega_splash_aof
+  megaSplashDeskAof: images.image_desk_mega_splash_aof,
+  ...tourneyDesks
 }
 export const tableBackgrounds = {
   classic: images.image_background_1,
@@ -52,39 +37,9 @@ export const tableBackgrounds = {
   theme5: images.image_background_5,
   theme6: images.image_background_6,
   tutorialBackground1: images.image_background_tutorial_1,
-  tourneyBackground0: images.image_background_tourney_0,
-  tourneyBackground1: images.image_background_tourney_1,
-  tourneyBackground2: images.image_background_tourney_2,
-  tourneyBackground3: images.image_background_tourney_3,
-  tourneyBackground4: images.image_background_tourney_4,
-  tourneyBackground5: images.image_background_tourney_5,
-  tourneyBackground6: images.image_background_tourney_6,
-  tourneyBackground7: images.image_background_tourney_7,
-  tourneyBackground8: images.image_background_tourney_8,
-  tourneyBackground9: images.image_background_tourney_9,
-  tourneyBackground10: images.image_background_tourney_10,
-  tourneyBackground11: images.image_background_tourney_11,
-  tourneyBackground12: images.image_background_tourney_12,
-  tourneyBackground13: images.image_background_tourney_13,
-  tourneyBackground14: images.image_background_tourney_14,
-  tourneyBackground15: images.image_background_tourney_15,
-  tourneyBackground16: images.image_background_tourney_16,
-  tourneyBackground17: images.image_background_tourney_17,
-  tourneyBackground18: images.image_background_tourney_18,
-  tourneyBackground19: images.image_background_tourney_19,
-  tourneyBackground20: images.image_background_tourney_20,
-  tourneyBackground21: images.image_background_tourney_21,
-  tourneyBackground22: images.image_background_tourney_22,
-  tourneyBackground23: images.image_background_tourney_23,
-  tourneyBackground24: images.image_background_tourney_24,
-  tourneyBackground25: images.image_background_tourney_25,
-  tourneyBackground26: images.image_background_tourney_26,
-  tourneyBackground27: images.image_background_tourney_27,
-  tourneyBackground28: images.image_background_tourney_28,
-  tourneyBackground29: images.image_background_tourney_29,
-  tourneyBackground30: images.image_background_tourney_30,
   tourneyBackgroundZoom: images.image_background_tourney_zoom,
   tourneyBackgroundAof: images.image_background_tourney_aof,
   megaSplashBackground: images.image_background_mega_splash,
   megaSplashBackgroundAof: images.image_background_mega_splash_aof,
+  ...tourneyBackgrounds
 }

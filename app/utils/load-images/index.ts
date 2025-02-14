@@ -31,3 +31,4 @@ const getImages = () => {
 }
 
 export const images = getImages().images
+export { REMOTE_ASSETS_BASE_URL, APP_STATIC_IMAGE_URL } from './images.pokerbaazi.ts'

@@ -1,5 +1,6 @@
 import { getSource } from '@baazi-games/rn-utils-images'
 
+export const CARD_ASPECT_RATIO = 58 / 86
 export const AllDecks = ['classic', 'bigFoot', 'fourColor', 'fullColor', 'tabIcons'] as const
 export type DeckType = (typeof AllDecks)[number]
 export const AllCards = [

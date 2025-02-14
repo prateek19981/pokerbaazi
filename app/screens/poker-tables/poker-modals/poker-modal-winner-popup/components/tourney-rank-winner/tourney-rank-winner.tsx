@@ -26,34 +26,26 @@ const TourneyRankWinnerComponent: FunctionComponent<TourneyRankWinnerProps> = (p
     }
   }, [rank])
 
-  const infoImage = useMemo(() => {
-    return images[`image_tournament_winner_info_${rank}`]
-  }, [rank])
+  const infoImage = useMemo(() => images[`image_tournament_winner_info_${rank}`], [rank])
 
-  const footerTextStyle = useMemo(() => {
-    return { color: rank === 1 ? colors.palette.orange2a : rank === 2 ? colors.palette.whiteDFD : colors.palette.redFCA }
-  }, [rank, participants])
+  const footerTextStyle = useMemo(() => ({ color: rank === 1 ? colors.palette.orange2a : rank === 2 ? colors.palette.whiteDFD : colors.palette.redFCA }), [rank, participants])
 
-  const subHeaderTextStyle = useMemo(() => {
-    return {
-      color: rank === 1 ? colors.palette.yellow4B9 : rank === 2 ? colors.palette.greyF7 : colors.palette.yellowA8C,
-      marginTop: 20,
-      marginBottom: 0,
-    }
-  }, [rank, bounty])
+  const subHeaderTextStyle = useMemo(() => ({
+    color: rank === 1 ? colors.palette.yellow4B9 : rank === 2 ? colors.palette.greyF7 : colors.palette.yellowA8C,
+    marginTop: 20,
+    marginBottom: 0
+  }), [rank, bounty])
 
-  const bountyTextStyle = useMemo(() => {
-    return bounty ? {
+  const bountyTextStyle = useMemo(() => bounty
+    ? {
       marginTop: 5,
       marginBottom: 1,
       color: rank === 1 ? colors.palette.yellow4B9 : rank === 2 ? colors.palette.greyF7 : colors.palette.yellowA8C,
-      fontSize: 10,
-    } : null
-  }, [bounty])
+      fontSize: 10
+    }
+    : null, [bounty])
 
-  const footerStyle = useMemo(() => {
-    return !participants ? { marginTop: 10 } : null
-  }, [participants])
+  const footerStyle = useMemo(() => !participants ? { marginTop: 10 } : null, [participants])
 
   return (
     <>
@@ -72,7 +64,7 @@ const TourneyRankWinnerComponent: FunctionComponent<TourneyRankWinnerProps> = (p
           infoImage={infoImage}
         />
         <FooterContainer
-          subFooterText={participants ? `${convertNumberToCommasKLC(participants, false, true)} Entries` : ``}
+          subFooterText={participants ? `${convertNumberToCommasKLC(participants, false, true)} Entries` : ''}
           footerText={tournamentName}
           footerTextStyle={footerTextStyle}
           footerStyle={footerStyle}
