@@ -1,9 +1,9 @@
 import { types } from 'mobx-state-tree'
 import { translate } from '@translate'
-import { SnackbarDuration, ToasterPriority, TOURNEY_LISTING_SCREENS } from '@constants'
+import { SnackbarDuration, ToasterPriority } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-import { Device } from '@utils'
+import { Device, Logger } from '@utils'
 import { BottomSheetDialogProps } from '../../components/toaster/component/bottom-sheet/bottom-sheet'
 import { SnackbarProps } from '../../components/toaster/component/snackbar/snackbar'
 import { ImageStyle, StyleProp, TextStyle, ViewStyle } from 'react-native'
@@ -269,19 +269,27 @@ const toasterActions = (self) => ({
   },
 
   showTourneyNotification: (data: TourneyNotificationType) => {
-    const { messageId, notification_trigger_time } = data
+    const { messageId, notification_trigger_time, isNPCNotification } = data
     const currentRoute = self.rootStore?.NavigationState.currentRouteName || ''
-    const alreadyExist =  self.tourneyNotification.messageId === messageId && self.tourneyNotification.notification_trigger_time === notification_trigger_time
-    const isTourney = self.rootStore?.PokerTables?.activeTable?.c?.gameState?.isTourney
+    const activeTable = self.rootStore?.PokerTables?.activeTable?.c?.gameState
+    const { blackListingScreens, enable } = self.rootStore?.AppStaticConfigStore?.tourneyNotificationConfig || {}
 
-    if (!alreadyExist && ['Home', 'PokerTableMain', ...TOURNEY_LISTING_SCREENS].includes(currentRoute)) {
-      if (currentRoute === 'PokerTableMain' && !isTourney) {
-        return ''
-      }
-      self.tourneyNotification = {...data, isVisible: true}
+    Logger.log('showTourneyNotification', {data, currentRoute, activeTable, blackListingScreens})
+
+    if (self.tourneyNotification.messageId === messageId &&
+      self.tourneyNotification.notification_trigger_time === notification_trigger_time) return ''
+
+    if (blackListingScreens.includes(currentRoute) || (currentRoute === 'PokerTableMain' && activeTable?.isPrivateTable)) return ''
+
+    if (isNPCNotification && currentRoute === 'PokerTableMain' && activeTable?.isTourney) {
+      self.tourneyNotification = { ...data, isVisible: true }
       return messageId
     }
-    return ''
+
+    if (enable) {
+      self.tourneyNotification = { ...data, isVisible: true }
+    }
+    return messageId
   },
 
   hideTourneyNotification: () => {

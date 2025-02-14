@@ -707,10 +707,10 @@ export const AllImages = [
   'image_aic_circular_gradient',
 
   // Micro Interaction
-  'micro_interaction_background-image',
-  'micro_interaction_background-image-no-border',
-  'micro_interaction_gender-image',
-  'micro_interaction_header-image'
+  'micro_interaction_background_image',
+  'micro_interaction_background_image_no_border',
+  'micro_interaction_gender_image',
+  'micro_interaction_header_image'
 
 ] as const
 export type ImageType = (typeof AllImages)[number]
@@ -1301,10 +1301,10 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'image_npc_trophy_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/trophy-icon.webp`)
     case 'image_npc_congrats_glare': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/congrats-glare.webp`)
     case 'image_npc_congrats_glow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/congrats-glow.webp`)
-    case 'micro_interaction_background-image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/background-image.webp`)
-    case 'micro_interaction_background-image-no-border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/background-image-no-border.webp`)
-    case 'micro_interaction_gender-image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/gender-image.webp`)
-    case 'micro_interaction_header-image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/header-image.webp`)
+    case 'micro_interaction_background_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/background-image.webp`)
+    case 'micro_interaction_background_image_no_border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/background-image-no-border.webp`)
+    case 'micro_interaction_gender_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/gender-image.webp`)
+    case 'micro_interaction_header_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/header-image.webp`)
 
     // AIC images
     case 'image_aic_invitation_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-invitation-bg.webp`)

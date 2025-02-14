@@ -45,5 +45,11 @@ export const APP_LAUNCH_PRELOAD_REMOTE_IMAGES: { [s: string]: ImageType[] } = {
     'trophy_intro_video_thumbnail',
     'trophy_welcome_video_thumbnail'
   ],
-  'growth': []
+  'growth': [],
+  'micro-interactions': [
+    'micro_interaction_background_image',
+    'micro_interaction_background_image_no_border',
+    'micro_interaction_gender_image',
+    'micro_interaction_header_image',
+  ]
 }

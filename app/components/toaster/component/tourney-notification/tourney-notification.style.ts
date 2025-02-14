@@ -48,7 +48,8 @@ export const styles = StyleSheet.create({
 
   NotificationContent: {
     padding: 8,
-    flexDirection: 'row'
+    flexDirection: 'row',
+    alignItems: 'center'
   } as ImageStyle,
 
   GenderImage: {
@@ -76,7 +77,7 @@ export const styles = StyleSheet.create({
 
   ContentWrapper: {
     flex: 1,
-    marginLeft: 8
+    marginHorizontal: 12
   } as ViewStyle,
 
   HeaderText: {

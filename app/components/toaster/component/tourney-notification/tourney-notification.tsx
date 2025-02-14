@@ -2,11 +2,10 @@ import { ModalAnimation, ModalType, SwipeModal, SwipeModalRef } from '@baazi-gam
 import { CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomView, Icon } from '@components'
 import { colors } from '@theme'
 import { useRef, useCallback, useEffect, useMemo } from 'react'
-import { deeplinkNavigate, GameLobbyUtils } from '@utils'
+import { GameLobbyUtils, getTourneyNotificationImage } from '@utils'
 import { styles } from './tourney-notification.style'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { getTheme } from './tourney-notification.config'
 import { getImage } from '@assets'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { OpenTableType } from 'app/types/table'
@@ -17,11 +16,8 @@ export interface TourneyNotificationType {
   title: string
   description: string
   notification_trigger_time: string
-  headerImageUrl: string
-  titleImageUrl?: string
-  backgroundUrl: string
-  genderImageUrl: string
   isNPCNotification?: boolean
+  titleImageUrl: string
   messageId: number
   themeId: number
   redirectionParams: {
@@ -50,9 +46,17 @@ export const TourneyNotification = observer(() => {
 
   const currentRoute = store.NavigationState.currentRouteName
   const tourneyNotification = store.ToasterStore.tourneyNotification
-
+  const { theme } = store.AppStaticConfigStore.tourneyNotificationConfig
   const isOnTable = tableScreens.includes(currentRoute)
-  const { themeStyles, duration } = useMemo(() => getTheme(isOnTable, tourneyNotification?.themeId), [tourneyNotification?.themeId])
+
+  const getTheme = (themeId: number) => {
+    const category = isOnTable ? theme?.table : theme?.default
+    return {
+      themeStyles: category?.themes?.[themeId] || category?.themes?.[1],
+      duration: category?.displayTime
+    }
+  }
+  const { themeStyles, duration } = useMemo(() => getTheme(tourneyNotification?.themeId), [tourneyNotification?.themeId])
 
   const toastDuration = tourneyNotification?.npcNotificationParams?.toastDuration ?? duration
 
@@ -89,8 +93,6 @@ export const TourneyNotification = observer(() => {
         const result = await (table as PokerTableView)?.c?.spectateTourneyTable(Number(player.tableId), 2, store.AuthStore.userNickname)
         GameLobbyUtils.navigateToTableNavigator([result.data] as OpenTableType[])
       }
-    } else {
-      deeplinkNavigate(tourneyNotification?.redirectionParams)
     }
   }
 
@@ -117,16 +119,16 @@ export const TourneyNotification = observer(() => {
           <CustomImage style={[styles.NpcBadgeStyle, themeStyles.headerImageStyle]} resizeMode="contain" source={getImage('npc_badge')} />
         )
         : (
-          <CustomImage style={[styles.HeaderImageStyle, themeStyles.headerImageStyle]} source={themeStyles.headerImageUrl} />
+          <CustomImage style={[styles.HeaderImageStyle, themeStyles.headerImageStyle]} source={getImage(themeStyles.headerImageKey)} />
         )}
 
       <CustomImageBackground
-        source={themeStyles.backgroundImageUrl}
+        source={getImage(themeStyles.backgroundImageKey)}
         style={[styles.NotificationContent, themeStyles.containerStyle]}
         resizeMode="stretch"
       >
-        {themeStyles?.genderImageUrl && (
-          <CustomImage source={themeStyles.genderImageUrl} style={[styles.GenderImage, themeStyles.genderImageStyle]} />
+        {themeStyles?.genderImageKey && (
+          <CustomImage source={getImage(themeStyles.genderImageKey)} style={[styles.GenderImage, themeStyles.genderImageStyle]} />
         )}
         {tourneyNotification?.isNPCNotification
           ? (
@@ -134,7 +136,7 @@ export const TourneyNotification = observer(() => {
           )
           : (
             <CustomView style={styles.LeftImageWrapper}>
-              <CustomImage style={styles.LeftImage} source={{ uri: tourneyNotification.titleImageUrl }} />
+              <CustomImage style={styles.LeftImage} source={getTourneyNotificationImage(tourneyNotification.messageId)} />
             </CustomView>
           )}
 
@@ -146,15 +148,9 @@ export const TourneyNotification = observer(() => {
             {tourneyNotification?.description}
           </CustomText>
         </CustomView>
-        {!isOnTable || tourneyNotification.isNPCNotification && (
-          <CustomPressable
-            hitSlop={styles.IconHitSlop}
-            onPress={handlePress}
-            style={styles.RightIconWrapper}
-          >
-            <Icon style={styles.RightIcon} color={colors.palette.white} size={20} name="ios-arrow-forward" />
-          </CustomPressable>
-        )}
+        {tourneyNotification?.isNPCNotification && <CustomPressable hitSlop={styles.IconHitSlop} onPress={handlePress} style={styles.RightIconWrapper}>
+          <Icon style={styles.RightIcon} color={colors.palette.white} size={20} name="ios-arrow-forward" />
+        </CustomPressable>}
       </CustomImageBackground>
     </SwipeModal>
   )

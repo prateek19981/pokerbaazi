@@ -16,6 +16,7 @@ import {
   logoutPlotline,
   pendingDeeplink,
   preloadRemoteImages,
+  preloadTourneyNotificationImages,
   pushNotificationPermission,
   RequestTrace,
   Storage,
@@ -232,6 +233,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       try {
         // pre-load remote images
         preloadRemoteImages(APP_LAUNCH_PRELOAD_REMOTE_IMAGES)
+        preloadTourneyNotificationImages() // preload micro notification assets
         appTrackingTransparency()
         subscriptions.current.push(store.AppStateStore.fetchUserFireStoreData())
         subscriptions.current.push(store.AppStateStore.fetchGlobalAppConfigFireStoreData())
@@ -247,8 +249,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         handleDeviceLanguage()
         RequestTrace.stopCustomTrace(TRACE_TYPE.HOME_PAGE_LOAD_TIME)
 
-        // subscribe common:test Centrifuge
-        // PubSubService.subscribeEvent('common:pb_app_notifications', ({data}) => store.ToasterStore.showTourneyNotification(data))
+        // subscribe common:pb_app_notifications Centrifuge
+        PubSubService.subscribeEvent('common:pb_app_notifications', ({data}) => store.ToasterStore.showTourneyNotification(data))
       } catch (error) {
         Logger.error(`LobbyHome::Mount - error: ${error}`, error)
       }
@@ -256,7 +258,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     return (): void => {
       subscriptions.current?.forEach(unsubscribe => unsubscribe?.())
       logoutPlotline()
-      // PubSubService.unsubscribeEvent('common', 'pb_app_notifications')
+      PubSubService.unsubscribeEvent('common', 'pb_app_notifications')
       PubSubService.disconnect()
     }
   }, [])

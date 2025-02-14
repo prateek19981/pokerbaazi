@@ -1,8 +1,11 @@
 import { Device } from '@baazi-games/rn-utils-device'
 import { getImage, ImageType } from '@assets'
 import { CustomImagePreload } from '@components'
+import { getRemoteSource } from '@baazi-games/rn-utils-images'
+import { config } from '@config'
 
 const defaultImagePack = require('./images.pokerbaazi')
+const STATIC_IMAGE_CONFIG_BASE_URL = `${config.STATIC_IMAGE_CONFIG_BASE_URL}/assets`
 
 const getFinalImageBundle = (partnerImagePack?) => {
   const finalImagePack = {
@@ -41,6 +44,15 @@ export const preloadRemoteImages = (imagesObject: { [s: string]: ImageType[] }):
     }
   }
 }
+
+export const preloadTourneyNotificationImages = (): void => {
+  const uris: string[] = Array.from({ length: 20 }, (_, index) =>
+    getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/image-${index + 1}.webp`).uri
+  )
+  CustomImagePreload(uris)
+}
+export const getTourneyNotificationImage = (id: number): { uri: string } | null =>
+  getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/image-${id}.webp`)
 
 const getImages = () => {
   if (Device.isFree) {

@@ -97,7 +97,9 @@ const SeatComponent = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
       }
     },
     hideCrown: (): void => {
-      setCrownData({ visible: true, animate: true, isShowAnimation: false })
+      if (crownData.visible) {
+        setCrownData({ visible: true, animate: true, isShowAnimation: false })
+      }
     }
 
   }))
