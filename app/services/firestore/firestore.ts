@@ -58,6 +58,14 @@ export type FirestoreUserDataType = {
       bronze: number
     }
   }
+  aic?: {
+    active_member: boolean
+    invited_by: string
+    invited_by_username?: string
+    avatar_img?: string
+    active_avatar?: string
+    avatar_external_image?: string
+  }
 }
 
 export type FirestoreUserDataTypeKeys = keyof FirestoreUserDataType

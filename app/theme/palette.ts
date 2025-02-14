@@ -580,6 +580,7 @@ export const palette = {
   grey9D33: '#9D9D9D33',
   grey2A: '#2A3340',
   goldenFF: '#FFE2B5',
+  greyE2D: '#E2DED3',
 
   orangeFFF: '#FFFFCC',
   orangeE3: '#FFF4E3',
@@ -649,6 +650,8 @@ export const palette = {
   orange32: 'rgba(242, 118, 24, 0.32)',
   orange04: 'rgba(242, 148, 67, 0.04)',
   orange244: 'rgba(244, 121, 32, 0.20)',
+  orange14: 'rgba(174, 127, 30, 0.14)',
+  orange61: '#61471D',
 
   green125: 'rgba(2, 125, 78, 0.10)',
   greenECF: '#ECF6F0',
@@ -1353,6 +1356,7 @@ export const palette = {
   yellow016: 'rgba(182, 142, 74, 0.16)',
   yellow24: 'rgba(182, 142, 74, 0.24)',
   yellow28: 'rgba(182, 142, 74, 0.28)',
+  yellowB5: '#B5892E',
 
   blue041B: '#041b6714',
   cyan2C: '#2C98FF',
@@ -1432,6 +1436,7 @@ export const palette = {
   gold4A: '#B68E4A',
   gold8F: '#F6CC8F',
   gold40: 'rgba(182,142,74,0.4)',
+  goldAE: '#AE7F1E',
 
   primaryColor: '#0076E3',
   almostTransparent: 'rgba(0,0,0,0.01)',

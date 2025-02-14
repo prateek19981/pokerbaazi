@@ -599,7 +599,13 @@ export const AllImages = [
   'image_npc_trophy_icon',
   'image_npc_trophy',
   'image_npc_congrats_glare',
-  'image_npc_congrats_glow'
+  'image_npc_congrats_glow',
+
+  //AIC
+  'image_aic_invitation_bg',
+  'image_aic_lines_bg',
+  'image_aic_logo',
+  'image_aic_circular_gradient',
 
 ] as const
 export type ImageType = (typeof AllImages)[number]
@@ -1165,6 +1171,12 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'image_npc_trophy_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/trophy-icon.webp`)
     case 'image_npc_congrats_glare': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/congrats-glare.webp`)
     case 'image_npc_congrats_glow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/congrats-glow.webp`)
+
+    // AIC images
+    case 'image_aic_invitation_bg': return getSource(require('./aic/aic-invitation-bg.webp'))
+    case 'image_aic_lines_bg': return getSource(require('./aic/aic-lines-bg.webp'))
+    case 'image_aic_logo': return getSource(require('./aic/aic-logo.webp'))
+    case 'image_aic_circular_gradient': return getSource(require('./aic/circular-gradient.webp'))
 
     default: return null
   }

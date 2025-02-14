@@ -152,6 +152,7 @@ type AppStateViewsType = {
   personalisedTargets: ObjectType[]
   npcFreerollPrize: ObjectType
   npcPrize: ObjectType
+  aicInviteData: ObjectType
 }
 
 type AppStateActionsType = ModelActions & {
@@ -719,6 +720,10 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.deleteUserFireStoreData(['npc_prize'])
   },
 
+  deleteAicInviteData: (): void => {
+    self.deleteUserFireStoreData(['aic'])
+  },
+
   clearAppStateData: (): void => {
     self.appSessionCount = 0
     self.lastSessionTimeStamp = 0
@@ -936,6 +941,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get npcPrize(): ObjectType {
     return self.fsUserData?.npc_prize || {}
+  },
+
+  get aicInviteData(): ObjectType {
+    return self.fsUserData?.aic || {}
   }
 })
 

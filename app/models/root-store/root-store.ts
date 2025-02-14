@@ -89,6 +89,7 @@ import { HomeTourneyDetailsV2Model } from '../home-tourney-v2'
 
 import { DeleteAccountUserModel } from '../delete-account'
 import { PersonalisedTargetModelV2 } from '../personalised-targets-v2'
+import { AICModel } from '../aic'
 
 const rootStoreProps = {
   VersionStore: types.optional(VersionModel, {}),
@@ -171,7 +172,9 @@ const rootStoreProps = {
   TournamentWinnersStore: types.optional(TournamentWinnersModel, {}),
 
   PokerShuffledStore: types.optional(PokerShuffledModel, {}),
-  NPSStore: types.optional(NPSModel, {})
+  NPSStore: types.optional(NPSModel, {}),
+  AICStore: types.optional(AICModel, {})
+
 }
 
 const rootStoreVolatileProps = () => ({

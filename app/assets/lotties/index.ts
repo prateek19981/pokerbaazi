@@ -224,7 +224,9 @@ export const Lotties = {
   HandPointerRipple: require('./json/hand-pointer-ripple.json'),
   RotationFlip: require('./json/rotation-flip.json'),
 
-  CircleIconAlert: require('./dot-lottie/circle-icon-alert.lottie')
+  CircleIconAlert: require('./dot-lottie/circle-icon-alert.lottie'),
+
+  InviteLetter: require('./json/invite.json')
 }
 
 export const getEmojiSource = (lottieId: number, required = false) => Lotties[`Emoji${lottieId}`] || (required ? Lotties.Emoji20 : null)

@@ -36,7 +36,8 @@ import {
   ScreenBlockerRef,
   PersonalisedTargetsClaimableRewardModal,
   NpcFreeRollModal,
-  NpcGlorificationModal
+  NpcGlorificationModal,
+  AllInClubInvitation
 } from '@components'
 import { colors } from '@theme'
 import { getScreen } from '@screens'
@@ -264,6 +265,7 @@ const AppModals = observer(() => {
                 <PersonalisedTargetsBottomModalV2 />
                 <NpcFreeRollModal/>
                 <NpcGlorificationModal/>
+                <AllInClubInvitation/>
               </>
           }
         </>

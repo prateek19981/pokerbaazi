@@ -93,6 +93,7 @@ import { npsUserConfig } from './nps-user-config.ts'
 import { personalisedTargetConfig } from './personalised-target-config'
 import { fraudConfig } from './static-fraud-config'
 import { npcConfig } from './npc-config.ts'
+import { aicConfig } from './aic-config.ts'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -184,7 +185,8 @@ export const AppStaticConfigData = {
   shuffledConfig,
   npsUserConfig,
   fraudConfig,
-  npcConfig
+  npcConfig,
+  aicConfig
 }
 
 export enum AppTheme {
@@ -418,7 +420,8 @@ export const AppStaticConfigModel = types
     shuffledConfig: types.frozen(AppStaticConfigData.shuffledConfig),
     npsUserConfig: types.frozen(AppStaticConfigData.npsUserConfig),
     fraudConfig: types.frozen(AppStaticConfigData.fraudConfig),
-    npcConfig: types.frozen(AppStaticConfigData.npcConfig)
+    npcConfig: types.frozen(AppStaticConfigData.npcConfig),
+    aicConfig: types.frozen(AppStaticConfigData.aicConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

@@ -97,6 +97,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
     //NPC
     store.NPCStore.shouldShowNpcModals()
+    // AIC
+    store.AICStore.shouldShowInviteModal()
 
     // Poker Shuffled fetch data
     if (store.AppStaticConfigStore?.shuffledConfig?.enabled ) {
