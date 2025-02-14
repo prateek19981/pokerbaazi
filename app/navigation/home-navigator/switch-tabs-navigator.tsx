@@ -8,6 +8,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { colors } from '@theme'
 import { getScreen } from '@screens'
 import { ModalResponsibleGaming } from '../../screens/modal-responsible-gaming'
+import { TourneyNotification } from '../../components/toaster/component'
 
 const MainTabsScreenOptions = {
   lazy: false,
@@ -101,6 +102,7 @@ export const SwitchTabsNavigator = observer((props) => {
       <LobbyBuyInModal />
       <ModalResponsibleGaming />
       <AOFModalBuyIn />
+      <TourneyNotification />
     </>
   )
 })

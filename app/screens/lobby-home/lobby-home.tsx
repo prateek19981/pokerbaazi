@@ -25,7 +25,7 @@ import {
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { CleverTap, getFirebaseNotificationToken, Logger } from '@services'
+import { CleverTap, getFirebaseNotificationToken, Logger, PubSubService } from '@services'
 
 import { AppLanguage } from '../../models/app-state'
 import { HomeScreenMain } from './components'
@@ -244,6 +244,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
         handleDeviceLanguage()
         RequestTrace.stopCustomTrace(TRACE_TYPE.HOME_PAGE_LOAD_TIME)
+
+        // subscribe common:test Centrifuge
+        PubSubService.subscribeEvent('common:pb_app_notifications', ({data}) => store.ToasterStore.showTourneyNotification(data))
       } catch (error) {
         Logger.error(`LobbyHome::Mount - error: ${error}`, error)
       }
@@ -251,6 +254,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     return (): void => {
       subscriptions.current?.forEach(unsubscribe => unsubscribe?.())
       logoutPlotline()
+      PubSubService.unsubscribeEvent('common', 'pb_app_notifications')
+      PubSubService.disconnect()
     }
   }, [])
 

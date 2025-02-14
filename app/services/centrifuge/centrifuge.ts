@@ -27,6 +27,7 @@ interface CentrifugeServiceType {
 
   connect(): Promise<void>
   subscribeEvents(callback: FunctionType): void
+  subscribeSecondaryEvent:  (channelName: string, callback: FunctionType) => void
   subscribeEvent(eventName: string, channel?: string): Promise<void>
   unsubscribeEvent(eventName: string, channel?: string): Promise<void>
   unsubscribeAllEvents(): Promise<void>
@@ -111,6 +112,22 @@ export const CentrifugeService: CentrifugeServiceType = {
     })
   },
 
+  subscribeSecondaryEvent: async (channelName: string, callback: FunctionType) => {
+    try {
+      await CentrifugeService.connect()
+      if (CentrifugeService.centrifuge && !CentrifugeService.centrifuge?.getSubscription(channelName)) {
+        const sub = CentrifugeService.centrifuge.newSubscription(channelName)
+        sub.on('publication', callback)
+
+        sub.subscribe()
+      }
+    } catch (error) {
+      ErrorHandler.addBreadcrumb(`Centrifuge Subscribe Error: ${String(error)}`)
+      Logger.log(`Centrifuge: Subscribe Error ${String(error)}`)
+    }
+
+  },
+
   subscribeEvent: async (eventName: string, channel = '') => {
     try {
       let channelName
@@ -140,7 +157,7 @@ export const CentrifugeService: CentrifugeServiceType = {
     }
   },
 
-  async unsubscribeEvent(eventName: string, channel = '') {
+  unsubscribeEvent(eventName: string, channel = '') {
     try {
       let channelName
       if (CENTRIFUGE_EVENT_NAMES[eventName]) {
@@ -164,7 +181,7 @@ export const CentrifugeService: CentrifugeServiceType = {
     }
   },
 
-  async unsubscribeAllEvents() {
+  unsubscribeAllEvents() {
     try {
       for (const channelName in CentrifugeService.events) {
         if (CentrifugeService.centrifuge?.getSubscription(channelName)) {
@@ -195,7 +212,7 @@ export const CentrifugeService: CentrifugeServiceType = {
   // subscribeChannel: (eventName: string, callback: FunctionType) => void
   // unsubscribeChannel: (eventName: string) => void
 
-  async sendEvent(eventName: string, payload: any) {
+  sendEvent(eventName: string, payload: any) {
     try {
       const channelName = `${CENTRIFUGE_EVENT_NAMES[eventName]}${StoreRef.store.AuthStore.userId}`
       CentrifugeService.centrifuge?.publish(channelName, payload)
@@ -207,8 +224,8 @@ export const CentrifugeService: CentrifugeServiceType = {
 
   unsubscribeAllChannels: async () => {
     await CentrifugeService.unsubscribeAllEvents()
-    await CentrifugeService.disconnect()
-    CentrifugeService.centrifuge = null
+    // await CentrifugeService.disconnect()
+    // CentrifugeService.centrifuge = null
   }
 
 }

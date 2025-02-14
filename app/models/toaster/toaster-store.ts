@@ -1,13 +1,13 @@
 import { types } from 'mobx-state-tree'
 import { translate } from '@translate'
-import { SnackbarDuration, ToasterPriority } from '@constants'
+import { SnackbarDuration, ToasterPriority, TOURNEY_LISTING_SCREENS } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { Device } from '@utils'
 import { BottomSheetDialogProps } from '../../components/toaster/component/bottom-sheet/bottom-sheet'
 import { SnackbarProps } from '../../components/toaster/component/snackbar/snackbar'
 import { ImageStyle, StyleProp, TextStyle, ViewStyle } from 'react-native'
-import { RedirectionData } from '../../components/toaster/component'
+import { TourneyNotificationType, RedirectionData } from '../../components/toaster/component'
 
 const generateID = (customKey = 'toaster-key') => {
   let first: any = (Math.random() * 46656) | 0
@@ -29,7 +29,7 @@ const updateDynamicValues = (text, dynamicValues) => {
 
 const getTranslation = (key = '') => translate(key) || key
 
-export interface SnackbarData extends Omit<SnackbarProps, 'remove'|'autoHide'|'duration'|'message'> {
+export interface SnackbarData extends Omit<SnackbarProps, 'remove' | 'autoHide' | 'duration' | 'message'> {
   error: string
   dynamicValues?: any
 }
@@ -266,6 +266,26 @@ const toasterActions = (self) => ({
     } else {
       return ''
     }
+  },
+
+  showTourneyNotification: (data: TourneyNotificationType) => {
+    const { messageId, notification_trigger_time } = data
+    const currentRoute = self.rootStore?.NavigationState.currentRouteName || ''
+    const alreadyExist =  self.tourneyNotification.messageId === messageId && self.tourneyNotification.notification_trigger_time === notification_trigger_time
+    const isTourney = self.rootStore?.PokerTables?.activeTable?.c?.gameState?.isTourney
+
+    if (!alreadyExist && ['Home', 'PokerTableMain', ...TOURNEY_LISTING_SCREENS].includes(currentRoute)) {
+      if (currentRoute === 'PokerTableMain' && !isTourney) {
+        return ''
+      }
+      self.tourneyNotification = {...data, isVisible: true}
+      return messageId
+    }
+    return ''
+  },
+
+  hideTourneyNotification: () => {
+    self.tourneyNotification = {}
   }
 })
 
@@ -277,5 +297,6 @@ export const ToasterModel = types.model('ToasterStore')
     dialogs: [],
     dialogsWithView: [],
     notifications: [],
-    bottomSheetDialogs: []
+    bottomSheetDialogs: [],
+    tourneyNotification: {} as TourneyNotificationType
   }))

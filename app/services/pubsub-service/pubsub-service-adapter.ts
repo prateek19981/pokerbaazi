@@ -6,6 +6,7 @@ export interface IPubSubService {
 
   subscribePrivateChannel: () => Promise<boolean>
   subscribePublicChannel: (channelName: string) => void
+  subscribeEvent: (channelName: string, callback: any) => void
   subscribeEvents: (callback: PubSubEventCallbackType) => void
 
   sendEvent: (eventName: string, payload?: any) => void
@@ -80,7 +81,7 @@ const getService = (eventName) => {
 // Service Implementation
 export const PubSubService: IPubSubService = {
 
-  connect: async () => {
+  connect: () => {
     const activeServices = getActiveServices()
     activeServices.forEach((service) => {
       service.connect()
@@ -95,7 +96,7 @@ export const PubSubService: IPubSubService = {
     return true
   },
 
-  subscribePublicChannel: async (channelName: string) => {
+  subscribePublicChannel: (channelName: string) => {
     const publicEventServiceMapping = StoreRef.store.AppStaticConfigStore.pubSubEventsConfig.publicEventServiceMapping || {}
     const isPusherEnabledForPublicChannel = Object.values(publicEventServiceMapping).indexOf('pusher') !== -1
     if (isPusherEnabledForPublicChannel) {
@@ -113,11 +114,18 @@ export const PubSubService: IPubSubService = {
     })
   },
 
+  subscribeEvent: (channelName: string, callback: PubSubEventCallbackType) => {
+    const isCentrifugeEnabled = StoreRef.store.AppStaticConfigStore.pubSubEventsConfig.isCentrifugeEnabled
+    if (isCentrifugeEnabled) {
+      CentrifugeService?.subscribeSecondaryEvent(channelName, callback)
+    }
+  },
+
   unsubscribePrivateChannel: async (userId: string) => {
     await service.unsubscribeChannel(`${PUSHER_PREFIX.CHANNEL_PREFIX}${userId}`)
   },
 
-  unsubscribePublicChannel: async (channelName: string) => {
+  unsubscribePublicChannel: (channelName: string) => {
     const publicEventServiceMapping = StoreRef.store.AppStaticConfigStore.pubSubEventsConfig.publicEventServiceMapping || {}
     const isPusherEnabledForPublicChannel = Object.values(publicEventServiceMapping).indexOf('pusher') !== -1
     if (isPusherEnabledForPublicChannel) {
@@ -131,28 +139,35 @@ export const PubSubService: IPubSubService = {
     service.unsubscribeEvents(callback)
   },
 
-  unsubscribeAllChannels: async() => {
+  unsubscribeEvent: (eventName: string, channelName: string) => {
+    const isCentrifugeEnabled = StoreRef.store.AppStaticConfigStore.pubSubEventsConfig.isCentrifugeEnabled
+    if (isCentrifugeEnabled) {
+      secondaryService.unsubscribeEvent(eventName, channelName)
+    }
+  },
+
+  unsubscribeAllChannels: () => {
     const activeServices = getActiveServices()
     activeServices.forEach((service) => {
       service.unsubscribeAllChannels()
     })
   },
 
-  disconnect: async() => {
+  disconnect: () => {
     const activeServices = getActiveServices()
     activeServices.forEach((service) => {
       service.disconnect()
     })
   },
 
-  unsubscribeChannel: async () => {
+  unsubscribeChannel: () => {
     const activeServices = getActiveServices()
     activeServices.forEach((service) => {
       service.unsubscribeChannel()
     })
   },
 
-  subscribeChannel: async () => {
+  subscribeChannel: () => {
     const activeServices = getActiveServices()
     activeServices.forEach(async (service) => {
       await service.subscribeChannel()
