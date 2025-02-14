@@ -282,7 +282,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <CustomText style={styles.MenuItemText}>WPT India Online</CustomText>
             </CustomTouchableOpacity>
           )}
-          {Device.isFull && (
+          {Device.isTest && (
             <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('TrophyAndCabinet')}>
               <Icon name={'leader-boards'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Awards and trophy</CustomText>

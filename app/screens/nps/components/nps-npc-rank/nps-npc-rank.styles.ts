@@ -65,7 +65,7 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth - 48,
     aspectRatio: 4.59,
     marginTop: 16,
-    paddingTop: 22,
+    paddingTop: 15,
     paddingBottom: 15,
     backgroundColor: colors.palette.black,
     borderWidth: 1,
