@@ -1,3 +1,4 @@
+import { Device } from '@baazi-games/rn-utils-device'
 import { ModelActions, ModelProperties, types } from 'mobx-state-tree'
 
 import {
@@ -80,6 +81,8 @@ type AppStatePropsType = ModelProperties & {
   reKycModalSeenDate: string
   poyLeaderBoardScreenCount: number
   poyLeaderboardHomeModalSeenDate: string
+  selectedNGECashEnvironment: string
+  selectedNGETourneyEnvironment: string
 
   // App configs
   configVersion: number
@@ -157,6 +160,8 @@ type AppStateViewsType = {
   npcFreerollPrize: ObjectType
   npcPrize: ObjectType
   aicInviteData: ObjectType
+  ngeEnvironmentCash: ObjectType
+  ngeEnvironmentTourney: ObjectType
 }
 
 type AppStateActionsType = ModelActions & {
@@ -185,7 +190,7 @@ type AppStateActionsType = ModelActions & {
   updateAppSessionCount: () => void
   setAppSessionCount: (value: number, force?: boolean) => void
   updateAoFBuyInCount: () => void
-  showRGModal: (isDark: boolean, errorCode?: number, smallBlind?: string, bigBlind?: string, miniGameType?: number, animate?: boolean) => void
+  showRGModal: (isDark: boolean, errorCode?: number, smallBlind?: string, bigBlind?: string, miniGameType?: string, animate?: boolean) => void
   hideRGModal: () => void
   shouldShowRGModal: () => boolean
   isRgErrorCode: (error: number) => boolean
@@ -788,10 +793,10 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
       self.poyLeaderboardHomeModalSeenDate = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD)
   },
 
-  updatePoyLeaderBoardScreenCount: (count): void => {
+  updatePoyLeaderBoardScreenCount: (count: number): void => {
     self.poyLeaderBoardScreenCount = count
   },
-  updateTournamentCompletedWidgetViewCount: (count): void => {
+  updateTournamentCompletedWidgetViewCount: (count: number): void => {
     self.tournamentCompletedWidgetViewCount = count
   },
   updateTutorialTrophiesCount: (count): void => {
@@ -808,6 +813,14 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
 
   deleteAicInviteData: (): void => {
     self.deleteUserFireStoreData(['aic'])
+  },
+
+  setSelectedNGECashEnvironment: (value: string): void => {
+    self.selectedNGECashEnvironment = value
+  },
+
+  setSelectedNGETourneyEnvironment: (value: string): void => {
+    self.selectedNGETourneyEnvironment = value
   },
 
   clearAppStateData: (): void => {
@@ -1035,7 +1048,17 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get aicInviteData(): ObjectType {
     return self.fsUserData?.aic || {}
+  },
+
+
+  get ngeEnvironmentCash(): ObjectType {
+    return self.rootStore.AppStaticConfigStore.ngeEnvConfig.ngeEnvList.find((environment: {key: string}) => environment.key === self.selectedNGECashEnvironment) || self.rootStore.AppStaticConfigStore.ngeEnvConfig.ngeEnvList[0]
+  },
+
+  get ngeEnvironmentTourney(): ObjectType {
+    return self.rootStore.AppStaticConfigStore.ngeEnvConfig.ngeTourEnvList.find((environment: {key: string}) => environment.key === self.selectedNGETourneyEnvironment) || self.rootStore.AppStaticConfigStore.ngeEnvConfig.ngeTourEnvList[0]
   }
+
 })
 
 export const AppStateModel = types
@@ -1079,7 +1102,9 @@ export const AppStateModel = types
     festivitiesLastDisplayTime: 0,
     poyLeaderBoardScreenCount: 0,
     poyLeaderboardHomeModalSeenDate: '',
-    configVersion: 0
+    configVersion: 0,
+    selectedNGECashEnvironment: Device.isProd ? 'prod' : 'qa',
+    selectedNGETourneyEnvironment: Device.isProd ? 'prod' : 'tour-env-pb-pre-prod'
   })
   .volatile(() => ({
     fsUserData: null,

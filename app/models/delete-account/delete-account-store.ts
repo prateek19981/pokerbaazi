@@ -1,13 +1,10 @@
 import { ERROR_CODES } from '@baazi-games/js-api-services'
 import { types, flow } from 'mobx-state-tree'
-import { SNACKBAR_STATUS } from '@constants'
 import { Api } from '@services'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { withEnvironment } from '../extensions'
 
 export const DeleteAccountUserModel = types
   .model('DeleteAccountUser')
-  .extend(withEnvironment)
   .extend(withRootStore)
   .volatile(() => ({
     isSubmittingOTP: false

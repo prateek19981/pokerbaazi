@@ -1,10 +1,8 @@
 import { detach, types } from 'mobx-state-tree'
-import { withEnvironment } from '../extensions/with-environment'
 import { TourneyDetailsModel, TTourneyDetailsType } from './tourney-details'
 
 export const HomeTourneyDetailsModel = types
   .model('MainTourneyDetails')
-  .extend(withEnvironment)
   .volatile(() => ({
     showSatelliteNudge: true
   }))

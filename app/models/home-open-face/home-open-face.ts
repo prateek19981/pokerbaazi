@@ -1,8 +1,8 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { COIN_TYPE, GAME_LIST_TYPE, LOBBY_ID, LOBBY_TYPE } from '@constants'
+import { Environment } from '../environment.ts'
 
-import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 
 import { defaultFilterValues, HomeOpenFaceListFilterModel } from './home-open-face-list-filter'
@@ -10,15 +10,14 @@ import { defaultFilterValues, HomeOpenFaceListFilterModel } from './home-open-fa
 export const HomeOpenFaceGroupsListModel = types
   .model('HomeOpenFaceGroupsListModel')
   .extend(withRootStore)
-  .extend(withEnvironment)
   .props({
-    filterDetails: types.optional(HomeOpenFaceListFilterModel, defaultFilterValues),
+    filterDetails: types.optional(HomeOpenFaceListFilterModel, defaultFilterValues)
   })
   .volatile(() => ({
     list: [],
     isLoading: true,
     isFailed: false,
-    isFilterModalVisible: false,
+    isFilterModalVisible: false
   }))
   .views((self) => ({
     get ofcGroupList() {
@@ -38,7 +37,7 @@ export const HomeOpenFaceGroupsListModel = types
     },
     get isOFCOGEEnabled () {
       return self.rootStore.isLobbyOfcConnected
-    },
+    }
   }))
   .actions((self) => ({
     setList: (list) => {
@@ -54,14 +53,14 @@ export const HomeOpenFaceGroupsListModel = types
       if (self.isFilterModalVisible !== value) {
         self.isFilterModalVisible = value
       }
-    },
+    }
   }))
   .actions((self) => ({
-    fetch: flow(function* (listType: GAME_LIST_TYPE = GAME_LIST_TYPE.OPEN_FACE) {
+    fetch: flow(function *(listType: GAME_LIST_TYPE = GAME_LIST_TYPE.OPEN_FACE) {
       self.isLoading = true
       self.isFailed = false
 
-      const response = yield self.env.lobbyConnectorOFC.getTableGroupList(LOBBY_TYPE.OPEN_FACE, 1)
+      const response = yield Environment.lobbyConnectorOFC?.getTableGroupList(LOBBY_TYPE.OPEN_FACE, 1)
 
       if (response && response.success) {
         const { ofcListTags } = self.rootStore.AppStaticConfigStore
@@ -88,7 +87,7 @@ export const HomeOpenFaceGroupsListModel = types
               listType,
               imageUrl: ofcListTags[tagKey]?.imageUrl || '',
               imageWidth: ofcListTags[tagKey]?.imageWidth || 0,
-              imageHeight: ofcListTags[tagKey]?.imageHeight || 0,
+              imageHeight: ofcListTags[tagKey]?.imageHeight || 0
             }
           }
         })
@@ -101,5 +100,5 @@ export const HomeOpenFaceGroupsListModel = types
       }
       self.isLoading = false
       return []
-    }),
+    })
   }))

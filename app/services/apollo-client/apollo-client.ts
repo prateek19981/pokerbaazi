@@ -1,6 +1,8 @@
 import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client'
-import { config } from '@config'
+import { StoreRef } from '@models'
 import { getNewFirebaseToken } from '../account-api'
+
+const TOURNEY_LISTING_PATH = '/graphql/v1/listing'
 
 type RequestOptionsType = RequestInit & {
   headers?: HeadersInit & {
@@ -15,7 +17,8 @@ const customFetch = async (_uri: RequestInfo | URL, options?: RequestOptionsType
   if (options?.headers) {
     options.headers.Authorization = token ? `Bearer ${token}` : ''
   }
-  return fetch(`${config.TOURNEY_LIST_API.baseUrl}${config.TOURNEY_LIST_API.graphQlEndpoint}?opname=${operationName}`, options)
+
+  return fetch(`${StoreRef.store?.AppStateStore.ngeEnvironmentTourney.apiUrl}${TOURNEY_LISTING_PATH}?opname=${operationName}`, options)
 }
 
 export const apolloClient = new ApolloClient({

@@ -24,7 +24,9 @@ export default {
 
   SFS_CONNECTION_CONFIG: {
     timeout: 5000,
-    reconnectionAttempts: Infinity
+    reconnectionAttempts: Infinity,
+    useSSL: true,
+    zone: 'PokerGame'
   },
 
   // App update

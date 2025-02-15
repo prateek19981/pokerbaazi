@@ -3,7 +3,6 @@ import { Api, Logger } from '@services'
 import { AndroidUtils, Device, IOSUtils } from '@utils'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { withEnvironment } from '../extensions/with-environment'
 
 type CashTableThemeType = {
   theme1: string
@@ -89,7 +88,6 @@ export const AppAssetsConfigModel = types
     assetsUpdatedTimestamp: types.frozen<number>(AppAssetsConfigData.assetsUpdatedTimestamp),
     cashTableThemeNames: types.frozen<CashTableThemeType>(AppAssetsConfigData.cashTableThemeNames)
   })
-  .extend(withEnvironment)
   .extend(withRootStore)
   .views(assetsViews)
   .actions(assetsActions)

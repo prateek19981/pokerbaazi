@@ -1,6 +1,5 @@
 import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { withEnvironment } from '../extensions'
 import { AVAILABLE_LANG } from '@constants'
 import { Device, PACK_VERSION } from '@utils'
 import { Api, Logger } from '@services'
@@ -25,7 +24,6 @@ export enum NPSSectionType {
 
 export const NPSModel = types
   .model('NPS')
-  .extend(withEnvironment)
   .extend(withRootStore)
   .volatile(() => ({
     npsHomeSectionsConfig: [],

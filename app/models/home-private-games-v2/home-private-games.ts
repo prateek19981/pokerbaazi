@@ -3,12 +3,10 @@ import { flow, Instance, types } from 'mobx-state-tree'
 import { SnackbarStatus } from '@constants'
 import { Api, Logger } from '@services'
 
-import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 
 export const HomePrivateGamesV2Model = types
   .model('HomePrivateGamesV2')
-  .extend(withEnvironment)
   .extend(withRootStore)
   .volatile(() => ({
     hostedTables: [],
@@ -20,7 +18,7 @@ export const HomePrivateGamesV2Model = types
     tableCreated: {}
   }))
   .actions(self => ({
-    fetch: flow(function*() {
+    fetch: flow(function *() {
       self.isLoading = true
       self.isFailed = false
       try {
@@ -38,7 +36,7 @@ export const HomePrivateGamesV2Model = types
       self.isLoading = false
     }),
 
-    deletePrivateTable: flow(function*(configId: string) {
+    deletePrivateTable: flow(function *(configId: string) {
       const response = yield Api.deletePrivateTable({ configId })
       if (response?.msg) {
         const hosted = [...self.hostedTables]
@@ -48,7 +46,7 @@ export const HomePrivateGamesV2Model = types
       }
     }),
 
-    createPrivateTable: flow(function*(tableDetails) {
+    createPrivateTable: flow(function *(tableDetails) {
       self.isCreateTableLoading = true
       try {
         const response = yield Api.postCreatePrivateTable(tableDetails)
@@ -82,4 +80,4 @@ export const HomePrivateGamesV2Model = types
 
   }))
 
-export interface HomePrivateGamesV2 extends Instance<typeof HomePrivateGamesV2Model> { }
+export type HomePrivateGamesV2 = Instance<typeof HomePrivateGamesV2Model>

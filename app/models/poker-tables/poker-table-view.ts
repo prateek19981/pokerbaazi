@@ -5,8 +5,8 @@ import { ErrorHandler, getPokerStatsKey, Logger, TableConnector, TOURNAMENT_STAG
 import { Device } from '@utils'
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 import { PokerModalUserInfoUtils } from '../../screens/poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
+import { Environment } from '../environment'
 
-import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { StatsUsersInterface } from './index'
@@ -102,7 +102,7 @@ const pokerTableModelHooks = (self) => ({
   initializeConnector: () => {
     ErrorHandler.addBreadcrumb(`TableStore::initializeConnector - roomId: ${self.serverUrl}|${self.roomId}`)
 
-    self.connector = self.env.getTableConnector(
+    self.connector = Environment.getTableConnector(
       self.gameType,
       self.roomId,
       self.gameId,
@@ -550,7 +550,6 @@ const pokerTableLeaderboardActions = (self) => ({
 
 export const PokerTableViewModel = types
   .model('PokerTableView')
-  .extend(withEnvironment)
   .extend(withRootStore)
   .props(pokerTableProps)
   .volatile(pokerTableInstances)

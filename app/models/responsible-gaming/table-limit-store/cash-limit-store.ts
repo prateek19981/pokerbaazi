@@ -2,8 +2,8 @@ import { flow, ModelActions, types } from 'mobx-state-tree'
 
 import { otpErrorMappingRg } from '@constants'
 import { Api, Logger } from '@services'
+import { Environment } from '../../environment'
 
-import { withEnvironment } from '../../extensions/with-environment'
 import { withRootStore } from '../../extensions/with-root-store'
 
 const cashLimitActions = (self): ModelActions => ({
@@ -42,7 +42,7 @@ const cashLimitActions = (self): ModelActions => ({
     self.selectedOption = value
   },
 
-  postCashLimitData: flow(function* (screenId: string, otp: string) {
+  postCashLimitData: flow(function *(screenId: string, otp: string) {
     try {
       const payload = {
         cash_table_limit: self.selectedOption.value,
@@ -50,7 +50,7 @@ const cashLimitActions = (self): ModelActions => ({
       }
       self.isLoading = true
       yield Api.postResponsibleGamingData(payload)
-      self.env.lobbyConnector?.updateResponsibleGamingData?.()
+      Environment.lobbyConnector?.updateResponsibleGamingData?.()
       const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
       sfsConnector?.userDataRefresh?.()
       self.isLoading = false
@@ -71,7 +71,6 @@ const cashLimitActions = (self): ModelActions => ({
 export const CashLimitModel = types
   .model('CashLimitStore')
   .extend(withRootStore)
-  .extend(withEnvironment)
   .volatile(() => ({
     cashLimitOptionList: [],
     defaultOption: { value: '', label: '' },

@@ -96,20 +96,6 @@ export const coreEnv = {
 
   POKER_NEW_GAME_BASE_URL: 'https://pokerbaazi-listing.pokerbaazi.com',
 
-  SFS_SERVER: {
-    address: 'pokermainlobby.pokerbaazi.com:443',
-    useSSL: true,
-    zone: 'PokerGame'
-  },
-
-  TOURNAMENT_SFS_SERVER: {
-    SFS_ADDRESS_VALUE: 'pokerbaazitour-mainlobby-0.pokerbaazi.com:443',
-    get address () { return this.SFS_ADDRESS_VALUE },
-    set address (val) { this.SFS_ADDRESS_VALUE = val },
-    useSSL: true,
-    zone: 'PokerGame'
-  },
-
   TRUECALLER_IOS_CONFIG: {
     APP_KEY: 'R5kOxbd782c496edb4d538c4ef8649782a8bf',
     APP_LINKS: 'https://si04d92a2c39424f1ba31151fd7c055ea7.truecallerdevs.com'
@@ -146,10 +132,5 @@ export const coreEnv = {
   HAND_REPLAYER_URL: 'https://hrweb.pokerbaazi.com/',
   PLAYER_NOTES_API: 'https://new-game-api.pokerbaazi.com/notes',
 
-  API_GAME_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/tour',
-  // Tournament listing API
-  TOURNEY_LIST_API: {
-    baseUrl: 'https://pokerbaazitour-game-api.pokerbaazi.com',
-    graphQlEndpoint: '/graphql/v1/listing'
-  }
+  API_GAME_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/tour'
 }

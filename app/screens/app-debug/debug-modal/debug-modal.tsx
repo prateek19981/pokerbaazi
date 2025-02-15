@@ -89,34 +89,19 @@ export const DebugModal = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const { showDebugModal, showDebugButton } = store.DebuggerStore
-  const { ngeSelectedEnvConfig, ngeEnvConfig } = store.AppStaticConfigStore
-
-  const tournamentConfig = ngeEnvConfig.ngeTourEnvList
+  const { ngeEnvironmentCash, ngeEnvironmentTourney } = store.AppStateStore
 
   const onCloseOptions = useRef(() => {
     store.DebuggerStore.setShowDebugModal(false)
   }).current
 
   useEffect(() => {
-    if (ngeSelectedEnvConfig.env && !Device.isProd) {
-      const envItem = ngeEnvConfig.ngeEnvList.find((item: { key: string }) => item.key === ngeSelectedEnvConfig.env)
-      if (envItem) {
-        connectorConfig.SFS_SERVER.address = envItem.address
-        apiConfig.POKER_NEW_GAME_BASE_URL = envItem.apiUrl
-        connectorConfig.SFS_SERVER.useSSL = envItem.useSSL
-      }
-    }
+    if (ngeEnvironmentCash && !Device.isProd) apiConfig.POKER_NEW_GAME_BASE_URL = ngeEnvironmentCash.apiUrl
+  }, [ngeEnvironmentCash])
 
-    if (ngeSelectedEnvConfig.tourEnv && !Device.isProd) {
-      const envItem = tournamentConfig.find((item: { key: string }) => item.key === ngeSelectedEnvConfig.tourEnv)
-      if (envItem) {
-        connectorConfig.TOURNAMENT_SFS_SERVER.address = envItem.address
-        connectorConfig.TOURNAMENT_SFS_SERVER.useSSL = envItem.useSSL
-        config.TOURNEY_LIST_API.baseUrl = envItem.apiUrl
-      }
-    }
-
-  }, [])
+  useEffect(() => {
+    if (ngeEnvironmentTourney && !Device.isProd) store.AuthStore.joinAllTourneyCommunicationServers()
+  }, [ngeEnvironmentTourney])
 
   if (showDebugModal) {
     return (

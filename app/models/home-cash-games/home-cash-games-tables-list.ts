@@ -1,11 +1,11 @@
 import { Api } from '@services'
 import { flow, types } from 'mobx-state-tree'
-import { withRootStore, withEnvironment } from '../extensions'
+import { Environment } from '../environment'
+import { withRootStore } from '../extensions'
 import { defaultFilterValues, HomeCashGamesTablesFilterModel } from './home-cash-games-tables-filter'
 
 export const HomeCashGamesTablesListModel = types
   .model('HomeCashGamesTablesListModel')
-  .extend(withEnvironment)
   .extend(withRootStore)
   .props({
     filterDetails: types.optional(HomeCashGamesTablesFilterModel, defaultFilterValues)
@@ -60,7 +60,7 @@ export const HomeCashGamesTablesListModel = types
     getCashGameTableList: flow(function *(gameId: number, gameType: number, coinType: number, bigBlind: number) {
       self.isLoading = true
 
-      const response = yield self.env.lobbyConnector?.getCashGameTableList(gameId, gameType, coinType, bigBlind)
+      const response = yield Environment.lobbyConnector?.getCashGameTableList(gameId, gameType, coinType, bigBlind)
 
       if (response?.success) {
         self.setList(response.list)

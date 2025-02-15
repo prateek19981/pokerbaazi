@@ -99,29 +99,7 @@ export const coreEnv = {
   // Aadhaar Digi-locker return url
   AADHAAR_RETURN_URL: 'https://dashboard.alphabetabox.com',
 
-  POKER_NEW_GAME_BASE_URL_UAT: 'https://nxtgenapiqa.alphabetabox.com/ngv3-uat',
-  POKER_NEW_GAME_BASE_URL_QA: 'https://poker-api-v2.alphabetabox.com/v3',
-  POKER_NEW_GAME_BASE_URL_VALUE: 'https://poker-api-v2.alphabetabox.com/v3',
-  get POKER_NEW_GAME_BASE_URL() { return this.POKER_NEW_GAME_BASE_URL_VALUE },
-  set POKER_NEW_GAME_BASE_URL(val) { this.POKER_NEW_GAME_BASE_URL_VALUE = val },
-
-  SFS_SERVER: {
-    SFS_ADDRESS_QA: 'pokermainlobby-v2.alphabetabox.com:443',
-    SFS_ADDRESS_UAT: 'pokermainlobby.alphabetabox.com:443',
-    SFS_ADDRESS_VALUE: 'pokermainlobby-v2.alphabetabox.com:443',
-    get address (): string { return this.SFS_ADDRESS_VALUE },
-    set address (val: string) { this.SFS_ADDRESS_VALUE = val },
-    useSSL: true,
-    zone: 'PokerGame'
-  },
-
-  TOURNAMENT_SFS_SERVER: {
-    SFS_ADDRESS_VALUE: 'test3tour-lobbycomm-0.alphabetabox.com:443',
-    get address (): string { return this.SFS_ADDRESS_VALUE },
-    set address (val: string) { this.SFS_ADDRESS_VALUE = val },
-    useSSL: true,
-    zone: 'PokerGame'
-  },
+  POKER_NEW_GAME_BASE_URL: 'https://poker-api-v2.alphabetabox.com/v3',
 
   TRUECALLER_IOS_CONFIG: {
     APP_KEY: 'D9jIO708a6aed82914df2a4977870bdb01e7f',
@@ -162,10 +140,6 @@ export const coreEnv = {
   // Player Notes API
   PLAYER_NOTES_API: 'https://new-game-api.alphabetabox.com/notes',
 
-  API_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/tour',
-  // Tournament listing API
-  TOURNEY_LIST_API: {
-    baseUrl: 'https://pokerbaazitour-game-api.alphabetabox.com',
-    graphQlEndpoint: '/graphql/v1/listing'
-  }
+  API_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/tour'
+
 }

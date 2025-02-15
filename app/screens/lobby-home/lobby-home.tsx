@@ -222,7 +222,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   useEffect(() => {
     if ((store.AppStateStore.tourneyGraphQLEnabled || store.AppStateStore.freerollGraphQLEnabled) && store.AuthStore.userNickname) {
-      store.AuthStore.joinTourCommLobby()
+      store.AuthStore.joinAllTourneyCommunicationServers()
     }
   }, [store.AppStateStore.tourneyGraphQLEnabled && store.AppStateStore.freerollGraphQLEnabled, store.AuthStore.userNickname])
 

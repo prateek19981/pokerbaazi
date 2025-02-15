@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback, useRef, memo, Ref } from 'react'
+import React, { useEffect, useCallback, useRef, memo } from 'react'
 import { AppState, AppStateStatus, StyleSheet, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -12,6 +12,7 @@ import { PokerTableType, useStores } from '@models'
 import { ErrorHandler, Logger } from '@services'
 import { translate } from '@translate'
 import { colors } from '@theme'
+import { Environment } from '../../../models/environment.ts'
 
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
@@ -25,7 +26,6 @@ import { TableChatButton } from './components/table-chat-button/table-chat-butto
 import { TableLeaderboardButton } from './components/table-leaderboard-button'
 import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
 import { TableRemoveChipsButton } from './components/table-remove-chips/table-remove-chips'
-import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
 import { getGameListType } from '../../../utils/game'
 import { TableMissionsProgressButton } from './components/table-missions/table-missions-progress-button/table-missions-progress-button'
 import { TableInfoButton } from './components/table-info-button/table-info-button'
@@ -485,7 +485,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   }).current
 
   const onBlockerButtonPress = useRef(() => {
-    store.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
+    Environment.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
     store.PokerTables.getUserJoinedRooms()
     store.PokerTables.clearNotReadyTables()
     blockerRef.current?.hideButton()

@@ -4,7 +4,7 @@ import { Api, Logger } from '@services'
 import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID, LOBBY_TYPE } from '@constants'
 
 import { checkIsAfter, DATE_FORMAT, getDateFromTime, getFormattedCurrentDateTime, setDate } from '@utils'
-import { withEnvironment } from '../extensions/with-environment'
+import { Environment } from '../environment'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
@@ -33,7 +33,6 @@ const transformNGELobbyList = (list: CashGameGroupType[], coinTypeIds: COIN_TYPE
 export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
   .extend(withRootStore)
-  .extend(withEnvironment)
   .props({
     filterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
     zoomFilterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
@@ -175,7 +174,7 @@ export const HomeCashGamesGroupsListModel = types
         return []
       }
 
-      const response = yield self.env.lobbyConnector?.getTableGroupList(LOBBY_TYPE.CASH_GAME, 1)
+      const response = yield Environment.lobbyConnector?.getTableGroupList(LOBBY_TYPE.CASH_GAME, 1)
       if (response?.success) {
         const { cashGameListTags, cashGameFeatures } = self.rootStore.AppStaticConfigStore
         // const coinTypeId = listType === GAME_LIST_TYPE.PRACTICE_GAME ? COIN_TYPE.PRACTICE : COIN_TYPE.CASH

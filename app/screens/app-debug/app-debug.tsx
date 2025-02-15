@@ -7,10 +7,9 @@ import Share from 'react-native-share'
 
 import { CustomFastText, CustomImage, CustomPressable, CustomTextInput, CustomTouchableOpacity, Icon, Switch, TABS_TYPE } from '@components'
 import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE, Device, debugNotificationPermissionGranted, PACK_VERSION, BUILD_VERSION } from '@utils'
-import { config } from '@config'
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
-import { CleverTap, config as apiConfig, Logger, UpdateAppIcon } from '@services'
+import { CleverTap, Logger, UpdateAppIcon } from '@services'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 
@@ -105,8 +104,8 @@ export const AppDebug = observer(() => {
 
   const appSessionCountRef = useRef(null)
 
-  const { biometricsConfig, ngeSelectedEnvConfig, ngeEnvConfig, gameTableComponentsConfig } = store.AppStaticConfigStore
-  const { isM0M3User, appSessionCount, resetNotificationValues } = store.AppStateStore
+  const { biometricsConfig, ngeEnvConfig, gameTableComponentsConfig } = store.AppStaticConfigStore
+  const { isM0M3User, appSessionCount, resetNotificationValues, selectedNGECashEnvironment, selectedNGETourneyEnvironment } = store.AppStateStore
   const { displaySegments, userConfigSegment } = store.AppConfigStore
   const { showResourceUsageModal, showDebugButton, showDebugInfo, networkLoggingEnabled, logsEnabled, storyBookEnabled, gameTableDebugEnabled, selectedTabsType } = store.DebuggerStore
   const appSessionCountValueRef = useRef(appSessionCount || 0)
@@ -207,18 +206,12 @@ export const AppDebug = observer(() => {
     setNativeData({ cleverTapUserConfigSegment, cleverTapUserBannerSegment })
   }
 
-  const changeNgeEnv = (item: { address: string; apiUrl: string; useSSL: boolean; key: string }): void => {
-    config.SFS_SERVER.address = item.address
-    apiConfig.POKER_NEW_GAME_BASE_URL = item.apiUrl
-    config.SFS_SERVER.useSSL = item.useSSL
-    store.AppStaticConfigStore.setNgeEnv(item.key)
+  const changeNgeEnv = (item: { key: string }): void => {
+    store.AppStateStore.setSelectedNGECashEnvironment(item.key)
   }
 
-  const changeTourNgeEnv = (item: { address: string; apiUrl: string; useSSL: boolean; key: string }): void => {
-    config.TOURNAMENT_SFS_SERVER.address = item.address
-    config.TOURNAMENT_SFS_SERVER.useSSL = item.useSSL
-    config.TOURNEY_LIST_API.baseUrl = item.apiUrl
-    store.AppStaticConfigStore.setTourNgeEnv(item.key)
+  const changeTourNgeEnv = (item: { key: string }): void => {
+    store.AppStateStore.setSelectedNGETourneyEnvironment(item.key)
   }
 
   const toggleItems = [
@@ -616,7 +609,7 @@ export const AppDebug = observer(() => {
         ...item,
         onPress: changeNgeEnv,
         type: DebugMenuItem.TOGGLE,
-        value: item.key === ngeSelectedEnvConfig.env
+        value: item.key === selectedNGECashEnvironment
       })
     })
 
@@ -634,13 +627,13 @@ export const AppDebug = observer(() => {
           ...item,
           onPress: changeTourNgeEnv,
           type: DebugMenuItem.TOGGLE,
-          value: item.key === ngeSelectedEnvConfig.tourEnv
+          value: item.key === selectedNGETourneyEnvironment
         })
       })
     }
 
     return result
-  }, [ngeEnvConfig, ngeSelectedEnvConfig])
+  }, [ngeEnvConfig, selectedNGECashEnvironment, selectedNGETourneyEnvironment])
 
   const gameTableComponents = useMemo(() => {
     if (!gameTableDebugEnabled) return []

@@ -2,7 +2,6 @@ import { IDynamicLobbyData, IUserDynamicLobbyData } from '@baazi-games/connector
 import { destroy, flow, Instance, isAlive, ModelActions, types } from 'mobx-state-tree'
 import {
   ApiService,
-  connectorConfig,
   ErrorHandler,
   getPokerStatsKey,
   joinedZoomLobby,
@@ -30,7 +29,6 @@ import {
 } from '@constants'
 import { delay, Device } from '@utils'
 import { Environment } from '../environment'
-import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { ICreateTourneyNGE, TTourneyDetailsV2Type } from '../home-tourney-v2'
 import { EventQueueManager } from './event-queue-manager'
@@ -148,13 +146,9 @@ const pokerTableModelHooks = (self): ModelActions => ({
   initializeConnector: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::initializeConnector - roomId: ${self.serverAddress}|${self.roomId}`)
     const { serverAddress, initializeRoom } = self
-    const isSfsAddressSame = connectorConfig.SFS_SERVER.address === serverAddress
     self.isDummy = false
     self.serverAddress = serverAddress.split(';')[0]
-    self.connector = isSfsAddressSame ? Environment.getSfsLobbyConnector() : Environment.getSfsConnector(self.serverAddress)
-    if (isSfsAddressSame && !Environment.sfsConnectors[serverAddress]) {
-      Environment.sfsConnectors[serverAddress] = Environment.getSfsLobbyConnector()
-    }
+    self.connector = Environment.getSfsConnector(self.serverAddress)
     initializeRoom()
     if (!self.connector?.listeners('connected').length) {
       self.connector.on('disconnected', self.disconnectedListener)
@@ -323,7 +317,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
         } else {
           self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
           if (reason !== 'reconnect') {
-            self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(true)
+            Environment.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(true)
             self.connector.connected = false
             !self.isZoom && self.connector.onReconnect()
           } else {
@@ -449,7 +443,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
             })
           }
 
-          self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
+          Environment.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
           self.room.setSeatAnimShown(false)
           if (self.rootStore.PokerTables?.openTables?.length === 0) {
             self.rootStore.PokerTables.setJoinSimilarInProgress(false)
@@ -738,7 +732,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
         self.initializeConnector()
         self.setConnectStatus(CONNECT_STATUS.NONE)
       }
-      self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
+      Environment.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
       self.lobbyId === LOBBY_ID.ZOOM_GAME && self.setShiftingTable(true)
       self.setInitialized(false)
       self.setConnectStatus(CONNECT_STATUS.NONE)
@@ -787,7 +781,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
         self.setConnectStatus(CONNECT_STATUS.NONE)
       }
 
-      self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
+      Environment.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
       self.setInitialized(false)
       self.setConnectStatus(CONNECT_STATUS.NONE)
 
@@ -822,7 +816,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
       if (!self.connector.isLoginInProgress) {
         // Checking table availability after reconnection
         ErrorHandler.addBreadcrumb(
-          `TableStore::initialize - roomId: ${self.serverAddress}|${self.roomId}, isReconnectedAfterJoiningTable: ${self.rootStore.ngeMainLobbyConnector?.isReconnectedAfterJoiningTable}`
+          `TableStore::initialize - roomId: ${self.serverAddress}|${self.roomId}, isReconnectedAfterJoiningTable: ${Environment.ngeMainLobbyConnector?.isReconnectedAfterJoiningTable}`
         )
         // Case - Reconnection for Fast Tables
         // For fast tables reconnection we are relying on
@@ -830,7 +824,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
         // as user could have been moved to another room during disconnection.
         // Note - Reconnection of both fast lobby server and table is handled
         // on the basis of the information available in joined rooms(serverRoomSetMap) in main lobby
-        if (!(self.rootStore.ngeMainLobbyConnector?.isReconnectedAfterJoiningTable && self.isZoom)) {
+        if (!(Environment.ngeMainLobbyConnector?.isReconnectedAfterJoiningTable && self.isZoom)) {
           if (self.connector.connected && self.connector.sfs.isConnected) {
             ErrorHandler.addBreadcrumb(`TableStore::initialize - Adding roomId: ${self.serverAddress}|${self.roomId} to queue`)
             // TODO: Check if queue required or not
@@ -1490,7 +1484,6 @@ const pokerTableLeaderboardActions = (self) => ({
 
 export const PokerTableViewNewModel = types
   .model('PokerTableViewNew')
-  .extend(withEnvironment)
   .extend(withRootStore)
   .props(pokerTableProps)
   .volatile(pokerTableInstances)

@@ -2,11 +2,10 @@ import { Instance, detach, flow, types } from 'mobx-state-tree'
 
 import { AppHaptics, GameLobbyUtils } from '@utils'
 import { ACTIVE_AVATAR, GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, SnackbarDuration, ToasterPriority } from '@constants'
-import { Logger, connectorConfig, Api, roomManager, ErrorHandler } from '@services'
+import { Logger, Api, roomManager, ErrorHandler } from '@services'
 import { Environment } from '../environment'
 
 import { withRootStore } from '../extensions/with-root-store'
-import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableView, PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { PokerTableViewNew, PokerTableViewNewModel } from './poker-table-view-new'
 import { PokerTableViewTutorialModel } from './poker-table-view-tutorial'
@@ -180,16 +179,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
       if (userJoinedLobbies && Object.keys(userJoinedLobbies)?.length) {
         const firebaseToken = yield self.rootStore.AuthStore.getFirebaseIdToken()
         Object.keys(userJoinedLobbies).forEach(async (address) => {
-          let ngeLobbyConnector: any
-          if (connectorConfig.SFS_SERVER.address === address) {
-            ngeLobbyConnector = Environment.getSfsLobbyConnector()
-            self.rootStore.setSfsMainLobbyConnector(ngeLobbyConnector)
-            if (!Environment.sfsConnectors[address]) {
-              Environment.sfsConnectors[address] = ngeLobbyConnector
-            }
-          } else {
-            ngeLobbyConnector = Environment.getSfsConnector(address)
-          }
+          const ngeLobbyConnector = Environment.getSfsConnector(address)
           self.rootStore.setNgeLobbyConnector(ngeLobbyConnector, address)
           await ngeLobbyConnector.makeConnectionToServer(self.rootStore.AuthStore.userNickname, firebaseToken)
           ngeLobbyConnector.setZoomLobbyData(userJoinedLobbies[address])
@@ -787,17 +777,7 @@ const newServerTableMainActions = (self: ObjectType) => ({
   },
 
   joinZoomLobbyServer: flow(function *(zoomLobbyAddress) {
-    const isZoomLobbyAddressSame = connectorConfig.SFS_SERVER.address === zoomLobbyAddress
-    let ngeLobbyConnector: ObjectType
-    if (isZoomLobbyAddressSame) {
-      const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
-      ngeLobbyConnector = sfsConnector
-      if (!Environment.sfsConnectors[zoomLobbyAddress]) {
-        Environment.sfsConnectors[zoomLobbyAddress] = sfsConnector
-      }
-    } else {
-      ngeLobbyConnector = Environment.getSfsConnector(zoomLobbyAddress)
-    }
+    const ngeLobbyConnector = Environment.getSfsConnector(zoomLobbyAddress)
     self.rootStore.setNgeLobbyConnector(ngeLobbyConnector, zoomLobbyAddress)
     yield ngeLobbyConnector.makeConnectionToServer(
       self.rootStore.AuthStore.userNickname,
@@ -951,7 +931,6 @@ const newServerTableMainActions = (self: ObjectType) => ({
 export const PokerTableMainModel = types
   .model('OpenGameTable')
   .extend(withRootStore)
-  .extend(withEnvironment)
   .props(pokerTableMainProps)
   .volatile(pokerTableMainInstances)
   .views(pokerTableMainViews)

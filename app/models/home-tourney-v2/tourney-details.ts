@@ -21,7 +21,7 @@ import { AsyncQueueV2, GameLobbyUtils } from '@utils'
 import { flow, Instance, types } from 'mobx-state-tree'
 import { Alert } from 'react-native'
 
-import { withEnvironment, withRootStore } from '../extensions'
+import { withRootStore } from '../extensions'
 import { ICreateTourneyNGE } from './home-tourney-details.ts'
 
 export enum TOURNEY_REQUESTS {
@@ -276,7 +276,7 @@ const tourneyDetailsActions = (self) => ({
         self.address = self.serverUrl.split(';')[0]
         Logger.info(`TourneyDetailsV2::joinTourneyLobby - address: ${self.address} roomName: ${self.roomName}`)
 
-        self.connector = yield self.rootStore.AuthStore.joinTourCommLobby()
+        self.connector = yield self.rootStore.AuthStore.joinTourneyCommunicationServer(self.address)
         Logger.info(`TourneyDetailsV2::joinTourneyLobby - connected, address: ${self.address} roomName: ${self.roomName}`)
       }
 
@@ -403,7 +403,7 @@ const tourneyDetailsActions = (self) => ({
         )
 
         if (shouldRequest) {
-          console.warn('TourneyDetailsV2::getDynamicLobbyData - FETCHING_NEW')
+          console.log('TourneyDetailsV2::getDynamicLobbyData - FETCHING_NEW')
           const result = yield self.room.getDynamicLobbyData()
           if (result) {
             self.lastFetchedTimestampDynamicLobbyData = Date.now()
@@ -411,7 +411,7 @@ const tourneyDetailsActions = (self) => ({
             return result as IDynamicLobbyData
           }
         } else {
-          console.warn('TourneyDetailsV2::getDynamicLobbyData - RETURN_FROM_CACHE')
+          console.log('TourneyDetailsV2::getDynamicLobbyData - RETURN_FROM_CACHE')
           return self.dynamicLobbyData as IDynamicLobbyData
         }
       }
@@ -736,7 +736,6 @@ const tourneyDetailsActions = (self) => ({
 
 export const TourneyDetailsV2Model = types
   .model('TourneyDetailsV2')
-  .extend(withEnvironment)
   .extend(withRootStore)
   .volatile(() => initialState)
   .volatile(tourneyDetailsInstances)

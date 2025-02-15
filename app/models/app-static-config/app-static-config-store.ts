@@ -66,7 +66,7 @@ import { loaderConfig } from './static-loader-config'
 import { missionsConfig } from './static-missions-config'
 import { moreConfig } from './static-more-config'
 import { myCareerConfig } from './static-my-career-config'
-import { ngeEnvConfig, ngeSelectedEnvConfig } from './static-nge-env-config'
+import { ngeEnvConfig } from './static-nge-env-config'
 import { plotlineConfig } from './static-plotline-config'
 import { pokerRushConfig } from './static-poker-config'
 import { practiceGamesConfig } from './static-practice-games-config'
@@ -140,7 +140,6 @@ export const AppStaticConfigData = {
   moreConfig,
   myCareerConfig,
   ngeEnvConfig,
-  ngeSelectedEnvConfig,
   notificationConfig,
   plotlineConfig,
   pokerRushConfig,
@@ -378,7 +377,6 @@ export const AppStaticConfigModel = types
     moreConfig: types.frozen(AppStaticConfigData.moreConfig),
     myCareerConfig: types.frozen(AppStaticConfigData.myCareerConfig),
     ngeEnvConfig: types.frozen(AppStaticConfigData.ngeEnvConfig),
-    ngeSelectedEnvConfig: types.frozen(AppStaticConfigData.ngeSelectedEnvConfig),
     notificationConfig: types.frozen(AppStaticConfigData.notificationConfig),
     optionsOpen: types.optional(types.boolean, true),
     plotlineConfig: types.frozen(AppStaticConfigData.plotlineConfig),
@@ -603,13 +601,6 @@ export const AppStaticConfigModel = types
         enabled: !self.biometricsConfig.force ? true : self.biometricsConfig.enabled,
         force: !self.biometricsConfig.force
       }
-    },
-    setNgeEnv: (env: string): void => {
-      self.ngeSelectedEnvConfig = { ...self.ngeSelectedEnvConfig, env }
-    },
-
-    setTourNgeEnv: (tourEnv: string): void => {
-      self.ngeSelectedEnvConfig = { ...self.ngeSelectedEnvConfig, tourEnv }
     }
   }))
   .actions((self) => ({

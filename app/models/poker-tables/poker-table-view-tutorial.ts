@@ -1,9 +1,8 @@
-import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
+import { destroy, Instance, isAlive, types } from 'mobx-state-tree'
 
 import { DummyRoomHandler, roomManager } from '@services'
 import { ACTIVE_AVATAR, CONNECT_STATUS, GAME_ID, LOBBY_ID, NUMBER_OF_CARDS } from '@constants'
 import { Logger, trackEventCleverTap, TRACK_EVENTS, Timer } from '@utils'
-import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { AppLanguage } from '../app-state'
@@ -976,7 +975,6 @@ const pokerTableLeaderboardActions = (self) => ({
 
 export const PokerTableViewTutorialModel = types
   .model('PokerTableViewTutorial')
-  .extend(withEnvironment)
   .extend(withRootStore)
   .props(pokerTableProps)
   .volatile(pokerTableInitState)

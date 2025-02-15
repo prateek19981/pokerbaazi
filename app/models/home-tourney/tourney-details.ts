@@ -1,8 +1,9 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Api, Logger } from '@services'
+import { Environment } from '../environment'
 
-import { withEnvironment, withRootStore } from '../extensions'
+import { withRootStore } from '../extensions'
 
 const initialState = {
   isLoading: true,
@@ -70,7 +71,6 @@ const initialState = {
 
 export const TourneyDetailsModel = types
   .model('TourneyDetails')
-  .extend(withEnvironment)
   .extend(withRootStore)
   .volatile(() => initialState)
   .volatile(() => ({ tourneyConnector: null }))
@@ -115,7 +115,7 @@ export const TourneyDetailsModel = types
   }))
   .actions(self => ({
     afterAttach: () => {
-      self.tourneyConnector = self.env.getTourneyConnector(self.tourneyId, self.serverId, self.serverUrl)
+      self.tourneyConnector = Environment.getTourneyConnector(self.tourneyId, self.serverId, self.serverUrl)
     },
 
     beforeDetach: () => {

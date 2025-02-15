@@ -4,8 +4,8 @@ import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 
 import { ErrorHandler, Logger, OFCConnector, OpenFaceEvents } from '@services'
 import { CONNECT_STATUS, LOBBY_ID, SEAT_SHIFT_PROGRESS } from '@constants'
+import { Environment } from '../environment'
 
-import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { StatsUsersInterface } from './index'
@@ -105,7 +105,7 @@ const pokerTableModelHooks = (self) => ({
 
   initializeConnector: (): void => {
     ErrorHandler.addBreadcrumb(`OFCTableStore::initializeConnector - roomId: ${self.serverUrl}|${self.roomId}`)
-    self.connector = self.env.getOFCConnector(
+    self.connector = Environment.getOFCConnector(
       self.gameType,
       self.roomId,
       self.gameId,
@@ -528,7 +528,6 @@ const pokerTableLeaderboardActions = (self) => ({
 
 export const PokerTableModelOFC = types
   .model('PokerTableViewOFC')
-  .extend(withEnvironment)
   .extend(withRootStore)
   .props(pokerTableProps)
   .volatile(pokerTableInstances)

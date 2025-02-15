@@ -2,26 +2,25 @@ import { flow, Instance, types } from 'mobx-state-tree'
 
 import { SnackbarStatus } from '@constants'
 import { Logger } from '@services'
+import { Environment } from '../environment'
 
-import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 
 export const HomePrivateGamesModel = types
   .model('HomePrivateGames')
-  .extend(withEnvironment)
   .extend(withRootStore)
   .volatile(() => ({
     list: [],
     maxTableCount: null,
     isLoading: true,
     isFailed: false,
-    isCreateTableLoading: false,
+    isCreateTableLoading: false
   }))
   .actions(self => ({
-    fetch: flow(function*() {
+    fetch: flow(function *() {
       self.isLoading = true
       self.isFailed = false
-      const response = yield self.env.lobbyConnector.getPrivateTableList(1)
+      const response = yield Environment.lobbyConnector?.getPrivateTableList(1)
       self.isLoading = false
 
       if (response?.success) {
@@ -33,17 +32,17 @@ export const HomePrivateGamesModel = types
       return response
     }),
 
-    joinPrivateTable: flow(function*(inviteCode: string, shouldLoad?: boolean) {
+    joinPrivateTable: flow(function *(inviteCode: string, shouldLoad?: boolean) {
       !shouldLoad && (self.isLoading = true)
-      const response = yield self.env.lobbyConnector.joinPrivateTable(1, inviteCode)
+      const response = yield Environment.lobbyConnector?.joinPrivateTable(1, inviteCode)
       if (response?.success) {
         !shouldLoad && (self.isLoading = false)
         return response
       }
     }),
 
-    deletePrivateTable: flow(function*(tableId: string) {
-      const response = yield self.env.lobbyConnector.deletePrivateTable(1, tableId)
+    deletePrivateTable: flow(function *(tableId: string) {
+      const response = yield Environment.lobbyConnector?.deletePrivateTable(1, tableId)
       if (response?.isSuccess && response?.success) {
         const tableIndex = self.list.findIndex(table => table.id === tableId)
         if (tableIndex >= 0) {
@@ -54,11 +53,11 @@ export const HomePrivateGamesModel = types
       }
     }),
 
-    createPrivateTable: flow(function*(tableDetails) {
+    createPrivateTable: flow(function *(tableDetails) {
       if (self.list.length < self.maxTableCount) {
         const { gameType, smallBlind, bigBlind, minBuyIn, maxBuyIn, players } = tableDetails
         self.isCreateTableLoading = true
-        const response = yield self.env.lobbyConnector.createPrivateTable(gameType, smallBlind, bigBlind, minBuyIn, maxBuyIn, players)
+        const response = yield Environment.lobbyConnector?.createPrivateTable(gameType, smallBlind, bigBlind, minBuyIn, maxBuyIn, players)
         self.isCreateTableLoading = false
         if (response?.success) {
           if (response.tables) {
@@ -80,4 +79,4 @@ export const HomePrivateGamesModel = types
 
   }))
 
-export interface HomePrivateGames extends Instance<typeof HomePrivateGamesModel> { }
+export type HomePrivateGames = Instance<typeof HomePrivateGamesModel>

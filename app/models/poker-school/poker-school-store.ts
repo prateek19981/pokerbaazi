@@ -8,7 +8,6 @@ import { PokerSchoolHomeModel } from './poker-school-home'
 import { PokerSchoolFeedsModel } from './poker-school-feeds'
 import { PokerSchoolBadgeModel } from './poker-school-badge'
 
-import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 
 const schoolRootStoreProps = {
@@ -16,7 +15,7 @@ const schoolRootStoreProps = {
   Courses: types.optional(PokerSchoolCoursesModel, {}),
   Home: types.optional(PokerSchoolHomeModel, {}),
   Feeds: types.optional(PokerSchoolFeedsModel, {}),
-  Badge: types.optional(PokerSchoolBadgeModel, {}),
+  Badge: types.optional(PokerSchoolBadgeModel, {})
 }
 
 const initialState = {
@@ -24,7 +23,7 @@ const initialState = {
   appQuizProgress: {},
   appVideoProgress: {},
   courseProgress: {},
-  appLastSeenCoursesComponent: {},
+  appLastSeenCoursesComponent: {}
 }
 
 const schoolRootStoreVolatileProps = () => ({
@@ -32,7 +31,7 @@ const schoolRootStoreVolatileProps = () => ({
   appQuizProgress: {},
   appVideoProgress: {},
   courseProgress: {},
-  appLastSeenCoursesComponent: {},
+  appLastSeenCoursesComponent: {}
 })
 
 const schoolRootStoreActions = (self) => ({
@@ -55,7 +54,7 @@ const schoolRootStoreActions = (self) => ({
     })
   },
 
-  fetchUserProgress: flow(function* () {
+  fetchUserProgress: flow(function *() {
     try {
       self.appQuizProgress = {}
       self.appVideoProgress = {}
@@ -70,12 +69,12 @@ const schoolRootStoreActions = (self) => ({
     }
   }),
 
-  postUserSchoolBulkProgress: flow(function* () {
+  postUserSchoolBulkProgress: flow(function *() {
     try {
       self.Quiz.postUserQuizzesResponsesData()
       self.Courses.postUserVideoTimeElapsedData()
       const payload = {
-        bulkData: [...self.Quiz.postUserQuizzesResponses, ...self.Courses.postVideoStatus],
+        bulkData: [...self.Quiz.postUserQuizzesResponses, ...self.Courses.postVideoStatus]
       }
       if (payload.bulkData.length) yield Api.postUserSchoolProgress(payload)
     } catch (error) {
@@ -95,7 +94,7 @@ const schoolRootStoreActions = (self) => ({
     })
   },
 
-  fetchLastSeenCoursesComponent: flow(function* () {
+  fetchLastSeenCoursesComponent: flow(function *() {
     try {
       self.appLastSeenCoursesComponent = {}
       const resp = yield Api.getPokerSchoolLastSeenCourseComponent()
@@ -119,15 +118,14 @@ const schoolRootStoreActions = (self) => ({
     self.Home.clearHomeData()
     // self.Badge.clearBadgeData()
     self.clearUserProgressData()
-  },
+  }
 })
 
 export const PokerSchoolModel = types
   .model('PokerSchoolStore')
-  .extend(withEnvironment)
   .extend(withRootStore)
   .props(schoolRootStoreProps)
   .volatile(schoolRootStoreVolatileProps)
   .actions(schoolRootStoreActions)
 
-export interface PokerSchoolStore extends Instance<typeof PokerSchoolModel> {}
+export type PokerSchoolStore = Instance<typeof PokerSchoolModel>

@@ -3,9 +3,9 @@ import { flow, types } from 'mobx-state-tree'
 import { LOBBY_TYPE, TOURNEY_LIST_STATUS, TOURNEY_VARIANT } from '@constants'
 import { Api } from '@services'
 import { settleAllPromises } from '@utils'
+import { Environment } from '../environment'
 
 import { defaultTourneyFilterValues, HomeTourneyFilterModel } from './home-tourney-list-filter'
-import { withEnvironment } from '../extensions/with-environment'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -91,7 +91,6 @@ const transformHighlights = (specialHighlights: ITourneyHighlights, tourneyList:
 
 export const HomeTourneyListModel = types
   .model('TourneyList')
-  .extend(withEnvironment)
   .extend(withRootStore)
   .props({
     filterDetails: types.optional(HomeTourneyFilterModel, defaultTourneyFilterValues)
@@ -184,7 +183,7 @@ export const HomeTourneyListModel = types
   }))
   .actions((self) => ({
     fetchRegisteredTourney: flow(function *(lobbyType: number) {
-      const data = yield self.env.lobbyConnector?.getRegisteredTourneys(lobbyType, 1)
+      const data = yield Environment.lobbyConnector?.getRegisteredTourneys(lobbyType, 1)
       if (data?.success) {
         self.setRegisteredTourneyList(data.list)
       }
@@ -195,9 +194,9 @@ export const HomeTourneyListModel = types
         self.isFetching = true
         self.isFailed = false
 
-        fetchListArr.push(new Promise((resolve) => self.env.lobbyConnector?.getTableGroupList(lobbyType, 1).then(resolve)))
+        fetchListArr.push(new Promise((resolve) => Environment.lobbyConnector?.getTableGroupList(lobbyType, 1).then(resolve)))
         if (fetchMyRegisteredTourneys) {
-          fetchListArr.push(new Promise((resolve) => self.env.lobbyConnector?.getRegisteredTourneys(lobbyType, 1).then(resolve)))
+          fetchListArr.push(new Promise((resolve) => Environment.lobbyConnector?.getRegisteredTourneys(lobbyType, 1).then(resolve)))
         }
         const result = yield settleAllPromises(fetchListArr)
 

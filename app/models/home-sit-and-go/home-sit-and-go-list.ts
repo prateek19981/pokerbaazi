@@ -1,5 +1,5 @@
 import { flow, types } from 'mobx-state-tree'
-import { withEnvironment } from '../extensions/with-environment'
+import { Environment } from '../environment'
 import { defaultFilterValues, FilterDetail } from './home-sit-and-go-list-filter'
 import { TOURNEY_DETAILS_STATUS, TOURNEY_LIST_STATUS } from '@constants'
 import { withRootStore } from '../extensions'
@@ -7,15 +7,14 @@ import { withRootStore } from '../extensions'
 export const HomeSitAndGoListModel = types
   .model('HomeSitAndGoTablesListModel')
   .props({
-    filterDetails: types.optional(FilterDetail, defaultFilterValues),
+    filterDetails: types.optional(FilterDetail, defaultFilterValues)
   })
-  .extend(withEnvironment)
   .extend(withRootStore)
   .volatile(() => ({
     list: [],
     homeList: [],
     isFailed: false,
-    isFetching: false,
+    isFetching: false
   }))
   .views(self => ({
     get filteredList() {
@@ -28,7 +27,7 @@ export const HomeSitAndGoListModel = types
     get multiwayList() {
       const filteredList = self.filterDetails.filter(self.list)
       return filteredList.filter(sng => sng.tourneyMaxPlayers > 2)
-    },
+    }
   }))
   .actions(self => ({
     setList: list => {
@@ -45,19 +44,19 @@ export const HomeSitAndGoListModel = types
 
     setHomeList: list => {
       self.homeList = list
-    },
+    }
   }))
   .actions(self => ({
-    fetchSngList: flow(function*(lobbyType: number, fetchMyRegisteredTourneys = false, onlyCompleted = false) {
+    fetchSngList: flow(function *(lobbyType: number, fetchMyRegisteredTourneys = false, onlyCompleted = false) {
       const fetchListArr = []
       try {
         if (!self.isFetching) {
           self.isFetching = true
           self.isFailed = false
 
-          fetchListArr.push(new Promise((resolve) => self.env.lobbyConnector.getTableGroupList(lobbyType, 1).then(resolve)))
+          fetchListArr.push(new Promise((resolve) => Environment.lobbyConnector.getTableGroupList(lobbyType, 1).then(resolve)))
           if (fetchMyRegisteredTourneys) {
-            fetchListArr.push(new Promise((resolve) => self.env.lobbyConnector.getRegisteredTourneys(lobbyType, 1).then(resolve)))
+            fetchListArr.push(new Promise((resolve) => Environment.lobbyConnector.getRegisteredTourneys(lobbyType, 1).then(resolve)))
           }
 
           const result = yield Promise.all(fetchListArr)
@@ -87,10 +86,10 @@ export const HomeSitAndGoListModel = types
       }
       return false
     }),
-    fetchHomeSngList: flow(function*(lobbyType: number) {
+    fetchHomeSngList: flow(function *(lobbyType: number) {
       self.isFailed = false
       try {
-        const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
+        const response = yield Environment.lobbyConnector?.getTableGroupList(lobbyType, 1)
         if (response && response.success) {
           const homeList =
             response.list
@@ -137,5 +136,5 @@ export const HomeSitAndGoListModel = types
       } catch (e) {
         self.isFailed = true
       }
-    }),
+    })
   }))

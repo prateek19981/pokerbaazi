@@ -22,6 +22,7 @@ import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, LOBBY_ID, TOURNEY_TYPE } from '
 import { EVENT_CONSTANTS, ErrorHandler, PubSubService } from '@services'
 
 import { CustomTabView } from '../../../components/custom-tab-view'
+import { Environment } from '../../../models/environment.ts'
 
 import { PokerTableViewOFC } from '../poker-table-view-ofc/poker-table-view-ofc'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
@@ -152,7 +153,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       store.PokerTables.exitTable(activeTable, false)
       activeTable.toggleTutorialPlay?.(false)
     }
-    store.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
+    Environment.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
     store.PokerTables.getUserJoinedRooms()
     store.PokerTables.clearNotReadyTables()
     blockerRef.current?.hideButton()
@@ -420,7 +421,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         }
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
         ErrorHandler.addBreadcrumb('PokerTableMain::UNBLOCK')
-        store.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
+        Environment.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
         hideScreenBlocker()
       }
     }, [

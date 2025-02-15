@@ -160,8 +160,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     ApiService.getInstance().logoutHandler(logout)
 
     // External packages required for Connector Services
-    const connectorUtils = { Logger, ErrorHandler, RNFS, Device, getUnixTimeStamp, RequestTrace }
-    ConnectorService.init({ configType: Device.isProd ? ENV.PROD : ENV.QA, config, ...connectorUtils })
+    ConnectorService.init({ config, Logger, ErrorHandler, RNFS, Device, getUnixTimeStamp })
 
     setCanRenderApp(true)
   }

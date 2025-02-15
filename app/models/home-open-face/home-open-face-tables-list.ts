@@ -1,8 +1,8 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { LOBBY_TYPE } from '@constants'
+import { Environment } from '../environment'
 
-import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 
 import { defaultFilterValues, HomeOpenFaceTablesFilterModel } from './home-open-face-tables-filter'
@@ -10,14 +10,13 @@ import { defaultFilterValues, HomeOpenFaceTablesFilterModel } from './home-open-
 export const HomeOpenFaceTablesListModel = types
   .model('HomeOpenFaceTablesListModel')
   .extend(withRootStore)
-  .extend(withEnvironment)
   .props({
-    filterDetails: types.optional(HomeOpenFaceTablesFilterModel, defaultFilterValues),
+    filterDetails: types.optional(HomeOpenFaceTablesFilterModel, defaultFilterValues)
   })
   .volatile(() => ({
     list: [],
     isLoading: true,
-    isFailed: false,
+    isFailed: false
   }))
   .views((self) => ({
     get ofcTableList() {
@@ -39,7 +38,7 @@ export const HomeOpenFaceTablesListModel = types
       }
       self.filterDetails.sortTableList(filteredTableListData)
       return filteredTableListData
-    },
+    }
   }))
   .actions((self) => ({
     setList: (list) => {
@@ -47,14 +46,14 @@ export const HomeOpenFaceTablesListModel = types
     },
     clearList: () => {
       self.list = []
-    },
+    }
   }))
   .actions((self) => ({
-    fetch: flow(function* (pointValue = undefined, fantasyGroupId = undefined, coinType = 1) {
+    fetch: flow(function *(pointValue = undefined, fantasyGroupId = undefined, coinType = 1) {
       self.isLoading = true
       self.isFailed = false
 
-      const response = yield self.env.lobbyConnectorOFC.getTableGroupList(LOBBY_TYPE.OPEN_FACE, 1)
+      const response = yield Environment.lobbyConnectorOFC?.getTableGroupList(LOBBY_TYPE.OPEN_FACE, 1)
 
       if (response && response.success) {
         self.setList(response.list.filter(item =>
@@ -65,5 +64,5 @@ export const HomeOpenFaceTablesListModel = types
         self.isFailed = true
       }
       self.isLoading = false
-    }),
+    })
   }))

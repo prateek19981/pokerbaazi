@@ -1,8 +1,8 @@
 import { flow, ModelActions, types } from 'mobx-state-tree'
 
 import { Api } from '@services'
+import { Environment } from '../../environment.ts'
 
-import { withEnvironment } from '../../extensions/with-environment'
 import { withRootStore } from '../../extensions/with-root-store'
 import { otpErrorMappingRg } from '@constants'
 import { POKER_BREAK_DEFAULT_OPTION } from '@constants'
@@ -66,8 +66,8 @@ const pokerBreakActions = (self): ModelActions => ({
 
     try {
       yield Api.postResponsibleGamingData(payload)
-      self.env.lobbyConnectorOFC?.updateResponsibleGamingData?.()
-      self.env.lobbyConnector?.updateResponsibleGamingData?.()
+      Environment.lobbyConnectorOFC?.updateResponsibleGamingData?.()
+      Environment.lobbyConnector?.updateResponsibleGamingData?.()
       const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
       sfsConnector?.userDataRefresh?.()
       // fetching updated data
@@ -87,7 +87,6 @@ const pokerBreakActions = (self): ModelActions => ({
 export const PokerBreakModel = types
   .model('PokerBreakStore')
   .extend(withRootStore)
-  .extend(withEnvironment)
   .actions(pokerBreakActions)
   .volatile(() => ({
     pokerBreakOptionList: [],

@@ -10,7 +10,6 @@ type EnvironmentType = {
   lobbyConnector: LobbyConnector | null
   lobbyConnectorOFC: LobbyConnector | null
   ngeMainLobbyConnector: SfsConnector | null
-  ngeTourCommLobbyConnector: SfsConnector | null
   sfsConnectors: SFSConnectorInterface
 
   getLobbyConnector: (sessionData: SessionData) => LobbyConnector
@@ -19,15 +18,13 @@ type EnvironmentType = {
   getOFCConnector: (gameType: string, roomId: string, gameId: string, tourneyId: string, lobbyId: string, serverId: string, serverUrl: string) => OFCConnector
   getTourneyConnector: (tourneyId: number, serverId: number, serverUrl: string) => TourneyConnector | null
   getSfsConnector: (address: string, zone?: string, useSSL?: boolean) => SfsConnector
-  getSfsLobbyConnector: () => SfsConnector
-  getTourCommSfsLoobyConnector: (address: string, zone?: string, useSSL?: boolean) => SfsConnector
+  getSfsLobbyConnector: (address: string, zone?: string, useSSL?: boolean) => SfsConnector
 }
 
 export const Environment: EnvironmentType = {
   lobbyConnector: null,
   lobbyConnectorOFC: null,
   ngeMainLobbyConnector: null,
-  ngeTourCommLobbyConnector: null,
   sfsConnectors: { },
 
   getLobbyConnector: (sessionData: SessionData) => {
@@ -69,24 +66,17 @@ export const Environment: EnvironmentType = {
     return null
   },
 
-  getSfsConnector: (address: string, zone = config.SFS_SERVER.zone, useSSL = true) => {
+  getSfsConnector: (address: string, zone?: string, useSSL?: boolean) => {
     if (!Environment.sfsConnectors[address]) {
       Environment.sfsConnectors[address] = new SfsConnector(address, zone, useSSL)
     }
     return Environment.sfsConnectors[address]
   },
 
-  getSfsLobbyConnector: () => {
+  getSfsLobbyConnector: (address: string, zone?: string, useSSL?: boolean) => {
     if (!Environment.ngeMainLobbyConnector) {
-      Environment.ngeMainLobbyConnector = Environment.getSfsConnector(connectorConfig.SFS_SERVER.address, config.SFS_SERVER.zone, config.SFS_SERVER.useSSL)
+      Environment.ngeMainLobbyConnector = Environment.getSfsConnector(address, zone, useSSL)
     }
     return Environment.ngeMainLobbyConnector
-  },
-
-  getTourCommSfsLoobyConnector: () => {
-    if (!Environment.ngeTourCommLobbyConnector) {
-      Environment.ngeTourCommLobbyConnector = Environment.getSfsConnector(connectorConfig.TOURNAMENT_SFS_SERVER.address, connectorConfig.TOURNAMENT_SFS_SERVER.zone, connectorConfig.TOURNAMENT_SFS_SERVER.useSSL)
-    }
-    return Environment.ngeTourCommLobbyConnector
   }
 }

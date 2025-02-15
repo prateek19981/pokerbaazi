@@ -1,6 +1,4 @@
 import { flow, Instance, types } from 'mobx-state-tree'
-import { Api } from '@services'
-import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { delay } from '@utils'
 
@@ -9,20 +7,20 @@ const authProps = {
   userId: types.maybeNull(types.string),
   username: types.maybeNull(types.string),
   isNew: types.maybeNull(types.boolean),
-  balance: types.maybeNull(types.number),
+  balance: types.maybeNull(types.number)
 }
 
 const authSessionActions = (self) => ({
 
-  connect: flow(function* () {
+  connect: flow(function *() {
     try {
       // const gameTokenResponse = yield Api.pokerPuzzleLogin({})
       yield delay(1000)
       const gameTokenResponse = {
         msg: {
-          sessionId: "d8cda9e214635d6b399496abd564c8a9d32c0287",
-          userId: "123456",
-          username: "PokerRushUser",
+          sessionId: 'd8cda9e214635d6b399496abd564c8a9d32c0287',
+          userId: '123456',
+          username: 'PokerRushUser',
           isNew: false,
           balance: 33400
         }
@@ -40,23 +38,22 @@ const authSessionActions = (self) => ({
     }
   }),
 
-  disconnect: flow(function* () {
+  disconnect: flow(function *() {
     yield self.reset()
     return true
   }),
 
   // Reset session validity e.g. when app is minimized
-  reset: flow(function* () {
+  reset: (): void => {
     self.authToken = null
     self.userId = null
-  }),
+  }
 })
 
 export const PokerPuzzleAuthStoreModel = types
   .model('PokerPuzzleAuthStore')
-  .extend(withEnvironment)
   .extend(withRootStore)
   .props(authProps)
   .actions(authSessionActions)
 
-export interface PokerPuzzleAuthStore extends Instance<typeof PokerPuzzleAuthStoreModel> {}
+export type PokerPuzzleAuthStore = Instance<typeof PokerPuzzleAuthStoreModel>

@@ -1,3 +1,4 @@
+import { SfsConnector } from '@baazi-games/connector-services'
 import { Alert } from 'react-native'
 import { flow, Instance, types } from 'mobx-state-tree'
 
@@ -15,8 +16,6 @@ import { LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS } from '@constants'
 import { ApiService, ErrorHandler, Logger, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, shouldRefreshToken } from '@services'
 
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
-
-import { withEnvironment } from '../extensions'
 
 import { HomeCashGamesGroupsListModel, HomeCashGamesTablesListModel } from '../home-cash-games'
 import { HomeTourneyListModel, HomeTourneyDetailsModel } from '../home-tourney'
@@ -196,7 +195,7 @@ const rootStoreVolatileProps = () => ({
   restoredZoomLobby: {},
   forceHideAppModals: false,
   isTableOpening: false,
-  isNgeTourCommLobbyConnected: false
+  ngeTourCommLobbyConnectors: {}
 })
 
 const rootAppStateActions = (self: any) => ({
@@ -211,29 +210,29 @@ const rootAppStateActions = (self: any) => ({
       self.lobbyConnector.on('disconnect', () => self.setLobbyConnected(false))
     }
   },
-  setLobbyConnected: (value: boolean) => {
+  setLobbyConnected: (value: boolean): void => {
     if (self.isLobbyConnected !== value) self.isLobbyConnected = value
   },
   setLobbyConnectionInProgress: (value: boolean) => {
     if (self.isLobbyConnectionInProgress !== value) self.isLobbyConnectionInProgress = value
   },
-  setLobbyOfcConnector: (value: any) => {
+  setLobbyOfcConnector: (value: any): void => {
     if (self.lobbyConnectorOFC !== value) {
       self.lobbyConnectorOFC = value
       self.lobbyConnectorOFC.on('connected', () => self.setLobbyOfcConnected(true))
       self.lobbyConnectorOFC.on('disconnect', () => self.setLobbyOfcConnected(false))
     }
   },
-  setLobbyOfcConnected: (value: boolean) => {
+  setLobbyOfcConnected: (value: boolean): void => {
     if (self.isLobbyOfcConnected !== value) self.isLobbyOfcConnected = value
   },
-  setLobbyOfcConnectionInProgress: (value: boolean) => {
+  setLobbyOfcConnectionInProgress: (value: boolean): void => {
     if (self.isLobbyOfcConnectionInProgress !== value) self.isLobbyOfcConnectionInProgress = value
   },
-  setIsTableOpening: (value: boolean) => {
+  setIsTableOpening: (value: boolean): void => {
     if (self.isTableOpening !== value) self.isTableOpening = value
   },
-  setSfsMainLobbyConnector: (value: any) => {
+  setSfsMainLobbyConnector: (value: SfsConnector): void => {
     if (self.ngeMainLobbyConnector !== value) {
       self.ngeMainLobbyConnector = value
       if (value) {
@@ -311,47 +310,40 @@ const rootAppStateActions = (self: any) => ({
     }
   },
 
-  setSfsTourCommLobbyConnector: (value: any): void => {
-    if (self.ngeTourCommLobbyConnector !== value) {
-      self.ngeTourCommLobbyConnector = value
+  setSfsTourCommLobbyConnector: (address: string, value: SfsConnector): void => {
+    if (self.ngeTourCommLobbyConnectors[address] !== value) {
+      self.ngeTourCommLobbyConnectors = { ...self.ngeTourCommLobbyConnectors, [address]: value }
       if (value) {
-        self.ngeTourCommLobbyConnector?.on('login_success', () => {
-          self.setNgeTourCommLobbyConnected(true)
+        self.ngeTourCommLobbyConnectors[address]?.on('login_success', () => {
           ErrorHandler.addBreadcrumb('RootStore::setSfsTourCommLobbyConnector - login_success')
         })
-        self.ngeTourCommLobbyConnector?.on('login_failure', (data: ObjectType) => {
+        self.ngeTourCommLobbyConnectors[address]?.on('login_failure', (data: ObjectType) => {
           Logger.log(`RootStore::setSfsTourCommLobbyConnector - login_failure, errorCode: ${data.errorCode}`)
           if (data.errorCode === 7) {
             self.setZoomServerFull(true)
           }
         })
-        self.ngeTourCommLobbyConnector?.on('disconnected', async (reason: string) => {
-          self.setNgeTourCommLobbyConnected(false)
+        self.ngeTourCommLobbyConnectors[address]?.on('disconnected', async (reason: string) => {
           Logger.log(`RootStore::setSfsTourCommLobbyConnector - disconnected, reason: ${reason}`)
           if (reason === 'reconnect') {
             const refreshToken = await shouldRefreshToken()
             const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
             if (refreshToken)ApiService.getInstance().setAuthToken(firebaseIdToken)
             if (firebaseIdToken) {
-              self.ngeTourCommLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
+              self.ngeTourCommLobbyConnectors[address]?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
             }
           } else if (reason === SFS_IDLE_DISCONNECTION) {
-            self.ngeTourCommLobbyConnector.removeAllListeners()
-            self.ngeTourCommLobbyConnector.removeAllSfsListeners()
-            self.setSfsTourCommLobbyConnector(null)
+            self.ngeTourCommLobbyConnectors[address].removeAllListeners()
+            self.ngeTourCommLobbyConnectors[address].removeAllSfsListeners()
+            self.setSfsTourCommLobbyConnector(address, null)
           }
         })
-        self.ngeTourCommLobbyConnector?.on('ngeLobbyConnector', self.handleAutoOpenTables)
       }
     }
   },
 
   setNgeMainLobbyConnected: (value: boolean): void => {
     if (self.isNgeMainLobbyConnected !== value) self.isNgeMainLobbyConnected = value
-  },
-
-  setNgeTourCommLobbyConnected: (value: boolean): void => {
-    if (self.isNgeTourCommLobbyConnected !== value) self.isNgeTourCommLobbyConnected = value
   },
 
   incrementNgeLobbyCount: () => {
@@ -398,36 +390,6 @@ const rootAppStateActions = (self: any) => ({
             delete self.isNgeLobbyConnected[address]
           }
         })
-      }
-    }
-  },
-  handleAutoOpenTables: (type, event, data) => {
-    Logger.log(`Frontend - Event - ${type} - ${event} - ${JSON.stringify(data)}`)
-    if (event === 'go-to-table') {
-      try {
-        const { table } = data
-        const alreadyOpenTable = table.lobbyId === LOBBY_ID.ZOOM_GAME
-          ? self.PokerTables.openTables?.find(_table => _table.uniquePlayerId === table.uniquePlayerId)
-          : self.PokerTables.openTables?.find(_table => _table.roomId === table.roomId)
-        Logger.log(`prevTable - ${JSON.stringify(alreadyOpenTable)}`)
-        if (alreadyOpenTable && [LOBBY_ID.TOURNAMENT, LOBBY_ID.FREEROLL].includes(table.lobbyId)) {
-          RootNavigation.navigate('PokerTableMain', {
-            openTableIds: [table],
-            disableAnimation: true
-          })
-        } else {
-          if (self.PokerTables.openTables?.length < MAX_OPEN_TABLES) {
-            // open game table right away
-            GameLobbyUtils.navigateToTableNavigator([table])
-          } else if ([LOBBY_ID.TOURNAMENT, LOBBY_ID.FREEROLL].includes(table.lobbyId)) {
-            Alert.alert(
-              translate('tableTourneyMessages.tournamentStarting'),
-              translate('tableTourneyMessages.couldNotStartTourney')
-            )
-          }
-        }
-      } catch (e) {
-        Logger.error(`Error when navigating to zoom table : ${JSON.stringify(e)}`, e)
       }
     }
   },
@@ -542,7 +504,6 @@ const rootNavStateViews = (self: any) => ({
 
 export const RootStoreModel = types
   .model('RootStore')
-  .extend(withEnvironment)
   .props(rootStoreProps)
   .volatile(rootStoreVolatileProps)
   .actions(rootAppStateActions)

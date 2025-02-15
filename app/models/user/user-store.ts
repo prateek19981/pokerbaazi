@@ -2,6 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
 import { StoreRef } from '@models'
 import { Api, ERROR_CODES, ErrorHandler, launchHyperKyc, GoogleSignin, Logger } from '@services'
+import { Environment } from '../environment'
 import { defaultFilterValues, userInitialData } from './user-data'
 import { showChangeShuffledAvatarToast } from '../../components/change-avatar-toast'
 import {
@@ -33,7 +34,7 @@ import {
 } from '@utils'
 
 import { BUY_IN_OPTIONS, SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
-import { withEnvironment, withRootStore } from '../extensions'
+import { withRootStore } from '../extensions'
 import { userProps } from './user-props'
 import { translate } from '@translate'
 
@@ -298,7 +299,7 @@ const userActions = (self) => ({
 
       const usernameUpdated = !!payload.username
 
-      yield self.env.lobbyConnector.setTableSettings(
+      yield Environment.lobbyConnector?.setTableSettings(
         settings[SETTINGS_OPTIONS.muckHand].isSelected,
         settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
         avatarId,
@@ -307,7 +308,7 @@ const userActions = (self) => ({
         avatarExternalImage
       ) // Need to send avatar as well as table setting request to set avatar at backend
 
-      yield self.env.lobbyConnectorOFC.setTableSettings(
+      yield Environment.lobbyConnectorOFC?.setTableSettings(
         settings[SETTINGS_OPTIONS.muckHand].isSelected,
         settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
         avatarId,
@@ -379,7 +380,7 @@ const userActions = (self) => ({
           autoTopUpValue: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpValue
         }
 
-        self.env.lobbyConnector.setTableSettings(
+        Environment.lobbyConnector?.setTableSettings(
           settings[SETTINGS_OPTIONS.muckHand].isSelected,
           settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
           avatarId,
@@ -387,7 +388,7 @@ const userActions = (self) => ({
           activeAvatar,
           avatarExternalImage
         ) // Need to send avatar as well as table setting request to set avatar at backend
-        self.env.lobbyConnectorOFC.setTableSettings(
+        Environment.lobbyConnectorOFC?.setTableSettings(
           settings[SETTINGS_OPTIONS.muckHand].isSelected,
           settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
           avatarId,
@@ -396,8 +397,8 @@ const userActions = (self) => ({
           avatarExternalImage
         )
 
-        self.env.lobbyConnector.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
-        self.env.lobbyConnectorOFC.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
+        Environment.lobbyConnector?.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
+        Environment.lobbyConnectorOFC?.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
 
         const ngeMainLobbyConnector = yield self.rootStore.AuthStore.joinMainLobby()
         ngeMainLobbyConnector?.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
@@ -1240,7 +1241,6 @@ const userViews = (self) => ({
 
 export const UserModel = types
   .model('UserDetailsStore')
-  .extend(withEnvironment)
   .extend(withRootStore)
   .actions(userActions)
   .actions(fbProfileActions)

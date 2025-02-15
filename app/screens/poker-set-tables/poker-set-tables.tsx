@@ -7,6 +7,7 @@ import { RootNavigation, trackEventCleverTap, TRACK_EVENTS, GameLobbyUtils } fro
 import { translate } from '@translate'
 import { GameVariants, GAME_LIST_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority, SnackbarDuration } from '@constants'
 import { Logger } from '@services'
+import { Environment } from '../../models/environment.ts'
 
 const ERROR_TOASTER_OPTIONS: SnackbarOptions = {
   priority: ToasterPriority.HIGH,
@@ -63,8 +64,6 @@ export const PokerSetTables = observer(() => {
       GameLobbyUtils.navigateToTableNavigator(data)
     } else if (event === 'private-table-created') {
       store.HomePrivateGamesV2Store.addPrivateTable(data)
-    } else if (event === 'show-tourney-listing') {
-      store.HomeTourneysListStore.setTourneys(data.list)
     } else if (event === 'go-to-table') {
       try {
         const { table } = data
@@ -164,13 +163,18 @@ export const PokerSetTables = observer(() => {
   }).current
 
   useEffect(() => {
-    if (store.isNgeTourCommLobbyConnected) {
-      store.ngeTourCommLobbyConnector?.on('ngeLobbyConnector', handleAutoOpenTables)
-    }
+    Object.keys(store.ngeTourCommLobbyConnectors).forEach(address => {
+      if (store.ngeTourCommLobbyConnectors[address]?.listeners('ngeLobbyConnector').length === 0) {
+        store.ngeTourCommLobbyConnectors[address].on('ngeLobbyConnector', handleAutoOpenTables)
+      }
+    })
+
     return (): void => {
-      store.ngeTourCommLobbyConnector?.removeListener('ngeLobbyConnector', handleAutoOpenTables)
+      Object.keys(store.ngeTourCommLobbyConnectors).forEach(address => {
+        store.ngeTourCommLobbyConnectors[address]?.removeListener('ngeLobbyConnector', handleAutoOpenTables)
+      })
     }
-  }, [store.isNgeTourCommLobbyConnected])
+  }, [store.ngeTourCommLobbyConnectors])
 
   useEffect(() => {
     if (Object.keys(store.ngeLobbyConnector).length > 0) {
@@ -188,15 +192,15 @@ export const PokerSetTables = observer(() => {
 
   useEffect(() => {
     if (store.isNgeMainLobbyConnected) {
-      store.ngeMainLobbyConnector?.on('ngeLobbyConnector', handleAutoOpenTables)
+      Environment.ngeMainLobbyConnector?.on('ngeLobbyConnector', handleAutoOpenTables)
     }
     return () => {
-      store.ngeMainLobbyConnector?.removeListener('ngeLobbyConnector', handleAutoOpenTables)
+      Environment.ngeMainLobbyConnector?.removeListener('ngeLobbyConnector', handleAutoOpenTables)
     }
   }, [store.isNgeMainLobbyConnected])
 
   useEffect(() => {
-    if (store.isLobbyConnected) {
+    if (store.lobbyConnector && store.isLobbyConnected) {
       // Upon receiving this event, we should display a prompt asking
       // user whether he wants to join tournament, which is starting.
       store.lobbyConnector.on('connector', handleAutoOpenTables)
@@ -208,7 +212,7 @@ export const PokerSetTables = observer(() => {
   }, [store.isLobbyConnected])
 
   useEffect(() => {
-    if (store.isLobbyOfcConnected) {
+    if (store.lobbyConnectorOFC && store.isLobbyOfcConnected) {
       store.lobbyConnectorOFC.on('connector', handleAutoOpenTables)
       store.lobbyConnectorOFC.isConnected && store.PokerTables.fetchAutoOpenOFCTables()
     } else {

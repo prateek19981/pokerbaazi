@@ -2,7 +2,6 @@ import { detach, types } from 'mobx-state-tree'
 
 import { Logger } from '@services'
 
-import { withEnvironment } from '../extensions/with-environment'
 import { TTourneyDetailsType } from '../home-tourney/tourney-details'
 import { TourneyDetailsV2Model, TTourneyDetailsV2Type } from './tourney-details'
 
@@ -13,7 +12,6 @@ export interface ICreateTourneyNGE {
 
 export const HomeTourneyDetailsV2Model = types
   .model('MainTourneyDetailsV2')
-  .extend(withEnvironment)
   .volatile(() => ({
     showSatelliteNudge: true
   }))

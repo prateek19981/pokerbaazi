@@ -2,8 +2,8 @@ import { flow, ModelActions, types } from 'mobx-state-tree'
 
 import { otpErrorMappingRg } from '@constants'
 import { Api } from '@services'
+import { Environment } from '../../environment'
 
-import { withEnvironment } from '../../extensions/with-environment'
 import { withRootStore } from '../../extensions/with-root-store'
 const callbackAction = (self): ModelActions => ({
   updateOFCLimitData: (pokerStoreData): void => {
@@ -42,7 +42,7 @@ const callbackAction = (self): ModelActions => ({
     self.isLoading = true
     try {
       yield Api.postResponsibleGamingData(payload)
-      self.env.lobbyConnectorOFC?.updateResponsibleGamingData?.()
+      Environment.lobbyConnectorOFC?.updateResponsibleGamingData?.()
       self.isLoading = false
       yield self.rootStore.ResponsibleGamingStore.TableLimitStore.getOfcGameLimitData()
       return { error: false }
@@ -60,7 +60,6 @@ const callbackAction = (self): ModelActions => ({
 export const OFCLimitModel = types
   .model('OFCLimitStore')
   .extend(withRootStore)
-  .extend(withEnvironment)
   .volatile(() => ({
     ofcLimitOptionList: [],
     defaultOption: { value: '', label: '' },
