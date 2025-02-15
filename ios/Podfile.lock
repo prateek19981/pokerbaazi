@@ -1067,7 +1067,7 @@ PODS:
   - nanopb/encode (2.30909.1)
   - NWWebSocket (0.5.4)
   - OpenSSL-Universal (3.3.2000)
-  - Plotline (4.0.7)
+  - Plotline (4.0.8)
   - plotline-engage (4.5.5):
     - Plotline
     - React-Core
@@ -2886,7 +2886,7 @@ SPEC CHECKSUMS:
   nanopb: d4d75c12cd1316f4a64e3c6963f879ecd4b5e0d5
   NWWebSocket: 040d22f23438cc09aaeabf537beff67699c3c76d
   OpenSSL-Universal: b60a3702c9fea8b3145549d421fdb018e53ab7b4
-  Plotline: 23ed0387c932bea2b52fd535f1915a842b3273cd
+  Plotline: f6d915eaa8c8cbe642a7d13ccdf34b9ffcb07b6d
   plotline-engage: bd44f30f4d620b01444bca0c7a9b1216056193a0
   PromisesObjC: f5707f49cb48b9636751c5b2e7d227e43fba9f47
   PromisesSwift: 9d77319bbe72ebf6d872900551f7eeba9bce2851
@@ -3002,8 +3002,8 @@ SPEC CHECKSUMS:
   SSZipArchive: c69881e8ac5521f0e622291387add5f60f30f3c4
   TrueSDK: 6845b0387144212913ec8fd851f4a57998c1ea21
   TweetNacl: 3abf4d1d2082b0114e7a67410e300892448951e6
-  Yoga: 57d2ffe418d024d56f8b0047f335c677e4c4d9ac
+  Yoga: 6aaa3c45f0fda0c6929f855121622669dabe1aaf
 
 PODFILE CHECKSUM: 24598ddd24c409fe5cd0c4dfe1e59dfbb5e42991
 
-COCOAPODS: 1.16.2
+COCOAPODS: 1.15.2

@@ -1,12 +1,11 @@
-import { Device } from '@utils'
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Z_INDEX_BLOCKS } from '../../../../poker-table-view.config'
 import { colors } from '@theme'
 import { PLAYER_WIDTH } from '../../block-player.styles'
 
-const AVATAR_CONTAINER_SIZE = PLAYER_WIDTH
-const AVATAR_RING_WIDTH = PLAYER_WIDTH
-const AVATAR_RING_HEIGHT = PLAYER_WIDTH * 204 / 180
+export const AVATAR_CONTAINER_SIZE = PLAYER_WIDTH
+export const AVATAR_RING_WIDTH = PLAYER_WIDTH
+export const AVATAR_RING_HEIGHT = PLAYER_WIDTH * 204 / 180
 const AVATAR_SIZE = PLAYER_WIDTH * 0.9
 
 export const styles = StyleSheet.create({
@@ -25,7 +24,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: AVATAR_RING_WIDTH,
     height: AVATAR_RING_HEIGHT,
-    bottom: 0,
+    bottom: 0
   },
 
   AvatarRoundContainer: {
@@ -37,6 +36,7 @@ export const styles = StyleSheet.create({
 
   Avatar: {
     width: AVATAR_SIZE,
-    height: AVATAR_SIZE,
-  },
+    height: AVATAR_SIZE
+  }
+
 })

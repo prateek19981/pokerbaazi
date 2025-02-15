@@ -80,14 +80,18 @@ export const UserInfo = memo((props: UserInfoProps) => {
     isTourney,
     skillScoreRankDiff = 0,
     skillScoreScoreDiff = 0,
-    skillScoreRank = 0
+    skillScoreRank = 0,
+    userId
   } = playerInfoModalData || {}
 
   const runMeterImage = getRunMeterImage(runMeterValue)
   const store = useStores()
-
+  const table = store.PokerTables.activeTable
+  const gameState = table?.c?.gameState
+  const { enabled, avatarTooltipTitle = 'NPC CONTENDER'} = store.AppStaticConfigStore.npcGlorifyConfig ?? {}
+  const showNPCRing = enabled && gameState?.isTourney && !!store?.AppStateStore?.npcTopRankers?.[userId]
   const tooltipRef = useRef<TooltipRef>(null)
-  const badgeTitle = store.PokerShuffledStore.getBadgeTitle(avatarId)
+  const badgeTitle = showNPCRing ? avatarTooltipTitle : store.PokerShuffledStore.getBadgeTitle(avatarId)
 
   const displayUsername = username.substring(0, 15)
   const lbRankImage = images[getAvatarRing(lbRank)]
@@ -109,6 +113,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
         avatarExternalImage={avatarExternalImage}
         style={styles.PlayerIconStyle}
       />
+      {showNPCRing ? <CustomImage source = {getImage('npc_ring')} style={styles.CrownRing} resizeMode='contain' /> : null}
       <ContextMenu
         style={styles.AvatarRingContainer}
         actions={ContextMenuActionsLB}

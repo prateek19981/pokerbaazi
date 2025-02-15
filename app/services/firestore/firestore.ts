@@ -86,6 +86,19 @@ export type FirestoreGlobalAppConfigType = {
   configVersion?: number
 }
 
+export interface FirestoreNPCTopRankers {
+  [key: string]: {
+    npc_points: number
+    npc_rank: number
+    user_state: string
+    username: string
+  }
+}
+
+export interface FirestoreNPCSeatedUsers {
+  [key: string]: boolean
+}
+
 type FireStoreCacheType = {
   globalData: {
     data?: FirestoreGlobalGameType
@@ -236,5 +249,58 @@ export const Firestore = {
       Logger.error(`Firestore::getOutageData - error: ${error}`, error)
     }
     return null
+  },
+
+  getNPCRankHolder: (onResult: (value: FirestoreNPCTopRankers) => void): (() => void) | null => {
+    try {
+      const onResultHandler = (documentSnapshot: FirebaseFirestoreTypes.DocumentSnapshot): void => {
+        const npcData = documentSnapshot?.exists && documentSnapshot?.data()
+        if (npcData) {
+          ErrorHandler.addBreadcrumb(`Firestore::getNPCRankHolder - ${JSON.stringify(npcData)}`)
+          onResult(npcData?.top_rankers as FirestoreNPCTopRankers)
+        } else {
+          ErrorHandler.addBreadcrumb('Firestore::getNPCRankHolder - npc rank list not available')
+        }
+      }
+      const onError = (error: Error): void => ErrorHandler.addBreadcrumb(`Firestore::getNPCRankHolder - error: ${error}`)
+      return firestore().collection('global_data').doc(String('npc_lb_rank_holders')).onSnapshot(onResultHandler, onError)
+
+    } catch (error) {
+      ErrorHandler.addBreadcrumb(`Firestore::getNPCRankHolder - error: ${error}`)
+    }
+    return null
+  },
+
+  getNPCSeatedUsers: (onResult: (value: FirestoreNPCSeatedUsers) => void): (() => void) | null => {
+    try {
+      const onResultHandler = (documentSnapshot: FirebaseFirestoreTypes.DocumentSnapshot): void => {
+        const npcData = documentSnapshot?.exists && documentSnapshot?.data()
+        if (npcData) {
+          ErrorHandler.addBreadcrumb(`Firestore::getNPCSeatedUsers - ${JSON.stringify(npcData)}`)
+          onResult(npcData as FirestoreNPCSeatedUsers)
+        } else {
+          ErrorHandler.addBreadcrumb('Firestore::getNPCSeatedUsers - npc seated users not available')
+        }
+      }
+      const onError = (error: Error): void => ErrorHandler.addBreadcrumb(`Firestore::getNPCSeatedUsers - error: ${error}`)
+      return firestore().collection('global_data').doc(String('npc_seated_users')).onSnapshot(onResultHandler, onError)
+
+    } catch (error) {
+      ErrorHandler.addBreadcrumb(`Firestore::getNPCSeatedUsers - error: ${error}`)
+    }
+    return null
+  },
+
+  updateNPCSeatedUser: async (data: {[key: string]: string}): Promise<void> => {
+    try {
+      const doc = firestore().collection('global_data').doc(String('npc_seated_users'))
+      if (doc) {
+        await doc.set(data, { merge: true })
+      } else {
+        ErrorHandler.addBreadcrumb('Firestore::updateNPCSeatedUser - seated users not available')
+      }
+    } catch (error) {
+      ErrorHandler.addBreadcrumb(`Firestore::updateNPCSeatedUser - error: ${error}`)
+    }
   }
 }

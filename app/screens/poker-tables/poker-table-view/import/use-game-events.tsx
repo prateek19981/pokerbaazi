@@ -1868,6 +1868,26 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-trophy-info-show') {
         sharedComponents?.userInfo?.current?.moveOut()
         modals.trophyInfo.current?.show(params.trophy)
+      } else if (event === 'table-update-npc-user') {
+        const { enabled } = store.AppStaticConfigStore.npcGlorifyConfig
+        if (enabled && table?.isTourney) {
+          table?.c?.gameState?.userSeats?.forEach?.(({ userId, seatId }: { userId: string; seatId: number }) => {
+            const isNPCPlayer = store.AppStateStore.npcTopRankers?.[userId]
+            const player = blocks.player?.current?.getByIndex(seatId)
+            if (isNPCPlayer && !player.isCrownVisible()) {
+              play('npcGlorification', true)
+              player?.showCrown(true)
+            } else if (!isNPCPlayer && player.isCrownVisible()) {
+              player?.hideCrown()
+            }
+
+            // check if NPC user info updated in user_seated doc
+            const key = `T${table.tourneyId}_U${userId}`
+            if (isNPCPlayer) {
+              store.AppStateStore.updateNPCUserSeated(key)
+            }
+          })
+        }
       }
     } catch (e) {
       onCatch(e)

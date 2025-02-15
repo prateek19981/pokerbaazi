@@ -95,6 +95,7 @@ import { fraudConfig } from './static-fraud-config'
 import { trophyCabinetConfig } from './trophy-cabinet-config'
 import { npcConfig } from './npc-config.ts'
 import { aicConfig } from './aic-config.ts'
+import { npcGlorifyConfig } from './npc-glorify-config.ts'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -188,7 +189,8 @@ export const AppStaticConfigData = {
   fraudConfig,
   trophyCabinetConfig,
   npcConfig,
-  aicConfig
+  aicConfig,
+  npcGlorifyConfig
 }
 
 export enum AppTheme {
@@ -424,7 +426,8 @@ export const AppStaticConfigModel = types
     fraudConfig: types.frozen(AppStaticConfigData.fraudConfig),
     trophyCabinetConfig: types.frozen(AppStaticConfigData.trophyCabinetConfig),
     npcConfig: types.frozen(AppStaticConfigData.npcConfig),
-    aicConfig: types.frozen(AppStaticConfigData.aicConfig)
+    aicConfig: types.frozen(AppStaticConfigData.aicConfig),
+    npcGlorifyConfig: types.frozen(AppStaticConfigData.npcGlorifyConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

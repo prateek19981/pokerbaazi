@@ -5,6 +5,8 @@ import {
   ErrorHandler,
   Firestore,
   FirestoreGlobalAppConfigType,
+  FirestoreNPCSeatedUsers,
+  FirestoreNPCTopRankers,
   FirestoreUserDataType,
   FirestoreUserDataTypeKeys,
   Logger
@@ -14,6 +16,7 @@ import { DATE_FORMAT, formatDate, timeLeft, TRACK_EVENTS, trackEventCleverTap } 
 import moment from 'moment'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { RootViewsType, withRootStore } from '../extensions'
+import { PokerTableType } from '../poker-tables'
 
 const APP_SESSION_DURATION = 1800000
 
@@ -160,7 +163,10 @@ type AppStateActionsType = ModelActions & {
   // Actions
   setUserFireStoreData: (data: FirestoreUserDataType) => void
   setGlobalAppConfigFireStoreData: (data: FirestoreGlobalAppConfigType) => void
+  fetchNPCRankHolders: () => (() => void) | null
   fetchUserFireStoreData: () => (() => void) | null
+  fetchNPCSeatedUsers: () => (() => void) | null
+  updateSeatedNPCUser: (tournamentId: number, userId: string) => void
   fetchGlobalAppConfigFireStoreData: () => (() => void) | null
   updateUserFireStoreData: (data: FirestoreUserDataType) => Promise<void>
   deleteUserFireStoreData: (data: FirestoreUserDataTypeKeys[]) => Promise<void>
@@ -229,6 +235,8 @@ type AppStateActionsType = ModelActions & {
   setGoatWinnerModalSeenDate: (value: string) => void
   setWPTWinnerModalSeenCount: (value: number) => void
   setWPTWinnerModalSeenDate: (value: string) => void
+  setNPCTopRankers: (value: FirestoreNPCTopRankers) => void
+  setNPCSeatedUsers: (value: FirestoreNPCSeatedUsers) => void
   clearLeaderboardWinnings: () => void
   setLinkingHandled: (value: boolean) => void
   setSendKasperskyEvents: (value: boolean) => void
@@ -251,6 +259,63 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     if (self.configVersion !== data.configVersion) {
       self.configVersion = data.configVersion || 0
       self.rootStore.AppStaticConfigStore.fetchAppStaticConfig(true)
+    }
+  },
+
+  fetchNPCRankHolders: (): (() => void) | null => Firestore.getNPCRankHolder((data: FirestoreNPCTopRankers) => {
+    const { enabled } = self.rootStore.AppStaticConfigStore.npcGlorifyConfig
+    if (!data || !enabled) {
+      return
+    }
+    self.setNPCTopRankers(data)
+    self.rootStore.PokerTables?.openTables?.forEach?.(table => {
+      table.c?.fireAnimationEvent('table-update-npc-user', { animate: true})
+    })
+  }),
+
+  fetchNPCSeatedUsers: (): (() => void) | null => Firestore.getNPCSeatedUsers((data: FirestoreNPCSeatedUsers) => {
+
+    const { enabled, toastDescription, toastDuration = 5 } = self.rootStore.AppStaticConfigStore.npcGlorifyConfig
+    if (!data || !enabled) {
+      return
+    }
+    self.rootStore.PokerTables.openTables?.forEach?.((table: PokerTableType) => {
+      Object.keys(self.npcTopRankers).forEach((topRankerUserId) => {
+        if (table?.tourneyId) {
+          const key = `T${table.tourneyId}_U${topRankerUserId}`
+
+          // check for new entry in seated npc users
+          if (data[key] && !self.npcSeatedUsers[key]) {
+            const npcUser = self.npcTopRankers[topRankerUserId]
+
+            // show toast
+            self.rootStore.ToasterStore?.showTourneyNotification({
+              title: `${npcUser.username} from ${npcUser.user_state}`,
+              description: toastDescription,
+              notification_trigger_time: '20',
+              messageId: Number(topRankerUserId),
+              isNPCNotification: true,
+              npcNotificationParams: {
+                table,
+                npcUserId: topRankerUserId,
+                toastDuration: toastDuration * 1000
+              }
+            })
+
+            table.c?.fireAnimationEvent('table-update-npc-user', { animate: true })
+          }
+        }
+      })
+    })
+    self.setNPCSeatedUsers(data)
+  }),
+
+  updateNPCUserSeated: (key: string): void => {
+    const { enabled } = self.rootStore.AppStaticConfigStore.npcGlorifyConfig
+    if (enabled && !self.npcSeatedUsers?.[key]) {
+      const data = {}
+      data[key] = true
+      Firestore.updateNPCSeatedUser(data)
     }
   },
 
@@ -682,6 +747,13 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   setSendKasperskyEvents: (value: boolean): void => {
     self.sendKasperskyEvents = value
   },
+  setNPCTopRankers: (value: FirestoreNPCTopRankers): void => {
+    self.npcTopRankers = value
+  },
+
+  setNPCSeatedUsers: (value: FirestoreNPCSeatedUsers): void => {
+    self.npcSeatedUsers = value
+  },
 
   resetHandleLinking(): void {
     self.setLinkingHandled(false)
@@ -1044,5 +1116,7 @@ export const AppStateModel = types
     completedTxnNudgeModalData: [],
     linkingHandled: false,
     sendKasperskyEvents: true,
-    trophiesTutorialCount: 0
+    trophiesTutorialCount: 0,
+    npcTopRankers: null,
+    npcSeatedUsers: null
   }))

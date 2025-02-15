@@ -235,6 +235,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         appTrackingTransparency()
         subscriptions.current.push(store.AppStateStore.fetchUserFireStoreData())
         subscriptions.current.push(store.AppStateStore.fetchGlobalAppConfigFireStoreData())
+        subscriptions.current.push(store.AppStateStore.fetchNPCRankHolders())
+        subscriptions.current.push(store.AppStateStore.fetchNPCSeatedUsers())
         RequestTrace.startCustomTrace(TRACE_TYPE.HOME_PAGE_LOAD_TIME)
         setIsInitialConfigLoading(false)
         store.AppBannersStore.fetchAppBanners()
@@ -246,7 +248,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         RequestTrace.stopCustomTrace(TRACE_TYPE.HOME_PAGE_LOAD_TIME)
 
         // subscribe common:test Centrifuge
-        PubSubService.subscribeEvent('common:pb_app_notifications', ({data}) => store.ToasterStore.showTourneyNotification(data))
+        // PubSubService.subscribeEvent('common:pb_app_notifications', ({data}) => store.ToasterStore.showTourneyNotification(data))
       } catch (error) {
         Logger.error(`LobbyHome::Mount - error: ${error}`, error)
       }
@@ -254,7 +256,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     return (): void => {
       subscriptions.current?.forEach(unsubscribe => unsubscribe?.())
       logoutPlotline()
-      PubSubService.unsubscribeEvent('common', 'pb_app_notifications')
+      // PubSubService.unsubscribeEvent('common', 'pb_app_notifications')
       PubSubService.disconnect()
     }
   }, [])

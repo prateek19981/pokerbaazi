@@ -33,6 +33,13 @@ export const styles = StyleSheet.create({
     top: 4
   } as ImageStyle,
 
+  NpcBadgeStyle: {
+    height: 28,
+    width: 60,
+    marginLeft: 14,
+    top: 10
+  } as ImageStyle,
+
   TitleTextStyle: {
     color: colors.palette.yellow47F,
     fontSize: 10,

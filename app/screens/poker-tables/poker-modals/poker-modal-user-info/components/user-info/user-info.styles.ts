@@ -162,5 +162,12 @@ export const styles = StyleSheet.create({
 
   UserStateContainer: {
     flexDirection: 'row'
-  } as ViewStyle
+  } as ViewStyle,
+
+  CrownRing: {
+    position: 'absolute',
+    width: 70,
+    height: 70,
+    zIndex: 3
+  } as ImageStyle
 })

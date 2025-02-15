@@ -7,7 +7,6 @@ const theme = {
       1: {
         backgroundImageUrl: getImage('micro_interaction_background-image'),
         headerImageUrl: getImage('micro_interaction_header-image'),
-
         headerImageStyle: {},
         containerStyle: {},
         genderImageStyle: {

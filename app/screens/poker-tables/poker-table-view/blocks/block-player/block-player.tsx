@@ -43,6 +43,9 @@ export interface BlockPlayerRef {
   getBountyChip(): BountyChipsRef | null
   updateBorder: (color?: string | null) => void
   handStrength: (types: string[]) => void
+  showCrown: (animate: boolean) => void
+  hideCrown: () => void
+  isCrownVisible: () => boolean
 }
 
 export interface BlockPlayersProps {
@@ -131,6 +134,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         bountyChipRef.current?.hide()
         playerSeatRef.current?.setLbRank(0)
         statusRef.current?.setLbRank(0)
+        playerSeatRef.current?.hideCrown()
       }
     },
 
@@ -149,6 +153,14 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     getSeat: () => seatRef.current,
 
     getStatus: () => statusRef.current,
+
+    showCrown: (animate: boolean): void => {
+      playerSeatRef.current?.showCrown(animate)
+    },
+    hideCrown: (): void => {
+      playerSeatRef.current?.hideCrown()
+    },
+    isCrownVisible: (): boolean => playerSeatRef.current?.isCrownVisible() ?? false,
 
     getBountyChip: () => bountyChipRef.current
 

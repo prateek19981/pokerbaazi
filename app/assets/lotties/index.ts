@@ -216,7 +216,7 @@ export const Lotties = {
   GoatBottomSheet: { uri: 'goat_winners_bottom_sheet.lottie' },
 
   /** WPT */
-  WPTBottomSheet: {uri: 'wpt_bottom_sheet.lottie'},
+  WPTBottomSheet: { uri: 'wpt_bottom_sheet.lottie' },
 
   BirthdayConfetti: require('./json/birthday-confetti.json'),
 
@@ -233,7 +233,11 @@ export const Lotties = {
 
   NPSDuring: {uri: 'nps_during.lottie'},
 
-  InviteLetter: require('./json/invite.json')
+  InviteLetter: require('./json/invite.json'),
+
+  /** NPC Glorification */
+  CrownShowNPC: { uri: 'npc_glorify_crown.lottie' },
+  CrownHideNPC: { uri: 'npc_hide_crown.lottie'}
 }
 
 export const getEmojiSource = (lottieId: number, required = false) => Lotties[`Emoji${lottieId}`] || (required ? Lotties.Emoji20 : null)

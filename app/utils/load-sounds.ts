@@ -45,7 +45,8 @@ export const sounds = {
   bombPot: { file: 'bomb_pot.mp3', title: 'Bomb Pot', icon: '', count: 1 },
   dropOnWood: { file: 'trophy_dropped_on_wooden_cabinet.mp3', title: 'Trophy Dropped On Wooden Cabinet', icon: '', count: 1 },
   dropOnMetal: { file: 'drop_on_metal.mp3', title: 'Drop On Metal', icon: '', count: 1 },
-  trophyPick: { file: 'trophy_picked.mp3', title: 'Trophy Picked', icon: '', count: 1 }
+  trophyPick: { file: 'trophy_picked.mp3', title: 'Trophy Picked', icon: '', count: 1 },
+  npcGlorification: { file: 'npc_glorify.mp3', title: 'NPC Glorification', icon: '', count: 1 }
 }
 
 export type SoundType = keyof typeof sounds
@@ -136,7 +137,7 @@ class Sound {
     this.adapters[0].setCurrentTime(time)
   }
 
-  async stop(adapter?: RNSound) {
+  stop(adapter?: RNSound) {
     try {
       if (adapter) {
         return new Promise((resolve: FunctionType) => adapter.stop(resolve))
@@ -200,7 +201,7 @@ export const initSounds = async () => {
   await Promise.all(keys.map((id: SoundType) => loadSound(id, sounds[id].file, sounds[id].title, sounds[id].icon, sounds[id].count)))
 }
 
-export const playSound = async (id: SoundType, force = false): Promise<Sound | void> => {
+export const playSound = (id: SoundType, force = false): Sound | void => {
   try {
     if (assets[id]) {
       const sound = assets[id] as Sound
@@ -226,7 +227,7 @@ export const playSoundNew = (id: SoundType, force = false) => {
 
 export const getAudioManager = (id: SoundType): Sound => assets[id] as Sound
 
-export const releaseSounds = async () => {
+export const releaseSounds = (): void => {
   Object.keys(assets).forEach(id => {
     const sound = assets[id] as Sound
     if (sound) {

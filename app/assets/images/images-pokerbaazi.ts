@@ -696,6 +696,9 @@ export const AllImages = [
   'image_npc_trophy',
   'image_npc_congrats_glare',
   'image_npc_congrats_glow',
+  'npc_ring',
+  'npc_badge',
+  'npc_trophy',
 
   //AIC
   'image_aic_invitation_bg',
@@ -1057,6 +1060,9 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
 
     // avatars
     case 'avatar_ring': return getSource(require('./avatars/avatar-ring.webp'))
+    case 'npc_ring' : return getSource(require('./npc/npc-ring.webp'))
+    case 'npc_badge' : return getSource(require('./npc/npc-header.webp'))
+    case 'npc_trophy': return getSource(require('./npc/npc-trophy.webp'))
     case 'resp_gaming_logo': return getSource(require('./responsible-gaming/logo.webp'))
     case 'deposit_limit_logo': return getSource(require('./responsible-gaming/deposit-limit.webp'))
     case 'cash_limit_logo': return getSource(require('./responsible-gaming/cash-limit.webp'))

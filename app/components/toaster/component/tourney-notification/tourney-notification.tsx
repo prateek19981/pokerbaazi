@@ -2,11 +2,14 @@ import { ModalAnimation, ModalType, SwipeModal, SwipeModalRef } from '@baazi-gam
 import { CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomView, Icon } from '@components'
 import { colors } from '@theme'
 import { useRef, useCallback, useEffect, useMemo } from 'react'
-import { deeplinkNavigate } from '@utils'
+import { deeplinkNavigate, GameLobbyUtils } from '@utils'
 import { styles } from './tourney-notification.style'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { getTheme } from './tourney-notification.config'
+import { getImage } from '@assets'
+import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
+import { OpenTableType } from 'app/types/table'
 
 const tableScreens = ['PokerTableMain']
 
@@ -14,7 +17,11 @@ export interface TourneyNotificationType {
   title: string
   description: string
   notification_trigger_time: string
-  titleImageUrl: string
+  headerImageUrl: string
+  titleImageUrl?: string
+  backgroundUrl: string
+  genderImageUrl: string
+  isNPCNotification?: boolean
   messageId: number
   themeId: number
   redirectionParams: {
@@ -27,6 +34,11 @@ export interface TourneyNotificationType {
       showGeneric: string
       backgroundColor: string
     }
+  }
+  npcNotificationParams: {
+    table: PokerTableView
+    npcUserId: number
+    toastDuration: number
   }
   isVisible: boolean
 }
@@ -42,6 +54,8 @@ export const TourneyNotification = observer(() => {
   const isOnTable = tableScreens.includes(currentRoute)
   const { themeStyles, duration } = useMemo(() => getTheme(isOnTable, tourneyNotification?.themeId), [tourneyNotification?.themeId])
 
+  const toastDuration = tourneyNotification?.npcNotificationParams?.toastDuration ?? duration
+
   const onModalHide = useCallback(() => {
     if (tourneyNotification.messageId) {
       clearTimeout(timeoutRef.current)
@@ -55,12 +69,29 @@ export const TourneyNotification = observer(() => {
 
   useEffect(() => {
     if (tourneyNotification.messageId) {
-      timeoutRef.current = setTimeout(hideModal, duration)
+      timeoutRef.current = setTimeout(hideModal, toastDuration)
     }
   }, [tourneyNotification])
 
   if (!tourneyNotification.isVisible) {
     return null
+  }
+
+  const handlePress = async (): Promise<void> => {
+    const { isNPCNotification, npcNotificationParams } = tourneyNotification
+
+    if (isNPCNotification && npcNotificationParams?.table && npcNotificationParams?.npcUserId) {
+      const table = npcNotificationParams.table as PokerTableView
+      const data = await table?.c?.getTourneyDetails(table?.tourneyId, table?.gameType)
+      const playerEntriesList = data?.data?.playerEntriesList ?? []
+      const player = playerEntriesList.find(p => p?.userId == npcNotificationParams?.npcUserId)
+      if (player?.tableId) {
+        const result = await (table as PokerTableView)?.c?.spectateTourneyTable(Number(player.tableId), 2, store.AuthStore.userNickname)
+        GameLobbyUtils.navigateToTableNavigator([result.data] as OpenTableType[])
+      }
+    } else {
+      deeplinkNavigate(tourneyNotification?.redirectionParams)
+    }
   }
 
   return (
@@ -81,18 +112,32 @@ export const TourneyNotification = observer(() => {
       inOutAnimation={ModalAnimation.SPRING}
       springConfig={{ mass: 0.5 }}
     >
-      <CustomImage style={[styles.HeaderImageStyle, themeStyles.headerImageStyle]} source={themeStyles.headerImageUrl} />
+      {tourneyNotification.isNPCNotification
+        ? (
+          <CustomImage style={[styles.NpcBadgeStyle, themeStyles.headerImageStyle]} resizeMode="contain" source={getImage('npc_badge')} />
+        )
+        : (
+          <CustomImage style={[styles.HeaderImageStyle, themeStyles.headerImageStyle]} source={themeStyles.headerImageUrl} />
+        )}
+
       <CustomImageBackground
         source={themeStyles.backgroundImageUrl}
         style={[styles.NotificationContent, themeStyles.containerStyle]}
-        resizeMode='stretch'
+        resizeMode="stretch"
       >
         {themeStyles?.genderImageUrl && (
           <CustomImage source={themeStyles.genderImageUrl} style={[styles.GenderImage, themeStyles.genderImageStyle]} />
         )}
-        <CustomView style={styles.LeftImageWrapper}>
-          <CustomImage style={styles.LeftImage} source={{uri: tourneyNotification.titleImageUrl}} />
-        </CustomView>
+        {tourneyNotification?.isNPCNotification
+          ? (
+            <CustomImage style={styles.LeftImage} source={getImage('npc_trophy')} resizeMode="contain" />
+          )
+          : (
+            <CustomView style={styles.LeftImageWrapper}>
+              <CustomImage style={styles.LeftImage} source={{ uri: tourneyNotification.titleImageUrl }} />
+            </CustomView>
+          )}
+
         <CustomView style={styles.ContentWrapper}>
           <CustomText style={[styles.HeaderText, themeStyles.titleTextStyle]} numberOfLines={1}>
             {tourneyNotification?.title}
@@ -101,12 +146,10 @@ export const TourneyNotification = observer(() => {
             {tourneyNotification?.description}
           </CustomText>
         </CustomView>
-        {!isOnTable && (
+        {!isOnTable || tourneyNotification.isNPCNotification && (
           <CustomPressable
             hitSlop={styles.IconHitSlop}
-            onPress={() => {
-              deeplinkNavigate(tourneyNotification?.redirectionParams)
-            }}
+            onPress={handlePress}
             style={styles.RightIconWrapper}
           >
             <Icon style={styles.RightIcon} color={colors.palette.white} size={20} name="ios-arrow-forward" />
