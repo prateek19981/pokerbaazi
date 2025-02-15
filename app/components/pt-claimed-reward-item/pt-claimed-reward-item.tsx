@@ -22,10 +22,7 @@ export const PTClaimedRewardItem = (props: PersonalisedTargetSummaryActiveTarget
   const store = useStores()
 
   const { targetData } = props
-  const {
-    prizes = [],
-    claimCount
-  } = targetData || {}
+  const { prizes = [], claimCount } = targetData || {}
 
   const { cashback, tickets } = useMemo(() => PersonalisedTargetService.getPrizesForTargets(prizes), [prizes.length])
 
@@ -34,27 +31,42 @@ export const PTClaimedRewardItem = (props: PersonalisedTargetSummaryActiveTarget
   }
 
   const onClickTournament = (tourney) => {
-    const diffInTime = new Date(tourney?.tournamentDetails?.endDate).getTime() - new Date().getTime()
-    if (tourney?.endDate && diffInTime >= 0) {
+    const { tournamentDetails } = tourney
+    const diffInTime = new Date(tournamentDetails?.endDate).getTime() - new Date().getTime()
+    if (tournamentDetails?.endDate && diffInTime >= 0) {
+      const {
+        tourneyId,
+        serverId,
+        gameType,
+        serverUrl,
+        tourneyName,
+        tourneyShortName,
+        lobbyId,
+        buyIn,
+        tourneyCoinType,
+        lobbyName,
+        isNGE,
+        status
+      } = tournamentDetails
       navigation.navigate('HomeTourneyDetails', {
         tourney: {
-          tourneyId: tourney.tourneyId,
-          serverId: tourney.serverId,
-          gameType: tourney.gameType,
-          serverUrl: tourney.serverUrl,
-          tourneyName: tourney.tourneyName,
-          tourneyShortName: tourney.tourneyShortName,
-          lobbyId: tourney.lobbyId,
-          buyIn: tourney.buyIn,
-          tourneyCoinType: tourney.tourneyCoinType,
-          lobbyName: tourney.lobbyName,
-          isNGE: tourney.isNGE,
-          status: tourney.status
+          tourneyId: tourneyId,
+          serverId: serverId,
+          gameType: gameType,
+          serverUrl: serverUrl,
+          tourneyName: tourneyName,
+          tourneyShortName: tourneyShortName,
+          lobbyId: lobbyId,
+          buyIn: buyIn,
+          tourneyCoinType: tourneyCoinType,
+          lobbyName: lobbyName,
+          isNGE: isNGE,
+          status: status
         }
       })
     } else {
       store.ToasterStore.showSnackbar(
-        { status: SnackbarStatus.ERROR, error: 'This tournament no longer exists.' },
+        { status: SnackbarStatus.ERROR, error: 'This tournament is no longer available.' },
         { translate: false, priority: ToasterPriority.HIGH }
       )
     }
@@ -72,24 +84,36 @@ export const PTClaimedRewardItem = (props: PersonalisedTargetSummaryActiveTarget
           </CustomText>
           <CustomView style={styles.Flex1} />
         </CustomView>
-        {tickets.length > 0 && <CustomView style={styles.TicketContainer}>
-          <CustomImage style={styles.TicketsIcon} source={getImage('image_tickets_icon')} resizeMode={'contain'} />
-          <CustomTouchableOpacity disabled={tickets.length !== 1} hitSlop={hitSlop} onPress={() => onClickTournament(tickets[0])}>
-            <CustomText numberOfLines={1} style={[styles.CashbackText, tickets.length === 1 && styles.TextDecoration]}>{tickets[0].tournamentName}</CustomText>
-          </CustomTouchableOpacity>
-          {tickets.length > 1 && <CustomTouchableOpacity style={styles.MoreButton} onPress={openAllTicketsModal} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-            <CustomText style={styles.MoreCountText}>{`+${tickets.length - 1} `}</CustomText>
-            <CustomText style={styles.MoreText}>{'more'}</CustomText>
-          </CustomTouchableOpacity>}
-        </CustomView>}
-        {claimCount > 1 && <>
-          <CustomView style={styles.DividerContainer}>
-            <CustomView style={styles.DashedDivider} />
+        {tickets.length > 0 && (
+          <CustomView style={styles.TicketContainer}>
+            <CustomImage style={styles.TicketsIcon} source={getImage('image_tickets_icon')} resizeMode={'contain'} />
+            <CustomTouchableOpacity disabled={tickets.length !== 1} hitSlop={hitSlop} onPress={() => onClickTournament(tickets[0])}>
+              <CustomText numberOfLines={1} style={[styles.CashbackText, tickets.length === 1 && styles.TextDecoration]}>
+                {tickets[0].tournamentName}
+              </CustomText>
+            </CustomTouchableOpacity>
+            {tickets.length > 1 && (
+              <CustomTouchableOpacity
+                style={styles.MoreButton}
+                onPress={openAllTicketsModal}
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              >
+                <CustomText style={styles.MoreCountText}>{`+${tickets.length - 1} `}</CustomText>
+                <CustomText style={styles.MoreText}>{'more'}</CustomText>
+              </CustomTouchableOpacity>
+            )}
           </CustomView>
-          <CustomView style={styles.RowCenter}>
-            <CustomText style={styles.ClaimCountText}>{`${claimCount}x Claimed`}</CustomText>
-          </CustomView>
-        </>}
+        )}
+        {claimCount > 1 && (
+          <>
+            <CustomView style={styles.DividerContainer}>
+              <CustomView style={styles.DashedDivider} />
+            </CustomView>
+            <CustomView style={styles.RowCenter}>
+              <CustomText style={styles.ClaimCountText}>{`${claimCount}x Claimed`}</CustomText>
+            </CustomView>
+          </>
+        )}
       </CustomView>
     </CustomView>
   )

@@ -36,5 +36,12 @@ export const makeStyles = createStyleSheet((colors) => ({
   MedalIcon: { width: 20, height: 22, marginRight: 8 },
   PaddingTop: {
     paddingTop: 8
+  },
+  PointText: {
+    fontSize: 14,
+    fontFamily: fonts.semibold,
+    lineHeight: 17,
+    color: colors.palette.white,
+    paddingVertical: 10
   }
 }))

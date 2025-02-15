@@ -53,7 +53,7 @@ export const PtClaimScreen: React.FunctionComponent<PtClaimScreenProps> = (props
       })
     } else {
       store.ToasterStore.showSnackbar(
-        { status: SnackbarStatus.ERROR, error: 'This tournament no longer exists.' },
+        { status: SnackbarStatus.ERROR, error: 'This tournament is no longer available.' },
         { translate: false, priority: ToasterPriority.HIGH }
       )
     }

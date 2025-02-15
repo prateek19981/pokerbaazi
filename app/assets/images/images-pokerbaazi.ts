@@ -1173,10 +1173,10 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'image_npc_congrats_glow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/congrats-glow.webp`)
 
     // AIC images
-    case 'image_aic_invitation_bg': return getSource(require('./aic/aic-invitation-bg.webp'))
-    case 'image_aic_lines_bg': return getSource(require('./aic/aic-lines-bg.webp'))
-    case 'image_aic_logo': return getSource(require('./aic/aic-logo.webp'))
-    case 'image_aic_circular_gradient': return getSource(require('./aic/circular-gradient.webp'))
+    case 'image_aic_invitation_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-invitation-bg.webp`)
+    case 'image_aic_lines_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-lines-bg.webp`)
+    case 'image_aic_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-logo.webp`)
+    case 'image_aic_circular_gradient': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/circular-gradient.webp`)
 
     default: return null
   }

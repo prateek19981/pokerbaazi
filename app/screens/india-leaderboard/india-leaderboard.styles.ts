@@ -173,7 +173,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     left: 0,
     right: 0,
     backgroundColor: colors.palette.transparent,
-    paddingTop: 45,
+    paddingTop: 25,
     paddingBottom: 24
   },
   BottomRowGradientWithWinText: {

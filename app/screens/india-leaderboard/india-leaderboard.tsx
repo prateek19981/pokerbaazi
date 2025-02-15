@@ -303,7 +303,7 @@ export const IndiaLeaderboard: React.FC<IIndiaLeaderboard> = observer((props) =>
         >
           {showWinAtLeast && (
             <CustomView style={styles.WinAtLeastView}>
-              <CustomText style={styles.WinAtLeastText}>Win at least 1 medal to get ranked..</CustomText>
+              <CustomText style={styles.WinAtLeastText}>Win at least 1 medal to get ranked.</CustomText>
             </CustomView>
           )}
           {isKycVerified ? renderCurrentUserTile : renderCompleteKyc}

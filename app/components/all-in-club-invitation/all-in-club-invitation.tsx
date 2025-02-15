@@ -118,11 +118,11 @@ export const AllInClubInvitation: React.FC = observer(() => {
   const toggleTransitionAnimation = (): void => {
     'worklet'
     logoPosition.value = withTiming(-endPosition, {
-      duration: 1000,
+      duration: 800,
       easing: Easing.inOut(Easing.cubic)
     })
     logoScale.value = withDelay(200, withTiming(1.1, {
-      duration: 1000,
+      duration: 800,
       easing: Easing.inOut(Easing.cubic)
     }))
 
@@ -133,7 +133,7 @@ export const AllInClubInvitation: React.FC = observer(() => {
       scaleHeaderLater.value = withTiming(1, { duration: 600, easing: Easing.inOut(Easing.cubic) })
     })
     letterScale.value = withTiming(1, { duration: 400, easing: Easing.inOut(Easing.cubic) })
-    textOpacity.value = withDelay(300, withTiming(1, { duration: 200, easing: Easing.inOut(Easing.cubic) }))
+    textOpacity.value = withDelay(400, withTiming(1, { duration: 200, easing: Easing.inOut(Easing.cubic) }))
 
     runOnJS(setShowButton)(true)
   }
@@ -158,8 +158,8 @@ export const AllInClubInvitation: React.FC = observer(() => {
   }
 
   useEffect(() => {
-    startAnimation()
-  }, [])
+    if (showInviteModal && activeMember)startAnimation()
+  }, [showInviteModal, activeMember])
 
   const gradientColors = ['#FFF', '#FFF8EA']
   const textGradientColor = ['#AE7F1E', '#FBECB8']

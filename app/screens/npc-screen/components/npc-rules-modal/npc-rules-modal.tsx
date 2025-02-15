@@ -77,7 +77,7 @@ export const NpcRulesModal: React.FC<NpcRulesModalProps> = (props: NpcRulesModal
       animationOffset={-500}
       showHeader={false}
       onModalClosing={onModalHide}
-      enableSwipe={true}
+      enableSwipe={false}
       containerStyle={styles.InfoModalContainer}
     >
       <CustomView style={styles.MainContainer}>

@@ -7,10 +7,10 @@ import { makeStyles } from './score-calculation-modal.styles'
 interface ScoreCalculationModalProps {
   scoreCalculationModalVisible: boolean
   updateScoreCalculationModal: FunctionType
+  isFromAllStateLeaderbaord?: boolean
 }
-export const ScoreCalculationModal: React.FC<ScoreCalculationModalProps> = (props: ScoreCalculationModalProps ) => {
-
-  const {scoreCalculationModalVisible, updateScoreCalculationModal} = props
+export const ScoreCalculationModal: React.FC<ScoreCalculationModalProps> = (props: ScoreCalculationModalProps) => {
+  const { scoreCalculationModalVisible, updateScoreCalculationModal, isFromAllStateLeaderbaord } = props
 
   const onModalHide = (): void => {
     updateScoreCalculationModal(false)
@@ -38,16 +38,24 @@ export const ScoreCalculationModal: React.FC<ScoreCalculationModalProps> = (prop
     >
       <CustomView style={styles.MainContainer}>
         <CustomView style={styles.Dragger} />
-        <CustomText style={styles.HeadingText}>Score Calculation</CustomText>
-        <CustomView style={styles.MedalContainer}>
-          {medalList.map((item) => (
-            <CustomView key={item.index} style={styles.Row}>
-              <CustomImage source={item.icon} style={styles.MedalIcon} />
-              <CustomText style={styles.MedalText}>{item.text}</CustomText>
-              <CustomText style={styles.MedalPointsText}>{` ${item.points}`}</CustomText>
+        <CustomText style={styles.HeadingText}>{!isFromAllStateLeaderbaord ? ' Score Calculation' : 'Medal Tally'}</CustomText>
+        {!isFromAllStateLeaderbaord
+          ? (
+            <CustomView style={styles.MedalContainer}>
+              {medalList.map((item) => (
+                <CustomView key={item.index} style={styles.Row}>
+                  <CustomImage source={item.icon} style={styles.MedalIcon} />
+                  <CustomText style={styles.MedalText}>{item.text}</CustomText>
+                  <CustomText style={styles.MedalPointsText}>{` ${item.points}`}</CustomText>
+                </CustomView>
+              ))}
             </CustomView>
-          ))}
-        </CustomView>
+          )
+          : (
+            <CustomView style={styles.MedalContainer}>
+              <CustomText style={styles.PointText}>Total number of medals secured by players from the state.</CustomText>
+            </CustomView>
+          )}
       </CustomView>
     </SwipeModal>
   )

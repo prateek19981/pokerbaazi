@@ -30,7 +30,6 @@ export const GradientText = (props: GradientTextProps) => {
         angle={angle}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
-        locations={location}
       >
         <CustomFastText {...props} style={[props.style, styles.opacityStyle]} />
       </CustomLinearGradient>

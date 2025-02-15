@@ -27,25 +27,39 @@ export const PtAllTicketsModal: React.FunctionComponent<IPtInfoModal> = (props) 
   const onClickTournament = (tourney) => {
     const diffInTime = new Date(tourney?.endDate).getTime() - new Date().getTime()
     if (tourney?.endDate && diffInTime >= 0) {
+      const {
+        tourneyId,
+        serverId,
+        gameType,
+        serverUrl,
+        tourneyName,
+        tourneyShortName,
+        lobbyId,
+        buyIn,
+        tourneyCoinType,
+        lobbyName,
+        isNGE,
+        status
+      } = tourney
       navigation.navigate('HomeTourneyDetails', {
         tourney: {
-          tourneyId: tourney.tourneyId,
-          serverId: tourney.serverId,
-          gameType: tourney.gameType,
-          serverUrl: tourney.serverUrl,
-          tourneyName: tourney.tourneyName,
-          tourneyShortName: tourney.tourneyShortName,
-          lobbyId: tourney.lobbyId,
-          buyIn: tourney.buyIn,
-          tourneyCoinType: tourney.tourneyCoinType,
-          lobbyName: tourney.lobbyName,
-          isNGE: tourney.isNGE,
-          status: tourney.status
+          tourneyId: tourneyId,
+          serverId: serverId,
+          gameType: gameType,
+          serverUrl: serverUrl,
+          tourneyName: tourneyName,
+          tourneyShortName: tourneyShortName,
+          lobbyId: lobbyId,
+          buyIn: buyIn,
+          tourneyCoinType: tourneyCoinType,
+          lobbyName: lobbyName,
+          isNGE: isNGE,
+          status: status
         }
       })
     } else {
       store.ToasterStore.showSnackbar(
-        { status: SnackbarStatus.ERROR, error: 'This tournament no longer exists.' },
+        { status: SnackbarStatus.ERROR, error: 'This tournament is no longer available.' },
         { translate: false, priority: ToasterPriority.HIGH }
       )
     }

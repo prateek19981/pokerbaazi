@@ -84,8 +84,8 @@ export const makeStyles = createStyleSheet((colors) => ({
     alignItems: 'center'
   },
   AicLogo: {
-    width: 40,
-    height: 45,
+    width: 38,
+    height: 43,
     position: 'absolute',
     zIndex: 10
   } as ImageStyle,

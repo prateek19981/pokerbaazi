@@ -194,6 +194,7 @@ export const AllStateLeaderboard = observer(() => {
       <ScoreCalculationModal
         scoreCalculationModalVisible={scoreCalculationModalVisible}
         updateScoreCalculationModal={updateScoreCalculationModal}
+        isFromAllStateLeaderbaord = {true}
       />
       <NpcRulesModal npcRulesModalVisible={npcRulesModalVisible} updateNpcRulesModal={updateNpcRulesModal} />
     </>

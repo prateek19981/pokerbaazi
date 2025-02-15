@@ -64,7 +64,7 @@ export const NpcStateSelectModal: React.FC = observer(() => {
       animationOffset={-500}
       showHeader={false}
       onModalClosing={onModalHide}
-      enableSwipe={true}
+      enableSwipe={false}
       containerStyle={styles.InfoModalContainer}
     >
       <CustomView style={styles.MainContainer}>

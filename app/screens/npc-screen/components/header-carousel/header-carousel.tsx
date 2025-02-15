@@ -6,6 +6,7 @@ import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 
 import { makeStyles } from './header-carousel.styles'
+import { VideoHeader } from '../video-header'
 
 interface IPaginationRef {
   setActiveIndex: FunctionType
@@ -60,6 +61,7 @@ export const HeaderCarousel: React.FC<HomeCarouselProps> = (props: HomeCarouselP
   const currentActiveIndex = useRef(0)
 
   const isPagination = items?.length > 1
+  const showVideoHeader = (items?.length === 1 && items[0]?.videoUri)
 
   const onProgressChange = useRef((_: number, absoluteProgress: number) => {
     const newActiveIndex = Math.round(absoluteProgress) % items.length
@@ -81,17 +83,26 @@ export const HeaderCarousel: React.FC<HomeCarouselProps> = (props: HomeCarouselP
 
   return (
     <CustomView style={styles.CarouselContainerStyle}>
-      <ReanimatedCarousel
-        loop={true}
-        width={Device.screenWidth}
-        autoPlay={true}
-        data={items || []}
-        renderItem={renderItem}
-        autoPlayInterval={2000}
-        panGestureHandlerProps={{ activeOffsetX: [-10, 10], activeOffsetY: [-1000000, 1000000] }}
-        onProgressChange={onProgressChange}
-      />
-      {isPagination ? <Pagination ref={paginationRef} items={items} /> : null}
+      {showVideoHeader
+        ? (
+          <VideoHeader videoUri={items[0]?.videoUri || ''} imageUri={items[0]?.imageUri || ''} />
+        )
+        : (
+          <>
+            <ReanimatedCarousel
+              loop={true}
+              width={Device.screenWidth}
+              autoPlay={true}
+              data={items || []}
+              renderItem={renderItem}
+              autoPlayInterval={2000}
+              panGestureHandlerProps={{ activeOffsetX: [-10, 10], activeOffsetY: [-1000000, 1000000] }}
+              onProgressChange={onProgressChange}
+            />
+            {isPagination ? <Pagination ref={paginationRef} items={items} /> : null}
+          </>
+        )}
+
     </CustomView>
   )
 }
