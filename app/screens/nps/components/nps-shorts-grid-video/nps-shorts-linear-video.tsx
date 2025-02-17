@@ -13,7 +13,7 @@ import {
 import { NPSHeader } from '../nps-header'
 
 import { SVGS } from '@assets'
-import { styles } from './nps-shorts-linear-video.styles' 
+import { styles } from './nps-shorts-linear-video.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
@@ -27,7 +27,7 @@ interface NpsShortsLinearVideoProps {
   sectionName?: string
 }
 
-export const NpsShortsLinearVideo: React.FunctionComponent<NpsShortsLinearVideoProps> = observer(({ shortsData, sectionTitle, sectionName}) => {  
+export const NpsShortsLinearVideo: React.FunctionComponent<NpsShortsLinearVideoProps> = observer(({ shortsData, sectionTitle, sectionName}) => {
   const store = useStores()
   const [npsShortVideo, setNpsShortsVideo] = useState<any>(null)
   const navigation = useNavigation()

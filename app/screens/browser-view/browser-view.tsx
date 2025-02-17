@@ -51,7 +51,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
 
   const isDarkBg = tinycolor(headerColor).getBrightness() <= 128
 
-  const handleBrowserMessage = async ({ nativeEvent: { data: message } }) => {
+  const handleBrowserMessage = ({ nativeEvent: { data: message } }) => {
     try {
       const params: DeeplinkNavigationDataType = JSON.parse(message)
 

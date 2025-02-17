@@ -29,7 +29,7 @@ export const NPSGridVideo: React.FunctionComponent<PrepFilmsProps> = observer(({
 
   const  npsGridVideoList = npsGridVideo && npsGridVideo.videos ? npsGridVideo.videos : []
 
-  const fetchgridList = async () => {
+  const fetchGridList = async () => {
     try {
       const result = await store.NPSStore.fetchNpsSections(
         subSeriesId,
@@ -39,14 +39,15 @@ export const NPSGridVideo: React.FunctionComponent<PrepFilmsProps> = observer(({
         'grid',
         limit
       )
-      setNpsGridVideo(result);
+      setNpsGridVideo(result)
     } catch (error) {
       console.error('Error fetching NPS grid list:', error)
     }
   }
+
   useEffect(() => {
     (async () => {
-      await fetchgridList()
+      await fetchGridList()
     })()
   }, [])
 
