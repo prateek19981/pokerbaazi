@@ -1,14 +1,21 @@
+import { HEADER_HEIGHT } from '@components'
 import { createStyleSheet, fonts } from '@theme'
 import { Device } from '@utils'
 import { ViewStyle } from 'react-native'
 
-const carouselHeight = (260 / 360) * Device.screenWidth
+const bannerHeight = (260 / 360) * Device.screenWidth
+const carouselHeight = Math.min(bannerHeight, 194 + HEADER_HEIGHT)
 
 export const makeStyles = createStyleSheet((colors) => ({
+  HeaderContainer: {
+    justifyContent: 'space-between',
+    height: carouselHeight,
+    width: Device.screenWidth,
+    backgroundColor: colors.palette.black00
+  },
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.black00,
-    paddingBottom: 44
+    backgroundColor: colors.palette.black00
   },
   HeaderLineContainer: {
     flexDirection: 'row',
@@ -76,6 +83,8 @@ export const makeStyles = createStyleSheet((colors) => ({
     paddingLeft: 8
   },
   HeaderContainerStyle: {
+    position: 'absolute',
+    top: 0,
     backgroundColor: colors.palette.transparent
   } as ViewStyle,
   HeaderImageStyle: {

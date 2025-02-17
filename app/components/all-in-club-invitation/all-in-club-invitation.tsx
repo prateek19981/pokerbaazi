@@ -14,15 +14,14 @@ import {
   IconAvatar,
   SwipeModal
 } from '@components'
-import { colors } from '@theme'
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { makeStyles } from './all-in-club-invitation.styles'
-import Reanimated, { Easing, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
-import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { AudioPlayer, Device, Logger, SoundType } from '@utils'
 import { useNavigation } from '@react-navigation/native'
-import { config } from '@config'
+import { colors } from '@theme'
+import { Device } from '@utils'
+import { observer } from 'mobx-react-lite'
+import React, { useEffect, useRef, useState } from 'react'
+import Reanimated, { Easing, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
+import { makeStyles } from './all-in-club-invitation.styles'
 const INVITATION_TYPE = {
   ADMIN: 'system',
   USER: 'user'

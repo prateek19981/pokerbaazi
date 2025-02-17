@@ -2,7 +2,6 @@ import { getImage } from '@assets'
 import {
   CustomFlashList,
   CustomImage,
-  CustomImageBackground,
   CustomLinearGradient,
   CustomText,
   CustomTouchableOpacity,
@@ -19,6 +18,8 @@ import React, { ReactElement, useState } from 'react'
 import { ScoreCalculationModal } from '../npc-screen/components/score-calculation-modal/score-calculation-modal'
 import { makeStyles } from './all-state-leaderboard.styles'
 import { NpcRulesModal } from '../npc-screen/components/npc-rules-modal/npc-rules-modal'
+import { HeaderCarousel } from '../npc-screen/components/header-carousel/header-carousel'
+import { VideoModal } from '../npc-screen/components/video-banner/video-modal'
 
 interface IStateLB {
   name: string
@@ -83,6 +84,7 @@ export const AllStateLeaderboard = observer(() => {
   const store = useStores()
 
   const { stateLeaderboards, updateSelectedStateId } = store.NPCStore
+  const [videoUrl, updateVideoUrl] = useState('')
 
   const navigation = useNavigation()
 
@@ -93,6 +95,9 @@ export const AllStateLeaderboard = observer(() => {
     navigation.goBack()
     updateSelectedStateId(stateId)
   }
+  const { npcBanner = [] } = store.AppConfigStore
+
+  const carouselItem = npcBanner
 
   const ListHeader = (): React.JSX.Element => (
     <CustomLinearGradient
@@ -157,19 +162,22 @@ export const AllStateLeaderboard = observer(() => {
       </CustomTouchableOpacity>
     </CustomView>
   )
+  const renderHeader = (
+    <ScreenHeader
+      title={''}
+      containerStyle={styles.HeaderContainerStyle}
+      rightComponent={rightComponent()}
+      onBackButtonPress={onBackButtonPress}
+    />
+  )
 
   return (
     <>
       <CustomView style={styles.Container}>
-        <CustomImageBackground source={getImage('image_npc_all_state_lb_header')} style={styles.HeaderImageStyle}>
-          <ScreenHeader
-            title={''}
-            containerStyle={styles.HeaderContainerStyle}
-            rightComponent={rightComponent()}
-            onBackButtonPress={onBackButtonPress}
-          />
-        </CustomImageBackground>
-
+        <CustomView style={styles.HeaderContainer}>
+          <HeaderCarousel items={carouselItem} updateVideoUrl={updateVideoUrl}/>
+          {renderHeader}
+        </CustomView>
         <CustomView style={styles.Container}>
           {stateLeaderboards?.length
             ? (
@@ -197,6 +205,7 @@ export const AllStateLeaderboard = observer(() => {
         isFromAllStateLeaderbaord = {true}
       />
       <NpcRulesModal npcRulesModalVisible={npcRulesModalVisible} updateNpcRulesModal={updateNpcRulesModal} />
+      <VideoModal playBannerVideoUrl={videoUrl} updatePlayBannerVideoUrl={updateVideoUrl} />
     </>
   )
 })

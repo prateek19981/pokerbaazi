@@ -28,6 +28,7 @@ interface PaginationProps {
 }
 interface HomeCarouselProps {
   items: IListItem[]
+  updateVideoUrl?: FunctionType
 }
 
 const Pagination = forwardRef((props: PaginationProps, ref) => {
@@ -51,11 +52,11 @@ const Pagination = forwardRef((props: PaginationProps, ref) => {
 })
 
 export const HeaderCarousel: React.FC<HomeCarouselProps> = (props: HomeCarouselProps) => {
-  const { items } = props
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const store = useStores()
   const { updatePlayBannerVideoUrl } = store.NPCStore
+  const { items, updateVideoUrl = updatePlayBannerVideoUrl } = props
 
   const paginationRef = useRef<IPaginationRef>(null)
   const currentActiveIndex = useRef(0)
@@ -72,7 +73,7 @@ export const HeaderCarousel: React.FC<HomeCarouselProps> = (props: HomeCarouselP
   }).current
 
   const onPressBanner = (item: IListItem): void => {
-    updatePlayBannerVideoUrl(item?.videoUri || '')
+    updateVideoUrl(item?.videoUri || '')
   }
 
   const renderItem = ({ item, index }: { item: IListItem; index: number }): React.JSX.Element => (

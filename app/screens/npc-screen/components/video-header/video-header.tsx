@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 
-import { CustomView, CustomVideo, CustomImageBackground, CustomImage } from '@components'
+import { CustomView, CustomVideo, CustomImage } from '@components'
 import { styles } from './video-header.styles'
 import { ResizeMode } from 'react-native-video'
 interface VideoHeaderProps {
@@ -31,6 +31,7 @@ export const VideoHeader = (props: VideoHeaderProps) => {
         disableFocus={false}
         onLoad={handleLoadComplete}
         resizeMode={ResizeMode.COVER}
+        sendVideoProgressEvent={false}
       />
     </CustomView>
   )
