@@ -1,5 +1,19 @@
 [
   {
+    "time": "2025-02-17T14:00:03.817Z",
+    "version": "4.113.0+release.hard",
+    "showUpdateNudge": false,
+    "changes": [
+      "Introducing Trophy Cabinet, a special place for tournament victories",
+      "",
+      "Announcing the India leaderboard for the National Poker Champion",
+      "",
+      "New! You can now view your NPS (All Years) and 2025 Tournament stats on the Career Page"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.113.0.apk"
+  },
+  {
     "time": "2025-02-14T14:41:52.023Z",
     "version": "4.112.0+release.hard",
     "showUpdateNudge": false,
