@@ -1,5 +1,4 @@
 import { ACTIVE_AVATAR } from '@constants'
-import { Ref } from 'react'
 
 export interface SeatAvatarRef {
   flip: () => void
@@ -8,7 +7,6 @@ export interface SeatAvatarRef {
   getLbRank: () => number | undefined
 }
 export interface SeatAvatarProps {
-  ref: Ref<SeatAvatarRef>
   avatar?: number
 }
 

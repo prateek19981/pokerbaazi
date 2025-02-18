@@ -1,14 +1,14 @@
+import { IBlindStructureData } from '@baazi-games/connector-services'
 import { CustomFastText, CustomFlashList, CustomTouchableOpacity } from '@components'
 
 import { convertNumberToCommasKLC } from '@utils'
 import React, { FunctionComponent, JSX } from 'react'
 import { View } from 'react-native'
 
-import { PokerTableStakeDetails } from '../../../../poker-table-main/poker-table-main-state.props'
 import { ITEM_HEIGHT, styles } from './blind-list.styles'
 
 export interface GameTableBlindListProps {
-  stakeDetails: PokerTableStakeDetails[]
+  stakeDetails: IBlindStructureData[]
   currentLevel: string
   rebuyEndLevel: number
 }
@@ -30,7 +30,7 @@ export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => 
     (item) => Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind
   )
 
-  const renderItem = ({ item }: { item: PokerTableStakeDetails }): JSX.Element => {
+  const renderItem = ({ item }: { item: IBlindStructureData }): JSX.Element => {
     let isCurrentLevel: boolean = false
     const isRebuyLevel: boolean = rebuyEndLevel > 0 && Number(item.level) === rebuyEndLevel
     if (currentLevels.length > 1) {

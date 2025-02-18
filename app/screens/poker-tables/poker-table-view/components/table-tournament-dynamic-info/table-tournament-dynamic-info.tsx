@@ -1,0 +1,226 @@
+import { IDynamicLobbyData, IUserDynamicLobbyData, TOURNAMENT_STAGE } from '@baazi-games/connector-services'
+import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
+import { CustomFastText, CustomImage } from '@components'
+import { COIN_TYPE } from '@constants'
+import { PokerTableType } from '@models'
+import { images } from '@utils'
+import React, { forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { View } from 'react-native'
+import { PokerGameUtils } from '../../../poker-table-main/utils'
+
+import { styles } from './table-tournament-dynamic-info.styles'
+
+interface TableTournamentDynamicInfoProps {
+  table: PokerTableType
+}
+
+export interface TableTournamentDynamicInfoRef {
+  setTournamentDynamicData: (data: IDynamicLobbyData) => void
+  setTournamentUserDynamicData: (data: IUserDynamicLobbyData) => void
+}
+
+export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDynamicInfoProps, ref: Ref<TableTournamentDynamicInfoRef>) => {
+  const { table } = props
+
+  const [currentStage, setCurrentStage] = useState<string>('')
+  const [isLateRegistrationActive, setIsLateRegistrationActive] = useState<boolean>(false)
+  const [lateRegistrationInMinutes, setLateRegistrationInMinutes] = useState<number>(0)
+  const [isUserBurstout, setIsUserBurstout] = useState<boolean>(true)
+  const [firstPrizeAmount, setFirstPrizeAmount] = useState<number>(0)
+  const [nextPrizeAmount, setNextPrizeAmount] = useState<number>(0)
+  const [nextPayJumpAmount, setNextPayJumpAmount] = useState<number>(0)
+  const [nextPayJumpRank, setNextPayJumpRank] = useState<number>(0)
+  const [averageStack, setAverageStack] = useState<string>('')
+  const [smallBlind, setSmallBlind] = useState<number>(0)
+  const [bigBlind, setBigBlind] = useState<number>(0)
+  const [ante, setAnte] = useState<number>(0)
+  const [nextLevelInSec, setNextLevelInSec] = useState<number>(0)
+  const [myRank, setMyRank] = useState<number>(0)
+  const [paidPlaces, setPaidPlaces] = useState<number>(0)
+  const [totalPlayerCount, setTotalPlayerCount] = useState<number>(0)
+  const [remainingPlayerCount, setRemainingPlayerCount] = useState<number>(0)
+
+  const setTournamentDynamicData = useRef((data: IDynamicLobbyData) => {
+    setCurrentStage(table.currentStage)
+    if (data) {
+      const { currentBlindLevel } = data
+      if (currentBlindLevel?.smallBlind && currentBlindLevel?.bigBlind) {
+        setSmallBlind(currentBlindLevel.smallBlind)
+        setBigBlind(currentBlindLevel.bigBlind)
+        setAnte(currentBlindLevel.ante || 0)
+        setNextLevelInSec(data.nextLevelInSec || 0)
+      } else {
+        setSmallBlind(0)
+        setBigBlind(0)
+        setAnte(0)
+        setNextLevelInSec(0)
+      }
+      setIsLateRegistrationActive(data.isLateRegistrationActive ?? false)
+      setLateRegistrationInMinutes(
+        data.lateRegistrationEndingTimeStamp ? Math.ceil((data.lateRegistrationEndingTimeStamp - Date.now()) / 1000 / 60) : 0
+      )
+
+      // Setting Prize Details
+      // NOTE: We are only setting prize details when first prize amount is cash to ignore satellites
+      if (
+        data.firstPrizeAmount > 1 &&
+        data.firstPrizeCoinTypeId === COIN_TYPE.CASH
+      ) {
+        setFirstPrizeAmount(data.firstPrizeAmount)
+        // Next Prize & Next Pay Jump
+        if (data.nextPrizeAmount && data.nextPrizeCoinTypeId === COIN_TYPE.CASH && data.nextPrizeAmount < data.firstPrizeAmount) {
+          setNextPrizeAmount(data.nextPrizeAmount)
+          if (
+            data.nextPayJumpAmount &&
+            data.nextPayJumpCoinTypeId === COIN_TYPE.CASH &&
+            data.nextPayJumpAmount > data.nextPrizeAmount &&
+            data.nextPayJumpAmount < data.firstPrizeAmount
+          ) {
+            setNextPayJumpAmount(data.nextPayJumpAmount)
+            setNextPayJumpRank(data.nextPayJumpRank)
+          } else {
+            setNextPayJumpRank(0)
+            setNextPayJumpAmount(0)
+          }
+        } else {
+          setNextPrizeAmount(0)
+          setNextPayJumpAmount(0)
+          setNextPayJumpRank(0)
+        }
+
+      } else {
+        setFirstPrizeAmount(0)
+        setNextPrizeAmount(0)
+        setNextPayJumpRank(0)
+        setNextPayJumpAmount(0)
+      }
+
+      if (data.averageStack && table?.c?.gameState?.gameBigBlind) {
+        setAverageStack(PokerGameUtils.getFormattedGameBalance(data.averageStack, table?.c?.gameState?.gameBigBlind, table?.isStackBB))
+      } else {
+        setAverageStack('')
+      }
+      setPaidPlaces(data.paidPlaces || 0)
+      setRemainingPlayerCount(data.remainingPlayerCount || 0)
+      if (data.uniquePlayerCount && data.reentryRebuyCount) {
+        setTotalPlayerCount(data.uniquePlayerCount + data.reentryRebuyCount)
+      }
+    }
+  }).current
+
+  const setTournamentUserDynamicData = useRef((data: IUserDynamicLobbyData) => {
+    if (data) {
+      setMyRank(data.myRank || 0)
+      setIsUserBurstout(data.isUserBurstout)
+    }
+  }).current
+
+  useImperativeHandle(ref, () => ({ setTournamentDynamicData, setTournamentUserDynamicData }))
+
+  const BlindsText = useMemo(() => {
+    if (!smallBlind || !bigBlind) {
+      return null
+    }
+
+    const convertedSmallBlind = convertNumberToCommasKLC(smallBlind, false, false, false, false)
+    const convertedBigBlind = convertNumberToCommasKLC(bigBlind, false, false, false, false)
+    const convertedAnteAmount = ante ? convertNumberToCommasKLC(ante, false, false, false, false) : 0
+
+    let text: string = `Blinds: ${convertedSmallBlind}/${convertedBigBlind}${ante > 0 ? ` (${convertedAnteAmount})` : ''}`
+    if (nextLevelInSec) {
+      text += ` (in ${Math.ceil(nextLevelInSec / 60)}m)`
+    }
+    return text ? <CustomFastText style={styles.TableName}>{text}</CustomFastText> : null
+  }, [ante, bigBlind, nextLevelInSec, smallBlind])
+
+  const LateRegText = useMemo(() => {
+    if (lateRegistrationInMinutes >= 0 && isLateRegistrationActive && currentStage === TOURNAMENT_STAGE.TOUR_START) {
+      return <CustomFastText style={styles.TableName}>{`Late Reg: ${lateRegistrationInMinutes}m`}</CustomFastText>
+    }
+    return null
+  }, [isLateRegistrationActive, lateRegistrationInMinutes, currentStage])
+
+  const FirstPrizeText = useMemo(() => {
+    if (firstPrizeAmount > 0 && [TOURNAMENT_STAGE.TOUR_START, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage as TOURNAMENT_STAGE)) {
+      return <CustomFastText style={styles.TableName}>{`1st Prize: ₹${convertNumberToCommasKLC(firstPrizeAmount, true, false, true)}`}</CustomFastText>
+    }
+    return null
+  }, [firstPrizeAmount, currentStage])
+
+  const NextPrizeText = useMemo(() => {
+    if (nextPrizeAmount > 0 && [TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage as TOURNAMENT_STAGE)) {
+      return <CustomFastText style={styles.TableName}>{`Next Prize: ₹${convertNumberToCommasKLC(nextPrizeAmount, true, false, true)}`}</CustomFastText>
+    }
+    return null
+  }, [nextPrizeAmount, currentStage])
+
+  const NextPayJumpText = useMemo(() => {
+    if (nextPayJumpAmount > 0 && nextPayJumpRank > 0 && [TOURNAMENT_STAGE.IN_THE_MONEY].includes(currentStage as TOURNAMENT_STAGE)) {
+      return <CustomFastText style={styles.TableName}>{`Pay Jump: ₹${convertNumberToCommasKLC(nextPayJumpAmount, true, false, true)} (Rank ${nextPayJumpRank})`}</CustomFastText>
+    }
+    return null
+  }, [nextPayJumpAmount, nextPayJumpRank, currentStage])
+
+  const AverageStackText = useMemo(() => {
+    if (averageStack && [TOURNAMENT_STAGE.LATE_REG_FINISHED].includes(currentStage as TOURNAMENT_STAGE)) {
+      return <CustomFastText style={styles.TableName}>{`Avg. Stack: ${averageStack}`}</CustomFastText>
+    }
+    return null
+  }, [averageStack, currentStage])
+
+  const rankText: string = useMemo((): string => {
+    let text: string = ''
+    if (myRank > 0) {
+      text = `My Rank: ${myRank}`
+      if (isUserBurstout) {
+        if (totalPlayerCount) {
+          text += `/${totalPlayerCount}`
+        }
+      } else {
+        if (remainingPlayerCount) {
+          text += `/${remainingPlayerCount}`
+        }
+      }
+    } else {
+      if (remainingPlayerCount) {
+        text = `Players: ${remainingPlayerCount}`
+        if (totalPlayerCount) {
+          text += `/${totalPlayerCount}`
+        }
+      }
+    }
+    return text
+  }, [isUserBurstout, myRank, remainingPlayerCount, totalPlayerCount])
+
+  const secondaryText: string = useMemo((): string => {
+    if ([TOURNAMENT_STAGE.TOUR_START, TOURNAMENT_STAGE.LATE_REG_FINISHED].includes(currentStage as TOURNAMENT_STAGE)) {
+      return ` | Paid: ${paidPlaces}`
+    }
+    return ''
+  }, [currentStage, paidPlaces])
+
+  const RankPlayersText = useMemo(() => {
+    if (rankText) {
+      return (
+        <View style={styles.RankContainer}>
+          <CustomImage style={styles.RankIcon} source={images.leaderboard_rank} contentFit={'contain'} />
+          <CustomFastText style={styles.TableName}>{rankText}</CustomFastText>
+          {secondaryText ? <CustomFastText style={styles.TableName}>{secondaryText}</CustomFastText> : null}
+        </View>
+      )
+    }
+    return null
+  }, [rankText, secondaryText])
+
+  return (
+    <>
+      {BlindsText}
+      {FirstPrizeText}
+      {NextPrizeText}
+      {NextPayJumpText}
+      {AverageStackText}
+      {LateRegText}
+      {RankPlayersText}
+    </>
+  )
+})

@@ -62,7 +62,7 @@ export const NpcFreeRollModal: React.FC = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const onTourneyPress = (tourney: TourneyType): void => {
-    navigation.navigate('HomeTourneyDetails', {
+    navigation.navigate(tourney.isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', {
       tourney: {
         status: tourney.status,
         tourneyId: tourney.tourneyId,
@@ -71,7 +71,8 @@ export const NpcFreeRollModal: React.FC = observer(() => {
         tourneyName: tourney.tourneyName,
         lobbyId: LOBBY_TYPE.TOURNEY,
         buyIn: tourney.buyIn,
-        listType: GAME_LIST_TYPE.TOURNAMENT
+        listType: GAME_LIST_TYPE.TOURNAMENT,
+        isNGE: tourney.isNGE
       }
     })
     onModalHide()

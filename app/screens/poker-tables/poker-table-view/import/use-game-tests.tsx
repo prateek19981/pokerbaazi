@@ -1,17 +1,14 @@
-import { ITicketsData } from '@baazi-games/connector-services/connector-sfs/constants.ts'
+import { TOURNEY_MESSAGES, TourneyMessageInterface } from '@baazi-games/connector-services'
 import { SEAT_SHIFT_PROGRESS } from '@constants'
 import React, { useCallback, useMemo, useRef } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 
-import { getImage } from '@assets'
 import { CustomButton, CustomFastText } from '@components'
 import { PokerTableType, useStores } from '@models'
-import { IEquites, IRebuyTimerData, ITourneyBreakData, ITourneyStartData, Logger, randomNumberGenerator } from '@services'
+import { ITourneyBreakData, ITourneyStartData, Logger } from '@services'
 import { colors } from '@theme'
 import { delay, Device } from '@utils'
-
-import { WinnerPopupType } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 
 import { AnimatedPoint, FloatingPoint, PlayerPoints, SeatShiftAnimationType, StaticPoint } from './use-game-points'
 import { LayoutType } from './use-game-points-layout'
@@ -584,30 +581,34 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     table?.c.fireAnimationEvent('table-tourney-start-hide', { })
   }
 
-  const showRebuyNew = (): void => {
-    const test: IRebuyTimerData = {
-      balance: 24567,
-      reBuyChips: 5000,
-      reBuyAmount: 22,
-      bigBlind: 1200,
-      isReBuyAllowed: true,
-      isDoubleRebuy: false,
-      message: 'Hello',
-      timestamp: 10202020,
-      time: 999999,
-      doubleReBuyAmount: 0,
-      tickets: [
-        { id: 1, description: 'Hello'},
-        { id: 2, description: 'Hello2'},
-        { id: 3, description: 'Hello3'},
-        { id: 4, description: 'Hello4'}
-      ]
-    }
-    table?.c.fireAnimationEvent('table-rebuy-modal-show', test)
-  }
-
   const showAnimation = () => {
     blocks.personalizedTargets.current.show({ header: 'Claim Reward', message: '100 Coins', achieved: true })
+  }
+
+  const showDealMessage = (message: string): void => {
+    table?.c.fireAnimationEvent('table-deal-making-message-new-show', { message })
+  }
+
+  const hideDealMessage = (): void => {
+    table?.c.fireAnimationEvent('table-deal-making-message-new-hide', { })
+  }
+
+  const hideAllDealStatuses = (): void => {
+    table?.c.fireAnimationEvent('table-deal-making-player-hide-deal-status', { })
+  }
+
+  const showDealInProgress = (): void => {
+    const gameTableMessagesDetails: TourneyMessageInterface  = {
+      time: 3000,
+      id: TOURNEY_MESSAGES.DEAL_IN_PROGRESS,
+      headerLabel: 'Deal making in progress',
+      hideMessage: true,
+      message: ''
+    }
+    const remainingTime = 0.5 * 60 * 1000
+    gameTableMessagesDetails.time = remainingTime
+    gameTableMessagesDetails.countDown = remainingTime / 60000
+    table?.c.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
   }
 
   const cachedButtons = useMemo(() => {
@@ -627,8 +628,13 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showRebuyNew} title="Show Rebuy" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showAnimation} title="showAnimation" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showDealMessage('This tournament is now finished since the players made a successful deal')} title="Deal Success 1" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showDealMessage('A successful deal was made between the players. Players may now play for the rank')} title="Deal Success 2" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showDealMessage('Tournament will now resume since the deal was unsuccessful')} title="Deal Success 3" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={hideDealMessage} title="Hide Deal" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDealInProgress} title="Deal in progress" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={hideAllDealStatuses} title="Hide All Deal Statuses" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />
         <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

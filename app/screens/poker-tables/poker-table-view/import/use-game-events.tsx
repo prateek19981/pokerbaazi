@@ -5,13 +5,30 @@ import { useCallback, useEffect, useRef } from 'react'
 import { config } from '@config'
 import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
 import { PokerTableType, StatsUsersInterface, useStores } from '@models'
-import { ErrorHandler, FLOP_STATE, GamePots, GameState, IEquites, IEvChopData, INGEGameConfig, IRebuyTimerData, ITourneyBreakData, ITourneyStartData, Logger, RoundName } from '@services'
+import {
+  ErrorHandler,
+  FLOP_STATE,
+  GamePots,
+  GameState,
+  IDealMakingInfo,
+  IDynamicLobbyData,
+  IDynamicLobbyTopRanks,
+  IEquites,
+  IEvChopData,
+  INGEGameConfig,
+  IRebuyTimerData,
+  ITourneyBreakData,
+  ITourneyStartData,
+  IUserDynamicLobbyData,
+  Logger,
+  RoundName
+} from '@services'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, GameLobbyUtils, getGameListType, images, PLOTLINE_EVENTS, ReanimatedUtils, SoundType, trackPlotlineEvent } from '@utils'
 
 import { SPLASH_TAB_TYPE } from '../../poker-table-main/components'
-import { BlockPlayerRef } from '../blocks'
+import { BlockDealStatusRef, BlockPlayerRef } from '../blocks'
 import { StatusLabelsRef } from '../blocks/block-player/status-labels/status-labels'
 import { IBlockPlaceholderData } from './use-game-blocks'
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
@@ -245,6 +262,24 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     })
   }
 
+  const setDealStatus = (seatId: number, isDealActivated: boolean): void => {
+    const dealStatus: BlockDealStatusRef | null = blocks.dealsStatus?.current?.getByIndex(seatId)
+    if (dealStatus) {
+      dealStatus.setDealStatus(isDealActivated)
+    }
+  }
+
+  const clearAllDealStatus = (): void => {
+    const dealStatuses: Array<BlockDealStatusRef | null> = blocks.dealsStatus?.current?.getAll()
+    if (dealStatuses?.length) {
+      dealStatuses.forEach((dealStatus: BlockDealStatusRef | null) => {
+        if (dealStatus) {
+          dealStatus.setDealStatus(false)
+        }
+      })
+    }
+  }
+
   const tableInit = async (params, onCatch) => {
 
     // Hide all blocks
@@ -331,11 +366,14 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           player.setAvatar(user.avatarId, user.activeAvatar, user.avatarExternalImage)
           player.setVisibility(true)
           PokerModalUserInfoUtils.getPlayerNotes(sittingUserIds)
+          setDealStatus(user.seatId, user.isDealActivated)
           statusUpdate(user.seatId, user.state, user.isSitOut)
         } else {
+          setDealStatus(user.seatId, false)
           Logger.log(`USE_GAME_EVENTS_TABLE_INIT - Player not found at ${seatId}`)
         }
       } else {
+        setDealStatus(seatId, false)
         player.setVisibility(false)
       }
     })
@@ -399,6 +437,10 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       ErrorHandler.addBreadcrumb(`UseGameEvents::tableInit - Blocks Show: ${params.isGameStarted}`)
       await blocks.showHideBlocks(true, true)
       blocks.hidePlaceholder()
+    }
+
+    if (table.isTourney && table.newGameEngine) {
+      table.getUserDynamicLobbyData()
     }
 
   }
@@ -578,6 +620,10 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           shouldAnimateOnReset = false
           modals.dealAction?.current?.hide()
           modals.deal?.current?.hide()
+          modals.dealActionNew?.current?.hide()
+          modals.dealNew?.current?.hide(true)
+          modals.dealMessageNew?.current?.hide()
+          clearAllDealStatus()
         }
 
         // blocks.openCards?.current?.reset(shouldAnimate)
@@ -657,6 +703,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
               return
             }
             player.setVisibility(false)
+            setDealStatus(seatId, false)
           })
 
           table?.setTableClosed(true)
@@ -808,6 +855,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         const winnerIndex = points.winners.findIndex((point) => point.seatId === params.seatId)
         player.getStatus().hide()
         player.setVisibility(false)
+        setDealStatus(params.seatId, false)
         player.handStrength([])
         Promise.all([
           winnerIndex !== -1 && blocks.winner?.current?.getByIndex(winnerIndex)?.hide(shouldAnimate)
@@ -890,6 +938,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           if (['muck', 'sitOut', 'disconnectedNotPlaying'].includes(user.state) || user.isSitOut) {
             statusUpdate(user.seatId, user.state, user.isSitOut)
           }
+
+          setDealStatus(user.seatId, user.isDealActivated)
         })
       } else if (event === 'table-zoom-players-show') {
         const seats = params.seats.map(user => {
@@ -1661,7 +1711,37 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.dealMessage?.current?.show(params)
       } else if (event === 'table-deal-making-message-hide') {
         modals.dealMessage?.current?.hide()
-      } else if (event === 'table-player-tab-timer-show') {
+      }
+
+      // NGE - Deal Making Events Start
+      else if (event === 'table-deal-making-player-hide-deal-status') {
+        clearAllDealStatus()
+      }
+
+      else if (event === 'table-deal-making-action-new-show') {
+        modals.dealActionNew?.current?.show()
+      } else if (event === 'table-deal-making-action-new-hide') {
+        modals.dealActionNew?.current?.hide()
+      }
+
+      else if (event === 'table-deal-making-message-new-show') {
+        if (params) {
+          modals.dealMessageNew?.current?.show(params.message)
+        }
+      } else if (event === 'table-deal-making-message-new-hide') {
+        modals.dealMessageNew?.current?.hide()
+      }
+
+      else if (event === 'table-deal-making-new-list-update') {
+        if (params?.dealMakingInfo) {
+          modals.dealNew?.current?.updateData(params.dealMakingInfo as IDealMakingInfo)
+        }
+      } else if (event === 'table-deal-making-new-list-hide') {
+        modals.dealNew?.current?.hide(true)
+      }
+      // NGE - Deal Making Events End
+
+      else if (event === 'table-player-tab-timer-show') {
         table.setTableTabTimer(true)
       } else if (event === 'table-player-tab-timer-hide') {
         if (!gameState?.isBuyInOpen) {
@@ -1822,6 +1902,10 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           Logger.log('Showing Table Leaderboard Data - ', params)
           blocks.detailsNew?.current?.showLeaderboardData(params)
         }
+      } else if (event === 'table-details-show-tournament-rank') {
+        if (table.newGameEngine && table?.isTourney) {
+          blocks.detailsNew?.current?.setTournamentUserDynamicData(params as IUserDynamicLobbyData)
+        }
       } else if (event === 'table-show-straddle-button') {
         modals.straddle?.current.show()
       } else if (event === 'table-hide-straddle-button') {
@@ -1853,6 +1937,22 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
               player.setLbRank(topFiveUserOnTable?.rank ? Number(topFiveUserOnTable.rank) : 0)
             }
           })
+        }
+      } else if (event === 'table-player-update-tourney-rank') {
+        const topRanks = (params as IDynamicLobbyData)?.topRanks
+        const allEqual = topRanks?.every((topFiveUser: IDynamicLobbyTopRanks) => topFiveUser?.rank === topRanks[0]?.rank)
+        if (!allEqual && topRanks?.length && table.newGameEngine && table.isTourney && gameState?.userSeats?.length) {
+          gameState.userSeats.forEach(seat => {
+            const player = blocks.player?.current?.getByIndex(seat.seatId)
+            if (player) {
+              const topFiveUserOnTable = topRanks?.find((topFiveUser: IDynamicLobbyTopRanks) => [1, 2, 3].includes(Number(topFiveUser.rank)) && Number(topFiveUser.userId) === Number(seat.userId))
+              player.setLbRank(topFiveUserOnTable?.rank ? Number(topFiveUserOnTable.rank) : 0)
+            }
+          })
+        }
+      } else if (event === 'table-update-tournament-dynamic-data') {
+        if (table?.isTourney && table?.newGameEngine) {
+          blocks.detailsNew?.current?.setTournamentDynamicData(params as IDynamicLobbyData)
         }
       } else if (event === 'table-player-current-rank-update') {
         const player = blocks.player?.current?.getByIndex(params.seatId)

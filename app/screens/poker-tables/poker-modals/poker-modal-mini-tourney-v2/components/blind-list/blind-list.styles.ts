@@ -1,6 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { MODAL_WIDTH } from '../../../constants'
+import { TOURNEY_MODAL_WIDTH } from '../../../constants'
 
 export const ITEM_HEIGHT = 40
 export const ITEM_HEIGHT_SPECIAL = ITEM_HEIGHT + 30
@@ -13,17 +13,17 @@ const TIME_WIDTH = 66
 export const styles = StyleSheet.create({
   ListHeader: {
     height: 30,
-    backgroundColor: colors.palette.black11,
+    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    width: MODAL_WIDTH
+    width: TOURNEY_MODAL_WIDTH
   } as ViewStyle,
 
   HeaderText: {
     fontSize: 11,
-    fontFamily: fonts.regular,
-    color: colors.palette.white
+    color: colors.palette.greyb3,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   LevelHeader: {
@@ -47,7 +47,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContainer: {
-    backgroundColor: colors.modalBackgroundColor
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2
   } as ViewStyle,
 
   FlashListContentContainer: {
@@ -65,7 +65,7 @@ export const styles = StyleSheet.create({
     width: ANTE_WIDTH,
     textAlign: 'right',
     fontSize: 12,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: colors.palette.white
   } as TextStyle,
 
@@ -73,7 +73,7 @@ export const styles = StyleSheet.create({
     width: TIME_WIDTH,
     textAlign: 'center',
     fontSize: 12,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: colors.palette.white
   } as TextStyle,
 
@@ -81,7 +81,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     textAlign: 'right',
     fontSize: 12,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: colors.palette.white
   } as TextStyle,
 
@@ -89,19 +89,15 @@ export const styles = StyleSheet.create({
     width: LEVEL_WIDTH,
     textAlign: 'center',
     fontSize: 12,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: colors.palette.white
   } as TextStyle,
 
   SubContainer: {
     height: ITEM_HEIGHT,
-    borderWidth: 0,
-    borderColor: colors.palette.transparent,
-    borderBottomWidth: 0.5,
-    borderBottomColor: colors.palette.grey34,
     borderRadius: 8,
     overflow: 'hidden',
-    width: MODAL_WIDTH
+    width: TOURNEY_MODAL_WIDTH
   } as ViewStyle,
 
   SubContainerSpecial: {
@@ -152,16 +148,24 @@ export const styles = StyleSheet.create({
     transform: [{ rotate: '90deg' }]
   } as ViewStyle,
 
-  EmptyList: {
-    textAlign: 'center',
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    color: colors.palette.white,
-    marginVertical: 30
-  } as TextStyle,
+  EmptyListContainer: {
+    width: TOURNEY_MODAL_WIDTH,
+    flex: 1,
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingTop: 50
+  } as ViewStyle,
 
   HighlightText: {
     fontFamily: fonts.semibold,
     color: colors.palette.yellow85
-  } as TextStyle
+  } as TextStyle,
+
+  ItemSeparator: {
+    backgroundColor: colors.palette.white008,
+    height: 1,
+    width: TOURNEY_MODAL_WIDTH - 24,
+    marginLeft: 12
+  } as ViewStyle
 })

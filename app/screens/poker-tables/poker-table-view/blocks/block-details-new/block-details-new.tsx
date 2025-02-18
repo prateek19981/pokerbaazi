@@ -1,7 +1,7 @@
 import React, { forwardRef, JSX, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 
-import { INGEGameConfig } from '@baazi-games/connector-services'
+import { IDynamicLobbyData, INGEGameConfig, IUserDynamicLobbyData } from '@baazi-games/connector-services'
 
 import { CustomFastText, CustomImage } from '@components'
 import { GameVariants, LOBBY_ID } from '@constants'
@@ -10,8 +10,12 @@ import { PokerTableType } from '@models'
 import { getImage } from '@assets'
 
 import { TableRankAndPrize, TableRankAndPrizeRef } from '../../components/table-rank-and-prize/table-rank-and-prize'
+import {
+  TableTournamentDynamicInfo,
+  TableTournamentDynamicInfoRef
+} from '../../components/table-tournament-dynamic-info/table-tournament-dynamic-info'
 
-import { styles } from './block-details-new.style.ts'
+import { styles } from './block-details-new.style'
 
 const BombPotImage = <CustomImage resizeMode={'contain'} source={getImage('bomb_pot_table_icon')} style={styles.BombPotImage} />
 
@@ -19,6 +23,8 @@ export interface BlockDetailsNewRef {
   setNGEGameConfig: (data: INGEGameConfig) => void
   showLeaderboardData: (params: ObjectType) => void
   resetLeaderboardData: () => void
+  setTournamentUserDynamicData: (params: IUserDynamicLobbyData) => void
+  setTournamentDynamicData: (params: IDynamicLobbyData) => void
 }
 
 interface BlockDetailsNewProps {
@@ -29,6 +35,7 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
   const { table } = props
 
   const rankAndPaidPrizeRef = useRef<TableRankAndPrizeRef>(null)
+  const dynamicInfoTournamentRef = useRef<TableTournamentDynamicInfoRef>(null)
 
   const [gameName, setGameName] = useState<string>('')
   const [lobbyId, setLobbyId] = useState<number>(LOBBY_ID.RING_GAME)
@@ -82,6 +89,9 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
   }, [bombPotMinAnte, bombPotMaxAnte, isBombpot, handsInBombpot, isFixedHandBombpot, bombPotFixedCurrentHandCount])
 
   const GameInfoText = useMemo((): JSX.Element | null => {
+    if (table.newGameEngine && table.isTourney) {
+      return null
+    }
     const convertedSmallBlind = convertNumberToCommasKLC(smallBlind, false, false, false, false)
     const convertedBigBlind = convertNumberToCommasKLC(bigBlind, false, false, false, false)
     const convertedAnteAmount = convertNumberToCommasKLC(anteAmount, false, false, false, false)
@@ -124,7 +134,9 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
   useImperativeHandle(ref, () => ({
     setNGEGameConfig,
     showLeaderboardData: (data): void => rankAndPaidPrizeRef.current?.showLeaderboardData(data),
-    resetLeaderboardData: (): void => rankAndPaidPrizeRef.current?.resetLeaderboardData()
+    resetLeaderboardData: (): void => rankAndPaidPrizeRef.current?.resetLeaderboardData(),
+    setTournamentUserDynamicData: (data: IUserDynamicLobbyData): void => dynamicInfoTournamentRef.current?.setTournamentUserDynamicData(data),
+    setTournamentDynamicData: (data: IDynamicLobbyData): void => dynamicInfoTournamentRef.current?.setTournamentDynamicData(data)
   }))
 
   return (
@@ -134,7 +146,8 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
         <>
           {GameNameText}
           {GameInfoText}
-          {lobbyId !== LOBBY_ID.PRIVATE_TABLE ? <TableRankAndPrize ref={rankAndPaidPrizeRef} table={table} /> : null}
+          {(table.newGameEngine && table.isTourney) ? <TableTournamentDynamicInfo ref={dynamicInfoTournamentRef} table={table} /> : null}
+          {(lobbyId !== LOBBY_ID.PRIVATE_TABLE && table.newGameEngine && !table.isTourney) ? <TableRankAndPrize ref={rankAndPaidPrizeRef} table={table} /> : null}
         </>
       </View>
     </>

@@ -35,7 +35,7 @@ export const PtClaimScreen: React.FunctionComponent<PtClaimScreenProps> = (props
   const onClickTournament = (tourney) => {
     const diffInTime = new Date(tourney?.endDate).getTime() - new Date().getTime()
     if (tourney?.endDate && diffInTime > 0) {
-      navigation.navigate('HomeTourneyDetails', {
+      navigation.navigate(tourney.isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', {
         tourney: {
           tourneyId: tourney.tourneyId,
           serverId: tourney.serverId,

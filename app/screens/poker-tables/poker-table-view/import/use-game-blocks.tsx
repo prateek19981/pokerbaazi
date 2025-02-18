@@ -18,6 +18,8 @@ import {
   BlockDealCardsRef,
   BlockDealers,
   BlockDealersRef,
+  BlockDealsStatus,
+  BlockDealsStatusRef,
   BlockDetails,
   BlockDetailsNew,
   BlockDetailsNewRef,
@@ -104,6 +106,7 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
     winner: useRef<BlockWinnersRef>(null),
     dealer: useRef<BlockDealersRef>(null),
     chatBubble: useRef<BlockChatsBubbleRef>(null),
+    dealsStatus: useRef<BlockDealsStatusRef>(null),
     emoji: useRef<BlockEmojisRef>(null),
     handStrength: useRef(null),
     winningHand: useRef(null),
@@ -202,6 +205,7 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
           <View style={[styles.Container, styles.Seat]} pointerEvents={'box-none'}>
             {(Device.isRelease || gameTableComponentsConfig.blockWinners) && <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
             {(Device.isRelease || gameTableComponentsConfig.blockDealers) && <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+            {(Device.isRelease || gameTableComponentsConfig.blockDealsStatus) && table.newGameEngine && table.isTourney && <BlockDealsStatus ref={blocks.dealsStatus} points={points} />}
             {(Device.isRelease || gameTableComponentsConfig.blockUserChips) && <BlockUserChips ref={blocks.userChips} points={points} blocksNotInitialized={blocksNotInitialized}/>}
             {(Device.isRelease || gameTableComponentsConfig.blockPlayers) && <BlockPlayers ref={blocks.player} points={points} onPress={onPlayerImagePress} blocksNotInitialized={blocksNotInitialized}/>}
             {(Device.isRelease || gameTableComponentsConfig.blockTimings) && <BlockTimings ref={blocks.timing} points={points} blocksNotInitialized={blocksNotInitialized}/>}

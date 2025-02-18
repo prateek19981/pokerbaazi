@@ -10,8 +10,8 @@ export default {
     backgroundColor: colors.palette.green0F
   },
   3: {
-    title: 'Started',
-    backgroundColor: colors.palette.green0F
+    title: 'Running',
+    backgroundColor: colors.palette.red45
   },
   5: {
     title: 'Finished',

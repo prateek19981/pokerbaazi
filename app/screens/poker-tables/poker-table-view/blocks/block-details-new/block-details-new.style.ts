@@ -3,7 +3,6 @@ import { Device } from '@utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
-export const PLAYER_WIDTH = 62 * Device.tableScale
 export const DETAILS_OPACITY = 0.35
 const BOMB_POT_HEIGHT = 38 * Device.tableScale
 const BOMB_POT_WIDTH = BOMB_POT_HEIGHT * 130 / 174

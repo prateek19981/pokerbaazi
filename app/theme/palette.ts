@@ -1103,6 +1103,7 @@ export const palette = {
   red891C: '#891C25',
   red8E0: '#8E0205',
   red2b: '#2b0b0f',
+  red342: '#342032',
   red45: '#DD4545',
   red4511: '#451103',
   red4E: '#E5164E',

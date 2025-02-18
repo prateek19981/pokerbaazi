@@ -1,4 +1,5 @@
 import { CardType } from '@assets'
+import { IBlindStructureData } from '@baazi-games/connector-services'
 import { ACTIVE_AVATAR } from '@constants'
 
 export interface PokerTableChatHistoryItemModel {
@@ -195,14 +196,6 @@ export interface PokerTablePrizeDetails {
   value: string
 }
 
-export interface PokerTableStakeDetails {
-  level: number
-  levelPeriod: number
-  smallBlind: number
-  bigBlind: number
-  ante: number
-}
-
 export interface PokerTableWinnerDetails {
   rank: number
   playerName: string
@@ -229,23 +222,6 @@ export interface PokerTableTourneyDetails {
   rank: string
   playersEliminated: number
   bountyCollected: number
-}
-
-export interface PokerTableTourneyStakeModel {
-  level: number
-  levelPeriod: number
-  smallBlind: number
-  bigBlind: number
-  ante: number
-}
-
-export interface PokerTableMiniTourneyModel {
-  tourneyDetails: PokerTableTourneyDetails
-  prizeList: PokerTablePrizeDetails[]
-  stakeDetails: PokerTableStakeDetails[]
-  playerEntriesList: PokerTablePlayerDetails[] | null
-  tableList: PokerTableDetails[] | null
-  winnerList: PokerTableWinnerDetails[] | null
 }
 
 export interface PokerTableMessagesModel {
@@ -392,7 +368,7 @@ export interface PokerTableState {
 
   gameMaxBuyIn: number | null
 
-  gameTourneyStakeDetails: PokerTableStakeDetails[]
+  gameTourneyStakeDetails: IBlindStructureData[]
 
   isProgressiveBounty: boolean
 

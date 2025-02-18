@@ -1,94 +1,129 @@
-import React, { FunctionComponent, memo, JSX } from 'react'
-import { View } from 'react-native'
-
-import { CustomImage, CustomTouchableOpacity, IconHighlightActiveTable, Icon, CustomFlashList, CustomFastText } from '@components'
-import { PokerTableType, useStores } from '@models'
-import { colors } from '@theme'
+import { getImage } from '@assets'
+import { ITableListData } from '@baazi-games/connector-services'
+import {
+  CustomFastText,
+  CustomFlashList,
+  CustomImage,
+  CustomTouchableOpacity,
+  GenericErrorLottie,
+  IconHighlightActiveTable
+} from '@components'
+import { useStores } from '@models'
 import { images } from '@utils'
+import React, { FunctionComponent, JSX, memo, useCallback } from 'react'
+import { View } from 'react-native'
+import Reanimated, { FadeIn } from 'react-native-reanimated'
+import { PokerTableViewNew } from '../../../../../../models/poker-tables/poker-table-view-new.ts'
+import { PokerGameUtils } from '../../../../poker-table-main/utils'
+import { TabLoader } from '../tab-loader/tab-loader'
 
 import { ITEM_HEIGHT, styles } from './table-list.styles'
-import { PokerGameUtils } from '../../../../poker-table-main/utils'
 
 const ListHeader = (): JSX.Element => (
-  <View style={[styles.HeaderContainer, styles.H30]}>
-    <CustomFastText style={[styles.TableDetails, styles.TableHeaderText]}>Table</CustomFastText>
-    <CustomFastText style={[styles.TableDetails, styles.TableHeaderTextPlayers]}>Players</CustomFastText>
-    <CustomFastText style={[styles.TableDetails, styles.TableHeaderTextMinMax]}>Min/Max</CustomFastText>
+  <View style={styles.HeaderContainer}>
+    <CustomFastText style={[styles.TableHeaderText, styles.TableHeaderTextTable]}>Table</CustomFastText>
+    <CustomFastText style={[styles.TableHeaderText, styles.TableHeaderTextPlayers]}>Players</CustomFastText>
+    <CustomFastText style={[styles.TableHeaderText, styles.TableHeaderTextMinMax]}>Min/Max</CustomFastText>
+    <CustomFastText style={[styles.TableHeaderText, styles.TableHeaderTextArrow]} />
   </View>
 )
 
+const ItemSeparator = (): JSX.Element => <View style={styles.ItemSeparator} />
+
+const EmptyList = (): JSX.Element => (
+  <GenericErrorLottie
+    containerStyle={styles.EmptyListContainer}
+    detail={'No tables found'}
+    lottieSource={images.image_no_chats}
+    isLottie={false}
+    isImage={true}
+  />
+)
+
 export interface TableListProps {
-  tableList
-  onTablePress: (tableId: string) => Promise<void>
+  tableListData: ITableListData[]
+  onTablePress: (roomId?: string) => Promise<void>
+  isLoading: boolean
+  table: PokerTableViewNew | null
 }
 
 export const TableList: FunctionComponent<TableListProps> = memo((props) => {
+  const { tableListData, onTablePress, isLoading, table } = props
   const store = useStores()
-  const { tableList, onTablePress } = props
-  const openTablesRoomIds = store.PokerTables.openTablesRoomIds
-  const table = store.PokerTables.activeTable as PokerTableType
-  const gameState = table?.c?.gameState || {}
 
-  const renderItem = ({ item }): JSX.Element => {
-    const disableTableOpening = item.playerCount <= 0 || item.status === 0 || item.status === 5
+  const renderItem = useCallback(({ item }: { item: ITableListData }): JSX.Element => {
+    const openTablesRoomIds = store.PokerTables.openTablesRoomIds
+    const disableTableOpening = item.playerCount <= 0 || item.tableId === 0
     const tableNumber = item.id
     const isOpenTable = openTablesRoomIds.includes(item.roomId)
 
     const isBB = table?.isStackBB
-    const minStack = PokerGameUtils.getFormattedGameBalance(item.minStake, gameState?.gameBigBlind, isBB, true).replace('BB', '')
-    const maxStack = PokerGameUtils.getFormattedGameBalance(item.maxStake, gameState?.gameBigBlind, isBB, true).replace('BB', '')
+
+    const minStack = PokerGameUtils.getFormattedGameBalance(item.minStake, table?.c?.gameState?.gameBigBlind, isBB, true).replace(
+      'BB',
+      ''
+    )
+    const maxStack = PokerGameUtils.getFormattedGameBalance(item.maxStake, table?.c?.gameState?.gameBigBlind, isBB, true).replace(
+      'BB',
+      ''
+    )
 
     return (
       <CustomTouchableOpacity
         disabled={disableTableOpening}
         style={disableTableOpening ? styles.DisabledCardWrapper : styles.CardWrapper}
-        onPress={() => { onTablePress(item.roomId) }}
+        onPress={() => {
+          onTablePress(item.roomId)
+        }}
       >
-        {isOpenTable && <IconHighlightActiveTable icon='yellow' iconDirection={'left'}/>}
-        <View style={styles.TableDetailsContainer}>
+        <View style={styles.TableDetailsContainerTable}>
           <View style={styles.TableCircle}>
-            <CustomFastText style={styles.TableDetails}>{tableNumber}</CustomFastText>
+            <CustomFastText style={styles.TableNumberText}>{tableNumber}</CustomFastText>
           </View>
         </View>
         <View style={styles.TableDetailsContainerPlayers}>
-          <View style={styles.TableContentIcon}>
-            <Icon name={'player-icon'} color={colors.palette.white} size={10} style={styles.MR5}/>
-            <CustomFastText style={styles.TableDetails}>{item.playerCount}</CustomFastText>
-          </View>
+          <CustomImage source={images.image_games_tournament_players} style={styles.PlayerIcon} />
+          <CustomFastText style={styles.TableDetailsText}>{item.playerCount}</CustomFastText>
         </View>
         <View style={styles.TableDetailsContainerMinMax}>
-          <View style={styles.TableContentIcon}>
-            <CustomImage source={images.image_chips} style={styles.MR5} />
-            <CustomFastText style={styles.TableDetails}>
-              {minStack}
-              {isBB ? <CustomFastText style={[styles.TableDetails, styles.AmountBB]}>BB</CustomFastText> : null}
-              {`/${maxStack}`}
-              {isBB ? <CustomFastText style={[styles.TableDetails, styles.AmountBB]}>BB</CustomFastText> : null}
-            </CustomFastText>
-          </View>
+          <CustomImage source={getImage('image_games_chip')} style={styles.ChipIcon} />
+          <CustomFastText style={styles.TableDetailsText} numberOfLines={1}>
+            {minStack}
+            {isBB ? <CustomFastText style={[styles.TableDetailsText, styles.AmountBB]} numberOfLines={1}>BB</CustomFastText> : null}
+            {`/${maxStack}`}
+            {isBB ? <CustomFastText style={[styles.TableDetailsText, styles.AmountBB]} numberOfLines={1}>BB</CustomFastText> : null}
+          </CustomFastText>
         </View>
-        <View style={[styles.TableDetailsContainer, styles.Flex01]}>
+        <View style={styles.TableDetailsContainerArrow}>
           <View style={styles.Arrow} />
         </View>
-
+        {isOpenTable && <IconHighlightActiveTable icon={'yellow'} iconDirection={'left'} />}
       </CustomTouchableOpacity>
     )
-  }
+  }, [onTablePress, table])
 
   return (
     <>
       <ListHeader />
-      <CustomFlashList
-        data={tableList}
-        renderItem={renderItem}
-        estimatedItemSize={ITEM_HEIGHT}
-        showsVerticalScrollIndicator={false}
-        keyExtractor={item => String(item.tableId)}
-        ListEmptyComponent={() => <CustomFastText style={styles.EmptyList}>No records available !</CustomFastText>}
-        containerStyle={styles.ListContainer}
-        contentContainerStyle={styles.FlashListContentContainer}
-      />
+      {isLoading
+        ? (
+          <TabLoader />
+        )
+        : (
+          <Reanimated.View entering={FadeIn}>
+            <CustomFlashList
+              data={tableListData?.length ? tableListData : []}
+              renderItem={renderItem}
+              estimatedItemSize={ITEM_HEIGHT}
+              ListEmptyComponent={EmptyList}
+              showsVerticalScrollIndicator={false}
+              keyExtractor={(item) => String(item.tableId)}
+              containerStyle={styles.ListContainer}
+              ItemSeparatorComponent={ItemSeparator}
+              contentContainerStyle={styles.FlashListContentContainer}
+            />
+          </Reanimated.View>
+        )}
     </>
   )
-}
-)
+})

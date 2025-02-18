@@ -1,17 +1,13 @@
-import { CustomFastText, CustomFlashList, CustomTouchableOpacity } from '@components'
+import { IBlindStructureData } from '@baazi-games/connector-services'
+import { CustomFastText, CustomFlashList, CustomTouchableOpacity, GenericErrorLottie } from '@components'
 
-import { convertNumberToCommasKLC } from '@utils'
-import React, { FunctionComponent, JSX } from 'react'
+import { convertNumberToCommasKLC, images } from '@utils'
+import React, { FunctionComponent, JSX, useCallback } from 'react'
 import { View } from 'react-native'
+import Reanimated, { FadeIn } from 'react-native-reanimated'
+import { TabLoader } from '../tab-loader/tab-loader'
 
-import { PokerTableStakeDetails } from '../../../../poker-table-main/poker-table-main-state.props'
 import { ITEM_HEIGHT, styles } from './blind-list.styles'
-
-export interface GameTableBlindListProps {
-  stakeDetails: PokerTableStakeDetails[]
-  currentLevel: string
-  rebuyEndLevel: number
-}
 
 const ListHeader = (): JSX.Element => (
   <View style={styles.ListHeader}>
@@ -22,20 +18,35 @@ const ListHeader = (): JSX.Element => (
   </View>
 )
 
-export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => {
-  const { stakeDetails, currentLevel = '', rebuyEndLevel = 0 } = props
+const ItemSeparator = (): JSX.Element => (
+  <View style={styles.ItemSeparator} />
+)
 
-  const currentLevels = currentLevel.split('/')
-  const currentStakeIndex = stakeDetails.findIndex(
-    (item) => Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind
-  )
+const EmptyList = (): JSX.Element => (
+  <GenericErrorLottie
+    containerStyle={styles.EmptyListContainer}
+    detail={'No blind structure found'}
+    lottieSource={images.image_no_chats}
+    isLottie={false}
+    isImage={true}
+  />
+)
 
-  const renderItem = ({ item }: { item: PokerTableStakeDetails }): JSX.Element => {
-    let isCurrentLevel: boolean = false
-    const isRebuyLevel: boolean = rebuyEndLevel > 0 && Number(item.level) === rebuyEndLevel
-    if (currentLevels.length > 1) {
-      isCurrentLevel = Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind
-    }
+export interface BlindListProps {
+  blindListData: IBlindStructureData[]
+  currentLevel: number
+  rebuyEndLevel: number
+  isLoading: boolean
+}
+
+export const BlindList: FunctionComponent<BlindListProps> = (props) => {
+  const { blindListData, currentLevel = 0, rebuyEndLevel = 0, isLoading } = props
+
+  const currentStakeIndex = blindListData.findIndex((item: IBlindStructureData) => currentLevel === item.level)
+
+  const renderItem = useCallback(({ item }: { item: IBlindStructureData }): JSX.Element => {
+    const isRebuyLevel: boolean = rebuyEndLevel === item.level
+    const isCurrentLevel: boolean = currentLevel === item.level
 
     return (
       <CustomTouchableOpacity activeOpacity={1} style={[styles.SubContainer, isRebuyLevel ? styles.SubContainerSpecial : {}]}>
@@ -56,26 +67,34 @@ export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => 
               <CustomFastText style={styles.SubInnerContainerSpecialText}>{'Final level for re-buys'}</CustomFastText>
             </View>
           )
-          : null
-        }
+          : null}
       </CustomTouchableOpacity>
     )
-  }
+  }, [currentLevel, rebuyEndLevel])
 
   return (
     <>
       <ListHeader />
-      <CustomFlashList
-        initialScrollIndex={currentStakeIndex > 2 ? currentStakeIndex - 1 : 0}
-        data={stakeDetails}
-        renderItem={renderItem}
-        estimatedItemSize={ITEM_HEIGHT}
-        showsVerticalScrollIndicator={false}
-        keyExtractor={(item) => String(item.level)}
-        ListEmptyComponent={() => <CustomFastText style={styles.EmptyList}>No blind structure available</CustomFastText>}
-        containerStyle={styles.ListContainer}
-        contentContainerStyle={styles.FlashListContentContainer}
-      />
+      {isLoading
+        ? (
+          <TabLoader />
+        )
+        : (
+          <Reanimated.View entering={FadeIn}>
+            <CustomFlashList
+              initialScrollIndex={currentStakeIndex > 2 ? currentStakeIndex - 1 : 0}
+              data={blindListData?.length ? blindListData : []}
+              renderItem={renderItem}
+              estimatedItemSize={ITEM_HEIGHT}
+              showsVerticalScrollIndicator={false}
+              keyExtractor={(item: IBlindStructureData) => String(item.level)}
+              ListEmptyComponent={EmptyList}
+              ItemSeparatorComponent={ItemSeparator}
+              containerStyle={styles.ListContainer}
+              contentContainerStyle={styles.FlashListContentContainer}
+            />
+          </Reanimated.View>
+        )}
     </>
   )
 }

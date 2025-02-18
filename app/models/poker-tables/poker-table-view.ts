@@ -1,14 +1,14 @@
-import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
-
-import { ErrorHandler, getPokerStatsKey, Logger, TableConnector } from '@services'
 import { ACTIVE_AVATAR, COIN_TYPE, CONNECT_STATUS, GAME_ID, GameVariantsCards, LOBBY_ID, SEAT_SHIFT_PROGRESS } from '@constants'
+
+import { ErrorHandler, getPokerStatsKey, Logger, TableConnector, TOURNAMENT_STAGE } from '@services'
 import { Device } from '@utils'
+import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
+import { PokerModalUserInfoUtils } from '../../screens/poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
-import { PokerModalUserInfoUtils } from '../../screens/poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
 import { StatsUsersInterface } from './index'
 import { CurrentTheme } from './poker-table-view-new'
 
@@ -54,11 +54,14 @@ const pokerTableInitState = () => ({
   shiftSeatsProgress: SEAT_SHIFT_PROGRESS.DEFAULT,
   isTableExiting: false,
   isDetached: false,
-  pingDisconnect: false
+  pingDisconnect: false,
+
+  // Dummy NGE keys
+  tourneyInfo: {},
+  tourneyLobby: null
 })
 
 const pokerTableGameState = (self) => ({
-
   /** @param eventQueueManager: {EventQueueManager} */
   eventQueueManager: new EventQueueManager(self.roomId),
 
@@ -70,7 +73,6 @@ const pokerTableGameState = (self) => ({
 
   /** @param userTabTimer: {types.boolean} */
   userTabTimer: false
-
 })
 
 const pokerTableLeaderboardState = () => ({
@@ -80,13 +82,11 @@ const pokerTableLeaderboardState = () => ({
 })
 
 const pokerTableModelHooks = (self) => ({
-
   afterAttach: () => {
     self.initializeConnector()
   },
 
   beforeDetach: () => {
-
     ErrorHandler.addBreadcrumb(`TableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}`)
     self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
     self.c.removeAllListeners('error')
@@ -169,15 +169,12 @@ const pokerTableModelHooks = (self) => ({
         }
       }
     })
-
   },
 
   connect: flow(function *() {
     try {
       yield self.connector.connect()
-    } catch {
-
-    }
+    } catch {}
 
     // Flags are set in socket handlers.
     // See error, connected, disconnect.
@@ -192,21 +189,34 @@ const pokerTableModelHooks = (self) => ({
     // Empty function
   }),
 
+  getDynamicLobbyData: flow(function *() {
+    // Empty function
+  }),
+
+  getUserDynamicLobbyData: flow(function *() {
+    // Empty function
+  }),
+
   getGamePlayerStats: flow(function *(users: StatsUsersInterface[]) {
     ErrorHandler.addBreadcrumb(`TableStore::getGamePlayerStats - users: ${JSON.stringify(users)}`)
     try {
-      const userIds = users.map(user => user.userId)
+      const userIds = users.map((user) => user.userId)
       // if (self.isTourney) {
       //   PokerModalUserInfoUtils.getCareerStats(userIds)
       // }
       const statsPeriod = Number(self.rootStore.AppStaticConfigStore.myCareerConfig?.gameStatsConfig?.defaultPeriod || 7)
       const gameType: SHOTS_GAME_STATS_GAME_TYPE = PokerModalUserInfoUtils.getShotsGameType(self.isTourney, false, false)
-      const myCareerStats: ShotsGameStatsUserData = yield self.rootStore.MyCareerStore.getShotsPokerGameStats(gameType, userIds, [self.gameId], statsPeriod)
+      const myCareerStats: ShotsGameStatsUserData = yield self.rootStore.MyCareerStore.getShotsPokerGameStats(
+        gameType,
+        userIds,
+        [self.gameId],
+        statsPeriod
+      )
 
-      users.forEach(user => {
+      users.forEach((user) => {
         if (user.userId !== self.rootStore.AuthStore.userId) {
           const pokerStatsKey = getPokerStatsKey(gameType, user.userId, self.gameId, statsPeriod)
-          const data: ShotsGameStatsInterface = myCareerStats?.[pokerStatsKey] || {} as ShotsGameStatsInterface
+          const data: ShotsGameStatsInterface = myCareerStats?.[pokerStatsKey] || ({} as ShotsGameStatsInterface)
           const vpip = data?.vpip || ''
           self.c?.fireAnimationEvent('table-update-vpip', { seatId: user.seatId, userId: user.userId, vpip, timestamp: Date.now() })
         }
@@ -219,7 +229,7 @@ const pokerTableModelHooks = (self) => ({
   replaceTable: flow(function *(roomId: number) {
     if (self.roomId !== roomId) {
       self.setReplacingTable(true)
-      const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex(table => table.roomId === roomId)
+      const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === roomId)
       if (exitTableIndex >= 0) {
         const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
         self.rootStore.PokerTables.exitTable(exitTable, false)
@@ -240,7 +250,6 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   exit: (): void => {
-
     // Tell server player is leaving, but only
     // if player is sitting at the game table.
     // if (self.userSeated || self.userInGame) {
@@ -252,7 +261,6 @@ const pokerTableModelHooks = (self) => ({
     } catch (err) {
       Logger.log(`PokerTableView - exit - Error: ${err}`)
     }
-
   },
 
   destroy: (): void => {
@@ -271,7 +279,6 @@ const pokerTableModelHooks = (self) => ({
 })
 
 const pokerTableSetActions = (self) => ({
-
   setConnectStatus: (value: number) => {
     if (self.connectStatus !== value) self.connectStatus = value
     self.setConnected(value === CONNECT_STATUS.CONNECTED)
@@ -336,7 +343,6 @@ const pokerTableSetActions = (self) => ({
   setPingDisconnect(value: boolean) {
     if (value !== self.pingDisconnect) self.pingDisconnect = value
   }
-
 })
 
 const pokerTableEventActions = (self) => ({
@@ -358,23 +364,17 @@ const pokerTableEventActions = (self) => ({
     self.eventQueueManager.emit('model', 'table-player-status', unReserveSeatState)
   },
 
-  async reJoinTable() {
+  async reJoinTable() {},
 
-  },
-
-  async joinSimilarTable() {
-
-  },
+  async joinSimilarTable() {},
 
   quitLobby(seatId) {
     self.c.leaveSeat(seatId)
   }
-
 })
 
 const pokerTableViews = (self) => ({
-
-  get tableIndex () {
+  get tableIndex() {
     return self.rootStore.PokerTables?.openTables?.findIndex((table) => table.roomId === self.roomId)
   },
 
@@ -407,37 +407,37 @@ const pokerTableViews = (self) => ({
   // },
 
   get isReady(): boolean {
-    return isAlive(self) &&
-      self.connected &&
-      self.initialized &&
-      self.pointsReady &&
-      self.hideBlocker
+    return isAlive(self) && self.connected && self.initialized && self.pointsReady && self.hideBlocker
   },
 
   get isActive(): boolean {
-    return isAlive(self) &&
+    return (
+      isAlive(self) &&
       self.rootStore.PokerTables.isFocused && // If we want to force game table to be active, this flag takes over
-    (
-      self.forceActive ||
-      // Otherwise, we only have one active table, which deactivates when PokerTableMain blurs
-      self.rootStore.PokerTables.activeTable === self
+      (self.forceActive ||
+        // Otherwise, we only have one active table, which deactivates when PokerTableMain blurs
+        self.rootStore.PokerTables.activeTable === self)
     )
   },
 
   get isAudible(): boolean {
-    return isAlive(self) &&
+    return (
+      isAlive(self) &&
       self.rootStore.PokerTables.isReady && // Sound not play any sounds if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g. on lobby)
       self.rootStore.PokerTables.activeTable === self && // Should ONLY play sounds for an active table
-      self.rootStore.PokerTables.isSoundSelected // Should ONLY play sounds if sound is selected in settings modal
+      self.rootStore.PokerTables.isSoundSelected
+    ) // Should ONLY play sounds if sound is selected in settings modal
   },
 
   get canVibrate(): boolean {
-    return isAlive(self) &&
+    return (
+      isAlive(self) &&
       self.rootStore.PokerTables.isReady && // Sound not vibrate if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not vibrate if we're not at PokerTableMain (e.g. on lobby)
       self.rootStore.PokerTables.activeTable === self && // Should ONLY vibrate for an active table
-      self.rootStore.PokerTables.isVibrationSelected // Should ONLY vibrate if vibration is selected in settings modal
+      self.rootStore.PokerTables.isVibrationSelected
+    ) // Should ONLY vibrate if vibration is selected in settings modal
   },
 
   get numberOfCards() {
@@ -506,7 +506,9 @@ const pokerTableViews = (self) => ({
       ceilCoins: false
     }
     if (self.rootStore.AppStaticConfigStore.leaderboardConfig?.tableMessageConfig && self.c.gameState?.gameBigBlind) {
-      const blindsKey = Object.keys(self.rootStore.AppStaticConfigStore.leaderboardConfig.tableMessageConfig).find(key => key.includes(`_${self.c.gameState?.gameBigBlind}_`))
+      const blindsKey = Object.keys(self.rootStore.AppStaticConfigStore.leaderboardConfig.tableMessageConfig).find((key) =>
+        key.includes(`_${self.c.gameState?.gameBigBlind}_`)
+      )
       if (blindsKey) {
         const lbConfig = self.rootStore.AppStaticConfigStore.leaderboardConfig.tableMessageConfig[blindsKey]
         config.lbRankDelta = lbConfig.lbRankDelta ?? config.lbRankDelta
@@ -518,12 +520,21 @@ const pokerTableViews = (self) => ({
       }
     }
     return config
-  }
+  },
 
+  get currentStage(): TOURNAMENT_STAGE {
+    return TOURNAMENT_STAGE.UNKNOWN
+  },
+
+  get tableTournamentRankConfig() {
+    return {
+      tableNudgeEnabled: false,
+      tableNudgeInterval: 60000
+    }
+  }
 })
 
 const pokerTableLeaderboardActions = (self) => ({
-
   setLbCurrentRank: (value: number) => {
     self.lbCurrentRank = value
   },
@@ -535,7 +546,6 @@ const pokerTableLeaderboardActions = (self) => ({
   setLeaderboardData: (value: LeaderboardDataType) => {
     self.leaderboardData = value
   }
-
 })
 
 export const PokerTableViewModel = types

@@ -1,4 +1,6 @@
-import { CustomFastText, CustomImage, CustomImageBackground, CustomPressable, Icon, IconHeader } from '@components'
+import { getImage } from '@assets'
+import { IPrizeListData, IRankListData } from '@baazi-games/connector-services'
+import { CustomFastText, CustomImage, CustomImageBackground, CustomTouchableOpacity, IconHeader } from '@components'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 import React, { FunctionComponent, JSX, memo } from 'react'
@@ -6,30 +8,25 @@ import { View } from 'react-native'
 
 import { styles } from './ranking-list-row.styles'
 
-const ChipStackContainer = ({ isHighlight, walletAmount }): JSX.Element => {
+const ChipStackContainer = ({ walletAmount, isHighlight }): JSX.Element => {
   const isBB = String(walletAmount).includes('BB')
   const chipStack = String(walletAmount).replace('BB', '')
   return (
     <CustomFastText style={[styles.WalletLabel, isHighlight && styles.HighlightText]}>
       {chipStack}
-      {isBB ? <CustomFastText style={[styles.WalletLabel, isHighlight && styles.HighlightText, styles.AmountBB]}>BB</CustomFastText> : null}
+      {isBB ? <CustomFastText style={[styles.WalletLabel, styles.AmountBB, isHighlight && styles.HighlightText]}>BB</CustomFastText> : null}
     </CustomFastText>
   )
 }
 
-const BustedContainer = ({ isHighlight }): JSX.Element => <CustomFastText style={[styles.BustedLabel, isHighlight && styles.HighlightText]}>ELIMINATED</CustomFastText>
+const BustedContainer = (): JSX.Element => <CustomFastText style={styles.BustedLabel}>Eliminated</CustomFastText>
 
 const PrizeContainer = ({ userPrize, isHighlight }): JSX.Element => {
 
   if (userPrize?.isPrizeTicket) {
     return (
       <View style={styles.PrizeLabelContainer}>
-        <Icon
-          name={'my-tickets'}
-          size={16}
-          color={isHighlight ? colors.palette.yellow85 : colors.palette.white}
-          style={styles.MoneyIconStyle}
-        />
+        <CustomImage style={styles.MoneyIconStyle} source={getImage('tournament_ticket')} />
         <CustomFastText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>Ticket</CustomFastText>
       </View>
     )
@@ -48,30 +45,30 @@ const PrizeContainer = ({ userPrize, isHighlight }): JSX.Element => {
   }
 }
 
-const ThirdRowContent = ({ userPrize, isBusted, isHighlight, walletAmount }): JSX.Element => {
+const ThirdRowContent = ({ userPrize, isBusted, walletAmount, isHighlight }): JSX.Element => {
 
   if (userPrize) {
     return <PrizeContainer userPrize={userPrize} isHighlight={isHighlight} />
   } else {
     return isBusted
       ? (
-        <BustedContainer isHighlight={isHighlight} />
+        <BustedContainer />
       )
       : (
-        <ChipStackContainer isHighlight={isHighlight} walletAmount={walletAmount} />
+        <ChipStackContainer walletAmount={walletAmount} isHighlight={isHighlight} />
       )
   }
 }
 
 interface RankingListRowProps {
-  item: any
+  item: IRankListData
   isHighlight: boolean
   isBounty: boolean
   walletAmount: string | number
   showTableIcon: boolean
-  userPrize: ObjectType | null | undefined
+  userPrize: IPrizeListData | null | undefined
   isBusted: boolean
-  onTablePress: (tableId: string) => Promise<void>
+  onTablePress: (roomId?: string) => Promise<void>
 }
 
 export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((props) => {
@@ -82,36 +79,38 @@ export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((prop
   return (
     <View style={[styles.SubContainer, isFadeOut && styles.SubContainerDisabled, isHighlight && styles.SubContainerSelf]}>
       <CustomFastText style={[styles.RankLabel, isHighlight && styles.HighlightText]}>{item.rank || '-'}</CustomFastText>
-      <CustomFastText
-        numberOfLines={1}
-        style={[
-          styles.UsernameLabel,
-          isHighlight && styles.HighlightText,
-          !showTableIcon && styles.UsernameLabelMoreFlex,
-          userPrize && styles.UsernameLabelLessFlex
-        ]}
-      >
-        {item.userName || '-'}
-      </CustomFastText>
-      {showTableIcon && item.tableId
+      <View style={styles.UsernameLabelContainer}>
+        <CustomFastText numberOfLines={1} style={[styles.UsernameLabel, isHighlight && styles.HighlightText]}>
+          {item.userName || '-'}
+        </CustomFastText>
+        {item.instanceNumber > 1
+          ? (
+            <View style={styles.ReEntryContainer}>
+              <CustomFastText style={styles.ReEntryText}>{item.instanceNumber}</CustomFastText>
+            </View>
+          )
+          : null
+        }
+      </View>
+      <ThirdRowContent userPrize={userPrize} isBusted={isBusted} walletAmount={walletAmount} isHighlight={isHighlight} />
+      {isBounty && <CustomFastText style={styles.BountyLabel}>{item.bountyAmount}</CustomFastText>}
+      {isBusted ? <View style={[styles.Badge, !userPrize && styles.BustedBadge]} /> : null}
+      {showTableIcon || (!isBusted && !userPrize)
         ? (
-          <CustomPressable
-            useRn={true}
-            style={styles.TableLabel}
+          <CustomTouchableOpacity
+            disabled={!showTableIcon}
+            style={[styles.TableLabel, !showTableIcon ? styles.TableLabelHidden : {}]}
             hitSlop={styles.TableLabelHitSlop}
             onPress={() => {
-              onTablePress(item.tableId)
+              onTablePress(item.roomId)
             }}
           >
             <CustomImageBackground source={images.image_table_link} style={styles.TableImageStyle}>
               <IconHeader onPress={undefined} icon={'header-back'} size={16} color={colors.palette.white} style={styles.IconBack} />
             </CustomImageBackground>
-          </CustomPressable>
+          </CustomTouchableOpacity>
         )
         : null}
-      <ThirdRowContent userPrize={userPrize} isBusted={isBusted} isHighlight={isHighlight} walletAmount={walletAmount} />
-      {isBounty && <CustomFastText style={styles.BountyLabel}>{item.bountyAmount}</CustomFastText>}
-      {isBusted ? <View style={[styles.Badge, !userPrize && styles.BustedBadge]} /> : null}
     </View>
   )
 })

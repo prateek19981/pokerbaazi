@@ -376,7 +376,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = (props) => {
     AudioPlayer.playClickSound()
 
     if (tabFocusedRef.current) {
-      navigation.navigate('HomeTourneyDetails', {
+      navigation.navigate(tourney.isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', {
         tourney: {
           tourneyId: tourney.tourneyId,
           serverId: tourney.serverId,

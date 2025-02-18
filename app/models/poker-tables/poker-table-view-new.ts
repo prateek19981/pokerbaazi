@@ -1,3 +1,4 @@
+import { IDynamicLobbyData, IUserDynamicLobbyData } from '@baazi-games/connector-services'
 import { destroy, flow, Instance, isAlive, ModelActions, types } from 'mobx-state-tree'
 import {
   ApiService,
@@ -11,7 +12,8 @@ import {
   roomManager,
   SfsConnector,
   sfsLoginDetails,
-  shouldRefreshToken
+  shouldRefreshToken,
+  TOURNAMENT_STAGE
 } from '@services'
 import {
   ACTIVE_AVATAR,
@@ -181,21 +183,41 @@ const pokerTableModelHooks = (self): ModelActions => ({
     self.room = roomManager.createRoom(self.uniquePlayerId, self.roomId, new RoomHandler()).roomHandler
   },
 
-  getTourneyLobby: flow(function *() {
+  getTourneyLobby: (): void => {
     Logger.info(`TableStore::getTourneyLobby - roomId: ${self.serverAddress}|${self.roomId}`)
-    const tournamentLobbyDetails = self.room?.tournamentLobbyDetails
-    Logger.log(`TableStore::getTourneyLobby - tournamentLobbyDetails: ${tournamentLobbyDetails}`)
-    if (tournamentLobbyDetails?.tourLobbyAddress && tournamentLobbyDetails?.tourLobbyName) {
-      const createTourneyNGE: ICreateTourneyNGE = {
-        serverUrl: tournamentLobbyDetails.tourLobbyAddress,
-        lobbyName: tournamentLobbyDetails.tourLobbyName
+    if (!self.tourneyLobby) {
+      const tournamentLobbyDetails = self.room?.tournamentLobbyDetails
+      Logger.log(`TableStore::getTourneyLobby - tournamentLobbyDetails: ${tournamentLobbyDetails}`)
+      if (tournamentLobbyDetails?.tourLobbyAddress && tournamentLobbyDetails?.tourLobbyName) {
+        const createTourneyNGE: ICreateTourneyNGE = {
+          serverUrl: tournamentLobbyDetails.tourLobbyAddress,
+          lobbyName: tournamentLobbyDetails.tourLobbyName
+        }
+        self.tourneyInfo = createTourneyNGE
+        self.tourneyLobby = self.rootStore.HomeTourneyDetailsV2.createTourney(`poker-table-${self.id}`, createTourneyNGE)
       }
-      self.tourneyInfo = createTourneyNGE
-      const tourneyLobby: TTourneyDetailsV2Type =  self.rootStore.HomeTourneyDetailsV2.createTourney(`poker-table-${self.id}`, createTourneyNGE)
-      yield tourneyLobby.joinTourneyLobby()
-      self.tourneyLobby = tourneyLobby
     }
     return self.tourneyLobby
+  },
+
+  getDynamicLobbyData: flow(function *() {
+    Logger.info(`TableStore::getDynamicLobbyData - roomId: ${self.serverAddress}|${self.roomId}`)
+    const tourneyLobby = self.getTourneyLobby()
+    Logger.info(`TableStore::getDynamicLobbyData - tourneyLobby - ${tourneyLobby}`)
+    if (tourneyLobby) {
+      return (yield tourneyLobby.getDynamicLobbyData()) as IDynamicLobbyData
+    }
+    return undefined
+  }),
+
+  getUserDynamicLobbyData: flow(function *() {
+    Logger.info(`TableStore::getUserDynamicLobbyData - roomId: ${self.serverAddress}|${self.roomId}`)
+    const tourneyLobby = self.getTourneyLobby()
+    Logger.info(`TableStore::getUserDynamicLobbyData - tourneyLobby - ${tourneyLobby}`)
+    if (tourneyLobby) {
+      return (yield tourneyLobby.getUserDynamicLobbyData()) as IUserDynamicLobbyData
+    }
+    return undefined
   }),
 
   dummyTableInit: (): void => {
@@ -1246,6 +1268,11 @@ export type TableLbConfigType = {
   ceilCoins: boolean
 }
 
+export type TournamentRankConfigType = {
+  tableNudgeEnabled: boolean
+  tableNudgeInterval: number
+}
+
 export interface CurrentTheme {
   backgroundType: string
   deskType: string
@@ -1421,6 +1448,27 @@ const pokerTableViews = (self) => ({
         config.tableNudgeInterval = lbConfig.tableNudgeInterval ?? config.tableNudgeInterval
         config.ceilCoins = lbConfig.ceilCoins ?? config.ceilCoins
       }
+    }
+    return config
+  },
+
+  get currentStage(): TOURNAMENT_STAGE {
+    return self.room?.currentStage || TOURNAMENT_STAGE.UNKNOWN
+  },
+
+  get tourneyId(): number {
+    return self.room?.roomProperties?.configId || 0
+  },
+
+  get tableTournamentRankConfig(): TournamentRankConfigType {
+    const config: TournamentRankConfigType = {
+      tableNudgeEnabled: false,
+      tableNudgeInterval: 60000
+    }
+    if (self.rootStore.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig && self.room?.currentStage) {
+      const stageConfig = self.rootStore.AppStaticConfigStore.tournamentConfig.tournamentNudgeConfig[self.room.currentStage]
+      config.tableNudgeEnabled = stageConfig.tableNudgeEnabled ?? config.tableNudgeEnabled
+      config.tableNudgeInterval = stageConfig.tableNudgeInterval ?? config.tableNudgeInterval
     }
     return config
   }

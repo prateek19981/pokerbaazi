@@ -195,6 +195,7 @@ export const Lotties = {
   Loader: require('./dot-lottie/loader.lottie'),
   Uploading: { uri: 'uploading.lottie' },
   AlarmClock: require('./json/alarm-clock.json'),
+  Bulb: require('./json/bulb-lottie.json'),
 
   /** OFC */
   OFCFantasy: { uri: 'fantasy_lottie.lottie' },

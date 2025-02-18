@@ -10,12 +10,11 @@ import {
   CustomTouchableOpacity,
   IconAvatar,
   ReanimatedCustomImage,
-  SkillScore,
   Tooltip,
   TooltipRef
 } from '@components'
 import { Device, getSuperScript, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { ACTIVE_AVATAR, ESkillScorePlayerType } from '@constants'
+import { ACTIVE_AVATAR } from '@constants'
 import { getAvatarIcon, getImage } from '@assets'
 import { colors } from '@theme'
 
@@ -60,7 +59,7 @@ export interface UserInfoProps {
 }
 
 export const UserInfo = memo((props: UserInfoProps) => {
-  const { onEditAvatar, onRunMeterPress, onSkillScorePress, playerInfoModalData } = props
+  const { onEditAvatar, onRunMeterPress, playerInfoModalData } = props
 
   const {
     isOpponent = false,
@@ -86,20 +85,17 @@ export const UserInfo = memo((props: UserInfoProps) => {
 
   const runMeterImage = getRunMeterImage(runMeterValue)
   const store = useStores()
-  const table = store.PokerTables.activeTable
-  const gameState = table?.c?.gameState
   const { npcEnabled, avatarTooltipTitle = 'NPC CONTENDER'} = store.AppStaticConfigStore.npcGlorifyConfig ?? {}
-  const showNPCRing = npcEnabled && gameState?.isTourney && !!store?.AppStateStore?.npcTopRankers?.[userId]
+  const showNPCRing = npcEnabled && isTourney && !!store?.AppStateStore?.npcTopRankers?.[userId]
   const tooltipRef = useRef<TooltipRef>(null)
   const badgeTitle = showNPCRing ? avatarTooltipTitle : store.PokerShuffledStore.getBadgeTitle(avatarId)
 
   const displayUsername = username.substring(0, 15)
   const lbRankImage = images[getAvatarRing(lbRank)]
   const showLbRank = !isOFC && [1, 2, 3].includes(lbRank) && lbRankImage
-  const rankText: string = showLbRank ? getSuperScript(lbRank) : ''
 
   const ContextMenuActionsLB: Array<ContextMenuAction> = showLbRank
-    ? [{ title: `Running ${lbRank}${rankText} in Leaderboard`, systemIcon: 'trophy.circle.fill' }]
+    ? [{ title: `Running ${lbRank}${getSuperScript(lbRank)} in ${isTourney ? 'Tournament' : 'Leaderboard'}`, systemIcon: 'trophy.circle.fill' }]
     : []
 
   const seatFrame = useMemo((): CustomImageSource => (showLbRank ? lbRankImage : images.image_frame_avatar), [lbRankImage, showLbRank])
@@ -145,6 +141,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
       active_player: gameState?.userSeats?.length
     })
   }
+
   useEffect(() => {
     let tooltipAutoShow: Timeout
     let tooltipAutoHide: Timeout
@@ -154,7 +151,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
       store.PokerShuffledStore.updateOpponentHasViewedMsg()
       tooltipAutoHide = setTimeout(() => tooltipRef.current?.toggleTooltip(false), 5000)
     }
-    return () => {
+    return (): void => {
       tooltipAutoShow && clearTimeout(tooltipAutoShow)
       tooltipAutoHide && clearTimeout(tooltipAutoHide)
     }

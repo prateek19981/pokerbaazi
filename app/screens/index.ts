@@ -151,6 +151,8 @@ export const AllScreens = [
   'HomePrivateGamesCreateTableModal',
   'HomePrivateGamesShareTableModal',
   'HomeFreerollGames',
+  'HomeTourneyDetailsV2',
+  'HomeTourneyBlindsModalV2',
   // OFC
   'HomeOpenFace',
   'HomeOpenFaceItemModal',
@@ -280,6 +282,10 @@ const getScreenResource = (key: ScreenType): JSX.Element => {
       return require('./home-private-games/components/share-table/share-table').HomePrivateGamesShareTableModal
     case 'HomeFreerollGames':
       return require('./home-freeroll-games/home-freeroll-games').HomeFreerollGames
+    case 'HomeTourneyDetailsV2':
+      return require('./home-tourney-details-v2/home-tourney-details-v2').HomeTourneyDetailsV2
+    case 'HomeTourneyBlindsModalV2':
+      return require('./home-tourney-blinds-modal-v2/home-tourney-blinds-modal-v2').HomeTourneyBlindsModalV2
     case 'HomeOpenFace':
       return require('./home-open-face/home-open-face').HomeOpenFace
     case 'HomeOpenFaceItemModal':

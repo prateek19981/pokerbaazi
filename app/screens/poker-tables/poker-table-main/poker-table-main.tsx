@@ -91,14 +91,18 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const handleOpenStat = useCallback(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-    const table = store.PokerTables.activeTable
+    const table = store.PokerTables.activeTable as PokerTableType
     if ((table?.pingDisconnect || table?.isReconnecting) && !table?.isTableClosed) return
     const gameState = table?.c?.gameState
 
     if (gameState?.isOFC) {
       sharedComponents?.componentsRef?.ofcStats?.current?.show()
     } else if (gameState?.isTourney) {
-      sharedComponents?.componentsRef?.miniTourney?.current?.show()
+      if (table.newGameEngine) {
+        sharedComponents?.componentsRef?.miniTourneyV2?.current?.show()
+      } else {
+        sharedComponents?.componentsRef?.miniTourney?.current?.show()
+      }
     } else {
       sharedComponents?.componentsRef?.stats?.current?.show()
     }
@@ -114,6 +118,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     })
   }, [
     sharedComponents?.componentsRef?.miniTourney,
+    sharedComponents?.componentsRef?.miniTourneyV2,
     sharedComponents?.componentsRef?.ofcStats,
     sharedComponents?.componentsRef?.stats,
     store.AuthStore,

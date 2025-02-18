@@ -34,6 +34,7 @@ type ExtraParamsType = {
   tournamentServerId?: string
   tournamentServerUrl?: string
   tournamentName?: string
+  isNGE?: boolean
   showAlert?: string
   showCustomAlert?: string
   alertText?: string
@@ -96,6 +97,7 @@ type RedirectionParamsType = {
   backgroundColor?: string
   browserHeaderName?: string
   showHeader?: '0' | '1' | boolean
+  isNGE?: boolean
   extraParams?: ExtraParamsType
   data?: string | ObjectType
 }

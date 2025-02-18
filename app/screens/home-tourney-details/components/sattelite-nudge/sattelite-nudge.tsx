@@ -1,20 +1,14 @@
-import React, { useRef } from 'react'
-import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
-
 import { CustomLottieView, Nudge } from '@components'
 import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
+import { useTheme } from '@theme'
+import React, { FC, JSX, memo, useRef } from 'react'
+import { View } from 'react-native'
+import bulbLottie from '../../assets/bulb-lottie.json'
 
 import { makeStyles } from './sattelite-nudge.styles'
-import { useTheme } from '@theme'
-import bulbLottie from '../../assets/bulb-lottie.json'
-import { View } from 'react-native'
 
-export interface SatelliteNudgeProps {
-
-}
-
-export const SatelliteNudge: React.FunctionComponent<SatelliteNudgeProps> = observer(() => {
+export const SatelliteNudge: FC = memo(() => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -25,17 +19,9 @@ export const SatelliteNudge: React.FunctionComponent<SatelliteNudgeProps> = obse
     navigation.navigate('HomeTourneySatelliteExplanation')
   }).current
 
-  const LeftIconComponent = () => {
-    return (
-      <CustomLottieView style={styles.LottieView} source={bulbLottie} loop={true} autoPlay={true} />
-    )
-  }
+  const LeftIconComponent = (): JSX.Element => <CustomLottieView style={styles.LottieView} source={bulbLottie} loop={true} autoPlay={true} />
 
-  const ActionComponent = () => {
-    return (
-      <View style={styles.TournamentStatusArrow}/>
-    )
-  }
+  const ActionComponent = (): JSX.Element => <View style={styles.TournamentStatusArrow} />
 
   return (
     <Nudge

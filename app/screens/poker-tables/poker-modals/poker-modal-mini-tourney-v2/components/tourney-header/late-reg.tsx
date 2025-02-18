@@ -1,6 +1,7 @@
 import { CustomFastText } from '@components'
 import { getTourneyLateRegBlindsTimeFormatted } from '@utils'
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
+import { View } from 'react-native'
 import { styles } from './tourney-header.styles'
 
 interface ILateRegComponentProps {
@@ -49,8 +50,11 @@ export const LateRegComponentNGE = memo((props: ILateRegComponentProps) => {
   }
 
   return (
-    <CustomFastText style={[styles.Contents, styles.FS11]}>
-      {`Ends in ${getTourneyLateRegBlindsTimeFormatted(lateRegDisplayValue)}`}
-    </CustomFastText>
+    <View style={styles.LateRegEndsInContainer}>
+      <CustomFastText style={styles.LateRegEndsInText}>
+        {'Ends in '}
+        <CustomFastText style={[styles.LateRegEndsInText, styles.LateRegEndsInValueText]}>{getTourneyLateRegBlindsTimeFormatted(lateRegDisplayValue)}</CustomFastText>
+      </CustomFastText>
+    </View>
   )
 })

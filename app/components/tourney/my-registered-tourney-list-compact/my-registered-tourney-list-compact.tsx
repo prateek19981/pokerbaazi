@@ -90,7 +90,7 @@ export const MyRegisteredTourneyListCompactComponent: FC<MyRegisteredTourneyList
         gameType: GameVariants[tourney.gameId]
       }
     )
-    navigation.navigate('HomeTourneyDetails', {
+    navigation.navigate(tourney.isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', {
       tourney: {
         status: tourney.status,
         tourneyId: tourney.tourneyId,

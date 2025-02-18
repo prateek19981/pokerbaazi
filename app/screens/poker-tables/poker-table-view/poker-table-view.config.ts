@@ -148,6 +148,8 @@ export const Z_INDEX_BLOCKS = {
 
   TIMING_SPINNER: 5,
 
+  DEAL_STATUS: 3.5,
+
   PLAYER: 4,
 
   RETURN_CHIPS: 5,
@@ -231,6 +233,8 @@ export const Z_INDEX_MODALS = {
 
   WINNER: 19,
 
+  DEAL_LIST: 19,
+
   STATS: 20,
 
   MINI_TOURNEY: 20,
@@ -245,7 +249,7 @@ export const Z_INDEX_MODALS = {
 
   THEME: 20,
 
-  DEAL_LIST: 21,
+  BLOCKER_MODAL: 20,
 
   COMMON_MODAL: 21,
 

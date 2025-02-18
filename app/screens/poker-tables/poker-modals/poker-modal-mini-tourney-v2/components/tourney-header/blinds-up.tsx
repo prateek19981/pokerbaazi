@@ -1,6 +1,8 @@
-import { CustomFastText } from '@components'
+import { getImage } from '@assets'
+import { CustomFastText, CustomImageBackground } from '@components'
 import { COUNTDOWN_FORMAT, getCountDownInDHMSFormat } from '@utils'
 import React, { memo, useEffect, useRef, useState } from 'react'
+import { View } from 'react-native'
 import { styles } from './tourney-header.styles'
 
 interface IBlindsUpComponentProps {
@@ -32,7 +34,7 @@ export const BlindsUpComponentNGE = memo((props: IBlindsUpComponentProps) => {
 
   useEffect(() => {
     resetCountdownInterval()
-    if (nextLevelIn !== null && nextLevelIn >= 0) {
+    if (!isFinished && nextLevelIn !== null && nextLevelIn >= 0) {
       setNextLevelInValue(nextLevelIn)
       if (!isTourneyOnBreak) {
         countdownIntervalRef.current = setInterval(reduceNextLevelValue, 1000)
@@ -40,11 +42,15 @@ export const BlindsUpComponentNGE = memo((props: IBlindsUpComponentProps) => {
     } else {
       setNextLevelInValue(0)
     }
-  }, [nextLevelIn, isTourneyOnBreak])
+  }, [nextLevelIn, isTourneyOnBreak, isFinished])
 
   useEffect(() => (): void => {
     resetCountdownInterval()
   }, [])
 
-  return <CustomFastText style={[styles.Contents, styles.BlindsUpTextNGE]}>{blindsUpValue}</CustomFastText>
+  return (
+    <CustomImageBackground source={getImage('blinds_up_container')} style={styles.BlindsUpContainer}>
+      <CustomFastText style={styles.BlindsUpTextNGE}>{isFinished ? '--:--' : blindsUpValue}</CustomFastText>
+    </CustomImageBackground>
+  )
 })

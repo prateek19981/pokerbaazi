@@ -1,19 +1,16 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
-import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { getAvatarIcon, getAvatarImage } from '@assets'
 
 import { CustomImage, CustomView } from '@components'
+import { ACTIVE_AVATAR } from '@constants'
 import { images } from '@utils'
-import { styles } from './seat-avatar.styles'
-import { useStores } from '@models'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
+import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { DURATION_BLOCKS } from '../../../../poker-table-view.config'
 import { getAvatarRing, SeatAvatarProps, SeatAvatarRef } from './seat-avatar.props'
-import { getAvatarIcon, getAvatarImage } from '@assets'
-import { ACTIVE_AVATAR } from '@constants'
+import { styles } from './seat-avatar.styles'
 
 const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) => {
-
   const { avatar = 1 } = props
-  const store = useStores()
   const flipProgress = useSharedValue(0, true)
 
   const [seatFrame, setSeatFrame] = useState(images.image_frame_avatar)
@@ -24,10 +21,7 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
   const avatarStyle = useAnimatedStyle(() => {
     const rotate = interpolate(flipProgress.value, [0, 0.5, 0.5, 1], [0, -90, 90, 0])
     return {
-      transform: [
-        { rotateY: `${rotate}deg` },
-        { perspective: 1000 }
-      ],
+      transform: [{ rotateY: `${rotate}deg` }, { perspective: 1000 }]
     }
   })
 
@@ -40,14 +34,12 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
       setSeatAvatarImage(source)
       avatarIdRef.current = avatarId
     }
-
   }).current
 
-  const onImageLoadError = () => {
+  const onImageLoadError = useRef((): void => {
     // setting up default avatar in case of any image load error
-    const source = images[getAvatarIcon(1)]
-    setSeatAvatarImage(source)
-  }
+    setSeatAvatarImage(images[getAvatarIcon(1)])
+  }).current
 
   const setLbRank = useRef((lbRank: number) => {
     const lbRankImage = images[getAvatarRing(lbRank)]
@@ -55,9 +47,7 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
     setSeatFrame(lbRankImage)
   }).current
 
-  const getLbRank = useRef(() => {
-    return lbRankRef.current
-  }).current
+  const getLbRank = useRef(() => lbRankRef.current).current
 
   const flip = useRef(() => {
     flipProgress.value = withTiming(1, { duration: DURATION_BLOCKS.PLAYER_AVATAR_FLIP }, () => {
@@ -70,7 +60,7 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
   return (
     <Animated.View style={[styles.AvatarContainer, avatarStyle]}>
       <CustomView style={styles.AvatarRoundContainer}>
-        <CustomImage style={styles.Avatar} contentFit={'contain'} source={seatAvatarImage} onError={onImageLoadError}/>
+        <CustomImage style={styles.Avatar} contentFit={'contain'} source={seatAvatarImage} onError={onImageLoadError} />
       </CustomView>
       <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={seatFrame} />
     </Animated.View>

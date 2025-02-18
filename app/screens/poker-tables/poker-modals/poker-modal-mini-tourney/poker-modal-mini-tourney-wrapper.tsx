@@ -1,15 +1,12 @@
 import React, { forwardRef, useImperativeHandle, useRef, useState, JSX, Ref } from 'react'
 
 import { ModalType, SwipeModal, SwipeModalRef } from '@components'
-import { PokerTableType, useStores } from '@models'
+import { useStores } from '@models'
 import { Device } from '@utils'
 
 import { InitialMiniTourneyData, MiniTourneyData, PokerModalMiniTourneyProps } from './poker-modal-mini-tourney.props'
 import { styles } from './poker-modal-mini-tourney.styles'
 import { PokerModalMiniTourney } from './poker-modal-mini-tourney'
-import { PokerModalMiniTourneyV2 } from '../poker-modal-mini-tourney-v2/poker-modal-mini-tourney'
-import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
-import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 import { ActivityIndicator, View } from 'react-native'
 import { colors } from '@theme'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
@@ -28,15 +25,14 @@ export interface MiniTourneyRef {
 
 export const PokerModalMiniTourneyWrapper = forwardRef((_props: PokerModalMiniTourneyProps, ref: Ref<MiniTourneyRef>) => {
 
-  const pokerMiniTourneyModalRef = useRef<SwipeModalRef>(null)
   const store = useStores()
-  let table = store.PokerTables.activeTable as PokerTableType
   const [visible, setVisible] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(false)
-  const tourneyLobby = useRef<TTourneyDetailsV2Type | null>(null)
+  const [miniTourneyData, setMiniTourneyData] = useState<MiniTourneyData>(InitialMiniTourneyData)
+
+  const pokerMiniTourneyModalRef = useRef<SwipeModalRef>(null)
   const isModalOpen = useRef<boolean>(false)
   const miniTourneyDataRef = useRef<MiniTourneyData | null>(null)
-  const [miniTourneyData, setMiniTourneyData] = useState<MiniTourneyData>(InitialMiniTourneyData)
 
   const putData = useRef(() => {
     Logger.log(`PokerModalMiniTourney::putData - isModalOpen: ${isModalOpen.current}, miniTourneyDataRef: ${JSON.stringify(miniTourneyDataRef.current)}`)
@@ -46,12 +42,13 @@ export const PokerModalMiniTourneyWrapper = forwardRef((_props: PokerModalMiniTo
   }).current
 
   const getData = useRef(async () => {
+    const table = store.PokerTables?.activeTable as PokerTableView
     Logger.log(`PokerModalMiniTourney::getData - activeTable: ${table}`)
 
     try {
       const { tourneyId = 0, gameType = 1 } = table || {}
       Logger.log(`PokerModalMiniTourney::getData - gameType: ${gameType}, tourneyId: ${tourneyId}`)
-      const gameMiniTourney = await (table as PokerTableView)?.c.getTourneyDetails(Number(tourneyId), Number(gameType))
+      const gameMiniTourney = await table?.c.getTourneyDetails(Number(tourneyId), Number(gameType))
       const gameState: GameState = table?.c.gameState
       if (gameMiniTourney?.success) {
         const rebuyEndLevel: number = gameState?.rebuyEndLevel || 0
@@ -78,29 +75,14 @@ export const PokerModalMiniTourneyWrapper = forwardRef((_props: PokerModalMiniTo
     }
   }).current
 
-  const show = useRef(async () => {
+  const show = useRef(() => {
     setLoading(true)
     setVisible(true)
-    table = store.PokerTables.activeTable as PokerTableType
-    Logger.log(`PokerModalMiniTourney::show - activeTable: ${table}`)
-    if (table.newGameEngine) {
-      Logger.log(`PokerModalMiniTourney::show: newGameEngine - activeTable: ${table}`)
-      tourneyLobby.current = await (table as PokerTableViewNew).getTourneyLobby()
-      await Promise.all([
-        new Promise((resolve) => tourneyLobby.current?.getTourneyDetails().then(resolve)),
-        new Promise((resolve) => tourneyLobby.current?.getTableList().then(resolve)),
-        new Promise((resolve) => tourneyLobby.current?.getRankList().then(resolve)),
-        new Promise((resolve) => tourneyLobby.current?.getPrizeList().then(resolve))
-      ])
-      Logger.log(`PokerModalMiniTourney::show: newGameEngine - activeTable: ${tourneyLobby.current}`)
-      setLoading(false)
-    } else {
-      getData()
-    }
+    getData()
   }).current
 
   const hide = useRef(() => {
-    setVisible(false)
+    pokerMiniTourneyModalRef.current?.hide()
   }).current
 
   const onModalShow = useRef(() => {
@@ -108,14 +90,27 @@ export const PokerModalMiniTourneyWrapper = forwardRef((_props: PokerModalMiniTo
     putData()
   }).current
 
+  const onModalHide = useRef(() => {
+    isModalOpen.current = false
+    setVisible(false)
+    setLoading(false)
+    setMiniTourneyData(InitialMiniTourneyData)
+  }).current
+
   useImperativeHandle(ref, () => ({ show, hide }))
+
+  if (!visible) {
+    return null
+  }
 
   return (
     <SwipeModal
-      isVisible={visible}
+      isVisible={true}
       tag={'PokerModalMiniTourney'}
       ref={pokerMiniTourneyModalRef}
       onBackdropPress={hide}
+      onModalShow={onModalShow}
+      onModalHide={onModalHide}
       showHeader={false}
       horizontal={true}
       slideDirection={'right'}
@@ -125,17 +120,12 @@ export const PokerModalMiniTourneyWrapper = forwardRef((_props: PokerModalMiniTo
       modalStyle={styles.Modal}
       containerStyle={styles.ModalContainer}
       contentContainerStyle={styles.MainContainer}
-      onModalShow={onModalShow}
-      onModalHide={hide}
       enableSwipe={Device.isIOS}
       modalType={ModalType.REANIMATED}
     >
       {loading
         ? <Loader />
-        : table && table?.newGameEngine
-          ? <PokerModalMiniTourneyV2 tourneyLobby={tourneyLobby} onHide={hide} />
-          :
-          <PokerModalMiniTourney miniTourneyData={miniTourneyData} onHide={hide} />
+        : <PokerModalMiniTourney miniTourneyData={miniTourneyData} onHide={hide} />
       }
     </SwipeModal>
   )

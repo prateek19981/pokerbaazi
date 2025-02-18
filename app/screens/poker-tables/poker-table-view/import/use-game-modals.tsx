@@ -1,5 +1,6 @@
 import React, { JSX, RefObject, useMemo, useRef } from 'react'
 import { Keyboard } from 'react-native'
+import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new.ts'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
@@ -12,8 +13,14 @@ import {
   PokerModalBuyIn,
   PokerModalCommon,
   PokerModalDeal,
+  PokerModalDealNew,
+  PokerModalDealNewRef,
   PokerModalDealAction,
+  PokerModalDealActionNew,
+  PokerModalDealActionNewRef,
   PokerModalDealMessage,
+  PokerModalDealMessageNew,
+  PokerModalDealMessageNewRef,
   PokerModalEVChopAction,
   PokerModalEVChopActionRef,
   PokerModalFindingOpponents,
@@ -44,7 +51,6 @@ import {
   PokerModalTourneyBreakNewRef,
   PokerModalTourneyMessage,
   PokerModalTourneyMessageRef,
-  PokerModalTrophyInfo,
   PokerModalTrophyInfoRef,
   PokerModalWinnerPopup,
   PokerModalWinnerPopupRef,
@@ -78,8 +84,11 @@ export interface Modals {
   commonMessage: RefObject<Blocks>
   buyIn: RefObject<Blocks>
   dealAction: RefObject<Blocks>
+  dealActionNew: RefObject<PokerModalDealActionNewRef>
   deal: RefObject<Blocks>
+  dealNew: RefObject<PokerModalDealNewRef>
   dealMessage: RefObject<Blocks>
+  dealMessageNew: RefObject<PokerModalDealMessageNewRef>
   handStrengthMeter: RefObject<ModalHandStrengthMeterRef>
   handStrength: RefObject<PokerModalHandStrengthRef>
   gameInfo: RefObject<PokerModalGameInfoRef>
@@ -123,8 +132,11 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
     commonMessage: useRef<Blocks>(null),
     buyIn: useRef<Blocks>(null),
     dealAction: useRef<Blocks>(null),
+    dealActionNew: useRef<PokerModalDealActionNewRef>(null),
     deal: useRef<Blocks>(null),
+    dealNew: useRef<PokerModalDealNewRef>(null),
     dealMessage: useRef<Blocks>(null),
+    dealMessageNew: useRef<PokerModalDealMessageNewRef>(null),
     handStrengthMeter: useRef<ModalHandStrengthMeterRef>(null),
     handStrength: useRef<PokerModalHandStrengthRef>(null),
     gameInfo: useRef<PokerModalGameInfoRef>(null),
@@ -191,11 +203,13 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
       {(Device.isRelease || gameTableComponentsConfig.modalFindingOpponents) && table?.isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}
       {(Device.isRelease || gameTableComponentsConfig.modalBlocksGameMessage) && <PokerModalGameMessage ref={modals.gameMessage} />}
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && table?.isTourney && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
-      {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && <PokerModalDealMessage ref={modals.dealMessage} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && !table.newGameEngine && <PokerModalDealMessage ref={modals.dealMessage} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && table.newGameEngine && <PokerModalDealMessageNew ref={modals.dealMessageNew} />}
       {(Device.isRelease || gameTableComponentsConfig.modalBlockBombPot) && table.newGameEngine && <PokerModalBombPot ref={modals.bombPot} />}
 
       {/** Buttons in footer */}
-      {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && <PokerModalDealAction ref={modals.dealAction} table={table}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && !table.newGameEngine && <PokerModalDealAction ref={modals.dealAction} table={table} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && table.newGameEngine && <PokerModalDealActionNew ref={modals.dealActionNew} modals={modals}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalUserPostBlinds) && !table.isTourney && !table.isZoom && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalJoinWaitingList) && !table.isTourney && !table.isZoom && <PokerModalJoinWaitingList ref={modals.joinWaitingList} buyInRef={modals.buyIn} table={table} handleJoinSimilarTable={handleJoinSimilarTable} />}
       {(Device.isRelease || gameTableComponentsConfig.modalReJoinTable) && <PokerModalRejoin ref={modals.reJoin} table={table} />}
@@ -210,7 +224,8 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
       {/** Modals */}
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyBreak) && table.isTourney && !table.newGameEngine && <PokerModalTourneyBreak ref={modals.tourneyBreak} />}
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyBreak) && table.isTourney && table.newGameEngine && <PokerModalTourneyBreakNew ref={modals.tourneyBreakNew} />}
-      {(Device.isRelease || gameTableComponentsConfig.modalDeal) && table.isTourney && <PokerModalDeal ref={modals.deal} table={table} modals={modals}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalDeal) && table.isTourney && !table.newGameEngine && <PokerModalDeal ref={modals.deal} table={table} modals={modals}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalDeal) && table.isTourney && table.newGameEngine && <PokerModalDealNew ref={modals.dealNew} table={table as PokerTableViewNew} sharedComponents={sharedComponents} />}
       {(Device.isRelease || gameTableComponentsConfig.modalBuyIn) && !table.isTourney && !table.isZoom && <PokerModalBuyIn ref={modals.buyIn} table={table} sharedComponents={sharedComponents}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalReBuyModal) && !table.newGameEngine && table.isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalReBuyModal) && table.newGameEngine && table.isTourney && <PokerModalRebuyNew ref={modals.rebuyNew} table={table}/>}

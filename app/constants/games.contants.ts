@@ -167,7 +167,8 @@ export enum NUMBER_OF_CARDS {
 
 export enum COIN_TYPE {
   PRACTICE = 2,
-  CASH = 1
+  CASH = 1,
+  TICKET = 8
 }
 
 export enum TABLE_QUIT_REASON {

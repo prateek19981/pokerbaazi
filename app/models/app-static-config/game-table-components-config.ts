@@ -18,6 +18,7 @@ export const gameTableComponentsConfig = {
   blockTimings: true,
   blockWinners: true,
   blockChatsBubble: true,
+  blockDealsStatus: true,
   blockEmojis: true,
   blockSplashThePot: true,
   blockLeaderboard: true,

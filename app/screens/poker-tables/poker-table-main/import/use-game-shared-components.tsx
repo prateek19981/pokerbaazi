@@ -32,6 +32,8 @@ import {
   PokerModalMissionsRef,
   PokerModalTransferWinningsRef,
   PokerModalMiniTourneyWrapper,
+  IPokerModalMiniTourneyV2Ref,
+  PokerModalMiniTourneyV2,
   PokerModalTrophyInfo,
   PokerModalTrophyInfoRef
 } from '../../poker-modals'
@@ -74,6 +76,7 @@ export interface SharedComponentsRef {
   stats: RefObject<PokerModalStatsRef>
   splashStats: RefObject<PokerModalSplashStatsRef>
   miniTourney: RefObject<MiniTourneyRef>
+  miniTourneyV2: RefObject<IPokerModalMiniTourneyV2Ref>
   handHistory: RefObject<PokerModalHandHistoryRef>
   chat: RefObject<PokerModalChatRef>
   leaderboard: RefObject<PokerModalLeaderboardRef>
@@ -113,6 +116,7 @@ export const useGameSharedComponents = function(): {
     stats: useRef<PokerModalStatsRef>(null),
     splashStats: useRef<PokerModalSplashStatsRef>(null),
     miniTourney: useRef<MiniTourneyRef>(null),
+    miniTourneyV2: useRef<IPokerModalMiniTourneyV2Ref>(null),
     handHistory: useRef<PokerModalHandHistoryRef>(null),
     chat: useRef<PokerModalChatRef>(null),
     leaderboard: useRef<PokerModalLeaderboardRef>(null),
@@ -146,6 +150,7 @@ export const useGameSharedComponents = function(): {
       {(Device.isRelease || gameTableComponentsConfig.modalGameTableStats) && <PokerModalStats ref={componentsRef.stats} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalGameTableSplashStats) && <PokerModalSplashStats ref={componentsRef.splashStats} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalMiniTourney) && <PokerModalMiniTourneyWrapper ref={componentsRef.miniTourney} componentsRef={componentsRef}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalMiniTourney) && <PokerModalMiniTourneyV2 ref={componentsRef.miniTourneyV2} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalHandHistory) && <PokerModalHandHistory ref={componentsRef.handHistory} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalChat) && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalChat) && <PokerModalLeaderboard ref={componentsRef.leaderboard} componentsRef={componentsRef}/>}

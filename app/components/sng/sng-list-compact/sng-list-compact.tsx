@@ -76,7 +76,8 @@ export const SngListCompact = observer((props: SngListCompactProps) => {
         serverUrl: tourney.serverUrl,
         tourneyName: tourney.tourneyName,
         tourneyShortName: tourney.tourneyShortName,
-        lobbyId: LOBBY_TYPE.SNG
+        lobbyId: LOBBY_TYPE.SNG,
+        isNGE: false
       }
     })
   }).current

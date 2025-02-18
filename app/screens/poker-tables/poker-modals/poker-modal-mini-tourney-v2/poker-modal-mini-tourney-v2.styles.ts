@@ -1,10 +1,26 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { colors, fonts } from '@theme'
+import { colors, fonts, pokerTableColors } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
-import { MODAL_WIDTH } from '../constants'
+import { TOURNEY_MODAL_WIDTH } from '../constants'
 
 export const styles = StyleSheet.create({
+  ModalContainer: {
+    height: Device.screenHeight,
+    width: TOURNEY_MODAL_WIDTH,
+    alignSelf: 'flex-end'
+  } as ViewStyle,
+
+  MainContainer: {
+    width: TOURNEY_MODAL_WIDTH,
+    backgroundColor: pokerTableColors.sideDrawerBackgroundColorV2,
+    height: Device.screenHeight
+  } as ViewStyle,
+
+  Modal: {
+    zIndex: Z_INDEX_MODALS.MINI_TOURNEY
+  } as ViewStyle,
+
   BottomContainer: {
     flex: 1
   } as ViewStyle,
@@ -16,10 +32,6 @@ export const styles = StyleSheet.create({
 
   TabBarIOS: {
     backgroundColor: colors.palette.black
-  } as ViewStyle,
-
-  Modal: {
-    zIndex: Z_INDEX_MODALS.MINI_TOURNEY
   } as ViewStyle,
 
   TabBarAndroid: {
@@ -49,8 +61,6 @@ export const styles = StyleSheet.create({
 
   LoaderContainer: {
     flex: 1,
-    width: MODAL_WIDTH,
-    backgroundColor: colors.modalBackgroundColor,
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
@@ -68,30 +78,13 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
-  InsetTopView: {
-    opacity: 0.6,
-    backgroundColor: colors.palette.black11
-  } as ViewStyle,
-
-  ModalContainer: {
-    height: Device.screenHeight,
-    width: MODAL_WIDTH,
-    alignSelf: 'flex-end'
-  } as ViewStyle,
-
-  MainContainer: {
-    width: MODAL_WIDTH,
-    backgroundColor: colors.modalBackgroundColor,
-    height: Device.screenHeight
-  } as ViewStyle,
-
   FlexOne: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   LottieError: {
     flex: 1,
-    backgroundColor: colors.modalBackgroundColor
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2
   } as ViewStyle,
 
   TabsContainer: {
@@ -103,7 +96,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     height: 38,
     marginTop: 0,
-    backgroundColor: colors.modalHeaderBackgroundColor
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2
   } as ViewStyle,
 
   TabLabelContainer: {
@@ -113,9 +106,8 @@ export const styles = StyleSheet.create({
 
   TabLabelText: {
     color: colors.palette.white,
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    lineHeight: 20
+    fontFamily: fonts.medium,
+    fontSize: 12
   } as TextStyle,
 
   ActiveTabIndicator: {

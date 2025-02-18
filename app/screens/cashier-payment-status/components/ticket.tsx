@@ -2,7 +2,7 @@ import React from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomLinearGradient, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, Icon, } from '@components'
+import { CustomLinearGradient, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { images, DATE_FORMAT, getFormattedDateInUTC } from '@utils'
 import { useTheme } from '@theme'
 
@@ -13,8 +13,9 @@ interface TicketProps {
   name: string
   time: string | number
   serverId: string
-  serverUrl:string
+  serverUrl: string
   tourneyId: any
+  isNGE?: boolean
   displayEndTime: string
   endDate?: string
   containerStyle?: StyleProp<ViewStyle>
@@ -25,7 +26,7 @@ interface TicketProps {
 export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { name, time, serverId, serverUrl, tourneyId, containerStyle = {}, onClick = () => {}, ticketRedirection, endDate } = props
+  const { name, time, serverId, serverUrl, tourneyId, containerStyle = {}, onClick = () => {}, ticketRedirection, endDate, isNGE = false } = props
   const navigation = useNavigation()
   const date = new Date(time)
   const gradient = isDark ? [colors.palette.grey81, colors.palette.grey81] : [colors.palette.lighterGrey, colors.palette.offWhite]
@@ -37,7 +38,7 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
           tourneyId,
           serverId,
           serverUrl,
-          tourneyName: name,
+          tourneyName: name
         },
         endDate
       })
@@ -45,45 +46,46 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
     }
     if (serverUrl && serverId && name && tourneyId) {
       onClick()
-      navigation.navigate('HomeTourneyDetails', {
+      navigation.navigate(isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', {
         tourney: {
           tourneyId,
           serverId,
           serverUrl,
           tourneyName: name,
-        },
+          isNGE
+        }
       })
     }
   }
 
   return (
     <CustomTouchableOpacity onPress={onTicketPressNavigate}>
-    <CustomImageBackground source = {isDark ? getImage('tourney_item_background_dark') : getImage('tourney_item_background')} resizeMode={'stretch'} style={[styles.TicketContainer, containerStyle]}>
-      <View style={styles.Rectangle}>
-        {isDark ? <SVGS.TicketIconDark height={40} width={40} /> : <SVGS.TournamentTicketIcon height={40} width={40}/>}
-        <View style={styles.RightContainer}>
-          <CustomText style={styles.TournamentName} numberOfLines={1}>{name}</CustomText>
-          <View style={styles.Date}>
-            <CustomText style={styles.TournamentDate}>{getFormattedDateInUTC(date, DATE_FORMAT.DD_MMM_YYYY, true)}</CustomText>
-            <CustomLinearGradient
-              colors={gradient}
-              style={styles.Gradient}
-              start={{ x: 0, y: 0.5 }}
-              end={{ x: 1, y: 0.5 }}
-            >
-              <CustomText style={styles.TournamentTime}>
-                {getFormattedDateInUTC(date, DATE_FORMAT.HH + ':' + DATE_FORMAT.MM, true)}
-              </CustomText>
-            </CustomLinearGradient>
+      <CustomImageBackground source = {isDark ? getImage('tourney_item_background_dark') : getImage('tourney_item_background')} resizeMode={'stretch'} style={[styles.TicketContainer, containerStyle]}>
+        <View style={styles.Rectangle}>
+          {isDark ? <SVGS.TicketIconDark height={40} width={40} /> : <SVGS.TournamentTicketIcon height={40} width={40}/>}
+          <View style={styles.RightContainer}>
+            <CustomText style={styles.TournamentName} numberOfLines={1}>{name}</CustomText>
+            <View style={styles.Date}>
+              <CustomText style={styles.TournamentDate}>{getFormattedDateInUTC(date, DATE_FORMAT.DD_MMM_YYYY, true)}</CustomText>
+              <CustomLinearGradient
+                colors={gradient}
+                style={styles.Gradient}
+                start={{ x: 0, y: 0.5 }}
+                end={{ x: 1, y: 0.5 }}
+              >
+                <CustomText style={styles.TournamentTime}>
+                  {getFormattedDateInUTC(date, DATE_FORMAT.HH + ':' + DATE_FORMAT.MM, true)}
+                </CustomText>
+              </CustomLinearGradient>
+            </View>
           </View>
+          <Icon name={'more-arrow'} size={12} color={isDark ? colors.palette.greyF2 : colors.palette.black}/>
         </View>
-        <Icon name={'more-arrow'} size={12} color={isDark ? colors.palette.greyF2 : colors.palette.black}/>
-      </View>
-      <View style={styles.BottomPanel}>
-        <CustomImage source={images.tick_circle} style={styles.TickIcon}/>
-        <CustomText style={styles.BottomText}>Registered for Tournament</CustomText>
-      </View>
-    </CustomImageBackground>
+        <View style={styles.BottomPanel}>
+          <CustomImage source={images.tick_circle} style={styles.TickIcon}/>
+          <CustomText style={styles.BottomText}>Registered for Tournament</CustomText>
+        </View>
+      </CustomImageBackground>
     </CustomTouchableOpacity>
   )
 }

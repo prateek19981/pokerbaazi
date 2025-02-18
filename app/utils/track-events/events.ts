@@ -179,6 +179,10 @@ const RESPONSIBLE_GAMING_EVENTS = {
   RG_FAQ_CLICKED: 'rg_faq_clicked'
 }
 
+const NGE_TOURNAMENT_EVENTS = {
+  TOURNAMENT_TABLE_RANK_NUDGE_VIEWED: 'tour_game_table_nudge_viewed'
+}
+
 export const TRACK_EVENTS = {
   RAF_INVITE_AND_EARN: 'raf_invite_and_earn',
   RAF_MORE_OPTIONS: 'raf_more_options',
@@ -689,7 +693,8 @@ export const TRACK_EVENTS = {
   ...BAD_BEAT_COUNTER_EVENTS,
   ...SPLASH_THE_POT_EVENTS,
   ...GAME_CAREER_EVENTS,
-  ...RESPONSIBLE_GAMING_EVENTS
+  ...RESPONSIBLE_GAMING_EVENTS,
+  ...NGE_TOURNAMENT_EVENTS
 }
 
 export const EVENT_INITIATIONS = {

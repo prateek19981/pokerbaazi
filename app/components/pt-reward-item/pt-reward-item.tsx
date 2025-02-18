@@ -103,7 +103,7 @@ export const PTRewardItem = (props: PersonalisedTargetSummaryActiveTargetProps) 
         isNGE,
         status
       } = tournamentDetails
-      navigation.navigate('HomeTourneyDetails', {
+      navigation.navigate(isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', {
         tourney: {
           tourneyId: tourneyId,
           serverId: serverId,
@@ -198,24 +198,26 @@ export const PTRewardItem = (props: PersonalisedTargetSummaryActiveTargetProps) 
           </CustomView>
           {/* {cashback ? cashbackRow() : tickets.length > 0 && ticketRow()} */}
           {/* <CustomView style={styles.Flex1} /> */}
-          {!isPtExpired ? (
-            <CustomView style={styles.AlignSelfEnd}>
-              {!!claimCount && (
-                <CustomView style={styles.ClaimCountContainer}>
-                  <CustomText style={styles.ClaimCountText}>
-                    {claimCount}
-                    {'x Claimed'}
-                  </CustomText>
-                </CustomView>
-              )}
-              <CustomTouchableOpacity onPress={onPressClaim} style={[styles.ClaimButton, isClaimable && styles.ActiveClaimButton]}>
-                <CustomText style={[styles.ClaimText, isClaimable && styles.ActiveClaimText]}>{'Claim'}</CustomText>
-                {isClaimable && <PtShimmer count={3} animationWidth={160} duration={1000} />}
-              </CustomTouchableOpacity>
-            </CustomView>
-          ) : (
-            <CustomView style={styles.Width80} />
-          )}
+          {!isPtExpired
+            ? (
+              <CustomView style={styles.AlignSelfEnd}>
+                {!!claimCount && (
+                  <CustomView style={styles.ClaimCountContainer}>
+                    <CustomText style={styles.ClaimCountText}>
+                      {claimCount}
+                      {'x Claimed'}
+                    </CustomText>
+                  </CustomView>
+                )}
+                <CustomTouchableOpacity onPress={onPressClaim} style={[styles.ClaimButton, isClaimable && styles.ActiveClaimButton]}>
+                  <CustomText style={[styles.ClaimText, isClaimable && styles.ActiveClaimText]}>{'Claim'}</CustomText>
+                  {isClaimable && <PtShimmer count={3} animationWidth={160} duration={1000} />}
+                </CustomTouchableOpacity>
+              </CustomView>
+            )
+            : (
+              <CustomView style={styles.Width80} />
+            )}
         </CustomView>
         {/* {!!cashback && tickets.length > 0 && ticketRow()} */}
         {!isPtExpired && (!!coins || !!hands) && (

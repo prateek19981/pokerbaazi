@@ -14,11 +14,11 @@ const TourneyTicketComponent: FunctionComponent<TourneyTicketProps> = (props) =>
     if (ticket) {
       const { name: tourneyName, serverId, serverUrl, lobbyName, isNGE, tournamentId: tourneyId } = ticket
       if (tourneyName && serverId && serverUrl && tourneyId) {
-        const tourney = { tourneyId, serverId, gameType, serverUrl, tourneyName }
-        navigation.navigate('HomeTourneyDetails', { tourney })
+        const tourney = { tourneyId, serverId, gameType, serverUrl, tourneyName, isNGE }
+        navigation.navigate(isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', { tourney })
       } else if (isNGE && tourneyName && lobbyName && serverUrl && tourneyId) {
         const tourney = { tourneyId, lobbyName, isNGE, gameType, serverUrl, tourneyName }
-        navigation.navigate('HomeTourneyDetails', { tourney })
+        navigation.navigate(isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', { tourney })
       }
     }
   }, [ticket, gameType])

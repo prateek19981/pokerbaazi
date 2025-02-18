@@ -135,7 +135,9 @@ export const AllImages = [
   'modal_error_add_cash',
   'modal_error_try_again',
   'modal_error_already_seated',
+  'blinds_up_container',
   'chips_offload_icon',
+  'deal_flag',
 
   // OFC Images
   'background_ofc_1',
@@ -773,12 +775,14 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'modal_error_add_cash': return getSource(require('./poker-table/modal-error/modal-error-add-cash.webp'))
     case 'modal_error_override_topup': return getSource(require('./poker-table/modal-error/modal-error-override-topup.webp'))
     case 'modal_error_already_seated': return getSource(require('./poker-table/modal-error/modal-error-already-seated.webp'))
+    case 'blinds_up_container': return getSource(require('./poker-table/blinds-up-container.webp'))
 
     case 'image_thumb_slider_gameplay': return getSource(require('./common/thumb-slilder-gameplay.png'))
     case 'image_reanimated_thumb_slider': return getSource(require('./common/image-reanimated-thumb-slider.webp'))
 
     case 'winner_info_win_type_bg': return getSource(require('./poker-table/winner-info-win-type-bg.webp'))
     case 'chips_offload_icon': return getSource(require('./poker-table/chips-offload-icon.webp'))
+    case 'deal_flag': return getSource(require('./poker-table/deal-flag.webp'))
 
     // Bomb Pot
     case 'bomb_pot_table_icon': return getSource(require('./bomb-pot/bomb-pot-table-icon.webp'))

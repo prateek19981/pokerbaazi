@@ -1,6 +1,7 @@
 import { colors, fonts } from '@theme'
 
 import { Device } from '@utils'
+import { Z_INDEX_MODALS } from '../../screens/poker-tables/poker-table-view/poker-table-view.config'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
@@ -13,7 +14,7 @@ export const styles = StyleSheet.create({
     height: Device.screenHeight,
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: 20,
+    zIndex: Z_INDEX_MODALS.BLOCKER_MODAL,
     opacity: 1
   } as ViewStyle,
 

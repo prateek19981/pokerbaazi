@@ -29,10 +29,11 @@ const TournamentHighlightsListItemComponent = (props: ITournamentItem) => {
         serverUrl: tourney.serverURL,
         tourneyName: tourney.tournamentName,
         tourneyShortName: tourney.tournamentShortName,
-        listType: tourney.listType
+        listType: tourney.listType,
+        isNGE: tourney.isNGE
       }
     }
-    navigation.navigate('HomeTourneyDetails', params)
+    navigation.navigate(tourney.isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', params)
   }).current
 
   return (

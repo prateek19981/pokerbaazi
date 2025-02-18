@@ -350,6 +350,38 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.bold,
     color: colors.palette.red891C,
     fontSize: 12
-  }
+  } as TextStyle,
+
+  BetaTagOuterContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: 80,
+    height: 80,
+    overflow: 'hidden',
+    backgroundColor: colors.palette.transparent
+  } as ViewStyle,
+
+  BetaTagContainer: {
+    position: 'absolute',
+    top: 6,
+    left: -20,
+    transform: [{ rotate: '-45deg' }],
+    backgroundColor: colors.palette.blue04,
+    width: 80,
+    height: 22,
+    borderWidth: 1,
+    borderColor: colors.palette.blue3F,
+    borderRadius: 4,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  BetaTag: {
+    textAlign: 'center',
+    fontFamily: fonts.bold,
+    color: colors.palette.white,
+    fontSize: 11
+  } as TextStyle
 
 })

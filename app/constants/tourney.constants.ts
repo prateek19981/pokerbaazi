@@ -52,24 +52,6 @@ export const REGISTERED_TOURNEY_LISTING_STATUS_ORDER = {
   ANNOUNCED: 7
 }
 
-export const TOURNEY_STATUS = {
-  'Register': 1,
-  'Un-Register': 2,
-  'Late-Register': 4,
-  'BuyIn Unavailable': 9,
-  'finished': 6
-}
-
-export enum TOURNEY_COMBINED_STATUS {
-  REGISTER = 30,
-  UNREGISTER= 31,
-  LATE_REGISTER = 32,
-  REENTRY = 33,
-  BUYIN_UNAVAILABLE = 34,
-  FINISHED = 35,
-  CANCELLED = 36,
-}
-
 export interface IBlindStructure {
   level: number
   smallBlind: number

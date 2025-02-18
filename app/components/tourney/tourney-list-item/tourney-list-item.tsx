@@ -1,5 +1,5 @@
 import { getImage } from '@assets'
-import React, { FunctionComponent, memo, useCallback, useMemo } from 'react'
+import React, { FunctionComponent, JSX, memo, useCallback, useMemo } from 'react'
 import { View } from 'react-native'
 
 import { appendTextForSingular, convertNumberToCommasKLC, Device, getDate, getDateDiffInMilliseconds, getTime, images } from '@utils'
@@ -85,6 +85,19 @@ const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
 
 const prizeSeats = [0, 1]
 
+export const BetaTag = (): JSX.Element => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return (
+    <View style={styles.BetaTagOuterContainer}>
+      <CustomShadowedView style={styles.BetaTagContainer}>
+        <CustomFastText style={styles.BetaTag}>BETA</CustomFastText>
+      </CustomShadowedView>
+    </View>
+  )
+}
+
 const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props) => {
   const { tourney, onPress, style, isNewListing = false } = props
   const {
@@ -121,7 +134,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
 
   const store = useStores()
   const { showDebugInfo } = store.DebuggerStore
-  const { specialTourneyData } = store.AppStaticConfigStore?.tournamentConfig || {}
+  const { specialTourneyData, showBetaTagOnNGE = true } = store.AppStaticConfigStore?.tournamentConfig || {}
   const isTrophyCabinetEnabled = store.AppStaticConfigStore?.trophyCabinetConfig?.enabled
 
   const TourneyPresets = isNewListing ? TourneyListingPresets : isDark ? TourneyListPresetsDark : TourneyListPresets
@@ -266,6 +279,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
           )
           : null}
         {featured ? <FeaturedIcon /> : null}
+        {(showBetaTagOnNGE && isNGE) ? <BetaTag /> : null}
       </CustomShadowedView>
     </Container>
   )

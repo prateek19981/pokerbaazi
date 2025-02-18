@@ -21,6 +21,7 @@ export interface ITourneyHighlightsList {
   listType: string
   tournamentName: string
   tournamentShortName: string
+  isNGE?: boolean
   startTime: number
   tournamentWinAmount: number
   isPrizeTicket: boolean

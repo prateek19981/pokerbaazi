@@ -1,228 +1,338 @@
-import { CustomFastText, CustomImage } from '@components'
-import { TOURNEY_LIST_STATUS } from '@constants'
-import { PokerTableType, useStores } from '@models'
+import { getImage, Lotties } from '@assets'
+import { GameState, IDynamicLobbyData, IUserDynamicLobbyData, TOURNAMENT_STAGE } from '@baazi-games/connector-services'
+import { CustomFastText, CustomImage, CustomLottieView } from '@components'
+import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { Logger } from '@services'
-import { convertNumberToCommasKLC, images } from '@utils'
-import React, { memo} from 'react'
+import { convertNumberToCommasKLC } from '@utils'
+import { observer } from 'mobx-react-lite'
+import React, { useMemo } from 'react'
 import { View } from 'react-native'
+import { TTourneyDetailsV2Type } from '../../../../../../models/home-tourney-v2'
+import { PokerTableViewNew } from '../../../../../../models/poker-tables/poker-table-view-new.ts'
 
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
 import { BlindsUpComponentNGE } from './blinds-up'
 import { LateRegComponentNGE } from './late-reg'
 import Preset from './tourney-header.presets'
 import { styles } from './tourney-header.styles'
-import { TTourneyDetailsV2Type } from '../../../../../../models/home-tourney-v2'
 
 interface GameTableTournamentHeaderProps {
   tourneyDetails: TTourneyDetailsV2Type | null
+  table: PokerTableViewNew | null
 }
 
-export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
-  const { tourneyDetails } = props
+const HEADER_LABELS = {
+  totalPrize: 'Total Prize',
+  firstPrize: '1st Place',
+  nextPrize: 'Next Prize',
+  currentLevel: 'Level __LEVEL__',
+  nextLevel: 'Next Level',
+  myRank: 'My Rank',
+  entrants: 'Entrants',
+  paidPlaces: 'Paid',
+  nextPayJump: 'Next Pay Jump',
+  smallestStack: 'Smallest',
+  averageStack: 'Average',
+  largestStack: 'Largest'
+}
+
+const getPaidPlacesTexts = (
+  currentStage: TOURNAMENT_STAGE,
+  paidPlaces: number,
+  nextPayJumpAmount: number,
+  nextPayJumpRank: number,
+  nextPayJumpCoinTypeId: number
+): { headerText: string; valueText: string; subText: string } => {
+  if ([TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage)) {
+    if (nextPayJumpCoinTypeId === COIN_TYPE.CASH && nextPayJumpAmount) {
+      return {
+        headerText: HEADER_LABELS.nextPayJump,
+        valueText: `₹${convertNumberToCommasKLC(nextPayJumpAmount, true, false, true)}`,
+        subText: nextPayJumpRank >= 1 ? `(Rank ${nextPayJumpRank})` : ''
+      }
+    } else if (nextPayJumpCoinTypeId === COIN_TYPE.TICKET) {
+      return {
+        headerText: HEADER_LABELS.nextPayJump,
+        valueText: 'Ticket',
+        subText: nextPayJumpRank >= 1 ? `(Rank ${nextPayJumpRank})` : ''
+      }
+    }
+  }
+
+  return {
+    headerText: HEADER_LABELS.paidPlaces,
+    valueText: paidPlaces > 0 ? `${paidPlaces}` : '-',
+    subText: ''
+  }
+}
+
+export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) => {
+  const { tourneyDetails, table } = props
   Logger.log(`TourneyHeader::render - tourneyDetails: ${JSON.stringify(tourneyDetails)}`)
 
+  const dynamicLobbyData: IDynamicLobbyData | null = (tourneyDetails?.dynamicLobbyData as IDynamicLobbyData) || null
+  const userDynamicLobbyData: IUserDynamicLobbyData | null = (tourneyDetails?.userDynamicLobbyData as IUserDynamicLobbyData) || null
+
   const {
-    lateRegEndTime = 0,
-    tourneyName,
-    currentLevel,
-    nextLevelIn = 0,
-    nextLevel,
-    prizeAmount = 0,
-    entrants,
-    status = TOURNEY_LIST_STATUS.ANNOUNCED,
-    lateRegAvailable = false,
-    reEntries,
-    largestStake,
-    averageStake,
-    smallestStake,
-    isBounty,
-    addOnCount,
-    rank = '-',
-    remainingPlayers = 0,
-    paidPlayers = '-',
-    playersEliminated,
-    bountyCollected = 0,
-    isTourneyOnBreak = false,
-    firstPrize = '-',
-    nextPrize = '-',
+    tournamentName = '',
+    uniquePlayerCount = 0,
+    remainingPlayerCount = 0,
+    reentryRebuyCount = 0,
+    averageStack = 0,
+    largestStack = 0,
+    smallestStack = 0,
+    currentBlindLevel = {
+      tournamentLevel: 0,
+      smallBlind: 0,
+      bigBlind: 0,
+      ante: 0
+    },
+    nextBlindLevel = {
+      tournamentLevel: 0,
+      smallBlind: 0,
+      bigBlind: 0,
+      ante: 0
+    },
+    nextLevelInSec = 0,
+    totalPrizePool = 0,
+    paidPlaces = 0,
+    firstPrizeAmount = 0,
+    firstPrizeCoinTypeId = 1,
+    lateRegistrationEndingTimeStamp = 0,
+    isLateRegistrationActive = false,
+    nextPrizeAmount = 0,
     nextPrizeRank = 0,
-    isAddOnAvailable,
-    gameLevel
-  } = tourneyDetails || {}
+    nextPrizeCoinTypeId = 1,
+    nextPayJumpAmount,
+    nextPayJumpCoinTypeId,
+    nextPayJumpRank,
+    isTourneyOnBreak = false,
+    tournamentStatus,
+    nextBreakInSeconds = 0
+  } = dynamicLobbyData || {}
 
-  const store = useStores()
-  const table = store.PokerTables.activeTable as PokerTableType
-  const gameState = table?.c?.gameState || {}
+  const nextBreakInValue = useMemo(() => {
+    const breakInMins = Math.ceil((nextBreakInSeconds || 0) / 60)
+    return breakInMins ? `${breakInMins}m` : ''
+  }, [nextBreakInSeconds])
 
-  const isFinished = Number(status) === TOURNEY_LIST_STATUS.FINISHED
+  const { myRank = 0, isUserBurstout = false } = userDynamicLobbyData
 
-  const formattedCurrentLevel = currentLevel
-    ? convertNumberToCommasKLC(currentLevel.split('/')[0], true, false, true) +
-      '/' +
-      convertNumberToCommasKLC(currentLevel.split('/')[1], true, false, true)
-    : '-'
+  const gameState: GameState | undefined | null = table?.c?.gameState || undefined
 
-  const formattedNextLevel =
-    nextLevel && !isFinished
-      ? convertNumberToCommasKLC(nextLevel.split('/')[0], true, false, true) +
-        '/' +
-        convertNumberToCommasKLC(nextLevel.split('/')[1], true, false, true)
-      : '-'
+  const isFinished = tournamentStatus === TOURNEY_LIST_STATUS.FINISHED
 
-  const formatPrizeAmount = convertNumberToCommasKLC(prizeAmount, true, false, true)
+  const formattedCurrentLevel = useMemo(() => {
+    if (currentBlindLevel?.smallBlind && currentBlindLevel?.bigBlind) {
+      return `${convertNumberToCommasKLC(currentBlindLevel.smallBlind, true, false, true)}/${convertNumberToCommasKLC(currentBlindLevel.bigBlind, true, false, true)}`
+    }
+    return '-'
+  }, [currentBlindLevel?.smallBlind, currentBlindLevel?.bigBlind])
+
+  const formattedNextLevel = useMemo(() => {
+    if (!isFinished && nextBlindLevel?.smallBlind && nextBlindLevel?.bigBlind) {
+      return `${convertNumberToCommasKLC(nextBlindLevel.smallBlind, true, false, true)}/${convertNumberToCommasKLC(nextBlindLevel.bigBlind, true, false, true)}`
+    }
+    return '-'
+  }, [isFinished, nextBlindLevel?.smallBlind, nextBlindLevel?.bigBlind])
+
+  const myRankText = useMemo(() => {
+    let text: string = '-'
+    if (myRank) {
+      text = String(myRank)
+      if (!isUserBurstout && remainingPlayerCount) {
+        text += `/${remainingPlayerCount}`
+      }
+    }
+    return text
+  }, [myRank, isUserBurstout, remainingPlayerCount])
+
+  const entrantsText = useMemo(() => {
+    let text: string = '-'
+    if (remainingPlayerCount && !isFinished) {
+      text = `${remainingPlayerCount}`
+      if (uniquePlayerCount) {
+        text += `/${uniquePlayerCount + (reentryRebuyCount || 0)}`
+      }
+    } else {
+      if (uniquePlayerCount) {
+        text = `${uniquePlayerCount + (reentryRebuyCount || 0)}`
+      }
+    }
+    return text
+  }, [remainingPlayerCount, uniquePlayerCount, reentryRebuyCount, isFinished])
+
+  const nextPrizeAmountText = useMemo(() => {
+    if (nextPrizeCoinTypeId === COIN_TYPE.CASH && nextPrizeAmount) {
+      return `₹${convertNumberToCommasKLC(nextPrizeAmount, true, false, true)}`
+    } else if (nextPrizeCoinTypeId === COIN_TYPE.TICKET) {
+      return 'Ticket'
+    }
+    return '-'
+  }, [nextPrizeCoinTypeId, nextPrizeAmount])
+
+  const firstPrizeAmountText = useMemo(() => {
+    if (firstPrizeCoinTypeId === COIN_TYPE.CASH && firstPrizeAmount) {
+      return `₹${convertNumberToCommasKLC(firstPrizeAmount, true, false, true)}`
+    } else if (firstPrizeCoinTypeId === COIN_TYPE.TICKET) {
+      return 'Ticket'
+    }
+    return '-'
+  }, [firstPrizeCoinTypeId, firstPrizeAmount])
 
   const isBB = table?.isStackBB
   const formattedLargestStake =
-    largestStake && !isFinished
-      ? String(PokerGameUtils.getFormattedGameBalance(largestStake, gameState?.gameBigBlind, isBB)).replace('BB', '')
+    largestStack && !isFinished
+      ? String(PokerGameUtils.getFormattedGameBalance(largestStack, gameState?.gameBigBlind, isBB)).replace('BB', '')
       : '-'
   const formattedAverageStake =
-    averageStake && !isFinished
-      ? String(PokerGameUtils.getFormattedGameBalance(averageStake, gameState?.gameBigBlind, isBB)).replace('BB', '')
+    averageStack && !isFinished
+      ? String(PokerGameUtils.getFormattedGameBalance(averageStack, gameState?.gameBigBlind, isBB)).replace('BB', '')
       : '-'
   const formattedSmallestStake =
-    smallestStake && !isFinished
-      ? String(PokerGameUtils.getFormattedGameBalance(smallestStake, gameState?.gameBigBlind, isBB)).replace('BB', '')
+    smallestStack && !isFinished
+      ? String(PokerGameUtils.getFormattedGameBalance(smallestStack, gameState?.gameBigBlind, isBB)).replace('BB', '')
       : '-'
 
-  const tourneyBadge = Preset[status] || Preset[1]
+  const tourneyBadge = Preset[tournamentStatus] || Preset[1]
+
+  const paidPlacesTexts = getPaidPlacesTexts(
+    table?.currentStage || TOURNAMENT_STAGE.UNKNOWN,
+    paidPlaces,
+    nextPayJumpAmount,
+    nextPayJumpRank,
+    nextPayJumpCoinTypeId
+  )
 
   return (
     <View style={styles.Container}>
       <View style={styles.TourneyNameHeader}>
-        <CustomFastText style={styles.TitleLabel}>{tourneyName}</CustomFastText>
+        <CustomImage source={getImage('trophy_yellow_icon_24px')} style={styles.TrophyImage} />
+        <CustomFastText style={styles.TourneyNameText} numberOfLines={1}>
+          {tournamentName}
+        </CustomFastText>
       </View>
-      <View style={styles.Separator} />
-      <View style={styles.OuterContainer}>
-        <View style={styles.InnerContainer}>
-          <View style={styles.LevelContainer}>
-            <CustomFastText style={styles.InnerHeader}>Level {gameLevel}</CustomFastText>
-            <CustomFastText style={styles.Contents}>{formattedCurrentLevel}</CustomFastText>
-          </View>
-          <View style={styles.BlindsContainer}>
-            <CustomFastText style={styles.InnerHeader}>Blinds up in</CustomFastText>
-            <View style={styles.BlindsUpContainer}>
-              <BlindsUpComponentNGE nextLevelIn={nextLevelIn} isFinished={isFinished} isTourneyOnBreak={isTourneyOnBreak} />
-            </View>
-          </View>
-          <View style={styles.NextLevelContainer}>
-            <CustomFastText style={styles.InnerHeader}>Next Level</CustomFastText>
-            <CustomFastText style={styles.Contents}>{formattedNextLevel}</CustomFastText>
-          </View>
-        </View>
-        <View style={styles.InnerContainer}>
-          <View style={styles.RankingContainer}>
-            <CustomFastText style={styles.InnerHeader}>My Rank</CustomFastText>
-            <CustomFastText style={[styles.Contents, styles.MyRank]}>{rank}</CustomFastText>
-          </View>
-          <View style={styles.PrizeAmtContainer}>
-            <CustomImage style={styles.CupImage} source={images.image_cup} />
-            <CustomFastText style={[styles.Contents, styles.ContentValue, styles.PrizeText]}>{formatPrizeAmount}</CustomFastText>
-          </View>
-          <View style={styles.EntrantsContainer}>
-            <CustomFastText style={styles.InnerHeader}>Entrants</CustomFastText>
-            <CustomFastText style={styles.Contents}>{entrants || '-'}</CustomFastText>
-            {remainingPlayers && !isFinished
+      {!isFinished && (isTourneyOnBreak || nextBreakInValue)
+        ? (
+          <View style={styles.BreakContainer}>
+            <CustomLottieView
+              style={styles.BreakLottie}
+              source={Lotties.AlarmClock}
+              loop={isTourneyOnBreak}
+              autoPlay={isTourneyOnBreak}
+              speed={0.2}
+            />
+            {isTourneyOnBreak
               ? (
-                <View style={styles.RemainingPlayersContainer}>
-                  <CustomFastText style={styles.RemainingPlayerText}>
-                    {`${remainingPlayers} `}
-                    <CustomFastText style={styles.RemainingPlayerText}>Remaining</CustomFastText>
-                  </CustomFastText>
-                </View>
+                <CustomFastText style={styles.BreakText}>{'Tournament is on break'}</CustomFastText>
               )
-              : null}
-          </View>
-        </View>
-        <View style={styles.InnerContainer}>
-          <View style={styles.EntrantsContainer}>
-            <CustomFastText style={styles.InnerHeader}>Paid</CustomFastText>
-            <CustomFastText style={styles.Contents}>{paidPlayers || '-'}</CustomFastText>
-          </View>
-          <View style={styles.LateRegContainer}>
-            <>
-              <View style={[styles.LateRegButton, { backgroundColor: tourneyBadge.backgroundColor }]}>
-                <CustomFastText style={[styles.Contents, styles.PD0, styles.LateRegTitle]}>{tourneyBadge.title}</CustomFastText>
-              </View>
-              <LateRegComponentNGE lateRegAvailable={lateRegAvailable} lateRegEndTime={lateRegEndTime} isTourneyOnBreak={isTourneyOnBreak} />
-              {isTourneyOnBreak && !isFinished
+              : nextBreakInValue
                 ? (
-                  <CustomFastText style={[styles.Contents, styles.TourneyBreakText, styles.FS11]}>Tournament is on break</CustomFastText>
+                  <CustomFastText style={styles.NextBreakText}>
+                    {'Next break starts in '}
+                    <CustomFastText style={styles.BreakTextValue}>{nextBreakInValue}</CustomFastText>
+                  </CustomFastText>
                 )
                 : null}
-            </>
           </View>
-          <View style={styles.EntrantsContainer}>
-            <CustomFastText style={styles.InnerHeader}>{isAddOnAvailable ? 'Re-buys' : 'Re-entries'}</CustomFastText>
-            <CustomFastText style={styles.Contents}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A` : reEntries || '-'}</CustomFastText>
-          </View>
-        </View>
-        {/* <View style={styles.Separator} /> */}
-      </View>
+        )
+        : null}
       <View style={styles.Separator} />
       <View style={styles.OuterContainer}>
-        <View style={styles.InnerContainer}>
-          <View style={styles.EntrantsContainer}>
-            <CustomFastText style={styles.InnerHeader}>Largest</CustomFastText>
-            <CustomFastText style={styles.Contents}>
-              {formattedLargestStake}
-              {isBB ? <CustomFastText style={[styles.Contents, styles.AmountBB]}>BB</CustomFastText> : null}
-            </CustomFastText>
+        <View style={styles.TourneyStatusContainer}>
+          <View style={[styles.TournamentStatusButton, { backgroundColor: tourneyBadge.backgroundColor }]}>
+            <CustomFastText style={styles.TournamentStatusTitle}>{tourneyBadge.title}</CustomFastText>
           </View>
-          <View style={styles.LateRegContainer}>
-            <CustomFastText style={styles.InnerHeader}>Average</CustomFastText>
-            <CustomFastText style={styles.Contents}>
-              {formattedAverageStake}
-              {isBB ? <CustomFastText style={[styles.Contents, styles.AmountBB]}>BB</CustomFastText> : null}
-            </CustomFastText>
-          </View>
-          <View style={styles.EntrantsContainer}>
-            <CustomFastText style={styles.InnerHeader}>Smallest</CustomFastText>
-            <CustomFastText style={styles.Contents}>
-              {formattedSmallestStake}
-              {isBB ? <CustomFastText style={[styles.Contents, styles.AmountBB]}>BB</CustomFastText> : null}
-            </CustomFastText>
-          </View>
+          <LateRegComponentNGE
+            lateRegAvailable={isLateRegistrationActive}
+            lateRegEndTime={lateRegistrationEndingTimeStamp}
+            isTourneyOnBreak={isTourneyOnBreak}
+          />
         </View>
-        <View style={styles.InnerContainer}>
-          <View style={[styles.EntrantsContainer, styles.EntrantsContainerFlexRow]}>
-            <CustomImage style={styles.CupImagePrize} source={images.image_first_prize} />
-            <View>
-              <CustomFastText style={styles.InnerHeader}>1st Prize</CustomFastText>
-              <CustomFastText style={styles.Contents}>{`₹${convertNumberToCommasKLC(firstPrize, false, true, true)}`}</CustomFastText>
-            </View>
-          </View>
-          <View style={[styles.EntrantsContainer, styles.EntrantsContainerFlexRow]}>
-            <CustomImage style={styles.CupImageNextPrize} source={images.image_next_prize} />
-            <View>
+        <View style={styles.InnerContentContainer}>
+          <View style={styles.InnerContainer}>
+            <View style={styles.LevelRowContainer}>
               <CustomFastText style={styles.InnerHeader}>
-                Next Prize
-                <CustomFastText style={[styles.InnerHeader, styles.InnerHeaderRank]}>
-                  {nextPrizeRank ? ` (Rank ${nextPrizeRank})` : ''}
-                </CustomFastText>
+                {HEADER_LABELS.currentLevel.replace('__LEVEL__', String(currentBlindLevel?.tournamentLevel || ''))}
               </CustomFastText>
-              <CustomFastText style={styles.Contents}>{`₹${convertNumberToCommasKLC(nextPrize, false, true, true)}`}</CustomFastText>
+              <CustomFastText style={styles.Contents}>{formattedCurrentLevel}</CustomFastText>
+            </View>
+            <View style={styles.LevelRowContainer}>
+              <BlindsUpComponentNGE nextLevelIn={nextLevelInSec} isFinished={isFinished} isTourneyOnBreak={isTourneyOnBreak} />
+            </View>
+            <View style={styles.LevelRowContainer}>
+              <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.nextLevel}</CustomFastText>
+              <CustomFastText style={styles.Contents}>{formattedNextLevel}</CustomFastText>
             </View>
           </View>
+          <View style={styles.InnerContainer}>
+            <View style={styles.PrizeRowContainer}>
+              <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.totalPrize}</CustomFastText>
+              <CustomFastText style={[styles.Contents, styles.Prize]}>{`₹${convertNumberToCommasKLC(totalPrizePool, true, false, true)}`}</CustomFastText>
+            </View>
+            <View style={styles.PrizeRowContainer}>
+              <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.firstPrize}</CustomFastText>
+              <CustomFastText style={[styles.Contents, styles.Prize]}>{firstPrizeAmountText}</CustomFastText>
+            </View>
+            <View style={styles.PrizeRowContainer}>
+              <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.nextPrize}</CustomFastText>
+              <CustomFastText style={[styles.Contents, styles.Prize]}>{nextPrizeAmountText}</CustomFastText>
+              {nextPrizeRank ? <CustomFastText style={styles.ContentsSubText}>{`(Rank ${nextPrizeRank})`}</CustomFastText> : null}
+            </View>
+          </View>
+          <View style={styles.InnerContainer}>
+            <View style={styles.ParticipantsRowContainer}>
+              <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.myRank}</CustomFastText>
+              <CustomFastText style={styles.Contents}>{myRankText}</CustomFastText>
+            </View>
+            <View style={styles.ParticipantsRowContainer}>
+              <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.entrants}</CustomFastText>
+              <CustomFastText style={styles.Contents}>{entrantsText}</CustomFastText>
+              {reentryRebuyCount
+                ? (
+                  <CustomFastText style={styles.ContentsSubText}>{`(${reentryRebuyCount} Re-Entries)`}</CustomFastText>
+                )
+                : null}
+            </View>
+            <View style={styles.ParticipantsRowContainer}>
+              <CustomFastText style={styles.InnerHeader}>{paidPlacesTexts.headerText}</CustomFastText>
+              <CustomFastText style={[styles.Contents, styles.Prize]}>{paidPlacesTexts.valueText}</CustomFastText>
+              {paidPlacesTexts.subText
+                ? (
+                  <CustomFastText style={styles.ContentsSubText}>{paidPlacesTexts.subText}</CustomFastText>
+                )
+                : null}
+            </View>
+          </View>
+          {!isFinished
+            ? (
+              <View style={styles.InnerContainer}>
+                <View style={styles.StackRowContainer}>
+                  <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.smallestStack}</CustomFastText>
+                  <CustomFastText style={[styles.Contents, styles.Stack]}>
+                    {formattedSmallestStake}
+                    {isBB ? <CustomFastText style={[styles.Contents, styles.Stack, styles.AmountBB]}>BB</CustomFastText> : null}
+                  </CustomFastText>
+                </View>
+                <View style={styles.StackRowContainer}>
+                  <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.averageStack}</CustomFastText>
+                  <CustomFastText style={[styles.Contents, styles.Stack]}>
+                    {formattedAverageStake}
+                    {isBB ? <CustomFastText style={[styles.Contents, styles.Stack, styles.AmountBB]}>BB</CustomFastText> : null}
+                  </CustomFastText>
+                </View>
+                <View style={styles.StackRowContainer}>
+                  <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.largestStack}</CustomFastText>
+                  <CustomFastText style={[styles.Contents, styles.Stack]}>
+                    {formattedLargestStake}
+                    {isBB ? <CustomFastText style={[styles.Contents, styles.Stack, styles.AmountBB]}>BB</CustomFastText> : null}
+                  </CustomFastText>
+                </View>
+              </View>
+            )
+            : null}
         </View>
       </View>
-      {isBounty && (
-        <>
-          <View style={styles.Separator} />
-          <View style={styles.OuterContainer}>
-            <View style={styles.InnerContainer}>
-              <View style={styles.EntrantsContainer}>
-                <CustomFastText style={styles.InnerHeader}>Players Eliminated</CustomFastText>
-                <CustomFastText style={styles.Contents}>{playersEliminated}</CustomFastText>
-              </View>
-              <View style={styles.EntrantsContainer}>
-                <CustomFastText style={styles.InnerHeader}>Bounty Collected</CustomFastText>
-                <CustomFastText style={styles.Contents}>{convertNumberToCommasKLC(bountyCollected, true, false, true)}</CustomFastText>
-              </View>
-            </View>
-          </View>
-        </>
-      )}
       <View style={styles.Separator} />
     </View>
   )

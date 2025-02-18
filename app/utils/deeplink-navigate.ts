@@ -310,8 +310,9 @@ export const deeplinkNavigate = async (item: DeeplinkNavigationDataType, source 
     const serverId = item.redirectionParams.tournamentServerId || item.redirectionParams.extraParams?.tournamentServerId
     const serverUrl = item.redirectionParams.tournamentServerUrl || item.redirectionParams.extraParams?.tournamentServerUrl
     const tourneyName = item.redirectionParams.tournamentName || item.redirectionParams.extraParams?.tournamentName || 'Tournament'
+    const isNGE = item.redirectionParams.isNGE || item.redirectionParams.extraParams?.isNGE || false
     if (tourneyId && serverId && serverUrl && tourneyName) {
-      RootNavigation.navigate('HomeTourneyDetails', {
+      RootNavigation.navigate(isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', {
         tourney: { tourneyId, serverId, serverUrl, tourneyName },
         ...item.redirectionParams.extraParams
       })

@@ -1,92 +1,146 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { MODAL_WIDTH } from '../../../constants'
+import { TOURNEY_MODAL_WIDTH } from '../../../constants'
 
 export const ITEM_HEIGHT = 40
+const TABLE_ICON_WIDTH = 50
+const TABLE_PADDING_LEFT = 20
+const TABLE_WIDTH = TABLE_ICON_WIDTH + TABLE_PADDING_LEFT
+
+const PLAYERS_WIDTH = 65
+const ARROW_WIDTH = 36
 
 export const styles = StyleSheet.create({
+
+  // HEADER Styles Start
+  HeaderContainer: {
+    flexDirection: 'row',
+    height: 30,
+    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: TOURNEY_MODAL_WIDTH
+  } as ViewStyle,
+
+  TableHeaderText: {
+    fontSize: 11,
+    fontFamily: fonts.medium,
+    color: colors.palette.greyb3,
+    textAlign: 'center'
+  } as TextStyle,
+
+  TableHeaderTextTable: {
+    width: TABLE_WIDTH,
+    paddingLeft: TABLE_PADDING_LEFT
+  } as TextStyle,
+
+  TableHeaderTextPlayers: {
+    width: PLAYERS_WIDTH
+  } as TextStyle,
+
+  TableHeaderTextMinMax: {
+    flex: 1,
+    paddingLeft: 4,
+    textAlign: 'left'
+  } as TextStyle,
+
+  TableHeaderTextArrow: {
+    width: ARROW_WIDTH
+  } as TextStyle,
+  // HEADER Styles End
+
   CardWrapper: {
-    borderBottomWidth: 0.5,
-    borderColor: colors.palette.grey34,
     flexDirection: 'row',
     height: ITEM_HEIGHT,
-    width: MODAL_WIDTH,
-    opacity: 1
+    width: TOURNEY_MODAL_WIDTH,
+    opacity: 1,
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   DisabledCardWrapper: {
-    borderBottomWidth: 0.5,
-    borderColor: colors.palette.grey34,
     flexDirection: 'row',
     height: ITEM_HEIGHT,
+    width: TOURNEY_MODAL_WIDTH,
     opacity: 0.5,
-    width: MODAL_WIDTH
-  } as ViewStyle,
-
-  CardContainer: {
-    flexDirection: 'row',
-    height: 40
-  } as ViewStyle,
-
-  HeaderContainer: {
-    flexDirection: 'row',
-    height: ITEM_HEIGHT,
-    backgroundColor: colors.palette.black11,
-    justifyContent: 'center',
     alignItems: 'center',
-    width: MODAL_WIDTH
-  } as ViewStyle,
-
-  ContentContainer: {
-    flexGrow: 1,
-    justifyContent: 'flex-start',
-    paddingBottom: 35
+    justifyContent: 'center'
   } as ViewStyle,
 
   TableCircle: {
-    backgroundColor: colors.palette.black2A,
-    borderRadius: 15,
-    height: 18,
-    width: 56,
+    backgroundColor: colors.palette.green0F,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: colors.palette.green4E,
+    height: 24,
+    width: TABLE_ICON_WIDTH,
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
+
+  TableDetailsText: {
+    fontSize: 12,
+    textAlign: 'center',
+    fontFamily: fonts.medium,
+    color: colors.palette.white
+  } as TextStyle,
+
+  TableNumberText: {
+    fontSize: 9,
+    fontFamily: fonts.regular,
+    color: colors.palette.white
+  } as TextStyle,
 
   TablesTextContainer: {
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
 
-  TableContentIcon: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 0.3
-  } as ViewStyle,
-
-  TableDetailsContainer: {
+  TableDetailsContainerTable: {
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 0.3
+    width: TABLE_WIDTH,
+    paddingLeft: TABLE_PADDING_LEFT,
+    flexDirection: 'row',
+    height: ITEM_HEIGHT
   } as ViewStyle,
 
   TableDetailsContainerPlayers: {
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 0.2
+    width: PLAYERS_WIDTH,
+    height: ITEM_HEIGHT,
+    flexDirection: 'row'
   } as ViewStyle,
 
   TableDetailsContainerMinMax: {
     alignItems: 'center',
-    justifyContent: 'center',
-    flex: 0.4
+    paddingLeft: 4,
+    justifyContent: 'flex-start',
+    flex: 1,
+    height: ITEM_HEIGHT,
+    flexDirection: 'row'
   } as ViewStyle,
 
-  TableDetails: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-    lineHeight: 13
-  } as TextStyle,
+  TableDetailsContainerArrow: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: ARROW_WIDTH,
+    height: ITEM_HEIGHT,
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  PlayerIcon: {
+    width: 14,
+    height: 14,
+    marginRight: 3
+  } as ImageStyle,
+
+  ChipIcon: {
+    marginRight: 3,
+    height: 12,
+    width: 12
+  } as ImageStyle,
 
   AmountBB: {
     fontSize: 9
@@ -114,53 +168,28 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
-  MR5: {
-    marginRight: 5,
-    height: 12,
-    width: 12
-  } as ImageStyle,
-
-  Flex01: {
-    flex: 0.1
+  EmptyListContainer: {
+    width: TOURNEY_MODAL_WIDTH,
+    flex: 1,
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingTop: 50
   } as ViewStyle,
-
-  H30: {
-    height: 30
-  } as ViewStyle,
-
-  EmptyList: {
-    textAlign: 'left',
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    color: colors.palette.white,
-    marginVertical: 30,
-    marginHorizontal: 30
-  } as TextStyle,
 
   ListContainer: {
-    backgroundColor: colors.modalBackgroundColor
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2
   } as ViewStyle,
 
   FlashListContentContainer: {
     paddingBottom: 30
   } as ViewStyle,
 
-  TableHeaderText: {
-    flex: 0.3,
-    alignSelf: 'center',
-    marginLeft: 18
-  } as TextStyle,
-
-  TableHeaderTextPlayers: {
-    flex: 0.2,
-    alignSelf: 'center'
-    // marginLeft: 18,
-  } as TextStyle,
-
-  TableHeaderTextMinMax: {
-    flex: 0.4,
-    alignSelf: 'center',
-    marginLeft: 18
-  } as TextStyle
+  ItemSeparator: {
+    backgroundColor: colors.palette.white008,
+    height: 1,
+    width: TOURNEY_MODAL_WIDTH - 24,
+    marginLeft: 12
+  } as ViewStyle
 
 })

@@ -1,52 +1,76 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { MODAL_WIDTH } from '../../../constants'
-import { Device } from '@utils'
+import { TOURNEY_MODAL_WIDTH } from '../../../constants'
 
 export const ITEM_HEIGHT = 40
+
+const RANK_WIDTH = 100
+const PRIZE_WIDTH = 150
 
 export const styles = StyleSheet.create({
   CardWrapper: {
     flexDirection: 'row',
     height: ITEM_HEIGHT,
-    backgroundColor: colors.modalBackgroundColor,
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
     alignItems: 'center',
-    justifyContent: 'flex-start',
-    borderBottomWidth: 0.5,
-    borderColor: colors.palette.grey34,
-    paddingRight: Device.horizontalScale(16),
-    paddingLeft: Device.horizontalScale(20)
+    marginLeft: (TOURNEY_MODAL_WIDTH - RANK_WIDTH - PRIZE_WIDTH) / 2
   } as ViewStyle,
 
   HeaderContainer: {
     flexDirection: 'row',
     height: ITEM_HEIGHT,
-    backgroundColor: colors.palette.black11,
+    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
     alignItems: 'center',
-    justifyContent: 'flex-start',
-    paddingRight: Device.horizontalScale(16),
-    paddingLeft: Device.horizontalScale(20)
+    paddingLeft: (TOURNEY_MODAL_WIDTH - RANK_WIDTH - PRIZE_WIDTH) / 2
   } as ViewStyle,
+
+  MoneyIconStyle: {
+    width: 16,
+    height: 16,
+    marginRight: 6
+  } as ImageStyle,
 
   TableDetailsRank: {
     fontSize: 12,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: colors.palette.white,
-    flex: 0.5
+    textAlign: 'left'
   } as TextStyle,
 
+  RankContainer: {
+    width: RANK_WIDTH,
+    paddingLeft: 16
+    // backgroundColor: 'red'
+  } as ViewStyle,
+
+  PrizeContainer: {
+    paddingLeft: 16,
+    width: PRIZE_WIDTH,
+    flexDirection: 'row'
+    // backgroundColor: 'green'
+  } as ViewStyle,
+
   TableDetailsRankHeader: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-    flex: 0.5
+    fontSize: 11,
+    width: RANK_WIDTH,
+    paddingLeft: 16,
+    fontFamily: fonts.medium,
+    color: colors.palette.greyb3
+  } as TextStyle,
+
+  TableDetailsPrizeHeader: {
+    fontSize: 11,
+    width: PRIZE_WIDTH,
+    paddingLeft: 16,
+    fontFamily: fonts.medium,
+    color: colors.palette.greyb3
   } as TextStyle,
 
   TableDetailsPrize: {
-    flex: 0.5,
     fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.white
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    textAlign: 'center'
   } as TextStyle,
 
   H30: {
@@ -54,25 +78,32 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   EmptyListContainer: {
-    width: MODAL_WIDTH,
+    width: TOURNEY_MODAL_WIDTH,
     flex: 1,
-    backgroundColor: colors.palette.black2F,
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingBottom: 100
+    paddingTop: 100
   } as ViewStyle,
 
   EmptyListText: {
     fontFamily: fonts.regular,
     fontSize: 14,
-    color: colors.palette.white
+    color: colors.palette.greyC1
   } as TextStyle,
 
   ListContainer: {
-    backgroundColor: colors.modalBackgroundColor
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2
   } as ViewStyle,
 
   FlashListContentContainer: {
     paddingBottom: 30
+  } as ViewStyle,
+
+  ItemSeparator: {
+    backgroundColor: colors.palette.white008,
+    height: 1,
+    width: TOURNEY_MODAL_WIDTH - 24,
+    marginLeft: 12
   } as ViewStyle
 })

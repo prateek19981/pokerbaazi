@@ -5,6 +5,7 @@ export const actionBottomPlacement = Device.isAndroid ? 32 : Device.insetBottom 
 export const SHOW_ACTION_POSITION = 0
 export const HIDE_ACTION_POSITION = actionBottomPlacement + 50
 export const MODAL_WIDTH = Math.min(Device.screenWidth * 0.8, 350)
+export const TOURNEY_MODAL_WIDTH = Math.max(Math.min((Device.screenWidth) * 0.8, 350), 310)
 export const POPUP_WIDTH = Math.min(Device.screenWidth, 450)
 export const POPUP_MARGIN_HORIZONTAL = (Device.screenWidth - POPUP_WIDTH) / 2
 

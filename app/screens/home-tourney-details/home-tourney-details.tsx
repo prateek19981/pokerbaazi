@@ -337,22 +337,8 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     HomeTourneysDetails.removeTourney(tourney, screenId)
   }, [])
 
-  const onTabPress = useRef((tabName) => {
-    switch (tabName) {
-      case 'Entries':
-        tourneyDetails.getRankList()
-        tourneyDetails.getWinnerList()
-        break
-      case 'Tables':
-        tourneyDetails.getTableList()
-        break
-      case 'Prize':
-        tourneyDetails.getPrizeList()
-        break
-      default:
-        tourneyDetails.getTourneyDetails()
-        break
-    }
+  const onTabPress = useRef(() => {
+    tourneyDetails.getTourneyDetails()
   }).current
 
   const onRevertPokerBreak = React.useCallback(() => {
