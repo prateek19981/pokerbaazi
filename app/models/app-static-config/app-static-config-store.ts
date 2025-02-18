@@ -111,6 +111,7 @@ import { messageConfig } from './message-config.ts'
 import { pbUpgradeConfig } from './pb-upgrade-config.ts'
 import { splashThePotV2Config } from './splash-the-pot-v2-config.ts'
 import { lobbyDrawerConfig } from './static-lobby-drawer-config'
+import { tableThemeConfig } from './table-theme-config.ts'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -140,6 +141,7 @@ export const AppStaticConfigData = {
     homeConfig,
     homeBanners: {}
   },
+  tableThemeConfig,
   gameSettingsConfig,
   gameTableComponentsConfig,
   gameTableConfig,
@@ -504,7 +506,8 @@ export const AppStaticConfigModel = types
     ticketRefundConfig: types.frozen(AppStaticConfigData.ticketRefundConfig),
     messageConfig: types.frozen(AppStaticConfigData.messageConfig),
     pbUpgradeConfig: types.frozen(AppStaticConfigData.pbUpgradeConfig),
-    lobbyDrawerConfig: types.frozen(AppStaticConfigData.lobbyDrawerConfig)
+    lobbyDrawerConfig: types.frozen(AppStaticConfigData.lobbyDrawerConfig),
+    tableThemeConfig: types.frozen(AppStaticConfigData.tableThemeConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

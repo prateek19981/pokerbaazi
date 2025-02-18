@@ -28,6 +28,15 @@ const cashTableThemeNames: CashTableThemeType = {
   theme6: 'Zen Mode'
 }
 
+const CashTableInitialTheme = [
+  { key: 'theme1', name: 'Classic', isActive: false },
+  { key: 'theme2', name: 'Vegas', isActive: false },
+  { key: 'theme3', name: 'Arena', isActive: false },
+  { key: 'theme4', name: 'Modern', isActive: false },
+  { key: 'theme5', name: 'Space', isActive: false },
+  { key: 'theme6', name: 'Zen Mode', isActive: false }
+]
+
 export const AppAssetsConfigData = {
   assetsUpdatedTimestamp: 0,
   cashTableThemeNames
@@ -35,20 +44,14 @@ export const AppAssetsConfigData = {
 
 const assetsViews = (self) => ({
   get themeTabItems(): CashTableThemeItem[] {
-    return [
-      { key: 'classic', name: self.cashTableThemeNames?.theme1 || 'Classic', isActive: false },
-      { key: 'modern', name: self.cashTableThemeNames?.theme2 || 'Vegas', isActive: false },
-      { key: 'futuristic', name: self.cashTableThemeNames?.theme3 || 'Arena', isActive: false },
-      { key: 'retro', name: self.cashTableThemeNames?.theme4 || 'Modern', isActive: false },
-      { key: 'theme5', name: self.cashTableThemeNames?.theme5 || 'Space', isActive: false },
-      { key: 'theme6', name: self.cashTableThemeNames?.theme6 || 'Zen Mode', isActive: false }
-    ]
+    const themeItem = self.rootStore.AppStaticConfigStore.tableThemeConfig?.themes?.length ? self.rootStore.AppStaticConfigStore.tableThemeConfig.themes : CashTableInitialTheme
+    return themeItem.map((item: CashTableThemeItem) => ({ ...item, name: self.cashTableThemeNames[item.key] || cashTableThemeNames[item.key] }))
   }
 })
 
 const assetsActions = (self) => ({
 
-  fetchAppAssetsConfig: flow(function *() {
+  fetchAppAssetsConfig: flow(function* () {
     try {
       const response = yield Api.getRemoteAssetsConfig(Device.isRelease)
       const data = response?.msg
@@ -68,7 +71,7 @@ const assetsActions = (self) => ({
     }
   }),
 
-  clearAssetsCache: flow(function *(assetsUpdatedTimestamp) {
+  clearAssetsCache: flow(function* (assetsUpdatedTimestamp) {
     try {
       if (Device.isAndroid) {
         yield AndroidUtils.clearCache()

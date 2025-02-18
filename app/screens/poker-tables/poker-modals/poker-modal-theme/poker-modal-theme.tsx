@@ -320,7 +320,7 @@ const PokerModalThemeCom = forwardRef(({ onModalUnmount }: PokerModalThemeProps,
     if (themeModalData.customPreviewImageSource) {
       imageSource = themeModalData.customPreviewImageSource as ImageSourcePropType
     } else {
-      imageSource = tableThemeData[themeModalData.selectedTheme].imageSource
+      imageSource = tableThemeData[themeModalData.selectedTheme]?.imageSource
     }
 
     const isFrontCard = themeModalData.selectedTab === TAB_ITEMS.CARD_FRONT
@@ -403,9 +403,16 @@ const PokerModalThemeCom = forwardRef(({ onModalUnmount }: PokerModalThemeProps,
     const { tableThemeSettings, tableThemeOfcSettings } = store.PokerTables.pokerTableSettings
     if (tableThemeSettings) {
       const { backgroundType, frontCardType, backCardType } = configData.isOFC ? tableThemeOfcSettings : tableThemeSettings
-      selectedTheme = tableThemeData.findIndex((item) => item.key === backgroundType) || 0
+      selectedTheme = tableThemeData.findIndex((item) => item.key === backgroundType || (item.name).toLowerCase() === backgroundType) || 0
       selectedCards = cardsThemeData.findIndex((item) => item.key === frontCardType) || 0
       selectedCardBack = cardBackThemeData.findIndex((item) => item.key === (configData.isOFC ? 'fullColor' : backCardType)) || 0
+    }
+
+    // backward compatibility for selected theme is no logger exist in config
+    if (configData.themeEnabled && selectedTheme === -1) {
+      selectedTheme = 0
+      setThemeModalData({ ...themeModalData, selectedTheme })
+      applyTheme()
     }
 
     setThemeModalData({

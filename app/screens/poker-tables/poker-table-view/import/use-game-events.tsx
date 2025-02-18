@@ -39,9 +39,9 @@ import { PokerModalUserInfoUtils } from '../../poker-modals/poker-modal-user-inf
 import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { PokerGameUtils } from '../../poker-table-main/utils'
-import { tableBackgrounds, tableDesks } from '../assets'
 import { EV_KEYS, RITType } from '../../poker-modals'
 import { EvCashout, SharedSplashItem } from '../blocks/block-player/components'
+import { getTheme, TableThemeType } from '../assets'
 
 const getPots = (pots: number[] = [], potsRIT: number[] = [], potsRIT2: number[] = [], potsDoubleBoard: number[] = [], bigBlind: number = 1, isStackBB: boolean = false): (string | number)[] => {
   const finalPots: (string | number)[] = []
@@ -2029,19 +2029,16 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         const tableThemeSettings = table.tableThemeSettings
         let deskTheme = tableThemeSettings.deskType
         let backgroundTheme = tableThemeSettings.backgroundType
+        const isTourney = table.isTourney
 
-        if (table.isTourney) {
+        if (isTourney) {
           if (table.newGameEngine) {
-            deskTheme = tableThemeId ? `tourneyDesk${tableThemeId}` : tableThemeSettings.deskType
-            backgroundTheme = tableThemeId ? `tourneyBackground${tableThemeId}` : tableThemeSettings.backgroundType
-          } else {
-            if (isFinalTable) {
-              deskTheme = `tourneyDesk${gameState?.finalTableThemeId || 0}`
-              backgroundTheme = `tourneyBackground${gameState?.finalTableThemeId || 0}`
-            } else if (tableThemeId) {
-              deskTheme = `tourneyDesk${tableThemeId}`
-              backgroundTheme = `tourneyBackground${tableThemeId}`
-            }
+            deskTheme = tableThemeId || tableThemeSettings.deskType
+            backgroundTheme = tableThemeId || tableThemeSettings.backgroundType
+          } else if (isFinalTable) {
+            deskTheme = backgroundTheme = gameState?.finalTableThemeId || 0
+          } else if (tableThemeId) {
+            deskTheme = backgroundTheme = tableThemeId
           }
         }
 
@@ -2053,8 +2050,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           backgroundTheme = table.isTableAllInFold ? 'megaSplashBackgroundAof' : 'megaSplashBackground'
         }
 
-        sharedComponents.desk.current?.[table.roomId]?.setSource(tableDesks[deskTheme], duration)
-        sharedComponents.background.current?.[table.roomId]?.setSource(tableBackgrounds[backgroundTheme], duration)
+        sharedComponents.desk.current?.[table.roomId]?.setSource(getTheme(TableThemeType.DESK, { id: deskTheme, isTourney }), duration)
+        sharedComponents.background.current?.[table.roomId]?.setSource(getTheme(TableThemeType.BACKGROUND, { id: backgroundTheme, isTourney }), duration)
       } else if (event === 'table-throw-objects-show') {
         if (!shouldAnimate) return null
         // Remove emoji first to show throwables

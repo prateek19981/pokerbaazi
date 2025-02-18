@@ -32,8 +32,8 @@ import { SettingsRef, topRanks } from '../'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { GameState, Logger } from '@services'
 import { PokerModalCommonRef } from '../poker-modal-common/poker-modal-common'
-import { tableDesks } from '../../poker-table-view/assets'
 import { getImage } from '@assets'
+import { getTheme, TableThemeType } from '../../poker-table-view/assets'
 
 const MODAL_CLOSING_DURATION = 200
 
@@ -250,11 +250,11 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onThemeSettingsPress = async (): Promise<void> => {
     hide()
-    let customPreviewImageSource = null
+    let customPreviewImageSource: null | {uri: string} = null
     if (gameState?.isAllInFold) customPreviewImageSource = images.image_desk_tourney_aof
     else if (gameState?.isZoomGame) customPreviewImageSource = images.image_desk_tourney_zoom
-    else if (gameState?.isFinalGame) customPreviewImageSource = tableDesks[`tourneyDesk${gameState?.finalTableThemeId || 0}`]
-    else if (gameState?.tableThemeId) customPreviewImageSource = tableDesks[`tourneyDesk${gameState?.tableThemeId}`]
+    else if (gameState?.isFinalGame) customPreviewImageSource = getTheme(TableThemeType.DESK, { isTourney: true, id: gameState?.finalTableThemeId || 0 })
+    else if (gameState?.tableThemeId) customPreviewImageSource = getTheme(TableThemeType.DESK, { isTourney: true, id: gameState?.tableThemeId })
 
     const themeConfig = {
       themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState?.isAllInFold && !gameState.isZoomGame,

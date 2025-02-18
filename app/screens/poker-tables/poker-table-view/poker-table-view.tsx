@@ -19,7 +19,7 @@ import { useGameModals } from './import/use-game-modals'
 import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 
-import { tableBackgrounds, tableDesks } from './assets'
+import { getTheme, TableThemeType } from './assets'
 
 import { TableHandHistoryButton } from './components/table-hand-history-button/table-hand-history-button'
 import { TableChatButton } from './components/table-chat-button/table-chat-button'
@@ -464,11 +464,11 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   const onTableLongPress = useRef(() => {
     const gameState = table?.c?.gameState
 
-    let customPreviewImageSource = null
+    let customPreviewImageSource: { uri: string } | null = null
     if (gameState?.isAllInFold) customPreviewImageSource = images.image_desk_tourney_aof
     else if (gameState?.isZoomGame) customPreviewImageSource = images.image_desk_tourney_zoom
-    else if (gameState?.isFinalGame) customPreviewImageSource = tableDesks[`tourneyDesk${gameState?.finalTableThemeId || 0}`]
-    else if (gameState?.tableThemeId) customPreviewImageSource = tableDesks[`tourneyDesk${gameState?.tableThemeId}`]
+    else if (gameState?.isFinalGame) customPreviewImageSource = getTheme(TableThemeType.DESK, { isTourney: true, id: gameState?.finalTableThemeId || 0 })
+    else if (gameState?.tableThemeId) customPreviewImageSource = getTheme(TableThemeType.DESK, { isTourney: true, id: gameState?.tableThemeId })
 
     const themeConfig: ThemeConfigData = {
       themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState?.isAllInFold && !gameState?.isZoomGame,
@@ -497,7 +497,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
 
       <CustomImageXFade
         ref={customBackgroundRef}
-        source={tableBackgrounds[backgroundType]}
+        source={getTheme(TableThemeType.BACKGROUND, { id: backgroundType, isTourney: table.isTourney })}
         style={StyleSheet.absoluteFill}
       />
 
@@ -515,7 +515,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
 
         <CustomImageXFade
           ref={customDeskRef}
-          source={tableDesks[deskType]}
+          source={getTheme(TableThemeType.DESK, { id: deskType, isTourney: table.isTourney })}
           style={styles.TableBackground}
           contentFit={'contain'}
         />
