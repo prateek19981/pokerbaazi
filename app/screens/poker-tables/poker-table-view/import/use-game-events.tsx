@@ -1814,21 +1814,6 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           sharedComponents.chat?.current?.addMessage?.()
         }
       } else if (event === 'table-user-seated') {
-        // show shuffled tooltip msg
-        if (params.userSeated) {
-          const { userSeatId } = gameState
-          const shouldShowSwitchToShuffledAvatarTooltip = store.PokerShuffledStore.shouldShowSwitchToShuffledAvatarTooltip()
-
-          if (shouldShowSwitchToShuffledAvatarTooltip) {
-            const player = blocks.player?.current?.getByIndex(userSeatId)
-            if (player) {
-              setTimeout(() => player?.showTooltip(false), 5000)
-              player.showTooltip(true)
-              store.PokerShuffledStore.switchToShuffledAvatarTooltipShown()
-            }
-          }
-        }
-
         table.setUserSeated(params.userSeated)
         if (params.userSeated) {
           PokerGameUtils.showInfoPopup(sharedComponents, modals, table)

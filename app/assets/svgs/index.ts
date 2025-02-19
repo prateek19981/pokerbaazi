@@ -188,11 +188,7 @@ import PlayerCareerRank1 from './player-career-rank-1.svg'
 import PlayerCareerRank2 from './player-career-rank-2.svg'
 import PlayerCareerRank3 from './player-career-rank-3.svg'
 import FilterSearchIcon from './lobby-filter-search-icon.svg'
-import BookmarkIcon from './bookmark-icon.svg'
-import AddBookmarkIcon from './add-bookmark-icon.svg'
-import PBLogoRound from './pb-logo-round.svg'
 import Shine from './shine.svg'
-import ShuffledIcon from './shuffled.svg'
 import TransparentPlay from './transparent-play.svg'
 
 export const SVGS = {
@@ -200,7 +196,6 @@ export const SVGS = {
   AccountLedger,
   AccountSecurity,
   ActiveFilterIcon,
-  AddBookmarkIcon,
   AddCard,
   AirtelPaymentsIcon,
   AlertIcon,
@@ -216,7 +211,6 @@ export const SVGS = {
   BankOfBarodaIcon,
   BankOfMaharashtraIcon,
   BonusEnquiry,
-  BookmarkIcon,
   CanaraIcon,
   Cancel,
   CaretDown,
@@ -378,8 +372,6 @@ export const SVGS = {
   PlayerCareerRank2,
   PlayerCareerRank3,
   FilterSearchIcon,
-  PBLogoRound,
-  ShuffledIcon,
   Shine,
   TransparentPlay
 }

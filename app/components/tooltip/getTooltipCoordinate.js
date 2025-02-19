@@ -55,10 +55,6 @@ type Coordinate = {
   Once we know the coordinates we can get the length of the vertices which form each quadrant.
   Since they are squares we only need two.
 */
-const directionQuadrants = {
-  up: [0, 1],
-  down: [2, 3]
-}
 
 const getTooltipCoordinate = (
   x,
@@ -70,7 +66,6 @@ const getTooltipCoordinate = (
   tooltipWidth,
   tooltipHeight,
   withPointer,
-  direction = 'auto'
 ) => {
   // The following are point coordinates: [x, y]
   const center = [x + getElementVisibleWidth(width, x, ScreenWidth) / 2, y + height / 2]
@@ -98,6 +93,8 @@ const getTooltipCoordinate = (
     getArea(vThree, vFour),
   ].map((each, index) => ({ area: each, id: index }))
 
+  const sortedArea = areas.sort((a, b) => b.area - a.area)
+
   // dislocated points
   const dX = 0.001
   const dY = height / 2
@@ -116,9 +113,8 @@ const getTooltipCoordinate = (
     [-tooltipWidth, 0],
   ]
 
-  // Determine quadrant based on preferred direction
-  const targetAreas = directionQuadrants[direction] ? areas.filter((a) => directionQuadrants[direction].includes(a.id)) : areas
-  const qIndex = targetAreas.reduce((max, curr) => (curr.area > max.area ? curr : max)).id
+  // current quadrant index
+  const qIndex = sortedArea[0].id
 
   const getWithPointerOffsetY = () => (withPointer ? 10 * directionCorrection[qIndex][1] : 0)
   const getWithPointerOffsetX = () => (withPointer ? center[0] - 18 * directionCorrection[qIndex][0] : center[0])

@@ -53,8 +53,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const isInitialDataFetched = useRef(false)
   const isExitingApp = useRef(false)
   const isFocused = useIsFocused()
-  const isShuffledDataAvailable = store.PokerShuffledStore?.isShuffledDataAvailable
-  const isShuffledVisible = store.PokerShuffledStore?.isShuffledVisible
   const { homeMusicConfig, fullHomeConfig, missionsConfig } = store.AppStaticConfigStore
   const homeConfigTheme = fullHomeConfig?.homeConfig?.theme?.lightTheme || {}
   const { isBiometricVerified } = store.BiometricsStore
@@ -104,14 +102,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     // AIC
     store.AICStore.shouldShowInviteModal()
 
-    // Poker Shuffled fetch data
-    if (store.AppStaticConfigStore?.shuffledConfig?.enabled ) {
-      store.PokerShuffledStore.fetchUserShuffledData()
-      //fetch avatars when isShuffledWatchedOnce is true
-      store.PokerShuffledStore.fetchAvatarData()
-      store.PokerShuffledStore.validateSavedFramesImages()
-      store.PokerShuffledStore.checkAndClearShuffledAvatars()
-    }
     if (store.TrophyCabinetStore?.shouldShowVideoPopUp){
       store.TrophyCabinetStore?.setIsTrophyVideoVisible(true)
     }
@@ -208,17 +198,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isBiometricVerified, Boolean(store.AppStateStore.fsUserData)])
 
   useEffect(() => {
-    if (isBiometricVerified && store.AppStateStore.fsUserData) {
-      if (store.AppStaticConfigStore?.shuffledConfig?.enabled) {
-        store.PokerShuffledStore.shouldShowShuffledIngressModal()
-        store.PokerShuffledStore.shouldShowAddedAvatarsModal()
-      }
-      store.PokerShuffledStore.shouldShowShuffledBadgeExpiredModal()
-    }
     if (!isTournamentsDataAvailable && store.AppStateStore.fsUserData) {
       store.TrophyCabinetStore.setLastAddedSession()
     }
-  }, [isBiometricVerified, isShuffledDataAvailable, isShuffledVisible, store.AuthStore?.avatarId, Boolean(store.AppStateStore.fsUserData)])
+  }, [isBiometricVerified, store.AuthStore?.avatarId, Boolean(store.AppStateStore.fsUserData)])
 
   useEffect(() => {
     if ((store.AppStateStore.tourneyGraphQLEnabled || store.AppStateStore.freerollGraphQLEnabled) && store.AuthStore.userNickname) {

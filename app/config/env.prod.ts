@@ -125,10 +125,6 @@ export const coreEnv = {
   // Private Table API
   PRIVATE_TABLE_API: 'https://pokerbaazi-game-api.pokerbaazi.com/',
 
-  //shuffled
-  SHUFFLED_WEB_URL: 'https://shuffle-web.pokerbaazi.com',
-  SHUFFLED_X_API_KEY: 'WfipfxltCk7XkPqGAuhng91n2Dl5DNM28inqMXc5',
-
   HAND_REPLAYER_URL: 'https://hrweb.pokerbaazi.com/',
   PLAYER_NOTES_API: 'https://new-game-api.pokerbaazi.com/notes',
 

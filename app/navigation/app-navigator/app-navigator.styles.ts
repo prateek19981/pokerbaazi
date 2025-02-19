@@ -7,10 +7,6 @@ export const mainScreenConfig: NativeStackNavigationOptions = {
   animation: Device.isIOS ? 'simple_push' : 'none',
   animationDuration: 200,
 }
-export const shuffledScreenConfig: NativeStackNavigationOptions = {
-  gestureEnabled: false,
-  animation: 'slide_from_bottom'
-}
 
 export const fadeScreenConfig: NativeStackNavigationOptions = {
   animation: 'fade',

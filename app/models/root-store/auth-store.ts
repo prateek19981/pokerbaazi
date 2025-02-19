@@ -609,7 +609,6 @@ const authSessionActions = (self: any) => ({
       self.rootStore.ReferralStore.clearStore()
       self.rootStore.PokerTables.clearPlayerNotes()
       self.rootStore.HomeTourneyDetailsV2.removeAllTourneys()
-      self.rootStore.PokerShuffledStore.resetStore()
     } catch (error) {
       Logger.log(error)
     }

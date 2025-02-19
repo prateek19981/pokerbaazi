@@ -79,7 +79,6 @@ import { PlotlineStore } from '../plotline-store'
 import { AppInboxModel } from '../app-inbox'
 import { OfcRewardsModel } from '../ofc-rewards'
 import { RaiseABugModel } from '../raise-a-bug'
-import { PokerShuffledModel } from '../poker-shuffle-store'
 
 import { HomeOpenFaceGroupsListModel, HomeOpenFaceTablesListModel } from '../home-open-face'
 import { SplashHandLeaderboardModel } from '../splash-hand-leaderboard'
@@ -170,8 +169,6 @@ const rootStoreProps = {
   RaiseABugStore: types.optional(RaiseABugModel, {}),
   SplashHandLeaderboardStore: types.optional(SplashHandLeaderboardModel, {}),
   TournamentWinnersStore: types.optional(TournamentWinnersModel, {}),
-
-  PokerShuffledStore: types.optional(PokerShuffledModel, {}),
   NPSStore: types.optional(NPSModel, {}),
   TrophyCabinetStore: types.optional(AwardsAndTrophiesModel, {}),
   AICStore: types.optional(AICModel, {})

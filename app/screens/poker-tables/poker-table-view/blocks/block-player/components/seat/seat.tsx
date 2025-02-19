@@ -16,7 +16,6 @@ import { SeatCrown } from '../seat-crown/seat-crown'
 export interface SeatRef {
   getUsername: () => string | undefined
   setUsername: (value: string) => void
-  showTooltip: (value: boolean) => void
   getBalance: () => string | undefined
   setBalance: (value: string) => void
   updateBorder: (color?: string | null) => void
@@ -66,8 +65,6 @@ const SeatComponent = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
 
     setUsername: (value): void => seatBadgeRef.current?.setUsername(value),
 
-    showTooltip,
-
     getBalance: (): string | undefined => seatBadgeRef.current?.getBalance(),
 
     setBalance: (value: string): void => seatBadgeRef.current?.setBalance(value),
@@ -85,6 +82,7 @@ const SeatComponent = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
     getLbRank: (): number | undefined => seatAvatarRef.current?.getLbRank(),
 
     getVisibility: (): boolean | undefined => visibilityValueRef.current,
+
     setVisibility: (value: boolean | typeof TOGGLE): void => {
       visibilityValueRef.current = value
       seatContainerRef.current?.setNativeProps(value ? SHOW_NATIVE_PROPS : HIDE_NATIVE_PROPS)
@@ -106,7 +104,6 @@ const SeatComponent = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
 
   return (
     <View ref={seatContainerRef} testID={testID} pointerEvents={'none'} style={[styles.Players, containerStyle]}>
-      {showTooltipMsg ? <CustomImage source={getImage('shuffled-tooltip-msg')} style={styles.ShuffledTooltipMsg} /> : null}
       <SeatAvatar ref={seatAvatarRef} />
       {crownData.visible && <SeatCrown animate={crownData.animate} isShowAnimation={crownData.isShowAnimation} onHideCrown={() => setCrownData(CrownInitialData)}/>}
       <SeatBadge ref={seatBadgeRef} />

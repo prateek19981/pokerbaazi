@@ -230,8 +230,6 @@ export const AllScreens = [
   'PokerSchoolThankYou',
   'PokerSchoolLearning',
   'PokerSchoolIntro',
-  'PokerShuffledSavedFrames',
-  'PokerShuffled',
   'NPS',
   'NpsStoriesList',
   // NPS Winners
@@ -423,11 +421,6 @@ const getScreenResource = (key: ScreenType): JSX.Element => {
       return require('./poker-school-learning/poker-school-learning').PokerSchoolLearning
     case 'PokerSchoolIntro':
       return require('./poker-school-intro/poker-school-intro').PokerSchoolIntro
-    case 'PokerShuffledSavedFrames':
-      return require('./poker-shuffled-saved-frames/poker-shuffled-saved-frames').PokerShuffledSavedFrames
-    case 'PokerShuffled':
-      return require('./poker-shuffled/poker-shuffled').PokerShuffled
-
     // NPS
     case 'NPS':
       return require('./nps/nps').NPS

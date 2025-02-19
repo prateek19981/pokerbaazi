@@ -1129,7 +1129,6 @@ export const images = {
     require('../../screens/poker-tables/poker-table-view/components/table-leaderboard-button/assets/leaderboard-rank-decreased.webp')
   ),
   'range_slider_thumb': getSource(require('../../assets/images/poker-table/range-slider-thumb.webp')),
-  'shuffled-tooltip-msg': getSource(require('../../assets/images/poker-table/shuffled-tooltip-msg.webp')),
 
   // Tournament Winners
   'image_amount_background': getSource(require('../../screens/tournament-winners/assets/amount-background.webp')),

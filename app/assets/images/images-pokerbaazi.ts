@@ -381,7 +381,6 @@ export const AllImages = [
   'game_feature_icon_bomb_pot',
   'game_feature_icon_bomb_pot_random',
   'game_feature_icon_anonymous',
-  'shuffled-tooltip-msg',
 
   // avatars
   'avatar_ring',
@@ -511,13 +510,6 @@ export const AllImages = [
   'image_orange_warning',
   'image_red_warning',
   'image_red_clock',
-
-  // shuffled.
-  'image_share_single',
-  'image_share_full',
-  'image_more_frames',
-  'image_shuffled_ingress',
-  'star_element',
 
   // NPS
   'image_nps_rank_bg',
@@ -768,7 +760,6 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'rit_icon': return getSource(require('./poker-table/rit-icon.webp'))
     case 'edit_pen_icon': return getSource(require('./poker-table/edit-pen-icon.webp'))
     case 'range_slider_thumb': return getSource(require('./poker-table/range-slider-thumb.webp'))
-    case 'shuffled-tooltip-msg': return getSource(require('./poker-table/shuffled-tooltip-msg.webp'))
     case 'range_slider_thumb_disabled': return getSource(require('./poker-table/range-slider-thumb-disabled.webp'))
     case 'hand_rankings_chart': return getSource(require('./poker-table/hand-rankings-chart.webp'))
     case 'modal_error_try_again': return getSource(require('./poker-table/modal-error/modal-error-try-again.webp'))
@@ -1186,11 +1177,6 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'image_red_warning': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/red-warning.webp`)
     case 'image_red_clock': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/red-clock.webp`)
 
-    case 'image_share_single': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/shuffled/share-single.webp`)
-    case 'image_share_full':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/shuffled/share-full.webp`)
-    case 'image_more_frames':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/shuffled/more-frames.webp`)
-    case 'image_shuffled_ingress':  return getSource(require('./shuffled/shuffled-ingress.webp'))
-    case 'star_element':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/shuffled/star-elements.webp`)
     case 'warning-white-border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/warning-white-border.webp`)
     case 'poy-image' : return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/poy-image.webp`)
 

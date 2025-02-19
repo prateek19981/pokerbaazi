@@ -1,28 +1,19 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import {
-  CustomImage,
-  CustomText,
-  CustomTouchableOpacity,
-  IconAvatar,
-  LoadProgress,
-  ScreenHeader,
-  CustomView,
-  CustomShadowedView,
-  Icon,
-  CustomShimmerPlaceholder,
-  ShimmerType
+  CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, LoadProgress, ScreenHeader,
+  CustomView, CustomShadowedView
 } from '@components'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
-import { AVATAR_BASE_RADIUS, makeStyles, SHIMMER_COLORS } from './drawer-my-info-modal.styles'
+import { AVATAR_BASE_RADIUS, makeStyles } from './drawer-my-info-modal.styles'
 import { BlurView } from '@react-native-community/blur'
 import { AllAvatarImages, AvatarImageType, getAvatarImage } from '../../assets/images/images-avatars'
 
-import { DATE_FORMAT, Device, FacebookSdkErrorCodes, FBSDKGraphRequestError, formatDate, images, Logger, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { Device, FacebookSdkErrorCodes, FBSDKGraphRequestError, images, Logger, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { AccessToken, GraphRequest, GraphRequestManager, LoginManager } from 'react-native-fbsdk-next'
 import { translate } from '@translate'
 import { ACTIVE_AVATAR, FETCH_PROFILE_IMAGE, SNACKBAR_STATUS } from '@constants'
@@ -140,11 +131,6 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
   const [externalImage, setExternalImage] = useState(currentAvatarExternalImage || '')
   const [fbAccessToken, setFbAccessToken] = useState(currentFbAccessToken || '')
 
-  const {shuffledAvatars} = store.PokerShuffledStore
-  const shuffledConfig = store.AppStaticConfigStore.shuffledConfig
-  const shuffledAvatarBadge: string = shuffledConfig?.enabled && shuffledConfig?.avatarBadgeMapping[Number(currentSelectedIcon.split('_')?.[2])] || ''
-  const badgeExpiryDate = formatDate(shuffledConfig?.badgeExpiryDate, DATE_FORMAT.DD_MMM_YYYY)
-
   const disabledFooter = !store.isLobbyConnected ||
     (currentActiveAvatar === ACTIVE_AVATAR.INTERNAL && ((currentSelectedIcon === currentAvatarImage) && !isExternalImageSelected)) || (
     currentActiveAvatar === ACTIVE_AVATAR.EXTERNAL && isExternalImageSelected && (externalImage === currentAvatarExternalImage))
@@ -157,18 +143,12 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
       error: 'facebookPicture.SdkGenericError'
     })
   }
-  const allRangeAvatars = Array.from({ length: 10 }, (_, i) => 1001 + i)
-  const availableIcons: AvatarImageType[] = useMemo(() => {
-    const allDisabledAvatars = [
-      ...(disabledAvatars || []),
-      ...allRangeAvatars.filter(
-        (avatarId) => !(shuffledAvatars).includes(avatarId)
-      )
-    ]
-    return [...AllAvatarImages]
+
+  const availableIcons: AvatarImageType[] = useMemo(() => (
+    [...AllAvatarImages]
       .filter((avatarImageType: AvatarImageType) => avatarImageType.startsWith('image_avatar_'))
-      .filter((avatarImageType: AvatarImageType) => !allDisabledAvatars.length || !allDisabledAvatars.includes(Number(avatarImageType.replace('image_avatar_', ''))))
-  }, [disabledAvatars, shuffledAvatars])
+      .filter((avatarImageType: AvatarImageType) => !disabledAvatars.length || !disabledAvatars.includes(Number(avatarImageType.replace('image_avatar_', ''))))
+  ), [disabledAvatars])
 
   const onBackButtonPress = useRef(() => {
     goBackRoute && navigation.goBack()
@@ -177,7 +157,6 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
 
   const renderItem = useCallback(({ item }) => {
     const isSelected = currentSelectedIcon === item && !isExternalImageSelected
-    const isShuffledAvatar = allRangeAvatars.includes(Number(item.replace('image_avatar_', '')))
     const onPress = () => {
       setCurrentSelectedIcon(item)
       if (isExternalImageSelected || externalImage.length > 10) {
@@ -188,12 +167,6 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
       <CustomTouchableOpacity onPress={onPress} style={styles.AvatarContainer}>
         {isSelected ? <View style={styles.Overlay}/> : null}
         <IconAvatar showRing={isSelected} style={styles.AvatarImage} icon={item} />
-        {!!isShuffledAvatar &&
-          <CustomView style={styles.ShuffledContainer}>
-            <CustomShimmerPlaceholder shimmerType={ShimmerType.SHIMMER} style={styles.ShimmerStyle} shimmerColors={SHIMMER_COLORS} />
-            <SVGS.Shine height={12} width={12} style={styles.ShineBlack} />
-            <CustomText style={styles.ShuffledText}>{translate('shuffled.shuffled')}</CustomText>
-          </CustomView>}
       </CustomTouchableOpacity>
     )
   }, [currentSelectedIcon, isExternalImageSelected, externalImage])
@@ -322,20 +295,14 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
   return (
     <View style={styles.Container}>
       <AvatarImageBackground isExternalImageSelected={isExternalImageSelected} source={backgroundImageSource} />
-      <ScreenHeader title={'Select Avatar'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />
-      <View>
-        <IconAvatar
-          showRing={true}
-          style={styles.SelectedAvatar}
-          icon={currentSelectedIcon}
-          activeAvatar={isExternalImageSelected ? ACTIVE_AVATAR.EXTERNAL : ACTIVE_AVATAR.INTERNAL}
-          avatarExternalImage={externalImage}
-        />
-        {!!shuffledAvatarBadge && <View style={styles.ShuffledBadgeFloatingInfo}>
-          <View style={styles.ShuffledBadgeTriangleContainer}/>
-          <CustomText style={styles.ShuffledBadgeInfoTextStyle}>{shuffledAvatarBadge}</CustomText>
-        </View>}
-      </View>
+      <ScreenHeader title={'Select Avatar'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer}/>
+      <IconAvatar
+        showRing={true}
+        style={styles.SelectedAvatar}
+        icon={currentSelectedIcon}
+        activeAvatar={isExternalImageSelected ? ACTIVE_AVATAR.EXTERNAL : ACTIVE_AVATAR.INTERNAL}
+        avatarExternalImage={externalImage}
+      />
       {/* DO NOT REMOVE. having cache issues commenting for now, enable it when facebook profile feature is released. */}
       {/* <ConnectFacebook
         configEnabled={configEnabled}
@@ -343,17 +310,6 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
         handleFacebookConnect={checkLoginAndFetchData}
         hanldleFacebookSync={checkLoginAndFetchData}
       /> */}
-      {!!shuffledAvatars?.length && (
-        <>
-          <View style={styles.LimitedEditionView}>
-            <SVGS.Shine style={styles.ShineGold} height={12} width={12} />
-            <Text style={styles.LimitedEditionText}>{translate('shuffled.limitedEditionAvatar')}</Text>
-            <Text style={styles.ExpiryDateText}>{translate('shuffled.expiresOn')}</Text>
-            <Text style={styles.ExpiryDateText}>{badgeExpiryDate}</Text>
-          </View>
-        </>
-      )}
-
       <FlatList
         data={availableIcons}
         renderItem={renderItem}
@@ -362,7 +318,7 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
         contentContainerStyle={styles.ListContainer}
       />
       <Footer disabled={disabledFooter} onChangePress={onChangePress} />
-      {isUpdatingProfileDetails ? <LoadProgress visible={true} absoluteCenter={true} /> : null}
+      {isUpdatingProfileDetails ? (<LoadProgress visible={true} absoluteCenter={true}/>) : null}
     </View>
   )
 })

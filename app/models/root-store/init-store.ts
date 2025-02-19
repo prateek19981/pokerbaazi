@@ -50,7 +50,6 @@ const storesToBackup = [
   'HomeOpenFaceTables',
   'AppInboxStore',
   'OfcRewardsStore',
-  'PokerShuffledStore',
   'PersonalisedTargetStoreV2',
   'TrophyCabinetStore'
 ]

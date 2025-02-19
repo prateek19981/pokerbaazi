@@ -22,9 +22,6 @@ export interface SnackbarProps {
   status: SnackbarStatus | SNACKBAR_STATUS
   dynamicValues?: any
   actionButton?: ToasterFooterButtonsInterface
-  isCustomSnackbar?: boolean
-  customComponent?: React.ReactNode
-  contentContainerCustomStyle?: StyleProp<ViewStyle>
 }
 
 const getToasterLottie = (status: SnackbarStatus | SNACKBAR_STATUS) => {
@@ -55,7 +52,7 @@ const FooterButton = (props: FooterButtonProps) => {
 
   const { buttonStyle, textStyle, onPress, text, close, message } = props
 
-  const pressData = { 'footer_text': text, 'message_text': message }
+  const pressData = { 'footer_text': text, 'message_text': message, }
   const onButtonPress = () => {
     trackEventCleverTap(TRACK_EVENTS.SNACKBAR_FOOTER_BUTTON_PRESS, store?.AuthStore, pressData)
     onPress?.()
@@ -81,9 +78,6 @@ export const Snackbar = (props: SnackbarProps) => {
     autoHide,
     duration,
     actionButton = null,
-    isCustomSnackbar = false,
-    customComponent = null,
-    contentContainerCustomStyle
   } = props
   const store = useStores()
 
@@ -108,7 +102,7 @@ export const Snackbar = (props: SnackbarProps) => {
       slideDirection={'top'}
       backdropColor={colors.palette.transparent}
       containerStyle={styles.ModalContainerStyle}
-      contentContainerStyle={[styles.ContentContainer, { borderColor: isCustomSnackbar ? SnackbarStatusColor[status] || 'defaultColor' : 'defaultColor'}, Device.isAndroid && styles.ContentContainerAndroid, contentContainerCustomStyle] as ViewStyle}
+      contentContainerStyle={[styles.ContentContainer, { borderColor: SnackbarStatusColor[status] }, Device.isAndroid && styles.ContentContainerAndroid] as ViewStyle}
       isVisible={true}
       showHeader={false}
       enableSwipe={true}
@@ -119,13 +113,12 @@ export const Snackbar = (props: SnackbarProps) => {
       inOutAnimation={ModalAnimation.SPRING}
       springConfig={{ mass: 0.5 }}
     >
-      {customComponent || <CustomBlurView style={styles.InnerContainer}>
+      <CustomBlurView style={styles.InnerContainer}>
         <CustomLottieView source={getToasterLottie(status)} autoPlay={true} style={styles.Lottie} loop={false} />
-        <View style={[styles.Border, { backgroundColor: SnackbarStatusColor[status] }]} />
+        <View style={[styles.Border, { backgroundColor: SnackbarStatusColor[status] }]}/>
         <CustomFastText style={[styles.Message, messageStyle]}>{message}</CustomFastText>
         {actionButton ? <FooterButton key={`footer-button-snackbar-${id}`} close={remove} message={message} {...actionButton} /> : null}
       </CustomBlurView>
-      }
     </SwipeModal>
   )
 }

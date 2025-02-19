@@ -86,7 +86,6 @@ import { tutorialEnableConfig } from './tutorial-enable-config'
 import { userSegmentConfig } from './user-segment-config'
 import { pubSubEventsConfig } from './pubsub-events-config'
 import { tableInfoModalConfig } from './table-info-modal-config'
-import { shuffledConfig } from './static-shuffled-config'
 import { wptTournamentWinnersConfig } from './wpt-tournament-winners.config'
 import { pokerTeamProConfig } from './pokerteampro-config'
 import { npsUserConfig } from './nps-user-config.ts'
@@ -186,7 +185,6 @@ export const AppStaticConfigData = {
   personalisedTargetConfig,
   statesConfig,
   tableInfoModalConfig,
-  shuffledConfig,
   npsUserConfig,
   fraudConfig,
   trophyCabinetConfig,
@@ -424,7 +422,6 @@ export const AppStaticConfigModel = types
     statesConfig: types.frozen(AppStaticConfigData.statesConfig),
     tableInfoModalConfig: types.frozen(AppStaticConfigData.tableInfoModalConfig),
     pokerTeamProConfig: types.frozen(AppStaticConfigData.pokerTeamProConfig),
-    shuffledConfig: types.frozen(AppStaticConfigData.shuffledConfig),
     npsUserConfig: types.frozen(AppStaticConfigData.npsUserConfig),
     fraudConfig: types.frozen(AppStaticConfigData.fraudConfig),
     trophyCabinetConfig: types.frozen(AppStaticConfigData.trophyCabinetConfig),

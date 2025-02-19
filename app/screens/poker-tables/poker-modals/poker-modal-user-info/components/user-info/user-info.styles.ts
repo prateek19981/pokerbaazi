@@ -20,16 +20,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
-  TooltipContainer: {
-    width: 'auto'
-  } as ViewStyle,
-
-  ShuffledText: {
-    color: colors.palette.gold6F,
-    fontSize: 12,
-    fontFamily: fonts.semibold
-  } as TextStyle,
-
   LocationDeviceContainer: {
     justifyContent: 'center',
     alignItems: 'flex-end',

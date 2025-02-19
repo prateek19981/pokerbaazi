@@ -10,7 +10,6 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { FooterTabsMain, POKER_TV_TABS, RAF_FROM_BOTTOM_TABS, RAF_FROM_OTHER_NAVIGATION } from '@constants'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import {
-  PokerBreakModal,
   ActiveTableBadge,
   AppBlockModal,
   BannerModal,
@@ -28,9 +27,6 @@ import {
   VideoHome,
   ReferralRewardPopupModal,
   ReKycModal,
-  PokerShuffledAvatarRemovedModal,
-  PokerShuffledIngressModal,
-  PokerShuffledAvatarAddedModal,
   WPTWinnerPopupModal,
   PoyLeaderboardUpdationModal,
   ScreenBlockerRef,
@@ -39,7 +35,8 @@ import {
   AwardsTrophyVideo,
   NpcFreeRollModal,
   NpcGlorificationModal,
-  AllInClubInvitation
+  AllInClubInvitation,
+  PokerBreakModal
 } from '@components'
 import { colors } from '@theme'
 import { getScreen } from '@screens'
@@ -200,12 +197,7 @@ const AppModals = observer(() => {
   const store = useStores()
 
   const { isBiometricVerified } = store.BiometricsStore
-  const shuffledModalsVisible = (
-    store.PokerShuffledStore.isShuffledVisible
-    || store.PokerShuffledStore.ingressModalVisible
-    || store.PokerShuffledStore.isAvatarBadgeChangeSheetVisible
-    || store.PokerShuffledStore.isAvatarBadgeExpirySheetVisible
-  )
+
   const blockerRef = useRef<ScreenBlockerRef>(null)
 
   useEffect(() => {
@@ -221,63 +213,50 @@ const AppModals = observer(() => {
   return (
     <>
       { isBiometricVerified
-        ?
-        <>
-          {
-            (shuffledModalsVisible
-              || store.TournamentWinnersStore.showWPTTournamentWinnersModal
-              || store.TrophyCabinetStore.isTrophyVideoVisible
-              || store.TrophyCabinetStore.shouldShowIngressModal) && store.NavigationState.currentRouteName === 'Home'
-              ? store.PokerShuffledStore.isShuffledVisible
-                ?  null
-                : (store.TrophyCabinetStore.isTrophyVideoVisible && store.AppStaticConfigStore.trophyCabinetConfig.enabled)
-                  ? <AwardsTrophyVideo />
-                  : store.TrophyCabinetStore.shouldShowIngressModal
-                    ? <TrophyCabinetModal/>
-                    : store.TournamentWinnersStore.showWPTTournamentWinnersModal
-                      ? <WPTWinnerPopupModal />
-                      : <>
-                        <PokerShuffledAvatarRemovedModal/>
-                        <PokerShuffledAvatarAddedModal/>
-                        <PokerShuffledIngressModal/>
-                      </>
-              : <>
-                <ReferralRewardPopupModal />
-                <BannerModal />
-                <BonusModal />
-                <UsernameUpdateConfirmationModal />
-                <ScreenBlockerNew
-                  defaultVisible={false}
-                  ref={blockerRef}
-                  backgroundColor={store.CashierStore.practiceGameAutoJoinLoader ? colors.palette.blackH90 : colors.palette.black60}
-                />
-                <OGEAuthorization />
-                <Screens.PokerSetTables />
-                <VideoHome />
-                <PersonalisedTargetsMilestoneAchievedModal />
-                <BirthdayModal/>
-                <MissionsDailyTaskModal />
-                <ReKycModal/>
-                <EnableNotification />
-                <Screens.HomeNavigationModal />
-                <Screens.NudgeModal />
-                <CashierPaymentPending />
-                <TdsDeductionModal />
-                <ActiveTableBadge />
-                <Screens.LobbyDrawer />
-                <UsernameUpdateModal />
-                <LeaderboardCongratulations />
-                <PokerBreakModal/>
-                <PoyLeaderboardUpdationModal />
-                <PersonalisedTargetsClaimableRewardModal />
-                <PersonalisedTargetsBottomModalV2 />
-                <NpcFreeRollModal/>
-                <NpcGlorificationModal/>
-                <AllInClubInvitation/>
-              </>
-          }
-        </>
-        : null}
+        ? (store.TournamentWinnersStore.showWPTTournamentWinnersModal
+            || store.TrophyCabinetStore.isTrophyVideoVisible
+            || store.TrophyCabinetStore.shouldShowIngressModal) && store.NavigationState.currentRouteName === 'Home'
+          ? (store.TrophyCabinetStore.isTrophyVideoVisible && store.AppStaticConfigStore.trophyCabinetConfig.enabled)
+            ? <AwardsTrophyVideo />
+            : store.TrophyCabinetStore.shouldShowIngressModal
+              ? <TrophyCabinetModal/>
+              : <WPTWinnerPopupModal />
+          : <>
+            <ReferralRewardPopupModal />
+            <BannerModal />
+            <BonusModal />
+            <UsernameUpdateConfirmationModal />
+            <ScreenBlockerNew
+              defaultVisible={false}
+              ref={blockerRef}
+              backgroundColor={store.CashierStore.practiceGameAutoJoinLoader ? colors.palette.blackH90 : colors.palette.black60}
+            />
+            <OGEAuthorization />
+            <Screens.PokerSetTables />
+            <VideoHome />
+            <PersonalisedTargetsMilestoneAchievedModal />
+            <BirthdayModal/>
+            <MissionsDailyTaskModal />
+            <ReKycModal/>
+            <EnableNotification />
+            <Screens.HomeNavigationModal />
+            <Screens.NudgeModal />
+            <CashierPaymentPending />
+            <TdsDeductionModal />
+            <ActiveTableBadge />
+            <Screens.LobbyDrawer />
+            <UsernameUpdateModal />
+            <LeaderboardCongratulations />
+            <PokerBreakModal/>
+            <PoyLeaderboardUpdationModal />
+            <PersonalisedTargetsClaimableRewardModal />
+            <PersonalisedTargetsBottomModalV2 />
+            <NpcFreeRollModal/>
+            <NpcGlorificationModal/>
+            <AllInClubInvitation/>
+          </>
+        : null
+      }
       <AppBlockModal />
       <Screens.AuthorizationBiometrics />
     </>
@@ -512,18 +491,6 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="TournamentWinners" getComponent={() => getScreen('TournamentWinners')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="TournamentWinnersFinalTable" getComponent={() => getScreen('TournamentWinnersFinalTable')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="TournamentWinnersAllEvents" getComponent={() => getScreen('TournamentWinnersAllEvents')} options={styles.mainScreenConfig} />
-
-          <LobbyStack.Screen
-            name='PokerShuffled'
-            getComponent={() => getScreen('PokerShuffled')}
-            options={styles.shuffledScreenConfig}
-          />
-
-          <LobbyStack.Screen
-            name="PokerShuffledSavedFrames"
-            getComponent={() => getScreen('PokerShuffledSavedFrames')}
-            options={styles.shuffledScreenConfig}
-          />
 
           {/* GOAT Tournament Winners*/}
           <LobbyStack.Screen name="GoatWinners" getComponent={() => getScreen('GoatWinners')} options={styles.mainScreenConfig} />

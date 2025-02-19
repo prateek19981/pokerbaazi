@@ -639,20 +639,6 @@ export const TRACK_EVENTS = {
   GOAT_WINNER_CARD_SWIPED: 'goat_winner_swipe',
   GOAT_SHARE_CLICKED: 'goat_share_clicked',
 
-  // Shuffled 2024
-  SHUFFLED_SAVE_STATUS: 'shuffled_save_status',
-  SHUFFLED_STORY_SHARE: 'shuffled_story_share',
-  SHUFFLED_BOTTOMSHEET_CLICKED: 'shuffled_bottomsheet_clicked',
-  SHUFFLED_EXIT_CLICKED: 'shuffled_exit_clicked',
-  SHUFFLED_CHANGED_AVATAR: 'shuffled_changed_avatar',
-  SHUFFLED_VIEW_ALL_SAVED: 'shuffled_view_all_saved',
-  SHUFFLED_VIEWED: 'shuffled_viewed',
-  SHUFFLED_SCREEN_VIEWED: 'shuffled_screen_viewed',
-  SHUFFLED_COMPLETED: 'shuffled_completed',
-  SHUFFLED_BADGES_ASSIGNED: 'shuffled_badges_assigned',
-  SHUFFLED_ASSIGNED: 'shuffled_assigned',
-  SHUFFLED_OPPONENT_BADGE_CLICKED: 'shuffled_opponent_badge_clicked',
-
   POY_HOMEPAGE_BANNER_CLICKED: 'poy_homepage_banner_clicked',
   POY_NUDGE_CLICKED: 'poy_nudge_clicked',
   POY_PAGE_CLICKED: 'poy_page_clicked',
