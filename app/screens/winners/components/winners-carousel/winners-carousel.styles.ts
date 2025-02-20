@@ -22,6 +22,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ImageStyle,
 
+  StatsCardBackground: {
+    height: '100%',
+    width: '100%'
+  } as ImageStyle,
+
   AvatarOuterRing: {
     height: 142,
     width: 142,
@@ -32,14 +37,12 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 2,
-    borderColor: colors.palette.blueCF,
+    borderWidth: 3,
     backgroundColor: colors.palette.black00
   } as ViewStyle,
 
   AvatarInnerRing: {
     borderWidth: 1,
-    borderColor: colors.palette.blueCF,
     height: 128,
     width: 128,
     borderRadius: 64,
@@ -103,13 +106,13 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   WinText: {
-    color: colors.palette.white,
     fontFamily: fonts.semibold,
-    lineHeight: 16
+    fontSize: 14
   } as TextStyle,
 
   Amount: {
-    fontFamily: fonts.bold
+    fontFamily: fonts.bold,
+    fontSize: 14
   } as TextStyle,
 
   ButtonContainer: {
@@ -123,18 +126,14 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     height: 40,
-    borderColor: colors.palette.white,
-    backgroundColor: colors.transparent,
     width: CAROUSEL_CARD_WIDTH / 2 - 32
   } as ViewStyle,
 
   TableButton: {
-    marginLeft: 22,
-    backgroundColor: colors.palette.white
+    marginLeft: 22
   } as ViewStyle,
 
   ViewAllEventButton: {
-    backgroundColor: colors.palette.white,
     width: CAROUSEL_CARD_WIDTH - 32,
     height: 40,
     justifyContent: 'center',
@@ -183,7 +182,6 @@ export const styles = StyleSheet.create({
     width: 34,
     height: 20,
     borderRadius: 100,
-    backgroundColor: colors.palette.white12,
     alignItems: 'center',
     justifyContent: 'center',
     marginHorizontal: 5
@@ -193,7 +191,6 @@ export const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 10,
-    backgroundColor: colors.palette.white12,
     marginHorizontal: 5
   } as ViewStyle,
 
@@ -201,7 +198,6 @@ export const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 5,
-    backgroundColor: colors.palette.white12,
     marginHorizontal: 5
   } as ViewStyle,
 
@@ -216,7 +212,10 @@ export const styles = StyleSheet.create({
     top: 16,
     right: 16,
     width: 32,
-    height: 32
+    height: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   ShareButtonImage: {
@@ -235,7 +234,8 @@ export const styles = StyleSheet.create({
     height: 140,
     width: 252,
     position: 'absolute',
-    top: -71
+    top: -71,
+    alignSelf: 'center'
   } as ViewStyle,
 
   LastItemAvatarImage: {
@@ -244,5 +244,40 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   LastCardDataImage: { height: 132, width: 211 } as ImageStyle,
-  Carousel: { marginTop: 15 } as ViewStyle
+  Carousel: { marginTop: 32 } as ViewStyle,
+
+  statsTitle: {
+    fontFamily: fonts.semibold,
+    fontSize: 24,
+    color: colors.palette.yellow72
+
+  } as TextStyle,
+
+  StatsSubtitle: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.palette.yellow72
+  } as TextStyle,
+
+  StatsInnerCard: {
+    height: 92,
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    backgroundColor: colors.palette.black032,
+    borderWidth: 0.5,
+    borderColor: colors.palette.black032
+  } as ViewStyle,
+
+  StatsRowContainer: {
+    flexDirection: 'row',
+    gap: 16
+  } as ViewStyle,
+
+  StatsRowsContainer: {
+    top: 76,
+    gap: 16,
+    marginHorizontal: 16
+  } as ViewStyle
 })

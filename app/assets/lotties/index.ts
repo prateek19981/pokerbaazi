@@ -214,6 +214,9 @@ export const Lotties = {
   /** WPT */
   WPTBottomSheet: { uri: 'wpt_bottom_sheet.lottie' },
 
+  /** NPS */
+  NPSBottomSheet: { uri: 'nps_winner_bottom_sheet.lottie' },
+
   BirthdayConfetti: require('./json/birthday-confetti.json'),
 
   // Trophy Cabinet

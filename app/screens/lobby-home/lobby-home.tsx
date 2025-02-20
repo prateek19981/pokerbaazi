@@ -189,7 +189,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   useEffect(() => {
     if (isBiometricVerified) {
-      if (store.AppStaticConfigStore?.wptTournamentWinnersConfig?.enabled && Boolean(store.AppStateStore.fsUserData)){
+      if (store.AppStaticConfigStore?.winnersModuleConfig?.enabled && Boolean(store.AppStateStore.fsUserData)){
+        store.TournamentWinnersStore.shouldShowConfigWinnerModal()
         store.TournamentWinnersStore.shouldShowWinnerModal()
         store.TournamentWinnersStore.shouldShowGoatWinnerModal()
         store.TournamentWinnersStore.shouldShowWPTWinnerModal()

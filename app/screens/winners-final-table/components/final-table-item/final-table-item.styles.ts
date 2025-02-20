@@ -12,7 +12,9 @@ export const styles = StyleSheet.create({
     shadowColor: colors.palette.black10,
     shadowOffset: { width: 0, height: 0 },
     shadowRadius: 10,
-    elevation: 10
+    elevation: 10,
+    borderWidth: 1,
+    borderColor: colors.palette.white
   } as ViewStyle,
 
   ImageContainer: {
@@ -27,6 +29,13 @@ export const styles = StyleSheet.create({
   Image: {
     height: 48,
     width: 48
+  } as ImageStyle,
+
+  ImageContainerBorder: {
+    height: 55,
+    width: 55,
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ImageStyle,
 
   UsernameContainer: {
@@ -89,11 +98,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   RankBadge: {
-    height: 33,
-    width: 36,
+    height: 30,
+    width: 24,
     position: 'absolute',
-    top: -10,
+    top: -4,
     left: 10
+  } as ImageStyle,
+
+  Medal: {
+    height: 30,
+    width: 24
   } as ImageStyle,
 
   UserNamePrizeContainer: {

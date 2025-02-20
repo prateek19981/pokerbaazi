@@ -3,19 +3,22 @@ import { fonts, colors } from '@theme'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
+  ScreenContainer: {
+    flex: 1,
+    backgroundColor: colors.palette.black,
+    alignItems: 'center'
+  }as ViewStyle,
+
   TournamentHeaderContainer: {
-    borderRadius: 16,
-    height: 56,
-    borderBottomWidth: 1,
-    borderColor: colors.palette.grayD4,
-    backgroundColor: colors.palette.blueF4,
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   DayTextContainer: { flexDirection: 'row' } as ViewStyle,
+
+  ListContainer: {
+    marginTop: 16
+  },
 
   TournamentDayText: {
     color: colors.palette.black212,
@@ -39,8 +42,10 @@ export const styles = StyleSheet.create({
   SectionStyle: {
     marginBottom: 16,
     borderRadius: 16,
-    backgroundColor: colors.palette.blueF4
-  } as ViewStyle,
+    padding: 16,
+    backgroundColor: colors.palette.blueF4,
+    borderWidth: 1
+  },
 
   SceneContainer: {
     zIndex: 1,
@@ -59,20 +64,16 @@ export const styles = StyleSheet.create({
 
   ListContentContainer: {
     paddingHorizontal: 16,
-    paddingBottom: 100,
-    flexGrow: 1
+    paddingBottom: 100
   } as ViewStyle,
 
   TourneyItemContainer: {
     borderRadius: 16,
     marginBottom: 16,
     backgroundColor: colors.palette.white,
-    marginHorizontal: 16,
     padding: 16,
     borderWidth: 1,
     borderColor: colors.palette.greyE9E,
-
-    // Shadow Properties
     shadowColor: colors.palette.black,
     shadowOffset: {
       width: 0,

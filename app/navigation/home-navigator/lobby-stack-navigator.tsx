@@ -27,7 +27,7 @@ import {
   VideoHome,
   ReferralRewardPopupModal,
   ReKycModal,
-  WPTWinnerPopupModal,
+  WinnersPopupModal,
   PoyLeaderboardUpdationModal,
   ScreenBlockerRef,
   PersonalisedTargetsClaimableRewardModal,
@@ -213,14 +213,14 @@ const AppModals = observer(() => {
   return (
     <>
       { isBiometricVerified
-        ? (store.TournamentWinnersStore.showWPTTournamentWinnersModal
+        ? (store.TournamentWinnersStore.showConfigTournamentWinnersModal
             || store.TrophyCabinetStore.isTrophyVideoVisible
             || store.TrophyCabinetStore.shouldShowIngressModal) && store.NavigationState.currentRouteName === 'Home'
           ? (store.TrophyCabinetStore.isTrophyVideoVisible && store.AppStaticConfigStore.trophyCabinetConfig.enabled)
             ? <AwardsTrophyVideo />
             : store.TrophyCabinetStore.shouldShowIngressModal
               ? <TrophyCabinetModal/>
-              : <WPTWinnerPopupModal />
+              : <WinnersPopupModal />
           : <>
             <ReferralRewardPopupModal />
             <BannerModal />
@@ -500,10 +500,10 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="NpsHomeScreen" getComponent={() => getScreen('NPS')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="NpsNewUpdates" getComponent={() => getScreen('NPSNewUpdates')} options={styles.mainScreenConfig} />
 
-          {/*WPT Tournament Winners*/}
-          <LobbyStack.Screen name="WPTWinners" getComponent={() => getScreen('WPTWinners')} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="WPTWinnersAllEvents" getComponent={() => getScreen('WPTWinnersAllEvents')} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="WPTWinnersFinalTable" getComponent={() => getScreen('WPTWinnersFinalTable')} options={styles.mainScreenConfig} />
+          {/*Tournament Winners*/}
+          <LobbyStack.Screen name="Winners" getComponent={() => getScreen('Winners')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="WinnersAllEvents" getComponent={() => getScreen('WinnersAllEvents')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="WinnersFinalTable" getComponent={() => getScreen('WinnersFinalTable')} options={styles.mainScreenConfig} />
 
           {/* NPS Winners */}
           <LobbyStack.Screen name="NPSDailyWinners" getComponent={() => getScreen('NPSDailyWinners')} options={styles.mainScreenConfig} />

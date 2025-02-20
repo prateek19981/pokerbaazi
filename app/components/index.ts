@@ -205,7 +205,7 @@ export * from './re-kyc-modal'
 export * from './re-kyc-timer'
 
 //WPT Winner component
-export * from './wpt-winner-popup-modal'
+export * from './winners-popup-modal'
 export * from './poy-leaderboard-updation-modal'
 export * from './poy-leaderboard-update-tile'
 export * from './poy-leaderboard-drawer-tile'

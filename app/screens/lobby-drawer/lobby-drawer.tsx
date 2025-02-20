@@ -42,6 +42,7 @@ import { SocialMediaIcons } from './components/social-media-icons'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
+import { lobbyDrawerIngressConfig } from '../winners/Config/winners-config'
 
 export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const store = useStores()
@@ -263,10 +264,10 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <CustomText style={styles.MenuItemText}>G.O.A.T. Winners</CustomText>
             </CustomTouchableOpacity>
           )}
-          {Device.isFull && store.AppStaticConfigStore?.wptTournamentWinnersConfig?.enabled && (
-            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('WPTWinners')}>
-              <Icon name={'icon-wpt'} size={20} style={styles.MenuIconColor} />
-              <CustomText style={styles.MenuItemText}>WPT India Online</CustomText>
+          {Device.isFull && store.AppStaticConfigStore?.winnersModuleConfig?.enabled && (
+            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Winners')}>
+              <Icon name={store.AppStaticConfigStore?.winnersModuleConfig?.lobbyInngress?.ingressIcon} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.MenuItemText}>{store.AppStaticConfigStore?.winnersModuleConfig?.lobbyInngress?.ingressText}</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isTest && (

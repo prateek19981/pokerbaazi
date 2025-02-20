@@ -96,6 +96,7 @@ import { npcConfig } from './npc-config.ts'
 import { aicConfig } from './aic-config.ts'
 import { npcGlorifyConfig } from './npc-glorify-config'
 import { tourneyNotificationConfig } from './tourney-notification-config'
+import { winnersModuleConfig } from './winners-config.ts'
 import { npsMusicConfig } from './nps-music-config.ts'
 
 export const AppStaticConfigData = {
@@ -180,6 +181,7 @@ export const AppStaticConfigData = {
   tournamentWinnersConfig,
   goatTournamentWinnersConfig,
   wptTournamentWinnersConfig,
+  winnersModuleConfig,
   pokerTeamProConfig,
   pubSubEventsConfig,
   personalisedTargetConfig,
@@ -417,6 +419,7 @@ export const AppStaticConfigModel = types
     tournamentWinnersConfig: types.frozen(AppStaticConfigData.tournamentWinnersConfig),
     goatTournamentWinnersConfig: types.frozen(AppStaticConfigData.goatTournamentWinnersConfig),
     wptTournamentWinnersConfig: types.frozen(AppStaticConfigData.wptTournamentWinnersConfig),
+    winnersModuleConfig: types.frozen(AppStaticConfigData.winnersModuleConfig),
     pubSubEventsConfig: types.frozen(AppStaticConfigData.pubSubEventsConfig),
     personalisedTargetConfig: types.frozen(AppStaticConfigData.personalisedTargetConfig),
     statesConfig: types.frozen(AppStaticConfigData.statesConfig),

@@ -1,8 +1,9 @@
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { popupModalConfig } from '../../screens/winners/Config/winners-config'
 import { StyleSheet, ViewStyle, ImageStyle, TextStyle } from 'react-native'
 
-const aspectRatio = 360 / 548
+const aspectRatio = popupModalConfig.lottieAspectRatio
 export const styles = StyleSheet.create({
   ModalContainer: {
     justifyContent: 'flex-end'
@@ -28,7 +29,7 @@ export const styles = StyleSheet.create({
 
   ButtonContainer: {
     position: 'absolute',
-    bottom: 42,
+    bottom: 48,
     width: Device.screenWidth
   } as ViewStyle,
 
@@ -36,7 +37,6 @@ export const styles = StyleSheet.create({
     marginHorizontal: 16,
     height: 48,
     borderRadius: 8,
-    backgroundColor: colors.palette.green0F,
     zIndex: 10,
     justifyContent: 'center',
     alignItems: 'center'

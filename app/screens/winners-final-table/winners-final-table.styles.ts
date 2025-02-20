@@ -5,7 +5,8 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   SceneContainer: {
     flex: 1,
-    maxHeight: Device.screenHeight
+    maxHeight: Device.screenHeight,
+    backgroundColor: colors.palette.black
   } as ImageStyle,
 
   Container: {
@@ -44,18 +45,13 @@ export const styles = StyleSheet.create({
   PrizeContainer: {
     flexDirection: 'row',
     alignSelf: 'center',
-    marginTop: 5,
+    marginTop: 8,
     marginBottom: 12
   } as ViewStyle,
 
   PrizeText: {
     color: colors.palette.white,
-    textTransform: 'uppercase',
     fontFamily: fonts.medium
-  } as TextStyle,
-
-  PrizeAmount: {
-    fontFamily: fonts.bold
   } as TextStyle,
 
   ListContainer: {

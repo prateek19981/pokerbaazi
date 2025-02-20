@@ -1,13 +1,13 @@
 import { GenericErrorLottie } from '@components'
 import { images } from '@utils'
 import React from 'react'
-import { styles } from './wpt-error-screen.styles'
+import { styles } from './winners-error-screen.styles'
 
 interface WPTErrorScreenProps {
   onPressRetry: (...arg: unknown[]) => void
 }
 
-export const WPTErrorScreen = (props: WPTErrorScreenProps): React.JSX.Element => {
+export const WinnersErrorScreen = (props: WPTErrorScreenProps): React.JSX.Element => {
   const { onPressRetry } = props
   return (
     <GenericErrorLottie

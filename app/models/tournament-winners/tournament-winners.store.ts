@@ -63,6 +63,10 @@ const tournamentWinnersActions = (self: any) => ({
     self.showWPTTournamentWinnersModal = value
   },
 
+  setConfigModalVisibility: (value: boolean) => {
+    self.showConfigTournamentWinnersModal = value
+  },
+
   shouldShowWinnerModal: () => {
     /**
      * This Function checks 3 things before setting modal visibility
@@ -126,8 +130,32 @@ const tournamentWinnersActions = (self: any) => ({
       return
     }
     self.showWPTTournamentWinnersModal = false
-  }
+  },
 
+  shouldShowConfigWinnerModal: () => {
+    /**
+     * This Function checks 3 things before setting modal visibility
+     * 1. The current date should be less than what is defined in the config
+     * 2. The current modal seen count should be less than what is defined in the config
+     */
+    const flag: string = self.rootStore.AppStaticConfigStore.winnersModuleConfig.flagName
+    const fsUserData = StoreRef?.store?.AppStateStore?.fsUserData
+    const seenCount = fsUserData?.[flag] ?? 0
+    const enabled = self.rootStore.AppStaticConfigStore.winnersModuleConfig.enabled
+
+    // Check 1 and 2:
+    const { maxShowCount, maxShowDate } = self.rootStore.AppStaticConfigStore.winnersModuleConfig.WinnerModalVisibilityConfig
+    if (
+      enabled &&
+      seenCount < maxShowCount &&
+      formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD) <= maxShowDate
+    ) {
+      self.rootStore.AppStateStore.updateUserFireStoreData({ [flag]: seenCount + 1 })
+      self.showConfigTournamentWinnersModal = true
+      return
+    }
+    self.showConfigTournamentWinnersModal = false
+  }
 })
 
 export const TournamentWinnersModel = types
@@ -137,5 +165,6 @@ export const TournamentWinnersModel = types
   .volatile(() => ({
     showTournamentWinnersModal: false,
     showGoatTournamentWinnersModal: false,
-    showWPTTournamentWinnersModal: false
+    showWPTTournamentWinnersModal: false,
+    showConfigTournamentWinnersModal: false
   }))

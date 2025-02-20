@@ -1,7 +1,8 @@
 export const wptTournamentWinnersConfig = {
-  enabled: false,
+  flagName: 'npsWinnerSeenCount',
+  enabled: true,
   wptWinnerModalVisibilityConfig: {
-    maxShowCount: 0,
+    maxShowCount: 10,
     maxShowDate: '2025-12-31'
   }
 }
