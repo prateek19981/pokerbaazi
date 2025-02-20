@@ -839,7 +839,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     TotalBalance: {
       fontSize: 12,
-      color: isDark ? colors.palette.greyD3D : colors.palette.grey7A7,
+      color: colors.palette.black00,
       fontFamily: fonts.regular
     } as TextStyle,
 
