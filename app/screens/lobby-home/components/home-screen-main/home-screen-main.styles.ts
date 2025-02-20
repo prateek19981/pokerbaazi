@@ -7,8 +7,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ImageContainer: {
     flex: 1,
-    width: Device.screenWidth,
-    paddingBottom: Device.isIOS ? 36 : 0,
+    width: Device.screenWidth
   } as ImageStyle,
 
   Container: {
@@ -53,7 +52,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   SectionParentContainer: {
-    paddingBottom: 80,
+    paddingBottom: 96
   } as ViewStyle,
 
   ScrollToTopButton: {
