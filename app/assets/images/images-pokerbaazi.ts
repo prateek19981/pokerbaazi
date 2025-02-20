@@ -432,11 +432,6 @@ export const AllImages = [
   'tournament_icon_bounty',
   'tournament_icon_multi_day',
   'tournament_icon_timer',
-  'tournament_icon_default_wpt',
-  'tournament_icon_trophy_wpt',
-  'tournament_icon_satellite_wpt',
-  'tournament_icon_bounty_wpt',
-  'tournament_icon_multi_day_wpt',
   'warning-white-border',
   'tournament_money',
   'tournament_ticket',
@@ -1109,11 +1104,6 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'tournament_icon_bounty': return getSource(require('./tournament-icons/tournament-icon-bounty.webp'))
     case 'tournament_icon_multi_day': return getSource(require('./tournament-icons/tournament-icon-multi-day.webp'))
     case 'tournament_icon_timer': return getSource(require('./tournament-icons/tournament-icon-timer.webp'))
-    case 'tournament_icon_default_wpt': return getSource(require('./tournament-icons/tournament-icon-default-wpt.webp'))
-    case 'tournament_icon_trophy_wpt': return getSource(require('./tournament-icons/tournament-icon-wpt-trophy.webp'))
-    case 'tournament_icon_satellite_wpt': return getSource(require('./tournament-icons/tournament-icon-satelltie-wpt.webp'))
-    case 'tournament_icon_bounty_wpt': return getSource(require('./tournament-icons/tournament-icon-bounty-wpt.webp'))
-    case 'tournament_icon_multi_day_wpt': return getSource(require('./tournament-icons/tournament-icon-multi-day-wpt.webp'))
     case 'tournament_money': return getSource(require('./tournament-icons/money.webp'))
     case 'tournament_ticket': return getSource(require('./tournament-icons/ticket.webp'))
 

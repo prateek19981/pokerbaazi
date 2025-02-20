@@ -1954,7 +1954,7 @@ PODS:
     - React-debug
   - react-native-biometrics (3.0.1):
     - React-Core
-  - react-native-blur (4.4.0):
+  - react-native-blur (4.4.1):
     - glog
     - RCT-Folly (= 2022.05.16.00)
     - React-Core
@@ -2915,7 +2915,7 @@ SPEC CHECKSUMS:
   React-logger: 87a4232dd55485435edfa6803ff0de0b5c9eea1a
   React-Mapbuffer: 6c229dc8f1640457d1f665f0b7d79ab8f604dc8b
   react-native-biometrics: 352e5a794bfffc46a0c86725ea7dc62deb085bdc
-  react-native-blur: 799045500f56146afc46245148080e7b7623cb75
+  react-native-blur: b2b140d3d65077a1d5d26be62d9415f895592344
   react-native-branch: 1a3a65b8902fcb988c110a60b0dcb56595db7077
   react-native-cameraroll: 433f793bc2eb3bcb65c9e166f4225eae7876d056
   react-native-contacts: cb4f3b823550adbce0802901b9e63bf1526ec0af
@@ -3002,8 +3002,8 @@ SPEC CHECKSUMS:
   SSZipArchive: c69881e8ac5521f0e622291387add5f60f30f3c4
   TrueSDK: 6845b0387144212913ec8fd851f4a57998c1ea21
   TweetNacl: 3abf4d1d2082b0114e7a67410e300892448951e6
-  Yoga: 6aaa3c45f0fda0c6929f855121622669dabe1aaf
+  Yoga: 57d2ffe418d024d56f8b0047f335c677e4c4d9ac
 
 PODFILE CHECKSUM: 24598ddd24c409fe5cd0c4dfe1e59dfbb5e42991
 
-COCOAPODS: 1.15.2
+COCOAPODS: 1.16.2

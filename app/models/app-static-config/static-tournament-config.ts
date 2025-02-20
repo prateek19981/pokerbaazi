@@ -7,15 +7,17 @@ export const tournamentConfig = {
   ngeTourneyEnabled: false,
   freerollGraphQLEnabled: false,
   ngeFreerollEnabled: false,
-  wptIdentifier: 'wpto#',
-  wptTrophyIdentifiers: [
-    'wpto#4',
-    'wpto#25',
-    'wpto#43',
-    'wpto#44',
-    'wpto#61',
-    'wpto#67',
-    'wpto#87',
-    'wpto#88'
-  ]
+  specialTourneyData: {
+    specialTourneyIdentifier: '',
+    matchStartsWith: false,
+    specialTrophyIdentifiers: [],
+    specialTourneyImageUrls: {
+      satellite: '',
+      bountyKnockout: '',
+      timer: '',
+      trophy: '',
+      default: '',
+      multiDayQualifier: ''
+    }
+  }
 }
