@@ -116,7 +116,7 @@ export const BlockPersonalizedTargets = observer(forwardRef((props: BlockPersona
 
   const calculateAndDisplayTargets = useCallback((): void => {
     const targetId = store.PersonalisedTargetStoreV2.getActiveTargetOnTable(table.roomId as string) as string
-    const activeTarget = activeTargets.length && activeTargets.find((target) => target.targetId === targetId)
+    const activeTarget = activeTargets?.find?.((target) => target.targetId === targetId)
 
     if (activeTarget) {
       if (!isVisible) {
