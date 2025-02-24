@@ -133,7 +133,7 @@ export const UnableToFetchDialog: React.FC = observer(() => {
       }
       return docDetails.address.type !== 'aadhar' ? UNABLE_FETCH_STATES.MANUAL_ADDRESS : UNABLE_FETCH_STATES.AADHAAR
     } else if (workFlow === KYC_WORKFLOWS.PAN_OCR) {
-      if (docDetails.address?.docComment?.includes('not matched')) {
+      if (docDetails.pan?.docComment?.includes('not matched')) {
         return UNABLE_FETCH_STATES.DOCUMENT_DIFFERENT_PAN
       }
       return UNABLE_FETCH_STATES.PAN
