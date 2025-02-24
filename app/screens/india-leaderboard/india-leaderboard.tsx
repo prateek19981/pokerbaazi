@@ -123,7 +123,7 @@ export const IndiaLeaderboard: React.FC<IIndiaLeaderboard> = observer((props) =>
           }}
         >
           <CustomText testID={'header-player-score'} style={styles.ListHeaderText}>
-            {'Score'}
+            {'Points'}
           </CustomText>
           <Icon testID={'header-info-icon'} name={'info-icon-big'} size={12} color={colors.palette.white} style={styles.InfoIcon} />
         </CustomTouchableOpacity>

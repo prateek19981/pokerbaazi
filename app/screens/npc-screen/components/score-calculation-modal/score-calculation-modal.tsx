@@ -38,7 +38,7 @@ export const ScoreCalculationModal: React.FC<ScoreCalculationModalProps> = (prop
     >
       <CustomView style={styles.MainContainer}>
         <CustomView style={styles.Dragger} />
-        <CustomText style={styles.HeadingText}>{!isFromAllStateLeaderbaord ? ' Score Calculation' : 'Medal Tally'}</CustomText>
+        <CustomText style={styles.HeadingText}>{!isFromAllStateLeaderbaord ? ' Points Calculation' : 'Medal Tally'}</CustomText>
         {!isFromAllStateLeaderbaord
           ? (
             <CustomView style={styles.MedalContainer}>

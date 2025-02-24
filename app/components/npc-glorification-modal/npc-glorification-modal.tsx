@@ -189,7 +189,7 @@ export const NpcGlorificationModal: React.FC = observer(() => {
                     />
                     <CustomView style={styles.JustifyBetween}>
                       <CustomText style={styles.RewardSubText}>{`${points}`}</CustomText>
-                      <CustomText style={styles.RewardSubSecondaryText}>Score</CustomText>
+                      <CustomText style={styles.RewardSubSecondaryText}>Points</CustomText>
                     </CustomView>
                   </CustomView>
 

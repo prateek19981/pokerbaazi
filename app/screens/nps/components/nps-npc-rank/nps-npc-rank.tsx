@@ -139,9 +139,9 @@ export const NpsNpcRank: React.FunctionComponent<NpsNpcRankProps> = (props) => {
             <CustomView style={styles.UsersContainerHead}>
               <CustomView style={styles.UsersContainerHeadLeft}>
                 <CustomText style={styles.UsersContainerHeadText}>Rank</CustomText>
-                <CustomText style={styles.UsersContainerHeadNameText}>Name</CustomText>
+                <CustomText style={styles.UsersContainerHeadNameText}>Player</CustomText>
               </CustomView>
-              <CustomText style={styles.UsersContainerHeadText}>Score</CustomText>
+              <CustomText style={styles.UsersContainerHeadText}>Points</CustomText>
             </CustomView>
             {userList.map((user, index) => (
               <UserRankDetaills key={index} item={user} index={index} />
