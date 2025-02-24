@@ -34,11 +34,11 @@ enum ITEM_TYPE {
   MY_TOURNEY = -3,
   SNG_COMPACT = -2,
   TOURNEY = -1,
-  LATE_REG,
-  STARTING_NEXT,
-  STARTING_LATER,
-  FINISHED,
-  HIGHLIGHTS
+  LATE_REG = 0,
+  STARTING_NEXT = 1,
+  STARTING_LATER = 2,
+  FINISHED = 3,
+  HIGHLIGHTS = 4
 }
 
 const titleDetails = [
@@ -224,7 +224,6 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = (props) => {
     registeredTourneyList,
     lobbyType = LOBBY_TYPE.TOURNEY,
     onlyCompleted = false,
-    showSpecialHighlights = false,
     isNewListing = false
   } = props
 
@@ -302,7 +301,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = (props) => {
 
     const { sitAndGoConfig, tournamentHighlightsConfig } = store.AppStaticConfigStore || {}
 
-    const isShowHighlight = showSpecialHighlights && tournamentHighlightsConfig?.showTournamentHighlights
+    const isShowHighlight = tournamentHighlightsConfig?.showTournamentHighlights
 
     mergedData.push(
       ...getSectionWithHighlight(

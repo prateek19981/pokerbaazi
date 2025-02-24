@@ -132,6 +132,7 @@ export const useTourneyListGraphQL = (lobbyType: LobbyType, onError: FunctionTyp
         })
       }
       if (allTourneys.length) {
+        store.HomeTourneysListStore.fetchSpecialHighlights(allTourneys)
         store.HomeTourneysListStore.setRegisteredTourneyList(registeredTourneys)
         store.HomeTourneysListStore.setList(allTourneys)
       } else {
