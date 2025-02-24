@@ -157,7 +157,7 @@ export const styles = StyleSheet.create({
     zIndex: 0
   },
 
-  EmptyUnArrangedText: { color: palette.white, fontSize: 12, textAlign: 'center', marginTop: 12 } as TextStyle,
+  EmptyUnArrangedText: { width: 220, alignSelf: 'center', color: palette.white, fontSize: 12, textAlign: 'center', marginTop: 12 } as TextStyle,
 
   EmptyUnArrangedImage: { height: 88, width: '100%' } as ImageStyle,
 

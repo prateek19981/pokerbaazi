@@ -338,7 +338,7 @@ export const MainComponent = observer((props: MainComponentProps) => {
                       style={styles.EmptyUnArrangedImage}
                       resizeMode="contain"
                     />
-                    <CustomText style={styles.EmptyUnArrangedText}>Play and win associated tournaments to get Trophies</CustomText>
+                    <CustomText style={styles.EmptyUnArrangedText}>{'Play and win relevant tournaments\nto claim your Trophies'}</CustomText>
                   </CustomView>
                 )}
             </Reanimated.View>
@@ -362,7 +362,7 @@ export const MainComponent = observer((props: MainComponentProps) => {
                 >
                   {blankCabinet
                     ? (
-                      <CustomText style={styles.ButtonText}>Checkout The Trophy Events</CustomText>
+                      <CustomText style={styles.ButtonText}>Checkout All Trophy Events</CustomText>
                     )
                     : (
                       <>

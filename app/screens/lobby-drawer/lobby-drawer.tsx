@@ -164,7 +164,6 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <Icon name={'more-arrow'} size={16} color={colors.palette.white} />
             </View>
           </CustomTouchableOpacity>
-          <CustomPlotlineWidget testID={'Winners1'} />
           <PoyLeaderboardDrawerTile
             rank={currentUser?.rank}
             points={currentUser?.points}
@@ -173,7 +172,6 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
             onPressViewDetail={() => onPressNavigateToScreen('PoyLeaderboard')}
             leaderboardNavigation={() => onPressNavigateToScreen('PoyLeaderboardInfo')}
           />
-          <CustomPlotlineWidget testID={'Winners2'} />
         </View>
         <View style={styles.Divider} />
         <ScrollView showsVerticalScrollIndicator={false} {...props}>

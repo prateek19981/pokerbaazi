@@ -2,6 +2,7 @@ import { getImage } from '@assets'
 
 import {
   CustomFastText,
+  CustomPlotlineWidget,
   CustomPressable,
   CustomShimmerPlaceholder,
   HEADER_HEIGHT,
@@ -183,7 +184,9 @@ export const LobbyWinners: FC = observer(() => {
         imageRatio={IMAGE_RATIO}
         imageContainerStyle={styles.HeaderImageContainer}
       />
+      <CustomPlotlineWidget testID={'Winners1'} />
       {!isFetching ? <PoyLeaderboardTile /> : null}
+      <CustomPlotlineWidget testID={'Winners2'} />
       <CustomFastText style={styles.HeadingText}>Recent Big Tournament Winners</CustomFastText>
     </>
   )

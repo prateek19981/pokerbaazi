@@ -11,6 +11,7 @@ import {
 import {
   checkIsBefore,
   checkIsDayBeforeYesterday,
+  checkIsToday,
   checkIsYesterday,
   DATE_FORMAT,
   formatDate,
@@ -23,7 +24,7 @@ import {
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
-import { dayBeforeYesterday, dayBeforeYesterdayFormatted, twoDaysBeforeYesterday, yesterday, yesterdayNpsFormatted } from '@constants'
+import { dayBeforeYesterday, dayBeforeYesterdayFormatted, today, twoDaysBeforeYesterday, yesterday } from '@constants'
 
 interface FilterItemProps {
   filterName?: string
@@ -56,9 +57,18 @@ export const CustomFilter: React.FC<CustomFilterProps> = (props) => {
   const store = useStores()
   const {selectedDate, setSelectedDate, npsStartDate = yesterday } = props
   const [isCalendarVisible, setIsCalendarVisible] = useState(false)
-  const isNpsStartedYesterday = npsStartDate === yesterday
   const isNpsStartedDayBeforeYesterday = npsStartDate === dayBeforeYesterday
   const isCustomDateSelected = checkIsBefore(selectedDate, subtractFromDate(null, 2, TIME_HANDS.DAYS, DATE_FORMAT.YYYY_MM_DD))
+  const isSelectCalendarDisabled = npsStartDate === today || npsStartDate === yesterday || npsStartDate === dayBeforeYesterday
+  const isBeforeYesterdayDisabled = npsStartDate === today || npsStartDate === yesterday
+
+  const selectTodayFilter = (): void => {
+    setSelectedDate(today)
+    trackEventCleverTap(TRACK_EVENTS.NPS_WINNER_CALENDER_CLICKED, store.AuthStore, {
+      date: today,
+      action: 'date_selected'
+    })
+  }
 
   const selectYesterdayFilter = (): void => {
     setSelectedDate(yesterday)
@@ -80,7 +90,7 @@ export const CustomFilter: React.FC<CustomFilterProps> = (props) => {
     setIsCalendarVisible(true)
   }
 
-  const hideCalendar = () => {
+  const hideCalendar = (): void => {
     setIsCalendarVisible(false)
   }
 
@@ -102,20 +112,6 @@ export const CustomFilter: React.FC<CustomFilterProps> = (props) => {
       action: 'date_selected'
     })
     hideCalendar()
-  }
-
-  if (isNpsStartedYesterday) {
-    return (
-      <CustomView style={styles.NoFilterContainer}>
-        <CustomLinearGradient
-          colors={YESTERDAY_GRADIENT_COLORS}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={styles.GradientContainer}
-        />
-        <CustomFastText style={styles.FilterTextSelected}>{`${translate('nps.npsDailyWinners.yesterday')}, ${yesterdayNpsFormatted}`}</CustomFastText>
-      </CustomView>
-    )
   }
 
   return (
@@ -140,18 +136,24 @@ export const CustomFilter: React.FC<CustomFilterProps> = (props) => {
       </CustomView>
       <CustomView style={styles.FilterGroup}>
         <FilterItem
+          filterName={translate('nps.npsDailyWinners.today')}
+          isSelected={checkIsToday(selectedDate, DATE_FORMAT.YYYY_MM_DD)}
+          onPress={selectTodayFilter}
+        />
+        <FilterItem
           filterName={translate('nps.npsDailyWinners.yesterday')}
           isSelected={checkIsYesterday(selectedDate, DATE_FORMAT.YYYY_MM_DD)}
           onPress={selectYesterdayFilter}
         />
         <FilterItem
+          isDisabled={isBeforeYesterdayDisabled}
           filterName={dayBeforeYesterdayFormatted}
           isSelected={checkIsDayBeforeYesterday(selectedDate, DATE_FORMAT.YYYY_MM_DD)}
           onPress={selectBeforeYesterdayFilter}
         />
         <FilterItem
           isCalendar
-          isDisabled={dayBeforeYesterday === npsStartDate}
+          isDisabled={isSelectCalendarDisabled}
           filterName={isCustomDateSelected ? formatDate(selectedDate, DATE_FORMAT.DD_Mmm_YYYY) : translate('nps.npsDailyWinners.selectDate')}
           isSelected={isCustomDateSelected}
           onPress={handleCalendarPress}

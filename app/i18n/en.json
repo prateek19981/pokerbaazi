@@ -1235,6 +1235,7 @@
       "header": "NPS WINNERS",
       "selectDate": "Select Date",
       "yesterday": "Yesterday",
+      "today": "Today",
       "finalTable": "Final Table"
     },
     "searchTournaments": {
