@@ -11,7 +11,6 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
     borderBottomLeftRadius: 12,
     borderBottomRightRadius: 12,
     backgroundColor: colors.palette.blueF4
@@ -23,9 +22,8 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   Text: {
-    fontSize: 10,
-    lineHeight: 16,
-    fontFamily: fonts.medium,
+    fontSize: 11,
+    fontFamily: fonts.semibold,
     marginLeft: 4,
     color: colors.palette.grey646
   } as TextStyle

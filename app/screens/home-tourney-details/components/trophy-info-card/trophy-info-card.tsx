@@ -1,7 +1,7 @@
 import { useEffect, useState, JSX } from 'react'
 import { useStores } from '@models'
 import Reanimated, { FadeInUp } from 'react-native-reanimated'
-import { CustomImage, CustomText } from '@components'
+import { CustomFastText, CustomImage } from '@components'
 
 import { styles } from './trophy-info-card.style'
 
@@ -33,7 +33,7 @@ export const TrophyInfoCard = (params: TrophyInfoCardProps): JSX.Element | null 
   return (
     <Reanimated.View style={styles.AwardDetailsCard} entering={FadeInUp}>
       <CustomImage resizeMode="contain" source={{ uri: trophyIcon }} style={styles.TrophyIcon} />
-      <CustomText style={styles.Text}>Receive Trophy after winning the tournament</CustomText>
+      <CustomFastText style={styles.Text}>Trophy/Medal Event</CustomFastText>
     </Reanimated.View>
   )
 }
