@@ -1,3 +1,4 @@
+import { colors } from '@theme'
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
 
 import { CustomFastText, CustomImage, CustomImageBackground, CustomView, SwipeModal } from '@components'
@@ -6,7 +7,6 @@ import { addCommasToNumber, DATE_FORMAT, formatDate } from '@utils'
 import { styles } from './poker-modal-trophy-info.styles'
 import { ModalAnimation, ModalType, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import { PlayerTrophyListData } from '@services'
-import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { getImage } from '@assets'
 import { useStores } from '@models'
 
@@ -14,11 +14,7 @@ export interface PokerModalTrophyInfoRef {
   show: (_trophyInfo: PlayerTrophyListData) => void
 }
 
-interface PokerModalTrophyInfoProps {
-  sharedComponents: SharedComponentsRef
-}
-
-export const PokerModalTrophyInfo = forwardRef(({ sharedComponents }: PokerModalTrophyInfoProps, ref: Ref<PokerModalTrophyInfoRef>) => {
+export const PokerModalTrophyInfo = forwardRef((_, ref: Ref<PokerModalTrophyInfoRef>) => {
   const store = useStores()
   const isTrophyCabinetEnabled = store.AppStaticConfigStore?.trophyCabinetConfig?.enabled
 
@@ -37,7 +33,6 @@ export const PokerModalTrophyInfo = forwardRef(({ sharedComponents }: PokerModal
   }).current
 
   const onModalHide = useRef(() => {
-    sharedComponents?.userInfo?.current?.moveIn()
     setTrophyInfo(null)
     setIsVisible(false)
   }).current
@@ -62,6 +57,7 @@ export const PokerModalTrophyInfo = forwardRef(({ sharedComponents }: PokerModal
       animationOffset={-150}
       tag={'PokerModalTrophyInfo'}
       ref={trophyInfoModalRef}
+      backdropColor={colors.palette.blackT80}
     >
       <CustomView style={styles.ParentWrapper}>
         <CustomImage resizeMode='contain' source={getImage('trophy_bottom_sheet')} style={styles.BgBackgroundImage} />

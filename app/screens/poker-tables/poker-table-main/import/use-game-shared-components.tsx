@@ -31,7 +31,9 @@ import {
   PokerModalTopupRef,
   PokerModalMissionsRef,
   PokerModalTransferWinningsRef,
-  PokerModalMiniTourneyWrapper
+  PokerModalMiniTourneyWrapper,
+  PokerModalTrophyInfo,
+  PokerModalTrophyInfoRef
 } from '../../poker-modals'
 import { TableTopUpButtonRef } from '../../poker-table-view/components/table-top-up-button/table-top-up-button'
 import { TableTabsRef } from '../components/table-tabs/table-tabs'
@@ -90,6 +92,7 @@ export interface SharedComponentsRef {
   ofcRules: RefObject<ModalRulesOFCRef>
   ofcHandHistory: RefObject<ModalHandHistoryOFCRef>
   transferWinnings: RefObject<PokerModalTransferWinningsRef>
+  trophyInfo: RefObject<PokerModalTrophyInfoRef>
 }
 
 export const useGameSharedComponents = function(): {
@@ -127,7 +130,8 @@ export const useGameSharedComponents = function(): {
     ofcMenu: useRef<MenuModalOFC>(null),
     ofcRules: useRef<ModalRulesOFCRef>(null),
     ofcHandHistory: useRef<ModalHandHistoryOFCRef>(null),
-    transferWinnings: useRef<PokerModalTransferWinningsRef>(null)
+    transferWinnings: useRef<PokerModalTransferWinningsRef>(null),
+    trophyInfo: useRef<PokerModalTrophyInfoRef>(null)
   }
 
   const modals = useMemo(() => (
@@ -149,6 +153,7 @@ export const useGameSharedComponents = function(): {
       {(Device.isRelease || gameTableComponentsConfig.modalCommon) && <PokerModalCommon ref={componentsRef.commonModal}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalTableInfo ref={componentsRef.commonModalTableInfo} />}
       {(Device.isRelease || gameTableComponentsConfig.modalPersonalisedTarget) && <PokerModalPersonalisedTarget ref={componentsRef.personalisedTarget}/>}
+      {(Device.isRelease || gameTableComponentsConfig.trophyInfo) && <PokerModalTrophyInfo ref={componentsRef.trophyInfo} />}
 
       {/* OFC specific Modals */}
       {(Device.isRelease || gameTableComponentsConfig.ofcStats) && <ModalStatsOFC ref={componentsRef.ofcStats} />}

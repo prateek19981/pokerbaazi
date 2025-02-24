@@ -1866,8 +1866,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'responsible-gaming-error') {
         GameLobbyUtils.showRGModal({ errorCode: params.errorCode })
       } else if (event === 'table-trophy-info-show') {
-        sharedComponents?.userInfo?.current?.moveOut()
-        modals.trophyInfo.current?.show(params.trophy)
+        sharedComponents.trophyInfo.current?.show(params.trophy)
       } else if (event === 'table-update-npc-user') {
         const { enabled } = store.AppStaticConfigStore.npcGlorifyConfig
         if (enabled && table?.isTourney) {

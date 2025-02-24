@@ -1,9 +1,9 @@
-import { CustomFastText, CustomHorizontalList, CustomImage, CustomImageBackground, CustomView, Icon } from '@components'
+import { CustomFastText, CustomHorizontalList, CustomImage, CustomImageBackground, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { StoreRef, useStores } from '@models'
 import { PlayerTrophyListData } from '@services'
 import React, { useCallback, JSX } from 'react'
-import { Pressable } from 'react-native'
-import { styles } from './player-trophies.styles'
+import { USER_INFO_EMOJI_CONTAINER_HEIGHT, USER_INFO_NOTES_CONTAINER_HEIGHT, USER_INFO_THROWABLE_CONTAINER_HEIGHT } from '../../../constants'
+import { BACKGROUND_ASPECT_RATIO, styles } from './player-trophies.styles'
 import { getImage } from '@assets'
 import { SharedComponentsRef } from '../../../../../../screens/poker-tables/poker-table-main/import/use-game-shared-components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -18,6 +18,10 @@ export const PlayerTrophies = ({ trophyList, componentsRef, isOpponent }: Player
   const store = useStores()
   const table = store.PokerTables.activeTable
   const trophyInfoPop = store.AppStaticConfigStore?.trophyCabinetConfig?.careerStatsPopupInfo
+  const containerHeight = isOpponent ? USER_INFO_NOTES_CONTAINER_HEIGHT : USER_INFO_EMOJI_CONTAINER_HEIGHT
+  const backgroundHeight = isOpponent ? 126 : 160
+  const trophySize = backgroundHeight * 0.5
+  const textHeight = 28 * (trophySize / 80)
 
   const handleShowTrophyModal = (trophy: PlayerTrophyListData): void => {
     table?.c?.fireAnimationEvent?.('table-trophy-info-show', { trophy })
@@ -28,18 +32,16 @@ export const PlayerTrophies = ({ trophyList, componentsRef, isOpponent }: Player
 
   const renderItem = useCallback(
     ({ item }) => (
-      <Pressable onPress={() => handleShowTrophyModal(item)}>
-        <CustomImageBackground source={getImage('trophy_frame')} style={styles.TrophyBackgroundImg}>
+      <CustomTouchableOpacity onPress={() => handleShowTrophyModal(item)}>
+        <CustomImageBackground source={getImage('trophy_frame')} style={[styles.TrophyBackgroundImg, {height: backgroundHeight, width: backgroundHeight * BACKGROUND_ASPECT_RATIO }]}>
           <CustomView style={styles.TrophyImageWrapper}>
-            <CustomImage resizeMode="contain" style={styles.TrophyImage} source={{ uri: item.img }} />
+            <CustomImage resizeMode="contain" style={{height: trophySize, width: trophySize}} source={{ uri: item.img }} />
           </CustomView>
-          <CustomView style={styles.TrophyNameWrapper}>
-            <CustomFastText numberOfLines={1} style={styles.TrophyName}>
-              {item.shortName}
-            </CustomFastText>
+          <CustomView style={[styles.TrophyNameWrapper, {height: textHeight}]}>
+            <CustomFastText numberOfLines={1} style={styles.TrophyName}>{item.shortName}</CustomFastText>
           </CustomView>
         </CustomImageBackground>
-      </Pressable>
+      </CustomTouchableOpacity>
     ),
     []
   )
@@ -58,11 +60,11 @@ export const PlayerTrophies = ({ trophyList, componentsRef, isOpponent }: Player
     })
   }
   return (
-    <CustomView style={styles.MyTrophiesContainer}>
-      <Pressable style={styles.TrophiesWonTitleWrapper} onPress={handleShowTrophyPopupInfo}>
+    <CustomView style={[styles.MyTrophiesContainer, { height: containerHeight }]}>
+      <CustomTouchableOpacity style={styles.TrophiesWonTitleWrapper} onPress={handleShowTrophyPopupInfo}>
         <CustomFastText style={styles.TrophiesWonTitle}>Trophies Won</CustomFastText>
         <Icon name={'info-icon-big'} color={'white'} size={16} />
-      </Pressable>
+      </CustomTouchableOpacity>
       <CustomHorizontalList
         showIndicator={false}
         data={trophyList}

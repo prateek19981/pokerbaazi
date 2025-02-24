@@ -77,7 +77,8 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
   const [isAnimShown, setIsAnimShown] = useState<boolean>(false)
   const [activeTab, setActiveTab] = useState<TABLE_PLAYER_STATS_TAB_ITEMS>()
   const [trophyList, setTrophyList] = useState<PlayerTrophyListData[]>([])
-  const [modalInViewPort, setModalInViewPort] = useState(true)
+
+  const { isOpponent, userSeated, isOFC, gameAnonymous } = playerInfoModalData
 
   const getPlayerNote = useRef(async () => {
     if (playerInfoModalDataRef.current?.isOpponent && !playerInfoModalDataRef.current?.gameAnonymous && !playerInfoModalDataRef.current?.isOFC) {
@@ -191,7 +192,6 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
     const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous, isZoomGame, isAllInFold } = gameState
     const userInfo = userSeats?.find((user: { seatId: number }) => user.seatId === seatId)
     const { userId, username, avatarId, activeAvatar, avatarExternalImage, location, isKycComplete = 0, device, stake } = userInfo || {}
-    const isOpponent = userSeatId !== seatId
 
     const stakeInKLC = convertNumberToCommasKLC(stake, false, true, false)
     const stakeInBB = PokerGameUtils.getFormattedGameBalance(stake, gameBigBlind, true)
@@ -201,7 +201,8 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
     const data: PlayerInfoData = {
       isVisible: true,
       seatId,
-      isOpponent,
+      isOpponent: userSeatId !== seatId,
+      userSeated,
       device: device || 'Mobile',
       location,
       isKycComplete,
@@ -217,7 +218,6 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
       isOFC: table?.isOFC,
       isTourney,
       newGameEngine: table?.newGameEngine,
-      userSeated,
       gameId,
       fantasyGroupId,
       isZoom: isZoomGame,
@@ -235,12 +235,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
     getGameBBCData()
   }).current
 
-  useImperativeHandle(ref, () => ({
-    show,
-    hide,
-    moveOut: (): void => setModalInViewPort(false),
-    moveIn: (): void => setModalInViewPort(true)
-  }))
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   const onEditAvatar = useRef(() => {
     hide()
@@ -395,9 +390,9 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
   }, [playerInfoModalData])
 
   const PlayerStatsComponent = useMemo(() => {
-    if (playerInfoModalData.isOFC && !ofcStatsEnabled) return null
+    if (isOFC && !ofcStatsEnabled) return null
 
-    if (playerInfoModalData.isOpponent && playerInfoModalData.gameAnonymous) {
+    if (isOpponent && gameAnonymous) {
       return null
     } else {
       if (PlayerStats === null) {
@@ -427,12 +422,12 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
       }
     }
     return null
-  }, [playerInfoModalData, careerData, statsData, ofpStatsData, badBeatSummaryData, isAnimShown])
+  }, [playerInfoModalData, isOpponent, isOFC, gameAnonymous, careerData, statsData, ofpStatsData, badBeatSummaryData, isAnimShown])
 
   const PlayerNotesComponent = useMemo(() => {
     if (playerInfoModalData.isOFC) return null
 
-    if (playerInfoModalData.isOpponent && !playerInfoModalData.gameAnonymous) {
+    if (isOpponent && !playerInfoModalData.gameAnonymous) {
       if (PlayerNotes === null) {
         PlayerNotes = require('./components/player-notes/player-notes').PlayerNotes
       }
@@ -442,7 +437,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
       }
     }
     return null
-  }, [noteData, playerInfoModalData])
+  }, [noteData, playerInfoModalData, isOpponent])
 
   const hasTrophyList = trophyList?.length
   const isTrophyCabinetEnabled = store.AppStaticConfigStore?.trophyCabinetConfig?.enabled
@@ -456,13 +451,13 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
       PlayerTrophies = require('./components/player-trophies/player-trophies').PlayerTrophies
     }
     if (PlayerTrophies) {
-      return <PlayerTrophies trophyList={trophyList} componentsRef={componentsRef} isOpponent={playerInfoModalData.isOpponent} />
+      return <PlayerTrophies trophyList={trophyList} componentsRef={componentsRef} isOpponent={isOpponent} />
     }
     return null
-  }, [trophyList, shouldShowPlayerTrophies])
+  }, [trophyList, shouldShowPlayerTrophies, isOpponent, userSeated])
 
   const ThrowingObjectsComponent = useMemo(() => {
-    if (playerInfoModalData.isOpponent && playerInfoModalData.userSeated) {
+    if (isOpponent && userSeated) {
       if (ThrowingObjects === null) {
         ThrowingObjects = require('./components/throwing-objects/throwing-objects').ThrowingObjects
       }
@@ -472,10 +467,12 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
       }
     }
     return null
-  }, [playerInfoModalData])
+  }, [isOpponent, userSeated])
 
   const EmojisComponent = useMemo(() => {
-    if (!playerInfoModalData.isOpponent) {
+    if (isOpponent) {
+      return null
+    } else {
       if (Emojis === null) {
         Emojis = require('./components/emojis/emojis').Emojis
       }
@@ -483,8 +480,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
         return <Emojis onEmojiPress={onEmojiPress} />
       }
     }
-    return null
-  }, [playerInfoModalData])
+  }, [isOpponent])
 
   const PlayerNotesEditComponent = useMemo(() => {
     if (playerInfoModalData.isOFC) return null
@@ -539,9 +535,6 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
     return null
   }
 
-  const isCurrentUserSeated = playerInfoModalDataRef?.current?.userSeated
-  const subContainerHeight = !hasTrophyList ? 0 : isCurrentUserSeated ? (playerInfoModalDataRef.current?.isOpponent ? 280 : 262) : 226
-
   return (
     <>
       <SwipeModal
@@ -552,23 +545,25 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
         showHeader={false}
         modalType={ModalType.NON_ANIMATED}
         onModalHide={onModalHide}
-        modalStyle={[styles.ModalStyle, !modalInViewPort && styles.ModalOutOfViewPort]}
+        modalStyle={[styles.ModalStyle]}
       >
         <View style={[styles.Container, editMode ? styles.ContainerHidden : {}]}>
           {UserInfoComponent}
           {PlayerStatsComponent}
-          <View style={[styles.SubContainer, { minHeight: subContainerHeight }]}>
+          <View style={styles.SubContainer}>
             {shouldShowPlayerTrophies
               ? (
-                PlayerTrophiesComponent
+                <>
+                  {PlayerTrophiesComponent}
+                </>
               )
               : (
                 <>
                   {PlayerNotesComponent}
-                  {ThrowingObjectsComponent}
                   {EmojisComponent}
                 </>
               )}
+            {ThrowingObjectsComponent}
             <Pressable onPress={hide} style={styles.Flex_1} />
           </View>
         </View>

@@ -1,6 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { POPUP_WIDTH } from '../../../constants'
+import { POPUP_WIDTH, USER_INFO_EMOJI_CONTAINER_HEIGHT } from '../../../constants'
 import { Device } from '@utils'
 
 export const NO_OF_EMOJIS_PER_ROW = 4
@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
 
   LottieContainer: {
     backgroundColor: colors.sideDrawerBackgroundColorV2,
-    height: 260
+    height: USER_INFO_EMOJI_CONTAINER_HEIGHT
   } as ViewStyle,
 
   LottieHeaderContainer: {

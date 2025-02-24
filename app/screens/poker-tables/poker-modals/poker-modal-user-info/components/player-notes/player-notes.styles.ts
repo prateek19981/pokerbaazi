@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { USER_INFO_NOTES_CONTAINER_HEIGHT } from '../../../constants.ts'
 
 const NOTES_HEIGHT = 80
 
@@ -7,7 +8,8 @@ export const styles = StyleSheet.create({
   NotesContainer: {
     paddingHorizontal: 16,
     paddingVertical: 16,
-    backgroundColor: colors.sideDrawerBackgroundColorV2
+    backgroundColor: colors.sideDrawerBackgroundColorV2,
+    height: USER_INFO_NOTES_CONTAINER_HEIGHT
   } as ViewStyle,
 
   NotesInput: {

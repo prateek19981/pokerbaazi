@@ -1,6 +1,7 @@
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
+import { USER_INFO_THROWABLE_CONTAINER_HEIGHT } from '../../../constants'
 
 export const styles = StyleSheet.create({
 
@@ -8,7 +9,7 @@ export const styles = StyleSheet.create({
     borderTopWidth: 0.5,
     borderTopColor: colors.sideDrawerSeparatorColorV2,
     backgroundColor: colors.sideDrawerBackgroundColorV2,
-    height: Device.horizontalScale(72) + Device.verticalScale(10)
+    height: USER_INFO_THROWABLE_CONTAINER_HEIGHT
   } as ViewStyle,
 
   ThrowObjectNewIcon: {

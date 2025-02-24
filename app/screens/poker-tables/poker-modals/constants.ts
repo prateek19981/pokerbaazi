@@ -7,3 +7,7 @@ export const HIDE_ACTION_POSITION = actionBottomPlacement + 50
 export const MODAL_WIDTH = Math.min(Device.screenWidth * 0.8, 350)
 export const POPUP_WIDTH = Math.min(Device.screenWidth, 450)
 export const POPUP_MARGIN_HORIZONTAL = (Device.screenWidth - POPUP_WIDTH) / 2
+
+export const USER_INFO_THROWABLE_CONTAINER_HEIGHT = Device.horizontalScale(72) + Device.verticalScale(10)
+export const USER_INFO_NOTES_CONTAINER_HEIGHT = 180
+export const USER_INFO_EMOJI_CONTAINER_HEIGHT = 260

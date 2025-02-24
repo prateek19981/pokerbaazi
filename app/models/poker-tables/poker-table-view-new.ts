@@ -837,6 +837,9 @@ const pokerTableModelHooks = (self): ModelActions => ({
     try {
       Logger.log(`TableStore::getGamePlayerStats - roomId: ${self.serverAddress}|${self.roomId}, users: ${JSON.stringify(users)}`)
       const userIds = users.map((user) => Number(user.userId))
+      // if (self.isTourney) {
+      //   PokerModalUserInfoUtils.getCareerStats(userIds, CareerStatsFilterType.ALL_TIME, [CareerStatsType.TOURNAMENT_CAREER_STATS])
+      // }
       const statsPeriod = Number(self.rootStore.AppStaticConfigStore.myCareerConfig?.gameStatsConfig?.defaultPeriod || 7)
 
       const gameType: SHOTS_GAME_STATS_GAME_TYPE = PokerModalUserInfoUtils.getShotsGameType(

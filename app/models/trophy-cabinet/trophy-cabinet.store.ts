@@ -1,6 +1,5 @@
-import { StoreRef } from '@models'
 import { Api } from '@services'
-import { Logger, formatDate, DATE_FORMAT } from '@utils'
+import { Logger } from '@utils'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { flow, types } from 'mobx-state-tree'
 
@@ -67,26 +66,15 @@ const awardsAndTrophiesActions = (self: any) => ({
     try {
       yield Api.postUserCabinetArrangement(payload)
     } catch (error) {
-      Logger.log(error)
+      Logger.error(`AwardsAndTrophiesModel:postUserCabinetArrangement - ${error}`, error)
     }
   }),
-
-  updateCabinetAtIndex: (index, trophy) => {
-    self.userCabinet.arranged_trophies[index] = trophy
-  },
-
-  removeFromCarousel: (trophyId) => {
-    self.userCabinet.unarranged_trophies = self.userCabinet.unarranged_trophies.filter(
-      (trophy) => trophy.trophy_id !== trophyId
-    )
-  },
 
   fetchPlayerTrophyList: flow(function *(userId: number) {
     try {
       const payload = { userid: userId }
-      const apiResp = yield Api.getPlayerTrophyList(payload)
-
-      return apiResp.msg?.playerTrophyList || []
+      const response = yield Api.getPlayerTrophyList(payload)
+      return response.msg?.playerTrophyList || []
     } catch (error) {
       Logger.error(`AwardsAndTrophiesModel:fetchPlayerTrophyList: ${error}`, error)
     }
@@ -111,19 +99,11 @@ const awardsAndTrophiesActions = (self: any) => ({
     self.isTrophyVideoVisible = flag
   },
 
-  setIsIngressModalVisible: (flag: boolean): void => {
-    self.isIngressModalVisible = flag
-  },
-
-  resetStore: (): void => {
-    self.videoSeenCount = 0
-  },
-
   setShouldShowShareModal: (value: boolean): void => {
     self.showShareModal = value
   },
 
-  setLastAddedSession: () => {
+  setLastAddedSession: (): void => {
     self.lastAddedSession = self.rootStore.AppStateStore.appSessionCount
   }
 

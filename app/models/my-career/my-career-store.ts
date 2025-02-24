@@ -160,8 +160,11 @@ export const MyCareerModel = types
       userIds: number[],
       filter: string, // 'all-time', 'nps', or 'poy'
       careerStatsTypes: CareerStatsType[],
-      npsYear?: string // Optional, used only for NPS
+      npsYear?: string, // Optional, used only for NPS
+      forceRefresh = false
     ) {
+
+      let userIdsToFetch: number[] = userIds
 
       const finalData: Record<string, CareerStatsInterface> = {
         [CareerStatsFilterType.ALL_TIME]: {},
@@ -169,19 +172,21 @@ export const MyCareerModel = types
         [CareerStatsFilterType.POY25]: {}
       }
 
-      const userIdsToFetch: number[] = userIds.filter((userId) => {
-        let shouldFetch = false
-        careerStatsTypes.forEach((infoParam) => {
-          const lastUpdated = self.winnersData?.[filter]?.[userId]?.lastUpdated?.[infoParam] || 0
-          shouldFetch = shouldFetch || Date.now() - lastUpdated > CACHE_MAX_AGE
+      if (!forceRefresh) {
+        userIdsToFetch = userIds.filter((userId) => {
+          let shouldFetch = false
+          careerStatsTypes.forEach((infoParam) => {
+            const lastUpdated = self.winnersData?.[filter]?.[userId]?.lastUpdated?.[infoParam] || 0
+            shouldFetch = shouldFetch || Date.now() - lastUpdated > CACHE_MAX_AGE
+          })
+          if (!shouldFetch) {
+            finalData[filter][userId] = self.winnersData[filter]?.[userId]
+          }
+          return shouldFetch
         })
-        if (!shouldFetch) {
-          finalData[filter][userId] = self.winnersData[filter]?.[userId]
-        }
-        return shouldFetch
-      })
+      }
 
-      if (userIdsToFetch.length && careerStatsTypes.length) {
+      if ((userIdsToFetch.length && careerStatsTypes.length) || forceRefresh){
         try {
           let payload = {}
           let apiCall

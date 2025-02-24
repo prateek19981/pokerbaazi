@@ -2,7 +2,7 @@ import { CustomFastText, CustomTouchableOpacity, ScreenHeader, SkillCardTutorial
 import { CAREER_TAB_ITEMS } from '@constants'
 import { DefaultCareerData, useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { CareerStatsFilterType, CareerStatsType, SHOTS_GAME_STATS_GAME_TYPE, UserCareerStatsData } from '@services'
+import { CareerStatsFilterTypeYear, CareerStatsFilterType, CareerStatsType, SHOTS_GAME_STATS_GAME_TYPE, UserCareerStatsData } from '@services'
 
 import { SVGS } from '@assets'
 import { useTheme } from '@theme'
@@ -85,7 +85,7 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
   const [showTournamentCareerNPSYearFilter, setShowTournamentCareerNPSYearFilter] = useState<boolean>(false)
   const [selectedTournamentCareerTopFilter, setSelectedTournamentCareerTopFilter] = useState<string>(initialCareerTab)
 
-  const [selectedNPSYear, setSelectedNPSYear] = useState<string>(NPSSelectedFilter)
+  const [selectedNPSYear, setSelectedNPSYear] = useState<string>(NPSSelectedFilter || CareerStatsFilterTypeYear.ALL)
 
   const tabScrollRef = useRef<ScrollView>(null)
   const cashCareerDataRef = useRef<UserCareerStatsData | null>(null)
@@ -238,7 +238,7 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
       userIds.push(Number(store.AuthStore.userId))
     }
     setIsCareerDataLoading(true)
-    const careerStatsData = await PokerModalUserInfoUtils.getCareerStats(userIds, selectedTournamentCareerTopFilter, DEFAULT_CAREER_STATS_TYPES, selectedNPSYear)
+    const careerStatsData = await PokerModalUserInfoUtils.getCareerStats(userIds, selectedTournamentCareerTopFilter, DEFAULT_CAREER_STATS_TYPES, selectedNPSYear, true)
     setCareerData(careerStatsData?.[userId] || ({} as UserCareerStatsData))
     setSelfCareerData(careerStatsData?.[store.AuthStore.userId] || ({} as UserCareerStatsData))
     setIsCareerDataLoading(false)

@@ -196,6 +196,9 @@ const pokerTableModelHooks = (self) => ({
     ErrorHandler.addBreadcrumb(`TableStore::getGamePlayerStats - users: ${JSON.stringify(users)}`)
     try {
       const userIds = users.map(user => user.userId)
+      // if (self.isTourney) {
+      //   PokerModalUserInfoUtils.getCareerStats(userIds)
+      // }
       const statsPeriod = Number(self.rootStore.AppStaticConfigStore.myCareerConfig?.gameStatsConfig?.defaultPeriod || 7)
       const gameType: SHOTS_GAME_STATS_GAME_TYPE = PokerModalUserInfoUtils.getShotsGameType(self.isTourney, false, false)
       const myCareerStats: ShotsGameStatsUserData = yield self.rootStore.MyCareerStore.getShotsPokerGameStats(gameType, userIds, [self.gameId], statsPeriod)

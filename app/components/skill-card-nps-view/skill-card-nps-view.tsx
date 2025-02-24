@@ -167,6 +167,7 @@ const NPSTimer: FC<INPSTimerProps> = memo((props) => {
   const npsTimer = useMemo(() => store.AppStaticConfigStore.myCareerConfig?.npsTimerConfig,
     [store.AppStaticConfigStore.myCareerConfig?.npsTimerConfig]
   )
+  const npsTournamentTab = store.AppStaticConfigStore.myCareerConfig?.npsVisitTournamentButtonConfig
 
   const { colors, isDark: isThemeDark } = useTheme()
   const isDark = isForceDark ? true : isThemeDark
@@ -199,7 +200,7 @@ const NPSTimer: FC<INPSTimerProps> = memo((props) => {
 
   const navigateTo = (): void => {
     trackEventCleverTap(TRACK_EVENTS.MY_CAREER_NPS_VISIT_TOURNAMENT_CLICKED, store?.AuthStore)
-    navigation.navigate('HomeTourney', { screen: 'TAB4', shouldGoBack: true })
+    navigation.navigate('HomeTourney', { screen: npsTournamentTab?.tabItem, shouldGoBack: true })
   }
 
   return (
@@ -251,6 +252,8 @@ const NPSOverall: FC<IStatsItemsProps> = (props) => {
   const npsTimer = useMemo(() => store.AppStaticConfigStore.myCareerConfig?.npsTimerConfig,
     [store.AppStaticConfigStore.myCareerConfig?.npsTimerConfig]
   )
+
+  const npsTournamentTab = store.AppStaticConfigStore.myCareerConfig?.npsVisitTournamentButtonConfig
 
   const currentYear = now.getFullYear()
 
@@ -349,7 +352,7 @@ const NPSOverall: FC<IStatsItemsProps> = (props) => {
 
   const navigateTo = (): void => {
     trackEventCleverTap(TRACK_EVENTS.MY_CAREER_NPS_VISIT_TOURNAMENT_CLICKED, store?.AuthStore)
-    navigation.navigate('HomeTourney', { screen: 'TAB4', shouldGoBack: true })
+    navigation.navigate('HomeTourney', { screen: npsTournamentTab?.tabItem, shouldGoBack: true })
   }
 
   return (

@@ -124,7 +124,8 @@ export const PokerModalUserInfoUtils = {
     userIds: Array<number>,
     filter: string = CareerStatsFilterType.ALL_TIME,
     careerStatsTypes: CareerStatsType[] = DEFAULT_CAREER_STATS_TYPES,
-    npsYear?: string // Only used for NPS
+    npsYear?: string, // Only used for NPS
+    forceRefresh?: boolean
   ): Promise<CareerStatsInterface> => {
     if (!userIds.length || !StoreRef.store) {
       return {
@@ -132,7 +133,7 @@ export const PokerModalUserInfoUtils = {
       }
     }
 
-    return (await StoreRef.store.MyCareerStore.getCareerStats(userIds, filter, careerStatsTypes, npsYear)) as CareerStatsInterface
+    return (await StoreRef.store.MyCareerStore.getCareerStats(userIds, filter, careerStatsTypes, npsYear, forceRefresh)) as CareerStatsInterface
   },
 
   getSkillScoreLeaderboardData: async (): Promise<ISkillScoreLeaderboardData> => (

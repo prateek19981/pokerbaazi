@@ -1,24 +1,31 @@
 import { colors, fonts } from '@theme'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { STATS_CONTAINER_HEIGHT } from '../../poker-modal-user-info.styles'
+
+export const BACKGROUND_ASPECT_RATIO = 300 / 417
+const BACKGROUND_HEIGHT = 124
+const BACKGROUND_WIDTH = BACKGROUND_HEIGHT * BACKGROUND_ASPECT_RATIO
 
 export const styles = StyleSheet.create({
   MyTrophiesContainer: {
-    height: STATS_CONTAINER_HEIGHT,
     borderTopWidth: 1,
-    backgroundColor: colors.sideDrawerContentBackgroundColorV2
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
+    justifyContent: 'space-evenly'
   } as ViewStyle,
+
+  TrophyBackgroundImg: {
+    height: BACKGROUND_HEIGHT,
+    width: BACKGROUND_WIDTH
+  } as ImageStyle,
 
   TrophiesWonTitleWrapper: {
     flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: 16,
-    maxWidth: 140
+    alignItems: 'center'
+    // marginBottom: 16
+    // backgroundColor: 'red'
   } as TextStyle,
 
   TrophiesWonTitle: {
     fontSize: 14,
-    lineHeight: 20,
     fontFamily: fonts.semibold,
     color: colors.palette.white,
     marginLeft: 16,
@@ -27,16 +34,12 @@ export const styles = StyleSheet.create({
 
   ListContainerStyle: {
     paddingHorizontal: 16
+    // backgroundColor: 'green'
   } as ViewStyle,
 
   ItemSeparator: {
     paddingHorizontal: 8
   } as ViewStyle,
-
-  TrophyBackgroundImg: {
-    height: 137,
-    width: 98
-  } as ImageStyle,
 
   TrophyImageWrapper: {
     flex: 1,
@@ -44,21 +47,14 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
-  TrophyImage: {
-    height: 80,
-    width: 80
-  } as ImageStyle,
-
   TrophyNameWrapper: {
-    height: 24,
     justifyContent: 'center'
   } as ViewStyle,
 
   TrophyName: {
-    fontSize: 10,
-    lineHeight: 12,
+    fontSize: 12,
     marginBottom: 6,
-    marginHorizontal: 5,
+    marginHorizontal: 10,
     textAlign: 'center',
     fontFamily: fonts.semibold,
     color: colors.palette.goldC7
