@@ -338,7 +338,7 @@ export const MainComponent = observer((props: MainComponentProps) => {
                       style={styles.EmptyUnArrangedImage}
                       resizeMode="contain"
                     />
-                    <CustomText style={styles.EmptyUnArrangedText}>{'Play and win relevant tournaments\nto claim your Trophies'}</CustomText>
+                    <CustomText style={styles.EmptyUnArrangedText}>{'Play and win relevant tournaments\nto claim your trophy'}</CustomText>
                   </CustomView>
                 )}
             </Reanimated.View>
