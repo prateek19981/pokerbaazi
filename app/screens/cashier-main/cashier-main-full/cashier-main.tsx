@@ -179,9 +179,11 @@ export const CashierMain: React.FC = observer(() => {
           <CustomImage style={styles.HeaderIcon} source={getImage('image_cashier_wallet')} />
           <CustomFastText style={styles.HeaderTitle}>{translate('cashier.title')}</CustomFastText>
         </Animated.View>
-        <Animated.Text style={[styles.TotalBalance, totalBalanceStyle]}>
-          {`${translate('common.rupee')} ${convertNumberToCommasKLC(total, false, true)}`}
-        </Animated.Text>
+        <Animated.View style={totalBalanceStyle}>
+          <CustomFastText style={styles.TotalBalance}>
+            {`${translate('common.rupee')} ${convertNumberToCommasKLC(total, false, true)}`}
+          </CustomFastText>
+        </Animated.View>
       </View>
     ),
     [isDark, total]
