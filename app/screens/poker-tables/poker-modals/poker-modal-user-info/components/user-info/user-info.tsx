@@ -88,8 +88,8 @@ export const UserInfo = memo((props: UserInfoProps) => {
   const store = useStores()
   const table = store.PokerTables.activeTable
   const gameState = table?.c?.gameState
-  const { enabled, avatarTooltipTitle = 'NPC CONTENDER'} = store.AppStaticConfigStore.npcGlorifyConfig ?? {}
-  const showNPCRing = enabled && gameState?.isTourney && !!store?.AppStateStore?.npcTopRankers?.[userId]
+  const { npcEnabled, avatarTooltipTitle = 'NPC CONTENDER'} = store.AppStaticConfigStore.npcGlorifyConfig ?? {}
+  const showNPCRing = npcEnabled && gameState?.isTourney && !!store?.AppStateStore?.npcTopRankers?.[userId]
   const tooltipRef = useRef<TooltipRef>(null)
   const badgeTitle = showNPCRing ? avatarTooltipTitle : store.PokerShuffledStore.getBadgeTitle(avatarId)
 

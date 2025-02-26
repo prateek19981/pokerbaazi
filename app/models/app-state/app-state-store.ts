@@ -263,10 +263,11 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   },
 
   fetchNPCRankHolders: (): (() => void) | null => Firestore.getNPCRankHolder((data: FirestoreNPCTopRankers) => {
-    const { enabled } = self.rootStore.AppStaticConfigStore.npcGlorifyConfig
-    if (!data || !enabled) {
+    const { npcEnabled } = self.rootStore.AppStaticConfigStore.npcGlorifyConfig
+    if (!npcEnabled || !data) {
       return
     }
+
     self.setNPCTopRankers(data)
     self.rootStore.PokerTables?.openTables?.forEach?.(table => {
       table.c?.fireAnimationEvent('table-update-npc-user', { animate: true})
@@ -275,17 +276,18 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
 
   fetchNPCSeatedUsers: (): (() => void) | null => Firestore.getNPCSeatedUsers((data: FirestoreNPCSeatedUsers) => {
 
-    const { enabled, toastDescription, toastDuration = 5 } = self.rootStore.AppStaticConfigStore.npcGlorifyConfig
-    if (!data || !enabled) {
+    const { npcEnabled, toastDescription, toastDuration = 5 } = self.rootStore.AppStaticConfigStore.npcGlorifyConfig
+    if (!npcEnabled || !self.npcTopRankers || !data) {
       return
     }
+
     self.rootStore.PokerTables.openTables?.forEach?.((table: PokerTableType) => {
       Object.keys(self.npcTopRankers).forEach((topRankerUserId) => {
         if (table?.tourneyId) {
           const key = `T${table.tourneyId}_U${topRankerUserId}`
 
           // check for new entry in seated npc users
-          if (data[key] && !self.npcSeatedUsers[key]) {
+          if (data[key] && !self.npcSeatedUsers?.[key]) {
             const npcUser = self.npcTopRankers[topRankerUserId]
 
             // show toast
@@ -311,8 +313,8 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   }),
 
   updateNPCUserSeated: (key: string): void => {
-    const { enabled } = self.rootStore.AppStaticConfigStore.npcGlorifyConfig
-    if (enabled && !self.npcSeatedUsers?.[key]) {
+    const { npcEnabled } = self.rootStore.AppStaticConfigStore.npcGlorifyConfig
+    if (npcEnabled && !self.npcSeatedUsers?.[key]) {
       const data = {}
       data[key] = true
       Firestore.updateNPCSeatedUser(data)

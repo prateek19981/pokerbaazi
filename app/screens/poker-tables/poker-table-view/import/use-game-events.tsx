@@ -1868,8 +1868,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-trophy-info-show') {
         sharedComponents.trophyInfo.current?.show(params.trophy)
       } else if (event === 'table-update-npc-user') {
-        const { enabled } = store.AppStaticConfigStore.npcGlorifyConfig
-        if (enabled && table?.isTourney) {
+        const { npcEnabled } = store.AppStaticConfigStore.npcGlorifyConfig
+        if (npcEnabled && table?.isTourney) {
           table?.c?.gameState?.userSeats?.forEach?.(({ userId, seatId }: { userId: string; seatId: number }) => {
             const isNPCPlayer = store.AppStateStore.npcTopRankers?.[userId]
             const player = blocks.player?.current?.getByIndex(seatId)
