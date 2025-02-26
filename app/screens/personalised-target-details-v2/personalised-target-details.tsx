@@ -204,7 +204,7 @@ export const PersonalisedTargetDetailsV2 = observer((props: PersonalisedTargetDe
           </CustomView>
           <CustomView style={styles.Flex1} />
           <CustomView>
-            <CustomView style={styles.RowCenter}>
+            <CustomView style={[styles.RowCenter, styles.RewardCountHeight]}>
               <CustomImage style={styles.CashMoneyIcon} source={getImage('image_cash_money_icon')} resizeMode={'contain'} />
               <CustomText style={styles.TotalEarnedRewardsValue}>
                 {totalEarnedPrize?.cashback ? '₹' + convertNumberToCommasKLC(totalEarnedPrize.cashback) : ''}
@@ -214,7 +214,7 @@ export const PersonalisedTargetDetailsV2 = observer((props: PersonalisedTargetDe
             <CustomText style={styles.TotalEarnedText}>{'Cashback'}</CustomText>
           </CustomView>
           <CustomView style={styles.TicketsContainer}>
-            <CustomView style={styles.RowCenter}>
+            <CustomView style={[styles.RowCenter, styles.RewardCountHeight]}>
               <CustomImage style={styles.TicketsIcon} source={getImage('image_tickets_icon')} resizeMode={'contain'} />
               <CustomText style={styles.TotalEarnedRewardsValue}>
                 {totalEarnedPrize?.ticketAmount ? '₹' + convertNumberToCommasKLC(totalEarnedPrize.ticketAmount) : ''}

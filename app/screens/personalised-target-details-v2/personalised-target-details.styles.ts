@@ -106,6 +106,9 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   TicketsContainer: {
     marginLeft: 24
   },
+  RewardCountHeight: {
+    height: 29
+  },
   Flex1: {
     flex: 1
   },
