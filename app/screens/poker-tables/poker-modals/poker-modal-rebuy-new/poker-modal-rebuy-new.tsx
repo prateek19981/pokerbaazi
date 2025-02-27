@@ -8,14 +8,17 @@ import {
   CustomImage,
   CustomScrollView,
   CustomTouchableOpacity,
+  CustomView,
+  Icon,
   ModalAnimation,
   ModalType,
-  SwipeModal
+  SwipeModal,
+  Tooltip
 } from '@components'
 import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { PokerTableType, useStores } from '@models'
-import { colors } from '@theme'
-import { convertNumberToCommasKLC } from '@utils'
+import { colors, pokerTableLightColors } from '@theme'
+import { convertNumberToCommasKLC, Device } from '@utils'
 import React, { JSX, forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
@@ -33,6 +36,12 @@ interface PokerModalRebuyProps {
   rebuyData?: IRebuyTimerData
 }
 
+const renderToolTip = (description: string): JSX.Element => (
+  <CustomView style={styles.ToolTipContentContainer} hitSlop={{ top: 8, left: 8, right: 8, bottom: 8 }}>
+    <CustomFastText style={styles.ToolTipContent}>{description}</CustomFastText>
+  </CustomView>
+)
+
 const RebuyNew = forwardRef((props: PokerModalRebuyProps, ref: Ref<IPokerModalRebuyNewRef>): JSX.Element => {
   const { table, onHide } = props
   const store = useStores()
@@ -45,7 +54,7 @@ const RebuyNew = forwardRef((props: PokerModalRebuyProps, ref: Ref<IPokerModalRe
   const [countdownTimer, setCountdownTimer] = useState<number>(0)
   const [isRebuyPending, setRebuyPending] = useState<boolean>(false)
   const [isRebuy2xPending, setRebuy2xPending] = useState<boolean>(false)
-  const [selectedTicket, setSelectedTicket] = useState<string | null>(null)
+  const [selectedTicket, setSelectedTicket] = useState<number | null>(null)
 
   const decreaseCountdown = useRef(() => {
     setCountdownTimer((prevState: number) => (prevState > 0 ? prevState - 1 : 0))
@@ -114,8 +123,8 @@ const RebuyNew = forwardRef((props: PokerModalRebuyProps, ref: Ref<IPokerModalRe
 
   useEffect(() => {
     if (countdownTimer > 0) {
-      if (rebuyTimerData && rebuyTimerData.time > 0) {
-        const animateValue: number = (100 * countdownTimer) / rebuyTimerData.time
+      if (rebuyTimerData && rebuyTimerData?.time > 0) {
+        const animateValue: number = (100 * countdownTimer) / rebuyTimerData?.time
         timerProgressRef.current?.animate(animateValue, 500)
       }
     } else {
@@ -239,7 +248,19 @@ const RebuyNew = forwardRef((props: PokerModalRebuyProps, ref: Ref<IPokerModalRe
                   >
                     <View style={styles.CashMethodContainer}>
                       <CustomImage source={getImage('tournament_ticket')} style={styles.CashImage} contentFit={'contain'} />
-                      <CustomFastText style={styles.TicketText}>{ticket.description}</CustomFastText>
+                      <CustomFastText style={styles.TicketText} numberOfLines={1} ellipsizeMode={Device.isIOS ? 'clip' : 'tail'}>{ticket.name}</CustomFastText>
+                      <Tooltip
+                        skipAndroidStatusBar={true}
+                        containerStyle={styles.DropDownContainer}
+                        backgroundColor={colors.tooltipColor}
+                        overlayColor={colors.palette.transparent}
+                        popover={renderToolTip(ticket.description)}
+                        closeOnlyOnBackdropPress={true}
+                      >
+                        <CustomView style={styles.ToolTipIcon}>
+                          <Icon name={'info-icon-big'} color={pokerTableLightColors.sideDrawerContentTextColorV2} size={16} />
+                        </CustomView>
+                      </Tooltip>
                     </View>
 
                     {selectedTicket === ticket.id && <CustomFastText style={styles.SelectedRadioButton}>◉</CustomFastText>}

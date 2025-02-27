@@ -9,7 +9,6 @@ import { images } from '@utils'
 import { TableListProps } from './table-list.props'
 import { ITEM_HEIGHT, styles } from './table-list.styles'
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
-import { PokerTableViewModel } from '../../../../../../models/poker-tables/poker-table-view'
 
 const ListHeader = () => (
   <View style={[styles.HeaderContainer, styles.H30]}>

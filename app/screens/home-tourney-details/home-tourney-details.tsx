@@ -341,6 +341,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     switch (tabName) {
       case 'Entries':
         tourneyDetails.getRankList()
+        tourneyDetails.getWinnerList()
         break
       case 'Tables':
         tourneyDetails.getTableList()

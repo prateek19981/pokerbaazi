@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     height: ITEM_HEIGHT,
     backgroundColor: colors.modalBackgroundColor,
-    justifyContent: 'space-between',
+    justifyContent: 'flex-start',
     alignItems: 'center',
     borderBottomWidth: 0.5,
     borderColor: colors.palette.grey34,
@@ -23,12 +23,13 @@ export const styles = StyleSheet.create({
     height: ITEM_HEIGHT,
     backgroundColor: colors.palette.black11,
     alignItems: 'center',
+    justifyContent: 'flex-start',
     paddingRight: Device.horizontalScale(16),
     paddingLeft: Device.horizontalScale(20)
   } as ViewStyle,
 
   TableDetailsRank: {
-    flex: 0.7,
+    flex: 0.5,
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.white,
@@ -36,14 +37,14 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TableDetailsPrize: {
-    flex: 0.3,
+    flex: 0.5,
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.white,
   } as TextStyle,
 
   TableDetailsRankHeader: {
-    flex: 0.7,
+    flex: 0.5,
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.white,

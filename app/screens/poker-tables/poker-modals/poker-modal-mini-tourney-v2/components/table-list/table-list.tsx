@@ -19,7 +19,7 @@ const ListHeader = (): JSX.Element => (
 
 export interface TableListProps {
   tableList
-  onTablePress: (tableId: string, roomId: string) => Promise<void>
+  onTablePress: (tableId: string) => Promise<void>
 }
 
 export const TableList: FunctionComponent<TableListProps> = memo((props) => {
@@ -42,7 +42,7 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
       <CustomTouchableOpacity
         disabled={disableTableOpening}
         style={disableTableOpening ? styles.DisabledCardWrapper : styles.CardWrapper}
-        onPress={() => { onTablePress(item.tableId, item.roomId) }}
+        onPress={() => { onTablePress(item.roomId) }}
       >
         {isOpenTable && <IconHighlightActiveTable icon='yellow' iconDirection={'left'}/>}
         <View style={styles.TableDetailsContainer}>

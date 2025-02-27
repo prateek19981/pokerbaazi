@@ -200,7 +200,8 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 18,
     textAlign: 'left',
-    marginLeft: 7
+    marginLeft: 7,
+    flex: 0.95
   } as TextStyle,
 
   RadioButton: {
@@ -248,5 +249,36 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     letterSpacing: 0.07,
     lineHeight: 20
-  } as TextStyle
+  } as TextStyle,
+
+  ToolTipContentContainer: {
+    justifyContent: 'flex-start',
+    alignItems: 'flex-start'
+  } as ViewStyle,
+  ToolTipContent: {
+    fontSize: 11,
+    color: colors.palette.white,
+    letterSpacing: 0.4
+  } as TextStyle,
+  ToolTipIcon: {
+    marginTop: Device.isAndroid ? 3 : 0,
+    padding: 4,
+    marginLeft: 4
+  },
+  DropDownContainer: {
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5,
+    borderRadius: 8,
+    height: 'auto',
+    width: 300,
+    position: 'relative',
+    bottom: 100,
+    left: 50
+  } as ViewStyle
 })

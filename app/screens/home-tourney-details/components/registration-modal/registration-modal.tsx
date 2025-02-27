@@ -9,16 +9,18 @@ import {
   CustomFastText,
   CustomTouchableOpacity,
   CustomScrollView,
-  CustomView
+  CustomView,
+  Tooltip,
+  Icon
 } from '@components'
-import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase } from '@utils'
+import { convertNumberToCommasKLC, Device, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { GameVariants, LOBBY_TYPE, REGISTER_ACTION, TOURNEY_DETAILS_STATUS } from '@constants'
 import { TourneyDetailsType } from '../../../../models/home-tourney-v2'
 import { styles } from './registration-modal.styles'
 import { getImage } from '@assets'
-import { colors } from '@theme'
+import { colors, pokerTableLightColors } from '@theme'
 import { ITicketsData } from '@baazi-games/connector-services/connector-sfs/constants'
 
 export interface TourneyRegistrationModalRef {
@@ -46,6 +48,12 @@ enum CHIP_NAME {
   CASH = 'Cash',
   TICKET = 'Ticket'
 }
+
+const renderToolTip = (description: string): JSX.Element => (
+  <CustomView style={styles.ToolTipContentContainer} hitSlop={{ top: 8, left: 8, right: 8, bottom: 8 }}>
+    <CustomFastText style={styles.ToolTipContent}>{description}</CustomFastText>
+  </CustomView>
+)
 
 const TourneyRegistration = (props: TourneyRegistrationProps): JSX.Element => {
   const { tourney, buyIn, isUserRegistered, ticketAvailable, tourneyCoinType, showPromoBalanceText, tourneyDetails, onHide, visible } = props
@@ -234,7 +242,19 @@ const TourneyRegistration = (props: TourneyRegistrationProps): JSX.Element => {
                   >
                     <View style={styles.CashMethodContainer}>
                       <CustomImage source={getImage('tournament_ticket')} style={styles.CashImage} contentFit={'contain'} />
-                      <CustomFastText style={styles.TicketText}>{ticket.description}</CustomFastText>
+                      <CustomFastText style={styles.TicketText} numberOfLines={1} ellipsizeMode={Device.isIOS ? 'clip' : 'tail'}>{ticket.name}</CustomFastText>
+                      <Tooltip
+                        skipAndroidStatusBar={true}
+                        containerStyle={styles.DropDownContainer}
+                        backgroundColor={colors.tooltipColor}
+                        overlayColor={colors.palette.transparent}
+                        popover={renderToolTip(ticket.description)}
+                        closeOnlyOnBackdropPress={true}
+                      >
+                        <CustomView style={styles.ToolTipIcon}>
+                          <Icon name={'info-icon-big'} color={pokerTableLightColors.sideDrawerContentTextColorV2} size={16} />
+                        </CustomView>
+                      </Tooltip>
                     </View>
 
                     {selectedTicket === ticket.id && <CustomFastText style={styles.SelectedRadioButton}>⦿</CustomFastText>}

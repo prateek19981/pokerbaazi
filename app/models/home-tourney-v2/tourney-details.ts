@@ -227,7 +227,6 @@ const tourneyDetailsActions = (self) => ({
         self.setStakeDetails(params)
       } else if (event === 'tourney-details') {
         self.setData(params.details)
-        self.tourneyDetails = {...self.tourneyDetails, ...params.details}
         self.setLoading(false)
       } else if (event === 'tourney-table-list-update') {
         self.tableList = params.tableList
@@ -354,6 +353,16 @@ const tourneyDetailsActions = (self) => ({
     }
   }),
 
+  getWinnerList: flow(function *() {
+    Logger.info(`TourneyDetailsV2::getWinnerList - connectorConnected: ${self.connector?.connected}`)
+    try {
+      yield self.joinTourneyLobby()
+      self.room?.getWinnerList?.()
+    } catch (error) {
+      Logger.error('TourneyDetailsV2::getWinnerList - error:', error)
+    }
+  }),
+
   setTourneyRegistration: flow(function *(action: REGISTER_ACTION, gameType?: GAME_ID, username?: string, ticketId?: number) {
     Logger.info(`TourneyDetailsV2::setTourneyRegistration - action: ${action}, gameType: ${gameType}, username: ${username}`)
     try {
@@ -389,7 +398,7 @@ const tourneyDetailsActions = (self) => ({
   observeTable: (tableId?: string) => {
     Logger.info(`TourneyDetailsV2::observeTable - tableId: ${tableId}`)
     const tables = self.tableList
-      .filter(table => tableId ? (table.tableId === tableId) : (table.playerCount > 0))
+      .filter(table => tableId ? (table.roomId === tableId) : (table.playerCount > 0))
       .filter(table => table !== null)
 
     if (tables.length) {

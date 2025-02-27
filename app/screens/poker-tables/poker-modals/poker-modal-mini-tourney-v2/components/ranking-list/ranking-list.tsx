@@ -45,7 +45,7 @@ interface RankingListProps {
   startingStake?: number
   remainingPlayers?: number
   status?: number
-  onTablePress: (tableId: string, roomId: string) => Promise<void>
+  onTablePress: (tableId: string) => Promise<void>
 }
 
 export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {

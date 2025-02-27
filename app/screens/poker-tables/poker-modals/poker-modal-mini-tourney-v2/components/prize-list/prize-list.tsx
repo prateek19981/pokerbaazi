@@ -8,14 +8,14 @@ import { CustomFastText, CustomFlashList } from '@components'
 import { GameTablePrizeListProps } from './prize-list.props'
 import { ITEM_HEIGHT, styles } from './prize-list.styles'
 
-const ListHeader = () => (
+const ListHeader = (): JSX.Element => (
   <View style={[styles.HeaderContainer, styles.H30]}>
     <CustomFastText style={styles.TableDetailsRankHeader}>Rank</CustomFastText>
     <CustomFastText style={styles.TableDetailsPrize}>Prizes</CustomFastText>
   </View>
 )
 
-const EmptyList = () => (
+const EmptyList = (): JSX.Element => (
   <View style={styles.EmptyListContainer}>
     <CustomFastText style={styles.EmptyListText}>Survivors will qualify for the Final</CustomFastText>
   </View>
@@ -43,7 +43,6 @@ export const PrizeList: FunctionComponent<GameTablePrizeListProps> = ({ clubbedP
     clubbedPrizeList?.length
       ? (
         <>
-          <ListHeader />
           <CustomFlashList
             data={clubbedPrizeList}
             renderItem={renderItem}
@@ -51,6 +50,7 @@ export const PrizeList: FunctionComponent<GameTablePrizeListProps> = ({ clubbedP
             keyExtractor={item => String(item.rank || item.label)}
             containerStyle={styles.ListContainer}
             contentContainerStyle={styles.FlashListContentContainer}
+            ListHeaderComponent={ListHeader}
           />
         </>
       )

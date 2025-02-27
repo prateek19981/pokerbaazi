@@ -43,8 +43,8 @@ export const PokerModalMiniTourneyV2: React.FC<IMiniTourneyV2Props> = (props: IM
     onTabPress()
   }).current
 
-  const onTablePress = useRef(async (tableId: string | undefined, roomId: string) => {
-    const isOpenTable = store.PokerTables.openTablesRoomIds.includes(roomId)
+  const onTablePress = useRef(async (tableId: string) => {
+    const isOpenTable = store.PokerTables.openTablesRoomIds.includes(tableId)
     if (isOpenTable) {
       onHide()
     } else {
@@ -111,6 +111,7 @@ export const PokerModalMiniTourneyV2: React.FC<IMiniTourneyV2Props> = (props: IM
         )
       case TAB_ITEMS.RANKING:
         tourneyLobby.current?.getRankList()
+        tourneyLobby.current?.getWinnerList()
         return (
           <RankingList
             isBounty={tourneyLobby?.current?.isBounty || false}

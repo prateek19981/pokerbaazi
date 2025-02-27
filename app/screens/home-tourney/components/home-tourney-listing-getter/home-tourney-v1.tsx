@@ -1,12 +1,13 @@
-import { FC, ForwardedRef, forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
+import { ForwardedRef, forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { useIsFocused } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 
 import { TourneyComponentProps, TourneyComponentRef } from '../../home-tourney.props'
 import { LobbyType } from '../../use-tourney-list'
 
-export const HomeTourneyV1: FC<TourneyComponentProps> = forwardRef((props, ref: ForwardedRef<TourneyComponentRef>) => {
+export const HomeTourneyV1 = observer(forwardRef((props: TourneyComponentProps, ref: ForwardedRef<TourneyComponentRef>) => {
 
   const store = useStores()
   const isFocused = useIsFocused()
@@ -41,4 +42,4 @@ export const HomeTourneyV1: FC<TourneyComponentProps> = forwardRef((props, ref: 
   useImperativeHandle(ref, () => ({ fetchTourneyList }))
 
   return null
-})
+}))

@@ -71,7 +71,7 @@ interface RankingListRowProps {
   showTableIcon: boolean
   userPrize: ObjectType | null | undefined
   isBusted: boolean
-  onTablePress: (tableId: string, roomId: string) => Promise<void>
+  onTablePress: (tableId: string) => Promise<void>
 }
 
 export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((props) => {
@@ -100,7 +100,7 @@ export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((prop
             style={styles.TableLabel}
             hitSlop={styles.TableLabelHitSlop}
             onPress={() => {
-              onTablePress(item.tableId, item.roomId)
+              onTablePress(item.tableId)
             }}
           >
             <CustomImageBackground source={images.image_table_link} style={styles.TableImageStyle}>

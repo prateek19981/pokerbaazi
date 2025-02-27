@@ -129,11 +129,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   EmptyList: {
-    textAlign: 'center',
+    textAlign: 'left',
     fontFamily: fonts.regular,
     fontSize: 14,
     color: colors.palette.white,
-    marginVertical: 30
+    marginVertical: 30,
+    marginHorizontal: 30
   } as TextStyle,
 
   ListContainer: {
@@ -153,7 +154,6 @@ export const styles = StyleSheet.create({
   TableHeaderTextPlayers: {
     flex: 0.2,
     alignSelf: 'center'
-    // marginLeft: 18,
   } as TextStyle,
 
   TableHeaderTextMinMax: {
