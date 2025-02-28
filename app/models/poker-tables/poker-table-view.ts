@@ -480,10 +480,13 @@ const pokerTableViews = (self) => ({
     return [GAME_ID.PLO_4, GAME_ID.PLO_5, GAME_ID.PLO_6].includes(self.gameId)
   },
 
-  get isStackBB() {
-    return (self.rootStore.PokerTables.isBBTourneySelected && self.isTourney) || (self.rootStore.PokerTables.isBBCashGameSelected && !self.isTourney)
+  get isStackBB(): boolean {
+    const pokerTables = self.rootStore?.PokerTables
+    return (
+      (pokerTables?.isBBTourneySelected && self.isTourney) ||
+      (pokerTables?.isBBCashGameSelected && !self.isTourney)
+    )
   },
-
   get isLeaderboardEnabled() {
     return Device.isFull && !self.isTourney && !self.isTableClosed && !self.isTutorial && !self.isPracticeTable && !self.isPrivateTable
   },

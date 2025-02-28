@@ -835,6 +835,9 @@ const pokerTableModelHooks = (self): ModelActions => ({
 
   getGamePlayerStats: flow(function *(users: StatsUsersInterface[]) {
     try {
+      if (!users?.length) {
+        return
+      } // fix for NGEB-4993, NGEB-5922
       Logger.log(`TableStore::getGamePlayerStats - roomId: ${self.serverAddress}|${self.roomId}, users: ${JSON.stringify(users)}`)
       const userIds = users.map((user) => Number(user.userId))
       // if (self.isTourney) {
@@ -855,11 +858,11 @@ const pokerTableModelHooks = (self): ModelActions => ({
       )
 
       users.forEach((user) => {
-        if (user.userId !== self.rootStore.AuthStore.userId) {
-          const pokerStatsKey = getPokerStatsKey(gameType, user.userId, self.room.roomProperties.miniGameTypeId, statsPeriod)
+        if (user?.userId !== self.rootStore.AuthStore?.userId) {
+          const pokerStatsKey = getPokerStatsKey(gameType, user?.userId, self.room.roomProperties.miniGameTypeId, statsPeriod)
           const data: ShotsGameStatsInterface = myCareerStats?.[pokerStatsKey] || ({} as ShotsGameStatsInterface)
           const vpip = self.isTableAllInFold ? data?.allin || '' : data?.vpip || ''
-          self.room?.fireAnimationEvent('table-update-vpip', { seatId: user.seatId, userId: user.userId, vpip, timestamp: Date.now() })
+          self.room?.fireAnimationEvent('table-update-vpip', { seatId: user.seatId, userId: user?.userId, vpip, timestamp: Date.now() })
         }
       })
     } catch (error) {
@@ -1385,9 +1388,10 @@ const pokerTableViews = (self) => ({
   },
 
   get isStackBB(): boolean {
+    const pokerTables = self.rootStore?.PokerTables // fix for NGEB-5965
     return (
-      (self.rootStore.PokerTables.isBBTourneySelected && self.isTourney) ||
-      (self.rootStore.PokerTables.isBBCashGameSelected && !self.isTourney)
+      (pokerTables?.isBBTourneySelected && self.isTourney) ||
+      (pokerTables?.isBBCashGameSelected && !self.isTourney)
     )
   },
 

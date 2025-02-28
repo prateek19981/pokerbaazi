@@ -7,7 +7,7 @@ import Reanimated, {
   useAnimatedStyle,
   useSharedValue,
   withDelay,
-  withTiming,
+  withTiming
 } from 'react-native-reanimated'
 
 import { CustomImage } from '@components'
@@ -27,7 +27,7 @@ import {
   tapCards,
   resetActiveCards,
   setFantasyCells,
-  setUserCardsDraggable,
+  setUserCardsDraggable
 } from './draggable'
 import { styles } from './game-cards.styles'
 import { CardType, DeckType, getOFCDeckCardImage } from '@assets'
@@ -83,7 +83,7 @@ export interface GameCardProps {
 }
 
 export interface GameCardRef {
-  getVariables?: () => GameCardVars,
+  getVariables?: () => GameCardVars
   getCard?: () => CardType
   setCard?: (card: CardType) => void
   getDeck?: () => DeckType
@@ -96,16 +96,16 @@ export interface GameCardRef {
 }
 
 export interface GameCardVars {
-  id: string,
+  id: string
   card: CardType
-  width: number,
-  height: number,
-  positionX: SharedValue<number>,
-  positionY: SharedValue<number>,
-  visibilityProgress: SharedValue<number>,
-  angleProgress: SharedValue<number>,
-  scaleProgress: SharedValue<number>,
-  zIndexProgress: SharedValue<number>,
+  width: number
+  height: number
+  positionX: SharedValue<number>
+  positionY: SharedValue<number>
+  visibilityProgress: SharedValue<number>
+  angleProgress: SharedValue<number>
+  scaleProgress: SharedValue<number>
+  zIndexProgress: SharedValue<number>
 }
 
 const getCardSize = (point: GamePoint, cardCellType: CardCellType) => {
@@ -124,7 +124,7 @@ const GameCardComponent = forwardRef((props: GameCardProps, ref: ForwardedRef<Ga
   const sizeStyle = {
     width: styles[GameCardSize.Larger].width,
     height: styles[GameCardSize.Larger].height,
-    borderRadius: styles[GameCardSize.Larger].borderRadius,
+    borderRadius: styles[GameCardSize.Larger].borderRadius
   }
 
   const cardImageRef = useRef(null)
@@ -155,10 +155,10 @@ const GameCardComponent = forwardRef((props: GameCardProps, ref: ForwardedRef<Ga
           { translateX: positionX.value },
           { translateY: positionY.value },
           { rotate: `${angleProgress.value}deg` },
-          { scale: scaleValue },
+          { scale: scaleValue }
         ],
         opacity: visibilityProgress.value,
-        zIndex,
+        zIndex
       }
     } else {
       return {
@@ -167,7 +167,7 @@ const GameCardComponent = forwardRef((props: GameCardProps, ref: ForwardedRef<Ga
         scaleX: scaleValue,
         scaleY: scaleValue,
         opacity: visibilityProgress.value,
-        zIndex,
+        zIndex
       }
     }
   })
@@ -175,22 +175,20 @@ const GameCardComponent = forwardRef((props: GameCardProps, ref: ForwardedRef<Ga
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
-    getVariables: () => {
-      return {
-        id,
-        card: cardValueRef.current,
-        width: styles[GameCardSize.Larger].width,
-        height: styles[GameCardSize.Larger].height,
-        positionX,
-        positionY,
-        visibilityProgress,
-        angleProgress,
-        scaleProgress,
-        zIndexProgress,
-      }
-    },
+    getVariables: () => ({
+      id,
+      card: cardValueRef.current,
+      width: styles[GameCardSize.Larger].width,
+      height: styles[GameCardSize.Larger].height,
+      positionX,
+      positionY,
+      visibilityProgress,
+      angleProgress,
+      scaleProgress,
+      zIndexProgress
+    }),
 
-    getCard: () => {
+    getCard: (): CardType => {
       'worklet'
       return cardValueRef.current
     },
@@ -231,9 +229,7 @@ const GameCardComponent = forwardRef((props: GameCardProps, ref: ForwardedRef<Ga
       }
     },
 
-    getDeck: () => {
-      return deckBackValueRef.current
-    },
+    getDeck: (): DeckType => deckBackValueRef.current,
 
     setDeck: (backDeck: DeckType, frontDeck?: DeckType) => {
       if (cardImageRef.current && (backDeck !== deckBackValueRef.current || frontDeck !== deckFrontValueRef.current)) {
@@ -249,31 +245,29 @@ const GameCardComponent = forwardRef((props: GameCardProps, ref: ForwardedRef<Ga
       positionY.value = animate ? withDelay(delay, withTiming(value.y, { duration: MOVE_DURATION })) : value.y
     },
 
-    getVisibility: () => {
-      return visibilityValueRef.current
-    },
+    getVisibility: () => visibilityValueRef.current,
 
-    setVisibility: (value: boolean | typeof TOGGLE, animate = true, delay = 0) => {
-      return new Promise<void>((resolve) => {
-        if (visibilityValueRef.current !== value || value === TOGGLE) {
-          visibilityValueRef.current = value = (value === TOGGLE) ? !visibilityValueRef.current : value
-          visibilityProgress.value = animate ? withDelay(delay, withTiming(
+    setVisibility: (value: boolean | typeof TOGGLE, animate = true, delay = 0) => new Promise<void>((resolve) => {
+      if (visibilityValueRef.current !== value || value === TOGGLE) {
+        visibilityValueRef.current = value = (value === TOGGLE) ? !visibilityValueRef.current : value
+        visibilityProgress.value = animate
+          ? withDelay(delay, withTiming(
             value ? 1 : 0,
             { duration: value ? SHOW_DURATION : HIDE_DURATION },
             (finished) => finished && runOnJS(resolve)()
-          )) : (value ? 1 : 0)
-          if (!animate) {
-            resolve()
-          }
-        } else {
+          ))
+          : (value ? 1 : 0)
+        if (!animate) {
           resolve()
         }
-      })
-    },
+      } else {
+        resolve()
+      }
+    }),
 
     setAngle: (value: number, animate = true) => {
       angleProgress.value = animate ? withTiming(value, { duration: ANGLE_DURATION }) : value
-    },
+    }
 
   }))
 
@@ -307,11 +301,11 @@ export interface GameCardsRef {
 export interface GameCardsProps {
   ref?: Ref<GameCardsRef>
   points: UseGamePoints
-  onDrag(dragged?: boolean): void,
-  onDragFinalize(showButton: boolean, showPopup?: boolean): void,
+  onDrag(dragged?: boolean): void
+  onDragFinalize(showButton: boolean, showPopup?: boolean): void
   onTap(cards: number): void
   table: PokerTableViewOFC
-  blocksNotInitialized: Reanimated.SharedValue<boolean>,
+  blocksNotInitialized: Reanimated.SharedValue<boolean>
   dragBeginCallback: () => void
   showFirstDealTip: () => void
   enableFirstDealPlacement: boolean
@@ -357,7 +351,9 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
   }
 
   const handleDragFinalize = useCallback((dragged) => {
-    const currentUserSeatId = table.connector.gameState?.userSeatId
+    const currentUserSeatId = table.connector?.gameState?.userSeatId
+    if (currentUserSeatId === null || currentUserSeatId === undefined || currentUserSeatId === -1) return // fix for NGEB-5977
+
     const cards = dragged.map((arrange) => {
       const card = deck.current[Number(arrange.cardId)]
 
@@ -392,7 +388,7 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
       return ({
         card: card.getCard(),
         swapCard: swapCard ? swapCard.getCard() : '',
-        ...arrange,
+        ...arrange
       })
     })
 
@@ -407,9 +403,9 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
         disabled: [
           ...deck.current
             .filter((card, index) => index % numberOfSeats === userSeatId && card.status === BoardCardStatus.Disabled)
-            .map((card) => card.getCard()),
+            .map((card) => card.getCard())
         ],
-        board: [...boards.current[userSeatId].map((card) => (card ? card.getCard() || null : null))],
+        board: [...boards.current[userSeatId].map((card) => (card ? card.getCard() || null : null))]
       }
     },
 
@@ -515,7 +511,7 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
         const available = deck.current
           .filter(
             (card, index) =>
-              index % numberOfSeats === param.seatId && (card.status === BoardCardStatus.None || card.status === BoardCardStatus.Hand),
+              index % numberOfSeats === param.seatId && (card.status === BoardCardStatus.None || card.status === BoardCardStatus.Hand)
           )
           .sort((a, b) => Number(b.getVisibility()) - Number(a.getVisibility()))
 
@@ -583,7 +579,7 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
         const discards = deck.current
           // Added a condition for 'CB' when 3 users are playing during a fantasy hand.
           // This prevents the current user's card backs from being incorrectly set to status 'discards'.
-          .filter((card, index) => (card.getCard() !== "CB" && param.discards.includes(card.getCard())) || (index % numberOfSeats === param.seatId && card.status !== BoardCardStatus.Board))
+          .filter((card, index) => (card.getCard() !== 'CB' && param.discards.includes(card.getCard())) || (index % numberOfSeats === param.seatId && card.status !== BoardCardStatus.Board))
           .sort((a, b) => Number(b.getVisibility()) - Number(a.getVisibility()))
 
         param.discards.forEach((value, index) => {
@@ -622,11 +618,11 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
 
       tapCards(
         table.roomId,
-        cards.map((card) => card.getVariables().id),
+        cards.map((card) => card.getVariables().id)
       )
     },
 
-    async deal(dealer: GamePoint, params: Array<DealCards>, frontDeckType: DeckType, backDeckType: DeckType) {
+    deal(dealer: GamePoint, params: Array<DealCards>, frontDeckType: DeckType, backDeckType: DeckType): void {
 
       params.forEach(async(param) => {
         const available = deck.current.filter((card, index) => {
@@ -755,7 +751,7 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
       })
 
       boards.current = pickedCardCells.map(() => [])
-    },
+    }
   }))
 
   const board = Array.from({ length: PLAYER_CARDS_COUNT * numberOfSeats }, (empty, index) => {

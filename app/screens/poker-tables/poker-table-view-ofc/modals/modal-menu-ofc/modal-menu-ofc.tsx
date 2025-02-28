@@ -12,7 +12,7 @@ import {
   Icon,
   IconAvatar,
   ModalType,
-  SwipeModal,
+  SwipeModal
 } from '@components'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -41,16 +41,7 @@ interface ModalMenuOFCComponentProps {
 const DEBOUNCE_DELAY = 1000
 
 const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps> = memo((props) => {
-  const {
-    activeTable,
-    hide,
-    settingsRef,
-    themeRef,
-    commonModalRef,
-    ofcHandHistoryRef,
-    ofcRulesRef,
-    gameState
-  } = props
+  const { activeTable, hide, settingsRef, themeRef, commonModalRef, ofcHandHistoryRef, ofcRulesRef, gameState } = props
 
   const navigation = useNavigation()
   const store = useStores()
@@ -67,7 +58,7 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
 
     if (success) {
       exitNextHandImageRef.current.setNativeProps({
-        style: checked ? styles.CheckBoxActiveImage : styles.CheckBoxImage,
+        style: checked ? styles.CheckBoxActiveImage : styles.CheckBoxImage
       })
     }
   }
@@ -77,7 +68,7 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
     const success = activeTable.c?.autoReadyToggleRequest?.(checked, gameState.userSeatId)
     if (success) {
       autoReadyImageRef.current.setNativeProps({
-        style: checked ? styles.CheckBoxActiveImage : styles.CheckBoxImage,
+        style: checked ? styles.CheckBoxActiveImage : styles.CheckBoxImage
       })
     }
   }
@@ -101,13 +92,11 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
       customPreviewImageSource: getImage('background_ofc_1'),
       isOFC: true
     }
-    trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_THEME_SETTINGS_CLICKED, store.AuthStore,
-      {
-        gameType: gameState.gameType,
-        buyIn: gameState.gameMaxBuyIn,
-        isOFC: true
-      },
-    )
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_THEME_SETTINGS_CLICKED, store.AuthStore, {
+      gameType: gameState.gameType,
+      buyIn: gameState.gameMaxBuyIn,
+      isOFC: true
+    })
     await delay(MODAL_CLOSING_DURATION)
     themeRef.current?.show(themeConfig)
   }
@@ -118,13 +107,11 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
 
   const onTableSettingsPress = async () => {
     hide()
-    trackEventCleverTap(TRACK_EVENTS.GAME_MENU_SETTINGS_CLICKED, store.AuthStore,
-      {
-        gameType: gameState.gameType,
-        buyIn: gameState.gameMaxBuyIn,
-        isOFC: true
-      },
-    )
+    trackEventCleverTap(TRACK_EVENTS.GAME_MENU_SETTINGS_CLICKED, store.AuthStore, {
+      gameType: gameState.gameType,
+      buyIn: gameState.gameMaxBuyIn,
+      isOFC: true
+    })
     await delay(MODAL_CLOSING_DURATION)
     if (settingsRef?.current) {
       settingsRef.current.show()
@@ -162,9 +149,14 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
           message: translate('pokerTable.exitTableInfoMessage'),
           note: translate('pokerTable.leaveSeatInfoNote'),
           buttons: [
-            { label: 'Okay', handler: exitTableHandler, debounceDelay: DEBOUNCE_DELAY, customStyle: { backgroundColor: colors.palette.green04 } },
-            { label: 'Cancel', handler: hideCommonModal },
-          ],
+            {
+              label: 'Okay',
+              handler: exitTableHandler,
+              debounceDelay: DEBOUNCE_DELAY,
+              customStyle: { backgroundColor: colors.palette.green04 }
+            },
+            { label: 'Cancel', handler: hideCommonModal }
+          ]
         })
       }
     } else {
@@ -178,11 +170,11 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
     PokerGameUtils.handleCashier(EVENT_INITIATIONS.TABLE_MENU)
   }
 
-  const handleSitoutNextHand = () => {
+  const handleSitoutNextHand = (): void => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const sitOut = !gameState?.sitOutNextHand
     sitOutImageRef.current?.setNativeProps({ style: sitOut ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
-    activeTable.connector.sitOut(gameState.userSeatId, sitOut, false)
+    activeTable?.connector?.sitOut?.(gameState.userSeatId, sitOut, false) //fix for NGEB-6031
   }
 
   const onPressAddCash = useRef(async () => {
@@ -235,97 +227,115 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
           <CustomFastText style={styles.MenuItemText}>Back to Lobby</CustomFastText>
         </CustomTouchableOpacity>
 
-        {gameState?.userSeated ? (
-          <>
-            <CustomTouchableOpacity onPress={handleSitoutNextHand} style={styles.DrawerRowContainer}>
-              <View style={styles.RightRowContainer}>
-                <Icon name={'sitout-next-hand'} color={colors.palette.white} size={20} />
-                <CustomFastText style={styles.MenuItemText}>Sitout Next Hand</CustomFastText>
-              </View>
-              <CustomImage
-                ref={sitOutImageRef}
-                style={gameState?.sitOutNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-                source={images['image_checkbox']}
-              />
-            </CustomTouchableOpacity>
-            <CustomTouchableOpacity onPress={handleExitNextHand} key="item-exit-next-hand" style={styles.DrawerRowContainer}>
-            <View style={styles.RightRowContainer}>
-              <Icon name="exit-next-hand" color={colors.palette.white} size={21} />
-              <CustomFastText style={styles.MenuItemText}>Exit Next Hand</CustomFastText>
-            </View>
-            <CustomImage
-              ref={exitNextHandImageRef}
-              style={gameState.exitNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-              source={images['image_checkbox']}
-            />
-          </CustomTouchableOpacity>
-          <CustomTouchableOpacity onPress={handleAutoReady} key="item-auto-ready" style={styles.DrawerRowContainer}>
-            <View style={styles.RightRowContainer}>
-              <Icon name="tick-icon" color={colors.palette.white} size={20} />
-              <CustomFastText style={styles.MenuItemText}>Auto Ready</CustomFastText>
-            </View>
-            <CustomImage
-              ref={autoReadyImageRef}
-              style={gameState.autoReady ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-              source={images['image_checkbox']}
-            />
-          </CustomTouchableOpacity>
-          </>
-        ) : null}
+        {gameState?.userSeated
+          ? (
+            <>
+              <CustomTouchableOpacity onPress={handleSitoutNextHand} style={styles.DrawerRowContainer}>
+                <View style={styles.RightRowContainer}>
+                  <Icon name={'sitout-next-hand'} color={colors.palette.white} size={20} />
+                  <CustomFastText style={styles.MenuItemText}>Sitout Next Hand</CustomFastText>
+                </View>
+                <CustomImage
+                  ref={sitOutImageRef}
+                  style={gameState?.sitOutNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                  source={images.image_checkbox}
+                />
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity onPress={handleExitNextHand} key="item-exit-next-hand" style={styles.DrawerRowContainer}>
+                <View style={styles.RightRowContainer}>
+                  <Icon name="exit-next-hand" color={colors.palette.white} size={21} />
+                  <CustomFastText style={styles.MenuItemText}>Exit Next Hand</CustomFastText>
+                </View>
+                <CustomImage
+                  ref={exitNextHandImageRef}
+                  style={gameState.exitNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                  source={images.image_checkbox}
+                />
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity onPress={handleAutoReady} key="item-auto-ready" style={styles.DrawerRowContainer}>
+                <View style={styles.RightRowContainer}>
+                  <Icon name="tick-icon" color={colors.palette.white} size={20} />
+                  <CustomFastText style={styles.MenuItemText}>Auto Ready</CustomFastText>
+                </View>
+                <CustomImage
+                  ref={autoReadyImageRef}
+                  style={gameState.autoReady ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                  source={images.image_checkbox}
+                />
+              </CustomTouchableOpacity>
+            </>
+          )
+          : null}
 
-        {store.PokerTables.openTables.length ? (
-          <>
-            <CustomTouchableOpacity
-              testID="game-table-menu-table-settings-button"
-              onPress={onTableSettingsPress}
-              style={styles.Button}
-              debounceDelay={DEBOUNCE_DELAY}
-            >
-              <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20} />
-              <CustomFastText style={styles.MenuItemText}>Table Settings</CustomFastText>
-            </CustomTouchableOpacity>
+        {store.PokerTables.openTables.length
+          ? (
+            <>
+              <CustomTouchableOpacity
+                testID="game-table-menu-table-settings-button"
+                onPress={onTableSettingsPress}
+                style={styles.Button}
+                debounceDelay={DEBOUNCE_DELAY}
+              >
+                <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20} />
+                <CustomFastText style={styles.MenuItemText}>Table Settings</CustomFastText>
+              </CustomTouchableOpacity>
 
-            <CustomTouchableOpacity
-              testID="game-table-menu-table-themes-button"
-              onPress={onThemeSettingsPress}
-              style={styles.Button}
-              debounceDelay={DEBOUNCE_DELAY}
-            >
-              <Icon name={'table-drawer-table-themes'} color={colors.palette.white} size={20} />
-              <CustomFastText style={styles.MenuItemText}>Table Themes</CustomFastText>
-            </CustomTouchableOpacity>
-          </>
-        ) : null}
+              <CustomTouchableOpacity
+                testID="game-table-menu-table-themes-button"
+                onPress={onThemeSettingsPress}
+                style={styles.Button}
+                debounceDelay={DEBOUNCE_DELAY}
+              >
+                <Icon name={'table-drawer-table-themes'} color={colors.palette.white} size={20} />
+                <CustomFastText style={styles.MenuItemText}>Table Themes</CustomFastText>
+              </CustomTouchableOpacity>
+            </>
+          )
+          : null}
         <CustomTouchableOpacity testID="game-table-how-to-play-ofp" onPress={onOFPHandHistoryPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
           <CustomImage style={styles.IconImage} source={getImage('hand_history_white_outline')} />
           <CustomFastText style={styles.MenuItemText}>Hand History</CustomFastText>
         </CustomTouchableOpacity>
 
-        {PokerGameUtils.showMenuRewardsOFC(gameState) ? (
-          <CustomTouchableOpacity onPress={onOFPRewardsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
-            <CustomImage style={styles.IconImage} source={getImage('gift_white_outline')} />
-            <CustomFastText style={styles.MenuItemText}>OFP Rewards</CustomFastText>
-          </CustomTouchableOpacity>
-        ) : null}
+        {PokerGameUtils.showMenuRewardsOFC(gameState)
+          ? (
+            <CustomTouchableOpacity onPress={onOFPRewardsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+              <CustomImage style={styles.IconImage} source={getImage('gift_white_outline')} />
+              <CustomFastText style={styles.MenuItemText}>OFP Rewards</CustomFastText>
+            </CustomTouchableOpacity>
+          )
+          : null}
 
-        <CustomTouchableOpacity testID="game-table-how-to-play-ofp" onPress={onPressHowToPlay} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+        <CustomTouchableOpacity
+          testID="game-table-how-to-play-ofp"
+          onPress={onPressHowToPlay}
+          style={styles.Button}
+          debounceDelay={DEBOUNCE_DELAY}
+        >
           <CustomImage style={styles.IconImage} source={getImage('play_white_outline')} />
           <CustomFastText style={styles.MenuItemText}>Video Tutorial</CustomFastText>
         </CustomTouchableOpacity>
 
-        <CustomTouchableOpacity testID="game-table-rules-ofp" onPress={onOFPRulesPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+        <CustomTouchableOpacity
+          testID="game-table-rules-ofp"
+          onPress={onOFPRulesPress}
+          style={styles.Button}
+          debounceDelay={DEBOUNCE_DELAY}
+        >
           <CustomImage style={styles.IconImage} source={getImage('info_white_outline')} />
           <CustomFastText style={styles.MenuItemText}>OFP Rules</CustomFastText>
         </CustomTouchableOpacity>
 
         <Divider style={styles.Divider} />
 
-        {store.PokerTables.openTables.length ? (
-          <CustomTouchableOpacity onPress={onExitTablePress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
-            <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
-            <CustomFastText style={styles.MenuItemText}>Exit Table</CustomFastText>
-          </CustomTouchableOpacity>
-        ) : null}
+        {store.PokerTables.openTables.length
+          ? (
+            <CustomTouchableOpacity onPress={onExitTablePress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+              <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
+              <CustomFastText style={styles.MenuItemText}>Exit Table</CustomFastText>
+            </CustomTouchableOpacity>
+          )
+          : null}
         <Divider style={styles.Divider} />
       </ScrollView>
       <Divider style={styles.Divider} />
@@ -371,13 +381,7 @@ const InitialOFCMenuData: OFCMenuDataInterface = {
 export const ModalMenuOFC = forwardRef((props: ModalMenuOFCProps, ref) => {
   const store = useStores()
 
-  const {
-    settings,
-    theme,
-    commonModal,
-    ofcHandHistory,
-    ofcRules
-  } = props.componentsRef || {}
+  const { settings, theme, commonModal, ofcHandHistory, ofcRules } = props.componentsRef || {}
   const gameMenuModalRef = useRef(null)
   const [ofcMenuData, setOfcMenuData] = useState<OFCMenuDataInterface>(InitialOFCMenuData)
 

@@ -49,11 +49,11 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
   const store = useStores()
   const navigation = useNavigation()
 
-  const ofcStatsEnabled: boolean = useMemo(() => parseBool(store.AppStaticConfigStore.ofcGameConfig?.statsEnabled), [])
+  const ofcStatsEnabled: boolean = useMemo(() => parseBool(store.AppStaticConfigStore?.ofcGameConfig?.statsEnabled), [])
 
   const runMeterFilterData: RunMeterFiltersDataInterface = useMemo(() => ({
-    filters: store.AppStaticConfigStore.badBeatCounterConfig?.runMeterFilters || [],
-    gameHandsForRunScore: store.AppStaticConfigStore.badBeatCounterConfig?.runMeterFilters[0]?.value || 10
+    filters: store.AppStaticConfigStore?.badBeatCounterConfig?.runMeterFilters || [],
+    gameHandsForRunScore: store.AppStaticConfigStore?.badBeatCounterConfig?.runMeterFilters[0]?.value || 10
   }), [])
 
   const gameStatsFilterData: GameStatsFiltersDataInterface = useMemo(() => ({
@@ -82,7 +82,8 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
 
   const getPlayerNote = useRef(async () => {
     if (playerInfoModalDataRef.current?.isOpponent && !playerInfoModalDataRef.current?.gameAnonymous && !playerInfoModalDataRef.current?.isOFC) {
-      const userId: number = playerInfoModalDataRef.current?.userId
+      if (!playerInfoModalDataRef.current) return
+      const userId: number = playerInfoModalDataRef.current.userId
       const userNotes: IGetPlayerNotes = await PokerModalUserInfoUtils.getPlayerNotes([userId])
       if (userNotes[userId]) {
         setNoteData(userNotes[userId])
@@ -142,7 +143,6 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
         const skillScoreRankDiff = careerStatsData[userId].skillScoreRankDiff ?? 0
         const skillScoreScoreDiff = careerStatsData[userId].skillScoreScoreDiff ?? 0
         const skillScoreRank = careerStatsData[userId].skillScoreRank ?? 0
-
         playerInfoModalDataRef.current = { ...playerInfoModalDataRef.current, skillScore, skillScoreRankDiff, skillScoreScoreDiff, skillScoreRank }
         setPlayerInfoModalData(playerInfoModalDataRef.current)
       }
