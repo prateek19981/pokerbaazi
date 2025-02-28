@@ -16,6 +16,7 @@ import { NPSHeader } from '../nps-header'
 import { styles } from './nps-new-updates-section.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+import { colors } from '@theme'
 
 interface NpsLinearVideoProps {
   updatesData: {
@@ -147,8 +148,9 @@ export const NPSNewUpdatesSection: React.FunctionComponent<NpsLinearVideoProps> 
             const params = {
               title: blogItem?.title,
               uri: blogItem?.redirectionLink,
-              showHeader: false,
-              backgroundColor: 'black'
+              showHeader: true,
+              backgroundColor: colors.palette.black00,
+              headerColor: colors.palette.black00
             }
             navigation.navigate('BrowserView', params)
           }}

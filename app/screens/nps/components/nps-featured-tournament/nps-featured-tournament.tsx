@@ -10,6 +10,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { GAME_LIST_TYPE, LOBBY_TYPE, TOURNEY_LISTING_STATUS } from '@constants'
 import {LobbyType, useFeaturedTourneyListGraphQL} from './../../../home-tourney/use-tourney-list'
 import { useStores } from '@models'
+import { translate } from '@translate'
 
 interface NpsFeaturedTournamentProps {
   sectionTitle?: string
@@ -65,7 +66,7 @@ export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamen
       'STARTING_LATER',
       'STARTING_NEXT'
     ]
-    const response = data?.listTournaments?.tournamentList
+    const response = data?.listTournamentsV2?.tournamentList
     if (response && categories.some((category) => response?.[category])) {
       const featuredList = categories
         .flatMap((category) => response[category] || [])
@@ -167,12 +168,12 @@ export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamen
               <CustomView  style={styles.TournamentEntryContainer}>
                 <CustomImage
                   style={styles.TournamentEntryIcon}
-                  source={images.image_games_tournament_entry}
+                  source={item?.isEntryTicket ? images.image_ticket_icon : images.image_games_tournament_entry}
                 />
                 <CustomText
                   style={[styles.TournamentInfoText,  styles.TournamentEntryText]}
                 >
-                  {`₹${convertNumberToCommasKLC(item?.buyIn, true, false, true)}`}
+                  {item?.isEntryTicket ? `(${translate('tourney.ticket')})` : `₹${convertNumberToCommasKLC(item?.buyIn, true, false, true)}`}
                 </CustomText>
               </CustomView>
             </CustomView>
@@ -196,9 +197,14 @@ export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamen
             </CustomView>
           </CustomView>
         </CustomView>
-        <CustomView style={styles.firstPrizeContainer}>
-          <CustomImage style={styles.FirstPrizeIcon} source={getImage('first_rank_icon_yellow_fill')} />
-          <CustomText style={styles.FirstPrizeText}>{`₹${convertNumberToCommasKLC(item?.firstRankPrize, false, true, true)}`}</CustomText>
+        <CustomView style={item?.firstRankPrize > 0 ? styles.FirstPrizeContainer : styles.FirstPrizeContainerWithZeroValue}>
+          {item?.firstRankPrize > 0
+            ? <>
+              <CustomImage style={styles.FirstPrizeIcon} source={getImage('first_rank_icon_yellow_fill')} />
+              <CustomText style={styles.FirstPrizeText}>{`₹${convertNumberToCommasKLC(item?.firstRankPrize, false, true, true)}`}</CustomText>
+            </>
+            : null
+          }
         </CustomView>
       </CustomTouchable>
     )

@@ -16,7 +16,7 @@ export enum NPSSectionType {
   LinearVideo = 'linear',
   VideoBanner = 'videoCarousel',
   NpcRank = 'npcRankBanner',
-  FeaturedTurnament= 'featuredTurnament',
+  FeaturedTurnament= 'featuredTournamentV2',
   NpsForMoreUpdate= 'npsForMoreUpdate',
   ShortsLinearVideo = 'shortsLinear',
   NpsWinner = 'npsWinner',

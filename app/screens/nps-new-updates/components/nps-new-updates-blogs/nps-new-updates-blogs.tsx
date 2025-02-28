@@ -78,8 +78,9 @@ export const NPSNewUpdatesBlogList = () => {
       const params = {
         title: item?.title,
         uri: item?.redirectionLink,
-        showHeader: false,
-        backgroundColor: 'black'
+        showHeader: true,
+        backgroundColor: colors.palette.black00,
+        headerColor: colors.palette.black00
       }
       navigation.navigate('BrowserView', params)
     }

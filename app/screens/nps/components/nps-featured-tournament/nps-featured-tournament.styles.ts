@@ -10,8 +10,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   FeaturedCard: {
     backgroundColor: colors.palette.whiteT08,
-    width: Device.screenWidth - 32,
-    marginRight: 8,
+    width: Device.windowWidth - 32,
     borderRadius: 16,
     paddingTop: 20,
     overflow: 'hidden',
@@ -51,11 +50,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   FeaturedCardLeftContainer: {
     flexDirection: 'row',
-    marginHorizontal: 16,
+    marginLeft: 8,
   },
   FeaturedMedal: {
-    width: 56,
+    width: 54,
     aspectRatio: 1,
+    marginRight: 6
   } as ImageStyle,
   CardTopRightContainer: {
     flex: 1,
@@ -71,18 +71,20 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.greyD3D,
     fontWeight: '400',
+    marginRight: 16
   } as TextStyle,
 
   TournamentInfoContainer: {
-    justifyContent: 'center',
-    flexDirection: 'row'
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    width: '100%'
   } as ViewStyle,
 
   TournamentPrizeContainer: {
     flexDirection: 'row',
     width: '35%',
     justifyContent: 'flex-start',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   TournamentInfoText: {
@@ -251,9 +253,15 @@ export const styles = StyleSheet.create({
     fontWeight: '400',
     lineHeight: 16,
   } as TextStyle,
-  firstPrizeContainer: {
+  FirstPrizeContainer: {
     flexDirection: 'row',
     backgroundColor: colors.palette.white02,
+    paddingVertical: 4,
+    marginTop: 16,
+    paddingHorizontal: 16,
+  } as ViewStyle,
+  FirstPrizeContainerWithZeroValue: {
+    flexDirection: 'row',
     paddingVertical: 4,
     marginTop: 16,
     paddingHorizontal: 16,
