@@ -1,4 +1,5 @@
 import { autorun } from 'mobx'
+import { onSnapshot } from 'mobx-state-tree'
 import { useCallback, useEffect, useRef } from 'react'
 
 import { config } from '@config'
@@ -402,37 +403,35 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
   }
 
-  useEffect(() => {
-    const disposer1 = autorun(() => {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      ((_) => {
-        try {
-          const gameState = table?.c?.gameState
+  const applyTableTheme = () => {
+    try {
+      const gameState = table?.c?.gameState
+      const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
+      const isFinalGame = gameState?.isFinalGame
+      const tableThemeId = gameState?.tableThemeId
 
-          const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
-          const isFinalGame = gameState?.isFinalGame
-          const tableThemeId = gameState?.tableThemeId
+      if (currentTheme) {
+        const { frontCardType, backCardType } = currentTheme
+        const { backgroundType, deskType } = table.currentTheme
 
-          if (currentTheme) {
-
-            const { frontCardType, backCardType } = currentTheme
-            const { backgroundType, deskType } = table.currentTheme
-
-            if (!isFinalGame && !tableThemeId) {
-              table.c.fireAnimationEvent('table-update-theme', { deskType, backgroundType })
-            }
-
-            // Updating table and deal cards front and back
-            blocks.openCards?.current?.updateCards(frontCardType, backCardType)
-            blocks.dealCards?.current?.updateCards(frontCardType, backCardType)
-          }
-        } catch (error) {
-          Logger.error(`UseGameEvents::disposer1 - updateCards error: ${error}`, error)
+        if (!isFinalGame && !tableThemeId) {
+          table.c.fireAnimationEvent('table-update-theme', { deskType, backgroundType })
         }
-      })(`${store.PokerTables.pokerTableSettings.currentTheme}`)
-    })
 
-    const disposer2 = autorun(() => {
+        // Updating table and deal cards front and back
+        blocks.openCards?.current?.updateCards(frontCardType, backCardType)
+        blocks.dealCards?.current?.updateCards(frontCardType, backCardType)
+      }
+    } catch (error) {
+      Logger.error(`UseGameEvents::applyTableTheme - updateCards error: ${error}`, error)
+    }
+  }
+
+  useEffect(() => {
+    applyTableTheme()
+    onSnapshot(store.PokerTables.pokerTableSettings.currentTheme, applyTableTheme)
+
+    const disposer1 = autorun(() => {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       ((_) => {
         if (!table.isTableExiting && table.isAlive) {
@@ -486,7 +485,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       })(`${table.isStackBB} ${table.c?.gameState?.gameBigBlind}`)
     })
 
-    const disposer3 = autorun(() => {
+    const disposer2 = autorun(() => {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       ((_) => {
         const gameState = table?.c?.gameState
@@ -509,7 +508,6 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     return () => {
       disposer1()
       disposer2()
-      disposer3()
     }
 
   }, [])

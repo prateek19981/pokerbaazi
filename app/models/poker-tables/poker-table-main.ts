@@ -113,6 +113,12 @@ const RecentlyPlayedCashGamesModel = types.model({
   lobbyId: types.number
 })
 
+const CurrentThemeModel = types.model({
+  backgroundType: 'classic',
+  backCardType: 'classic',
+  frontCardType: 'classic'
+})
+
 const PokerTableSettingsModel = types.model({
   preFlopLabels: types.optional(types.array(types.number), [2, 3, 6]),
   betOptionsLabels: types.optional(types.array(types.string), ['1/4Pot', '1/2Pot', '3/4Pot']),
@@ -122,11 +128,7 @@ const PokerTableSettingsModel = types.model({
     preFlop: initialPreFlops,
     betOptions: initialBetOptions
   }),
-  currentTheme: types.frozen<PokerTableThemes>({
-    backgroundType: 'classic',
-    backCardType: 'classic',
-    frontCardType: 'classic'
-  }),
+  currentTheme: types.optional(CurrentThemeModel, { backgroundType: 'classic', backCardType: 'classic', frontCardType: 'classic'}),
   chatSettings: types.frozen<PokerTableChatOptions>({
     muteSpectator: false,
     hideChatBubble: false,
