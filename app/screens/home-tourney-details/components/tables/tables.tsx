@@ -106,7 +106,7 @@ export const Tables: FC<TablesScreenProps> = observer((props) => {
     const opacity = isEmptyTable ? 0.5 : 1
 
     return (
-      <CustomTouchableOpacity disabled={isEmptyTable} style={styles.ItemContainer} onPress={() => openTable(item.tableId)}>
+      <CustomTouchableOpacity disabled={isEmptyTable} style={styles.ItemContainer} onPress={() => openTable(item.roomId)}>
         <CustomShadowedView style={[styles.ItemContentContainer, { opacity }]}>
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection="right" />}
           <View style={styles.FirstItemOfRow}>
