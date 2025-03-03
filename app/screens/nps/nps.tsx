@@ -5,8 +5,9 @@ import { observer } from 'mobx-react-lite'
 import { Device } from '@baazi-games/rn-utils-device'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { images } from '@utils'
+import { ExpoAudioPlayer, images } from '@utils'
 import { colors } from '@theme'
+import {Audio} from 'expo-av'
 import {
   CustomPlotlineWidget,
   CustomView,
@@ -19,7 +20,6 @@ import {
 import { getActiveBanners } from '../../models/app-config'
 import { NPSSectionType } from '../../models/nps'
 import { NPSCarousel, NPSRank, NPSLeadersPromotionsCarousel, NPSLinearVideo, NPSGridVideo, NpsFooter, NpsShortsVideo, NPSVideoCarousel, NPSFloatingButton, NPSWinners, NpsNpcRank, NpsFeaturedTournament, NpsForMoreUpdate, NpsShortsLinearVideo, NPSNewUpdatesSection } from './components'
-
 import { styles } from './nps.styles.ts'
 
 type NPSProps = object
@@ -27,7 +27,9 @@ type NPSProps = object
 export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
 
   const store = useStores()
+  const { npsMusicConfig } = store.AppStaticConfigStore
   const scrollY = useSharedValue(0, true)
+  const sound = useRef<null|Audio.Sound>(null)
   const [otherIngress, setOtherIngress] = useState(false)
 
   const scrollViewRef = useRef(null)
@@ -36,7 +38,8 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
     scrollY.value = y
   })
 
-  const { npsHomeSectionsConfig, activeTabData } = store.NPSStore
+  const { npsHomeSectionsConfig, activeTabData, playAudio } = store.NPSStore
+  const { playOnLaunch } = store.AudioPlayerStore
 
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false)
   const [isLoading, setIsLoading] = useState<boolean>(true)
@@ -55,6 +58,37 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
     const backBtn = activeTabData && activeTabData?.key !== 'nps-home'
     setOtherIngress(backBtn)
   }, [activeTabData])
+  const handleAudioEnd = async () => {
+    store.NPSStore.setPlayAudio(false)
+    if (sound.current) {
+      await sound.current.stopAsync()
+      await sound.current.unloadAsync()
+      sound.current = null
+    }
+  }
+
+  const loadAudio = useCallback(async () => {
+    await ExpoAudioPlayer.stop()
+    const audioSound = await ExpoAudioPlayer.loadLocalAudio({ uri: npsMusicConfig.audioUrl }, true)
+    sound.current = audioSound
+    await sound.current.setIsLoopingAsync(false)
+    await sound.current.playAsync()
+    sound.current.setOnPlaybackStatusUpdate(async (status) => {
+      if (status?.didJustFinish) {
+        await handleAudioEnd()
+      }
+    })
+
+  }, [])
+
+  useEffect(() => {
+    if (npsMusicConfig.enabled && playAudio && playOnLaunch){
+      loadAudio()
+    }
+    return (): void => {
+      handleAudioEnd()
+    }
+  }, [])
 
   const fetchSectionData = (sectionName: string): DeeplinkNavigationDataType[] => getActiveBanners(homeSectionsBanners.current?.[sectionName] || [])
 

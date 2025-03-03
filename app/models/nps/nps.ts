@@ -29,7 +29,8 @@ export const NPSModel = types
   .extend(withRootStore)
   .volatile(() => ({
     npsHomeSectionsConfig: [],
-    activeTabData: {}
+    activeTabData: {},
+    playAudio: true
   }))
   .actions((self) => ({
     getNPSHomeSectionsConfig: flow(function *() {
@@ -55,6 +56,9 @@ export const NPSModel = types
     }),
     setActiveTabData(data: object) {
       self.activeTabData = data
+    },
+    setPlayAudio(data: boolean) {
+      self.playAudio = data
     },
     fetchNpsNpcTournamentData: flow(function *(
       leaderBoardId = 0

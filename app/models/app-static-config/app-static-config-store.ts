@@ -97,6 +97,7 @@ import { npcConfig } from './npc-config.ts'
 import { aicConfig } from './aic-config.ts'
 import { npcGlorifyConfig } from './npc-glorify-config'
 import { tourneyNotificationConfig } from './tourney-notification-config'
+import { npsMusicConfig } from './nps-music-config.ts'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -170,6 +171,7 @@ export const AppStaticConfigData = {
   pokerTvConfig,
   facebookPictureConfig,
   homeMusicConfig,
+  npsMusicConfig,
   ofcGameConfig,
   ofcRewardsConfig,
   raiseABugConfig,
@@ -410,6 +412,7 @@ export const AppStaticConfigModel = types
     pokerTvConfig: types.frozen(AppStaticConfigData.pokerTvConfig),
     facebookPictureConfig: types.frozen(AppStaticConfigData.facebookPictureConfig),
     homeMusicConfig: types.frozen(AppStaticConfigData.homeMusicConfig),
+    npsMusicConfig: types.frozen(AppStaticConfigData.npsMusicConfig),
     ofcGameConfig: types.frozen(AppStaticConfigData.ofcGameConfig),
     ofcRewardsConfig: types.frozen(AppStaticConfigData.ofcRewardsConfig),
     splashThePotConfig: types.frozen(AppStaticConfigData.splashThePotConfig),
