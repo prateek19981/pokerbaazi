@@ -11,7 +11,7 @@ const tourneyStatuses = ['ANNOUNCED', 'STARTING_NEXT', 'STARTING_LATER', 'STARTE
 type TourneyStatus = (typeof tourneyStatuses)[number] | 'REGISTERED'
 
 interface TournamentListData {
-  listTournaments?: {
+  listTournamentsV2?: {
     tournamentList?: {
       [key in TourneyStatus]?: TourneyType[]
     }
@@ -79,28 +79,28 @@ export const useTourneyListGraphQL = (lobbyType: LobbyType, onError: FunctionTyp
     const allTourneys: TourneyType[] = []
     const registeredTourneys: TourneyType[] = []
 
-    if (data?.listTournaments?.tournamentList) {
+    if (data?.listTournamentsV2?.tournamentList) {
       if (!getIsNGETourneyEnabled(lobbyType)) {
         tourneyStatuses.forEach((tourneyStatus) => {
-          data.listTournaments.tournamentList[tourneyStatus]?.forEach((tourney: TourneyType) => {
+          data.listTournamentsV2.tournamentList[tourneyStatus]?.forEach((tourney: TourneyType) => {
             if (!tourney.isNGE) {
               allTourneys.push(tourney)
             }
           })
         })
-        data.listTournaments.tournamentList?.REGISTERED?.forEach((tourney: TourneyType) => {
+        data.listTournamentsV2.tournamentList?.REGISTERED?.forEach((tourney: TourneyType) => {
           if (!tourney.isNGE) {
             registeredTourneys.push(tourney)
           }
         })
       } else {
         tourneyStatuses.forEach((tourneyStatus) => {
-          if (data.listTournaments.tournamentList[tourneyStatus]) {
-            allTourneys.push(...data.listTournaments.tournamentList[tourneyStatus])
+          if (data.listTournamentsV2.tournamentList[tourneyStatus]) {
+            allTourneys.push(...data.listTournamentsV2.tournamentList[tourneyStatus])
           }
         })
-        if (data?.listTournaments?.tournamentList?.REGISTERED) {
-          registeredTourneys.push(...data.listTournaments.tournamentList.REGISTERED)
+        if (data?.listTournamentsV2?.tournamentList?.REGISTERED) {
+          registeredTourneys.push(...data.listTournamentsV2.tournamentList.REGISTERED)
         }
       }
       allTourneys?.forEach((tourney: TourneyType) => {
@@ -173,13 +173,13 @@ export const useRegisteredTourneyGraphQL = (lobbyType: LobbyType, onError: Funct
 
   useEffect(() => {
     const registeredTourneys: TourneyType[] = []
-    if (data?.listTournaments?.tournamentList?.REGISTERED) {
+    if (data?.listTournamentsV2?.tournamentList?.REGISTERED) {
       if (!getIsNGETourneyEnabled(lobbyType)) {
-        data.listTournaments.tournamentList.REGISTERED.forEach((tourney: TourneyType) => {
+        data.listTournamentsV2.tournamentList.REGISTERED.forEach((tourney: TourneyType) => {
           if (!tourney.isNGE) registeredTourneys.push(tourney)
         })
       } else {
-        registeredTourneys.push(...data.listTournaments.tournamentList.REGISTERED)
+        registeredTourneys.push(...data.listTournamentsV2.tournamentList.REGISTERED)
       }
       store.HomeTourneysListStore.setRegisteredTourneyList(registeredTourneys)
     }
