@@ -48,7 +48,9 @@ import {
   BlockUserChips,
   BlockUserChipsRef,
   BlockWinners,
-  BlockWinnersRef
+  BlockWinnersRef,
+  BlockTourneyMicroNotificationRef,
+  BlockTourneyMicroNotification
 } from '../blocks'
 
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../poker-table-view.config'
@@ -113,6 +115,8 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
     details: useRef(null),
     detailsNew: useRef<BlockDetailsNewRef>(null),
     tournamentStart: useRef<BlockTournamentStartRef>(null),
+    tournamentStartNew: useRef<BlockTournamentStartRef>(null),
+    tourneyMicroNotification: useRef<BlockTourneyMicroNotificationRef>(null),
     rit: useRef(null),
     handStrengthMeter: useRef(null),
     splashThePot: useRef<BlockSplashThePotRef>(null),
@@ -216,6 +220,8 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
           {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized}/>}
           {(Device.isRelease || gameTableComponentsConfig.blockSplashThePot) && (table.newGameEngine && !table.isTourney)  && <BlockSplashThePot ref={blocks.splashThePot} points={points} blocksNotInitialized={blocksNotInitialized} table={table} sharedComponents={sharedComponents} />}
           {(Device.isRelease || gameTableComponentsConfig.blockTournamentStart) && (table.newGameEngine && table.isTourney) && <BlockTournamentStart ref={blocks.tournamentStart} />}
+          {(Device.isRelease || gameTableComponentsConfig.tourneyMicroNotification) && (table.newGameEngine && table.isTourney) && <BlockTourneyMicroNotification ref={blocks.tourneyMicroNotification} />}
+
           {(Device.isRelease || gameTableComponentsConfig.blockPersonalizedTargets) && table.newGameEngine && !table.isTourney && !table.isPracticeTable && !table.isPrivateTable && <BlockPersonalizedTargets ref={blocks.personalizedTargets} table={table} />}
         </Animated.View>
       </>

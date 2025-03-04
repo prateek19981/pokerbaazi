@@ -529,9 +529,11 @@ const pokerTableViews = (self) => ({
   get tableTournamentRankConfig() {
     return {
       tableNudgeEnabled: false,
-      tableNudgeInterval: 60000
+      tableNudgeInterval: 60000,
+      rankChangeInterval: 2
     }
   }
+
 })
 
 const pokerTableLeaderboardActions = (self) => ({

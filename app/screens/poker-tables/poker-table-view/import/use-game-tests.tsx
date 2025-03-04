@@ -1,4 +1,3 @@
-import { TOURNEY_MESSAGES, TourneyMessageInterface } from '@baazi-games/connector-services'
 import { SEAT_SHIFT_PROGRESS } from '@constants'
 import React, { useCallback, useMemo, useRef } from 'react'
 import { StyleSheet, View } from 'react-native'
@@ -6,15 +5,13 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 
 import { CustomButton, CustomFastText } from '@components'
 import { PokerTableType, useStores } from '@models'
-import { ITourneyBreakData, ITourneyStartData, Logger } from '@services'
+import { Logger } from '@services'
 import { colors } from '@theme'
-import { delay, Device } from '@utils'
+import { Device } from '@utils'
 
 import { AnimatedPoint, FloatingPoint, PlayerPoints, SeatShiftAnimationType, StaticPoint } from './use-game-points'
 import { LayoutType } from './use-game-points-layout'
 import { getPointCoordinates } from './use-game-points-native'
-
-let userSeatId = 0
 
 const styles = StyleSheet.create({
 
@@ -70,30 +67,6 @@ const styles = StyleSheet.create({
   }
 
 })
-
-const TestStaticPoints = (props: { points: readonly StaticPoint[]; color: string }) => {
-
-  const result = props.points.map((point, label) => {
-
-    const style = {
-      backgroundColor: props.color,
-      transform: [
-        { translateX: point.x },
-        { translateY: point.y }
-      ]
-    }
-
-    return (
-      <View style={[styles.Point, style]} key={`point-${label}`}>
-        <CustomFastText style={styles.PointLabel}>{label}</CustomFastText>
-      </View>
-    )
-
-  })
-
-  return <>{result}</>
-
-}
 
 const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly FloatingPoint[]; color: string }) => {
 
@@ -443,172 +416,40 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     await blocks.dealCards?.current?.openCards(false, userSeats1.userSeats, 0, 'classic')
   }
 
-  const testPlayerShifting = () => {
-    const params = {
-      'seats': [
-        {
-          'seatId': 0,
-          'userId': 10781,
-          'avatarId': 5,
-          'username': 'user781',
-          'stake': 396,
-          'level': '1',
-          'device': '',
-          'location': '',
-          'state': 'none',
-          'cards': []
-        },
-        {
-          'seatId': 1,
-          'userId': 10461,
-          'avatarId': 24,
-          'username': 'user461',
-          'stake': 303.62,
-          'level': '1',
-          'device': '',
-          'location': '',
-          'state': 'none',
-          'cards': []
-        },
-        {
-          'seatId': 2,
-          'userId': 10442,
-          'avatarId': 24,
-          'username': 'user442',
-          'stake': 125.38,
-          'level': '1',
-          'device': '',
-          'location': '',
-          'state': 'none',
-          'cards': []
-        },
-        {
-          'seatId': 3,
-          'userId': 10423,
-          'avatarId': 4,
-          'username': 'user423',
-          'stake': 310.14,
-          'level': '1',
-          'device': '',
-          'location': '',
-          'state': 'none',
-          'cards': []
-        },
-        {
-          'seatId': 4,
-          'userId': 10471,
-          'avatarId': 1,
-          'username': 'user471',
-          'stake': 406.45,
-          'level': '1',
-          'device': '',
-          'location': '',
-          'state': 'none',
-          'cards': []
-        },
-        {
-          'seatId': 5,
-          'userId': 10472,
-          'avatarId': 1,
-          'username': 'user472',
-          'stake': 4060.45,
-          'level': '1',
-          'device': '',
-          'location': '',
-          'state': 'none',
-          'cards': []
-        }
-      ],
-      'timestamp': 1650454256091,
-      'userSeatId': (userSeatId + 1) % points.numberOfSeats,
-      'previousUserSeatId': userSeatId
-    }
-    userSeatId = params.userSeatId
-    params.seats.splice(userSeatId, 1, {
-      'seatId': params.userSeatId,
-      'userId': 10795,
-      'avatarId': 2,
-      'username': 'bhupendra07',
-      'stake': 98765,
-      'level': '1',
-      'device': '',
-      'location': '',
-      'state': 'none',
-      'cards': []
+  // TODO: please remove this after sign off from gameX
+  const handleShowMicroNotification = (): void => {
+    [
+      'STAR_PLAYER_JOINED',
+      'CHIP_LEADER_CHANGED',
+      'PLACES_LEFT_FOR_ITM',
+      'YOUR_ARE_IN_ITM',
+      'PAY_JUMP',
+      'RANK_UP',
+      'RANK_DOWN',
+      'NONE',
+      'TOP_TEN_RANK'
+    ].map((item, i) => {
+      setTimeout(() => {
+        table?.c?.fireAnimationEvent('table-tourney-notification-show', {
+          type: item,
+          data: {
+            username: 'user627',
+            userId: 'vghjkl',
+            price: 112345,
+            rank: 23,
+            avatarId: 4
+          },
+          duration: 1500
+        })
+      }, i * 2000)
     })
-    // table?.c.fireAnimationEvent('test-shift-seats', params)
-    table?.c.fireAnimationEvent('table-zoom-players-show', params)
   }
 
-  const testActionButtons = () => {
-    const params = {
-      'callAmount': 10,
-      'fold': true,
-      'check': false,
-      'allIn': null,
-      'raiseMax': 960,
-      'userBalance': 960,
-      'raiseMin': 30,
-      'roundMaxBet': 20,
-      'totalPotAmount': 30,
-      'isPotOpen': true,
-      'gameBigBlind': 10
-    }
-    table?.c.fireAnimationEvent('table-player-action-show', params)
-  }
-
-  const showTourneyBreakNew = (): void => {
-    const breakTimer: ITourneyBreakData = {
-      isAddon: false,
-      timeLeft: 10
-    }
-    table?.c.fireAnimationEvent('table-tourney-break-new-show', { breakTimer })
-  }
-
-  const hideTourneyBreakNew = (): void => {
-    table?.c.fireAnimationEvent('table-tourney-break-new-hide', { })
-  }
-
-  const showTournamentStart = async (isFinalTable: boolean = false): Promise<void> => {
-    for (let i = 10; i > 0; i--) {
-      table?.c.fireAnimationEvent('table-tourney-start-show', { tourneyStartData: { time: i, isFinalTable } as ITourneyStartData })
-      await delay(1000)
-    }
-    table?.c.fireAnimationEvent('table-tourney-start-hide', { })
-  }
-
-  const hideTournamentStart = (): void => {
-    table?.c.fireAnimationEvent('table-tourney-start-hide', { })
-  }
-
-  const showAnimation = () => {
-    blocks.personalizedTargets.current.show({ header: 'Claim Reward', message: '100 Coins', achieved: true })
-  }
-
-  const showDealMessage = (message: string): void => {
-    table?.c.fireAnimationEvent('table-deal-making-message-new-show', { message })
-  }
-
-  const hideDealMessage = (): void => {
-    table?.c.fireAnimationEvent('table-deal-making-message-new-hide', { })
-  }
-
-  const hideAllDealStatuses = (): void => {
-    table?.c.fireAnimationEvent('table-deal-making-player-hide-deal-status', { })
-  }
-
-  const showDealInProgress = (): void => {
-    const gameTableMessagesDetails: TourneyMessageInterface  = {
-      time: 3000,
-      id: TOURNEY_MESSAGES.DEAL_IN_PROGRESS,
-      headerLabel: 'Deal making in progress',
-      hideMessage: true,
-      message: ''
-    }
-    const remainingTime = 0.5 * 60 * 1000
-    gameTableMessagesDetails.time = remainingTime
-    gameTableMessagesDetails.countDown = remainingTime / 60000
-    table?.c.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
+  // TODO: please remove this after sign off from gameX
+  const handleShowStartAnimation = (time: number): void => {
+    table?.c.fireAnimationEvent('table-tourney-start-show', {
+      countDownTime: time
+    })
   }
 
   const cachedButtons = useMemo(() => {
@@ -625,7 +466,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} /> */}
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showAnimation} title="showAnimation" />
@@ -634,7 +475,12 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showDealMessage('Tournament will now resume since the deal was unsuccessful')} title="Deal Success 3" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={hideDealMessage} title="Hide Deal" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showDealInProgress} title="Deal in progress" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={hideAllDealStatuses} title="Hide All Deal Statuses" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={hideAllDealStatuses} title="Hide All Deal Statuses" /> */}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleShowMicroNotification} title="handleShowMicroNotification" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => handleShowStartAnimation(15)} title="handleShowStartAnimation15" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => handleShowStartAnimation(10)} title="handleShowStartAnimation10" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => handleShowStartAnimation(5)} title="handleShowStartAnimation5" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => handleShowStartAnimation(0)} title="handleShowStartAnimation0" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />
         <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

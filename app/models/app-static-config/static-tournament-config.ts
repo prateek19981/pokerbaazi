@@ -21,23 +21,43 @@ export const tournamentConfig = {
       multiDayQualifier: ''
     }
   },
-  showBetaTagOnNGE: true,
   tournamentNudgeConfig: {
-    'TOUR_START': {
-      tableNudgeEnabled: true,
-      tableNudgeInterval: 60000
-    },
-    'LATE_REG_FINISHED': {
-      tableNudgeEnabled: true,
-      tableNudgeInterval: 60000
-    },
-    'IN_THE_MONEY': {
-      tableNudgeEnabled: true,
-      tableNudgeInterval: 60000
-    },
-    'FINAL_TABLE': {
-      tableNudgeEnabled: true,
-      tableNudgeInterval: 30000
+    enabled: false,
+    paidPlacesAway: 5,
+    duration: 3000,
+    stages: {
+      TOUR_START: {
+        tableNudgeEnabled: true,
+        tableNudgeInterval: 10000,
+        rankJumpConfig: {
+          minRankJump: 10,
+          remainingPlayersOdds: 0.10
+        }
+      },
+      LATE_REG_FINISHED: {
+        tableNudgeEnabled: true,
+        tableNudgeInterval: 10000,
+        rankJumpConfig: {
+          minRankJump: 10,
+          remainingPlayersOdds: 0.10
+        }
+      },
+      IN_THE_MONEY: {
+        tableNudgeEnabled: true,
+        tableNudgeInterval: 10000,
+        rankJumpConfig: {
+          minRankJump: 10,
+          remainingPlayersOdds: 0.10
+        }
+      },
+      FINAL_TABLE: {
+        tableNudgeEnabled: true,
+        tableNudgeInterval: 10000,
+        rankJumpConfig: {
+          minRankJump: 10,
+          remainingPlayersOdds: 0.10
+        }
+      }
     }
   }
 }

@@ -22,9 +22,12 @@ import {
   SnackbarDuration,
   ToasterPriority,
   TOURNEY_DETAILS_STATUS,
-  TOURNEY_REG_TYPE
+  TOURNEY_REG_TYPE,
+  TourneyMicroNotificationType
 } from '@constants'
 import { PokerTableType } from '@models'
+
+import { PokerTableViewNew } from '../poker-tables/poker-table-view-new'
 
 import { Logger, RoomHandler, roomManager } from '@services'
 import { translate } from '@translate'
@@ -146,6 +149,104 @@ const tourneyDetailsActions = (self) => ({
     }
   },
 
+  handleDynamicDataMicroInteraction: (table: PokerTableViewNew, data: IDynamicLobbyData): void => {
+
+    if (table.canShowTourneyMicroNotification?.()) {
+      Logger.info(`TourneyDetailsV2::handleDynamicDataMicroInteraction data ${JSON.stringify(data)} oldData ${JSON.stringify(self.dynamicLobbyData)}`)
+
+      const paidPlacesAway = self.rootStore.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig?.paidPlacesAway ?? 0 // set 0 if not present
+
+      const params = {
+        type: '',
+        data: {}
+      }
+
+      // check for ITM away
+      const paidPlaces = data.paidPlaces ?? 0
+      const remainingPlayerCount = data.remainingPlayerCount ?? 0
+      const places = remainingPlayerCount - paidPlaces
+
+      if (places > 0 && places <= paidPlacesAway && table.lastShownITMAwayPlace !== places) {
+        params.type = TourneyMicroNotificationType.PLACES_LEFT_FOR_ITM
+        params.data = {
+          rank: places
+        }
+        table.setLastShownITMAwayPlace?.(places)
+      } else {
+        const newTopRank = data.topRanks?.find(user => user.rank == 1)
+        const oldTopRank = (self.dynamicLobbyData as IDynamicLobbyData).topRanks?.find(user => user.rank == 1)
+
+        const oldNextPrize = self.dynamicLobbyData?.nextPrizeAmount
+        const newNextPrize = data.nextPrizeAmount
+
+        // check for Pay Jump
+        if (oldNextPrize && newNextPrize && oldNextPrize !== newNextPrize) {
+          params.type = TourneyMicroNotificationType.PAY_JUMP
+          params.data = {
+            price: newNextPrize
+          }
+        }
+        // Check for Chips leader
+        else if (newTopRank?.playerName !== oldTopRank?.playerName) {
+          Logger.info(`TourneyDetailsV2:: CHIP_LEADER_CHANGED lateRegistrationEndingTimeStamp: ${data.lateRegistrationEndingTimeStamp} now: ${Date.now()}`)
+
+          // show CHIP_LEADER_CHANGED post late reg
+          if (data.lateRegistrationEndingTimeStamp < Date.now()) {
+            params.type = TourneyMicroNotificationType.CHIP_LEADER_CHANGED
+            params.data = {
+              avatarId: newTopRank?.avatarId,
+              username: newTopRank?.playerName
+            }
+          }
+        }
+      }
+
+      if (params.type) {
+        table.tourneyMicroNotificationShown?.()
+        table.c?.fireAnimationEvent?.('table-tourney-notification-show', params)
+        Logger.info(`TourneyDetailsV2::table-tourney-notification-show params: ${JSON.stringify(params)}`)
+      }
+    }
+  },
+
+  handleUserDynamicDataMicroInteraction: (table: PokerTableViewNew, data: IUserDynamicLobbyData): void => {
+    const userSeated = table?.c.gameState?.userSeated ?? false
+    if (userSeated && !data.isUserBurstout && table.canShowTourneyMicroNotification?.()) {
+      Logger.info(`TourneyDetailsV2::handleUserDynamicDataMicroInteraction data ${JSON.stringify(data)} oldData ${JSON.stringify(self.userDynamicLobbyData)}`)
+
+      const oldRank = self.userDynamicLobbyData.myRank
+      const newRank = data.myRank
+
+      const rankDiff = Math.abs(oldRank - newRank)
+      const { minRankJump, remainingPlayersOdds } = table.tableTournamentRankConfig?.rankJumpConfig ?? {}
+
+      let rankChangeInterval = 999999 // max value
+
+      if (minRankJump && remainingPlayersOdds) {
+        rankChangeInterval = Math.max(remainingPlayersOdds * data.remainingPlayerCount, minRankJump)
+      }
+
+      if (oldRank && newRank && rankDiff >= rankChangeInterval && oldRank !== newRank) {
+        const params = {
+          type: '',
+          data: { rank: rankDiff }
+        }
+
+        if (newRank <= 10 && oldRank > 10) {
+          params.type = TourneyMicroNotificationType.TOP_TEN_RANK
+        } else if (newRank < oldRank) {
+          params.type = TourneyMicroNotificationType.RANK_UP
+        } else {
+          params.type = TourneyMicroNotificationType.RANK_DOWN
+        }
+
+        table?.tourneyMicroNotificationShown?.()
+        table.c?.fireAnimationEvent('table-tourney-notification-show', params)
+        Logger.info(`TourneyDetailsV2::table-tourney-notification-show params: ${JSON.stringify(params)}`)
+      }
+    }
+  },
+
   processTourneyDetailsData: (params: { details: ITourneyDetails }): void => {
     if (params?.details) {
       self.setData({ tournamentDetails: params.details as ITourneyDetails })
@@ -158,6 +259,7 @@ const tourneyDetailsActions = (self) => ({
         if (table.newGameEngine && table.isTourney && (table?.tourneyInfo as ICreateTourneyNGE)?.lobbyName === self.roomName) {
           table.c?.fireAnimationEvent('table-player-update-tourney-rank', data)
           table.c?.fireAnimationEvent('table-update-tournament-dynamic-data', data)
+          self.handleDynamicDataMicroInteraction(table as PokerTableViewNew, data)
         }
       })
       self.setData({ dynamicLobbyData: data })
@@ -169,6 +271,7 @@ const tourneyDetailsActions = (self) => ({
       self.rootStore.PokerTables.openTables?.forEach?.((table: PokerTableType) => {
         if (table.newGameEngine && table.isTourney && (table?.tourneyInfo as ICreateTourneyNGE)?.lobbyName === self.roomName) {
           table.c?.fireAnimationEvent('table-details-show-tournament-rank', data)
+          self.handleUserDynamicDataMicroInteraction(table as PokerTableViewNew, data)
         }
       })
       self.setData({ userDynamicLobbyData: data })

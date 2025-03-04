@@ -1,5 +1,5 @@
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
-index 8c13562..5dbd326 100644
+index 8c13562..7fe623e 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
 @@ -3,7 +3,7 @@ import { Buffer } from 'buffer'
@@ -220,6 +220,21 @@ index 1a14c89..2ad4f49 100644
    TOURNAMENT_STAGE,
    RoundName
  } from './constants'
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+index 7fdf5de..709bf0c 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+@@ -1324,6 +1324,10 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+         this.fireAnimationEvent('table-details-set-config', ngeGameConfig)
+       }
+ 
++      if (params?.tournamentStartTimerResponseData?.countDownTime) {
++        this.fireAnimationEvent('table-tourney-start-show', { countDownTime: params?.tournamentStartTimerResponseData?.countDownTime })
++      }
++
+       // Tournament Settings
+       const tournamentSettings = params.tournamentGameSettingResponseData
+       if (tournamentSettings && userSeated) {
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
 index 28af3bb..9238380 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
@@ -404,6 +419,19 @@ index 773c3e1..0082ab9 100644
          status: this.parseFloat(entry.chips) === 0 ? 0 : 1,
          instanceNumber: this.parseInt(entry.instanceNumber || 0)
        })
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-game-ready.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-game-ready.ts
+index 2e09ac3..4fe388b 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-game-ready.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-game-ready.ts
+@@ -10,7 +10,7 @@ async function processGameReady(this:RoomHandler, params: { timeToStartGameInSec
+         hideMessage: true,
+         message: 'Hand starting'
+     }
+-    this.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
++    // this.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
+ }
+ 
+ export default {
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-list.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-list.ts
 index ea19587..f7661d9 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-list.ts
@@ -435,3 +463,50 @@ index ea19587..f7661d9 100644
    })
    this.fireDataEvent('tourney-table-list-update', result)
    return result
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts
+index f1e2ed5..21b717a 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts
+@@ -67,9 +67,12 @@ async function processTableMessage(this: SfsConnector, response: any) {
+     const emojiState = {
+       emojiId: 9,
+       showOnAllPlayers: true,
+-      timestamp: response.timestamp
++      timestamp: response.timestamp,
++      isITM: true
+     }
++    // we'll send both notification from connector, and only one UI will be shown based on tournamentNudgeConfig flag
+     this.fireAnimationEvent('table-emoji-show', emojiState)
++    this.fireAnimationEvent('table-tourney-notification-show', { type: 'YOUR_ARE_IN_ITM' })
+   } else if (messageId === NGE_TOURNEY_MESSAGES.REBUY_CLOSED) {
+     // TODO: Yet to decide how to show this message
+ 
+@@ -129,7 +132,13 @@ async function processTableMessage(this: SfsConnector, response: any) {
+     gameTableMessagesDetails.time = remainingTime
+     gameTableMessagesDetails.countDown = remainingTime / 60000
+     this.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
++  } else if (messageId === NGE_TOURNEY_MESSAGES.TOURNAMENT_START_COUNTDOWN) {
++    this.fireAnimationEvent('table-tourney-start-show', { countDownTime: response?.countDownTime })
+   } 
++  // else if (messageId === NGE_TOURNEY_MESSAGES.STAR_PLAYER_JOINED) {
++  //   const {userName = '', userId = '', avatarId = 1 } = response?.data
++  //   this.fireAnimationEvent('table-tourney-notification-show', { type: 'STAR_PLAYER_JOINED', data: { username: userName, userId, avatarId } })
++  // }
+ }
+ 
+ export default {
+diff --git a/node_modules/@baazi-games/connector-services/constants/messages.constants.ts b/node_modules/@baazi-games/connector-services/constants/messages.constants.ts
+index 0e89933..b5f3716 100644
+--- a/node_modules/@baazi-games/connector-services/constants/messages.constants.ts
++++ b/node_modules/@baazi-games/connector-services/constants/messages.constants.ts
+@@ -41,7 +41,9 @@ export enum NGE_TOURNEY_MESSAGES {
+   DEAL_MAKING_FINISHED = 8,
+   DEAL_MAKING_REJECTED = 9,
+   DEAL_MAKING_FINISHED_AND_CONTINUE = 10,
+-  DEAL_IN_PROGRESS = 11
++  DEAL_IN_PROGRESS = 11,
++  TOURNAMENT_START_COUNTDOWN = 12,
++  STAR_PLAYER_JOINED = 13
+ }
+ 
+ /**

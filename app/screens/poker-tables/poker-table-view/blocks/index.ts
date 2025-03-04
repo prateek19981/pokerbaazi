@@ -23,3 +23,4 @@ export * from './block-leaderboard/block-leaderboard'
 export * from './block-tournament-start/block-tournament-start'
 
 export * from './block-personalized-targets'
+export * from './block-tourney-micro-notification'

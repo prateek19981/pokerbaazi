@@ -3,7 +3,7 @@ import { onSnapshot } from 'mobx-state-tree'
 import { useCallback, useEffect, useRef } from 'react'
 
 import { config } from '@config'
-import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
+import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES, TourneyMicroNotificationType } from '@constants'
 import { PokerTableType, StatsUsersInterface, useStores } from '@models'
 import {
   ErrorHandler,
@@ -1098,6 +1098,11 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         blocks.chatBubble?.current?.getByIndex(params.chatMessage.seatId)?.show(shouldAnimate, message)
       } else if (event === 'table-emoji-show') {
 
+        const isTournamentNudgeEnabled = store.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig?.enabled ?? false
+        if (params.isITM && isTournamentNudgeEnabled) {
+          return
+        }
+
         const isSelf = params.emojiSeatId === gameState?.userSeatId
         const isAllowed = isSelf || (!store.PokerTables.isChatMuteAll && !(params.emojiSeatId === -1 && store.PokerTables.isSpectatorChatMuted))
 
@@ -1519,6 +1524,12 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-game-message-hide') {
         modals.gameMessage?.current?.hide()
       } else if (event === 'table-tourney-message-show') {
+        // check for ITM and show only if tournamentNudgeConfig is disabled
+        const isTournamentNudgeEnabled = store.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig?.enabled ?? false
+        if (params.gameTableMessagesDetails?.id === TOURNEY_MESSAGES.IN_THE_MONEY && isTournamentNudgeEnabled) {
+          return
+        }
+
         const isSng = gameState?.isSng
         if (isSng && params.gameTableMessagesDetails) {
           const messageId = params.gameTableMessagesDetails?.id
@@ -1557,8 +1568,15 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-tourney-break-new-hide') {
         modals.tourneyBreakNew?.current?.hide()
       } else if (event === 'table-tourney-start-show') {
-        const tourneyStartData = params.tourneyStartData as ITourneyStartData
-        blocks.tournamentStart?.current?.show(tourneyStartData.time, tourneyStartData.isFinalTable, play, shouldAnimate)
+        blocks.tournamentStart?.current?.show(params?.countDownTime || 0)
+      } else if (event === 'table-tourney-notification-show') {
+        const { duration = 3000, enabled = false } = store.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig ?? {}
+
+        if (enabled && !table?.isTableClosed) {
+          const { type = TourneyMicroNotificationType.NONE, data = {} } = params
+          blocks.tourneyMicroNotification?.current?.show(type, data, duration )
+        }
+
       } else if (event === 'table-tourney-start-hide') {
         blocks.tournamentStart?.current?.hide()
       } else if (event === 'table-add-on-action-show') {

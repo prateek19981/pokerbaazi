@@ -38,6 +38,7 @@ export const sounds = {
   ofcDeal: { file: 'ofc_deal.mp3', title: 'OFC Send', icon: '', count: 1 },
   ofcFoulHand: { file: 'ofc_foul_hand.mp3', title: 'OFC Foul Hand', icon: '', count: 1 },
   shahid1: { file: 'shahid1.mp3', title: 'Shahid Theme 2024', icon: '', count: 1 },
+  shuffledUpDeal: { file: 'tourney_shuffled_up_deal.mp3', title: 'Tourney shuffled up and deals', icon: '', count: 1 }, // change case
   splashNormalLottie: { file: 'splash_sound_normal_lottie.mp3', title: 'Splash L', icon: '', count: 1 },
   splashMegaLottie: { file: 'splash_sound_mega_lottie.mp3', title: 'Mega Splash L', icon: '', count: 1 },
   splashNormalWinner: { file: 'splash_sound_normal_winner.mp3', title: 'Splash W', icon: '', count: 1 },

@@ -236,7 +236,10 @@ export const Lotties = {
 
   /** NPC Glorification */
   CrownShowNPC: { uri: 'npc_glorify_crown.lottie' },
-  CrownHideNPC: { uri: 'npc_hide_crown.lottie'}
+  CrownHideNPC: { uri: 'npc_hide_crown.lottie'},
+
+  ShuffledUpDeal: {uri: 'shuffled_up_deal.lottie'}
 }
 
-export const getEmojiSource = (lottieId: number, required = false) => Lotties[`Emoji${lottieId}`] || (required ? Lotties.Emoji20 : null)
+export const getEmojiSource = (lottieId: number, required = false): { uri: string } =>
+  Lotties[`Emoji${lottieId}`] || (required ? Lotties.Emoji20 : null)

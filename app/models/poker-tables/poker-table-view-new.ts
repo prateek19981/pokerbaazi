@@ -1,5 +1,19 @@
+import { DeckType } from '@assets'
 import { IDynamicLobbyData, IUserDynamicLobbyData } from '@baazi-games/connector-services'
-import { destroy, flow, Instance, isAlive, ModelActions, types } from 'mobx-state-tree'
+import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
+import {
+  ACTIVE_AVATAR,
+  COIN_TYPE,
+  CONNECT_STATUS,
+  GAME_ID,
+  GameVariantsCards,
+  LOBBY_ID,
+  LOBBY_QUIT_REASON,
+  NUMBER_OF_CARDS,
+  ROOM_JOIN_ERROR,
+  SEAT_SHIFT_PROGRESS,
+  TABLE_QUIT_REASON
+} from '@constants'
 import {
   ApiService,
   ErrorHandler,
@@ -14,30 +28,16 @@ import {
   shouldRefreshToken,
   TOURNAMENT_STAGE
 } from '@services'
-import {
-  ACTIVE_AVATAR,
-  COIN_TYPE,
-  CONNECT_STATUS,
-  GAME_ID,
-  GameVariantsCards,
-  LOBBY_ID,
-  LOBBY_QUIT_REASON,
-  NUMBER_OF_CARDS,
-  ROOM_JOIN_ERROR,
-  SEAT_SHIFT_PROGRESS,
-  TABLE_QUIT_REASON
-} from '@constants'
 import { delay, Device } from '@utils'
+import { destroy, flow, Instance, isAlive, ModelActions, types } from 'mobx-state-tree'
+import { PokerModalUserInfoUtils } from '../../screens/poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
+import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { Environment } from '../environment'
 import { withRootStore } from '../extensions/with-root-store'
-import { ICreateTourneyNGE, TTourneyDetailsV2Type } from '../home-tourney-v2'
+import { ICreateTourneyNGE } from '../home-tourney-v2'
 import { EventQueueManager } from './event-queue-manager'
-import { BUY_IN_OPTIONS } from './poker-table-main'
-import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
-import { PokerModalUserInfoUtils } from '../../screens/poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
-import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
 import { StatsUsersInterface } from './index'
-import { DeckType } from '@assets'
+import { BUY_IN_OPTIONS } from './poker-table-main'
 
 const pokerTableProps = {
   roomId: types.string,
@@ -87,7 +87,10 @@ const pokerTableInitState = () => ({
   isDetached: false,
   pingDisconnect: false,
   tourneyInfo: {},
-  tourneyLobby: null
+  tourneyLobby: null,
+  lastTourneyMicroNotificationShownTime: 0,
+  lastShownITMAwayPlace: -1
+
 })
 
 const pokerTableGameState = (self: any) => ({
@@ -1255,6 +1258,29 @@ const pokerTableEventActions = (self) => ({
     } else {
       return await self.c.topUpUserChips(topupAmount, null, self.roomId)
     }
+  },
+
+  setLastShownITMAwayPlace: (value: number): void => {
+    self.lastShownITMAwayPlace = value
+  },
+
+  tourneyMicroNotificationShown: (): void => {
+    self.lastTourneyMicroNotificationShownTime = Date.now()
+  },
+
+  canShowTourneyMicroNotification: (): boolean => {
+    const {
+      tableNudgeEnabled,
+      tableNudgeInterval
+    } = self.tableTournamentRankConfig
+
+    if (tableNudgeEnabled && !self.isTableClosed) {
+      const currentTime =  Date.now()
+      const timeDiff = currentTime - self.lastTourneyMicroNotificationShownTime
+      return timeDiff > tableNudgeInterval
+    }
+
+    return false
   }
 })
 
@@ -1270,6 +1296,10 @@ export type TableLbConfigType = {
 export type TournamentRankConfigType = {
   tableNudgeEnabled: boolean
   tableNudgeInterval: number
+  rankJumpConfig: {
+    remainingPlayersOdds: number
+    minRankJump: number
+  }
 }
 
 export interface CurrentTheme {
@@ -1462,12 +1492,20 @@ const pokerTableViews = (self) => ({
   get tableTournamentRankConfig(): TournamentRankConfigType {
     const config: TournamentRankConfigType = {
       tableNudgeEnabled: false,
-      tableNudgeInterval: 60000
+      tableNudgeInterval: 1000,
+      rankJumpConfig: {
+        minRankJump: 10,
+        remainingPlayersOdds: 0.10
+      }
     }
-    if (self.rootStore.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig && self.room?.currentStage) {
-      const stageConfig = self.rootStore.AppStaticConfigStore.tournamentConfig.tournamentNudgeConfig[self.room.currentStage]
-      config.tableNudgeEnabled = stageConfig.tableNudgeEnabled ?? config.tableNudgeEnabled
+
+    const isEnabled = self.rootStore.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig?.enabled ?? false
+    const { stages } = self.rootStore.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig ?? {}
+    if ( stages && self.room?.currentStage) {
+      const stageConfig = stages[self.room.currentStage]
+      config.tableNudgeEnabled = isEnabled && stageConfig.tableNudgeEnabled
       config.tableNudgeInterval = stageConfig.tableNudgeInterval ?? config.tableNudgeInterval
+      config.rankJumpConfig = stageConfig.rankJumpConfig ?? config.rankJumpConfig
     }
     return config
   }

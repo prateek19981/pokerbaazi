@@ -1,158 +1,172 @@
-import { getOFCFantasyCountImage, Lotties, OFCFantasyLetters, OFCFantasyLettersType } from '@assets'
-import { CustomFastText, CustomImage, CustomLinearGradient, CustomLottieView } from '@components'
+import { CustomImage, CustomLinearGradient, CustomLottieView, GradientText } from '@components'
 import { colors } from '@theme'
-import { SoundType } from '@utils'
-import React, { FC, ForwardedRef, forwardRef, JSX, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import Reanimated, { FadeOut, interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-import { DURATION_BLOCKS } from '../../poker-table-view.config.ts'
-import { styles } from './block-tournament-start.styles.ts'
+import React, { ForwardedRef, forwardRef, useEffect, useImperativeHandle, useRef, useState, JSX } from 'react'
+import Reanimated, { cancelAnimation, interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { GRADIENT_COLOR, styles } from './block-tournament-start.styles'
+import { Text } from 'react-native'
+import { AudioPlayer } from '@utils'
+import { Lotties } from '@assets'
 
-const ContainerColors: string[] = [colors.palette.transparent, colors.palette.black75, colors.palette.transparent]
-
-// TODO: Change below params when animation when it comes from design team
-const CustomAnimationTime: number = 5
-const CustomAnimationSoundNormal: SoundType = 'allinVoice'
-const CustomAnimationSoundFinalTable: SoundType = 'foldVoice'
-const TournamentStartTextNormal: string = 'Tournament Starts In'
-const TournamentStartTextFinalTable: string = 'Final Table Starts In'
-
-interface ITournamentStartTextComponentProps {
-  startText: string
+const AnimateSize = {
+  TOURNEY_TEXT_OPACITY: [0, 0.5, 1],
+  TOURNEY_TEXT_SCALE: [0, 1],
+  NUMBER_SHAKE: [0, 0, -2, 2, -2, 0],
+  NUMBER_SCALE: [0, 0.25, 0.5, 0.75, 1, 1],
+  NUMBER_TRANSLATE: [0, 20, 15, 10, 5, 0],
+  DEFAULT: [0, 0, 0, 0, 0, 0]
+}
+const AnimateSequence = {
+  TOURNEY_TEXT_OPACITY: [0, 0.5, 1],
+  NUMBER_SHAKE: [0, 1, 1.25, 1.5, 1.75, 2],
+  DEFAULT: [0, 0.25, 0.5, 0.75, 1, 2]
 }
 
-const TournamentStartTextComponent: FC<ITournamentStartTextComponentProps> = memo((props) => (
-  <CustomLinearGradient style={styles.TournamentStartsContainer} colors={ContainerColors} useAngle={true} angle={90}>
-    <CustomFastText style={styles.TournamentStartsInText}>{props.startText}</CustomFastText>
-  </CustomLinearGradient>
-))
-
-interface ICustomAnimationComponent {
-  customAnimation: 0 | 1 | 2
+const Duration = {
+  ANIMATION_DURATION: 300,
+  SHAKE_ANIMATION_DURATION: 600,
+  INTERVAL_DELAY: 1000,
+  SHAKE_THRESHOLD: 5
 }
 
-const CustomAnimationComponent: FC<ICustomAnimationComponent> = memo((props) => {
-  const { customAnimation } = props
-
-  if (!customAnimation) {
-    return null
-  }
-
-  // TODO: Change Lottie animation when it comes from design team
-
-  return (
-    <CustomLottieView
-      source={customAnimation === 1 ? Lotties.Emoji104 : Lotties.Emoji110}
-      style={styles.CustomAnimationContainer}
-      autoPlay={true}
-      loop={false}
-    />
-  )
-})
-
-interface IDigitComponent {
-  digit: number
+export interface BlockTournamentStartRef {
+  show: (time: number) => void
+  hide: () => void
 }
 
-const DigitComponent: FC<IDigitComponent> = (props) => {
-  const { digit } = props
-  const timeline = useSharedValue(0, true)
+const CONTAINER_COLORS = [colors.palette.transparent, colors.palette.black75, colors.palette.transparent]
 
-  const digitContainerStyle = useAnimatedStyle(() => {
-    const scale = interpolate(timeline.value, [0, 1], [4, 1])
-    const opacity = interpolate(timeline.value, [0, 0.5, 1], [0, 1, 1])
-    return {
-      opacity,
-      transform: [{ perspective: 400 }, { scale }]
-    }
-  })
+const TournamentStartTextComponent = ({ onlyBackground = false }): JSX.Element => {
+  const timeline = useSharedValue(0)
+  const animatedStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(timeline.value, AnimateSequence.TOURNEY_TEXT_OPACITY, AnimateSize.TOURNEY_TEXT_OPACITY),
+    transform: [{ scale: interpolate(timeline.value, [0, 1], AnimateSize.TOURNEY_TEXT_SCALE) }]
+  }))
 
   useEffect(() => {
     timeline.value = 0
     timeline.value = withTiming(1, { duration: 300 })
-  }, [])
 
-  if (digit >= 1) {
-    const digitChars = String(digit).split('')
-    if (digitChars && digitChars.length && digitChars[0]) {
-      const charImages: JSX.Element[] = []
-      digitChars.forEach((char, index) => {
-        if (char && OFCFantasyLetters.includes(char as OFCFantasyLettersType)) {
-          charImages.push(
-            <CustomImage
-              key={`tournament-start-digit-${digit}-char-${char}-index-${index}`}
-              source={getOFCFantasyCountImage(char as OFCFantasyLettersType)}
-              style={[styles.DigitChar, index > 0 ? styles.DigitCharOthers : undefined]}
-              resizeMode={'contain'}
-            />
-          )
-        }
-      })
-      if (charImages.length) {
-        return (
-          <Reanimated.View style={[styles.DigitContainer, digitContainerStyle]} exiting={FadeOut}>
-            {charImages}
-          </Reanimated.View>
-        )
-      }
+    return (): void => {
+      cancelAnimation(timeline)
     }
-  }
-  return null
+  }, [onlyBackground])
+
+  return (
+    <Reanimated.View style={[styles.TournamentStartsContainer, animatedStyle]}>
+      <CustomLinearGradient style={styles.TournamentStartsContainerGradient} colors={CONTAINER_COLORS} useAngle angle={90}>
+        {!onlyBackground && (
+          <CustomImage source={require('./assets/tourney_start_in.webp')} resizeMode="cover" style={styles.TournamentStartsImage} />
+        )}
+      </CustomLinearGradient>
+    </Reanimated.View>
+  )
 }
 
-export interface BlockTournamentStartRef {
-  show: (time: number, isFinalTable: boolean, play: (soundName: SoundType, force?: boolean) => Promise<void>, animate: boolean) => void
-  hide: () => void
-}
+const DigitComponent = ({ digit }: { digit: number }): JSX.Element | null => {
+  const timeline = useSharedValue(0)
 
-const BlockTournamentStartComponent = forwardRef((_props, ref: ForwardedRef<BlockTournamentStartRef>) => {
-  const [countdownTime, setCountdownTime] = useState<number>(0)
-  const [customAnimation, setCustomAnimation] = useState<0 | 1 | 2>(0)
-  const [tournamentStartText, setTournamentStartText] = useState<string>('')
+  const shakeNumber = digit > 0 && digit <= Duration.SHAKE_THRESHOLD
+  const digitStyle = useAnimatedStyle(() => ({
+    transform: [
+      {
+        translateX: interpolate(timeline.value, AnimateSequence.NUMBER_SHAKE, shakeNumber ? AnimateSize.NUMBER_SHAKE : AnimateSize.DEFAULT)
+      },
+      { scale: interpolate(timeline.value, AnimateSequence.DEFAULT, AnimateSize.NUMBER_SCALE) },
+      { translateY: interpolate(timeline.value, AnimateSequence.DEFAULT, AnimateSize.NUMBER_TRANSLATE) }
+    ]
+  }))
 
-  const timeoutRef = useRef<Timeout>(null)
+  useEffect(() => {
+    timeline.value = 0
+    timeline.value = withTiming(2, { duration: shakeNumber ? Duration.SHAKE_ANIMATION_DURATION : Duration.ANIMATION_DURATION })
 
-  const resetTimeout = useRef(() => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current)
-      timeoutRef.current = null
+    return (): void => {
+      cancelAnimation(timeline)
     }
-  }).current
+  }, [digit])
 
-  const show = useRef((time: number, isFinalTable: boolean, play: (soundName: SoundType, force?: boolean) => Promise<void>, animate: boolean) => {
-    if (animate) {
-      setTournamentStartText(isFinalTable ? TournamentStartTextFinalTable : TournamentStartTextNormal)
-      if (time === CustomAnimationTime) {
-        setCustomAnimation(isFinalTable ? 2 : 1)
-        play(isFinalTable ? CustomAnimationSoundFinalTable : CustomAnimationSoundNormal)
-      }
-      resetTimeout()
-      setCountdownTime(time)
-      timeoutRef.current = setTimeout(() => {
-        setCountdownTime(0)
-      }, DURATION_BLOCKS.TOURNAMENT_START_HIDE)
-    }
-  }).current
-
-  const hide = useRef(() => {
-    setCountdownTime(0)
-    setCustomAnimation(0)
-    setTournamentStartText('')
-    resetTimeout()
-  }).current
-
-  useImperativeHandle(ref, () => ({ show, hide }))
-
-  useEffect(() => (): void => {
-    resetTimeout()
-  }, [])
+  if (digit === 0) return null
 
   return (
     <>
-      {customAnimation ? <CustomAnimationComponent customAnimation={customAnimation} /> : null}
-      {tournamentStartText ? <TournamentStartTextComponent startText={tournamentStartText} /> : null}
-      {countdownTime ? <DigitComponent digit={countdownTime} /> : null}
+      <Reanimated.View style={[styles.DigitContainer, digitStyle]}>
+        <GradientText gradientColors={GRADIENT_COLOR} angle={180} style={styles.NumberGradient}>
+          {digit}
+        </GradientText>
+        <Text style={styles.NumberGradientBorder}>{digit}</Text>
+      </Reanimated.View>
     </>
   )
-})
+}
 
-export const BlockTournamentStart = memo(BlockTournamentStartComponent)
+const ShuffledUpAndDeals = (props: { counter: number; showLottie: boolean }): JSX.Element | null => {
+  const { counter, showLottie } = props
+
+  return (
+    <>
+      <TournamentStartTextComponent onlyBackground={showLottie} />
+      {showLottie ? <CustomLottieView source={Lotties.ShuffledUpDeal} style={styles.LottieStyle} autoPlay loop /> : null}
+      <DigitComponent digit={counter} />
+    </>
+  )
+}
+
+export const BlockTournamentStart = forwardRef((_, ref: ForwardedRef<BlockTournamentStartRef>) => {
+  const [counter, setCounter] = useState(0)
+  const counterRef = useRef(-1)
+  const [showLottie, setShowLottie] = useState(false)
+  const intervalRef = useRef<Timeout | null>(null)
+
+  const hide = (): void => {
+    setShowLottie(false)
+    setCounter(0)
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current)
+      intervalRef.current = null
+    }
+  }
+
+  const toggleLottie = (): void => {
+    if (counterRef.current === Duration.SHAKE_THRESHOLD) {
+      setShowLottie(true)
+      AudioPlayer.playSound('shuffledUpDeal', true)
+    }
+  }
+
+  const handleShowAnimation = (): void => {
+    setCounter(counterRef.current)
+    toggleLottie()
+
+    if (counterRef.current > Duration.SHAKE_THRESHOLD) {
+      setShowLottie(false)
+    }
+
+    intervalRef.current = setInterval(() => {
+      if (counterRef.current <= 0) {
+        hide()
+        return
+      }
+
+      counterRef.current -= 1
+      setCounter(counterRef.current)
+      toggleLottie()
+    }, Duration.INTERVAL_DELAY)
+  }
+
+  const show = (time: number): void => {
+    if (intervalRef.current) clearInterval(intervalRef.current)
+    counterRef.current = time
+    handleShowAnimation()
+  }
+  useImperativeHandle(ref, () => ({ show, hide }))
+
+  useEffect(() => (): void => {
+    intervalRef.current && clearInterval(intervalRef.current)
+  }, [])
+
+  if (counter < 1) {
+    return null
+  }
+
+  return <ShuffledUpAndDeals counter={counter} showLottie={showLottie} />
+})
