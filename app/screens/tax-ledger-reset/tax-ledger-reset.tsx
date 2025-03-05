@@ -10,7 +10,7 @@ import {
   CustomView,
   EmailDialog,
   LoadProgress,
-  ScreenHeader,
+  ScreenHeader
 } from '@components'
 import { addCommasToNumber, images } from '@utils'
 import { useStores } from '@models'
@@ -29,43 +29,43 @@ const questionsData = [
   {
     question: 'Why is TDS being auto deducted on net winnings?',
     answer:
-      'As per Section 194BA of Income Tax Act, the TDS needs to be deducted on the net winning balance as at end of the financial year i.e. 31st March’24. This is in adherence to the Govt. Mandate.',
+      'As per Section 194BA of Income Tax Act, the TDS needs to be deducted on the net winning balance as at end of the financial year i.e. 31st March’25. This is in adherence to the Govt. Mandate.'
   },
   {
     question: 'What is tax ledger reset and how will auto TDS deduction impact my withdrawable balance?',
     answer:
-      "Towards the end of each Financial Year, your ledger gets reset for next year’s Financial Year for taxation purposes. \n\nThis year with auto TDS deduction, TDS will be applicable on net winnings withdrawn any time before 31st March'24. Your withdrawable amount will remain the same, whether you choose to withdraw or keep the balance in your PB Wallet.",
+      'Towards the end of each Financial Year, your ledger gets reset for next year’s Financial Year for taxation purposes. \n\nThis year with auto TDS deduction, TDS will be applicable on net winnings withdrawn any time before 31st March\'25. Your withdrawable amount will remain the same, whether you choose to withdraw or keep the balance in your PB Wallet.'
   },
   {
     question:
-      'What if my earlier withdrawals were taxable and as per the current computation, I don’t have any net winnings as on 31st March 2024?',
-    answer: 'If you don’t have any net winnings as on 31st March 2024, TDS will not be deducted from your balance.',
+      'What if my earlier withdrawals were taxable and as per the current computation, I don’t have any net winnings as on 31st March 2025?',
+    answer: 'If you don’t have any net winnings as on 31st March 2025, TDS will not be deducted from your balance.'
   },
   {
     question: 'Will I get any TDS certificate post deduction?',
-    answer: 'Yes, you will receive a TDS certificate from us by the end of May 2024.',
+    answer: 'Yes, you will receive a TDS certificate from us by the end of May 2025.'
   },
   {
     question:
       'In a scenario where during the year TDS was deducted on withdrawals but subsequently at end of the Financial Year there are net losses, how will the TDS deducted earlier be adjusted?',
     answer:
-      'The TDS deducted on amount withdrawn during the year can be claimed as a refund by filing Income Tax Return and reporting the Net winning from online gaming as Zero. Usually, the refund is processed by the IT department in 30 days of filing of the Return.',
+      'The TDS deducted on amount withdrawn during the year can be claimed as a refund by filing Income Tax Return and reporting the Net winning from online gaming as Zero. Usually, the refund is processed by the IT department in 30 days of filing of the Return.'
   },
   {
     question: 'What if there are net winnings on one gaming platform and net losses on another gaming platform during the year?',
     answer:
-      'The total net winnings from all the platform needs to be clubbed for the purpose of reporting your income in Income Tax Return and hence, the final taxable income will be net winnings/losses of all platforms put together.',
+      'The total net winnings from all the platform needs to be clubbed for the purpose of reporting your income in Income Tax Return and hence, the final taxable income will be net winnings/losses of all platforms put together.'
   },
   {
     question: 'What if TDS deducted during the financial year is more than 30% of the net winnings as at the end of the financial year?',
     answer:
-      'The excessive TDS deducted during the previous year can be adjusted against the Tax payable on Income from other heads such as salary or any other sources or can be claimed as a refund from Income Tax Department.',
+      'The excessive TDS deducted during the previous year can be adjusted against the Tax payable on Income from other heads such as salary or any other sources or can be claimed as a refund from Income Tax Department.'
   },
   {
     question: 'Will the losses from online gaming be set off against the income from any other sources?',
     answer:
-      'There is no explicit prohibition under the Income Tax Act to set-off off losses of a specific year arising from online games against income from other sources/heads and vice versa. \n\nDisclaimer: The above-mentioned information is a Company’s View, please consult a professional for expert on the aforesaid matter before filing your Income Tax Return.',
-  },
+      'There is no explicit prohibition under the Income Tax Act to set-off off losses of a specific year arising from online games against income from other sources/heads and vice versa. \n\nDisclaimer: The above-mentioned information is a Company’s View, please consult a professional for expert on the aforesaid matter before filing your Income Tax Return.'
+  }
 ]
 
 export const TaxLedgerReset: FunctionComponent = observer(() => {
@@ -87,28 +87,28 @@ export const TaxLedgerReset: FunctionComponent = observer(() => {
     {
       title: 'Total Withdrawals (till date)',
       value: '₹' + addCommasToNumber(lastFyBalanceSummary.totalWithdrawals),
-      type: 'A',
+      type: 'A'
     },
     {
       title: 'Total Deposits (till date)',
       value: '₹' + addCommasToNumber(lastFyBalanceSummary.totalDeposits),
-      type: 'B',
+      type: 'B'
     },
     {
-      title: `Opening Balance FY’24`,
+      title: 'Opening Balance FY’25',
       value: '₹' + addCommasToNumber(lastFyBalanceSummary.openingBalance),
-      type: 'C',
+      type: 'C'
     },
     {
       title: 'Current Balance',
       value: '₹' + addCommasToNumber(lastFyBalanceSummary.currentBalance),
-      type: 'D',
+      type: 'D'
     },
     {
-      title: `Net Winnings Withdrawn in FY’24`,
+      title: 'Net Winnings Withdrawn in FY’25',
       value: '₹' + addCommasToNumber(lastFyBalanceSummary.netWinningsWithdrawal),
-      type: 'E',
-    },
+      type: 'E'
+    }
   ]
   const scrollViewRef = useRef()
 
@@ -125,10 +125,9 @@ export const TaxLedgerReset: FunctionComponent = observer(() => {
   const [netWinningsText, setNetWinningsText] = useState('Net Winnings (A+D)-(B+C+E)')
 
   const [collapsedState, setCollapsedState] = useState({})
-  const onDownloadAfterEmailVerification = () => {
-    // '2023-04-01 00:00:00', '2024-03-31 23:59:59', 'deposit,withdraw'
-    return rootStore.WalletTransactionStore.downloadFinancialStatement()
-  }
+  const onDownloadAfterEmailVerification = () =>
+    // '2024-04-01 00:00:00', '2025-03-31 24:59:59', 'deposit,withdraw'
+    rootStore.WalletTransactionStore.downloadFinancialStatement()
 
   const downloadLedgerCircular = async () => {
     const ledgerCircularUrl = `${config.STATIC_ASSETS_BASE_URL}/assets/wallet/tax-ledger-circular.pdf`
@@ -186,98 +185,89 @@ export const TaxLedgerReset: FunctionComponent = observer(() => {
     }
   }
 
-  const tdsDeductionDetails = () => {
-    return (
-      <CustomView style={styles.TdsDeductionDetailContainer}>
-        <CustomView style={styles.TdsDeductionDetailItem}>
-          <CustomText style={styles.TdsDeductionAmount}>{'₹'}{addCommasToNumber(amountToBeDeducted)}</CustomText>
-          <CustomText style={styles.TdsDeductionText}>{isDeducted ? 'TDS deducted on 31st March 2024' : 'TDS deduction on 31st March'}</CustomText>
-        </CustomView>
-        <CustomView style={styles.Separator} />
-        <CustomView style={styles.TdsDeductionDetailItem}>
-          <CustomText style={styles.TdsCarriedForwardAmount}>{'₹'}{addCommasToNumber(balanceToBeCarryforwardNt)}</CustomText>
-          <CustomText style={styles.TdsDeductionText}>{isDeducted ? `Non-taxable amount carried forward in FY'24` : `Non- taxable balance carried in FY'25`}</CustomText>
-        </CustomView>
+  const tdsDeductionDetails = () => (
+    <CustomView style={styles.TdsDeductionDetailContainer}>
+      <CustomView style={styles.TdsDeductionDetailItem}>
+        <CustomText style={styles.TdsDeductionAmount}>{'₹'}{addCommasToNumber(amountToBeDeducted)}</CustomText>
+        <CustomText style={styles.TdsDeductionText}>{isDeducted ? 'TDS deducted on 31st March 2025' : 'TDS deduction on 31st March'}</CustomText>
       </CustomView>
-    )
-  }
+      <CustomView style={styles.Separator} />
+      <CustomView style={styles.TdsDeductionDetailItem}>
+        <CustomText style={styles.TdsCarriedForwardAmount}>{'₹'}{addCommasToNumber(balanceToBeCarryforwardNt)}</CustomText>
+        <CustomText style={styles.TdsDeductionText}>{isDeducted ? 'Non-taxable amount carried forward in FY\'26' : 'Non- taxable balance carried in FY\'26'}</CustomText>
+      </CustomView>
+    </CustomView>
+  )
 
-  const preDeductionHeader = () => {
-    return (
-      <CustomView style={styles.PreDeductionHeaderContainer}>
-        <CustomView style={styles.TDSApplicableContainer}>
-          <CustomText style={styles.TdsApplicableAmount}>{'₹'}{addCommasToNumber(amountToBeDeducted)}</CustomText>
-          <CustomText style={styles.TdsApplicableSubText}>{'TDS Deduction Applicable on 31st March, 2024'}</CustomText>
-          <CustomText style={styles.TdsDeductionMsg}>
-            {'This is the TDS applicable on your current net winnings and will be deducted from your balance on 31st March 2024.'}
-          </CustomText>
-        </CustomView>
+  const preDeductionHeader = () => (
+    <CustomView style={styles.PreDeductionHeaderContainer}>
+      <CustomView style={styles.TDSApplicableContainer}>
+        <CustomText style={styles.TdsApplicableAmount}>{'₹'}{addCommasToNumber(amountToBeDeducted)}</CustomText>
+        <CustomText style={styles.TdsApplicableSubText}>{'TDS Deduction Applicable on 31st March, 2025'}</CustomText>
+        <CustomText style={styles.TdsDeductionMsg}>
+          {'This is the TDS applicable on your current net winnings and will be deducted from your balance on 31st March 2025.'}
+        </CustomText>
       </CustomView>
-    )
-  }
+    </CustomView>
+  )
 
-  const postDeductionHeader = () => {
-    return (
-      <CustomView style={styles.HeaderContainer}>
-        <CustomView style={styles.PostDeductionTDSApplicableContainer}>
-          {tdsDeductionDetails()}
-          <CustomView style={styles.HeightGap} />
-          {breakupData.map((item) => (
-            <CustomView key={item.type} style={styles.BreakupRow}>
-              <CustomText style={styles.PostDeductionBreakupRowTitle}>{item.title}</CustomText>
-              <CustomText style={styles.PostDeductionBreakupRowAmount}>{item.value}</CustomText>
-            </CustomView>
-          ))}
-        </CustomView>
+  const postDeductionHeader = () => (
+    <CustomView style={styles.HeaderContainer}>
+      <CustomView style={styles.PostDeductionTDSApplicableContainer}>
+        {tdsDeductionDetails()}
+        <CustomView style={styles.HeightGap} />
+        {breakupData.map((item) => (
+          <CustomView key={item.type} style={styles.BreakupRow}>
+            <CustomText style={styles.PostDeductionBreakupRowTitle}>{item.title}</CustomText>
+            <CustomText style={styles.PostDeductionBreakupRowAmount}>{item.value}</CustomText>
+          </CustomView>
+        ))}
       </CustomView>
-    )
-  }
+    </CustomView>
+  )
 
-  const TaxLedgerResetDefinition = () => {
-    return (
-      <CustomView style={[styles.DefinitionContainer, isDeducted && styles.MarginTopZero]}>
-        <CustomView style={styles.TaxLedgerQueAns}>
-          <CustomText style={styles.TaxLedgerQue}>{'What is tax ledger reset?'}</CustomText>
-          <CustomText style={styles.TaxLedgerAns}>
-            {
-              'As per Section 194BA of Income Tax Act, the TDS needs to be deducted on the net winning balance as at end of the financial year i.e. 31st March’24. This is in adherence to the Govt. Mandate.'
-            }
-          </CustomText>
-          <CustomTouchableOpacity style={styles.DownloadCircularButton} onPress={downloadLedgerCircular}>
-            <DownloadCircular />
-            <CustomText style={styles.DownloadCircularText}>{'Download Circular'}</CustomText>
-          </CustomTouchableOpacity>
-        </CustomView>
+  const TaxLedgerResetDefinition = () => (
+    <CustomView style={[styles.DefinitionContainer, isDeducted && styles.MarginTopZero]}>
+      <CustomView style={styles.TaxLedgerQueAns}>
+        <CustomText style={styles.TaxLedgerQue}>{'What is tax ledger reset?'}</CustomText>
+        <CustomText style={styles.TaxLedgerAns}>
+          {
+            'As per Section 194BA of Income Tax Act, the TDS needs to be deducted on the net winning balance as at end of the financial year i.e. 31st March’25. This is in adherence to the Govt. Mandate.'
+          }
+        </CustomText>
+        <CustomTouchableOpacity style={styles.DownloadCircularButton} onPress={downloadLedgerCircular}>
+          <DownloadCircular />
+          <CustomText style={styles.DownloadCircularText}>{'Download Circular'}</CustomText>
+        </CustomTouchableOpacity>
       </CustomView>
-    )
-  }
+    </CustomView>
+  )
 
-  const ThingsToNote = () => {
-    return (
-      <CustomView style={styles.TipsContainer}>
-        <CustomView style={styles.TipsContainerRow}>
-          <ThingMind />
-          <CustomText style={styles.TipsHeading}>{'Things To Note'}</CustomText>
-        </CustomView>
-        <CustomView style={styles.FlexDirectionRow}>
-          <CustomText style={styles.BulletPoint}>{'\u2B24'}</CustomText>
-          <CustomText style={styles.Tips}>
-            {
-              "This TDS will be applicable on net winnings withdrawn any time before 31st March'24. Your withdrawable amount will remain the same, whether you choose to withdraw or keep the balance in your PB Wallet."
-            }
-          </CustomText>
-        </CustomView>
-        <CustomView style={styles.FlexDirectionRow}>
-          <CustomText style={styles.BulletPoint}>{'\u2B24'}</CustomText>
-          <CustomText style={styles.Tips}>
-            {
-              'If you are experiencing losses, no TDS will be deducted from your balance. The available balance on 31st March’24 shall be carried forward to next financial year as non-taxable.'
-            }
-          </CustomText>
-        </CustomView>
+  const ThingsToNote = () => (
+    <CustomView style={styles.TipsContainer}>
+      <CustomView style={styles.TipsContainerRow}>
+        <ThingMind />
+        <CustomText style={styles.TipsHeading}>{'Things To Note'}</CustomText>
       </CustomView>
-    )
-  }
+      <CustomView style={styles.FlexDirectionRow}>
+        <CustomText style={styles.BulletPoint}>{'\u2B25'}</CustomText>
+        <CustomText style={styles.Tips}>
+          {
+            'This TDS will be applicable on net winnings withdrawn any time before 31st March\'25. Your withdrawable amount will remain the same, whether you choose to withdraw or keep the balance in your PB Wallet.'
+          }
+        </CustomText>
+      </CustomView>
+
+      <CustomView style={styles.FlexDirectionRow}>
+        <CustomText style={styles.BulletPoint}>{'\u2B25'}</CustomText>
+        <CustomText style={styles.Tips}>
+          {
+            'If you are experiencing losses, no TDS will be deducted from your balance. The available balance on 31st March’25 shall be carried forward to next financial year as non-taxable.'
+          }
+        </CustomText>
+      </CustomView>
+    </CustomView>
+  )
 
   return (
     <CustomView style={styles.ScreenContainer}>
@@ -313,24 +303,25 @@ export const TaxLedgerReset: FunctionComponent = observer(() => {
                   <CustomText style={styles.NetWinningsText}>{' ='}</CustomText>
                 </CustomView>
                 <CustomText style={styles.NetWinningsAmount}>{'    '}{lastFyBalanceSummary.netWinnings < 0 ? '-' : ''}{`₹${addCommasToNumber(
-                  Math.abs(lastFyBalanceSummary.netWinnings) || 0,
+                  Math.abs(lastFyBalanceSummary.netWinnings) || 0
                 )}`}</CustomText>
               </CustomView>
               {tdsDeductionDetails()}
               <CustomTouchableOpacity style={styles.DownloadStatementButton} onPress={onDownload}>
                 <DownloadIcon />
-                <CustomText style={styles.DownloadText}>{'Download Financial Statement - FY’23-24'}</CustomText>
+                <CustomText style={styles.DownloadText}>{'Download Financial Statement - FY’24-25'}</CustomText>
               </CustomTouchableOpacity>
             </CustomView>
           </CustomView>
         )}
-        {!isDeducted ? <>
-          {ThingsToNote()}
-          {TaxLedgerResetDefinition()}
-        </>
+        {!isDeducted
+          ? <>
+            <ThingsToNote/>
+            <TaxLedgerResetDefinition/>
+          </>
           : <>
-          {TaxLedgerResetDefinition()}
-          {ThingsToNote()}
+            <TaxLedgerResetDefinition/>
+            <ThingsToNote/>
           </>
         }
         <CustomView style={styles.FaqsContainer}>
@@ -366,7 +357,7 @@ export const TaxLedgerReset: FunctionComponent = observer(() => {
           successModalType={isEmailAlreadyVerified ? 'download-statement' : 'download-statement-email'}
           placeHolders={{
             heading: 'Verify your Email ID',
-            subHeading: 'Get timely updates on your registered email ID',
+            subHeading: 'Get timely updates on your registered email ID'
           }}
         />
       )}

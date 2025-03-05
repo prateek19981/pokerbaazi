@@ -24,7 +24,7 @@ export const TdsApplicableComponent = () => {
       <View style={styles.TdsButtonTextContainer}>
         <CustomText style={styles.TdsOtherGreyStaticText}>{translate('cashier.cashierTdsApplicableTitle')}</CustomText>
         <CustomText style={styles.TdsOtherGreySubText}>
-          {'As per Govt. mandate, TDS applicable on net winnings will be deducted as on 31st March 2024.'}
+          {'As per Govt. mandate, TDS applicable on net winnings will be deducted as on 31st March 2025.'}
         </CustomText>
       </View>
 

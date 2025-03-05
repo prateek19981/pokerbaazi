@@ -330,7 +330,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
         <CustomImage source={getImage('image_tds_applicable')} style={styles.TdsCardIconOffset} />
         <CustomView style={styles.TdsButtonTextContainer}>
           <CustomText style={styles.TdsOtherGreyStaticText}>{translate('cashier.cashierTdsApplicableTitle')}</CustomText>
-          <CustomText style={styles.TdsOtherGreySubText}>{'As per Govt. mandate, TDS applicable on net winnings will be deducted as on 31st March 2024.'}</CustomText>
+          <CustomText style={styles.TdsOtherGreySubText}>{'As per Govt. mandate, TDS applicable on net winnings will be deducted as on 31st March 2025.'}</CustomText>
         </CustomView>
 
         <Icon name={'ios-arrow-forward'} color={colors.palette.grey646} size={16} />

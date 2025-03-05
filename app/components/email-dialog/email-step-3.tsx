@@ -27,7 +27,7 @@ export const EmailStep3: React.FC<EmailStep3Props> = (props: EmailStep3Props) =>
           {successModalType === 'download-statement-email' && (
             <CustomText style={[styles.EmailVerified, styles.textAlignCenter]}>{'Email ID verified!'}</CustomText>
           )}
-          <CustomText style={[styles.FinancialStatementText, styles.textAlignCenter]}>{'Financial Statement - FY’23-24'}</CustomText>
+          <CustomText style={[styles.FinancialStatementText, styles.textAlignCenter]}>{'Financial Statement - FY’24-25'}</CustomText>
           <CustomText style={[styles.SuccessfullySentText, styles.textAlignCenter]}>
             {'Successfully sent on registered email ID'}
           </CustomText>

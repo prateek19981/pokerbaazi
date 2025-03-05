@@ -5,7 +5,7 @@ import { makeStyles } from '../../tax-ledger-reset.styles'
 import { addCommasToNumber } from '@utils'
 import { NativeSyntheticEvent, TextLayoutEventData } from 'react-native'
 
-export const AutoTdsDeductionBreakup = React.memo(({ data } : { data: { amountToBeDeducted, balanceToBeCarryforwardNt, lastFyBalanceSummary } }) => {
+export const AutoTdsDeductionBreakup = React.memo(({ data }: { data: { amountToBeDeducted; balanceToBeCarryforwardNt; lastFyBalanceSummary } }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -17,28 +17,28 @@ export const AutoTdsDeductionBreakup = React.memo(({ data } : { data: { amountTo
     {
       title: 'Total Withdrawals (till date)',
       value: '₹' + addCommasToNumber(lastFyBalanceSummary.totalWithdrawals),
-      type: 'A',
+      type: 'A'
     },
     {
       title: 'Total Deposits (till date)',
       value: '₹' + addCommasToNumber(lastFyBalanceSummary.totalDeposits),
-      type: 'B',
+      type: 'B'
     },
     {
-      title: `Opening Balance FY’24`,
+      title: 'Opening Balance FY’24',
       value: '₹' + addCommasToNumber(lastFyBalanceSummary.openingBalance),
-      type: 'C',
+      type: 'C'
     },
     {
       title: 'Current Balance',
       value: '₹' + addCommasToNumber(lastFyBalanceSummary.currentBalance),
-      type: 'D',
+      type: 'D'
     },
     {
-      title: `Net Winnings Withdrawn in FY’24`,
+      title: 'Net Winnings Withdrawn in FY’24',
       value: '₹' + addCommasToNumber(lastFyBalanceSummary.netWinningsWithdrawal),
-      type: 'E',
-    },
+      type: 'E'
+    }
   ]
 
   const onTextLayoutNetWinnings = (event: NativeSyntheticEvent<TextLayoutEventData>) => {
@@ -47,21 +47,19 @@ export const AutoTdsDeductionBreakup = React.memo(({ data } : { data: { amountTo
     }
   }
 
-  const tdsDeductionDetails = () => {
-    return (
-      <CustomView style={styles.TdsDeductionDetailContainer}>
-        <CustomView style={styles.TdsDeductionDetailItem}>
-          <CustomText style={styles.TdsDeductionAmount}>{'₹'}{addCommasToNumber(amountToBeDeducted)}</CustomText>
-          <CustomText style={styles.TdsDeductionText}>{'TDS deduction on 31st March'}</CustomText>
-        </CustomView>
-        <CustomView style={styles.Separator} />
-        <CustomView style={styles.TdsDeductionDetailItem}>
-          <CustomText style={styles.TdsCarriedForwardAmount}>{'₹'}{addCommasToNumber(balanceToBeCarryforwardNt)}</CustomText>
-          <CustomText style={styles.TdsDeductionText}>{`Non- taxable balance carried in FY'25`}</CustomText>
-        </CustomView>
+  const tdsDeductionDetails = () => (
+    <CustomView style={styles.TdsDeductionDetailContainer}>
+      <CustomView style={styles.TdsDeductionDetailItem}>
+        <CustomText style={styles.TdsDeductionAmount}>{'₹'}{addCommasToNumber(amountToBeDeducted)}</CustomText>
+        <CustomText style={styles.TdsDeductionText}>{'TDS deduction on 31st March'}</CustomText>
       </CustomView>
-    )
-  }
+      <CustomView style={styles.Separator} />
+      <CustomView style={styles.TdsDeductionDetailItem}>
+        <CustomText style={styles.TdsCarriedForwardAmount}>{'₹'}{addCommasToNumber(balanceToBeCarryforwardNt)}</CustomText>
+        <CustomText style={styles.TdsDeductionText}>{'Non- taxable balance carried in FY\'26'}</CustomText>
+      </CustomView>
+    </CustomView>
+  )
 
   return (
     <CustomView style={styles.TdsBreakupContainer}>
