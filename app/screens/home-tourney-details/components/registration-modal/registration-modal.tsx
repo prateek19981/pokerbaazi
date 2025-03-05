@@ -151,6 +151,7 @@ const TourneyRegistration = (props: TourneyRegistrationProps): JSX.Element => {
       trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore)
     }
     onHide()
+    await store.AuthStore.getUserBalance()
     setRegisterReqPending(false)
   }
 
