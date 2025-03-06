@@ -176,10 +176,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         await Storage.save('IOS_NOTIFICATION', props.UIApplicationLaunchOptionsRemoteNotificationKey.data, false)
       }
     })()
-
-    return (): void => {
-      CleverTap.removeNotificationClickedListener()
-    }
   }, [])
 
   const NetworkLogs = useMemo(() => {

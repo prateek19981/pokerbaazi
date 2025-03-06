@@ -3,6 +3,7 @@ import { StackActions } from '@react-navigation/native'
 
 import { parseBool } from '@baazi-games/js-common-utils'
 import { Storage } from '@baazi-games/rn-utils-storage'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 import { BottomSheetDialogProps } from '@components'
 import { ChatBot, RNBranch } from '@services'
@@ -113,6 +114,7 @@ const handleLobbyListingNavigation = (route: string, params?: ExtraParamsType, r
 }
 
 export const deeplinkNavigate = async (item: DeeplinkNavigationDataType, source = '', customData = {}, launchMessage = ''): Promise<void> => {
+  Logger.log(`DeeplinkNavigate::deeplinkNavigate - data: ${JSON.stringify(item)}`)
   const isLoggedIn = StoreRef.store?.AuthStore.isLoggedIn
 
   if (Object.keys(item.redirectionParams?.extraParams?.triggerEvent || {}).length > 0) {

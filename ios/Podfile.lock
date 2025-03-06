@@ -642,13 +642,15 @@ PODS:
   - BoringSSL-GRPC/Implementation (0.0.24):
     - BoringSSL-GRPC/Interface (= 0.0.24)
   - BoringSSL-GRPC/Interface (0.0.24)
-  - BranchSDK (3.4.4)
+  - BranchSDK (3.9.0)
   - BVLinearGradient (2.8.3):
     - React-Core
-  - CleverTap-iOS-SDK (6.2.1):
+  - CleverTap-iOS-SDK (7.1.0):
     - SDWebImage (~> 5.11)
-  - clevertap-react-native (2.2.1):
-    - CleverTap-iOS-SDK (= 6.2.1)
+  - clevertap-react-native (3.2.0):
+    - CleverTap-iOS-SDK (= 7.1.0)
+    - glog
+    - RCT-Folly (= 2022.05.16.00)
     - React-Core
   - CocoaLumberjack (3.8.5):
     - CocoaLumberjack/Core (= 3.8.5)
@@ -1001,17 +1003,17 @@ PODS:
     - Base64 (~> 1.1.2)
   - leveldb-library (1.22.6)
   - libevent (2.1.12)
-  - libwebp (1.3.2):
-    - libwebp/demux (= 1.3.2)
-    - libwebp/mux (= 1.3.2)
-    - libwebp/sharpyuv (= 1.3.2)
-    - libwebp/webp (= 1.3.2)
-  - libwebp/demux (1.3.2):
+  - libwebp (1.5.0):
+    - libwebp/demux (= 1.5.0)
+    - libwebp/mux (= 1.5.0)
+    - libwebp/sharpyuv (= 1.5.0)
+    - libwebp/webp (= 1.5.0)
+  - libwebp/demux (1.5.0):
     - libwebp/webp
-  - libwebp/mux (1.3.2):
+  - libwebp/mux (1.5.0):
     - libwebp/demux
-  - libwebp/sharpyuv (1.3.2)
-  - libwebp/webp (1.3.2):
+  - libwebp/sharpyuv (1.5.0)
+  - libwebp/webp (1.5.0):
     - libwebp/sharpyuv
   - lottie-ios (4.5.0)
   - lottie-react-native (7.0.0):
@@ -1057,9 +1059,9 @@ PODS:
     - "MaterialComponents/private/TextControlsPrivate+OutlinedStyle"
     - "MaterialComponents/TextControls+BaseTextFields"
   - MDFInternationalization (3.0.0)
-  - MMKV (2.0.0):
-    - MMKVCore (~> 2.0.0)
-  - MMKVCore (2.0.0)
+  - MMKV (2.1.0):
+    - MMKVCore (~> 2.1.0)
+  - MMKVCore (2.1.1)
   - nanopb (2.30909.1):
     - nanopb/decode (= 2.30909.1)
     - nanopb/encode (= 2.30909.1)
@@ -1067,7 +1069,7 @@ PODS:
   - nanopb/encode (2.30909.1)
   - NWWebSocket (0.5.4)
   - OpenSSL-Universal (3.3.2000)
-  - Plotline (4.0.8)
+  - Plotline (4.2.5)
   - plotline-engage (4.5.5):
     - Plotline
     - React-Core
@@ -1080,7 +1082,7 @@ PODS:
   - PusherSwift (10.1.5):
     - NWWebSocket (~> 0.5.4)
     - TweetNacl (~> 1.0.0)
-  - razorpay-customui-pod (2.0.14)
+  - razorpay-customui-pod (2.0.15)
   - RCT-Folly (2022.05.16.00):
     - boost
     - DoubleConversion
@@ -1958,8 +1960,8 @@ PODS:
     - glog
     - RCT-Folly (= 2022.05.16.00)
     - React-Core
-  - react-native-branch (6.2.2):
-    - BranchSDK (= 3.4.4)
+  - react-native-branch (6.5.0):
+    - BranchSDK (= 3.9.0)
     - React-Core
   - react-native-cameraroll (7.8.1):
     - glog
@@ -2326,7 +2328,7 @@ PODS:
   - SDWebImageWebPCoder (0.8.5):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.10)
-  - ShieldFraud (1.5.46)
+  - ShieldFraud (1.5.48)
   - SocketRocket (0.6.1)
   - sparkfabrik-react-native-idfa-aaid (1.2.0):
     - React
@@ -2812,10 +2814,10 @@ SPEC CHECKSUMS:
   Base64: cecfb41a004124895a7bcee567a89bae5a89d49b
   boost: d3f49c53809116a5d38da093a8aa78bf551aed09
   BoringSSL-GRPC: 3175b25143e648463a56daeaaa499c6cb86dad33
-  BranchSDK: 28bec34fb99c53ab8e86b7bf69cc55a4505fe0b3
+  BranchSDK: caa0aad74d39bcd08573661d13ae0821feecdada
   BVLinearGradient: 880f91a7854faff2df62518f0281afb1c60d49a3
-  CleverTap-iOS-SDK: 78ea6d752d84918f0426f7b3959777d862bcb348
-  clevertap-react-native: 34c3acaf46e7f8cd4f349dd5a1f851580d410be3
+  CleverTap-iOS-SDK: 571ced90fc6378635db504f9767c62858e2c5286
+  clevertap-react-native: 6c0793b5b0705734992c9aa3dd45cab62103188b
   CocoaLumberjack: 6a459bc897d6d80bd1b8c78482ec7ad05dffc3f0
   CodePush: ea174f879b85dff65380bee54243bbe523ea16b2
   CTNotificationService: 3eceea27cf0e28a2e14267bb706013363eb620c6
@@ -2876,23 +2878,23 @@ SPEC CHECKSUMS:
   JWT: ef71dfb03e1f842081e64dc42eef0e164f35d251
   leveldb-library: cc8b8f8e013647a295ad3f8cd2ddf49a6f19be19
   libevent: 4049cae6c81cdb3654a443be001fb9bdceff7913
-  libwebp: 1786c9f4ff8a279e4dac1e8f385004d5fc253009
+  libwebp: 02b23773aedb6ff1fd38cec7a77b81414c6842a8
   lottie-ios: a881093fab623c467d3bce374367755c272bdd59
   lottie-react-native: 0b16315d0369b5f78ded562fc3c7efd4298cd9e5
   MaterialComponents: 1a9b2d9d45b1601ae544de85089adc4c464306d4
   MDFInternationalization: d697c55307816222a55685c4ccb1044ffb030c12
-  MMKV: f7d1d5945c8765f97f39c3d121f353d46735d801
-  MMKVCore: c04b296010fcb1d1638f2c69405096aac12f6390
+  MMKV: ce484c1ac40bf76d5f09a0195d2ec5b3d3840d55
+  MMKVCore: 1eb661c6c498ab88e3df9ce5d8ff94d05fcc0567
   nanopb: d4d75c12cd1316f4a64e3c6963f879ecd4b5e0d5
   NWWebSocket: 040d22f23438cc09aaeabf537beff67699c3c76d
   OpenSSL-Universal: b60a3702c9fea8b3145549d421fdb018e53ab7b4
-  Plotline: f6d915eaa8c8cbe642a7d13ccdf34b9ffcb07b6d
+  Plotline: b219352b0b3719fbb1019dab12a50a4f8f8e0f7e
   plotline-engage: bd44f30f4d620b01444bca0c7a9b1216056193a0
   PromisesObjC: f5707f49cb48b9636751c5b2e7d227e43fba9f47
   PromisesSwift: 9d77319bbe72ebf6d872900551f7eeba9bce2851
   pusher-websocket-react-native: 3d0074a657c6be49ea748eb7c95fb39481a1c434
   PusherSwift: cad631bad86cfff4b8458dce1310a7774e469b1f
-  razorpay-customui-pod: 3cfc1edd2547c85ffe0ffae8a77e9f1a971bf997
+  razorpay-customui-pod: 8083f9f99cdaa43f9e8f56938774dd4c690a6e48
   RCT-Folly: 7169b2b1c44399c76a47b5deaaba715eeeb476c0
   RCTRequired: d362a61864a64315aee00faea8dee6cf5b3f4aad
   RCTTypeSafety: 09baf60faeab02492dc8bf04ce5af1dda645b86d
@@ -2916,7 +2918,7 @@ SPEC CHECKSUMS:
   React-Mapbuffer: 6c229dc8f1640457d1f665f0b7d79ab8f604dc8b
   react-native-biometrics: 352e5a794bfffc46a0c86725ea7dc62deb085bdc
   react-native-blur: b2b140d3d65077a1d5d26be62d9415f895592344
-  react-native-branch: 1a3a65b8902fcb988c110a60b0dcb56595db7077
+  react-native-branch: 5d9f8cd26a4d7f5667d1866c4918d507883d88df
   react-native-cameraroll: 433f793bc2eb3bcb65c9e166f4225eae7876d056
   react-native-contacts: cb4f3b823550adbce0802901b9e63bf1526ec0af
   react-native-context-menu-view: 30915369a9b5887904c571b616653acf3f1c8edb
@@ -2996,7 +2998,7 @@ SPEC CHECKSUMS:
   Salvator: 1de69620ac17123ba3491e27a9a8b35bc5b97eaa
   SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
-  ShieldFraud: b6dc2c47ce72c00e3858d2ea8fe3128c1d732ad9
+  ShieldFraud: 1704b8fbc7cf944194fcd2a453d3020a9aedbcb7
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
   sparkfabrik-react-native-idfa-aaid: 1b72a6264a2175473e309ffa6434db87c58af264
   SSZipArchive: c69881e8ac5521f0e622291387add5f60f30f3c4

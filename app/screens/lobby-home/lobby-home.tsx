@@ -163,7 +163,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       if (isBiometricVerified) {
         playHomeMusic()
         trackScreenView('Home')
-        subscriptions.current.push(await initBranch())
+        subscriptions.current.push(initBranch())
 
         // To resume clevertap in-app notifications once the app has initialised
         CleverTap.resumeInAppNotification()

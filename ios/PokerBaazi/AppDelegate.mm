@@ -48,14 +48,15 @@
   center.delegate = self;
 
   [[Branch getInstance] setRequestMetadataKey:@"$clevertap_attribution_id" value:[[CleverTap sharedInstance] profileGetCleverTapAttributionIdentifier]];
-  [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
   [[CleverTap sharedInstance] suspendInAppNotifications];
   [CleverTap autoIntegrate];
   #ifdef DEBUG
      [CleverTap setDebugLevel:CleverTapLogDebug];
+     [RNBranch enableLogging];
   #else
      [CleverTap setDebugLevel:CleverTapLogOff];
   #endif
+  [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
 
   [super application:application didFinishLaunchingWithOptions:launchOptions];
 
@@ -92,11 +93,6 @@
 #endif
 }
 
-- (BOOL) application:(UIApplication *)application openURL:(NSURL *)url sourceApplication:(NSString *)sourceApplication annotation:(id)annotation {
-  [[CleverTap sharedInstance] handleOpenURL:url sourceApplication:sourceApplication];
-  return YES;
-}
-
 - (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {
   if ([url.scheme rangeOfString:@"plotline"].location != NSNotFound) {
     [Plotline initAlong:url];
@@ -104,22 +100,12 @@
   }
 
   [RNBranch application:app openURL:url options:options];
-  [[CleverTap sharedInstance] handleOpenURL:url sourceApplication:nil];
   [RCTLinkingManager application:app openURL:url options:options];
   return YES;
 }
 
-- (void)openURL:(NSURL*)url options:(NSDictionary<NSString *, id> *)options completionHandler:(void (^ __nullable)(BOOL success))completion {
-  [[CleverTap sharedInstance] handleOpenURL:url sourceApplication:nil];
-  if (completion) {
-    completion(YES);
-  }
-}
-
 /** For iOS 10 and above - Background **/
-- (void)userNotificationCenter:(UNUserNotificationCenter *)center
-didReceiveNotificationResponse:(UNNotificationResponse *)response
-         withCompletionHandler:(void (^)())completionHandler {
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void (^)())completionHandler {
 
     /** For iOS 10 and above.
      Use this method to perform the tasks associated with your app’s custom actions. When the user responds to a notification, the system calls this method with the results. You use this method to perform the task associated with that action, if at all. At the end of your implementation, you must call the completionHandler block to let the system know that you are done processing the notification.
@@ -132,17 +118,23 @@ didReceiveNotificationResponse:(UNNotificationResponse *)response
 
     **/
 
-    // Skip this line if you have opted for auto-integrate. If you wish CleverTap to record the notification open and fire any deep links contained in the payload.
-    [[CleverTap sharedInstance] handleNotificationWithData:response.notification.request.content.userInfo];
+    NSString *urlStr = [response.notification.request.content.userInfo objectForKey:@"wzrk_dl"];
+    if (urlStr.length) {
+      NSURL *url = [NSURL URLWithString:urlStr];
+      if (url)  {
+        [[Branch getInstance] handleDeepLink:url sceneIdentifier:nil];
+      }
+    } else {
+      //  Skip this line if you have opted for auto-integrate. If you wish CleverTap to record the notification open and fire any deep links contained in the payload.
+      [[CleverTap sharedInstance] handleNotificationWithData:response.notification.request.content.userInfo];
+    }
 
     completionHandler();
 }
 
 - (BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray<id<UIUserActivityRestoring>> * _Nullable))restorationHandler {
   [RNBranch continueUserActivity:userActivity];
-  [RCTLinkingManager application:application
-                  continueUserActivity:userActivity
-                    restorationHandler:restorationHandler];
+  [RCTLinkingManager application:application continueUserActivity:userActivity restorationHandler:restorationHandler];
   return YES;
 }
 

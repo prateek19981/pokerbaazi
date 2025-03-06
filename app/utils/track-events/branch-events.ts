@@ -206,7 +206,8 @@ export const generateBranchObjectLink = async (
   return { branchUniversalObject, url }
 }
 
-export const initBranch = () => RNBranch.default.subscribe(({ error, params, /* uri */ }) => {
+export const initBranch = () => RNBranch.default.subscribe(({ error, params }) => {
+  Logger.log(`Branch::subscribe - error: ${JSON.stringify(error)}, params:${JSON.stringify(params)}`)
   if (error) {
     Logger.error('Branch --> Error: ' + error, error)
     return

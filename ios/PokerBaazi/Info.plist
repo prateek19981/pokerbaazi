@@ -237,6 +237,13 @@
 	<string>$(BRANCH_DOMAIN)</string>
 	<key>branch_key</key>
 	<string>$(BRANCH_KEY)</string>
+	<key>branch_universal_link_domains</key>
+	<array>
+		<string>pokerbaazi.app.link</string>
+		<string>pokerbaazi-alternate.app.link</string>
+		<string>pokerbaazi.test-app.link</string>
+		<string>pokerbaazi-alternate.test-app.link</string>
+	</array>
 	<key>shield_secret_key</key>
 	<string>$(SHIELD_SECRET_KEY)</string>
 	<key>shield_site_id</key>

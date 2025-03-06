@@ -45,7 +45,7 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = observer
   useEffect(() => {
 
     (async (): Promise<void> => {
-      branchUnsubscribe.current = await initBranch()
+      branchUnsubscribe.current = initBranch()
     })()
 
     return (): void => {

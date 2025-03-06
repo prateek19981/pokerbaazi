@@ -75,6 +75,8 @@ type ExtraParamsType = {
   minBuyIn?: string
   sortBy?: string
   video?: ObjectType
+  TARGET_ID?: number
+  MILESTONE_ID?: number
 }
 
 type RedirectionParamsType = {
@@ -124,6 +126,7 @@ type DeeplinkNavigationDataType = {
   userIdList?: string
   minVersion?: string
   maxVersion?: string
+  wzrk_dl?: string
 }
 
 type NavigationType = {
@@ -138,6 +141,13 @@ type NavigationType = {
   goBack?: () => void
   navigate: (screenName: string, params?: ObjectType) => void
   push?: (screenName: string, params?: ObjectType) => void
+}
+
+type RemoteMessageDataType = {
+  notification?
+  data
+  messageId?: string
+  sentTime?: number
 }
 
 // --------------------------------------------------------------------------------
