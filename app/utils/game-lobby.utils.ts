@@ -45,6 +45,15 @@ export const GameLobbyUtils = {
     ])
   },
 
+  showMaxTableLimitExceedAlert: () => {
+    Alert.alert(translate('commonMessages.maximumTableOpened'), translate('commonMessages.3TablesAllowed'), [
+      {
+        text: translate('commonMessages.gotoMyTables'),
+        onPress: () => { GameLobbyUtils.navigateToTableNavigator() }
+      }
+    ])
+  },
+
   handleJoinGame: (item: CashGameGroupType): void => {
     if (!StoreRef.store?.PokerTables.canJoinTables) {
       return GameLobbyUtils.showAlert()

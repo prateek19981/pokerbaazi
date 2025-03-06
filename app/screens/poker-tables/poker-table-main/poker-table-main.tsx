@@ -8,6 +8,7 @@ import { CustomTouchableOpacity, Icon, ScreenBlockerNew, ScreenBlockerRef, Statu
 import {
   AppHaptics,
   Device,
+  GameLobbyUtils,
   Logger,
   parseString,
   TRACK_EVENTS,
@@ -186,7 +187,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       const openTableIds = props?.route?.params?.openTableIds?.filter((id) => id) || []
       ErrorHandler.addBreadcrumb(`PokerTableMain::OPENING_TABLES, roomIds:  ${openTableIds.map((id) => id.roomId).join(', ')}`)
-
+      if (!store.PokerTables?.openTables?.length && openTableIds.length > 3) {
+        GameLobbyUtils.showMaxTableLimitExceedAlert()
+      }
       if (openTableIds.length) {
         const tables = openTableIds.map((tableId) => store.PokerTables.openTable(tableId)).filter((table) => !!table)
         store.PokerTables.setActiveTable(tables[tables.length - 1])
