@@ -62,7 +62,7 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
     onSendPress,
     initialInputText = '',
     initialInputFocused = false,
-    onClickChatPhrases,
+    onClickChatPhrases
   } = props
 
   const store = useStores()
@@ -159,7 +159,9 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
       })
     } else {
       try {
-        if (await AndroidUtils.checkMultiplePermissions([AndroidUtils.RECORD_AUDIO, AndroidUtils.WRITE_EXTERNAL_STORAGE])) {
+        const audioRecordPermission = await AndroidUtils.checkPermission(AndroidUtils.RECORD_AUDIO)
+        const writeExternalStorage = await AndroidUtils.checkPermission(AndroidUtils.WRITE_EXTERNAL_STORAGE)
+        if (audioRecordPermission && writeExternalStorage) {
           await onLongPressAudioRecord()
         } else {
           store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'commonMessages.permissionDenied' }, { priority: ToasterPriority.HIGH })
@@ -172,11 +174,8 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
   }
 
   const onSendAudio = useCallback(async () => {
-    await AudioRecorderPlayer.stopRecorder()
+    const path = await AudioRecorderPlayer.stopRecorder()
     recordingAnimationRef.current && recordingAnimationRef.current.stop()
-    const audioFileType = Device.isIOS ? 'm4a' : 'mp4'
-    const fileSuffix = Device.isIOS ? '//' : '///'
-    const path = `file:${fileSuffix}${RNFS.CachesDirectoryPath}/sound.${audioFileType}`
     const base64String = await RNFS.readFile(path, 'base64')
     const data = {
       voiceMessage: base64String,
@@ -185,8 +184,8 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
       ...(replyInfo && {
         replyToMessageType: replyInfo.replyMessageType,
         replyToUsername: replyInfo.replyUsername,
-        replyToMessage: replyInfo.replyMessage,
-      }),
+        replyToMessage: replyInfo.replyMessage
+      })
     }
     onSendPress(data)
     setReplyInfo(null)
@@ -224,7 +223,7 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
         replyToMessageType: replyInfo.replyMessageType,
         replyToUsername: replyInfo.replyUsername,
         replyToMessage: replyInfo.replyMessage
-      }),
+      })
     }
     const table = store.PokerTables.activeTable
     const gameState = table?.c?.gameState || {}

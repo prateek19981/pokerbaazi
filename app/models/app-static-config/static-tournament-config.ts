@@ -5,6 +5,7 @@ export const tournamentConfig = {
   timeHelperTemplateReplaceKey: '__TIME_DURATION__',
   tourneyGraphQLEnabled: false,
   ngeTourneyEnabled: false,
+  chatAudioEnabled: false,
   freerollGraphQLEnabled: false,
   ngeFreerollEnabled: false,
   specialTourneyData: {

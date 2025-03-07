@@ -68,7 +68,10 @@ interface IMutedContainer {
   showChatPhrases: boolean
 }
 const MutedContainer: FC<IMutedContainer> = (props) => (
-  <CustomTouchableOpacity style={[styles.MutedContainer, props.showChatPhrases && styles.MutedContainerChatPhrases]} onPress={props.onPress}>
+  <CustomTouchableOpacity
+    style={[styles.MutedContainer, props.showChatPhrases && styles.MutedContainerChatPhrases]}
+    onPress={props.onPress}
+  >
     <View style={styles.MutedIconContainer}>
       <CustomFastText style={styles.MutedIconTextStyle}>!</CustomFastText>
     </View>
@@ -84,13 +87,16 @@ export const PokerModalChat = memo(
     const [data, setData] = useState(InitialChatData)
 
     const store = useStores()
-    const showChatPhrases = !store.PokerTables.activeTable?.isOFC
 
     const chatModalRef = useRef<SwipeModalRef>(null)
     const replyOuterContainerRef = useRef<ReplyOuterContainerRef>(null)
     const chatActionComponentRef = useRef<ChatActionComponentRef>(null)
     const userListModalRef = useRef<IUserListModalRef>(null)
     const chatHeaderRef = useRef<IChatHeaderRef>(null)
+    const { chatAudioEnabled } = store.AppStaticConfigStore?.tournamentConfig ?? {}
+    const { isOFC, newGameEngine } = store.PokerTables?.activeTable ?? {}
+
+    const showChatPhrases = !isOFC
 
     const [isMuteAll, setIsMuteAll] = useState<boolean>(store.PokerTables?.isChatMuteAll)
 
@@ -180,47 +186,50 @@ export const PokerModalChat = memo(
       }
     }).current
 
-    const renderItem = useCallback(({ item }) => {
-      const {
-        avatarId,
-        activeAvatar,
-        avatarExternalImage,
-        username: name,
-        message,
-        replyMessage,
-        replyUsername,
-        path,
-        replyMessageType,
-        voiceDuration,
-        timestamp
-      } = item
+    const renderItem = useCallback(
+      ({ item }) => {
+        const {
+          avatarId,
+          activeAvatar,
+          avatarExternalImage,
+          username: name,
+          message,
+          replyMessage,
+          replyUsername,
+          path,
+          replyMessageType,
+          voiceDuration,
+          timestamp
+        } = item
 
-      const messageType = item.messageType ? item.messageType : path ? MESSAGE_TYPE.AUDIO : MESSAGE_TYPE.TEXT
+        const messageType = item.messageType ? item.messageType : path ? MESSAGE_TYPE.AUDIO : MESSAGE_TYPE.TEXT
 
-      const isSelf = name === store.AuthStore?.userNickname || name === 'You'
-      return (
-        <ChatItem
-          key={item.username + item.timestamp}
-          avatarId={avatarId}
-          activeAvatar={activeAvatar}
-          avatarExternalImage={avatarExternalImage}
-          username={name}
-          message={message}
-          messageType={messageType}
-          isSelf={isSelf}
-          replyMessage={replyMessage}
-          replyUsername={replyUsername}
-          onReplyToMessage={onReplyToMessage}
-          onLongPressOptionSelection={onLongPressOptionSelection}
-          path={path}
-          replyMessageType={replyMessageType}
-          voiceDuration={voiceDuration}
-          timestamp={timestamp}
-          isSwipeable={!data?.isChatBlocked}
-          vibrate={vibrate}
-        />
-      )
-    }, [data?.isChatBlocked])
+        const isSelf = name === store.AuthStore?.userNickname || name === 'You'
+        return (
+          <ChatItem
+            key={item.username + item.timestamp}
+            avatarId={avatarId}
+            activeAvatar={activeAvatar}
+            avatarExternalImage={avatarExternalImage}
+            username={name}
+            message={message}
+            messageType={messageType}
+            isSelf={isSelf}
+            replyMessage={replyMessage}
+            replyUsername={replyUsername}
+            onReplyToMessage={onReplyToMessage}
+            onLongPressOptionSelection={onLongPressOptionSelection}
+            path={path}
+            replyMessageType={replyMessageType}
+            voiceDuration={voiceDuration}
+            timestamp={timestamp}
+            isSwipeable={!data?.isChatBlocked}
+            vibrate={vibrate}
+          />
+        )
+      },
+      [data?.isChatBlocked]
+    )
 
     const ListEmptyComponent = useRef(() => (
       <GenericErrorLottie
@@ -279,7 +288,7 @@ export const PokerModalChat = memo(
               <ChatActionComponent
                 ref={chatActionComponentRef}
                 showChatPhrases={showChatPhrases}
-                showAudioChat={!store.PokerTables.activeTable?.isOFC && !store.PokerTables.activeTable?.newGameEngine}
+                showAudioChat={chatAudioEnabled && !isOFC && !newGameEngine}
                 onClickChatPhrases={onClickChatPhrases}
                 userListLength={data?.users?.length}
                 toggleUserSheet={toggleUserSheet}
