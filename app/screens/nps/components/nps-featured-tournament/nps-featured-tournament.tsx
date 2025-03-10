@@ -11,6 +11,7 @@ import { GAME_LIST_TYPE, LOBBY_TYPE, TOURNEY_LISTING_STATUS } from '@constants'
 import {LobbyType, useFeaturedTourneyListGraphQL} from './../../../home-tourney/use-tourney-list'
 import { useStores } from '@models'
 import { translate } from '@translate'
+import { colors } from '@theme'
 
 interface NpsFeaturedTournamentProps {
   sectionTitle?: string
@@ -79,11 +80,10 @@ export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamen
       const tomorrowEndTime = tomorrowEnd.getTime()
       let filteredTournaments = featuredList.filter(
         (tourney) =>
-          tourney.startTime > currentTime &&
-          tourney.startTime <= tomorrowEndTime &&
-          (tourney.status === TOURNEY_LISTING_STATUS.LATE_REG ||
-            tourney.status === TOURNEY_LISTING_STATUS.REGISTERING ||
-            tourney.status === TOURNEY_LISTING_STATUS.REGISTERED)
+          tourney.status === TOURNEY_LISTING_STATUS.LATE_REG ||
+          ((tourney.startTime > currentTime && tourney.startTime <= tomorrowEndTime) &&
+            (tourney.status === TOURNEY_LISTING_STATUS.REGISTERING ||
+              tourney.status === TOURNEY_LISTING_STATUS.REGISTERED))
       )
       const registeredTournaments = response.REGISTERED || []
       filteredTournaments = filteredTournaments.map((tourney) => {
@@ -133,7 +133,7 @@ export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamen
       date = 'Starts in'
       time = appendTextForSingular(timeDiffInMinutes || 1, 'min', 's')
     }
-    const formattedStatus = item?.status?.charAt(0).toUpperCase() + item?.status?.slice(1).toLowerCase()
+    const formattedStatus = (item?.status == TOURNEY_LISTING_STATUS.LATE_REG) ? 'Late Reg' : (item?.status?.charAt(0).toUpperCase() + item?.status?.slice(1).toLowerCase())
 
     return (
       <CustomTouchable
@@ -187,7 +187,7 @@ export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamen
                 </CustomText>
               </CustomText>
               <CustomView
-                style={styles.TournamentStatusView}
+                style={[styles.TournamentStatusView, {backgroundColor: item?.status === TOURNEY_LISTING_STATUS.LATE_REG ? colors.palette.green0F : colors.palette.blue04}]}
               >
                 <CustomText style={styles.TournamentStatusText}>
                   {formattedStatus}

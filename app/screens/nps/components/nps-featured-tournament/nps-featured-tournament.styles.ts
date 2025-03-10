@@ -188,8 +188,8 @@ export const styles = StyleSheet.create({
   TournamentStatusView: {
     paddingHorizontal: 12,
     backgroundColor: colors.palette.blue04,
-    borderTopRightRadius: 5,
-    borderBottomRightRadius: 5,
+    borderTopRightRadius: 2.5,
+    borderBottomRightRadius: 2.5,
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
