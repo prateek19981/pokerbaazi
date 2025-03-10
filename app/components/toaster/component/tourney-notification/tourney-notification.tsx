@@ -61,12 +61,9 @@ export const TourneyNotification = observer(() => {
   const toastDuration = tourneyNotification?.npcNotificationParams?.toastDuration ?? duration
 
   const onModalHide = useCallback(() => {
-    if (tourneyNotification.messageId) {
-      clearTimeout(timeoutRef.current)
-      if (duration > 0) {
-        store.ToasterStore.hideTourneyNotification()
-      }
-    }
+    timeoutRef.current && clearTimeout(timeoutRef.current)
+    timeoutRef.current = null
+    store.ToasterStore.hideTourneyNotification()
   }, [tourneyNotification])
 
   const hideModal = useCallback(() => modalRef.current?.hide(), [])
@@ -74,6 +71,9 @@ export const TourneyNotification = observer(() => {
   useEffect(() => {
     if (tourneyNotification.messageId) {
       timeoutRef.current = setTimeout(hideModal, toastDuration)
+    }
+    return (): void => {
+      timeoutRef.current && clearTimeout(timeoutRef.current)
     }
   }, [tourneyNotification])
 

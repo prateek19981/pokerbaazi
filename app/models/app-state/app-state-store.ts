@@ -300,7 +300,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
               title: `${npcUser.username} from ${npcUser.user_state}`,
               description: toastDescription,
               notification_trigger_time: '20',
-              messageId: Number(topRankerUserId),
+              messageId: 1, // Fixed ID to manage multiple notifications within a defined threshold
               isNPCNotification: true,
               npcNotificationParams: {
                 table,
