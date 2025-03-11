@@ -130,6 +130,13 @@ interface TableInfoModalConfig {
   aof: InfoModalConfig
 }
 
+interface TableInfo {
+  id: string
+  lobbyId: number
+  gameId: number
+  numberOfSeats: number
+}
+
 export const PokerGameUtils = {
   handleAddCash: (initiationPoint = ''): void => {
     const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null, initiationPoint } }
@@ -504,7 +511,7 @@ export const PokerGameUtils = {
     return gameName
   },
 
-  showOFCNotification: (store: RootStore, tableId: number, ofcNotificationType: OFCNotificationType, show: boolean): void => {
+  showOFCNotification: (store: RootStore, tableId: string, ofcNotificationType: OFCNotificationType, show: boolean, tableInfo?: TableInfo): void => {
     let snackbarData: SnackbarData | undefined
     let readyOptions: SnackbarOptions | undefined
     const messageId = `${ofcNotificationType}-${tableId}`
@@ -539,7 +546,7 @@ export const PokerGameUtils = {
     }
 
     const navigateToTable = (): void => {
-      RootNavigation.navigate('PokerTableMain', { openTableIds: [{ id: tableId }], disableAnimation: true })
+      RootNavigation.navigate('PokerTableMain', { openTableIds: [tableInfo], disableAnimation: true })
     }
 
     const snackbarActionData = { text: 'Join Now', onPress: navigateToTable }

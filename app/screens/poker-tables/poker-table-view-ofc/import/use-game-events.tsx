@@ -25,6 +25,7 @@ import { SeatType } from '../blocks/game-players/components'
 import { translate } from '@translate'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { PokerModalUserInfoUtils } from '../../poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
+import { InitialMessageData, ModalInfoOFCInterface } from '../modals'
 
 export const useGameEvents = (
   table: PokerTableViewOFC,
@@ -37,16 +38,16 @@ export const useGameEvents = (
   const store = useStores()
   const gameState = table?.connector?.gameState
 
-  const setPlayerSeatEmpty = (showEmpty: boolean) => {
+  const setPlayerSeatEmpty = (showEmpty: boolean): void => {
     blocks.players?.current?.getAll()?.forEach(player => {
-      player.getSeat()?.setType(showEmpty ? SeatType.Empty : SeatType.None)
+      player.getSeat()?.setType?.(showEmpty ? SeatType.Empty : SeatType.None)
     })
   }
 
-  const sortFantasyCards = (cards) => {
+  const sortFantasyCards = (cards): void => {
     if (Array.isArray(cards)) {
       // sort by suits by default
-      cards.sort((a: any, b: any) => {
+      cards.sort((a: string, b: string) => {
         if (a?.charAt(1) === b?.charAt(1)) return 0
         else return a?.charAt(1) < b?.charAt(1) ? -1 : 1
       })
@@ -73,12 +74,12 @@ export const useGameEvents = (
     }
   }, [table])
 
-  const handleLeaveSeat = (seatId: number, isSelfUserQuit: boolean) => {
+  const handleLeaveSeat = (seatId: number, isSelfUserQuit: boolean): void => {
     try {
       if (isSelfUserQuit) {
         modals.commonMessage.current?.hide()
         modals.buyIn.current?.hide()
-        blocks.button.current.hideAllButtons()
+        blocks?.button.current?.hideAllButtons()
       }
       blocks.players.current?.getByIndex(seatId)?.getStatus()?.clean()
       sharedComponents.tableTabs.current?.hideTabTimer(table.tableIndex)
@@ -88,15 +89,15 @@ export const useGameEvents = (
 
       // if current user not seated on table or current user leaves seat then show plus button else empty icon
       if (!userSeated || (userSeated && seatId === userSeatId)) {
-        player?.getSeat()?.setType(SeatType.None)
+        player?.getSeat()?.setType?.(SeatType.None)
 
         blocks.players?.current?.getAll().forEach((player) => {
-          if (player.getSeat()?.getType() === SeatType.Empty) {
-            player.getSeat()?.setType(SeatType.None)
+          if (player?.getSeat()?.getType?.() === SeatType.Empty) {
+            player?.getSeat()?.setType?.(SeatType.None)
           }
         })
       } else {
-        player.getSeat()?.setType(SeatType.Empty)
+        player?.getSeat()?.setType?.(SeatType.Empty)
       }
 
       if (player) {
@@ -173,40 +174,40 @@ export const useGameEvents = (
         points.shiftSeats(seatId)
 
         // refresh blocks positions
-        blocks.cards.current.reposition()
-        blocks.players.current.reposition()
-        blocks.winners.current.reposition()
-        blocks.timings.current.reposition()
-        blocks.dealer?.current?.setPosition(points.dealers[seatId][0])
-        blocks.rankMessages.current.reposition()
-        blocks.chatBubble.current.reposition()
-        blocks.emoji.current.reposition()
-        blocks.fantasyBadges.current.reposition()
+        blocks?.cards.current?.reposition()
+        blocks?.players.current?.reposition()
+        blocks?.winners.current?.reposition()
+        blocks?.timings.current?.reposition()
+        blocks?.dealer?.current?.setPosition(points.dealers[seatId][0])
+        blocks?.rankMessages.current?.reposition()
+        blocks?.chatBubble.current?.reposition()
+        blocks?.emoji.current?.reposition()
+        blocks?.fantasyBadges.current?.reposition()
 
         table.setShiftSeats(SEAT_SHIFT_PROGRESS.COMPLETED)
       }
 
-      const resetTable = (hardReset = false) => {
+      const resetTable = (hardReset = false): void => {
         // Reset Blocks
-        blocks.cards.current.clean()
-        blocks.rankMessages.current.getAll().forEach((status) => status.hide())
-        blocks.midHandRoyalties.current?.hide()
-        blocks.footer.current.setVisibility(false, !hardReset)
-        blocks.cardsSwitch.current?.setVisibility(false)
-        blocks.timeExtra?.current?.hide(false)
-        blocks.cardTracker.current?.reset()
-        blocks.cardTrackerClient.current?.reset()
-        blocks.cardSelectButtons.current.reset()
+        blocks?.cards.current?.clean()
+        blocks?.rankMessages.current?.getAll().forEach((status) => status.hide())
+        blocks?.midHandRoyalties.current?.hide()
+        blocks?.footer.current?.setVisibility(false, !hardReset)
+        blocks?.cardsSwitch.current?.setVisibility(false)
+        blocks?.timeExtra?.current?.hide(false)
+        blocks?.cardTracker.current?.reset()
+        blocks?.cardTrackerClient.current?.reset()
+        blocks?.cardSelectButtons.current?.reset()
         table?.setIsFantasyHand(false)
-        blocks.fantasyBadges.current.getAll()?.forEach(fantasyBadge => fantasyBadge?.hide())
-        blocks.cardTracker.current?.cardTrackerVisibility(false)
-        blocks.timings.current?.getAll()?.forEach(timing => timing.hide())
+        blocks?.fantasyBadges.current?.getAll()?.forEach(fantasyBadge => fantasyBadge?.hide())
+        blocks?.cardTracker.current?.cardTrackerVisibility(false)
+        blocks?.timings.current?.getAll()?.forEach(timing => timing.hide())
         blocks.button.current?.hideAllButtons()
         blocks.winners.current?.getAll()?.forEach(winner => winner.reset())
 
         if (hardReset) {
           blocks.players.current?.getAll()?.forEach(player => player.setVisibility(false))
-          blocks.players.current?.getAll()?.forEach(player => player.getSeat()?.setType(SeatType.None))
+          blocks.players.current?.getAll()?.forEach(player => player?.getSeat()?.setType?.(SeatType.None))
           blocks.dealer.current?.setVisibility(false, false)
           blocks.popupMessage.current?.hide()
           blocks.chatBubble.current?.getAll()?.forEach(bubble => bubble.hide())
@@ -230,7 +231,7 @@ export const useGameEvents = (
 
         const { seatId } = currentUser
         // setting current user state
-        table.connector.gameState.setState({ userSeated: true, userSeatId: seatId, userInGame: true })
+        table?.connector?.gameState.setState({ userSeated: true, userSeatId: seatId, userInGame: true })
         !table.userSeated && table.setUserSeated(true)
         setPlayerSeatEmpty(true)
         shiftSeats(seatId)
@@ -238,7 +239,7 @@ export const useGameEvents = (
 
       else if (event === OpenFaceEvents.TableInit) {
         table.setInitialized(true)
-        blocks.details?.current.setData(params)
+        blocks?.details.current?.setData(params)
         if (params.fantasyGroupId) {
           table.setFantasyGroupId(params.fantasyGroupId)
         }
@@ -258,7 +259,8 @@ export const useGameEvents = (
       else if (event === OpenFaceEvents.Start) {
         if (params.isPlayerInGame) {
           if (!table.isActive) {
-            PokerGameUtils.showOFCNotification(store, table.id, OFCNotificationType.GAME_STARTING, true)
+            const tableInfo = { id: table.id, lobbyId: table.lobbyId, gameId: table.gameId, numberOfSeats: table.numberOfSeats }
+            PokerGameUtils.showOFCNotification(store, table.id, OFCNotificationType.GAME_STARTING, true, tableInfo)
           } else {
             const notificationType: OFCNotificationType = params.isSelfPlayerFantasy
               ? OFCNotificationType.OFC_TIP_RE_FANTASY
@@ -291,7 +293,7 @@ export const useGameEvents = (
         params.forEach((param) => {
           const point = points.players[param.seatId]
           const timing = blocks.timings?.current?.getByIndex(param.seatId)
-          const timerRunning = timing.timerRunning()
+          const timerRunning = timing?.timerRunning()
 
           /**
            * Description: {timerRunning} and {param.show} condition added in case of fantasy hand.
@@ -301,7 +303,7 @@ export const useGameEvents = (
 
           if (timing && point) {
             if (param.show) {
-              const selfTimer = table.connector.gameState.userSeatId === param?.seatId
+              const selfTimer = table?.connector?.gameState.userSeatId === param?.seatId
               if (selfTimer) {
                 vibrate()
                 play('playerTurn').then(() => {})
@@ -309,7 +311,7 @@ export const useGameEvents = (
               if (param.isExtraTimer) {
                 blocks.players.current?.getByIndex(param.seatId)?.getStatus()?.updateBadge(PlayerStatusType.ExtraTime)
               }
-              const callback = (currentTime) => {
+              const callback = (currentTime): void => {
                 if (selfTimer) {
                   if (currentTime === 5) {
                     play('timeEnding', true).then(() => {})
@@ -385,9 +387,9 @@ export const useGameEvents = (
         if (player) {
           if (params?.reserve === false) {
             const type = table.c.gameState.userSeated ? SeatType.Empty : SeatType.None
-            player.getSeat()?.setType(type)
+            player?.getSeat()?.setType?.(type)
           } else {
-            player.getSeat()?.setType(SeatType.Reserved)
+            player?.getSeat()?.setType?.(SeatType.Reserved)
           }
           player.setVisibility(false)
         }
@@ -398,14 +400,14 @@ export const useGameEvents = (
           const currentTheme = store.PokerTables.pokerTableSettings.ofcTheme
           const { frontCardType, backCardType } = currentTheme
 
-          const dealer = blocks.dealer.current.getPosition()
-          blocks.cards.current.board(dealer, params, frontCardType, backCardType)
+          const dealer = blocks?.dealer.current?.getPosition()
+          blocks?.cards.current?.board(dealer, params, frontCardType, backCardType)
           blocks.cardTrackerClient.current?.updateSuitsBoard(params)
 
           /** For only one item in params, we are checking if it is current user or not
             otherwise we are resetting for all users */
-          if (params.length > 1 || params[0].seatId === table.connector.gameState.userSeatId) {
-            blocks.cardSelectButtons.current.reset()
+          if (params.length > 1 || params[0].seatId === table?.connector?.gameState.userSeatId) {
+            blocks?.cardSelectButtons.current?.reset()
           }
         }
       }
@@ -413,28 +415,28 @@ export const useGameEvents = (
       else if (event === OpenFaceEvents.DealCards) {
         const currentTheme = store.PokerTables.pokerTableSettings.ofcTheme
         const { frontCardType, backCardType } = currentTheme
-        const currentUser = params.find((param) => param.seatId === table.connector.gameState.userSeatId)
+        const currentUser = params.find((param) => param.seatId === table?.connector?.gameState.userSeatId)
         if (currentUser && currentUser.isFantasy) {
           sortFantasyCards(currentUser.cards)
         }
         play('ofcDeal')
-        const dealer = blocks.dealer.current.getPosition()
-        blocks.cards.current.deal(dealer, params, frontCardType, backCardType)
+        const dealer = blocks?.dealer.current?.getPosition()
+        blocks?.cards.current?.deal(dealer, params, frontCardType, backCardType)
         blocks.cardTrackerClient.current?.updateSuitsDeal(params)
       }
 
       else if (event === OpenFaceEvents.Fantasy) {
         const fantasy = HAND_STRENGTH.reduce((previous, hand) => {
           if (params[hand]?.length > 0) {
-            previous[hand] = params[hand]?.map((arr) => arr?.map((card: any) => table.connector.parseCard(card)))
+            previous[hand] = params[hand]?.map((arr) => arr?.map((card: string) => table?.connector?.parseCard(card)))
           }
           return previous
         }, {})
 
         const activeHands = Object.keys(fantasy)
-        blocks.footer.current.setVisibility(true, true)
-        blocks.footer.current.setActiveHands(activeHands as HandStrength[])
-        table.connector.gameState.setState({ fantasy })
+        blocks?.footer.current?.setVisibility(true, true)
+        blocks?.footer.current?.setActiveHands(activeHands as HandStrength[])
+        table?.connector?.gameState.setState({ fantasy })
         table.setIsFantasyHand(true)
       }
 
@@ -495,7 +497,8 @@ export const useGameEvents = (
           sharedComponents.tableTabs?.current?.setTabTimer(table.tableIndex, '!')
           table.setTableTabTimer(true)
           if (!table.isActive) {
-            PokerGameUtils.showOFCNotification(store, table.id, OFCNotificationType.READY_BUTTON, true)
+            const tableInfo = { id: table.id, lobbyId: table.lobbyId, gameId: table.gameId, numberOfSeats: table.numberOfSeats }
+            PokerGameUtils.showOFCNotification(store, table.id, OFCNotificationType.READY_BUTTON, true, tableInfo)
           }
         } else {
           PokerGameUtils.showOFCNotification(store, table.id, OFCNotificationType.READY_BUTTON, false)
@@ -509,7 +512,7 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.ConfirmButton) {
-        blocks.button.current.setShowHideConfirmButton(params.show)
+        blocks?.button.current?.setShowHideConfirmButton(params.show)
       }
 
       else if (event === OpenFaceEvents.WaitingList) {
@@ -524,9 +527,9 @@ export const useGameEvents = (
         params?.forEach((param) => {
           param.messages?.forEach((message, messageId) => {
             if (message) {
-              blocks.rankMessages.current.getByIndex(param.seatId, messageId).show(message)
+              blocks?.rankMessages.current?.getByIndex(param.seatId, messageId).show(message)
             } else {
-              blocks.rankMessages.current.getByIndex(param.seatId, messageId).hide()
+              blocks?.rankMessages.current?.getByIndex(param.seatId, messageId).hide()
             }
           })
         })
@@ -539,9 +542,9 @@ export const useGameEvents = (
       else if (event === OpenFaceEvents.ShowExtraTiming) {
         const { animate = true, availableExtraTime, show } = params
         if (show) {
-          blocks.timeExtra?.current.show(animate, availableExtraTime)
+          blocks?.timeExtra?.current?.show(animate, availableExtraTime)
         } else {
-          blocks.timeExtra?.current.hide(animate)
+          blocks?.timeExtra?.current?.hide(animate)
         }
       }
 
@@ -562,7 +565,7 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.ChatBubble) {
-        if (!store.PokerTables.isChatBubbleHidden && !store.PokerTables.isChatMuteAll && table.connector.gameState.userSeated) {
+        if (!store.PokerTables.isChatBubbleHidden && !store.PokerTables.isChatMuteAll && table?.connector?.gameState.userSeated) {
           const message = params.chatMessage.path ? `Voice Message ${params.chatMessage.voiceDuration}s` : params.chatMessage.message
           blocks.chatBubble?.current?.getByIndex(params.chatMessage.seatId)?.show(true, message)
         }
@@ -571,7 +574,7 @@ export const useGameEvents = (
       else if (event === OpenFaceEvents.ShowEmoji) {
         blocks.emoji?.current
           ?.getByIndex(params.emojiSeatId)
-          ?.showEmoji(params.emojiId, params.emojiSeatId === table.connector.gameState?.userSeatId)
+          ?.showEmoji(params.emojiId, params.emojiSeatId === table?.connector?.gameState?.userSeatId)
       }
 
       else if (event === OpenFaceEvents.ThrowObject) {
@@ -586,7 +589,7 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.StartFantasy) {
-        if (table.isActive && table.connector.gameState.userSeatId === params.seatIndex) {
+        if (table.isActive && table?.connector?.gameState.userSeatId === params.seatIndex) {
           play('ofcFantasy')
           modals.startFantasy?.current?.show()
         }
@@ -611,9 +614,9 @@ export const useGameEvents = (
 
       else if (event === OpenFaceEvents.OpenBuyInModal) {
         if (params.show) {
-          modals.buyIn.current.show(table.connector.gameState, params.seatIndex, true, table.tableIndex, params)
+          modals?.buyIn.current?.show(table?.connector?.gameState, params.seatIndex, true, table.tableIndex, params)
         } else {
-          modals.buyIn.current.hide()
+          modals?.buyIn.current?.hide()
         }
       }
 
@@ -625,11 +628,11 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.BurstOutMessageShow) {
-        const buyInAction = () => {
+        const buyInAction = (): void => {
           modals.commonMessage.current?.hide()
           modals.buyIn.current?.show(gameState, gameState.userSeatId, false, 0, null, true)
         }
-        const leaveSeatAction = () => {
+        const leaveSeatAction = (): void => {
           handleExitTable(params?.seatId)
         }
 
@@ -695,7 +698,7 @@ export const useGameEvents = (
           return
         }
 
-        const data: any = {}
+        const data: ModalInfoOFCInterface = InitialMessageData
         switch (params.infoType) {
           case 'maintenance' : {
             const hands = params.info.handRemaining ?? 0

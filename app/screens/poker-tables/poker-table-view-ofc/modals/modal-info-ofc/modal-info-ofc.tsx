@@ -22,12 +22,12 @@ interface ModalInfoOFCProps {
   ref: ModalInfoOFCRef
 }
 
-const InitialMessageData: ModalInfoOFCInterface = {
+export const InitialMessageData: ModalInfoOFCInterface = {
   title: '',
   message: '',
   isVisible: false,
   hideMessage: true,
-  time: DEFAULT_HIDE_TIME,
+  time: DEFAULT_HIDE_TIME
 }
 
 export const ModalInfoOFC = forwardRef((props: ModalInfoOFCProps, ref: Ref<ModalInfoOFCRef>) => {
@@ -52,14 +52,14 @@ export const ModalInfoOFC = forwardRef((props: ModalInfoOFCProps, ref: Ref<Modal
     }
   }).current
 
-  const show = useRef((data: any) => {
+  const show = useRef((data: ModalInfoOFCInterface) => {
     if (data?.message) {
       const putData: ModalInfoOFCInterface = {
         isVisible: true,
         title: data.title || '',
         message: data.message,
         hideMessage: Boolean(data.hideMessage),
-        time: data.time ?? DEFAULT_HIDE_TIME,
+        time: data.time ?? DEFAULT_HIDE_TIME
       }
 
       messageDataRef.current = putData
@@ -70,10 +70,8 @@ export const ModalInfoOFC = forwardRef((props: ModalInfoOFCProps, ref: Ref<Modal
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  useEffect(() => {
-    return () => {
-      clearTimeout(autoHideRef.current)
-    }
+  useEffect(() => () => {
+    clearTimeout(autoHideRef.current)
   }, [])
 
   if (!messageData.isVisible) {
