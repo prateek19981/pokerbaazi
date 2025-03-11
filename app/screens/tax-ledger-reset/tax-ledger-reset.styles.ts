@@ -389,9 +389,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TdsBreakupContainer: {
     paddingHorizontal: 16,
     paddingBottom: 19,
-    paddingTop: 5,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.palette.greyF2
+    paddingTop: 5
   },
 
   WithdrawalTdsBreakupContainer: {

@@ -25,7 +25,7 @@ export const AutoTdsDeductionBreakup = React.memo(({ data }: { data: { amountToB
       type: 'B'
     },
     {
-      title: 'Opening Balance FY’24',
+      title: 'Opening Balance FY’25',
       value: '₹' + addCommasToNumber(lastFyBalanceSummary.openingBalance),
       type: 'C'
     },
@@ -35,7 +35,7 @@ export const AutoTdsDeductionBreakup = React.memo(({ data }: { data: { amountToB
       type: 'D'
     },
     {
-      title: 'Net Winnings Withdrawn in FY’24',
+      title: 'Net Winnings Withdrawn in FY’25',
       value: '₹' + addCommasToNumber(lastFyBalanceSummary.netWinningsWithdrawal),
       type: 'E'
     }

@@ -59,7 +59,7 @@ export const TdsDeductionModal = observer(() => {
             <CustomView style={styles.Separator} />
             <CustomView style={styles.TdsDeductionDetailItem}>
               <CustomText style={styles.TdsCarriedForwardAmount}>{'₹'}{addCommasToNumber(balanceToBeCarryforwardNt)}</CustomText>
-              <CustomText style={styles.TdsDeductionText}>{'Non-taxable amount carried forward in FY\'25'}</CustomText>
+              <CustomText style={styles.TdsDeductionText}>{'Non-taxable amount carried forward in FY\'26'}</CustomText>
             </CustomView>
           </CustomView>
           <CustomText style={styles.TdsText}>{'TDS Deducted on Net Winnings on 31st March 2025 '}</CustomText>

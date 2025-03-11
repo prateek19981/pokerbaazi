@@ -33,5 +33,4 @@ export const NUDGE_TYPES = {
   BLOCK: 'block'
 }
 
-export const ACCOUNT_BLOCKED = 'blocked'
 export const REVIEW_POKER_SEGMENT = 'review-poker-users'
