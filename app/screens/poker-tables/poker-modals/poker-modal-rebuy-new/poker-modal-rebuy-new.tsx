@@ -75,6 +75,9 @@ const RebuyNew = forwardRef((props: PokerModalRebuyProps, ref: Ref<IPokerModalRe
     const data = props.rebuyData
     if (data?.time && data.time > 0) {
       setRebuyTimerData(data)
+      if (data && data.tickets && data.tickets?.length > 0) {
+        setSelectedTicket(data.tickets[0].id)
+      }
       setCountdownTimer(data.time)
       if (rebuyTimerRef.current) {
         clearInterval(rebuyTimerRef.current)

@@ -19,13 +19,14 @@ import { BlindList } from './components/blind-list/blind-list'
 
 import { TAB_ITEMS } from './poker-modal-mini-tourney.props'
 import { styles } from './poker-modal-mini-tourney.styles'
+import { observer } from 'mobx-react-lite'
 
 interface IMiniTourneyV2Props {
   tourneyLobby: React.RefObject<TTourneyDetailsV2Type>
   onHide: () => void
 }
 
-export const PokerModalMiniTourneyV2: React.FC<IMiniTourneyV2Props> = (props: IMiniTourneyV2Props) => {
+export const PokerModalMiniTourneyV2: React.FC<IMiniTourneyV2Props> = observer((props: IMiniTourneyV2Props) => {
 
   const [selectedTab, setSelectedTab] = useState<TAB_ITEMS>(TAB_ITEMS.RANKING)
   const store = useStores()
@@ -159,6 +160,6 @@ export const PokerModalMiniTourneyV2: React.FC<IMiniTourneyV2Props> = (props: IM
       }
     </View>
   )
-}
+})
 
 PokerModalMiniTourneyV2.displayName = 'PokerModalMiniTourneyV2'

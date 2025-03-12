@@ -1,5 +1,5 @@
 import { Logger } from '@services'
-import React, { forwardRef, JSX, Ref, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, JSX, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import {
   CustomImage,
@@ -154,6 +154,13 @@ const TourneyRegistration = (props: TourneyRegistrationProps): JSX.Element => {
     await store.AuthStore.getUserBalance()
     setRegisterReqPending(false)
   }
+
+  useEffect(() => {
+    if (visible && tourneyDetails.tickets?.length > 0) {
+      setSelectedMethod(CHIP_NAME.TICKET)
+      setSelectedTicket(tourneyDetails.tickets[0].id)
+    }
+  }, [visible])
 
   return (
     <SwipeModal
