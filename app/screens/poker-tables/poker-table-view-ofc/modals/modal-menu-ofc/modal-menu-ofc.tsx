@@ -1,7 +1,7 @@
 import { useNavigation } from '@react-navigation/native'
 import React, { forwardRef, memo, MutableRefObject, useImperativeHandle, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
-
+import { Logger } from '@services'
 import {
   CustomFastText,
   CustomImage,
@@ -141,6 +141,21 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
 
   const onExitTablePress = async () => {
     hide()
+    try {
+      Device.isFree && trackEventCleverTap(TRACK_EVENTS.EXIT_TABLE, store.AuthStore, {
+        GameTypeId: activeTable?.gameId,
+        GameType: activeTable?.gameType,
+        bigBlind: gameState?.gameBigBlind,
+        gameNumberOfSeats: gameState?.gameNumberOfSeats,
+        isFreeRollTourney: gameState?.isFreeRollTourney,
+        isPracticeGame: gameState?.isPracticeGame,
+        isPrivateTable: gameState?.isPrivateTable,
+        isSng: gameState?.isSng,
+        isTournament: gameState?.isTourney
+      }, true, true)
+    } catch (error) {
+      Logger.log(error)
+    }
     await delay(MODAL_CLOSING_DURATION)
     const userSeated = gameState?.userSeated
     if (userSeated) {

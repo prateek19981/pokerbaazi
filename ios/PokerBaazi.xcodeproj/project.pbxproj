@@ -187,7 +187,7 @@
 		79DFA2FA2CC7D5E20021DFC7 /* bomb_pot_smoke.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 79DFA2F82CC7D5E20021DFC7 /* bomb_pot_smoke.lottie */; };
 		79DFA2FB2CC7D5E20021DFC7 /* bomb_pot_bomb.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 79DFA2F92CC7D5E20021DFC7 /* bomb_pot_bomb.lottie */; };
 		8118EEB8CEC94C89A00696E3 /* Inter-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 72C7CE1FAB6A464AA50ACDD2 /* Inter-Regular.ttf */; };
-		8474A30225C01FE600F49131 /* PBSplashShahid.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8474A30125C01FE600F49131 /* PBSplashShahid.storyboard */; };
+		8474A30225C01FE600F49131 /* PokerBaaziSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8474A30125C01FE600F49131 /* PokerBaaziSplash.storyboard */; };
 		84DE3FB125C3FC5E00CA6546 /* BuildConfig.m in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB025C3FC5E00CA6546 /* BuildConfig.m */; };
 		84DE3FB425C3FC6E00CA6546 /* BuildConfig.h in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */; };
 		8E6C30252D12EBE9007CE59D /* wpt_bottom_sheet.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 8E6C30242D12EBE9007CE59D /* wpt_bottom_sheet.lottie */; };
@@ -547,7 +547,7 @@
 		79DFA2F92CC7D5E20021DFC7 /* bomb_pot_bomb.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = bomb_pot_bomb.lottie; sourceTree = "<group>"; };
 		8418B15C26146ABA00D35369 /* PokerBaaziDebugProd.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = PokerBaaziDebugProd.entitlements; path = PokerBaazi/PokerBaaziDebugProd.entitlements; sourceTree = "<group>"; };
 		8418B15D26146AD800D35369 /* PokerBaaziStagingProd.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = PokerBaaziStagingProd.entitlements; path = PokerBaazi/PokerBaaziStagingProd.entitlements; sourceTree = "<group>"; };
-		8474A30125C01FE600F49131 /* PBSplashShahid.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = PBSplashShahid.storyboard; path = PokerBaazi/PBSplashShahid.storyboard; sourceTree = "<group>"; };
+		8474A30125C01FE600F49131 /* PokerBaaziSplash.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = PokerBaaziSplash.storyboard; path = PokerBaazi/PokerBaaziSplash.storyboard; sourceTree = "<group>"; };
 		84DE3FB025C3FC5E00CA6546 /* BuildConfig.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BuildConfig.m; sourceTree = "<group>"; };
 		84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BuildConfig.h; sourceTree = "<group>"; };
 		8E6C30242D12EBE9007CE59D /* wpt_bottom_sheet.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = wpt_bottom_sheet.lottie; sourceTree = "<group>"; };
@@ -725,7 +725,7 @@
 				A590E37825CDC0300015742C /* PokerBaaziRelease.entitlements */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
-				8474A30125C01FE600F49131 /* PBSplashShahid.storyboard */,
+				8474A30125C01FE600F49131 /* PokerBaaziSplash.storyboard */,
 				13B07FB71A68108700A75B9A /* main.m */,
 				2435BC7A2B1389E70090483B /* PokerBaazi-Bridging-Header.h */,
 			);
@@ -1257,7 +1257,7 @@
 				B75093E22A3247BE0020800E /* h1d21_en.mp3 in Resources */,
 				2459E9AE29A24F81009CFC5E /* card_deal_turn.mp3 in Resources */,
 				2459E9A329A24F81009CFC5E /* winner_aof.mp3 in Resources */,
-				8474A30225C01FE600F49131 /* PBSplashShahid.storyboard in Resources */,
+				8474A30225C01FE600F49131 /* PokerBaaziSplash.storyboard in Resources */,
 				B75093F32A3247BE0020800E /* h2d5_hi.mp3 in Resources */,
 				BB0568162BAC02F700E586FE /* kyc_encash_winning.lottie in Resources */,
 				2480DD372BA02C6C00E4E1EE /* winner.lottie in Resources */,

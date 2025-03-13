@@ -24,18 +24,32 @@ const TabBarBackgroundComponent: React.FunctionComponent<TabBarBackgroundProps> 
     store.NPSStore.setActiveTabData(tabItem)
   }, [tabItem])
   const isRealDark = tabItem.isDark ?? isDark
-  const backgroundColor = isRealDark ? darkColors.bottomTabNavigatorBackgroundColor : colors.bottomTabNavigatorBackgroundColor
+  const backgroundColor = isRealDark
+    ? darkColors.bottomTabNavigatorBackgroundColor
+    : colors.bottomTabNavigatorBackgroundColor
 
-  return <View style={[styles.tabBarNormalView, { backgroundColor }]} >
-    <CustomImage  source={isRealDark  ? getImage('image_nps_bottom_icon_dark') : getImage('image_nps_bottom_icon_light')} style={styles.NpsTopNotch} />
-  </View>
-  // Device.isIOS
-  //   ? <BlurView
-  //       style={styles.tabBarBlurView}
-  //       blurAmount={isRealDark ? 20 : 10}
-  //       blurType={isRealDark ? darkBlurType : lightBlurType}
-  //     />
-  //   : <View style={[styles.tabBarNormalView, { backgroundColor }]} />
+  if (!Device.isFree) {
+    return (
+      <View style={[styles.tabBarNormalView, { backgroundColor }]}>
+        <CustomImage
+          source={isRealDark ? getImage('image_nps_bottom_icon_dark') : getImage('image_nps_bottom_icon_light')}
+          style={styles.NpsTopNotch}
+        />
+      </View>
+    )
+  }
+
+  return Device.isIOS
+    ? (
+      <BlurView
+        style={styles.tabBarBlurView}
+        blurAmount={isRealDark ? 20 : 10}
+        blurType={isRealDark ? darkBlurType : lightBlurType}
+      />
+    )
+    : (
+      <View style={[styles.tabBarNormalView, { backgroundColor }]} />
+    )
 }
 
 export const TabBarBackground = memo(TabBarBackgroundComponent)

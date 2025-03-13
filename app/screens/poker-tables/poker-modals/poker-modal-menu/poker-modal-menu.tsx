@@ -26,7 +26,7 @@ import { styles } from './poker-modal-menu.styles'
 import { InfoType, PokerGameUtils } from '../../poker-table-main/utils'
 import { topRanks } from '../'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { GameState } from '@services'
+import { GameState, Logger } from '@services'
 import { CommonModalParamsData } from '../poker-modal-common/poker-modal-common'
 import { tableDesks } from '../../poker-table-view/assets'
 
@@ -285,6 +285,21 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const onExitTablePress = async (): Promise<void> => {
     hide()
     await delay(MODAL_CLOSING_DURATION)
+    try {
+      Device.isFree && trackEventCleverTap(TRACK_EVENTS.EXIT_TABLE, store.AuthStore, {
+        GameTypeId: activeTable?.gameId,
+        GameType: activeTable?.gameType,
+        bigBlind: gameState?.gameBigBlind,
+        gameNumberOfSeats: gameState?.gameNumberOfSeats,
+        isFreeRollTourney: gameState?.isFreeRollTourney,
+        isPracticeGame: gameState?.isPracticeGame,
+        isPrivateTable: gameState?.isPrivateTable,
+        isSng: gameState?.isSng,
+        isTournament: gameState?.isTourney
+      }, true, true)
+    } catch (error) {
+      Logger.log(error)
+    }
     const userSeated = gameState?.userSeated
     if (userSeated) {
       commonModalRef.current?.show({

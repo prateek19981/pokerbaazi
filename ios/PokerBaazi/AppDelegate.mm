@@ -74,7 +74,7 @@
 
   rootView.backgroundColor = [UIColor blackColor];
   // ⬅️ initialize the splash screen
-  [RNBootSplash initWithStoryboard:@"PBSplashShahid" rootView: rootView];
+  [RNBootSplash initWithStoryboard:@"PokerBaaziSplash" rootView: rootView];
 
   return YES;
 }

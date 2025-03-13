@@ -71,17 +71,17 @@ const FreeUserAvatarComponent = observer((props: any) => {
   const store = useStores()
   const navigation = useNavigation()
   const { homeScreenBanner } = store.AppBannersStore
+  const headerButton = store.AppStaticConfigStore?.headerUpgradeButtonConfig || {}
 
   const onPressJoinVip = () => {
     const mobile = store.UserStore.personalInformation.mobile
     trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, {}, true, true)
     trackCustomBranchEvent(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, { userContactNumber: `${mobile}` })
-    homeScreenBanner?.redirectionParams?.redirectionUrl && navigation.navigate('BrowserView', {
-      uri: homeScreenBanner?.redirectionParams.redirectionUrl,
-      title: homeScreenBanner?.redirectionParams.browserHeaderName ? homeScreenBanner?.redirectionParams.browserHeaderName : 'PokerBaazi',
-      showHeader: !((homeScreenBanner?.redirectionParams.showHeader && homeScreenBanner?.redirectionParams.showHeader === '0')),
-      headerColor: (homeScreenBanner?.redirectionParams.headerColor ? homeScreenBanner?.redirectionParams.headerColor : colors.palette.blue04),
-      ...homeScreenBanner?.redirectionParams.extraParams
+    headerButton.enabled && navigation.navigate('BrowserView', {
+      uri: headerButton.link,
+      title: headerButton.title,
+      showHeader: headerButton.showHeader,
+      headerColor: (headerButton.headerColor ? headerButton.headerColor : colors.palette.blue04)
     })
 
     // common banner clicked event
@@ -99,9 +99,9 @@ const FreeUserAvatarComponent = observer((props: any) => {
         <IconAvatar icon={avatarImage} style={styles.IconAvatar} activeAvatar = {activeAvatar} avatarExternalImage={avatarExternalImage} />
         {isUsernameChangeAllowed && <View style={styles.UpdateUsernameNudge} />}
       </CustomTouchableOpacity>
-      {/* {Device.isAndroid && <CustomTouchableOpacity testID={'upgrade_pro_free'} style={styles.VipContainer} onPress={onPressJoinVip}>
+      {Device.isAndroid && headerButton.enabled && <CustomTouchableOpacity testID={'upgrade_pro_free'} style={styles.VipContainer} onPress={onPressJoinVip}>
         <CustomImage contentFit={'contain'} style={styles.VipImage} source={images.image_free_join_vip} />
-      </CustomTouchableOpacity>} */}
+      </CustomTouchableOpacity>}
     </View>
   )
 })

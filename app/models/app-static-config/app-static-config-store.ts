@@ -98,6 +98,7 @@ import { npcGlorifyConfig } from './npc-glorify-config'
 import { tourneyNotificationConfig } from './tourney-notification-config'
 import { winnersModuleConfig } from './winners-config.ts'
 import { npsMusicConfig } from './nps-music-config.ts'
+import { headerUpgradeButtonConfig } from './header-upgrade-button-config.ts'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -193,7 +194,8 @@ export const AppStaticConfigData = {
   npcConfig,
   aicConfig,
   npcGlorifyConfig,
-  tourneyNotificationConfig
+  tourneyNotificationConfig,
+  headerUpgradeButtonConfig
 }
 
 export enum AppTheme {
@@ -431,7 +433,8 @@ export const AppStaticConfigModel = types
     npcConfig: types.frozen(AppStaticConfigData.npcConfig),
     aicConfig: types.frozen(AppStaticConfigData.aicConfig),
     npcGlorifyConfig: types.frozen(AppStaticConfigData.npcGlorifyConfig),
-    tourneyNotificationConfig: types.frozen(AppStaticConfigData.tourneyNotificationConfig)
+    tourneyNotificationConfig: types.frozen(AppStaticConfigData.tourneyNotificationConfig),
+    headerUpgradeButtonConfig: types.frozen(AppStaticConfigData.headerUpgradeButtonConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,
