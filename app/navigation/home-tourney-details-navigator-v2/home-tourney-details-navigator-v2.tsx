@@ -10,15 +10,11 @@ import React, { FC, useState } from 'react'
 import { TTourneyDetailsV2Type } from '../../models/home-tourney-v2'
 import {
   Details,
-  DetailsScreenProps,
   Entries,
-  EntriesScreenProps,
   Prize,
-  PrizeScreenProps,
   Sattelites,
-  SattelitesProps,
   Tables,
-  TablesScreenProps
+  TabScreenProps
 } from '../../screens/home-tourney-details-v2/components'
 import { makeStyles } from './home-tourney-details-navigator-v2.styles'
 
@@ -36,7 +32,7 @@ export enum TourneyDetailsV2TabName {
 interface ITourneyDetailsTabs {
   name: TourneyDetailsV2TabName
   icon: CustomImageSource
-  component: FC<EntriesScreenProps | DetailsScreenProps | PrizeScreenProps | TablesScreenProps | SattelitesProps>
+  component: FC<TabScreenProps>
   label: string
 }
 
@@ -85,7 +81,8 @@ export interface HomeTourneyDetailsTopNavigatorV2Props {
       initialTabName?: TourneyDetailsV2TabName
     }
   }
-  openTable: (roomId?: string) => void
+  openTableWithRoomId: (roomId?: string) => void
+  openTableWithUserId: (userId: number) => Promise<void>
   tourneyDetails: TTourneyDetailsV2Type
   showMainSatelliteNudge?: boolean
   onTabPress: (tabName: TourneyDetailsV2TabName) => void
@@ -98,7 +95,7 @@ interface ITabIconProps {
 
 export const HomeTourneyDetailsTopNavigatorV2: FC<HomeTourneyDetailsTopNavigatorV2Props> = (props) => {
   const { tourney, initialTabName = TourneyDetailsTabs[0].name } = props.route?.params || {}
-  const { openTable, tourneyDetails, showMainSatelliteNudge, onTabPress } = props
+  const { openTableWithRoomId, openTableWithUserId, tourneyDetails, showMainSatelliteNudge, onTabPress } = props
 
   const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
     ? (tourneyDetails.tournamentDetails as ITourneyDetails)
@@ -189,7 +186,8 @@ export const HomeTourneyDetailsTopNavigatorV2: FC<HomeTourneyDetailsTopNavigator
               showMainSatelliteNudge={showMainSatelliteNudge}
               tourneyDetails={{ ...tourneyDetails }}
               tourney={tourney}
-              openTable={openTable}
+              openTableWithRoomId={openTableWithRoomId}
+              openTableWithUserId={openTableWithUserId}
             />
           )}
         </Tab.Screen>

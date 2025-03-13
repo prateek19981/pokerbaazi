@@ -1,5 +1,5 @@
 import { SVGS } from '@assets'
-import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData, ITableListData, ITourneyDetails } from '@baazi-games/connector-services'
+import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData, ITourneyDetails } from '@baazi-games/connector-services'
 import {
   CustomFastText,
   CustomPressable,
@@ -15,7 +15,7 @@ import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { deeplinkNavigate, GameLobbyUtils, images, REDIRECTION_TYPE, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { deeplinkNavigate, images, REDIRECTION_TYPE, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FunctionComponent, JSX, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { InteractionManager, Pressable, View } from 'react-native'
@@ -258,16 +258,12 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsV2P
     tourneyDetailsModalRef.current?.show()
   }
 
-  const openTable = useRef((roomId?: string): void => {
-    const openTablesRoomIds = store.PokerTables.openTablesRoomIds
-    const tableInfo: ITableListData | undefined = tourneyDetails?.observeTable(roomId)
-    const isOpenTable = openTablesRoomIds?.includes(tableInfo?.roomId)
+  const openTableWithRoomId = useRef((roomId?: string): void => {
+    tourneyDetails?.openTableWithRoomId(roomId)
+  }).current
 
-    if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {
-      GameLobbyUtils.navigateToTableNavigator([tableInfo], true)
-    } else {
-      GameLobbyUtils.showAlert()
-    }
+  const openTableWithUserId = useRef(async (userId: number): Promise<void> => {
+    await tourneyDetails?.openTableWithUserId(userId)
   }).current
 
   const onBackButtonPress = useRef(() => {
@@ -302,7 +298,7 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsV2P
         break
       }
       case TOURNEY_DETAILS_STATUS.OBSERVE_TABLE: {
-        openTable()
+        openTableWithRoomId()
         break
       }
       case TOURNEY_DETAILS_STATUS.BUY_CHIPS: {
@@ -328,9 +324,6 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsV2P
         const tourneyRequests: TOURNEY_REQUESTS[] = [TOURNEY_REQUESTS.RANK_LIST, TOURNEY_REQUESTS.PRIZE_LIST]
         if (tournamentStatus === TOURNEY_LIST_STATUS.FINISHED) {
           tourneyRequests.push(TOURNEY_REQUESTS.WINNER_LIST)
-        }
-        if ([TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.LATE_REG].includes(tournamentStatus)) {
-          tourneyRequests.push(TOURNEY_REQUESTS.TABLES_LIST)
         }
         getTourneyDetails(tourneyRequests)
         break
@@ -406,7 +399,8 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsV2P
                 <HomeTourneyDetailsTopNavigatorV2
                   showMainSatelliteNudge={showMainSatelliteNudge}
                   tourneyDetails={tourneyDetails}
-                  openTable={openTable}
+                  openTableWithRoomId={openTableWithRoomId}
+                  openTableWithUserId={openTableWithUserId}
                   onTabPress={onTabPress}
                   {...props}
                 />

@@ -7,20 +7,13 @@ import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 import React, { FC, useCallback, useMemo } from 'react'
 import { View } from 'react-native'
-import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { DealMaking } from '../deal-making/deal-making'
 import { ContentObject, ListHeader } from '../list-header/list-header'
+import { TabScreenProps } from '../tab-screen.props'
 
 import { ITEM_HEIGHT, makeStyles } from './prize.styles'
 
-export interface PrizeScreenProps {
-  tourney: TourneyType
-  openTable: (roomId?: string) => void
-  tourneyDetails: TTourneyDetailsV2Type
-  showMainSatelliteNudge?: boolean
-}
-
-export const Prize: FC<PrizeScreenProps> = (props) => {
+export const Prize: FC<TabScreenProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 

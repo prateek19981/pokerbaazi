@@ -15,7 +15,6 @@ import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate, images } from '@utils'
 import React, { JSX, useCallback, useMemo, useRef } from 'react'
 import { ScrollView, View } from 'react-native'
-import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { convertParentSattyToTourneyType, getBreakDetails, getCurrentLevel, getTimeHeading, UNLIMITED_REBUY_TEXT } from '../../utils/helper'
 import { DealMaking } from '../deal-making/deal-making'
 import { MainContainer } from '../main-container/main-container'
@@ -23,13 +22,7 @@ import { BlindsUpComponentNGE } from './blinds-up'
 import { makeStyles } from './details.styles'
 import { LateRegComponentNGE } from './late-reg'
 import { StartsInComponentNGE } from './starts-in'
-
-export interface DetailsScreenProps {
-  tourney: TourneyType
-  openTable: (roomId?: string) => void
-  tourneyDetails: TTourneyDetailsV2Type
-  showMainSatelliteNudge?: boolean
-}
+import { TabScreenProps } from '../tab-screen.props'
 
 const BlindStructureView = ({ onPress }): JSX.Element => {
   const { colors, isDark } = useTheme()
@@ -65,7 +58,7 @@ const SatelliteToComponent = ({ tourney, onPress }): JSX.Element => {
   )
 }
 
-export const Details: React.FunctionComponent<DetailsScreenProps> = (props) => {
+export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
   const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)

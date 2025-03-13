@@ -1,11 +1,18 @@
-import { GameState, IDynamicLobbyData, IPrizeListData, IRankListData } from '@baazi-games/connector-services'
+import {
+  DEFAULT_DYNAMIC_DATA,
+  GameState,
+  ICombinedPrizeListData,
+  IDynamicLobbyData,
+  IPrizeListData,
+  IRankListData
+} from '@baazi-games/connector-services'
 import { Device } from '@baazi-games/rn-utils-device'
 
 import { CustomFastText, CustomFlashList, GenericErrorLottie } from '@components'
 import { TOURNEY_LIST_STATUS } from '@constants'
 import { useStores } from '@models'
 import { images } from '@utils'
-import React, { FunctionComponent, JSX, memo, useCallback, useMemo, useState } from 'react'
+import React, { FunctionComponent, JSX, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import Reanimated, { FadeIn, FadeInDown } from 'react-native-reanimated'
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
@@ -49,30 +56,31 @@ const getIsSelfUser = (userNickname: string, userName: string | undefined): bool
 const RankRowContainer = Device.isIOS ? Reanimated.View : View
 
 interface RankingListProps {
-  onTablePress: (roomId?: string) => Promise<void>
-  isLoading: boolean
-  dynamicLobbyData: IDynamicLobbyData | null | undefined
-  rankListData: IRankListData[]
-  prizeListData: IPrizeListData[]
   tourneyHeaderData: ITourneyHeaderData
+  openTableWithUserId: (userId: number) => Promise<void>
 }
 
 export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {
-  const { onTablePress, tourneyHeaderData, rankListData, prizeListData, dynamicLobbyData, isLoading } = props
+  const { openTableWithUserId, tourneyHeaderData } = props
+
+  const dynamicLobbyData: IDynamicLobbyData = ((tourneyHeaderData.tourneyLobby?.dynamicLobbyData || DEFAULT_DYNAMIC_DATA) as IDynamicLobbyData)
 
   const [selfItem, setSelfItem] = useState<IRankListData | null | undefined>(null)
+  const [loading, setLoading] = useState(true)
+  const [rankList, setRankList] = useState<IRankListData[]>([])
+  const [prizeList, setPrizeList] = useState<IPrizeListData[]>([])
 
   const store = useStores()
   const isFinished = useMemo(() => Number(dynamicLobbyData?.tournamentStatus) === TOURNEY_LIST_STATUS.FINISHED, [dynamicLobbyData?.tournamentStatus])
 
   const playerItemUserIndex: number = useMemo(() => {
-    if (rankListData?.length) {
-      return rankListData.findIndex((item: IRankListData) =>
+    if (rankList?.length) {
+      return rankList.findIndex((item: IRankListData) =>
         getIsSelfUser(store.AuthStore.userNickname || '', item.userName ? String(item.userName) : '')
       )
     }
     return -1
-  }, [rankListData])
+  }, [rankList])
 
   const renderItem = useCallback(({ item }: { item: IRankListData }): JSX.Element => {
     const isHighlight = getIsSelfUser(store.AuthStore.userNickname || '', item.userName || '')
@@ -81,12 +89,12 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
     const isBusted = item.status === 0
 
     const showUserPrize =
-        isFinished || (isBusted && !dynamicLobbyData?.isLateRegistrationActive && item.rank <= (prizeListData?.length || 0))
+        isFinished || (isBusted && !dynamicLobbyData?.isLateRegistrationActive && item.rank <= (prizeList?.length || 0))
     if (showUserPrize) {
-      userPrize = prizeListData?.length ? prizeListData?.find((prize: IPrizeListData) => item.rank === prize.rank) : null
+      userPrize = prizeList?.length ? prizeList?.find((prize: IPrizeListData) => item.rank === prize.rank) : null
     }
 
-    const showTableIcon = !userPrize && !isBusted && !!item.roomId
+    const showTableIcon = !userPrize && !isBusted
 
     if (
       (dynamicLobbyData?.tournamentStatus === TOURNEY_LIST_STATUS.REGISTERING || dynamicLobbyData?.tournamentStatus === TOURNEY_LIST_STATUS.LATE_REG) &&
@@ -113,10 +121,10 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
         showTableIcon={showTableIcon}
         userPrize={userPrize}
         isBusted={isBusted}
-        onTablePress={onTablePress}
+        openTableWithUserId={openTableWithUserId}
       />
     )
-  }, [isFinished, dynamicLobbyData?.isLateRegistrationActive, dynamicLobbyData?.tournamentStatus, dynamicLobbyData?.isBounty, dynamicLobbyData?.startingStack, prizeListData, tourneyHeaderData?.table, onTablePress])
+  }, [isFinished, dynamicLobbyData?.isLateRegistrationActive, dynamicLobbyData?.tournamentStatus, dynamicLobbyData?.isBounty, dynamicLobbyData?.startingStack, prizeList, tourneyHeaderData?.table, openTableWithUserId])
 
   const StickySelfRow = useMemo(() => {
     if (selfItem) {
@@ -137,17 +145,39 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
       setSelfItem(null)
     } else {
       if (playerItemUserIndex > -1) {
-        setSelfItem(rankListData?.[playerItemUserIndex])
+        setSelfItem(rankList?.[playerItemUserIndex])
       } else {
         setSelfItem(null)
       }
     }
-  }, [playerItemUserIndex, rankListData])
+  }, [playerItemUserIndex, rankList])
+
+  const getData = useRef(async () => {
+    setLoading(true)
+    const tourneyLobby = tourneyHeaderData?.tourneyLobby
+    if (tourneyLobby) {
+      const result = await Promise.all([
+        new Promise((resolve) => tourneyLobby.getRankListNew().then(resolve)),
+        new Promise((resolve) => tourneyLobby.getPrizeListNew().then(resolve))
+      ])
+      if (result) {
+        const rankListResult = result[0] as IRankListData[]
+        const prizeListResult = result[1] as ICombinedPrizeListData
+        setRankList(rankListResult?.length ? rankListResult : [])
+        setPrizeList(prizeListResult?.prizeList || [])
+      }
+    }
+    setLoading(false)
+  }).current
+
+  useEffect(() => {
+    getData()
+  }, [])
 
   return (
     <>
       <ListHeader isBounty={dynamicLobbyData?.isBounty} />
-      {isLoading
+      {loading
         ? (
           <TabLoader />
         )
@@ -155,7 +185,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
           <Reanimated.View entering={FadeIn}>
             <CustomFlashList
               initialScrollIndex={playerItemUserIndex > 5 ? playerItemUserIndex - 2 : 0}
-              data={rankListData?.length ? rankListData : []}
+              data={rankList?.length ? rankList : []}
               renderItem={renderItem}
               estimatedItemSize={ITEM_HEIGHT}
               keyExtractor={(item, index) => item.userName + index}

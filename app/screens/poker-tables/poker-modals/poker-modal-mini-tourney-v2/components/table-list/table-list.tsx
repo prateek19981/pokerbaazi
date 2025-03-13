@@ -10,10 +10,11 @@ import {
 } from '@components'
 import { useStores } from '@models'
 import { images } from '@utils'
-import React, { FunctionComponent, JSX, memo, useCallback } from 'react'
+import React, { FunctionComponent, JSX, memo, useCallback, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import Reanimated, { FadeIn } from 'react-native-reanimated'
-import { PokerTableViewNew } from '../../../../../../models/poker-tables/poker-table-view-new.ts'
+import { TTourneyDetailsV2Type } from '../../../../../../models/home-tourney-v2'
+import { PokerTableViewNew } from '../../../../../../models/poker-tables/poker-table-view-new'
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
 import { TabLoader } from '../tab-loader/tab-loader'
 
@@ -41,15 +42,17 @@ const EmptyList = (): JSX.Element => (
 )
 
 export interface TableListProps {
-  tableListData: ITableListData[]
-  onTablePress: (roomId?: string) => Promise<void>
-  isLoading: boolean
+  openTableWithRoomId: (roomId?: string) => void
+  tourneyLobby: TTourneyDetailsV2Type | null
   table: PokerTableViewNew | null
 }
 
 export const TableList: FunctionComponent<TableListProps> = memo((props) => {
-  const { tableListData, onTablePress, isLoading, table } = props
+  const { openTableWithRoomId, table, tourneyLobby } = props
   const store = useStores()
+
+  const [loading, setLoading] = useState(true)
+  const [tableList, setTableList] = useState<ITableListData[]>([])
 
   const renderItem = useCallback(({ item }: { item: ITableListData }): JSX.Element => {
     const openTablesRoomIds = store.PokerTables.openTablesRoomIds
@@ -72,9 +75,7 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
       <CustomTouchableOpacity
         disabled={disableTableOpening}
         style={disableTableOpening ? styles.DisabledCardWrapper : styles.CardWrapper}
-        onPress={() => {
-          onTablePress(item.roomId)
-        }}
+        onPress={() => { openTableWithRoomId(item.roomId) }}
       >
         <View style={styles.TableDetailsContainerTable}>
           <View style={styles.TableCircle}>
@@ -100,19 +101,34 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
         {isOpenTable && <IconHighlightActiveTable icon={'yellow'} iconDirection={'left'} />}
       </CustomTouchableOpacity>
     )
-  }, [onTablePress, table])
+  }, [openTableWithRoomId])
+
+  const getData = useRef(async () => {
+    setLoading(true)
+    if (tourneyLobby) {
+      const tableListData: ITableListData[] | undefined = await tourneyLobby.getTableListNew()
+      if (tableListData?.length) {
+        setTableList(tableListData)
+      }
+    }
+    setLoading(false)
+  }).current
+
+  useEffect(() => {
+    getData()
+  }, [])
 
   return (
     <>
       <ListHeader />
-      {isLoading
+      {loading
         ? (
           <TabLoader />
         )
         : (
           <Reanimated.View entering={FadeIn}>
             <CustomFlashList
-              data={tableListData?.length ? tableListData : []}
+              data={tableList?.length ? tableList : []}
               renderItem={renderItem}
               estimatedItemSize={ITEM_HEIGHT}
               ListEmptyComponent={EmptyList}

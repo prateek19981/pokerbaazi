@@ -3,16 +3,27 @@ import {
   IClubbedPrizeListData,
   ICombinedPrizeListData,
   IDynamicLobbyData,
+  IObserveTable,
   IPrizeListData,
   IRankListData,
   ITableListData,
   ITourneyDetails,
   IUserDynamicLobbyData,
-  IUserTableListData,
-  IUserTableMapping,
-  IWinnerListData
+  IWinnerListData,
+  NGE_GENERIC_ERROR_CODES
 } from '@baazi-games/connector-services'
-import { MAX_OPEN_TABLES, REGISTER_ACTION, ROOM_JOIN_ERROR, SNACKBAR_STATUS, TOURNEY_DETAILS_STATUS, TOURNEY_REG_TYPE } from '@constants'
+import {
+  COIN_TYPE,
+  LOBBY_ID,
+  MAX_OPEN_TABLES,
+  REGISTER_ACTION,
+  ROOM_JOIN_ERROR,
+  SNACKBAR_STATUS,
+  SnackbarDuration,
+  ToasterPriority,
+  TOURNEY_DETAILS_STATUS,
+  TOURNEY_REG_TYPE
+} from '@constants'
 import { PokerTableType } from '@models'
 
 import { Logger, RoomHandler, roomManager } from '@services'
@@ -20,8 +31,10 @@ import { translate } from '@translate'
 import { AsyncQueueV2, GameLobbyUtils } from '@utils'
 import { flow, Instance, types } from 'mobx-state-tree'
 import { Alert } from 'react-native'
+import { OpenTableType } from '../../types/table'
 
 import { withRootStore } from '../extensions'
+import { SnackbarData } from '../toaster'
 import { ICreateTourneyNGE } from './home-tourney-details.ts'
 
 export enum TOURNEY_REQUESTS {
@@ -53,7 +66,13 @@ export const TOURNEY_REQUESTS_CACHE_DURATION: TLastFetchedTimestamps = {
   [TOURNEY_REQUESTS.WINNER_LIST]: 10 * 1000
 }
 
-export type TTourneyRequestsReturnType = Promise<void | undefined | IDynamicLobbyData | IRankListData[] | IUserTableListData | ICombinedPrizeListData | IWinnerListData[] | ITourneyDetails>[]
+const ErrorSnackbarOption: SnackbarOptions = {
+  priority: ToasterPriority.HIGH,
+  duration: SnackbarDuration.MEDIUM,
+  translate: false
+}
+
+export type TTourneyRequestsReturnType = Promise<void | undefined | ITourneyDetails | IDynamicLobbyData | IRankListData[] | ITableListData[] | ICombinedPrizeListData | IWinnerListData[]>[]
 
 const initialState = {
   tournamentDetails: {},
@@ -158,21 +177,7 @@ const tourneyDetailsActions = (self) => ({
 
   processRankListData: (params: { playerEntriesList: Array<IRankListData> }): void => {
     if (params?.playerEntriesList) {
-      const entries = params.playerEntriesList as Array<IRankListData>
-      const playerEntries: IRankListData[] = []
-      entries.forEach((entry) => {
-        playerEntries.push({
-          userId: entry.userId,
-          rank: entry.rank,
-          walletAmount: entry.walletAmount,
-          userName: entry.userName,
-          bountyAmount: entry.bountyAmount,
-          roomId: self.userTableMapping[entry.userId] || '',
-          status: entry.status,
-          instanceNumber: entry.instanceNumber || 0
-        })
-      })
-      self.setData({ playerEntriesList: playerEntries })
+      self.setData({ playerEntriesList: params.playerEntriesList as Array<IRankListData> })
     }
   },
 
@@ -185,12 +190,9 @@ const tourneyDetailsActions = (self) => ({
     }
   },
 
-  processTableListData: (params: { tableList: ITableListData[]; userTableMapping: IUserTableMapping }): void => {
+  processTableListData: (params: { tableList: ITableListData[] }): void => {
     if (params?.tableList) {
       self.setData({ tableList: params.tableList as ITableListData[] })
-    }
-    if (params?.userTableMapping) {
-      self.setData({ userTableMapping: params.userTableMapping as IUserTableMapping })
     }
   },
 
@@ -339,7 +341,7 @@ const tourneyDetailsActions = (self) => ({
           forceFetch ||
           !self.tournamentDetails?.tourneyName ||
           Date.now() > self.lastFetchedTimestampTourneyDetails + TOURNEY_REQUESTS_CACHE_DURATION[TOURNEY_REQUESTS.TOURNEY_DETAILS]
-        console.log(
+        Logger.info(
           '\nTourneyDetailsV2::getTourneyDetails - CACHE_CHECK',
           JSON.stringify(
             {
@@ -356,7 +358,7 @@ const tourneyDetailsActions = (self) => ({
         )
 
         if (shouldRequest) {
-          console.log('TourneyDetailsV2::getTourneyDetails - FETCHING_NEW')
+          Logger.info('TourneyDetailsV2::getTourneyDetails - FETCHING_NEW')
           const result = yield self.room.getTourneyDetails()
           if (result?.details) {
             self.lastFetchedTimestampTourneyDetails = Date.now()
@@ -364,7 +366,7 @@ const tourneyDetailsActions = (self) => ({
             return result.details as ITourneyDetails
           }
         } else {
-          console.log('TourneyDetailsV2::getTourneyDetails - RETURN_FROM_CACHE')
+          Logger.info('TourneyDetailsV2::getTourneyDetails - RETURN_FROM_CACHE')
           return self.tournamentDetails as ITourneyDetails
         }
       }
@@ -386,7 +388,7 @@ const tourneyDetailsActions = (self) => ({
           forceFetch ||
           !self.dynamicLobbyData?.tournamentName ||
           Date.now() > self.lastFetchedTimestampDynamicLobbyData + TOURNEY_REQUESTS_CACHE_DURATION[TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA]
-        console.log(
+        Logger.info(
           '\nTourneyDetailsV2::getDynamicLobbyData - CACHE_CHECK',
           JSON.stringify(
             {
@@ -403,7 +405,7 @@ const tourneyDetailsActions = (self) => ({
         )
 
         if (shouldRequest) {
-          console.log('TourneyDetailsV2::getDynamicLobbyData - FETCHING_NEW')
+          Logger.info('TourneyDetailsV2::getDynamicLobbyData - FETCHING_NEW')
           const result = yield self.room.getDynamicLobbyData()
           if (result) {
             self.lastFetchedTimestampDynamicLobbyData = Date.now()
@@ -411,7 +413,7 @@ const tourneyDetailsActions = (self) => ({
             return result as IDynamicLobbyData
           }
         } else {
-          console.log('TourneyDetailsV2::getDynamicLobbyData - RETURN_FROM_CACHE')
+          Logger.info('TourneyDetailsV2::getDynamicLobbyData - RETURN_FROM_CACHE')
           return self.dynamicLobbyData as IDynamicLobbyData
         }
       }
@@ -433,7 +435,7 @@ const tourneyDetailsActions = (self) => ({
           forceFetch ||
           Date.now() >
             self.lastFetchedTimestampUserDynamicLobbyData + TOURNEY_REQUESTS_CACHE_DURATION[TOURNEY_REQUESTS.USER_DYNAMIC_LOBBY_DATA]
-        console.log(
+        Logger.info(
           '\nTourneyDetailsV2::getUserDynamicLobbyData - CACHE_CHECK',
           JSON.stringify(
             {
@@ -450,14 +452,14 @@ const tourneyDetailsActions = (self) => ({
         )
 
         if (shouldRequest) {
-          console.log('TourneyDetailsV2::getUserDynamicLobbyData - FETCHING_NEW')
+          Logger.info('TourneyDetailsV2::getUserDynamicLobbyData - FETCHING_NEW')
           const result = yield self.room.getUserDynamicLobbyData()
           if (result) {
             self.lastFetchedTimestampUserDynamicLobbyData = Date.now()
             return result as IUserDynamicLobbyData
           }
         } else {
-          console.log('TourneyDetailsV2::getUserDynamicLobbyData - RETURN_FROM_CACHE')
+          Logger.info('TourneyDetailsV2::getUserDynamicLobbyData - RETURN_FROM_CACHE')
           return self.userDynamicLobbyData
         }
       }
@@ -474,7 +476,7 @@ const tourneyDetailsActions = (self) => ({
       if (self.room?.getTableList) {
         const shouldRequest: boolean =
           forceFetch || Date.now() > self.lastFetchedTimestampTableList + TOURNEY_REQUESTS_CACHE_DURATION[TOURNEY_REQUESTS.TABLES_LIST]
-        console.log(
+        Logger.info(
           '\nTourneyDetailsV2::getTableListNew - CACHE_CHECK',
           JSON.stringify(
             {
@@ -491,30 +493,21 @@ const tourneyDetailsActions = (self) => ({
         )
 
         if (shouldRequest) {
-          console.log('TourneyDetailsV2::getTableListNew - FETCHING_NEW')
+          Logger.info('TourneyDetailsV2::getTableListNew - FETCHING_NEW')
           const result = yield self.room.getTableList()
           if (result) {
             self.lastFetchedTimestampTableList = Date.now()
-            return {
-              tableList: (result?.tableList || []) as ITableListData[],
-              userTableMapping: (result?.userTableMapping || {}) as IUserTableMapping
-            } as IUserTableListData
+            return (result.tableList || []) as ITableListData[]
           }
         } else {
-          console.log('TourneyDetailsV2::getTableListNew - RETURN_FROM_CACHE')
-          return {
-            tableList: self.tableList as ITableListData[],
-            userTableMapping: self.userTableMapping as IUserTableMapping
-          } as IUserTableListData
+          Logger.info('TourneyDetailsV2::getTableListNew - RETURN_FROM_CACHE')
+          return self.tableList as ITableListData[]
         }
       }
     } catch (error) {
       Logger.error('TourneyDetailsV2::getTableListNew - error:', error)
     }
-    return {
-      tableList: [] as ITableListData[],
-      userTableMapping: {} as IUserTableMapping
-    } as IUserTableListData
+    return [] as ITableListData[]
   }),
 
   getRankListNew: flow(function *(forceFetch: boolean = false) {
@@ -524,7 +517,7 @@ const tourneyDetailsActions = (self) => ({
       if (self.room?.getRankList) {
         const shouldRequest: boolean =
           forceFetch || Date.now() > self.lastFetchedTimestampRankList + TOURNEY_REQUESTS_CACHE_DURATION[TOURNEY_REQUESTS.RANK_LIST]
-        console.log(
+        Logger.info(
           '\nTourneyDetailsV2::getRankListNew - CACHE_CHECK',
           JSON.stringify(
             {
@@ -541,33 +534,14 @@ const tourneyDetailsActions = (self) => ({
         )
 
         if (shouldRequest) {
-          console.log('TourneyDetailsV2::getRankListNew - FETCHING_NEW')
+          Logger.info('TourneyDetailsV2::getRankListNew - FETCHING_NEW')
           const result = yield self.room.getRankList()
           if (result) {
-            const entries: IRankListData[] = result.playerEntriesList?.length ? result.playerEntriesList : []
-            const playerEntriesList: IRankListData[] = []
-
-            const tableListResult = yield self.getTableListNew()
-            const userTableMapping = (tableListResult?.userTableMapping || {}) as IUserTableMapping
-
-            entries.forEach((entry) => {
-              playerEntriesList.push({
-                userId: entry.userId,
-                rank: entry.rank,
-                walletAmount: entry.walletAmount,
-                userName: entry.userName,
-                bountyAmount: entry.bountyAmount,
-                status: entry.status,
-                roomId: userTableMapping[entry.userId] || '',
-                instanceNumber: entry.instanceNumber || 0
-              })
-            })
-
             self.lastFetchedTimestampRankList = Date.now()
-            return playerEntriesList
+            return (result.playerEntriesList || []) as IRankListData[]
           }
         } else {
-          console.log('TourneyDetailsV2::getRankListNew - RETURN_FROM_CACHE')
+          Logger.info('TourneyDetailsV2::getRankListNew - RETURN_FROM_CACHE')
           return self.playerEntriesList
         }
       }
@@ -584,7 +558,7 @@ const tourneyDetailsActions = (self) => ({
       if (self.room?.getPrizeList) {
         const shouldRequest: boolean =
           forceFetch || Date.now() > self.lastFetchedTimestampPrizeList + TOURNEY_REQUESTS_CACHE_DURATION[TOURNEY_REQUESTS.PRIZE_LIST]
-        console.log(
+        Logger.info(
           '\nTourneyDetailsV2::getPrizeListNew - CACHE_CHECK',
           JSON.stringify(
             {
@@ -601,7 +575,7 @@ const tourneyDetailsActions = (self) => ({
         )
 
         if (shouldRequest) {
-          console.log('TourneyDetailsV2::getPrizeListNew - FETCHING_NEW')
+          Logger.info('TourneyDetailsV2::getPrizeListNew - FETCHING_NEW')
           const result = yield self.room.getPrizeList()
           if (result) {
             self.lastFetchedTimestampPrizeList = Date.now()
@@ -611,7 +585,7 @@ const tourneyDetailsActions = (self) => ({
             } as ICombinedPrizeListData
           }
         } else {
-          console.log('TourneyDetailsV2::getPrizeListNew - RETURN_FROM_CACHE')
+          Logger.info('TourneyDetailsV2::getPrizeListNew - RETURN_FROM_CACHE')
           return {
             clubbedPrizeList: self.clubbedPrizeList as IClubbedPrizeListData[],
             prizeList: self.prizeList as IPrizeListData[]
@@ -634,7 +608,7 @@ const tourneyDetailsActions = (self) => ({
       if (self.room?.getWinnerList) {
         const shouldRequest: boolean =
           forceFetch || Date.now() > self.lastFetchedTimestampWinnerList + TOURNEY_REQUESTS_CACHE_DURATION[TOURNEY_REQUESTS.WINNER_LIST]
-        console.log(
+        Logger.info(
           '\nTourneyDetailsV2::getWinnerListNew - CACHE_CHECK',
           JSON.stringify(
             {
@@ -651,14 +625,14 @@ const tourneyDetailsActions = (self) => ({
         )
 
         if (shouldRequest) {
-          console.log('TourneyDetailsV2::getWinnerListNew - FETCHING_NEW')
+          Logger.info('TourneyDetailsV2::getWinnerListNew - FETCHING_NEW')
           const result = yield self.room.getWinnerList()
           if (result) {
             self.lastFetchedTimestampWinnerList = Date.now()
             return (result.winnerList || []) as IWinnerListData[]
           }
         } else {
-          console.log('TourneyDetailsV2::getWinnerListNew - RETURN_FROM_CACHE')
+          Logger.info('TourneyDetailsV2::getWinnerListNew - RETURN_FROM_CACHE')
           return (self.winnerList || []) as IWinnerListData[]
         }
       }
@@ -699,6 +673,13 @@ const tourneyDetailsActions = (self) => ({
     }
   }),
 
+  showSnackbarError: (errorMessage: string): void => {
+    self.rootStore.ToasterStore.showSnackbar({
+      status: SNACKBAR_STATUS.PENDING,
+      error: errorMessage
+    } as SnackbarData, ErrorSnackbarOption)
+  },
+
   joinMyTable: flow(function *() {
     Logger.info('TourneyDetailsV2::joinMyTable')
     try {
@@ -709,28 +690,86 @@ const tourneyDetailsActions = (self) => ({
     }
   }),
 
-  observeTable: (roomId?: string): ITableListData | undefined => {
-    Logger.info(`TourneyDetailsV2::observeTable - roomId: ${roomId}`)
-    const tables: ITableListData[] = (self.tableList as ITableListData[])
-      .filter((table) => (roomId ? table.roomId === roomId : table.playerCount > 0))
-      .filter((table) => table !== null)
-
-    if (tables.length) {
-      const table = roomId ? tables[0] : tables[Math.floor(Math.random() * tables.length)]
-      table.tourneyInfo = {
-        tourneyId: self.tourneyId,
-        serverUrl: self.tourneyId,
-        tourneyName: self.tourneyName,
-        lobbyName: self.roomName,
-        screenId: `poker-table-${table.id}`
+  openTableWithUserId: flow(function *(userId: number) {
+    Logger.info(`TourneyDetailsV2::openTableWithUserId - connectorConnected: ${self.connector?.connected} - userId: ${userId}`)
+    try {
+      if (!userId) {
+        self.showSnackbarError('Unable to locate user')
+        return
       }
-      table.maxPlayers = table?.numberOfSeats || 6
-      table.newGameEngine = true
-      return table
-    } else {
-      Logger.info('TourneyDetailsV2::observeTable - Table not found / not supported')
+      if (!self.rootStore?.PokerTables?.canJoinTables) {
+        return GameLobbyUtils.showAlert()
+      }
+      self.rootStore?.setIsTableOpening(true)
+      yield self.joinTourneyLobby({ from: 'openTableWithUserId', timestamp: Date.now() })
+      if (self.room?.observeTableRequest && userId) {
+        const result: IObserveTable = yield self.room.observeTableRequest({ userId })
+        if (result?.isSuccess && result?.tableId && result?.serverAddress && result?.roomName) {
+          const openTable: OpenTableType = {
+            tableId: result.tableId,
+            serverAddress: result.serverAddress,
+            roomId: result.roomName,
+            uniquePlayerId: result.userId || userId,
+            id: result.tableId,
+            isZoom: false,
+            coinTypeId: COIN_TYPE.CASH,
+            newGameEngine: true,
+            gameId: result.gameId || 1,
+            numberOfSeats: result.numberOfSeats || 6,
+            lobbyId: LOBBY_ID.TOURNAMENT
+          }
+          GameLobbyUtils.navigateToTableNavigator([openTable], true, true)
+          return
+        } else if (result?.errorCode === NGE_GENERIC_ERROR_CODES.PLAYER_NOT_SEATED) {
+          self.showSnackbarError('No table found for this player')
+          return
+        }
+      }
+    } catch (error) {
+      Logger.error('TourneyDetailsV2::openTableWithUserId - error:', error)
     }
-    return undefined
+
+    // Showing error as something has gone wrong if reached here
+    self.showSnackbarError('Something went wrong while fetching user table. Please try again')
+    self.rootStore?.setIsTableOpening(false)
+  }),
+
+  openTableWithRoomId: (roomId?: string): void => {
+    Logger.info(`TourneyDetailsV2::openTableWithRoomId - roomId: ${roomId}`)
+    try {
+      if (!self.rootStore?.PokerTables?.canJoinTables) {
+        return GameLobbyUtils.showAlert()
+      }
+
+      const tables: ITableListData[] = (self.tableList as ITableListData[])
+        .filter((table) => (roomId ? table.roomId === roomId : table.playerCount > 0))
+        .filter((table) => table !== null)
+
+      if (tables?.length) {
+        const table = roomId ? tables[0] : tables[Math.floor(Math.random() * tables.length)]
+        if (table?.tableId && table?.serverAddress && table?.roomId) {
+          const openTable: OpenTableType = {
+            tableId: table.tableId,
+            serverAddress: table.serverAddress,
+            roomId: table.roomId,
+            uniquePlayerId: table.uniquePlayerId,
+            id: table.id,
+            isZoom: false,
+            coinTypeId: COIN_TYPE.CASH,
+            newGameEngine: true,
+            gameId: table.gameId || 1,
+            numberOfSeats: table.numberOfSeats || 6,
+            lobbyId: LOBBY_ID.TOURNAMENT
+          }
+          GameLobbyUtils.navigateToTableNavigator([openTable], true, true)
+          return
+        }
+      }
+
+    } catch (error) {
+      Logger.error('TourneyDetailsV2::openTableWithRoomId - error:', error)
+    }
+    self.showSnackbarError('Something went wrong while fetching user table. Please try again')
   }
 })
 

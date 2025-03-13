@@ -68,11 +68,11 @@ interface RankingListRowProps {
   showTableIcon: boolean
   userPrize: IPrizeListData | null | undefined
   isBusted: boolean
-  onTablePress: (roomId?: string) => Promise<void>
+  openTableWithUserId: (userId: number) => Promise<void>
 }
 
 export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((props) => {
-  const { item, isHighlight, isBounty, walletAmount, showTableIcon = false, userPrize, isBusted, onTablePress } = props
+  const { item, isHighlight, isBounty, walletAmount, showTableIcon = false, userPrize, isBusted, openTableWithUserId } = props
 
   const isFadeOut = !userPrize && isBusted
 
@@ -101,9 +101,7 @@ export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((prop
             disabled={!showTableIcon}
             style={[styles.TableLabel, !showTableIcon ? styles.TableLabelHidden : {}]}
             hitSlop={styles.TableLabelHitSlop}
-            onPress={() => {
-              onTablePress(item.roomId)
-            }}
+            onPress={() => { openTableWithUserId(item.userId) }}
           >
             <CustomImageBackground source={images.image_table_link} style={styles.TableImageStyle}>
               <IconHeader onPress={undefined} icon={'header-back'} size={16} color={colors.palette.white} style={styles.IconBack} />

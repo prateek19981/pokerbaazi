@@ -22,7 +22,7 @@ export interface EntriesScreenRowProps {
   item: IRankListData | undefined
   isCurrentUser: boolean
   openCareerProfile: (userId: number, userName: string) => void
-  openTable: (roomId?: string) => void
+  openTableWithUserId: (userId: number) => Promise<void>
   userPrize: IPrizeListData | IWinnerListData | undefined
   showTableIcon: boolean
   isBusted: boolean
@@ -287,7 +287,7 @@ export const EntriesRow: FC<EntriesScreenRowProps> = (props) => {
 
   const {
     item,
-    openTable,
+    openTableWithUserId,
     openCareerProfile,
     isCurrentUser = false,
     userPrize,
@@ -299,10 +299,8 @@ export const EntriesRow: FC<EntriesScreenRowProps> = (props) => {
   } = props
 
   const onTablePress = useCallback((): void => {
-    if (item?.roomId) {
-      openTable(item.roomId)
-    }
-  }, [item?.roomId, openTable])
+    openTableWithUserId(item?.userId || 0)
+  }, [item?.userId, openTableWithUserId])
 
   const onRowPress = useCallback((): void => {
     if (item?.userId && item?.userName) {

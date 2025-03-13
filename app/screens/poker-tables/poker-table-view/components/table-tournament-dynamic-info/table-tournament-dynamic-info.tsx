@@ -26,7 +26,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   const [isLateRegistrationActive, setIsLateRegistrationActive] = useState<boolean>(false)
   const [lateRegistrationInMinutes, setLateRegistrationInMinutes] = useState<number>(0)
   const [isUserBurstout, setIsUserBurstout] = useState<boolean>(true)
-  const [firstPrizeAmount, setFirstPrizeAmount] = useState<number>(0)
+  // const [firstPrizeAmount, setFirstPrizeAmount] = useState<number>(0)
   const [nextPrizeAmount, setNextPrizeAmount] = useState<number>(0)
   const [nextPayJumpAmount, setNextPayJumpAmount] = useState<number>(0)
   const [nextPayJumpRank, setNextPayJumpRank] = useState<number>(0)
@@ -66,7 +66,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
         data.firstPrizeAmount > 1 &&
         data.firstPrizeCoinTypeId === COIN_TYPE.CASH
       ) {
-        setFirstPrizeAmount(data.firstPrizeAmount)
+        // setFirstPrizeAmount(data.firstPrizeAmount)
         // Next Prize & Next Pay Jump
         if (data.nextPrizeAmount && data.nextPrizeCoinTypeId === COIN_TYPE.CASH && data.nextPrizeAmount < data.firstPrizeAmount) {
           setNextPrizeAmount(data.nextPrizeAmount)
@@ -89,7 +89,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
         }
 
       } else {
-        setFirstPrizeAmount(0)
+        // setFirstPrizeAmount(0)
         setNextPrizeAmount(0)
         setNextPayJumpRank(0)
         setNextPayJumpAmount(0)
@@ -140,12 +140,12 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
     return null
   }, [isLateRegistrationActive, lateRegistrationInMinutes, currentStage])
 
-  const FirstPrizeText = useMemo(() => {
-    if (firstPrizeAmount > 0 && [TOURNAMENT_STAGE.TOUR_START, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage as TOURNAMENT_STAGE)) {
-      return <CustomFastText style={styles.TableName}>{`1st Prize: ₹${convertNumberToCommasKLC(firstPrizeAmount, true, false, true)}`}</CustomFastText>
-    }
-    return null
-  }, [firstPrizeAmount, currentStage])
+  // const FirstPrizeText = useMemo(() => {
+  //   if (firstPrizeAmount > 0 && [TOURNAMENT_STAGE.TOUR_START, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage as TOURNAMENT_STAGE)) {
+  //     return <CustomFastText style={styles.TableName}>{`1st Prize: ₹${convertNumberToCommasKLC(firstPrizeAmount, true, false, true)}`}</CustomFastText>
+  //   }
+  //   return null
+  // }, [firstPrizeAmount, currentStage])
 
   const NextPrizeText = useMemo(() => {
     if (nextPrizeAmount > 0 && [TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage as TOURNAMENT_STAGE)) {
@@ -215,7 +215,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   return (
     <>
       {BlindsText}
-      {FirstPrizeText}
+      {/*{FirstPrizeText}*/}
       {NextPrizeText}
       {NextPayJumpText}
       {AverageStackText}

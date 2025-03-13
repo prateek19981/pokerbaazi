@@ -1,13 +1,5 @@
-import {
-  IBlindStructureData,
-  IClubbedPrizeListData,
-  IDynamicLobbyData,
-  IPrizeListData,
-  IRankListData,
-  ITableListData
-} from '@baazi-games/connector-services'
 import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
-import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new.ts'
+import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
 export enum TAB_ITEMS {
@@ -30,26 +22,6 @@ export const InitialTourneyHeaderData: ITourneyHeaderData = {
   isError: false,
   tourneyLobby: null,
   table: null
-}
-
-export interface IMiniTourneyTabData {
-  isLoading: boolean
-  rankListData: IRankListData[]
-  prizeListData: IPrizeListData[]
-  clubbedPrizeListData: IClubbedPrizeListData[]
-  tableListData: ITableListData[]
-  blindListData: IBlindStructureData[]
-  dynamicLobbyData: IDynamicLobbyData | null | undefined
-}
-
-export const InitialMiniTourneyTabData: IMiniTourneyTabData = {
-  isLoading: true,
-  rankListData: [],
-  prizeListData: [],
-  clubbedPrizeListData: [],
-  tableListData: [],
-  blindListData: [],
-  dynamicLobbyData: undefined
 }
 
 export interface IPokerModalMiniTourneyV2Props {

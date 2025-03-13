@@ -1,11 +1,12 @@
 import { getImage } from '@assets'
-import { IClubbedPrizeListData } from '@baazi-games/connector-services'
+import { IClubbedPrizeListData, ICombinedPrizeListData } from '@baazi-games/connector-services'
 import { CustomFastText, CustomFlashList, CustomImage } from '@components'
 import { translate } from '@translate'
 
 import { convertNumberToCommasKLC, images } from '@utils'
-import React, { FunctionComponent, JSX, memo, useCallback } from 'react'
+import React, { FunctionComponent, JSX, memo, useCallback, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
+import { TTourneyDetailsV2Type } from '../../../../../../models/home-tourney-v2'
 import { TabLoader } from '../tab-loader/tab-loader'
 import Reanimated, { FadeIn } from 'react-native-reanimated'
 
@@ -29,12 +30,14 @@ const EmptyList = (): JSX.Element => (
 )
 
 export interface PrizeListProps {
-  clubbedPrizeListData: IClubbedPrizeListData[]
-  isLoading: boolean
+  tourneyLobby: TTourneyDetailsV2Type | null
 }
 
 export const PrizeList: FunctionComponent<PrizeListProps> = memo((props) => {
-  const { isLoading, clubbedPrizeListData } = props
+  const { tourneyLobby } = props
+
+  const [loading, setLoading] = useState(true)
+  const [clubbedPrizeList, setClubbedPrizeList] = useState<IClubbedPrizeListData[]>([])
 
   const renderItem = useCallback(({ item }: { item: IClubbedPrizeListData }): JSX.Element => {
     const { rank, amount, isPrizeTicket } = item
@@ -53,17 +56,32 @@ export const PrizeList: FunctionComponent<PrizeListProps> = memo((props) => {
     )
   }, [])
 
+  const getData = useRef(async () => {
+    setLoading(true)
+    if (tourneyLobby) {
+      const combinedPrizeListData: ICombinedPrizeListData | undefined = await tourneyLobby.getPrizeListNew()
+      if (combinedPrizeListData?.clubbedPrizeList?.length) {
+        setClubbedPrizeList(combinedPrizeListData?.clubbedPrizeList)
+      }
+    }
+    setLoading(false)
+  }).current
+
+  useEffect(() => {
+    getData()
+  }, [])
+
   return (
     <>
       <ListHeader />
-      {isLoading
+      {loading
         ? (
           <TabLoader />
         )
         : (
           <Reanimated.View entering={FadeIn}>
             <CustomFlashList
-              data={clubbedPrizeListData?.length ? clubbedPrizeListData : []}
+              data={clubbedPrizeList?.length ? clubbedPrizeList : []}
               renderItem={renderItem}
               estimatedItemSize={ITEM_HEIGHT}
               keyExtractor={(item) => String(item.rank || item.label)}

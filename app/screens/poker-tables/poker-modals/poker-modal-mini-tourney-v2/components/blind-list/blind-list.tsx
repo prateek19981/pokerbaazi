@@ -1,11 +1,12 @@
-import { IBlindStructureData } from '@baazi-games/connector-services'
+import { DEFAULT_DYNAMIC_DATA, IBlindStructureData, IDynamicLobbyData } from '@baazi-games/connector-services'
 import { CustomFastText, CustomFlashList, CustomTouchableOpacity, GenericErrorLottie } from '@components'
 
 import { convertNumberToCommasKLC, images } from '@utils'
+import { observer } from 'mobx-react-lite'
 import React, { FunctionComponent, JSX, useCallback } from 'react'
 import { View } from 'react-native'
 import Reanimated, { FadeIn } from 'react-native-reanimated'
-import { TabLoader } from '../tab-loader/tab-loader'
+import { TTourneyDetailsV2Type } from '../../../../../../models/home-tourney-v2'
 
 import { ITEM_HEIGHT, styles } from './blind-list.styles'
 
@@ -33,19 +34,21 @@ const EmptyList = (): JSX.Element => (
 )
 
 export interface BlindListProps {
-  blindListData: IBlindStructureData[]
-  currentLevel: number
-  rebuyEndLevel: number
-  isLoading: boolean
+  tourneyLobby: TTourneyDetailsV2Type | null
 }
 
-export const BlindList: FunctionComponent<BlindListProps> = (props) => {
-  const { blindListData, currentLevel = 0, rebuyEndLevel = 0, isLoading } = props
+export const BlindList: FunctionComponent<BlindListProps> = observer((props) => {
+  const { tourneyLobby } = props
 
-  const currentStakeIndex = blindListData.findIndex((item: IBlindStructureData) => currentLevel === item.level)
+  const currentLevel: number = ((tourneyLobby?.dynamicLobbyData || DEFAULT_DYNAMIC_DATA) as IDynamicLobbyData)?.currentBlindLevel?.tournamentLevel || 0
+  const rebuyFinishLevel: number = ((tourneyLobby?.dynamicLobbyData || DEFAULT_DYNAMIC_DATA) as IDynamicLobbyData)?.rebuyFinishLevel || 0
+
+  const currentStakeIndex = tourneyLobby?.stakeDetails?.length ?
+    tourneyLobby.stakeDetails.findIndex((item: IBlindStructureData) => currentLevel === item.level)
+    : -1
 
   const renderItem = useCallback(({ item }: { item: IBlindStructureData }): JSX.Element => {
-    const isRebuyLevel: boolean = rebuyEndLevel === item.level
+    const isRebuyLevel: boolean = rebuyFinishLevel === item.level
     const isCurrentLevel: boolean = currentLevel === item.level
 
     return (
@@ -70,31 +73,25 @@ export const BlindList: FunctionComponent<BlindListProps> = (props) => {
           : null}
       </CustomTouchableOpacity>
     )
-  }, [currentLevel, rebuyEndLevel])
+  }, [currentLevel, rebuyFinishLevel])
 
   return (
     <>
       <ListHeader />
-      {isLoading
-        ? (
-          <TabLoader />
-        )
-        : (
-          <Reanimated.View entering={FadeIn}>
-            <CustomFlashList
-              initialScrollIndex={currentStakeIndex > 2 ? currentStakeIndex - 1 : 0}
-              data={blindListData?.length ? blindListData : []}
-              renderItem={renderItem}
-              estimatedItemSize={ITEM_HEIGHT}
-              showsVerticalScrollIndicator={false}
-              keyExtractor={(item: IBlindStructureData) => String(item.level)}
-              ListEmptyComponent={EmptyList}
-              ItemSeparatorComponent={ItemSeparator}
-              containerStyle={styles.ListContainer}
-              contentContainerStyle={styles.FlashListContentContainer}
-            />
-          </Reanimated.View>
-        )}
+      <Reanimated.View entering={FadeIn}>
+        <CustomFlashList
+          initialScrollIndex={currentStakeIndex > 2 ? currentStakeIndex - 1 : 0}
+          data={tourneyLobby?.stakeDetails?.length ? tourneyLobby?.stakeDetails : []}
+          renderItem={renderItem}
+          estimatedItemSize={ITEM_HEIGHT}
+          showsVerticalScrollIndicator={false}
+          keyExtractor={(item: IBlindStructureData) => String(item.level)}
+          ListEmptyComponent={EmptyList}
+          ItemSeparatorComponent={ItemSeparator}
+          containerStyle={styles.ListContainer}
+          contentContainerStyle={styles.FlashListContentContainer}
+        />
+      </Reanimated.View>
     </>
   )
-}
+})

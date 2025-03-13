@@ -21,24 +21,17 @@ import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FC, useCallback, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
-import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { EntriesRow } from '../entries-row/entries-row'
 import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'
 import { ContentObject, ListHeader } from '../list-header/list-header'
+import { TabScreenProps } from '../tab-screen.props'
 import { makeStyles } from './entries.styles'
 
-export interface EntriesScreenProps {
-  tourney: TourneyType
-  openTable: (roomId?: string) => void
-  tourneyDetails: TTourneyDetailsV2Type
-  showMainSatelliteNudge?: boolean
-}
-
-export const Entries: FC<EntriesScreenProps> = observer((props) => {
+export const Entries: FC<TabScreenProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { openTable, tourney, tourneyDetails } = props
+  const { openTableWithUserId, tourney, tourneyDetails } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -183,7 +176,7 @@ export const Entries: FC<EntriesScreenProps> = observer((props) => {
         userPrize={userPrize}
         isCurrentUser={item.isFooter && (item.userId === currentUser?.userId)}
         item={item}
-        openTable={openTable}
+        openTableWithUserId={openTableWithUserId}
         openCareerProfile={openCareerProfile}
         showTableIcon={showTableIcon}
         isBusted={isBusted}
@@ -196,7 +189,7 @@ export const Entries: FC<EntriesScreenProps> = observer((props) => {
     showPrize,
     tournamentStatus,
     currentUser?.userName,
-    openTable,
+    openTableWithUserId,
     openCareerProfile,
     currentBigBlind,
     store.PokerTables.isStackInBBTourney,

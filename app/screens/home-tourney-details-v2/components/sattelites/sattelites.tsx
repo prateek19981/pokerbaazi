@@ -7,23 +7,16 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 
 import { TourneyListItem } from '@components'
 import { useStores } from '@models'
-import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { convertParentSattyToTourneyType } from '../../utils/helper'
+import { TabScreenProps } from '../tab-screen.props'
 
 import { makeStyles } from './sattelites.styles'
 import { useTheme } from '@theme'
 import { SatelliteNudge } from '../sattelite-nudge/sattelite-nudge'
 
-export interface SattelitesProps {
-  tourney: TourneyType
-  openTable: (roomId?: string) => void
-  tourneyDetails: TTourneyDetailsV2Type
-  showMainSatelliteNudge?: boolean
-}
-
 const ITEM_HEIGHT = 102
 
-export const Sattelites: FC<SattelitesProps> = observer((props) => {
+export const Sattelites: FC<TabScreenProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
 

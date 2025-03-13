@@ -18,8 +18,8 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FC, useCallback, useMemo, useRef } from 'react'
 import { View } from 'react-native'
-import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { ContentObject, ListHeader } from '../list-header/list-header'
+import { TabScreenProps } from '../tab-screen.props'
 
 import { ITEM_HEIGHT, makeStyles } from './tables.styles'
 
@@ -63,19 +63,12 @@ const MinMaxComponent: FC<IMinMaxComponentProps> = (props) => {
   }
 }
 
-export interface TablesScreenProps {
-  tourney: TourneyType
-  openTable: (roomId?: string) => void
-  tourneyDetails: TTourneyDetailsV2Type
-  showMainSatelliteNudge?: boolean
-}
-
-export const Tables: FC<TablesScreenProps> = observer((props) => {
+export const Tables: FC<TabScreenProps> = observer((props) => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { openTable, tourneyDetails } = props
+  const { openTableWithRoomId, tourneyDetails } = props
 
   const dynamicLobbyData: IDynamicLobbyData = tourneyDetails?.dynamicLobbyData
     ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
@@ -121,7 +114,7 @@ export const Tables: FC<TablesScreenProps> = observer((props) => {
     const isOpenTable = openTablesRoomIds.includes(item.tableId)
 
     return (
-      <CustomTouchableOpacity style={styles.ItemContainer} onPress={() => openTable(item.roomId)}>
+      <CustomTouchableOpacity style={styles.ItemContainer} onPress={() => openTableWithRoomId(item.roomId)}>
         <CustomShadowedView style={styles.ItemContentContainer}>
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection="right" />}
           <View style={styles.FirstItemOfRow}>
@@ -145,7 +138,7 @@ export const Tables: FC<TablesScreenProps> = observer((props) => {
         </CustomShadowedView>
       </CustomTouchableOpacity>
     )
-  }, [store.PokerTables.openTablesRoomIds, store.PokerTables.isStackInBBTourney, currentBigBlind, openTable])
+  }, [store.PokerTables.openTablesRoomIds, store.PokerTables.isStackInBBTourney, currentBigBlind, openTableWithRoomId])
 
   const onBBToggle = useRef(() => {
     store.PokerTables.toggleStackInBB(true)
