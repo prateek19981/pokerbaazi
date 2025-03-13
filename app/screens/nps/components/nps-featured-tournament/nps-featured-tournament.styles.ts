@@ -215,7 +215,6 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CardBottomContainer: {
-    // height: TOURNEY_CARD_BOTTOM_HEIGHT,
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',

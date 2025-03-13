@@ -20,7 +20,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SectionStroke: {
-    // borderWidth: 0.5,
     borderColor: colors.palette.black8004
   } as ViewStyle,
 

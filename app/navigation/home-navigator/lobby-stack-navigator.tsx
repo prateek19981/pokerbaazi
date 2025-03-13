@@ -153,7 +153,7 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore): JSX.Element =
           key={tabItem.name}
           name="NPS"
           getComponent={() => getScreen('NPS')}
-          options={{ ...getTabOptions(FooterTabsMain.NpsHomeScreen, null), ...(tabItem.options || {}) }}
+          options={{ ...getTabOptions(store.AppStaticConfigStore.npsUserConfig.isNPSPostEnabled ? FooterTabsMain.NpsHomeScreenPost : FooterTabsMain.NpsHomeScreen, null), ...(tabItem.options || {}) }}
           listeners={mainTabBarListeners}
         />
       )

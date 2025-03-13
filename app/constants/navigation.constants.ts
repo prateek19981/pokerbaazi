@@ -147,6 +147,21 @@ export const FooterTabsMain: TabItemsData = {
       width: 20
     }
   },
+  NpsHomeScreenPost: {
+    iconActive: 'footer-nps-active',
+    iconInactive: 'footer-nps-inactive',
+    key: 'nps-home',
+    label: 'NPC',
+    isDark: true,
+    isLottie: true,
+    lottieLight: Lotties.NPSBottom,
+    lottieDark: Lotties.NPSBottomTap,
+    lottieSpeed: 1,
+    lottieStyle: {
+      height: 20,
+      width: 20
+    }
+  },
   Winners: {
     iconActive: 'footer-winners-active',
     iconInactive: 'footer-winners-inactive',

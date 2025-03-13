@@ -1,3 +1,4 @@
+import { NPSPhase } from '@constants'
 import React, { ReactElement, useCallback, useEffect, useRef, useState } from 'react'
 import {  useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
@@ -7,7 +8,7 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { ExpoAudioPlayer, images } from '@utils'
 import { colors } from '@theme'
-import {Audio} from 'expo-av'
+import { Audio } from 'expo-av'
 import {
   CustomPlotlineWidget,
   CustomView,
@@ -19,7 +20,36 @@ import {
 } from '@components'
 import { getActiveBanners } from '../../models/app-config'
 import { NPSSectionType } from '../../models/nps'
-import { NPSCarousel, NPSRank, NPSLeadersPromotionsCarousel, NPSLinearVideo, NPSGridVideo, NpsFooter, NpsShortsVideo, NPSVideoCarousel, NPSFloatingButton, NPSWinners, NpsNpcRank, NpsFeaturedTournament, NpsForMoreUpdate, NpsShortsLinearVideo, NPSNewUpdatesSection } from './components'
+import {
+  NPSCarousel,
+  NPSPortalProvider,
+  NPSRank,
+  NPSLeadersPromotionsCarousel,
+  NPSLinearVideo,
+  NPSGridVideo,
+  NpsFooter,
+  NpsShortsVideo,
+  NPSVideoCarousel,
+  NPSFloatingButton,
+  NPSWinners,
+  NpsNpcRank,
+  NpsFeaturedTournament,
+  NpsForMoreUpdate,
+  NpsShortsLinearVideo,
+  NPSNewUpdatesSection,
+  NpsRoundModal,
+  NullableNpsRoundObj,
+  NPSStateHeroes,
+  NPSOfflineSchedule,
+  NpsPokerChampionshipContenders,
+  NpsLeaderboardList,
+  NpsStartInTimer,
+  NpsPostChampion,
+  NpsMostHypedPlayer,
+  NpsMyPerformance,
+  DuringTimer
+} from './components'
+
 import { styles } from './nps.styles.ts'
 
 type NPSProps = object
@@ -27,10 +57,12 @@ type NPSProps = object
 export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
 
   const store = useStores()
-  const { npsMusicConfig } = store.AppStaticConfigStore
+  const { npsMusicConfig, npsUserConfig } = store.AppStaticConfigStore
+  const { isNPSPostEnabled } = npsUserConfig || {}
   const scrollY = useSharedValue(0, true)
   const sound = useRef<null|Audio.Sound>(null)
   const [otherIngress, setOtherIngress] = useState(false)
+  const [npsRound, setNPSRound] = useState<NullableNpsRoundObj>(null)
 
   const scrollViewRef = useRef(null)
 
@@ -38,7 +70,16 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
     scrollY.value = y
   })
 
-  const { npsHomeSectionsConfig, activeTabData, playAudio } = store.NPSStore
+  const {
+    npsHomeSectionsConfig,
+    activeTabData,
+    playAudio,
+    currentStateHero,
+    userList = [],
+    npsPhase,
+    phaseWiseSectionsMapping = {}
+  } = store.NPSStore
+  const isCurrentStateHero = !!Object.keys(currentStateHero || {}).length
   const { playOnLaunch } = store.AudioPlayerStore
 
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false)
@@ -48,8 +89,11 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
   useEffect(() => {
     (async (): Promise<void> => {
       setIsLoading(true)
-      await store.NPSStore.getNPSHomeSectionsConfig()
+      const npsLeaderboardId = await store.NPSStore.getNPSHomeSectionsConfig()
       homeSectionsBanners.current = await store.NPSStore.getNPSHomeSectionsData()
+      store.NPSStore.fetchNpsNpcTournamentData(npsLeaderboardId)
+      store.NPSStore.fetchNpsPostStaticDetails()
+      store.NPSStore.getNpsUserFireLikes()
       setIsLoading(false)
     })()
   }, [store.NPSStore])
@@ -58,6 +102,7 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
     const backBtn = activeTabData && activeTabData?.key !== 'nps-home'
     setOtherIngress(backBtn)
   }, [activeTabData])
+
   const handleAudioEnd = async () => {
     store.NPSStore.setPlayAudio(false)
     if (sound.current) {
@@ -92,8 +137,10 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
 
   const fetchSectionData = (sectionName: string): DeeplinkNavigationDataType[] => getActiveBanners(homeSectionsBanners.current?.[sectionName] || [])
 
-  const renderSection = useCallback(({ item }): React.ReactElement | null => {
+  const renderSection = useCallback(({ item, index }): React.ReactElement | null => {
     const { sectionType, sectionGridType, sectionName, data, sectionTitle, sectionDesc, order } = item
+
+    if (!(phaseWiseSectionsMapping[npsPhase] || []).includes(sectionGridType) && isNPSPostEnabled) return null
 
     if (sectionType === 'banner') {
       switch (sectionGridType) {
@@ -108,6 +155,10 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
               <CustomPlotlineWidget testID={'nps_dynamic_leaderboard_banner_bottom'} />
             </>
           )
+        case NPSSectionType.NpsStatsInTimer:
+          return <NpsStartInTimer />
+        case NPSSectionType.NpsLeaderboardList:
+          return <NpsLeaderboardList sectionTitle={sectionTitle} sectionDesc={sectionDesc} />
         case NPSSectionType.FeaturedTurnament:
           return (
             <>
@@ -226,6 +277,71 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
               <CustomPlotlineWidget testID={'nps_home_static_banner_bottom_2'} />
             </>
           )
+        case NPSSectionType.NpsOfflineSchedule:
+          return (
+            <>
+              <NPSOfflineSchedule
+                setNPSRound={setNPSRound}
+                sectionTitle={sectionTitle}
+                sectionDesc={sectionDesc}
+              />
+            </>
+          )
+        case NPSSectionType.NpsStateHeroes:
+          return (
+            <>
+              <NPSStateHeroes
+                npsLeaderboardId={data.leaderBoardId}
+                data={currentStateHero}
+              />
+            </>
+          )
+        case NPSSectionType.NpsPostChampionHeader:
+          return (
+            <>
+              <NpsPostChampion scrollY={scrollY}/>
+            </>
+          )
+        case NPSSectionType.NpsPostMostHypedPlayer:
+          return (
+            <NpsMostHypedPlayer
+              sectionTitle={sectionTitle}
+            />
+          )
+        case NPSSectionType.NpsPostMyPerformance:
+          return (
+            <NpsMyPerformance
+              sectionTitle={sectionTitle}
+            />
+          )
+        case NPSSectionType.NpsContenders:
+        // Get all occurrences of NpsContenders in the sections array
+        {
+          const allNpsContenders = npsHomeSectionsConfig.filter((section: any) => section?.sectionGridType === NPSSectionType.NpsContenders)
+
+          if (isCurrentStateHero) {
+            // Render the second occurrence if it exists
+            if (allNpsContenders.length > 1 && npsHomeSectionsConfig[index] === allNpsContenders[1]) {
+              return (
+                <NpsPokerChampionshipContenders
+                  sectionTitle={sectionTitle}
+                  npsContendersList={userList.slice(0, 12)}
+                />
+              )
+            }
+          } else {
+            // Render the first occurrence
+            if (npsHomeSectionsConfig[index] === allNpsContenders[0]) {
+              return (
+                <NpsPokerChampionshipContenders
+                  sectionTitle={sectionTitle}
+                  npsContendersList={userList.slice(0, 12)}
+                />
+              )
+            }
+          }
+          return null
+        } // Skip the extra occurrence
         default:
           return null
       }
@@ -266,7 +382,7 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
     }
 
     return null // If no match, return null
-  }, [])
+  }, [isCurrentStateHero, currentStateHero, userList, npsPhase])
 
   const onRefresh = async (): Promise<void> => {
     setIsRefreshing(true)
@@ -282,39 +398,42 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
     lottieSource={images.image_no_user}
   />
 
-  const ListFooterComponent = (): React.ReactElement => <NpsFooter title={'NPS 2025: Terms & Conditions'}/>
+  const ListFooterComponent = (): React.ReactElement => <NpsFooter title={isNPSPostEnabled ? 'Terms & Conditions' : 'NPS 2025: Terms & Conditions'} isNPSPostEnabled = {isNPSPostEnabled}/>
 
   const list = store.AppStaticConfigStore?.npsUserConfig?.buttonList || []
 
   return (
-    <CustomView style={styles.Container}>
-      <ScreenHeaderScrollableOverflow scrollY={scrollY} />
-      {isLoading
-        ? <ShimmerLoader isShimmer={false} color={colors.palette.white008} /> :
-        <ReanimatedFlatList
-          ref={scrollViewRef}
-          showsVerticalScrollIndicator={false}
-          onScroll={onScrollListener}
-          contentContainerStyle={(list.length > 0) ? styles.ContentContainerWithButton : styles.ContentContainer}
-          refreshing={isRefreshing}
-          onRefresh={onRefresh}
-          data={npsHomeSectionsConfig}
-          renderItem={renderSection}
-          keyExtractor={(item, index) => `${item.order}_${index}`}
-          // ListHeaderComponent={ListHeaderComponent}
-          ListEmptyComponent={ListEmptyComponent}
-          ListFooterComponent={ListFooterComponent}
+    <NPSPortalProvider>
+      <CustomView style={styles.Container}>
+        <ScreenHeaderScrollableOverflow scrollY={scrollY} />
+        {isLoading || !npsPhase ? (
+          <ShimmerLoader isShimmer={false} color={colors.palette.white008} />
+        ) : (
+          <ReanimatedFlatList
+            ref={scrollViewRef}
+            showsVerticalScrollIndicator={false}
+            onScroll={onScrollListener}
+            contentContainerStyle={list.length > 0 ? styles.ContentContainerWithButton : styles.ContentContainer}
+            refreshing={isRefreshing}
+            onRefresh={onRefresh}
+            data={npsHomeSectionsConfig}
+            renderItem={renderSection}
+            keyExtractor={(item, index) => `${item.order}_${index}`}
+            ListEmptyComponent={ListEmptyComponent}
+            ListFooterComponent={ListFooterComponent}
+          />
+        )}
+        <ScreenHeaderScrollable
+          scrollY={scrollY}
+          dividerOffset={120}
+          title={isNPSPostEnabled ? (npsPhase === NPSPhase.PRE ? 'National Poker Champion' : '') : 'National Poker Series 2025'}
+          scrollableHeaderBackgroundStyle={styles.ScrollableHeaderStyle}
+          titleStyle={styles.HeaderTitle}
         />
-      }
-      <ScreenHeaderScrollable
-        scrollY={scrollY}
-        dividerOffset={120}
-        title={'National Poker Series 2025'}
-        scrollableHeaderBackgroundStyle={styles.ScrollableHeaderStyle}
-        titleStyle={styles.HeaderTitle}
-        {...(otherIngress ? {} : { leftComponent: <></> })}
-      />
-      { (list?.length > 0) && <NPSFloatingButton isTab={!otherIngress} />}
-    </CustomView>
+        {list?.length > 0 && <NPSFloatingButton isTab={!otherIngress} />}
+        <NpsRoundModal npsModal={npsRound} isTab={!otherIngress} setNPSModal={setNPSRound} />
+        {npsPhase === NPSPhase.DURING && <DuringTimer />}
+      </CustomView>
+    </NPSPortalProvider>
   )
 })

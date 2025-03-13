@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
     width: 43,
     aspectRatio: 1
   } as ViewStyle,
+
   MedalAnimationParent: {
     borderWidth: 1,
     borderRadius: 43,
@@ -13,6 +14,7 @@ export const styles = StyleSheet.create({
     marginBottom: 22,
     overflow: 'hidden'
   } as ViewStyle,
+
   MedalAnimationParentWithoutBorder: {
     borderRadius: 43,
     marginBottom: 22,

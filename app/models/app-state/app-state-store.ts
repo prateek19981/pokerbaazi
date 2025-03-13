@@ -912,6 +912,10 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.trophiesTutorialCount = count
   },
 
+  setUserLikes: (userId: string, likes: number): void => {
+    self.selfLastFireLikes.set(userId, likes)
+  },
+
   deleteNpcFreerollData: (): void => {
     self.deleteUserFireStoreData(['npc_freeroll_prize'])
   },
@@ -1236,7 +1240,8 @@ export const AppStateModel = types
     poyLeaderboardHomeModalSeenDate: '',
     configVersion: 0,
     selectedNGECashEnvironment: Device.isProd ? 'prod' : 'qa',
-    selectedNGETourneyEnvironment: Device.isProd ? 'prod' : 'tour-env-pb-pre-prod'
+    selectedNGETourneyEnvironment: Device.isProd ? 'prod' : 'tour-env-pb-pre-prod',
+    selfLastFireLikes: types.map(types.number)
   })
   .volatile(() => ({
     fsUserData: null,

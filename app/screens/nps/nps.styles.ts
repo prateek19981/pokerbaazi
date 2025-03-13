@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ScrollableHeaderStyle: {
-    backgroundColor: colors.palette.black
+    backgroundColor: colors.palette.black00
   } as ViewStyle
 
 })

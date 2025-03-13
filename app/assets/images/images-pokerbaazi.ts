@@ -552,6 +552,40 @@ export const AllImages = [
   'gold_label',
   'silver_label',
   'bronze_label',
+  'nps_players',
+  'nps_starting_stack',
+  'nps_points_calculation_bg',
+  'nps_offline_header_bg',
+  'nps_elimination_point',
+  'nps_winners_rewards',
+  'nps_badge_1',
+  'nps_badge_2',
+  'nps_badge_3',
+  'nps_badge_arrow_left',
+  'nps_badge_arrow_right',
+  'nps_badge_star',
+  'nps_start_clock',
+  'nps_blinds_up',
+  'nps_event_complete',
+  'nps_starting_stack_card',
+  'nps_blinds_up_card',
+  'nps_card_more_less',
+  'nps_chill_bg',
+  'nps_you_state_hero_header_bg',
+  'nps_yours_state_hero_header_bg',
+  'nps_state_hero_bg',
+  'nps_state_hero_sharing_bg',
+  'nps_state_hero_ticket',
+  'nps_top_12_players_bg',
+  'nps_user_crown',
+  'nps_user_medal_bg',
+  'nps_user_score',
+  'nps_user_money',
+  'nps_fire',
+  'nps_status',
+  'nps_contenders_bg',
+  'nps_players_ranking_crown',
+  'nps_contenders_rank_bg',
 
   //Personalised Target
   'image_hand_coin_icon',
@@ -673,6 +707,23 @@ export const AllImages = [
   'image_nps_not_played',
   'image_nps_tap_flip',
   'image_nps_video_thumbnail',
+  'image_nps_lb_top_bg',
+  'image_nps_lb_first_card',
+  'image_nps_lb_second_card',
+  'image_nps_lb_third_card',
+  'image_nps_lb_other_card',
+  'image_nps_lb_qualifier',
+  'image_nps_start_in',
+  'image_nps_ipm_free_ticket',
+  'image_nps_line_star',
+  'image_nps_medal_circle',
+  'image_nps_my_state_rank',
+  'image_nps_ticket_bg',
+  'image_nps_user_grey_ring',
+  'image_nps_post_champion_bg',
+  'image_nps_post_three_medals',
+  'image_nps_champion',
+  'image_nps_fire_icon',
   // NPC
   'image_npc_gold_info',
   'image_npc_header_bg',
@@ -1250,6 +1301,42 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'gold_label': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/gold-label.webp`)
     case 'silver_label': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/silver-label.webp`)
     case 'bronze_label': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/bronze-label.webp`)
+    case 'nps_starting_stack': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-starting-stack.webp`)
+    case 'nps_players': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-players.webp`)
+    case 'nps_points_calculation_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-points-calculation-bg.webp`)
+    case 'nps_offline_header_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-offline-header-bg.webp`)
+
+    case 'nps_elimination_point': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-elimination-point.webp`)
+    case 'nps_winners_rewards': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-winners-rewards.webp`)
+    case 'nps_badge_1': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-badge-1.webp`)
+    case 'nps_badge_2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-badge-2.webp`)
+    case 'nps_badge_3': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-badge-3.webp`)
+    case 'nps_badge_arrow_left': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-badge-arrow-left.webp`)
+    case 'nps_badge_arrow_right': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-badge-arrow-right.webp`)
+    case 'nps_badge_star': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-badge-star.webp`)
+    case 'nps_start_clock': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-start-clock.webp`)
+
+    case 'nps_blinds_up': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-blinds-up.webp`)
+    case 'nps_event_complete': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-event-complete.webp`)
+    case 'nps_starting_stack_card': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-starting-stack-card.webp`)
+    case 'nps_blinds_up_card': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-blinds-up-card.webp`)
+    case 'nps_card_more_less': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-card-more-less.webp`)
+    case 'nps_chill_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-chill-bg.webp`)
+    case 'nps_you_state_hero_header_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-you-state-hero-header-bg.webp`)
+    case 'nps_yours_state_hero_header_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-yours-state-hero-header-bg.webp`)
+    case 'nps_state_hero_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-state-hero-bg.webp`)
+    case 'nps_state_hero_sharing_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-state-hero-sharing-bg.webp`)
+    case 'nps_state_hero_ticket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-state-hero-ticket.webp`)
+    case 'nps_top_12_players_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-top-12-players-bg.webp`)
+    case 'nps_user_crown': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-user-crown.webp`)
+    case 'nps_user_medal_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-user-medal-bg.webp`)
+    case 'nps_user_score': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-user-score.webp`)
+    case 'nps_user_money': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-user-money.webp`)
+    case 'nps_fire': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-fire.webp`)
+    case 'nps_status': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-status.webp`)
+    case 'nps_contenders_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-contenders-bg.webp`)
+    case 'nps_players_ranking_crown': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-players-ranking-crown.webp`)
+    case 'nps_contenders_rank_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-contenders-rank-bg.webp`)
 
     case 'gold_ring': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-rings/gold-ring.webp`)
     case 'silver_ring': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatar-rings/silver-ring.webp`)
@@ -1421,6 +1508,24 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'image_nps_medal_bronze': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-medal-bronze.webp`)
     case 'image_nps_not_played': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-not-played.webp`)
     case 'image_nps_tap_flip': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-tap-flip.webp`)
+    case 'image_nps_lb_top_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-lb-top-bg.webp`)
+    case 'image_nps_lb_first_card': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/first-card.webp`)
+    case 'image_nps_lb_second_card': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/second-card.webp`)
+    case 'image_nps_lb_third_card': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/third-card.webp`)
+    case 'image_nps_lb_other_card': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/other-card.webp`)
+    case 'image_nps_lb_qualifier': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/qualifier.webp`)
+    case 'image_nps_start_in': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-starts-in.webp`)
+    case 'image_nps_ipm_free_ticket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/ipm-free-ticket.webp`)
+    case 'image_nps_line_star': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/line-star.webp`)
+    case 'image_nps_medal_circle': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/medal-circle.webp`)
+    case 'image_nps_my_state_rank': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/my-state-rank.webp`)
+    case 'image_nps_ticket_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/ticket-bg.webp`)
+    case 'image_nps_user_grey_ring': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/user-grey-ring.webp`)
+    case 'image_nps_post_champion_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-post-champion-bg.webp`)
+    case 'image_nps_post_three_medals': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-three-medals.webp`)
+    case 'image_nps_champion': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/champion.webp`)
+    case 'image_nps_fire_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-likes-fire-icon.webp`)
+
     default: return null
   }
 }

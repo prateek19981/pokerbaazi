@@ -93,6 +93,8 @@ export default {
   PAYMENT_RETURN_URL: 'https://www.pokerbaazi.com/deposits-and-withdrawals',
   RESPONSIBLE_GAMING_URL: 'https://www.pokerbaazi.com/responsible-gaming',
   SUPPORT_PRE_LOGIN: 'https://mobile.pokerbaazi.com/static-web/faq-guest.html',
+  NPS_TERMS_CONDITIONS: 'https://msite.pokerbaazi.com/npstnc',
+  NPS_OFFLINE_SCHEDULE: 'https://msite.pokerbaazi.com/howitworksnpc',
 
   // Poker Practice App
   SUPPORT_FREE: 'https://www.pokerbaazi.net/contact-us?type=app',

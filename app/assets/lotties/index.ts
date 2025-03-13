@@ -230,15 +230,22 @@ export const Lotties = {
 
   CircleIconAlert: require('./dot-lottie/circle-icon-alert.lottie'),
 
-  NPSDuring: {uri: 'nps_during.lottie'},
+  NPSDuring: { uri: 'nps_during.lottie' },
 
   InviteLetter: require('./json/invite.json'),
 
   /** NPC Glorification */
   CrownShowNPC: { uri: 'npc_glorify_crown.lottie' },
-  CrownHideNPC: { uri: 'npc_hide_crown.lottie'},
+  CrownHideNPC: { uri: 'npc_hide_crown.lottie' },
 
-  ShuffledUpDeal: {uri: 'shuffled_up_deal.lottie'}
+  ShuffledUpDeal: { uri: 'shuffled_up_deal.lottie' },
+
+  /** NPC Post */
+  FireContenders: require('./json/fire_contenders.json'),
+  FireHero: require('./json/fire_state_hero.json'),
+  NPSBottom: require('./json/nps_bottom.json'),
+  NPSBottomTap: require('./json/nps_bottom_aftertap.json'),
+  NPSPostChampion: require('./json/nps_post_champion.json')
 }
 
 export const getEmojiSource = (lottieId: number, required = false): { uri: string } =>
