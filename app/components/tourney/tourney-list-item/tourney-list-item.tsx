@@ -242,8 +242,8 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
               ]}
             >
               <View style={styles.TournamentTimeView}>
-                <CustomFastText testID={`${testID}-date`} style={styles.TournamentDateText} numberOfLines={1}>{date}</CustomFastText>
-                <CustomFastText style={[styles.TournamentDateText, styles.TournamentTimeText]} numberOfLines={1}>{` ${time}`}</CustomFastText>
+                <CustomFastText testID={`${testID}-date`} style={styles.TournamentDateText} numberOfLines={1}>{`${date} `}</CustomFastText>
+                <CustomFastText testID={`${testID}-time`} style={[styles.TournamentDateText, styles.TournamentTimeText]} numberOfLines={1}>{time}</CustomFastText>
               </View>
               <View
                 testID={`${testID}-register`}

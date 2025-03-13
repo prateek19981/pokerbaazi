@@ -146,16 +146,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TournamentTimeView: {
     flex: 1,
     flexDirection: 'row',
-    alignItems: 'baseline',
-    paddingLeft: 4
+    alignItems: 'center',
+    paddingHorizontal: 4
   } as ViewStyle,
 
   TournamentDateText: {
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
     fontSize: 10,
-    textAlignVertical: 'center',
-    alignItems: 'center'
+    lineHeight: 15
   } as TextStyle,
 
   TournamentTimeText: {

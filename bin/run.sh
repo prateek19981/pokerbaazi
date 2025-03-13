@@ -5,6 +5,7 @@
 # - Build type  - debug  | staging | release
 # - Environment - test   | prod    |
 # - App Type    - school | free    |
+# - simulator   - iPhone 16 Pro Max
 
 if [[ $1 == 'ios' ]]; then
 
@@ -30,10 +31,14 @@ if [[ $1 == 'ios' ]]; then
           APP_TYPE='Free'
       fi
 
+      if [[ $4 != '' ]]; then
+        SIMULATOR="--simulator='$4'"
+      fi
+
       SCHEME="$BUILD_TYPE$ENVIRONMENT$APP_TYPE"
   fi
 
-  COMMAND="${COMMAND} --scheme ${SCHEME} --mode ${SCHEME}"
+  COMMAND="${COMMAND} --scheme ${SCHEME} --mode ${SCHEME} ${SIMULATOR}"
 
 elif [[ $1 == 'android' ]]; then
   COMMAND='run-android'
