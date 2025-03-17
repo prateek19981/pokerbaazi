@@ -10,7 +10,7 @@ import {
   ReactNativeModal,
   ScreenHeader
 } from '@components'
-import { GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TOURNEY_LIST_STATUS, TourneyDetailsPresets } from '@constants'
+import { COIN_TYPE, GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TOURNEY_LIST_STATUS, TourneyDetailsPresets } from '@constants'
 import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
@@ -167,7 +167,8 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsV2P
     isUserRegistered = false,
     description = '',
     isTourneyOnBreak = false,
-    tourneyStatus = -1
+    tourneyStatus = -1,
+    tourneyCoinType = COIN_TYPE.CASH
   } = tournamentDetails
 
   const [isRefreshing, setRefreshing] = useState<boolean>(false)
@@ -451,6 +452,7 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsV2P
                   isBreak={isTourneyOnBreak}
                   buyIn={buyIn}
                   showMainSatelliteNudge={showMainSatelliteNudge}
+                  isTicketOnly={tourneyCoinType === COIN_TYPE.TICKET}
                 />
               </>
             )

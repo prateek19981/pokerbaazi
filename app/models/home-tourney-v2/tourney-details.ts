@@ -53,7 +53,7 @@ export const TOURNEY_REQUESTS_CACHE_DURATION: TLastFetchedTimestamps = {
   [TOURNEY_REQUESTS.WINNER_LIST]: 10 * 1000
 }
 
-export type TTourneyRequestsReturnType = Promise<void | undefined | IDynamicLobbyData | IRankListData[] | IUserTableListData | ICombinedPrizeListData | IWinnerListData[]>[]
+export type TTourneyRequestsReturnType = Promise<void | undefined | IDynamicLobbyData | IRankListData[] | IUserTableListData | ICombinedPrizeListData | IWinnerListData[] | ITourneyDetails>[]
 
 const initialState = {
   tournamentDetails: {},
@@ -356,7 +356,7 @@ const tourneyDetailsActions = (self) => ({
         )
 
         if (shouldRequest) {
-          console.warn('TourneyDetailsV2::getTourneyDetails - FETCHING_NEW')
+          console.log('TourneyDetailsV2::getTourneyDetails - FETCHING_NEW')
           const result = yield self.room.getTourneyDetails()
           if (result?.details) {
             self.lastFetchedTimestampTourneyDetails = Date.now()
@@ -364,7 +364,7 @@ const tourneyDetailsActions = (self) => ({
             return result.details as ITourneyDetails
           }
         } else {
-          console.warn('TourneyDetailsV2::getTourneyDetails - RETURN_FROM_CACHE')
+          console.log('TourneyDetailsV2::getTourneyDetails - RETURN_FROM_CACHE')
           return self.tournamentDetails as ITourneyDetails
         }
       }
@@ -450,14 +450,14 @@ const tourneyDetailsActions = (self) => ({
         )
 
         if (shouldRequest) {
-          console.warn('TourneyDetailsV2::getUserDynamicLobbyData - FETCHING_NEW')
+          console.log('TourneyDetailsV2::getUserDynamicLobbyData - FETCHING_NEW')
           const result = yield self.room.getUserDynamicLobbyData()
           if (result) {
             self.lastFetchedTimestampUserDynamicLobbyData = Date.now()
             return result as IUserDynamicLobbyData
           }
         } else {
-          console.warn('TourneyDetailsV2::getUserDynamicLobbyData - RETURN_FROM_CACHE')
+          console.log('TourneyDetailsV2::getUserDynamicLobbyData - RETURN_FROM_CACHE')
           return self.userDynamicLobbyData
         }
       }
@@ -491,7 +491,7 @@ const tourneyDetailsActions = (self) => ({
         )
 
         if (shouldRequest) {
-          console.warn('TourneyDetailsV2::getTableListNew - FETCHING_NEW')
+          console.log('TourneyDetailsV2::getTableListNew - FETCHING_NEW')
           const result = yield self.room.getTableList()
           if (result) {
             self.lastFetchedTimestampTableList = Date.now()
@@ -501,7 +501,7 @@ const tourneyDetailsActions = (self) => ({
             } as IUserTableListData
           }
         } else {
-          console.warn('TourneyDetailsV2::getTableListNew - RETURN_FROM_CACHE')
+          console.log('TourneyDetailsV2::getTableListNew - RETURN_FROM_CACHE')
           return {
             tableList: self.tableList as ITableListData[],
             userTableMapping: self.userTableMapping as IUserTableMapping
@@ -541,7 +541,7 @@ const tourneyDetailsActions = (self) => ({
         )
 
         if (shouldRequest) {
-          console.warn('TourneyDetailsV2::getRankListNew - FETCHING_NEW')
+          console.log('TourneyDetailsV2::getRankListNew - FETCHING_NEW')
           const result = yield self.room.getRankList()
           if (result) {
             const entries: IRankListData[] = result.playerEntriesList?.length ? result.playerEntriesList : []
@@ -567,7 +567,7 @@ const tourneyDetailsActions = (self) => ({
             return playerEntriesList
           }
         } else {
-          console.warn('TourneyDetailsV2::getRankListNew - RETURN_FROM_CACHE')
+          console.log('TourneyDetailsV2::getRankListNew - RETURN_FROM_CACHE')
           return self.playerEntriesList
         }
       }
@@ -601,7 +601,7 @@ const tourneyDetailsActions = (self) => ({
         )
 
         if (shouldRequest) {
-          console.warn('TourneyDetailsV2::getPrizeListNew - FETCHING_NEW')
+          console.log('TourneyDetailsV2::getPrizeListNew - FETCHING_NEW')
           const result = yield self.room.getPrizeList()
           if (result) {
             self.lastFetchedTimestampPrizeList = Date.now()
@@ -611,7 +611,7 @@ const tourneyDetailsActions = (self) => ({
             } as ICombinedPrizeListData
           }
         } else {
-          console.warn('TourneyDetailsV2::getPrizeListNew - RETURN_FROM_CACHE')
+          console.log('TourneyDetailsV2::getPrizeListNew - RETURN_FROM_CACHE')
           return {
             clubbedPrizeList: self.clubbedPrizeList as IClubbedPrizeListData[],
             prizeList: self.prizeList as IPrizeListData[]
@@ -651,14 +651,14 @@ const tourneyDetailsActions = (self) => ({
         )
 
         if (shouldRequest) {
-          console.warn('TourneyDetailsV2::getWinnerListNew - FETCHING_NEW')
+          console.log('TourneyDetailsV2::getWinnerListNew - FETCHING_NEW')
           const result = yield self.room.getWinnerList()
           if (result) {
             self.lastFetchedTimestampWinnerList = Date.now()
             return (result.winnerList || []) as IWinnerListData[]
           }
         } else {
-          console.warn('TourneyDetailsV2::getWinnerListNew - RETURN_FROM_CACHE')
+          console.log('TourneyDetailsV2::getWinnerListNew - RETURN_FROM_CACHE')
           return (self.winnerList || []) as IWinnerListData[]
         }
       }

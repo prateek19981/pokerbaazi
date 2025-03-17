@@ -21,6 +21,7 @@ interface FooterProps {
   buyIn?: number
   isUserError?: boolean
   showMainSatelliteNudge?: boolean
+  isTicketOnly?: boolean
 }
 
 export const Footer: React.FunctionComponent<FooterProps> = (props) => {
@@ -37,7 +38,8 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
     isBonusChipsAllowed,
     isBreak = true,
     buyIn,
-    showMainSatelliteNudge = false
+    showMainSatelliteNudge = false,
+    isTicketOnly = false
   } = props
   const totalBuyIn = convertNumberToCommasKLC(Number(buyIn), true, false, true)
 
@@ -76,14 +78,14 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
             >
               <CustomFastText style={styles.ButtonTriggerTableText}>
                 {buttonLabel}
-                {canUserRegister
+                {canUserRegister && !isTicketOnly
                   ? (
                     <CustomFastText style={[styles.ButtonTriggerBuyin, shouldShowTicketAvailability && styles.ButtonTriggerBuyinStrike]}>
                       ₹{totalBuyIn}
                     </CustomFastText>
                   )
                   : null}
-                {shouldShowTicketAvailability && canUserRegister
+                {shouldShowTicketAvailability && canUserRegister && !isTicketOnly
                   ? (
                     <CustomFastText style={[styles.ButtonTriggerBuyin, styles.ButtonTriggerBuyinFreeTicket]}> Free</CustomFastText>
                   )
@@ -93,7 +95,7 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
             </CustomTouchableOpacity>
           )
           : null}
-        {(canUserRegister && !isBonusChipsAllowed)
+        {(canUserRegister && !isBonusChipsAllowed && !isTicketOnly)
           ? (
             <CustomFastText style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</CustomFastText>
           )
