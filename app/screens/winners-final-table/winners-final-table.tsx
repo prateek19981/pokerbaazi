@@ -45,7 +45,7 @@ export const WinnersFinalTable = (props: WinnersFinalTableProps): React.JSX.Elem
     try {
       const fetchedData = await store.TournamentWinnersStore.fetchTournamentWinners(tournamentId)
       if (fetchedData) {
-        setData(fetchedData.finalTableList)
+        setData(fetchedData.finalTableList[0])
       }
     } catch (error) {
       console.error('Error fetching tournament winners:', error)
