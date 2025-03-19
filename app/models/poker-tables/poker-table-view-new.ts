@@ -441,6 +441,11 @@ const pokerTableModelHooks = (self): ModelActions => ({
             self.room.fireAnimationEvent('table-reset', {
               timestamp: null
             })
+          } else if (data.code === TABLE_QUIT_REASON.DUE_TO_TOURNEY_FINISHED) {
+            self.room.setUserList([])
+            self.room.fireAnimationEvent('table-reset', {
+              timestamp: null
+            })
           }
 
           Environment.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
