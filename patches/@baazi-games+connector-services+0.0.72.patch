@@ -1,8 +1,34 @@
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
-index 8c13562..b0565ed 100644
+index 8c13562..5dbd326 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
-@@ -93,6 +93,7 @@ import processTransactionWinnings from './methods/game-table/table-transaction-w
+@@ -3,7 +3,7 @@ import { Buffer } from 'buffer'
+ import EventEmitter from 'events'
+ 
+ import { connectorConfig } from '../config'
+-import { connectorHash, GameState } from '../utils'
++import { connectorHash, GameState, groupByAmountRankClubbing } from '../utils'
+ 
+ import { TABLE_EVENT, ZOOM_LOBBY_EVENT, LOBBY_EVENT, ZOOM_GAME_EVENT, TOURNEY_LOBBY_EVENT, TOURNEY_EVENT } from './methods/sfs-connector-methods'
+ import loginRequest from './methods/login/login'
+@@ -72,7 +72,7 @@ import megaSplash from './methods/game-table/mega-splash'
+ import bombPot from './methods/game-table/table-bomb-pot'
+ import gameDynamicProperties from './methods/game-table/game-dynamic-properties'
+ import { roomManager } from './room-manager'
+-import { ACTION_ID, IBlindStructureData, TOURNAMENT_STAGE } from './constants'
++import { ACTION_ID, IBlindStructureData, ICombinedPrizeListData, TOURNAMENT_STAGE } from './constants'
+ import { sfsLoginDetails } from './sfs-login-details'
+ import tableEvChopAction from './methods/game-table/table-ev-chop-action'
+ import ConnectorService from '../connector'
+@@ -84,7 +84,6 @@ import getUserTourneyStatus from './methods/tourney/get-user-tourney-status'
+ import joinTable from './methods/tourney/join-table'
+ import joinMyTable from './methods/tourney/join-my-table'
+ import getTourneyStatus from './methods/tourney/get-tourney-status'
+-import prizeList from './methods/tourney/prize-list'
+ import showTourneyMessage from './methods/tourney/tourney-message'
+ import rankList from './methods/tourney/rank-list'
+ import blindsUp from './methods/tourney/blinds-up-message'
+@@ -93,6 +92,7 @@ import processTransactionWinnings from './methods/game-table/table-transaction-w
  import tourneyDetails from './methods/tourney/tourney-details'
  import dynamicTournamentLobbyData from './methods/tourney/dynamic-lobby-data'
  import userDynamicTournamentLobbyData from './methods/tourney/user-dynamic-lobby-data'
@@ -10,7 +36,12 @@ index 8c13562..b0565ed 100644
  import winnerList from './methods/tourney/winner-info'
  import tableList from './methods/tourney/table-list'
  import handForHand from './methods/tourney/hand-for-hand'
-@@ -127,6 +128,7 @@ const whiteListRoomEvents = [
+@@ -122,11 +122,11 @@ const whiteListRoomEvents = [
+   TOURNEY_LOBBY_EVENT.GO_TO_MY_TABLE,
+   TOURNEY_LOBBY_EVENT.JOIN_TABLE,
+   TOURNEY_LOBBY_EVENT.JOIN_MY_TABLE,
+-  TOURNEY_LOBBY_EVENT.PRIZE_LIST,
+   TOURNEY_LOBBY_EVENT.RANK_LIST,
    TOURNEY_LOBBY_EVENT.TOURNEY_DETAILS,
    TOURNEY_LOBBY_EVENT.DYNAMIC_LOBBY_DATA,
    TOURNEY_LOBBY_EVENT.USER_DYNAMIC_LOBBY_DATA,
@@ -18,15 +49,70 @@ index 8c13562..b0565ed 100644
    TOURNEY_LOBBY_EVENT.LOBBY_STATUS,
    TOURNEY_LOBBY_EVENT.REGISTER,
    TOURNEY_LOBBY_EVENT.TABLE_LIST,
-@@ -605,6 +607,7 @@ export class RoomHandler extends SfSBaseConnector {
+@@ -137,7 +137,6 @@ const byteArrayEvents = [
+   TABLE_EVENT.HAND_HISTORY,
+   TOURNEY_LOBBY_EVENT.RANK_LIST,
+   TOURNEY_LOBBY_EVENT.TABLE_LIST,
+-  TOURNEY_LOBBY_EVENT.PRIZE_LIST
+ ]
+ 
+ /**
+@@ -567,6 +566,35 @@ export class RoomHandler extends SfSBaseConnector {
+     return [] as IBlindStructureData[]
+   }
+ 
++  get prizeListData(): ICombinedPrizeListData {
++    const result: ICombinedPrizeListData = {
++      prizeList: [],
++      clubbedPrizeList: [],
++    }
++    try {
++      const tournamentLobbyRoomProperties = this.getSFSVariable(this.room, 'TournamentLobbyRoomProperties')
++      if (tournamentLobbyRoomProperties) {
++        const { prizeMap } = tournamentLobbyRoomProperties
++        if (prizeMap) {
++          Object.values(prizeMap)?.forEach((prize: { rank: number; prizePercent: number; amount: number; coinTypeId: number }) => {
++            result.prizeList.push({
++              rank: this.parseInt(prize.rank),
++              winPercent: this.parseInt(prize.prizePercent),
++              amount: this.parseInt(prize.amount),
++              isPrizeTicket: this.parseBool(this.parseInt(prize.coinTypeId) === 8)
++            })
++          })
++          result.clubbedPrizeList = groupByAmountRankClubbing(result.prizeList)
++        }
++      } else {
++        ConnectorService.Logger?.error(`Error in connector::RoomHandler::prizeListData`, new Error('tournamentLobbyRoomProperties not found'))
++      }
++    } catch (error) {
++      ConnectorService.Logger?.error('Error in connector::RoomHandler::prizeListData', error)
++    }
++    return result
++  }
++
+   reserveSeat = reserveSeat.requestMethod
+   joinGame = takeSeat.requestMethod
+   leaveSeatRequest = leaveSeat.requestMethod
+@@ -605,9 +633,9 @@ export class RoomHandler extends SfSBaseConnector {
    getTourneyDetails = tourneyDetails.requestMethod
    getDynamicLobbyData = dynamicTournamentLobbyData.requestMethod
    getUserDynamicLobbyData = userDynamicTournamentLobbyData.requestMethod
 +  observeTableRequest = observeTable.requestMethod
    getTableList = tableList.requestMethod
    getRankList = rankList.requestMethod
-   getPrizeList = prizeList.requestMethod
-@@ -689,6 +692,7 @@ export class RoomHandler extends SfSBaseConnector {
+-  getPrizeList = prizeList.requestMethod
+   getWinnerList = winnerList.requestMethod
+   joinMyTable = joinMyTable.requestMethod
+   getTourneyLobby = tourneyLobbyInfo.requestMethod
+@@ -681,7 +709,6 @@ export class RoomHandler extends SfSBaseConnector {
+       [TOURNEY_LOBBY_EVENT.REGISTER]: registerTourney,
+       [TOURNEY_LOBBY_EVENT.USER_TOURNEY_STATUS]: getUserTourneyStatus,
+       [TOURNEY_LOBBY_EVENT.LOBBY_STATUS]: getTourneyStatus,
+-      [TOURNEY_LOBBY_EVENT.PRIZE_LIST]: prizeList,
+       [TOURNEY_EVENT.MESSAGE]: showTourneyMessage,
+       [TOURNEY_EVENT.BLINDS_UP]: blindsUp,
+       [TOURNEY_LOBBY_EVENT.RANK_LIST]: rankList,
+@@ -689,6 +716,7 @@ export class RoomHandler extends SfSBaseConnector {
        [TOURNEY_LOBBY_EVENT.TOURNEY_DETAILS]: tourneyDetails,
        [TOURNEY_LOBBY_EVENT.DYNAMIC_LOBBY_DATA]: dynamicTournamentLobbyData,
        [TOURNEY_LOBBY_EVENT.USER_DYNAMIC_LOBBY_DATA]: userDynamicTournamentLobbyData,
@@ -135,10 +221,18 @@ index 1a14c89..2ad4f49 100644
    RoundName
  } from './constants'
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
-index 28af3bb..4d6d4e5 100644
+index 28af3bb..9238380 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
-@@ -118,6 +118,7 @@ export enum TOURNEY_LOBBY_EVENT {
+@@ -110,7 +110,6 @@ export enum TOURNEY_LOBBY_EVENT {
+   JOIN_TABLE = 'tournamentlobby.join_table',
+   LOBBY_STATUS = 'tournamentlobby.tournament_status',
+   USER_TOURNEY_STATUS = 'tournamentlobby.user_tournament_status',
+-  PRIZE_LIST = 'tournamentlobby.prize_list',
+   STATIC_LOBBY_DATA = 'tournamentlobby.static_lobby_data',
+   DYNAMIC_LOBBY_DATA = 'tournamentlobby.dynamic_lobby_data',
+   USER_DYNAMIC_LOBBY_DATA = 'tournamentlobby.user_dynamic_lobby_data',
+@@ -118,6 +117,7 @@ export enum TOURNEY_LOBBY_EVENT {
    TABLE_LIST = 'tournamentlobby.table_list',
    WINNER_LIST = 'tournamentlobby.tournament_winner_info',
    JOIN_MY_TABLE = 'tournamentlobby.join_my_table',
@@ -228,6 +322,67 @@ index 0000000..9f6501a
 +    processMethod: processObserveTable
 +  }]
 +}
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/prize-list.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/prize-list.ts
+deleted file mode 100644
+index 5193ccb..0000000
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/prize-list.ts
++++ /dev/null
+@@ -1,55 +0,0 @@
+-import { ICombinedPrizeListData } from '../../constants'
+-import { TOURNEY_LOBBY_EVENT } from '../sfs-connector-methods'
+-import { groupByAmountRankClubbing } from '../../../utils'
+-import ConnectorService from '../../../connector'
+-import { RoomHandler } from '../../connector'
+-
+-async function processPrizeList(this: RoomHandler, response: { prizeList: { rank: number; prizePercent: number; amount: number; coinTypeId: number }[] }) {
+-  const result: ICombinedPrizeListData = {
+-    prizeList: [],
+-    clubbedPrizeList: [],
+-  }
+-  if (response.prizeList.length > 0) {
+-    response.prizeList.forEach((prize: { rank: number; prizePercent: number; amount: number; coinTypeId: number }) => {
+-      result.prizeList.push({
+-        rank: this.parseInt(prize.rank),
+-        winPercent: this.parseInt(prize.prizePercent),
+-        amount: this.parseInt(prize.amount),
+-        isPrizeTicket: this.parseBool(this.parseInt(prize.coinTypeId) === 8)
+-      })
+-    })
+-    result.clubbedPrizeList = groupByAmountRankClubbing(result.prizeList)
+-    this.fireDataEvent('tourney-prize-list-update', result)
+-  }
+-  return result
+-}
+-
+-async function prizeListRequest(this: RoomHandler, params) {
+-  try {
+-    const response = await this.emitAsync(
+-      TOURNEY_LOBBY_EVENT.PRIZE_LIST,
+-      params,
+-      this.room.name,
+-      [
+-        {
+-          triggerAction: TOURNEY_LOBBY_EVENT.PRIZE_LIST,
+-          processMethod: processPrizeList
+-        }
+-      ],
+-      10000
+-    )
+-    return response[TOURNEY_LOBBY_EVENT.PRIZE_LIST]
+-  } catch (error) {
+-    ConnectorService?.Logger?.error('Connector::prizeListRequest', error)
+-  }
+-}
+-
+-export default {
+-  requestMethod: prizeListRequest,
+-  responseHandlers: [
+-    {
+-      triggerAction: TOURNEY_LOBBY_EVENT.PRIZE_LIST,
+-      processMethod: processPrizeList
+-    }
+-  ]
+-}
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/rank-list.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/rank-list.ts
 index 773c3e1..0082ab9 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/rank-list.ts

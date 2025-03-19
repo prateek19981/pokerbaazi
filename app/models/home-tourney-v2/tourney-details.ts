@@ -257,8 +257,6 @@ const tourneyDetailsActions = (self) => ({
         self.processTableListData(params)
       } else if (event === 'tourney-winner-list-update') {
         self.processWinnerListData(params)
-      } else if (event === 'tourney-prize-list-update') {
-        self.processPrizeListData(params)
       } else if (event === 'tourney-rank-list-update') {
         self.processRankListData(params)
       } else if (event === 'go-to-table') {
@@ -552,46 +550,12 @@ const tourneyDetailsActions = (self) => ({
   }),
 
   getPrizeListNew: flow(function *(forceFetch: boolean = false) {
-    Logger.info(`TourneyDetailsV2::getPrizeListNew - connectorConnected: ${self.connector?.connected}`)
+    Logger.info(`TourneyDetailsV2::getPrizeListNew - connectorConnected: ${self.connector?.connected} - forceFetch: ${forceFetch}`)
     try {
       yield self.joinTourneyLobby({ from: 'getPrizeListNew', timestamp: Date.now() })
-      if (self.room?.getPrizeList) {
-        const shouldRequest: boolean =
-          forceFetch || Date.now() > self.lastFetchedTimestampPrizeList + TOURNEY_REQUESTS_CACHE_DURATION[TOURNEY_REQUESTS.PRIZE_LIST]
-        Logger.info(
-          '\nTourneyDetailsV2::getPrizeListNew - CACHE_CHECK',
-          JSON.stringify(
-            {
-              lastFetchedTimestamp: self.lastFetchedTimestampPrizeList,
-              currentTime: Date.now(),
-              cacheDuration: `${TOURNEY_REQUESTS_CACHE_DURATION[TOURNEY_REQUESTS.PRIZE_LIST]}ms`,
-              timeElapsed: `${Date.now() - self.lastFetchedTimestampPrizeList}ms`,
-              shouldRequest,
-              forceFetch
-            },
-            null,
-            2
-          )
-        )
-
-        if (shouldRequest) {
-          Logger.info('TourneyDetailsV2::getPrizeListNew - FETCHING_NEW')
-          const result = yield self.room.getPrizeList()
-          if (result) {
-            self.lastFetchedTimestampPrizeList = Date.now()
-            return {
-              clubbedPrizeList: (result?.clubbedPrizeList || []) as IClubbedPrizeListData[],
-              prizeList: (result?.prizeList || []) as IPrizeListData[]
-            } as ICombinedPrizeListData
-          }
-        } else {
-          Logger.info('TourneyDetailsV2::getPrizeListNew - RETURN_FROM_CACHE')
-          return {
-            clubbedPrizeList: self.clubbedPrizeList as IClubbedPrizeListData[],
-            prizeList: self.prizeList as IPrizeListData[]
-          } as ICombinedPrizeListData
-        }
-      }
+      const prizeListData: ICombinedPrizeListData = (self.room?.prizeListData) || { prizeList: [], clubbedPrizeList: [] }
+      self.processPrizeListData(prizeListData)
+      return prizeListData
     } catch (error) {
       Logger.error('TourneyDetailsV2::getPrizeListNew - error:', error)
     }
