@@ -25,9 +25,10 @@ type MigrationFunctionType = (data: MigrationDataType) => MigrationData
 
 type MigrationResultType = {
   data: MigrationDataType
+  dataMigrated: boolean
+  storesMigrated: StoresType[]
   fromVersion?: number
   toVersion?: number
-  storesMigrated?: StoresType[]
 }
 type MigrationStoreFunctionType = (data: MigrationDataType) => MigrationResultType
 

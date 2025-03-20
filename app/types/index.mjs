@@ -72,7 +72,15 @@ const CustomTypes = {
   CTUserSegment: 'readonly',
 
   // styles types
-  ColorsType: 'readonly'
+  ColorsType: 'readonly',
+
+  // MST Store & Migration
+  StoresType: 'readonly',
+  MigrationDataType: 'readonly',
+  MigrationFunctionType: 'readonly',
+  MigrationResultType: 'readonly',
+  MigrationStoreFunctionType: 'readonly',
+  MigrationsType: 'readonly'
 }
 
 const GlobalTypes = {
