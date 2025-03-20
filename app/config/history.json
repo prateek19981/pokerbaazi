@@ -1,13 +1,13 @@
 [
   {
-    "time": "2025-03-19T08:42:35.405Z",
-    "version": "4.121.0+release.hard",
+    "time": "2025-03-20T14:46:47.758Z",
+    "version": "4.122.0+release.hard",
     "showUpdateNudge": false,
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.121.0.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.122.0.apk"
   },
   {
     "time": "2025-03-07T13:20:27.929Z",
@@ -32,21 +32,5 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.113.0.apk"
-  },
-  {
-    "time": "2024-12-16T05:36:47.527Z",
-    "version": "4.94.0+release.hard.force",
-    "showUpdateNudge": false,
-    "changes": [
-      "Shuffled 2024 Out Now: Time to relive your top wins and favourite moments of the year 🤩",
-      "",
-      "Flex your hard-earned Shuffled avatars on the game tables 😎",
-      "",
-      "Claim your Bragging Rights! Now share your entire Shuffled with friends or choose to pick any of the frames to flex in front of them 💪🏼 You can also save your Shuffled for later!",
-      "",
-      "Improvements & bug fixes 🦗"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.94.0.apk"
   }
 ]
