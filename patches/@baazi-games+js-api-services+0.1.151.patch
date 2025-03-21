@@ -1,0 +1,14 @@
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-tourney-details-trophy-icon.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-tourney-details-trophy-icon.ts
+index 428944b..7ef8d29 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-tourney-details-trophy-icon.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-tourney-details-trophy-icon.ts
+@@ -25,7 +25,7 @@ export class GetTourneyDetailsTrophyIcon implements BaseApiHandler {
+ 
+ 	/** Transform function to process tourney details trophy icon API response */
+ 	transformResponse = ({ response }): TourneyDetailsTrophyIconResponse | {} => {
+-		const tournamentListing = response?.data?.response?.oge || response?.data?.response?.nge;
++		const tournamentListing = response?.data?.response?.oge?.length ? response?.data?.response?.oge : response?.data?.response?.nge;
+ 		return { trophyIcon: tournamentListing?.[0]?.details_img };
+ 	}
+ }
+\ No newline at end of file
