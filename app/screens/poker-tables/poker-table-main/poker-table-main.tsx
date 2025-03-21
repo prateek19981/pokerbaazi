@@ -366,7 +366,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useFocusEffect(
     useCallback(() => {
-      const table = store.PokerTables.activeTable
+      const table = store.PokerTables.activeTable as PokerTableType
       const gameState = table?.c?.gameState
 
       const hardwareBackAction = (): null | boolean | undefined => {
@@ -383,7 +383,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         } else if (gameState?.isPracticeGame) {
           navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name, from: 'PokerTable' })
         } else if (store.PokerTables.isTutorialActive) {
-          table.c?.fireAnimationEvent('table-open-close-tutorial-modal')
+          table?.c?.fireAnimationEvent('table-open-close-tutorial-modal', {})
         } else {
           navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
         }
