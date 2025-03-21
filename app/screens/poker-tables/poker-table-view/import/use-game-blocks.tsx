@@ -220,7 +220,7 @@ export const useGameBlocks = (table: PokerTableType, points: PlayerPoints, modal
           {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized}/>}
           {(Device.isRelease || gameTableComponentsConfig.blockSplashThePot) && (table.newGameEngine && !table.isTourney)  && <BlockSplashThePot ref={blocks.splashThePot} points={points} blocksNotInitialized={blocksNotInitialized} table={table} sharedComponents={sharedComponents} />}
           {(Device.isRelease || gameTableComponentsConfig.blockTournamentStart) && (table.newGameEngine && table.isTourney) && <BlockTournamentStart ref={blocks.tournamentStart} />}
-          {(Device.isRelease || gameTableComponentsConfig.tourneyMicroNotification) && (table.newGameEngine && table.isTourney) && <BlockTourneyMicroNotification ref={blocks.tourneyMicroNotification} />}
+          {(Device.isRelease || gameTableComponentsConfig.tourneyMicroNotification) && (table.newGameEngine && table.isTourney) && <BlockTourneyMicroNotification ref={blocks.tourneyMicroNotification} table={table} points={points} />}
 
           {(Device.isRelease || gameTableComponentsConfig.blockPersonalizedTargets) && table.newGameEngine && !table.isTourney && !table.isPracticeTable && !table.isPrivateTable && <BlockPersonalizedTargets ref={blocks.personalizedTargets} table={table} />}
         </Animated.View>

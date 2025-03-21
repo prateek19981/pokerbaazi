@@ -433,7 +433,7 @@ index 2e09ac3..4fe388b 100644
  
  export default {
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-list.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-list.ts
-index ea19587..f7661d9 100644
+index ea19587..f4d968f 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-list.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/table-list.ts
 @@ -1,14 +1,11 @@
@@ -450,7 +450,7 @@ index ea19587..f7661d9 100644
 -    userTableMapping: {},
 -  }
 +  const result: { tableList: Array<ITableListData> } = { tableList: [] }
- 
+   
    Object.keys(response.tableInfoMap).forEach((tableId) => {
      const table = response.tableInfoMap[tableId]
 @@ -28,9 +25,6 @@ async function processTableList(this:RoomHandler, response) {
@@ -464,7 +464,7 @@ index ea19587..f7661d9 100644
    this.fireDataEvent('tourney-table-list-update', result)
    return result
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts
-index f1e2ed5..21b717a 100644
+index f1e2ed5..940e19a 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts
 @@ -67,9 +67,12 @@ async function processTableMessage(this: SfsConnector, response: any) {
@@ -481,20 +481,17 @@ index f1e2ed5..21b717a 100644
    } else if (messageId === NGE_TOURNEY_MESSAGES.REBUY_CLOSED) {
      // TODO: Yet to decide how to show this message
  
-@@ -129,7 +132,13 @@ async function processTableMessage(this: SfsConnector, response: any) {
+@@ -129,6 +132,10 @@ async function processTableMessage(this: SfsConnector, response: any) {
      gameTableMessagesDetails.time = remainingTime
      gameTableMessagesDetails.countDown = remainingTime / 60000
      this.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
 +  } else if (messageId === NGE_TOURNEY_MESSAGES.TOURNAMENT_START_COUNTDOWN) {
 +    this.fireAnimationEvent('table-tourney-start-show', { countDownTime: response?.countDownTime })
-   } 
-+  // else if (messageId === NGE_TOURNEY_MESSAGES.STAR_PLAYER_JOINED) {
-+  //   const {userName = '', userId = '', avatarId = 1 } = response?.data
-+  //   this.fireAnimationEvent('table-tourney-notification-show', { type: 'STAR_PLAYER_JOINED', data: { username: userName, userId, avatarId } })
-+  // }
++  } else if (messageId === NGE_TOURNEY_MESSAGES.STAR_PLAYER_JOINED) {
++    this.fireAnimationEvent('table-tourney-notification-show', { type: 'STAR_PLAYER_JOINED', data: { username: response?.userName, userId: response?.userId, avatarId: response?.avatarId } })
+   }
  }
  
- export default {
 diff --git a/node_modules/@baazi-games/connector-services/constants/messages.constants.ts b/node_modules/@baazi-games/connector-services/constants/messages.constants.ts
 index 0e89933..b5f3716 100644
 --- a/node_modules/@baazi-games/connector-services/constants/messages.constants.ts

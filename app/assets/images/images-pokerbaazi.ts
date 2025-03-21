@@ -699,7 +699,13 @@ export const AllImages = [
   'micro_interaction_background_image',
   'micro_interaction_background_image_no_border',
   'micro_interaction_gender_image',
-  'micro_interaction_header_image'
+  'micro_interaction_header_image',
+  'micro_interaction_coin_image',
+  'micro_interaction_star_image',
+  'micro_interaction_rank_up_image',
+  'micro_interaction_rank_down_image',
+  'micro_interaction_itm_image',
+  'micro_interaction_itm_coin_image'
 
 ] as const
 export type ImageType = (typeof AllImages)[number]
@@ -1285,6 +1291,12 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'micro_interaction_background_image_no_border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/background-image-no-border.webp`)
     case 'micro_interaction_gender_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/gender-image.webp`)
     case 'micro_interaction_header_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/header-image.webp`)
+    case 'micro_interaction_coin_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/coin.webp`)
+    case 'micro_interaction_star_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/star.webp`)
+    case 'micro_interaction_rank_up_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/rank-up.webp`)
+    case 'micro_interaction_rank_down_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/rank-down.webp`)
+    case 'micro_interaction_itm_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/itm.webp`)
+    case 'micro_interaction_itm_coin_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/micro-interactions/itm-coin.webp`)
 
     // AIC images
     case 'image_aic_invitation_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-invitation-bg.webp`)

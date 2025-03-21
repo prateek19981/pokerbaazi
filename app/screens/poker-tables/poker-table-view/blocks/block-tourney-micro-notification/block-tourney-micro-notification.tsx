@@ -1,8 +1,8 @@
 import React, { forwardRef, JSX, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ViewStyle } from 'react-native'
-import Reanimated, { cancelAnimation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Reanimated, { cancelAnimation, interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { getAvatarIcon } from '@assets'
+import { getAvatarIcon, getImage } from '@assets'
 import {
   CustomLinearGradient,
   CustomReanimatedLinearGradient,
@@ -13,7 +13,7 @@ import {
   ReanimatedCustomImage
 } from '@components'
 import { TourneyMicroNotificationType } from '@constants'
-import { addCommasToNumber, animateTiming } from '@utils'
+import { addCommasToNumber, animateTiming, Device } from '@utils'
 import {
   GradientBorderColor,
   GradientColors,
@@ -21,6 +21,9 @@ import {
   styles,
   TitleGradientColor
 } from './block-tourney-micro-notification.styles'
+import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
+import { getPointCoordinates } from '../../import/use-game-points-native'
+import { PokerTableType } from '@models'
 
 interface MicroNotificationData {
   avatarId?: number
@@ -28,9 +31,16 @@ interface MicroNotificationData {
   rank?: number
   price?: number
 }
+interface ConfigType {
+  visible: boolean
+  type: TourneyMicroNotificationType
+  data: MicroNotificationData
+}
 interface TourneyMicroNotificationProps {
   type: TourneyMicroNotificationType
   data: MicroNotificationData
+  coordinatePoints: PlayerPoints
+  table: PokerTableType
 }
 
 const AnimateSize = {
@@ -57,6 +67,10 @@ const InitConfig = {
   SHORT_DURATION: 600,
   LONG_DURATION: 1500
 }
+const MAX_POINTS = 10
+const SCALE_POINTS = 2
+const SCALE = [1, 0.9, 0.8]
+const ITM_COINS = [0, 1, 2]
 
 export interface BlockTourneyMicroNotificationRef {
   show: (type: TourneyMicroNotificationType, data: MicroNotificationData, duration: number) => void
@@ -64,12 +78,12 @@ export interface BlockTourneyMicroNotificationRef {
 
 const getIcon = (type: TourneyMicroNotificationType): number => {
   const icons = {
-    PLACES_LEFT_FOR_ITM: require('./assets/itm.webp'),
-    RANK_UP: require('./assets/rank-up.webp'),
-    TOP_TEN_RANK: require('./assets/rank-up.webp'),
-    RANK_DOWN: require('./assets/rank-down.webp'),
-    PAY_JUMP: require('./assets/coin.webp'),
-    YOUR_ARE_IN_ITM: require('./assets/coin.webp')
+    PLACES_LEFT_FOR_ITM: getImage('micro_interaction_itm_image'),
+    RANK_UP: getImage('micro_interaction_rank_up_image'),
+    TOP_TEN_RANK: getImage('micro_interaction_rank_up_image'),
+    RANK_DOWN: getImage('micro_interaction_rank_down_image'),
+    PAY_JUMP: getImage('micro_interaction_coin_image'),
+    YOUR_ARE_IN_ITM: getImage('micro_interaction_coin_image')
   }
   return icons[type] || ''
 }
@@ -101,8 +115,66 @@ const getNotificationText = (
   }
 }
 
+const AnimateITMCoins = (props: { point: AnimatedPoint; timeline: SharedValue<number>; count: number }): JSX.Element => {
+  const { point, timeline, count } = props
+
+  const params = point.params
+  const seatShiftTimeline = point.seatShiftTimeline
+
+  const containerStyle = useAnimatedStyle(() => {
+    const coords = getPointCoordinates(params.value, seatShiftTimeline)
+    const fx = Device.tableWidth / 2 + coords.translateX - Device.tableWidth + 25 * Device.tableScale
+    const fy = Device.tableHeight / 2 + coords.translateY + 25 * Device.tableScale
+
+    const translateXArray: number[] = [],
+      translateYArray: number[] = [],
+      input: number[] = [],
+      scale: number[] = []
+
+    Array(MAX_POINTS + SCALE_POINTS + 1).fill(0).forEach((_, index) => {
+      const i = Math.max(0, index - count)
+      const a = Math.max(i * fx / MAX_POINTS, fx)
+      const b = Math.min(i * fy / MAX_POINTS, fy)
+
+      translateXArray.push(a)
+      translateYArray.push(b)
+      scale.push(index === MAX_POINTS + SCALE_POINTS || index === 0 ? 0 : SCALE[count])
+      input.push(index)
+    })
+
+    return {
+      transform: [
+        { translateX: interpolate(timeline.value, input, translateXArray) },
+        { translateY: interpolate(timeline.value, input, translateYArray) },
+        { scale: interpolate(timeline.value, input, scale)}
+      ]
+    }
+  })
+
+  return (
+    <Reanimated.View style={[styles.ITMCoinContainer, containerStyle]}>
+      <ReanimatedCustomImage source={getImage('micro_interaction_itm_coin_image')} style={styles.ITMCoinStyle} />
+    </Reanimated.View>
+  )
+}
+
+const ITMAnimate = ({ points, table }: { points: PlayerPoints; table: PokerTableType }): JSX.Element[][] => {
+  const timeline =  useSharedValue(0)
+  const gameStates = table?.c?.gameState
+
+  useEffect(() => {
+    animateTiming(timeline, MAX_POINTS + SCALE_POINTS, { duration: 1000, delay: 1000 })
+
+    return (): void => {
+      cancelAnimation(timeline)
+    }
+  }, [])
+
+  return gameStates?.userSeats?.map((userSeat, index) => ITM_COINS.map((item) => <AnimateITMCoins timeline={timeline} key={`${index}-${item}`} point={points?.seats[userSeat?.seatId]} count={item} />))
+}
+
 const TourneyMicroNotification = (props: TourneyMicroNotificationProps): JSX.Element => {
-  const { type = TourneyMicroNotificationType.NONE, data = {} } = props
+  const { type = TourneyMicroNotificationType.NONE, data = {}, coordinatePoints, table } = props
   const { avatarId, rank, username, price } = data
 
   const isAnimatedIcon = ![TourneyMicroNotificationType.CHIP_LEADER_CHANGED, TourneyMicroNotificationType.STAR_PLAYER_JOINED].includes(type)
@@ -217,7 +289,8 @@ const TourneyMicroNotification = (props: TourneyMicroNotificationProps): JSX.Ele
 
   return (
     <>
-      {isChipLeader && <ReanimatedCustomImage source={require('./assets/star.webp')} style={[styles.StarIcon, startIconStyle]} />}
+      {TourneyMicroNotificationType.YOUR_ARE_IN_ITM === type && <ITMAnimate points={coordinatePoints} table={table} />}
+      {isChipLeader && <ReanimatedCustomImage source={getImage('micro_interaction_star_image')} style={[styles.StarIcon, startIconStyle]} />}
       <CustomView style={styles.Container}>
         <Reanimated.View style={[styles.TableTopMenuButtonStat, iconContainerStyle]}>
           <CustomLinearGradient
@@ -266,8 +339,8 @@ const TourneyMicroNotification = (props: TourneyMicroNotificationProps): JSX.Ele
   )
 }
 
-export const BlockTourneyMicroNotification = forwardRef((_, ref) => {
-  const [config, setConfig] = useState<TourneyMicroNotificationProps & { visible: boolean }>({
+export const BlockTourneyMicroNotification = forwardRef((props: { points: PlayerPoints; table: PokerTableType }, ref) => {
+  const [config, setConfig] = useState<ConfigType>({
     visible: false,
     type: TourneyMicroNotificationType.NONE,
     data: {}
@@ -303,7 +376,7 @@ export const BlockTourneyMicroNotification = forwardRef((_, ref) => {
   if (!config.visible) {
     return null
   }
-  return <TourneyMicroNotification {...config} />
+  return <TourneyMicroNotification coordinatePoints={props.points} table={props.table}  {...config} />
 })
 
 BlockTourneyMicroNotification.displayName = 'BlockTourneyMicroNotification'

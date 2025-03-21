@@ -95,6 +95,21 @@ export const styles = StyleSheet.create({
     zIndex: 1
   } as ImageStyle,
 
+  ITMCoinContainer: {
+    position: 'absolute',
+    overflow: 'visible',
+    width: 15 * Device.tableScale,
+    height: 15 * Device.tableScale,
+    top: -CONTAINER_HEIGHT + 5,
+    right: AVATAR_SIZE / 2 + 10 * Device.tableScale,
+    zIndex: -1
+  } as ViewStyle,
+
+  ITMCoinStyle: {
+    width: 50,
+    height: 50
+  } as ImageStyle,
+
   NotificationContainer: {
     position: 'absolute',
     overflow: 'hidden',

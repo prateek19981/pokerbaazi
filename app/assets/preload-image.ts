@@ -51,5 +51,11 @@ export const APP_LAUNCH_PRELOAD_REMOTE_IMAGES: { [s: string]: ImageType[] } = {
     'micro_interaction_background_image_no_border',
     'micro_interaction_gender_image',
     'micro_interaction_header_image',
+    'micro_interaction_coin_image',
+    'micro_interaction_star_image',
+    'micro_interaction_rank_up_image',
+    'micro_interaction_rank_down_image',
+    'micro_interaction_itm_image',
+    'micro_interaction_itm_coin_image'
   ]
 }
