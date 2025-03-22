@@ -177,6 +177,15 @@ export const HomeTourneyDetailsTopNavigatorV2: FC<HomeTourneyDetailsTopNavigator
                 screenName: store.NavigationState.currentRouteName || '',
                 tabName: name
               })
+            },
+            swipeEnd: () => {
+              if (name) {
+                onTabPress(name)
+              }
+              trackCustomEventFirebase(TRACK_EVENTS.TOUR_TAB_CHANGED, store.AuthStore, {
+                screenName: store.NavigationState.currentRouteName || '',
+                tabName: name
+              })
             }
           }}
         >
