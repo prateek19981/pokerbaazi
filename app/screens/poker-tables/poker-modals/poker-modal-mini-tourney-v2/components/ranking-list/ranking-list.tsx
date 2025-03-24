@@ -4,7 +4,8 @@ import {
   ICombinedPrizeListData,
   IDynamicLobbyData,
   IPrizeListData,
-  IRankListData
+  IRankListData,
+  IWinnerListData
 } from '@baazi-games/connector-services'
 import { Device } from '@baazi-games/rn-utils-device'
 
@@ -23,6 +24,7 @@ import { RankingListRow } from '../ranking-list-row/ranking-list-row'
 import { ITEM_HEIGHT } from '../ranking-list-row/ranking-list-row.styles'
 import { TabLoader } from '../tab-loader/tab-loader'
 import { styles } from './ranking-list.styles'
+import { TTourneyRequestsReturnType } from 'app/models/home-tourney-v2/tourney-details.ts'
 
 const EmptyList = (): JSX.Element => (
   <GenericErrorLottie
@@ -196,15 +198,25 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
     setLoading(true)
     const tourneyLobby = tourneyHeaderData?.tourneyLobby
     if (tourneyLobby) {
-      const result = await Promise.all([
-        new Promise((resolve) => tourneyLobby.getRankListNew().then(resolve)),
-        new Promise((resolve) => tourneyLobby.getPrizeListNew().then(resolve))
-      ])
+      const promiseRequests: TTourneyRequestsReturnType = [
+        new Promise((resolve) => tourneyLobby.getRankListNew().then(resolve))
+      ]
+      if (isFinished) {
+        promiseRequests.push(new Promise((resolve) => tourneyLobby.getWinnerListNew().then(resolve)))
+      } else {
+        promiseRequests.push(new Promise((resolve) => tourneyLobby.getPrizeListNew().then(resolve)))
+      }
+      const result = await Promise.all(promiseRequests)
       if (result) {
         const rankListResult = result[0] as IRankListData[]
-        const prizeListResult = result[1] as ICombinedPrizeListData
         setRankList(rankListResult?.length ? rankListResult : [])
-        setPrizeList(prizeListResult?.prizeList || [])
+        if (isFinished) {
+          const winnerList = result[1] as IWinnerListData[]
+          setPrizeList(winnerList.length ? winnerList : [])
+        } else {
+          const prizeListData = result[1] as ICombinedPrizeListData
+          setPrizeList(prizeListData?.prizeList || [])
+        }
       }
     }
     setLoading(false)
