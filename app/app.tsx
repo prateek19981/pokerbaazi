@@ -42,6 +42,9 @@ import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 import * as ExpoFileSystem from 'expo-file-system'
 import { getScreen } from '@screens'
 import ErrorBoundary from './screens/error-boundary/error-boundary'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+const queryClient = new QueryClient()
+
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
 
@@ -160,7 +163,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     const FileSystem = {
       writeAsStringAsync: (fileUri, contents, options) => ExpoFileSystem.writeAsStringAsync(fileUri, contents, options),
-      documentDirectory: ExpoFileSystem.documentDirectory,
+      documentDirectory: ExpoFileSystem.documentDirectory
     }
 
     // External packages required for Connector Services
@@ -207,19 +210,21 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             <RootStoreProvider value={StoreRef.store}>
               {/* Uncomment to support dark theme */}
               {/* <CustomThemeProvider> */}
-              <BottomSheetModalProvider>
-                <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
-                  <PortalProvider>
-                    <NavigationContainer ref={RootNavigation} onStateChange={StoreRef.store?.onNavStateChange}>
-                      <RootNavigator />
-                    </NavigationContainer>
-                  </PortalProvider>
-                  <Toaster />
-                  {NetworkLogs}
-                  <OutageNudge />
-                  <FloatingVideo />
-                </CustomSafeAreaAssets.SafeAreaProvider>
-              </BottomSheetModalProvider>
+              <QueryClientProvider client={queryClient}>
+                <BottomSheetModalProvider>
+                  <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
+                    <PortalProvider>
+                      <NavigationContainer ref={RootNavigation} onStateChange={StoreRef.store?.onNavStateChange}>
+                        <RootNavigator />
+                      </NavigationContainer>
+                    </PortalProvider>
+                    <Toaster />
+                    {NetworkLogs}
+                    <OutageNudge />
+                    <FloatingVideo />
+                  </CustomSafeAreaAssets.SafeAreaProvider>
+                </BottomSheetModalProvider>
+              </QueryClientProvider>
               {/* </CustomThemeProvider> */}
             </RootStoreProvider>
           </ApolloProvider>

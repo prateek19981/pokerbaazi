@@ -1,27 +1,26 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) =>
+  StyleSheet.create({
+    Container: {
+      flex: 1,
+      backgroundColor: colors.pokerShotsPrimaryColor
+    } as ViewStyle,
 
-  Container: {
-    flex: 1,
-    backgroundColor: colors.pokerShotsPrimaryColor,
-  } as ViewStyle,
+    Header: {
+      height: Device.statusBarHeight
+    } as ViewStyle,
 
-  Header: {
-    height: Device.statusBarHeight,
-  } as ViewStyle,
+    WebViewContainer: {
+      flex: 1,
+      backgroundColor: colors.pokerShotsPrimaryColor
+    } as ViewStyle,
 
-  WebViewContainer: {
-    flex: 1,
-    backgroundColor: colors.pokerShotsPrimaryColor,
-  } as ViewStyle,
-
-  WebView: {
-    flex: 0,
-    opacity: 0.99,
-    minHeight: 1,
-    height: Device.screenHeight - Device.statusBarHeight,
-    backgroundColor: colors.pokerShotsPrimaryColor,
-  } as ViewStyle,
-})
+    WebView: {
+      flex: 1,
+      opacity: 0.99,
+      minHeight: 1,
+      backgroundColor: colors.pokerShotsPrimaryColor
+    } as ViewStyle
+  })

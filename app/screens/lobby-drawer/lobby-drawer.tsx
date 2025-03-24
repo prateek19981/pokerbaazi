@@ -189,7 +189,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <CustomText style={styles.MenuItemText}>Game History</CustomText>
             </CustomTouchableOpacity>
           )}
-          {Device.isFull && (
+          {Device.isFull && store.AppStaticConfigStore?.pokershotConfig?.pokerShotsInDrawerEnabled &&  (
             <CustomTouchableOpacity
               testID={'lobby-drawer-bad-beat-counter'}
               style={styles.Button}

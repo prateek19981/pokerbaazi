@@ -6,6 +6,24 @@ import { TabScreenProps } from '../screens/home-tourney-details-v3/components'
 import { RAF_TAB_NAMES } from './refer-a-friend.constants'
 import { HEADER_HEIGHT } from '../components/screen-header/screen-header.styles'
 
+export const PokerShotsScreens = [
+  'CASH_GAME',
+  'TOURNAMENTS',
+  'GameSessions',
+  'performanceAnalysis',
+  'opponents',
+  'SearchAndCompare',
+  'PreflopRange',
+  'AnalyseTaggedHandsScreen',
+  'EditDeleteTagsScreen',
+  'OddsCalculator',
+  'SessionDetails',
+  'faq',
+  'glossary',
+  'Summary',
+  'Details'
+]
+
 export const FREEROLL_PRACTICE_TABS = {
   freeroll: {
     name: 'Freerolls',
@@ -355,7 +373,7 @@ export const BottomTabScreens = [
   'Home', 'Cashier', 'More', 'MyCareerTab', 'PokerShots',  POKER_TV_TABS.learn.name, POKER_TV_TABS.pokerTv.name,
   'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
   'LeaderboardInfo', 'LeaderboardUserStats', 'PersonalisedTargetSummary',
-  'Referral', 'ReferralStack', RAF_TAB_NAMES.MY_REFERRALS, RAF_TAB_NAMES.NO_REFERRALS, RAF_TAB_NAMES.REFERRED_BY, 'NPS'
+  'Referral', 'ReferralStack', RAF_TAB_NAMES.MY_REFERRALS, RAF_TAB_NAMES.NO_REFERRALS, RAF_TAB_NAMES.REFERRED_BY, 'NPS', ...PokerShotsScreens
 ]
 
 if (Device.isSchool) {

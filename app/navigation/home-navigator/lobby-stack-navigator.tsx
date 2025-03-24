@@ -41,11 +41,12 @@ import {
 import { colors } from '@theme'
 import { getScreen } from '@screens'
 import { TdsDeductionModal } from '../../screens/tax-ledger-reset/components/tds-deduction-modal/tds-deduction-modal'
+import { getPokerShotStack } from '@baazi-games/poker-shots/app/navigation/app-navigator'
 
 const LobbyStack = createNativeStackNavigator()
 const LobbyTabs = createBottomTabNavigator()
 
-const DEFAULT_TABS = [{ name: 'Home' }, { name: 'LearnPoker' }, { name: 'PokerShots' }, { name: 'Cashier' }, { name: 'More' }]
+const DEFAULT_TABS = [{ name: 'Home' }, { name: 'LearnPoker' }, { name: 'Referral' }, { name: 'Cashier' }, { name: 'More' }]
 
 const getBottomTabItem = (tabItem: TabItemType, store: RootStore): JSX.Element => {
   switch (tabItem.name) {
@@ -519,6 +520,8 @@ export const LobbyStackNavigator = !Device.isFull
 
           {/** Storybook for non-release modes */}
           {StoryBook}
+
+          {getPokerShotStack(LobbyStack)}
         </LobbyStack.Navigator>
         <AppModals />
       </>

@@ -20,9 +20,14 @@ const config = {
   },
   resolver: {
     ...resolver,
-    assetExts: [...(assetExts.filter((ext) => ext !== 'svg')), 'lottie'],
-    sourceExts: [...sourceExts, 'svg', 'mjs']
+    assetExts: [...assetExts.filter((ext) => ext !== 'svg'), 'lottie'],
+    sourceExts: [...new Set([...sourceExts, 'svg', 'mjs', 'cjs'])],
+    nodeModulesPaths: [`${__dirname}/node_modules`, `${__dirname}/../node_modules`],
+    resolverMainFields: ['react-native', 'browser', 'module', 'main'],
+    extraNodeModules: {
+      '@tanstack/react-query': require.resolve('@tanstack/react-query')
+    }
   }
 }
 
-module.exports = mergeConfig(defaultConfig, defaultExpoMetroConfig, config )
+module.exports = mergeConfig(defaultConfig, defaultExpoMetroConfig, config)

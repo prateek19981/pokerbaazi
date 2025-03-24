@@ -14,6 +14,7 @@ import {
   PaymentStatus,
   POKER_SCHOOL_SCREENS,
   POKER_TV_TABS,
+  PokerShotsScreens,
   PRACTICE_LOBBY_LISTING_SCREENS,
   TOURNEY_LISTING_SCREENS
 } from '@constants'
@@ -153,7 +154,8 @@ const MinimisedScreens = [
   'NPSWinnersFinalTable',
   'TrophyAndCabinet',
   'TrophyEvents',
-  'LobbyMSite'
+  'LobbyMSite',
+  ...PokerShotsScreens
 ]
 
 const ScreensWithCustomBottomSpace = {
