@@ -716,7 +716,7 @@ const tourneyDetailsActions = (self) => ({
       if ((self.tournamentDetails?.ticketAvailable && self.tournamentDetails?.isEntryTicket) || ticketId) {
         method = TOURNEY_REG_TYPE.TICKETS
       }
-      yield self.joinTourneyLobby({from: 'setTourneyRegistration', timestamp: Date.now()})
+      yield self.joinTourneyLobby({ from: 'setTourneyRegistration', timestamp: Date.now() })
       const tourneyStatus: number = self.tournamentDetails?.tourneyStatus || 0
       const toRegister =
         action === REGISTER_ACTION.REGISTER && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(tourneyStatus)
@@ -789,6 +789,7 @@ const tourneyDetailsActions = (self) => ({
           return
         } else if (result?.errorCode === NGE_GENERIC_ERROR_CODES.PLAYER_NOT_SEATED) {
           self.showSnackbarError('No table found for this player')
+          self.rootStore?.setIsTableOpening(false)
           return
         }
       }

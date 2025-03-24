@@ -46,7 +46,7 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
     }
     if (serverUrl && serverId && name && tourneyId) {
       onClick()
-      navigation.navigate(isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', {
+      navigation.navigate('HomeTourneyDetails', {
         tourney: {
           tourneyId,
           serverId,

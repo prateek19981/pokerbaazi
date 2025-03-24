@@ -19,23 +19,13 @@ import React, { FunctionComponent, JSX, memo, useCallback, useEffect, useMemo, u
 import { InteractionManager, Pressable, View } from 'react-native'
 import { ICreateTourneyNGE, TourneyDetailsType } from '../../models/home-tourney-v2'
 
-import { HomeTourneyDetailsTopNavigator, TourneyDetailsTabName } from '../../navigation/home-tourney-details-navigator'
+import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator'
 import { PokerModalCommon, PokerModalCommonRef } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
 import { TourneyRegistrationModal, TourneyRegistrationModalRef, Footer, Loader } from './components'
 
 import { SVGS } from '@assets'
+import { HomeTourneyDetailsWrapperProps } from './home-tourney-details-wrapper.props'
 import { makeStyles } from './home-tourney-details.styles'
-
-export interface HomeTourneyDetailsProps {
-  route: {
-    params: {
-      tourney: TourneyType
-      initialTabName?: TourneyDetailsTabName
-      goBackRoute: string
-      goBackRouteParams: ObjectType
-    }
-  }
-}
 
 interface HeaderCenterComponentProps {
   tourneyName?: string
@@ -118,7 +108,7 @@ const HeaderRightComponent: React.FunctionComponent<HeaderRightComponentProps> =
   )
 }
 
-export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps> = observer((props) => {
+export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsWrapperProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const { tourney, goBackRoute, goBackRouteParams } = props.route.params

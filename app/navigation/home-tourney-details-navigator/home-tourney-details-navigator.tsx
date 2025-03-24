@@ -1,6 +1,6 @@
 import { getImage } from '@assets'
 import { CustomImage, CustomImageSource } from '@components'
-import { TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS } from '@constants'
+import { TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS, TourneyDetailsTabName } from '@constants'
 import { useStores } from '@models'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useTheme } from '@theme'
@@ -22,15 +22,6 @@ import {
 import { makeStyles } from './home-tourney-details-navigator.styles'
 
 const Tab = createMaterialTopTabNavigator()
-
-export enum TourneyDetailsTabName {
-  DetailsTab = 'Details',
-  EntriesTab = 'Entries',
-  PrizeTab = 'Prize',
-  SatellitesTab = 'Satellites',
-  QualifiersTab = 'Qualifiers',
-  TablesTab = 'Tables'
-}
 
 interface ITourneyDetailsTabs {
   name: TourneyDetailsTabName
@@ -164,7 +155,7 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
             <Screen
               {...screenProps}
               showMainSatelliteNudge={showMainSatelliteNudge}
-              tourneyDetails={{...tourneyDetails, status, bigBlind}}
+              tourneyDetails={{ ...tourneyDetails, status, bigBlind }}
               tourney={tourney}
               openTable={openTable}
             />

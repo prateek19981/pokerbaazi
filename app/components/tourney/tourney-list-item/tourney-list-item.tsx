@@ -4,9 +4,15 @@ import { View } from 'react-native'
 
 import { appendTextForSingular, convertNumberToCommasKLC, Device, getDate, getDateDiffInMilliseconds, getTime, images } from '@utils'
 import { translate } from '@translate'
-import { TOURNEY_LIST_STATUS, TourneyListPresets, TourneyListPresetsDark, TOURNEY_LISTING_STATUS, TourneyListingPresets } from '@constants'
+import {
+  TOURNEY_LIST_STATUS,
+  TourneyListPresets,
+  TourneyListPresetsDark,
+  TOURNEY_LISTING_STATUS,
+  TourneyListingPresets,
+  TourneyDetailsTabName
+} from '@constants'
 import { useTheme } from '@theme'
-import { TourneyDetailsTabName } from '../../../navigation/home-tourney-details-navigator'
 
 import {
   AnimationType,

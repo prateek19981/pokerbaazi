@@ -103,7 +103,7 @@ export const PTRewardItem = (props: PersonalisedTargetSummaryActiveTargetProps) 
         isNGE,
         status
       } = tournamentDetails
-      navigation.navigate(isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', {
+      navigation.navigate('HomeTourneyDetails', {
         tourney: {
           tourneyId: tourneyId,
           serverId: serverId,

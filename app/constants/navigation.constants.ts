@@ -358,3 +358,12 @@ export const MISSIONS_TABS = {
     label: 'FAQ\'s'
   }
 }
+
+export enum TourneyDetailsTabName {
+  DetailsTab = 'Details',
+  EntriesTab = 'Entries',
+  PrizeTab = 'Prize',
+  SatellitesTab = 'Satellites',
+  QualifiersTab = 'Qualifiers',
+  TablesTab = 'Tables'
+}

@@ -328,13 +328,12 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="HomeOpenFaceItemModal" getComponent={() => getScreen('HomeOpenFaceItemModal')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeOpenFaceHtp" getComponent={() => getScreen('HomeOpenFaceHtp')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierTdsCertificatePreviewModal" getComponent={() => Screens.CashierTdsCertificatePreviewModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="HomeTourneyBlindsModal" getComponent={() => Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="HomeTourneyBlindsModalV2" getComponent={() => getScreen('HomeTourneyBlindsModalV2')} options={styles.baseModalConfig} />
           <LobbyStack.Screen name="HomeTourney" getComponent={() => Screens.HomeTourney} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeTourneyFinished" getComponent={() => getScreen('HomeTourneyFinished')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeSitAndGo" getComponent={() => Screens.HomeSitAndGo} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomeTourneyDetails" getComponent={() => Screens.HomeTourneyDetails} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomeTourneyDetailsV2" getComponent={() => getScreen('HomeTourneyDetailsV2')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="HomeTourneyDetails" getComponent={() => getScreen('HomeTourneyDetails')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="HomeTourneyBlindsModal" getComponent={() => getScreen('HomeTourneyBlindsModal')} options={styles.baseModalConfig} />
+          <LobbyStack.Screen name="HomeTourneyBlindsModalV2" getComponent={() => getScreen('HomeTourneyBlindsModalV2')} options={styles.baseModalConfig} />
           <LobbyStack.Screen name="TourneySatelliteListing" getComponent={() => Screens.TourneySatelliteListing} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomePracticeGames" getComponent={() => Screens.HomePracticeGames} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeTourneyRegistered" getComponent={() => Screens.HomeTourneyRegistered} options={styles.mainScreenConfig} />

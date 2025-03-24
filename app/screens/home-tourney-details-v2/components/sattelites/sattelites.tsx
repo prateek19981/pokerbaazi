@@ -35,9 +35,9 @@ export const Sattelites: FC<TabScreenProps> = observer((props) => {
   const satelliteNudgeStatus = !showMainSatelliteNudge && showSatelliteNudge && (satelliteTourneyList?.length > 0 || parentTourneyDetails)
 
   const onTourneyPress = useRef((tourney: TourneyType) => {
-    const pushAction = StackActions.push('HomeTourneyDetailsV2', {
+    const pushAction = StackActions.push('HomeTourneyDetails', {
       tourney: {
-        isNGE: tourney.isNGE,
+        isNGE: true,
         status: tourney.status,
         tourneyId: tourney.tourneyId,
         serverId: tourney.serverUrl,

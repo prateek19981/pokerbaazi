@@ -203,7 +203,7 @@ export const CashierTransactionDetails: React.FunctionComponent<CashierTransacti
     })
     const { endDate } = params
     if (!endDate) {
-      navigation.navigate(params?.tourney?.isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', params)
+      navigation.navigate('HomeTourneyDetails', params)
     } else {
       setIsVisibleTourneyDetailsUnavailable(true)
       setIsTourneyDetailsUnavailable(true)
@@ -212,7 +212,7 @@ export const CashierTransactionDetails: React.FunctionComponent<CashierTransacti
 
   const navigateToTournament = () => {
     const { tourneyId, serverId, serverUrl, tournament: tourneyName, isNGE = false } = transactionDetails
-    navigation.navigate(isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', {
+    navigation.navigate('HomeTourneyDetails', {
       tourney: {
         tourneyId,
         serverId,

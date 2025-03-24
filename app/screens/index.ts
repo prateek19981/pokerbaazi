@@ -26,8 +26,6 @@ export * from './lobby-more-refer-a-friend'
 export * from './lobby-more'
 export * from './home-cash-games'
 export * from './home-cash-games-item-modal/home-cash-games-item-modal'
-export * from './home-tourney-details/home-tourney-details'
-export * from './home-tourney-blinds-modal/home-tourney-blinds-modal'
 export * from './home-tourney/home-tourney'
 export * from './home-tourney-satellite-explanation/home-tourney-satellite-explanation'
 export * from './home-navigation-modal/home-navigation-modal'
@@ -151,7 +149,8 @@ export const AllScreens = [
   'HomePrivateGamesCreateTableModal',
   'HomePrivateGamesShareTableModal',
   'HomeFreerollGames',
-  'HomeTourneyDetailsV2',
+  'HomeTourneyDetails',
+  'HomeTourneyBlindsModal',
   'HomeTourneyBlindsModalV2',
   // OFC
   'HomeOpenFace',
@@ -244,7 +243,7 @@ export const AllScreens = [
 ] as const
 export type ScreenType = (typeof AllScreens)[number]
 
-const getScreenResource = (key: ScreenType): JSX.Element => {
+const getScreenResource = (key: ScreenType): JSX.Element | null => {
   switch (key) {
     // App Launch Screens
     case 'AppLaunchMain':
@@ -280,8 +279,10 @@ const getScreenResource = (key: ScreenType): JSX.Element => {
       return require('./home-private-games/components/share-table/share-table').HomePrivateGamesShareTableModal
     case 'HomeFreerollGames':
       return require('./home-freeroll-games/home-freeroll-games').HomeFreerollGames
-    case 'HomeTourneyDetailsV2':
-      return require('./home-tourney-details-v2/home-tourney-details-v2').HomeTourneyDetailsV2
+    case 'HomeTourneyDetails':
+      return require('./home-tourney-details/home-tourney-details-wrapper').HomeTourneyDetailsWrapper
+    case 'HomeTourneyBlindsModal':
+      return require('./home-tourney-blinds-modal/home-tourney-blinds-modal').HomeTourneyBlindsModal
     case 'HomeTourneyBlindsModalV2':
       return require('./home-tourney-blinds-modal-v2/home-tourney-blinds-modal-v2').HomeTourneyBlindsModalV2
     case 'HomeOpenFace':
@@ -439,6 +440,8 @@ const getScreenResource = (key: ScreenType): JSX.Element => {
       return require('./trophy-and-cabinets/trophy-and-cabinet').TrophyAndCabinet
     case 'TrophyEvents':
       return require('./trophy-events/trophy-events').TrophyEvents
+    default:
+      return null
   }
 }
 

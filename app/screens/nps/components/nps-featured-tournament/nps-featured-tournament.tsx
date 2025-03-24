@@ -104,7 +104,7 @@ export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamen
     }, [])
   )
   const onCardPress = useCallback((item) => {
-    navigation.navigate(item.isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', {
+    navigation.navigate('HomeTourneyDetails', {
       tourney: {
         tourneyId: item.tourneyId,
         serverId: item.serverId,

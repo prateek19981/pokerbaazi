@@ -89,11 +89,10 @@ export const LobbyStackNavigatorFree = !Device.isFree
           <LobbyFreeStack.Screen name="HomeCashGamesAof" component={Screens.HomeCashGamesAof} options={styles.mainScreenConfig} />
           <LobbyFreeStack.Screen name="HomeCashGamesFlash" component={Screens.HomeCashGamesFlash} options={styles.mainScreenConfig} />
           <LobbyFreeStack.Screen name="HomeCashGamesItemModal" component={Screens.HomeCashGamesItemModal} options={styles.mainScreenConfig} />
-          <LobbyFreeStack.Screen name="HomeTourneyBlindsModal" component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig} />
-          <LobbyFreeStack.Screen name="HomeTourneyBlindsModalV2" getComponent={() => getScreen('HomeTourneyBlindsModalV2')} options={styles.baseModalConfig} />
           <LobbyFreeStack.Screen name="HomeTourney" component={Screens.HomeTourney} options={styles.mainScreenConfig} />
-          <LobbyFreeStack.Screen name="HomeTourneyDetails" component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig} />
-          <LobbyFreeStack.Screen name="HomeTourneyDetailsV2" getComponent={() => getScreen('HomeTourneyDetailsV2')} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="HomeTourneyDetails" getComponent={() => getScreen('HomeTourneyDetails')} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="HomeTourneyBlindsModal" getComponent={() => getScreen('HomeTourneyBlindsModal')} options={styles.baseModalConfig} />
+          <LobbyFreeStack.Screen name="HomeTourneyBlindsModalV2" getComponent={() => getScreen('HomeTourneyBlindsModalV2')} options={styles.baseModalConfig} />
           <LobbyFreeStack.Screen name="TourneySatelliteListing" component={Screens.TourneySatelliteListing} options={styles.mainScreenConfig} />
           <LobbyFreeStack.Screen name="HomePracticeGames" component={Screens.HomePracticeGames} options={styles.mainScreenConfig} />
           <LobbyFreeStack.Screen name="HomeFreerollGames" getComponent={() => getScreen('HomeFreerollGames')} options={styles.mainScreenConfig} />

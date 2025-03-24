@@ -60,7 +60,7 @@ export const HomeTourneyRegistered: FC<TourneyRegisteredProps> = observer((props
   }).current
 
   const onTourneyPress = useRef((tourney: TourneyType) => {
-    navigation.navigate(tourney.isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', {
+    navigation.navigate('HomeTourneyDetails', {
       tourney: {
         status: tourney.status,
         tourneyId: tourney.tourneyId,

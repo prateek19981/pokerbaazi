@@ -33,7 +33,7 @@ const TournamentHighlightsListItemComponent = (props: ITournamentItem) => {
         isNGE: tourney.isNGE
       }
     }
-    navigation.navigate(tourney.isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', params)
+    navigation.navigate('HomeTourneyDetails', params)
   }).current
 
   return (

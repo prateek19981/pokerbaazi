@@ -41,7 +41,7 @@ export const PtAllTicketsModal: React.FunctionComponent<IPtInfoModal> = (props) 
         isNGE,
         status
       } = tourney
-      navigation.navigate(isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', {
+      navigation.navigate('HomeTourneyDetails', {
         tourney: {
           tourneyId: tourneyId,
           serverId: serverId,

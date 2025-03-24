@@ -1,7 +1,7 @@
 import { getImage } from '@assets'
 import { ITourneyDetails } from '@baazi-games/connector-services'
 import { CustomImage, CustomImageSource } from '@components'
-import { TOURNEY_LIST_STATUS } from '@constants'
+import { TOURNEY_LIST_STATUS, TourneyDetailsTabName } from '@constants'
 import { useStores } from '@models'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useTheme } from '@theme'
@@ -20,17 +20,8 @@ import { makeStyles } from './home-tourney-details-navigator-v2.styles'
 
 const Tab = createMaterialTopTabNavigator()
 
-export enum TourneyDetailsV2TabName {
-  DetailsTab = 'Details',
-  EntriesTab = 'Entries',
-  PrizeTab = 'Prize',
-  SatellitesTab = 'Satellites',
-  QualifiersTab = 'Qualifiers',
-  TablesTab = 'Tables'
-}
-
 interface ITourneyDetailsTabs {
-  name: TourneyDetailsV2TabName
+  name: TourneyDetailsTabName
   icon: CustomImageSource
   component: FC<TabScreenProps>
   label: string
@@ -38,35 +29,35 @@ interface ITourneyDetailsTabs {
 
 const TourneyDetailsTabs: ITourneyDetailsTabs[] = [
   {
-    name: TourneyDetailsV2TabName.DetailsTab,
-    label: TourneyDetailsV2TabName.DetailsTab,
+    name: TourneyDetailsTabName.DetailsTab,
+    label: TourneyDetailsTabName.DetailsTab,
     icon: images.image_game_cards,
     component: Details
   },
   {
-    name: TourneyDetailsV2TabName.EntriesTab,
-    label: TourneyDetailsV2TabName.EntriesTab,
+    name: TourneyDetailsTabName.EntriesTab,
+    label: TourneyDetailsTabName.EntriesTab,
     icon: images.image_games_tournament_players,
     component: Entries
   },
   {
-    name: TourneyDetailsV2TabName.PrizeTab,
-    label: TourneyDetailsV2TabName.PrizeTab,
+    name: TourneyDetailsTabName.PrizeTab,
+    label: TourneyDetailsTabName.PrizeTab,
     icon: images.image_games_tournament_prize,
     component: Prize
   }
 ]
 
 const SatelliteTab: ITourneyDetailsTabs = {
-  name: TourneyDetailsV2TabName.SatellitesTab,
-  label: TourneyDetailsV2TabName.SatellitesTab,
+  name: TourneyDetailsTabName.SatellitesTab,
+  label: TourneyDetailsTabName.SatellitesTab,
   icon: getImage('tournament_icon_satellite'),
   component: Sattelites
 }
 
 const TablesTab: ITourneyDetailsTabs = {
-  name: TourneyDetailsV2TabName.TablesTab,
-  label: TourneyDetailsV2TabName.TablesTab,
+  name: TourneyDetailsTabName.TablesTab,
+  label: TourneyDetailsTabName.TablesTab,
   icon: images.image_table_link,
   component: Tables
 }
@@ -78,14 +69,14 @@ export interface HomeTourneyDetailsTopNavigatorV2Props {
   route: {
     params: {
       tourney: TourneyType
-      initialTabName?: TourneyDetailsV2TabName
+      initialTabName?: TourneyDetailsTabName
     }
   }
   openTableWithRoomId: (roomId?: string) => void
   openTableWithUserId: (userId: number) => Promise<void>
   tourneyDetails: TTourneyDetailsV2Type
   showMainSatelliteNudge?: boolean
-  onTabPress: (tabName: TourneyDetailsV2TabName) => void
+  onTabPress: (tabName: TourneyDetailsTabName) => void
 }
 
 interface ITabIconProps {
@@ -104,9 +95,9 @@ export const HomeTourneyDetailsTopNavigatorV2: FC<HomeTourneyDetailsTopNavigator
   const { isFinalDay, status = 0 } = tournamentDetails
   const satelliteTourneyCount = tournamentDetails?.satelliteTourneyList?.length || 0
 
-  const [initialTab, setInitialTab] = useState<TourneyDetailsV2TabName>(initialTabName)
+  const [initialTab, setInitialTab] = useState<TourneyDetailsTabName>(initialTabName)
 
-  const satelliteTabLabel = isFinalDay ? TourneyDetailsV2TabName.QualifiersTab : TourneyDetailsV2TabName.SatellitesTab
+  const satelliteTabLabel = isFinalDay ? TourneyDetailsTabName.QualifiersTab : TourneyDetailsTabName.SatellitesTab
 
   const tourneyTabs: ITourneyDetailsTabs[] = [...TourneyDetailsTabs]
 

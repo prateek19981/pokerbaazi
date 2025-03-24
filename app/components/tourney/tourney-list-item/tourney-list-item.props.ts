@@ -1,5 +1,5 @@
+import { TourneyDetailsTabName } from '@constants'
 import { ViewStyle } from 'react-native'
-import { TourneyDetailsTabName } from '../../../navigation/home-tourney-details-navigator'
 
 export interface TourneyListItemProps {
   tourney: TourneyType

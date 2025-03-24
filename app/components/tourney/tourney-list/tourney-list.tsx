@@ -1,6 +1,14 @@
 import { SVGS } from '@assets'
 import { config } from '@config'
-import { GAME_LIST_TYPE, GameVariants, LOBBY_TYPE, PLOTLINE_WIDGET_TYPE, TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS } from '@constants'
+import {
+  GAME_LIST_TYPE,
+  GameVariants,
+  LOBBY_TYPE,
+  PLOTLINE_WIDGET_TYPE,
+  TOURNEY_LIST_STATUS,
+  TOURNEY_LISTING_STATUS,
+  TourneyDetailsTabName
+} from '@constants'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 
@@ -10,7 +18,6 @@ import { AudioPlayer, Device, insertPlotlineWidgets, TRACK_EVENTS, trackCustomEv
 import { observer } from 'mobx-react-lite'
 import React, { FC, FunctionComponent, JSX, memo, useMemo, useRef } from 'react'
 import { RefreshControl, View } from 'react-native'
-import { TourneyDetailsTabName } from '../../../navigation/home-tourney-details-navigator'
 
 import { FILTERS_CONTAINER_HEIGHT } from '../../../screens/home-tourney/home-tourney.styles'
 import { TinyCarouselReanimated } from '../../carousel-reanimated'
@@ -376,7 +383,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = (props) => {
     AudioPlayer.playClickSound()
 
     if (tabFocusedRef.current) {
-      navigation.navigate(tourney.isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', {
+      navigation.navigate('HomeTourneyDetails', {
         tourney: {
           tourneyId: tourney.tourneyId,
           serverId: tourney.serverId,

@@ -1,7 +1,7 @@
 import { getImage } from '@assets'
 import { IconHeader } from '@components'
 import { config } from '@config'
-import { TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS } from '@constants'
+import { TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS, TourneyDetailsTabName } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -10,7 +10,6 @@ import { appendTextForSingular, convertNumberToCommasKLC, getSuperScript, images
 import React, { FC, JSX, memo, useCallback } from 'react'
 import { View } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
-import { TourneyDetailsTabName } from '../../../../../navigation/home-tourney-details-navigator'
 
 import { CustomFastText, CustomImage } from '../../../../custom-native-components'
 import { makeStyles } from '../../tourney-list-item.styles'

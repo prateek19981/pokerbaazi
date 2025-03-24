@@ -10,9 +10,18 @@ import {
   ReactNativeModal,
   ScreenHeader
 } from '@components'
-import { COIN_TYPE, GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TOURNEY_LIST_STATUS, TourneyDetailsPresets } from '@constants'
+import {
+  COIN_TYPE,
+  GameVariants,
+  LOBBY_TYPE,
+  TOURNEY_DETAILS_STATUS,
+  TOURNEY_LIST_STATUS,
+  TourneyDetailsPresets,
+  TourneyDetailsTabName
+} from '@constants'
 import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
+import { Logger } from '@services'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { deeplinkNavigate, images, REDIRECTION_TYPE, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
@@ -21,7 +30,8 @@ import React, { FunctionComponent, JSX, memo, useCallback, useEffect, useMemo, u
 import { InteractionManager, Pressable, View } from 'react-native'
 import { ICreateTourneyNGE, TTourneyDetailsV2Type } from '../../models/home-tourney-v2'
 import { TOURNEY_REQUESTS, TTourneyRequestsReturnType } from '../../models/home-tourney-v2/tourney-details'
-import { HomeTourneyDetailsTopNavigatorV2, TourneyDetailsV2TabName } from '../../navigation/home-tourney-details-navigator-v2'
+import { HomeTourneyDetailsTopNavigatorV2 } from '../../navigation/home-tourney-details-navigator-v2'
+import { HomeTourneyDetailsWrapperProps } from '../home-tourney-details/home-tourney-details-wrapper.props'
 
 import { PokerModalCommon, PokerModalCommonRef } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
 import { Footer, Loader, TourneyRegistrationModal, TourneyRegistrationModalRef } from './components'
@@ -114,18 +124,7 @@ export interface IRegFeedback {
   header: string
 }
 
-export interface HomeTourneyDetailsV2Props {
-  route: {
-    params: {
-      tourney: TourneyType
-      initialTabName?: TourneyDetailsV2TabName
-      goBackRoute: string
-      goBackRouteParams: ObjectType
-    }
-  }
-}
-
-export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsV2Props> = observer((props) => {
+export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWrapperProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const { tourney, goBackRoute, goBackRouteParams } = props.route.params
@@ -196,7 +195,7 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsV2P
   const buttonDetails = TourneyDetailsPresets[tourneyStatus]
 
   const getTourneyDetails = useRef(async (requests: TOURNEY_REQUESTS[] = [TOURNEY_REQUESTS.TOURNEY_DETAILS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA], forceFetch: boolean = false) => {
-    console.log('REQUESTS ====>', { requests })
+    Logger.info('REQUESTS ====>', { requests })
     if (requests?.length) {
       setRefreshing(true)
       const promiseRequests: TTourneyRequestsReturnType = []
@@ -318,9 +317,9 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsV2P
     []
   )
 
-  const onTabPress = useCallback((tabName: TourneyDetailsV2TabName) => {
+  const onTabPress = useCallback((tabName: TourneyDetailsTabName) => {
     switch (tabName) {
-      case TourneyDetailsV2TabName.EntriesTab: {
+      case TourneyDetailsTabName.EntriesTab: {
         const tourneyRequests: TOURNEY_REQUESTS[] = [TOURNEY_REQUESTS.RANK_LIST, TOURNEY_REQUESTS.PRIZE_LIST]
         if (tournamentStatus === TOURNEY_LIST_STATUS.FINISHED) {
           tourneyRequests.push(TOURNEY_REQUESTS.WINNER_LIST)
@@ -328,20 +327,20 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsV2P
         getTourneyDetails(tourneyRequests)
         break
       }
-      case TourneyDetailsV2TabName.TablesTab: {
+      case TourneyDetailsTabName.TablesTab: {
         if ([TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.LATE_REG].includes(tournamentStatus)) {
           getTourneyDetails([TOURNEY_REQUESTS.TABLES_LIST])
         }
         break
       }
-      case TourneyDetailsV2TabName.PrizeTab:
+      case TourneyDetailsTabName.PrizeTab:
         getTourneyDetails([TOURNEY_REQUESTS.PRIZE_LIST])
         break
-      case TourneyDetailsV2TabName.DetailsTab:
+      case TourneyDetailsTabName.DetailsTab:
         getTourneyDetails([TOURNEY_REQUESTS.TOURNEY_DETAILS])
         break
-      case TourneyDetailsV2TabName.QualifiersTab:
-      case TourneyDetailsV2TabName.SatellitesTab:
+      case TourneyDetailsTabName.QualifiersTab:
+      case TourneyDetailsTabName.SatellitesTab:
         // TODO: Is anything required here ?
         break
       default:

@@ -115,7 +115,7 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
 
   const onParentTourneyPress = useRef((pressedParentTourney: IParentSattyTourneyData) => {
     const convertedTourney: TourneyType = convertParentSattyToTourneyType(pressedParentTourney)
-    const pushAction = StackActions.push('HomeTourneyDetailsV2', { tourney: convertedTourney })
+    const pushAction = StackActions.push('HomeTourneyDetails', { tourney: convertedTourney })
     navigation.dispatch(pushAction)
   }).current
 
