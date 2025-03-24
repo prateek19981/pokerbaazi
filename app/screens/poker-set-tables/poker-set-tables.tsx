@@ -171,12 +171,6 @@ export const PokerSetTables = observer(() => {
         store.ngeTourCommLobbyConnectors[address].on('ngeLobbyConnector', handleAutoOpenTables)
       }
     })
-
-    return (): void => {
-      Object.keys(store.ngeTourCommLobbyConnectors).forEach(address => {
-        store.ngeTourCommLobbyConnectors[address]?.removeListener('ngeLobbyConnector', handleAutoOpenTables)
-      })
-    }
   }, [store.ngeTourCommLobbyConnectors])
 
   useEffect(() => {

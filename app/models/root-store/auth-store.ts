@@ -653,6 +653,7 @@ const authSessionActions = (self: any) => ({
     Environment.lobbyConnectorOFC?.disconnect()
     Environment.ngeMainLobbyConnector?.disconnect()
     // TODO: Disconnect TourCommLobbyConnector
+    self.rootStore.ngeTourCommLobbyConnectors = {}
     Object.values<SfsConnector>(Environment.sfsConnectors).forEach((connector: SfsConnector) => {
       connector.disconnect()
     })

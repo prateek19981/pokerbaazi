@@ -1,0 +1,96 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
+index 6f60a9c..204caae 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
+@@ -112,6 +112,7 @@ import getPlayerAddonInfo from './methods/tourney/get-player-addon-info'
+ import preHandStartInfo from './methods/game-table/pre-hand-start-info'
+ import getDealDetails from './methods/tourney/get-deal-details'
+ import makeDeal from './methods/tourney/make-deal'
++import autoOpenTournamentTables from './methods/tourney/user-joined-rooms'
+ 
+ const RESPONSE_TIMEOUT = 5000
+ export const joinedZoomLobby = new Map()
+@@ -1057,6 +1058,7 @@ export class SfsConnector extends SfSBaseConnector {
+   getLobbyBalance = getLobbyBalance.requestMethod
+   joinPrivateTable = joinPrivateTable.requestMethod
+   userDataRefresh = userDataRefresh.requestMethod
++  autoOpenTournamentTables = autoOpenTournamentTables.requestMethod
+ 
+   /**
+    * checks if the connector is connected
+@@ -1419,9 +1421,11 @@ export class SfsConnector extends SfSBaseConnector {
+ 
+     this.willReconnect = false
+ 
+-    if ([...connectorConfig.SFS_CASH_LOBBY_ADDRESSES, ...connectorConfig.SFS_TOURNEY_LOBBY_ADDRESSES].includes(this.address)) {
++    if ([...connectorConfig.SFS_CASH_LOBBY_ADDRESSES].includes(this.address)) {
+       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
+       this.handleUserJoinedRooms(serverRoomSetMap)
++    } else if ([...connectorConfig.SFS_TOURNEY_LOBBY_ADDRESSES].includes(this.address)) {
++      this.autoOpenTournamentTables()
+     }
+   }
+ 
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
+index 3c2359a..a86e0c4 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/sfs-connector-methods.ts
+@@ -104,7 +104,8 @@ export enum LOBBY_EVENT {
+   RESTORE_ZOOM_LOBBY = 'lobby.join_zoom_lobby',
+   JOIN_PRIVATE_TABLE = 'lobby.join_private_table',
+   PRIVATE_INFO = 'lobby.private_config_info',
+-  USER_DATA_REFRESH = 'lobby.user_data_update'
++  USER_DATA_REFRESH = 'lobby.user_data_update',
++  USER_JOINED_ROOMS = 'lobby.user_joined_rooms'
+ }
+ 
+ export enum TOURNEY_LOBBY_EVENT {
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/user-joined-rooms.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/user-joined-rooms.ts
+new file mode 100644
+index 0000000..3b3a745
+--- /dev/null
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/user-joined-rooms.ts
+@@ -0,0 +1,42 @@
++import ConnectorService from '../../../connector'
++import { SfsConnector } from '../../connector'
++import { LOBBY_EVENT } from '../sfs-connector-methods'
++
++async function processUserJoinedRooms(this:SfsConnector, response) {
++  try {
++    this.handleUserJoinedRooms(response?.serverRoomSetMap)
++    return response
++  } catch (error) {
++    ConnectorService?.Logger?.error("Connector::userJoinedRoomsRequest::processUserJoinedRooms", error)
++  }
++  return undefined
++}
++
++async function userJoinedRoomsRequest(this: SfsConnector) {
++  try {
++    const response = await this.emitAsync(
++      LOBBY_EVENT.USER_JOINED_ROOMS,
++      {},
++      undefined,
++      [
++        {
++          triggerAction: LOBBY_EVENT.USER_JOINED_ROOMS,
++          processMethod: processUserJoinedRooms,
++        },
++      ],
++      10000,
++    )
++
++    return response[LOBBY_EVENT.USER_JOINED_ROOMS]
++  } catch (error) {
++    ConnectorService?.Logger?.error("Connector::userJoinedRoomsRequest", error)
++  }
++}
++
++export default {
++  requestMethod: userJoinedRoomsRequest,
++  responseHandlers: [{
++    triggerAction: LOBBY_EVENT.USER_JOINED_ROOMS,
++    processMethod: processUserJoinedRooms
++  }]
++}
+\ No newline at end of file
