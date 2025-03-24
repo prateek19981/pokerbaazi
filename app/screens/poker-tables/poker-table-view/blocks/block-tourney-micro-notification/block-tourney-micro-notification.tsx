@@ -13,7 +13,7 @@ import {
   ReanimatedCustomImage
 } from '@components'
 import { TourneyMicroNotificationType } from '@constants'
-import { addCommasToNumber, animateTiming, Device } from '@utils'
+import { animateTiming, convertNumberToCommasKLC, Device } from '@utils'
 import {
   GradientBorderColor,
   GradientColors,
@@ -101,7 +101,7 @@ const getNotificationText = (
     case TourneyMicroNotificationType.PLACES_LEFT_FOR_ITM:
       return { title: `${rank} ${rank > 1 ? 'Places' : 'Place'}`, desc: 'Left for ITM' }
     case TourneyMicroNotificationType.PAY_JUMP:
-      return { title: `₹ ${addCommasToNumber(price)}`, desc: 'Next payout level unlocked!' }
+      return { title: `₹ ${convertNumberToCommasKLC(price,  true, false, true)}`, desc: 'Next payout level unlocked!' }
     case TourneyMicroNotificationType.YOUR_ARE_IN_ITM:
       return { title: 'ITM reached!', desc: 'No more sweating the bubble' }
     case TourneyMicroNotificationType.RANK_UP:
@@ -109,7 +109,7 @@ const getNotificationText = (
     case TourneyMicroNotificationType.RANK_DOWN:
       return { title: `${rank} RANKS`, desc: 'You just moved down' }
     case TourneyMicroNotificationType.TOP_TEN_RANK:
-      return {title: 'TOP 10 RANKS', desc: 'You just moved to'}
+      return { title: 'TOP 10 RANKS', desc: 'You just moved to' }
     default:
       return { title: 'Notification', desc: 'Unknown event' }
   }
@@ -146,7 +146,7 @@ const AnimateITMCoins = (props: { point: AnimatedPoint; timeline: SharedValue<nu
       transform: [
         { translateX: interpolate(timeline.value, input, translateXArray) },
         { translateY: interpolate(timeline.value, input, translateYArray) },
-        { scale: interpolate(timeline.value, input, scale)}
+        { scale: interpolate(timeline.value, input, scale) }
       ]
     }
   })
@@ -290,18 +290,17 @@ const TourneyMicroNotification = (props: TourneyMicroNotificationProps): JSX.Ele
   return (
     <>
       {TourneyMicroNotificationType.YOUR_ARE_IN_ITM === type && <ITMAnimate points={coordinatePoints} table={table} />}
-      {isChipLeader && <ReanimatedCustomImage source={getImage('micro_interaction_star_image')} style={[styles.StarIcon, startIconStyle]} />}
       <CustomView style={styles.Container}>
         <Reanimated.View style={[styles.TableTopMenuButtonStat, iconContainerStyle]}>
           <CustomLinearGradient
             colors={gradientColors}
             start={iconGradientEndCods}
             end={GradientCord.DEFAULT_END}
-            style={[styles.AvatarWrapper, borderColor]}
+            style={styles.AvatarWrapper}
           >
             {isAnimatedIcon
               ? (
-                <CustomView style={styles.ItmIconWrapper}>
+                <CustomView style={[styles.ItmIconWrapper, borderColor]}>
                   <ReanimatedCustomImage
                     source={getIcon(type)}
                     style={[
@@ -335,6 +334,7 @@ const TourneyMicroNotification = (props: TourneyMicroNotificationProps): JSX.Ele
           </CustomReanimatedLinearGradient>
         </CustomView>
       </CustomView>
+      {isChipLeader && <ReanimatedCustomImage source={getImage('micro_interaction_star_image')} style={[styles.StarIcon, startIconStyle]} />}
     </>
   )
 }

@@ -187,7 +187,7 @@ const tourneyDetailsActions = (self) => ({
         const newNextPrize = data.nextPrizeAmount
 
         // check for Pay Jump
-        if (oldNextPrize && newNextPrize && oldNextPrize !== newNextPrize) {
+        if (oldNextPrize && newNextPrize && oldNextPrize !== newNextPrize && remainingPlayerCount > 1 && data.lateRegistrationEndingTimeStamp < Date.now()) {
           params.type = TourneyMicroNotificationType.PAY_JUMP
           params.data = {
             price: newNextPrize

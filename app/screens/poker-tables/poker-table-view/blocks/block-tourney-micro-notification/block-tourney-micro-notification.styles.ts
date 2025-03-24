@@ -2,8 +2,10 @@ import { ImageStyle, TextStyle, StyleSheet, ViewStyle } from 'react-native'
 
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
+import { LEADERBOARD_ICON_POSITION } from '../../components/table-leaderboard-button/table-leaderboard-button.styles'
 
 const CONTAINER_HEIGHT = 44 * Device.tableScale
+const CONTAINER_POSITION = -Device.tableShift - (5 * Device.tableScale) + LEADERBOARD_ICON_POSITION
 const AVATAR_SIZE = 40 * Device.tableScale
 
 export const AvatarGradientColors = [colors.palette.orangeE599, colors.palette.orangeFEFA, colors.palette.yellowF68, colors.palette.orangeEBAF]
@@ -42,7 +44,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     justifyContent: 'center',
     alignItems: 'center',
-    top: -CONTAINER_HEIGHT + 8,
+    top: CONTAINER_POSITION,
     right: 6 * Device.tableScale,
     width: 300 * Device.tableScale,
     overflow: 'hidden'
@@ -56,7 +58,6 @@ export const styles = StyleSheet.create({
   },
 
   AvatarWrapper: {
-    borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
     height: AVATAR_SIZE,
@@ -66,12 +67,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ItmIconWrapper: {
-    overflow: 'visible',
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
     width: AVATAR_SIZE,
     height: AVATAR_SIZE,
-    borderRadius: AVATAR_SIZE / 2
+    borderRadius: AVATAR_SIZE / 2,
+    borderWidth: 2
   } as ViewStyle,
 
   ArrowIcon: {
@@ -80,8 +82,8 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   Avatar: {
-    width: AVATAR_SIZE - 4 * Device.tableScale,
-    height: AVATAR_SIZE - 4 * Device.tableScale,
+    width: AVATAR_SIZE - (4 * Device.tableScale),
+    height: AVATAR_SIZE - (4 * Device.tableScale),
     zIndex: 2
   },
 
@@ -90,9 +92,10 @@ export const styles = StyleSheet.create({
     overflow: 'visible',
     width: 15 * Device.tableScale,
     height: 15 * Device.tableScale,
-    top: -CONTAINER_HEIGHT + 5,
+    top: CONTAINER_POSITION - (5 * Device.tableScale),
     right: AVATAR_SIZE / 2,
-    zIndex: 1
+    zIndex: 3,
+    elevation: 3 // Add elevation to support Android
   } as ImageStyle,
 
   ITMCoinContainer: {
@@ -100,8 +103,8 @@ export const styles = StyleSheet.create({
     overflow: 'visible',
     width: 15 * Device.tableScale,
     height: 15 * Device.tableScale,
-    top: -CONTAINER_HEIGHT + 5,
-    right: AVATAR_SIZE / 2 + 10 * Device.tableScale,
+    top: CONTAINER_POSITION + (15 * Device.tableScale),
+    right: (AVATAR_SIZE / 2) + (10 * Device.tableScale),
     zIndex: -1
   } as ViewStyle,
 
