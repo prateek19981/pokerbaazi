@@ -1,15 +1,14 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 
 import { CustomImage } from '@components'
-import { images } from '@utils'
 import { styles } from './seat-avatar.styles'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { useStores } from '@models'
 import { View } from 'react-native'
-import { getAvatarIcon, getAvatarImage } from '@assets'
+import { getAvatarIcon, getAvatarImage, getImage } from '@assets'
 import { ACTIVE_AVATAR } from '@constants'
 
-const avatarRing = images.image_frame_avatar
+const avatarRing = getImage('avatar_ring')
 const defaultAvatarImage = getAvatarImage(getAvatarIcon())
 
 export interface SeatAvatarRef {
@@ -38,11 +37,11 @@ export const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvata
         Logger.log(`block-player setAvatar fn activeAvatar ${avatarId}, avatar External uri - ${avatarValueRef.current}`)
 
         if (activeAvatar === ACTIVE_AVATAR.EXTERNAL && avatarExternalImage) {
-          Logger.log(`setting avatar external`)
+          Logger.log('setting avatar external')
           const source = { uri: avatarExternalImage }
           avatarImageRef.current?.setNativeProps({ source })
         } else {
-          Logger.log(`setting avatar internal`)
+          Logger.log('setting avatar internal')
           const source = getAvatarImage(getAvatarIcon(avatarId))
           avatarValueRef.current = avatarId
           avatarImageRef.current?.setNativeProps({ source })

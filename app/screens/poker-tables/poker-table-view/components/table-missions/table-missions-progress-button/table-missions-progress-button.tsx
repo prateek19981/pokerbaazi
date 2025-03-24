@@ -23,6 +23,8 @@ const TableMissionsProgressButtonComponent = observer((props: any) => {
     currentProgress: 0,
     endTime: '',
     tournamentTypeId: 0,
+    description: '',
+    segmentKey: '',
     id: 0,
     miniGameTypeId: 0,
     rewardType: null,
@@ -159,7 +161,8 @@ const TableMissionsProgressButtonComponent = observer((props: any) => {
       milestone_name: missionData?.title,
       game_type: missionData?.coinType === 1 ? 'cash' : 'practice',
       progress: +Math.floor(((missionData?.currentProgress / missionData?.targetValue) * 100)),
-      mini_game_type: GameVariants[missionData?.miniGameTypeId]
+      mini_game_type: GameVariants[missionData?.miniGameTypeId],
+      segment_key: missionData?.segmentKey
     }, true)
     showProgressView(missionAchieved)
   }

@@ -185,6 +185,7 @@ const missionsActions = (self) => ({
     const table = self.rootStore.PokerTables?.openTables?.find((table) => table?.roomId === roomId)
     if (table) {
       const gameState = table?.c?.gameState
+      const tableType = gameState?.isTourney ?  'tournament' : 'cash'
       const { isAllInFold, isZoomGame, gameBigBlind, isSng, isTourney, isFreeRollTourney } = gameState
       const tournamentTypeId = isAllInFold
         ? TOURNEY_TYPE.ALL_IN
@@ -194,9 +195,10 @@ const missionsActions = (self) => ({
       const { missions } = self.activeMissions
       active = missions?.filter((item: Mission) => {
         const excludeCurrentMission = !nextMission ? true : item.currentProgress !== item.targetValue
-        const isCashGameMissionActive = (item.miniGameTypeId === table.gameId && item.stakesDetails?.bigBlinds?.includes(gameBigBlind) && item.tournamentTypeId === tournamentTypeId && item.coinType === table.coinTypeId)
+        const isCashGameMissionActive = ((item.gameType === 'cash' && tableType === 'cash') && item.miniGameTypeId === table.gameId && item.stakesDetails?.bigBlinds?.includes(gameBigBlind) && item.tournamentTypeId === tournamentTypeId && item.coinType === table.coinTypeId)
+
         const isSngMissionActive = (item.gameType === 'sng' && isSng && item.minBuyInAmount <= tournamentBuyInAmount && item.miniGameTypeId === table.gameId)
-        const isTournamentMissionActive = (item.gameType === 'tournament' && !isSng && !isFreeRollTourney && isTourney && item.minBuyInAmount <= tournamentBuyInAmount && item.miniGameTypeId === table.gameId)
+        const isTournamentMissionActive = ((item.gameType === 'tournament' && tableType === 'tournament') && !isSng && !isFreeRollTourney && isTourney && item.minBuyInAmount <= tournamentBuyInAmount && item.miniGameTypeId === table.gameId)
 
         return excludeCurrentMission && item.taskType === MISSIONS_TASK_TYPES.GAME && (
           isCashGameMissionActive || isSngMissionActive || isTournamentMissionActive)

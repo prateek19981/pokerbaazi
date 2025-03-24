@@ -68,6 +68,8 @@ export const PokerModalMissions = observer(forwardRef((_, ref) => {
     coinType: 0,
     gameType: '',
     minBuyInAmount: 0,
+    description: '',
+    segmentKey: '',
     stakesDetails: { bigBlinds: undefined },
     currentProgress: 0,
     endTime: '',
@@ -95,7 +97,8 @@ export const PokerModalMissions = observer(forwardRef((_, ref) => {
         button_name: translate('missions.playCashGame'),
         milestone_name: missionData?.title,
         game_type: missionData?.coinType === 1 ? 'cash' : 'practice',
-        mini_game_type: GameVariants[missionData?.miniGameTypeId]
+        mini_game_type: GameVariants[missionData?.miniGameTypeId],
+        segment_key: missionData?.segmentKey
       }, true)
     }
     await navigateToGameTable(coinType, bigBlind, miniGamesTypeId, tournamentTypeId)

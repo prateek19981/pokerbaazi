@@ -30,7 +30,7 @@ export const MissionsHomeProgressCard = observer((props: MissionsHomeProgressCar
       {PlotlineWidgetTop}
       <View style={containerStyle}>
         {HeaderComponent}
-        <MissionsDailyTaskCard mission={missions[0]} showTimer={false}/>
+        <MissionsDailyTaskCard mission={missions[0]} showTimer={false} isBirthdayMission={false} homeCard={true}/>
       </View>
       {PlotlineWidgetBottom}
     </>

@@ -313,7 +313,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
                 onPress={() => onPressNavigateToScreen('Missions')}
               >
                 <CustomImage source={isDark ? images?.image_mission_dart_light : images?.image_mission_dart} style={styles.MissionIcon} />
-                <CustomText style={styles.MenuItemText}>Daily Tasks</CustomText>
+                <CustomText style={styles.MenuItemText}>Task Reward</CustomText>
                 {missionsCount > 0 && (
                   <CustomView style={styles.MissionsCountContainer}>
                     <CustomText style={styles.MissionsCount}>{missionsCount}</CustomText>

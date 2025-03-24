@@ -18,6 +18,6 @@ export const notificationConfig = {
       importance: 3,
       showBadge: true,
       soundFileName: 'tourney_theme.mp3'
-    },
+    }
   ]
 }

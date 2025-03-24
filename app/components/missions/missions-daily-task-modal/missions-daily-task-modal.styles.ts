@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ContainerBackground: {
-    backgroundColor: colors.palette.transparent
+    backgroundColor: colors.palette.black75
   } as ViewStyle,
 
   MissionFlatListHorizontalContainer: {

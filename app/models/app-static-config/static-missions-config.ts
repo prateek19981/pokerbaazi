@@ -1,19 +1,19 @@
 export const missionsConfig = {
   faq: [
     {
-      content: 'Daily Tasks are a series of easy daily challenges for you to earn exciting cash bonuses on successful completion.',
+      content: 'Task Reward are a series of easy daily challenges for you to earn exciting cash bonuses on successful completion.',
       id: 1,
-      title: 'What are Daily Tasks?'
+      title: 'What are Task Reward?'
     },
     {
       content:
-        'Daily Tasks are automatically assigned based on the player’s journey. If a task is assigned to you, you are auto-enrolled for Daily Tasks. All you have to do is complete the tasks in the assigned time period to earn the bonuses.',
+        'Task Reward are automatically assigned based on the player’s journey. If a task is assigned to you, you are auto-enrolled for Task Reward. All you have to do is complete the tasks in the assigned time period to earn the bonuses.',
       id: 2,
-      title: 'How do I participate in these Daily Tasks?'
+      title: 'How do I participate in these Task Reward?'
     },
     {
       content:
-        'You earn exciting rewards in the form of cash bonuses which can be used to play on the real cash game tables. For specific tasks, you may also earn Real Cash Chips (RCC) which are instantly withdrawable. All rewards are mentioned in the Daily Tasks section along with their tasks.',
+        'You earn exciting rewards in the form of cash bonuses which can be used to play on the real cash game tables. For specific tasks, you may also earn Real Cash Chips (RCC) which are instantly withdrawable. All rewards are mentioned in the Task Reward section along with their tasks.',
       id: 3,
       title: 'What are the benefits of completing these tasks?'
     },
@@ -35,7 +35,7 @@ export const missionsConfig = {
     },
     {
       content:
-        'Yes, you can easily check your progress on the Daily Tasks dashboard which can be accessed from the main menu of the app. Progress for tasks involving playing hands is also shown on the game table.',
+        'Yes, you can easily check your progress on the Task Reward dashboard which can be accessed from the main menu of the app. Progress for tasks involving playing hands is also shown on the game table.',
       id: 7,
       title: 'Can I check my progress for each task?'
     },

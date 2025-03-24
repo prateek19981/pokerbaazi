@@ -174,7 +174,7 @@ export const homeConfig = {
     },
     {
       key: 'MISSIONS',
-      mainTitle: 'Daily Task',
+      mainTitle: 'Task Reward',
       order: 50,
       sectionRedirection: {
         deeplinkParams: {

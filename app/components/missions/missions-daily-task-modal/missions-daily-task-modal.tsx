@@ -35,8 +35,8 @@ export const MissionsDailyTaskModal = observer(() => {
   const ListHeader = useMemo(() => (
     <CustomView style={styles.HeaderContainer}>
       <CustomImage source={images.image_missions_target_icon} style={styles.HeaderMissionTargetIcon} />
-      <CustomFastText style={styles.HeaderText}>Daily Task</CustomFastText>
-      <CustomFastText style={styles.HeaderSubText}>To improve Poker skill and Earn rewards</CustomFastText>
+      <CustomFastText style={styles.HeaderText}>Task Reward</CustomFastText>
+      <CustomFastText style={styles.HeaderSubText}>Complete easy tasks and earn rewards</CustomFastText>
     </CustomView>
   ), [])
 

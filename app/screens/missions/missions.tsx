@@ -30,31 +30,33 @@ export const Missions = observer(() => {
 
   return (
     <CustomView style={styles.Container}>
-      {isLoading ? (
-        <LoadProgress visible />
-      ) : (
-        <>
-          <CustomView style={styles.MissionsBackground}>
-            <CustomImageBackground
-              source={images['image_missions_screen_bg']}
-              style={styles.ImageStyle}
-              resizeMode={'cover'}
-            >
-              <ScreenHeader title={'Daily Tasks'} containerStyle={styles.Header} />
-              <CustomView style={styles.ImageContainer}>
-                <CustomImageBackground resizeMode={'cover'} source={images['image_missions_rewards_bg']} style={styles.RewardContainer}>
-                  <CustomView>
-                    <CustomFastText style={styles.Amount}>{`\u20B9${convertNumberToCommasKLC(totalEarnedCoins, false, true, false, true)}`}</CustomFastText>
-                    <CustomFastText style={styles.EarnedText}>{translate('missions.totalCashEarned')}</CustomFastText>
-                  </CustomView>
-                  <CustomImage source={images['image_missions_target_icon']} height={72} width={72} />
-                </CustomImageBackground>
-              </CustomView>
-            </CustomImageBackground>
-          </CustomView>
-          <MissionsTopNavigator />
-        </>
-      )}
+      {isLoading
+        ? (
+          <LoadProgress visible />
+        )
+        : (
+          <>
+            <CustomView style={styles.MissionsBackground}>
+              <CustomImageBackground
+                source={images.image_missions_screen_bg}
+                style={styles.ImageStyle}
+                resizeMode={'cover'}
+              >
+                <ScreenHeader title={'Task Reward'} containerStyle={styles.Header} />
+                <CustomView style={styles.ImageContainer}>
+                  <CustomImageBackground resizeMode={'cover'} source={images.image_missions_rewards_bg} style={styles.RewardContainer}>
+                    <CustomView>
+                      <CustomFastText style={styles.Amount}>{`\u20B9${convertNumberToCommasKLC(totalEarnedCoins, false, true, false, true)}`}</CustomFastText>
+                      <CustomFastText style={styles.EarnedText}>{translate('missions.totalCashEarned')}</CustomFastText>
+                    </CustomView>
+                    <CustomImage source={images.image_missions_target_icon} height={72} width={72} />
+                  </CustomImageBackground>
+                </CustomView>
+              </CustomImageBackground>
+            </CustomView>
+            <MissionsTopNavigator />
+          </>
+        )}
     </CustomView>
   )
 })

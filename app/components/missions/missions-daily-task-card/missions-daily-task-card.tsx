@@ -27,6 +27,7 @@ interface MissionCardProps {
   onActionComplete?: FunctionType
   showTimer: boolean
   isBirthdayMission?: boolean
+  homeCard?: boolean
 }
 
 export interface Mission {
@@ -42,6 +43,8 @@ export interface Mission {
   miniGameTypeId: number
   gameType: string
   tournamentTypeId: number
+  description: string
+  segmentKey: string
   stakesDetails: {
     bigBlinds: Array<string>
   }
@@ -50,7 +53,7 @@ export interface Mission {
 }
 
 export const MissionsDailyTaskCard = (props: MissionCardProps) => {
-  const { mission, onActionComplete, showTimer = true, isBirthdayMission = false } = props
+  const { mission, onActionComplete, showTimer = true, isBirthdayMission = true, homeCard = false } = props
   const store = useStores()
   const navigation = useNavigation()
   const { navigateToGameTable } = useGameTableOpen()
@@ -60,6 +63,8 @@ export const MissionsDailyTaskCard = (props: MissionCardProps) => {
     rewardType = '',
     endTime = '',
     title = '',
+    description = '',
+    segmentKey = '',
     rewardAmount = 0,
     taskType = '',
     coinType,
@@ -76,8 +81,9 @@ export const MissionsDailyTaskCard = (props: MissionCardProps) => {
   const missionsTaskConfig = getMissionsTaskConfig(missionType) || {}
   const missionsRewardText = getMissionsRewardText(rewardType) + uptoText || ''
   const hideActionButton = !(missionsTaskConfig)
+  const timeRemaining = new Date(endTime).getTime() - new Date().getTime()
   const noOfDays = cooldownDaysCalculator(endTime)
-
+  const isShowTimer = noOfDays < 0 ? false : timeRemaining > 0
   const onActionPress = useCallback(async () => {
     trackEventCleverTap(TRACK_EVENTS.MILESTONE_BUTTON_CLICKED,
       store.AuthStore,
@@ -85,7 +91,8 @@ export const MissionsDailyTaskCard = (props: MissionCardProps) => {
         milestone_name: title,
         task_level: taskType,
         screen_name: 'Home',
-        is_birthday_mission: isBirthdayMission
+        is_birthday_mission: isBirthdayMission,
+        segment_key: segmentKey
       },
       true
     )
@@ -104,11 +111,11 @@ export const MissionsDailyTaskCard = (props: MissionCardProps) => {
       <CustomView style={styles.Container}>
         <CustomShadowedView style={[Device.isAndroid && styles.ShadowContainer, styles.TopContainer]}>
           <CustomView style={styles.EndsInContainer}>
-            <CustomView style={[styles.EndsInTextContainer, isBirthdayMission && styles.BirthdayTextContainer]}>
+            <CustomView style={[styles.EndsInTextContainer, (isBirthdayMission || homeCard) && styles.BirthdayTextContainer]}>
               <CustomView style={styles.TimerBackground}/>
-              {
-                showTimer
-                  ? <MissionsTimer
+              {isShowTimer && showTimer
+                ? (
+                  <MissionsTimer
                     endTime={endTime}
                     timerId={id}
                     timerTextStyle={styles.EndsInText}
@@ -116,10 +123,28 @@ export const MissionsDailyTaskCard = (props: MissionCardProps) => {
                     shimmerPlaceholderColors={MissionsTaskCardTimerShimmerColors}
                     shimmerPlaceholderStyle={styles.Shimmer}
                   />
-                  : isBirthdayMission
-                    ? <CustomText style={styles.EndsInText}><CustomText style={styles.ExpiresText}>Expires in:</CustomText> {parseInt(getCountDownInDHMSFormat(getDateDiffInMilliseconds(Date.now(), endTime), COUNTDOWN_FORMAT.D))}{noOfDays === -1 ? 'day' : 'days'}</CustomText>
-                    : <CustomFastText style={styles.EndsInText}>{getCountDownInDHMSFormat(getDateDiffInMilliseconds(Date.now(), endTime), COUNTDOWN_FORMAT.hm)}</CustomFastText>
-              }
+                )
+                : isBirthdayMission
+                  ? (
+                    <CustomText style={styles.EndsInText}>
+                      <CustomText style={styles.ExpiresText}>{'Expires in: '}</CustomText>
+                      {parseInt(getCountDownInDHMSFormat(getDateDiffInMilliseconds(Date.now(), endTime), COUNTDOWN_FORMAT.D))}
+                      {noOfDays === -1 ? ' day' : ' days'}
+                    </CustomText>
+                  )
+                  : homeCard && isShowTimer
+                    ? (
+                      <CustomFastText style={styles.EndsInText}>
+                        {getCountDownInDHMSFormat(timeRemaining, COUNTDOWN_FORMAT.hms)}
+                      </CustomFastText>
+                    )
+                    : (
+                      <CustomText style={styles.EndsInText}>
+                        <CustomText style={styles.ExpiresText}>{'Expires in: '}</CustomText>
+                        {parseInt(getCountDownInDHMSFormat(getDateDiffInMilliseconds(Date.now(), endTime), COUNTDOWN_FORMAT.D))}
+                        {noOfDays === -1 ? ' day' : ' days'}
+                      </CustomText>
+                    )}
             </CustomView>
             <CustomView style={styles.RibbonBackground}>
               <CustomView style={styles.RibbonView} />
@@ -136,7 +161,7 @@ export const MissionsDailyTaskCard = (props: MissionCardProps) => {
           <CustomView style={styles.FooterSubContainer}>
             <CustomLottieView source={Lotties.CoinRupee} style={styles.CoinRupeeLottie} autoPlay={true} loop={true} />
             <CustomView>
-              <CustomFastText style={styles.PrizeLabelText}>{`Get ${missionsRewardText}`}</CustomFastText>
+              <CustomFastText style={styles.PrizeLabelText}>{description}</CustomFastText>
               <CustomFastText style={styles.PrizeValueText}>
                 {translate('common.rupee')}{convertNumberToCommasKLC(rewardAmount)}
               </CustomFastText>
