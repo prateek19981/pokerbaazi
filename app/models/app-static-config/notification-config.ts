@@ -18,6 +18,14 @@ export const notificationConfig = {
       importance: 3,
       showBadge: true,
       soundFileName: 'tourney_theme.mp3'
+    },
+    {
+      channelId: config.NOTIFICATION_POKER_TV_CHANNEL_ID,
+      channelName: config.NOTIFICATION_POKER_TV_CHANNEL_NAME,
+      channelDescription: config.NOTIFICATION_POKER_TV_CHANNEL_DESC,
+      importance: 3,
+      showBadge: true,
+      soundFileName: 'poker_tv.mp3'
     }
   ]
 }

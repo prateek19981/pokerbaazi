@@ -44,7 +44,8 @@ export const sounds = {
   dropOnWood: { file: 'trophy_dropped_on_wooden_cabinet.mp3', title: 'Trophy Dropped On Wooden Cabinet', icon: '', count: 1 },
   dropOnMetal: { file: 'drop_on_metal.mp3', title: 'Drop On Metal', icon: '', count: 1 },
   trophyPick: { file: 'trophy_picked.mp3', title: 'Trophy Picked', icon: '', count: 1 },
-  npcGlorification: { file: 'npc_glorify.mp3', title: 'NPC Glorification', icon: '', count: 1 }
+  npcGlorification: { file: 'npc_glorify.mp3', title: 'NPC Glorification', icon: '', count: 1 },
+  pokerTv: { file: 'poker_tv.mp3', title: 'Poker Tv', icon: '', count: 1 }
 }
 
 export type SoundType = keyof typeof sounds
