@@ -128,11 +128,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
         const type = API_GAME_NAME_TYPES[gameName] || 'tournament'
         const handDetailResponse = await store.GamingHistoryStore.getHandHistoryDetail(type, handId, gameId, tournamentTypeId)
         const { detailList, summaryList } = handDetailResponse
-        if (handData && handData?.splashDropped) {
-          hand = parseAPIHandHistory({ ...hand, ...handDetailResponse }, detailList, summaryList)
-        } else {
-          hand = parseAPIHandHistory(hand, detailList, summaryList)
-        }
+        hand = parseAPIHandHistory({ ...hand, ...handDetailResponse }, detailList, summaryList)
       } else if (isPokerShotsHandHistory) {
         hand = parseAPIResponseHandHistory(handData)
       }
@@ -169,7 +165,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
   )
 
   const disableNext = !handHistoryList?.length || currentHandIndex === handHistoryList?.length - 1
-  const disablePrev = currentHandIndex === 0
+  const disablePrev = !handHistoryList?.length || currentHandIndex === 0
   // Statements after ?? are fallback until data is available in hand history and other API
   const seats = numberOfSeats ?? (getGameNameType(gameName) === 'AOF' ? 4 : handDetails?.roomProperty?.numberOfSeats)
 

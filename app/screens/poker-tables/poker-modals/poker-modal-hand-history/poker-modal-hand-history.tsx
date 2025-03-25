@@ -139,8 +139,10 @@ export const PokerModalHandHistory = memo(
     const table = store.PokerTables.activeTable
     const gameState = table?.c?.gameState
     const { handReplayerConfig } = store.AppStaticConfigStore
-    const handReplayerEnabled =
-      (table?.newGameEngine && handReplayerConfig?.enabledForNGE) || (!table?.newGameEngine && handReplayerConfig?.enabledForOGE)
+
+    const handReplayerEnabled = table?.newGameEngine
+      ? (table?.isTourney ? handReplayerConfig?.enabledForNGETourney : handReplayerConfig?.enabledForNGE)
+      : handReplayerConfig?.enabledForOGE || false
 
     const showHandPlayer = handReplayerEnabled && data.handHistory.length > 0
 
