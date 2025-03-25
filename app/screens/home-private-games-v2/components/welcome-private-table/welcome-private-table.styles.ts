@@ -116,5 +116,9 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
       justifyContent: 'center',
       paddingBottom: 5
+    } as ImageStyle,
+
+    CreateImageDisabled: {
+      opacity: 0.4
     } as ImageStyle
   })

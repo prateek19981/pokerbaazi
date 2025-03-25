@@ -43,6 +43,7 @@ export interface BuyInMainButtonComponentProps {
   onPressAddCash: (...args) => void
   onPressBuyIn: (...args) => Promise<void>
   hide: (...args) => void
+  disabled?: boolean
 }
 
 export enum BUY_IN_MESSAGE_CODE {

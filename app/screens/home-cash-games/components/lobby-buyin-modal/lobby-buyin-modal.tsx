@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useEffect, useImperativeHandle, useReducer, us
 import { ActivityIndicator, BackHandler, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomFastText, CustomPressable, CustomText, CustomTextInput, RangeSlider, SliderType, SwipeModal } from '@components'
+import { CustomFastText, CustomPressable, CustomText, CustomTextInput, RangeSlider, SliderType, SwipeModal, StateRestrictNudge } from '@components'
 import {
   convertNumberToCommasKLC,
   Device,
@@ -273,6 +273,9 @@ const LobbyBuyInModalComponent = memo(
       toggleAddCash
     }))
 
+    const stateRestrictionInfo = !isPracticeGame ? store.AppStateStore.getUserStateRestrictedInfo('CASH_BUYIN') : {}
+    const isBuyInDisabled = stateRestrictionInfo?.isRestricted
+
     return (
       <SwipeModal
         tag={'ZoomGameBuyIn'}
@@ -380,11 +383,20 @@ const LobbyBuyInModalComponent = memo(
                       onPress={() => onBuyInShortcutPress(buyInState.maxBuyInText)}
                     >{`₹${convertNumberToCommasKLC(buyInState.maxBuyInText, false, true)}`}</CustomText>
                   </View>
+                  {stateRestrictionInfo?.nudgeVisible && (
+                    <StateRestrictNudge
+                      title={stateRestrictionInfo?.title}
+                      subTitle={stateRestrictionInfo?.subTitle}
+                      isRestricted={stateRestrictionInfo?.isRestricted}
+                      style={styles.StateRestrictNudge}
+                    />
+                  )}
                   <CustomPressable
                     testID="lobby-buyin-modal-buyin-button"
                     animated={true}
-                    style={styles.BuyInButton}
+                    style={[styles.BuyInButton, isBuyInDisabled && styles.BuyInButtonDisabled]}
                     onPress={onPressBuyIn}
+                    disabled={isBuyInDisabled}
                   >
                     <CustomFastText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomFastText>
                     <View style={[styles.BuyInLoaderContainer, displayLoader && styles.DisplayBuyInLoader]}>

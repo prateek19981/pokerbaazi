@@ -1,8 +1,9 @@
 import { Lotties } from '@assets'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
-import { CustomFastText, CustomLinearGradient, CustomLottieView, CustomTouchableOpacity, Icon } from '@components'
+import { CustomFastText, CustomLinearGradient, CustomLottieView, CustomTouchableOpacity, Icon, StateRestrictNudge } from '@components'
 import { TourneyDetailsPresets, TTourneyDetailsPreset } from '@constants'
+import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import React from 'react'
@@ -27,6 +28,8 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const store = useStores()
+
   const {
     shouldShowTicketAvailability,
     buttonDetails,
@@ -49,6 +52,10 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
     ? 'Tournament is currently on a break. Seat will be allotted after the break ends'
     : 'Tournament is currently on a break'
 
+  const stateRestrictionInfo = buyIn ? store.AppStateStore.getUserStateRestrictedInfo('TOURNAMENT_LOBBY') : {}
+  const isRestrictionAllowed =  stateRestrictionInfo?.nudgeVisible
+  const buyInDisabled = buttonDisabled || isUserError || (isRestrictionAllowed && stateRestrictionInfo?.isRestricted)
+
   return (
     <>
       {showMainSatelliteNudge ? <SatelliteNudge /> : null}
@@ -65,14 +72,15 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
           </CustomLinearGradient>
         )
         : null}
-      <View style={styles.Footer}>
+      <View style={[styles.Footer, isRestrictionAllowed && (stateRestrictionInfo?.isRestricted ? styles.FooterRestricted : styles.FooterWarning)] }>
+        {isRestrictionAllowed && <StateRestrictNudge title={stateRestrictionInfo?.title} subTitle={stateRestrictionInfo?.subTitle} isRestricted={stateRestrictionInfo?.isRestricted} style={stateRestrictionInfo?.isRestricted ? styles.RestrictionNudge : styles.WarningNudge}/>}
         {buttonDetails
           ? (
             <CustomTouchableOpacity
               testID='games-lobby-tournaments-detail-footer-right-button'
-              style={[styles.ButtonTriggerTableContainer, { backgroundColor: isUserError ? colors.palette.greyE9E : buttonDetails.backgroundColor }]}
+              style={[styles.ButtonTriggerTableContainer, { backgroundColor: isUserError ? colors.palette.greyE9E : buttonDetails.backgroundColor }, stateRestrictionInfo?.isRestricted && styles.ButtonTriggerTableContainerDisabled]}
               onPress={onButtonPress}
-              disabled={buttonDisabled || isUserError}
+              disabled={buyInDisabled}
             >
               <CustomFastText style={styles.ButtonTriggerTableText}>
                 {buttonLabel}

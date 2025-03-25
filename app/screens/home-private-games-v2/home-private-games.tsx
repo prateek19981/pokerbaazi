@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, RefreshControl, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -15,7 +15,7 @@ import {
   ScreenHeaderScrollable,
   ScreenHeaderScrollableImage,
   ScreenHeaderScrollableOverflow,
-  Tooltip,
+  Tooltip
 } from '@components'
 import { useStores } from '@models'
 import { Logger } from '@services'
@@ -32,12 +32,7 @@ import { WelcomePrivateTables } from './components/welcome-private-table/welcome
 import { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 import { delay, GameLobbyUtils, images } from '@utils'
 
-export interface HomePrivateGamesPropsV2 {
-  navigation: any
-  route: any
-}
-
-export enum PRIVATE_TABLES_LIST_ITEM_TYPE {
+enum PRIVATE_TABLES_LIST_ITEM_TYPE {
   HOSTED = 'Hosted Tables',
   INVITED = 'Invited Tables',
   INVITE_CODE_JOIN = 'Invited Code Join',
@@ -48,7 +43,7 @@ export enum PRIVATE_TABLES_LIST_ITEM_TYPE {
 const customProps = {
   title: 'Private Tables',
   dropDownHeight: 100,
-  dropDownWidth: 180,
+  dropDownWidth: 180
 }
 
 const dropDownData = [
@@ -56,7 +51,7 @@ const dropDownData = [
     title: 'Leaderboards',
     IconName: 'lobby-drawer-leaderboard',
     navigateTo: 'Leaderboards',
-    navigationParams: { screen: 'Cash', goBackRoute: 'HomePrivateGames', goBackRouteParams: null },
+    navigationParams: { screen: 'Cash', goBackRoute: 'HomePrivateGames', goBackRouteParams: null }
   },
   {
     title: 'How to play poker',
@@ -113,7 +108,16 @@ const HeaderRightComponent = () => {
   )
 }
 
-export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = observer((props) => {
+interface HomePrivateGamesPropsV2 {
+  route: {
+    params: {
+      goBackRoute?: string
+      goBackRouteParams?: ObjectType
+    }
+  }
+}
+
+export const HomePrivateGamesV2: FC<HomePrivateGamesPropsV2> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
@@ -126,7 +130,7 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
   const { isLoading, isFailed, hostedTables, invitedTables } = store.HomePrivateGamesV2Store
 
   const [isJoining, setIsJoining] = useState(false)
-  const deleteId = useRef(0)
+  const deleteId = useRef('0')
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
@@ -144,12 +148,12 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
   const show = useRef((id) => {
     deleteId.current = id
     Alert.alert(
-      translate(`privateTable.deletePrivateTableTitle`),
-      translate(`privateTable.deletePrivateTable`),
+      translate('privateTable.deletePrivateTableTitle'),
+      translate('privateTable.deletePrivateTable'),
       [
         { text: 'Yes', onPress: handleDeletePrivateTable, style: 'default' },
-        { text: 'No', onPress: () => {}, style: 'destructive' },
-      ],
+        { text: 'No', onPress: () => null, style: 'destructive' }
+      ]
     )
   }).current
 
@@ -175,9 +179,7 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
     GameLobbyUtils.onBackButtonPress(goBackRoute, goBackRouteParams)
   }).current
 
-  const InviteCodeJoinComponent = useMemo(() => {
-    return <InviteCodeJoin handleJoinPrivateTable={handleJoinPrivateTable} isJoining={isJoining} autoFocus={false} />
-  }, [isJoining])
+  const InviteCodeJoinComponent = useMemo(() => <InviteCodeJoin handleJoinPrivateTable={handleJoinPrivateTable} isJoining={isJoining} autoFocus={false} />, [isJoining])
 
   const data = useMemo(() => {
     const finalData: ObjectType[] = []
@@ -194,8 +196,8 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
   }, [hostedTables, invitedTables, isLoading, isRefreshing, isFetchingData, isFailed])
 
   const renderItem = useCallback(({ item }) => {
-    const onPress = () => { handleNavigateToTable(item.inviteCode) }
-    const onDuplicate = () => { navigation.navigate('HomePrivateGamesCreateTableModal', { onPress: handleJoinPrivateTable, ...item, duplicate: true }) }
+    const onPress = (): void => { handleNavigateToTable(item.inviteCode) }
+    const onDuplicate = (): void => { navigation.navigate('HomePrivateGamesCreateTableModal', { onPress: handleJoinPrivateTable, ...item, duplicate: true }) }
 
     if ([PRIVATE_TABLES_LIST_ITEM_TYPE.HOSTED, PRIVATE_TABLES_LIST_ITEM_TYPE.INVITED].includes(item.itemType)) {
       return (
@@ -227,18 +229,16 @@ export const HomePrivateGamesV2: FunctionComponent<HomePrivateGamesPropsV2> = ob
   }).current
 
   useEffect(() => {
-    (async () => {
+    (async (): Promise<void> => {
       await delay(300)
       await store.AuthStore.joinMainLobby()
       await GameLobbyUtils.fetchPrivateTableV2Listing()
       setFetchingData(false)
-    }) ()
+    })()
   }, [])
 
-  useEffect(() => {
-    return () => {
-      store.HomePrivateGamesV2Store.clearList()
-    }
+  useEffect(() => (): void => {
+    store.HomePrivateGamesV2Store.clearList()
   }, [])
 
   return (

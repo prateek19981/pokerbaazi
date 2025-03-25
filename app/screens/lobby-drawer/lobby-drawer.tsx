@@ -1,4 +1,3 @@
-import { SVGS } from '@assets'
 import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 
 import {
@@ -42,7 +41,6 @@ import { SocialMediaIcons } from './components/social-media-icons'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
-import { lobbyDrawerIngressConfig } from '../winners/Config/winners-config'
 
 export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const store = useStores()
@@ -160,6 +158,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               <Icon name={'more-arrow'} size={16} color={colors.palette.white} />
             </View>
           </CustomTouchableOpacity>
+          <CustomPlotlineWidget testID={'lobby_drawer_poy_top'} />
           <PoyLeaderboardDrawerTile
             rank={currentUser?.rank}
             points={currentUser?.points}
@@ -168,6 +167,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
             onPressViewDetail={() => onPressNavigateToScreen('PoyLeaderboard')}
             leaderboardNavigation={() => onPressNavigateToScreen('PoyLeaderboardInfo')}
           />
+          <CustomPlotlineWidget testID={'lobby_drawer_poy_bottom'} />
         </View>
         <View style={styles.Divider} />
         <ScrollView showsVerticalScrollIndicator={false} {...props}>

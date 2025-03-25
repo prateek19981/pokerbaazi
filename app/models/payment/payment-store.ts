@@ -322,7 +322,8 @@ const paymentActions = (self) => ({
   getCurrentPaymentStatus: flow(function *(juspayResponse) {
     try {
       const txnId = self.paymentParameters.txnId
-      const payload = { txn_id: txnId }
+      const limitParams = self.rootStore.UserStore.userPartialBanned ? { with_deposit_limits: true } : {}
+      const payload = { txn_id: txnId, ...limitParams }
       const result = yield Api.getPaymentStatus(payload)
       self.paymentStatusInfo = { ...result.msg[0], txnId, error: false }
       if (juspayResponse && juspayResponse?.errorMessage === UserActions.USER_ABORTED) {

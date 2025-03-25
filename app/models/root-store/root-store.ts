@@ -1,18 +1,10 @@
-import { SfsConnector } from '@baazi-games/connector-services'
+import { LobbyConnector, SfsConnector } from '@baazi-games/connector-services'
+import { NavigationState } from '@react-navigation/native'
 import { Alert } from 'react-native'
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import {
-  getActiveRouteName,
-  TRACK_EVENTS,
-  trackScreenView,
-  trackClevertapScreenViewedEvent,
-  RootNavigation,
-  TUTORIAL_TABLE_JOINED,
-  trackPlotlineScreenViewedEvent,
-  GameLobbyUtils
-} from '@utils'
-import { LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS } from '@constants'
+import { getActiveRouteName, TRACK_EVENTS, trackScreenView, trackClevertapScreenViewedEvent, RootNavigation, TUTORIAL_TABLE_JOINED, trackPlotlineScreenViewedEvent } from '@utils'
+import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { ApiService, ErrorHandler, Logger, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, shouldRefreshToken } from '@services'
 
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
@@ -196,11 +188,11 @@ const rootStoreVolatileProps = () => ({
 })
 
 const rootAppStateActions = (self: any) => ({
-  setAppMinimized: (value: boolean) => {
+  setAppMinimized: (value: boolean): void => {
     ErrorHandler.addBreadcrumb(`RootStore::setAppMinimized - isAppMinimized: ${value}`)
     if (self.isAppMinimized !== value) self.isAppMinimized = value
   },
-  setLobbyConnector: (value: any) => {
+  setLobbyConnector: (value: LobbyConnector): void => {
     if (self.lobbyConnector !== value) {
       self.lobbyConnector = value
       self.lobbyConnector.on('connected', () => self.setLobbyConnected(true))
@@ -210,10 +202,10 @@ const rootAppStateActions = (self: any) => ({
   setLobbyConnected: (value: boolean): void => {
     if (self.isLobbyConnected !== value) self.isLobbyConnected = value
   },
-  setLobbyConnectionInProgress: (value: boolean) => {
+  setLobbyConnectionInProgress: (value: boolean): void  => {
     if (self.isLobbyConnectionInProgress !== value) self.isLobbyConnectionInProgress = value
   },
-  setLobbyOfcConnector: (value: any): void => {
+  setLobbyOfcConnector: (value: LobbyConnector): void => {
     if (self.lobbyConnectorOFC !== value) {
       self.lobbyConnectorOFC = value
       self.lobbyConnectorOFC.on('connected', () => self.setLobbyOfcConnected(true))
@@ -289,7 +281,7 @@ const rootAppStateActions = (self: any) => ({
                 Alert.alert(translate('tutorial.alreadyJoined'), translate('tutorial.alreadyActiveTable'), [
                   {
                     text: translate('commonMessages.continue'),
-                    onPress: () => {
+                    onPress: (): void => {
                       RootNavigation.navigate('PokerTableMain', { openTableIds: [], disableAnimation: true })
                     }
                   }
@@ -343,10 +335,10 @@ const rootAppStateActions = (self: any) => ({
     if (self.isNgeMainLobbyConnected !== value) self.isNgeMainLobbyConnected = value
   },
 
-  incrementNgeLobbyCount: () => {
+  incrementNgeLobbyCount: (): void => {
     self.ngeLobbyCount++
   },
-  setNgeLobbyConnector: (connector: any, address: string) => {
+  setNgeLobbyConnector: (connector: LobbyConnector, address: string): void => {
     if (!self.ngeLobbyConnector[address] || self.ngeLobbyConnector[address] !== connector) {
       self.ngeLobbyConnector[address] = connector
       self.incrementNgeLobbyCount()
@@ -390,16 +382,16 @@ const rootAppStateActions = (self: any) => ({
       }
     }
   },
-  setForceHideAppModals: (status: boolean) => {
+  setForceHideAppModals: (status: boolean): void => {
     self.forceHideAppModals = status
   },
-  setShowPendingAppModals: () => {
+  setShowPendingAppModals: (): void => {
     if (self.forceHideAppModals) {
       self.CashierStore.setShowBonusModal(true, null, false)
       self.setForceHideAppModals(false)
     }
   },
-  setZoomServerFull: (value: boolean) => {
+  setZoomServerFull: (value: boolean): void => {
     if (self.isNewServerFull !== value) self.isNewServerFull = value
   }
 })
@@ -407,7 +399,7 @@ const rootAppStateActions = (self: any) => ({
 const rootNavStateActions = (self: any) => {
   const routeName: { current: string | null } = { current: null }
   return {
-    onNavStateChange: (navState: any) => {
+    onNavStateChange: (navState: NavigationState): void => {
       const previousRouteName = routeName.current
       let currentRouteName: string = getActiveRouteName(navState)
       if (currentRouteName && previousRouteName !== currentRouteName) {
@@ -455,10 +447,10 @@ const rootNavStateActions = (self: any) => {
 }
 
 interface ShowApiErrorParams {
-  error: any
+  error: ObjectType
   defaultError: string
   sentryLogText: string
-  dynamicValues?: any
+  dynamicValues?: ObjectType
   noSnackbar?: boolean
   snackbarOptions?: SnackbarOptions
 }
@@ -467,7 +459,7 @@ const IGNORE_KEYWORDS = ['network', 'internet']
 const IGNORE_KEYWORDS_REGEX = new RegExp(IGNORE_KEYWORDS.join('|'), 'g')
 
 const rootCommonAppActions = (self: any) => ({
-  onApiError: (params: ShowApiErrorParams) => {
+  onApiError: (params: ShowApiErrorParams): void => {
     const {
       error = {},
       defaultError = '',
@@ -494,7 +486,7 @@ const rootCommonAppActions = (self: any) => ({
 })
 
 const rootNavStateViews = (self: any) => ({
-  get isTableFocused() {
+  get isTableFocused(): boolean {
     return self.NavigationState.currentRouteName?.startsWith('table-') || self.NavigationState.currentRouteName?.includes('PokerTableMain')
   }
 })

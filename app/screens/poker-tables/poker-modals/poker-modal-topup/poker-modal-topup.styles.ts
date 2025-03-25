@@ -29,6 +29,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'center'
   } as ViewStyle,
 
+  ContainerRestricted: {
+    height: TOP_UP_MODAL_HEIGHT + 50
+  },
+
   ModalInfoContainer: {
     justifyContent: 'space-between',
     flex: 1
@@ -269,6 +273,9 @@ export const styles = StyleSheet.create({
     includeFontPadding: false,
     textAlign: 'center',
     marginTop: 5
-  } as TextStyle
+  } as TextStyle,
 
+  StateRestrictNudge: {
+    marginBottom: 16
+  } as ViewStyle
 })

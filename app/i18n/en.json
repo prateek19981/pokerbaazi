@@ -82,6 +82,7 @@
     "postOfcLimitUpdateFailed": "We could not update your OFP table limit. Please try again or contact support",
     "kycPendingHeader": "KYC Pending",
     "kycPendingMessage": "You need to complete your KYC before you can request for a withdrawal",
+    "kycPendingMessageDeposit": "You need to complete your KYC before you can request for a deposit",
     "bankModeCancel": "UNSAVED CHANGES!",
     "bankModeCancelMessage": "Are you sure you want to proceed?",
     "responsibleGamingInfoHeader": "Responsible Gaming",

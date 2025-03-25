@@ -116,6 +116,10 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.black1A,
   },
 
+  ContainerRestricted: {
+    height: 400
+  },
+
   ErrorMsgContainer: {
     height: 333,
     backgroundColor: colors.palette.black18,
@@ -187,5 +191,9 @@ export const styles = StyleSheet.create({
 
   Hidden: {
     display: 'none'
-  }
+  },
+
+  StateRestrictNudge: {
+    margin: 16
+  } as ViewStyle
 })

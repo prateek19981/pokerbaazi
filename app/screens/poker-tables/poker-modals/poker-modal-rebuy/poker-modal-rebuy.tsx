@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 
-import { CircularProgress, CustomPressable, CustomText, CustomTextInput, SwipeModal } from '@components'
+import { CircularProgress, CustomPressable, CustomText, CustomTextInput, StateRestrictNudge, SwipeModal } from '@components'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
 import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
@@ -123,6 +123,8 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
+  const stateRestrictionInfo = store.AppStateStore.getUserStateRestrictedInfo('TABLE_TOP_UP')
+
   return (
     <SwipeModal
       tag={'PokerModalRebuy'}
@@ -134,7 +136,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
       modalStyle={styles.ModalStyle}
     >
 
-      <View ref={mainContentRef} style={styles.Container}>
+      <View ref={mainContentRef} style={[styles.Container, stateRestrictionInfo?.nudgeVisible && styles.ContainerRestricted]}>
 
         <View style={styles.Header}>
           <View style={styles.Bar} />
@@ -191,6 +193,16 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
             />
           </View>
         </View>
+
+        {stateRestrictionInfo?.nudgeVisible && (
+          <StateRestrictNudge
+            title={stateRestrictionInfo?.title}
+            subTitle={stateRestrictionInfo?.subTitle}
+            isRestricted={stateRestrictionInfo?.isRestricted}
+            isDark
+            style={styles.StateRestrictNudge}
+          />
+        )}
 
         <View style={styles.ReBuyButtonContainer}>
           <View style={styles.TopUpButtonContainer}>

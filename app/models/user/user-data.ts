@@ -200,5 +200,8 @@ export const userInitialData = {
   isReKycModalOpen: false,
   reKycStatus: '',
   depositLimit: 125000,
-  reKycCount: 0
+  reKycCount: 0,
+  userPartialBanned: false,
+  userPartialBannedState: null,
+  userPartialBannedStateId: null
 }

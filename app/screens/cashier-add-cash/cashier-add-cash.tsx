@@ -1,10 +1,10 @@
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Keyboard, View } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity, CustomView, LoadProgress, ScreenHeader, SwipeModal } from '@components'
-import { PaymentStatus, UserActions } from '@constants'
+import { DIALOG_STATE, PaymentStatus, UserActions } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -36,7 +36,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const [isDepositLoading, setIsDepositLoading] = useState(false)
 
   const { paymentStatusInfo, selectedPaymentMode, kycStatus, depositLimits, getAddCashAmountSuggestions } = store.PaymentStore
-  const { personalInformation, isUpdatingProfileDetails, isKycDone, getCashierRelatedData } = store.UserStore
+  const { personalInformation, isUpdatingProfileDetails, isKycDone, getCashierRelatedData, userPartialBanned } = store.UserStore
   const { pokerBreakStatus, pokerBreakEndTime, setRgStatus } = store.ResponsibleGamingStore.PokerBreakStore
   const { limitPerDay, limitPerWeek, limitPerMonth } = store.ResponsibleGamingStore.DepositLimitStore
   const {getPromoCodes } = store.PromoCardStore
@@ -76,6 +76,33 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     }
     navigation.goBack()
   }
+
+  const openDialog = useRef((header: string, message: string, note = '', status = DIALOG_STATE.NONE, buttons = [], backdropPressDisabled?: boolean) => {
+    const dynamicValues = {
+      header: { __DAILY_CLAIM_PRACTICE_CHIPS__: store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
+      message: { __DAILY_CLAIM_PRACTICE_CHIPS__: store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
+    }
+    store.ToasterStore.showDialog({ status, header, message, note, buttons, dynamicValues, backdropPressDisabled })
+  }).current
+
+  const onNavigation = useRef(() => {
+    navigation.goBack()
+    trackEventCleverTap(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore, { clicked_item_text: 'PROCEED' })
+    navigation.navigate('DrawerKycWrapper')
+  }).current
+
+  useEffect(() => {
+    if (userPartialBanned && !isKycDone) {
+      openDialog('accountApi.kycPendingHeader', 'accountApi.kycPendingMessageDeposit', null, DIALOG_STATE.FAILURE, [
+        { actionText: 'PROCEED', action: onNavigation },
+        {
+          actionText: 'CANCEL',
+          action: () => navigation.goBack(),
+          style: { button: styles.CancelKYCButton, text: styles.CancelKYCText }
+        }
+      ], true)
+    }
+  }, [userPartialBanned, isKycDone])
 
   useEffect(() => {
     store.ResponsibleGamingStore.PokerBreakStore.getFireStoreData()

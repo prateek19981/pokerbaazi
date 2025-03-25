@@ -1,10 +1,3 @@
-import { flow, types } from 'mobx-state-tree'
-import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
-
-import { Api, ERROR_CODES, ErrorHandler, launchHyperKyc, GoogleSignin, Logger } from '@services'
-import { Environment } from '../environment'
-import { defaultFilterValues, userInitialData } from './user-data'
-
 import {
   AADHAAR_FETCHING_STEPS,
   ACCOUNT_PENDING_ERROR_CODES,
@@ -21,22 +14,28 @@ import {
   ToasterPriority,
   TOURNEY_TYPE
 } from '@constants'
+
+import { Api, ERROR_CODES, ErrorHandler, GoogleSignin, launchHyperKyc, Logger } from '@services'
+import { translate } from '@translate'
 import {
   DATE_FORMAT,
+  Device,
   fixedToDecimal,
   formatDate,
-  getQueryString,
   formatHMSToSec,
   getFormattedCurrentDateTime,
-  trackEventCleverTap,
+  getQueryString,
   TRACK_EVENTS,
-  Device
+  trackEventCleverTap
 } from '@utils'
+import { flow, types } from 'mobx-state-tree'
+import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
+import { Environment } from '../environment'
+import { withRootStore } from '../extensions'
 
 import { BUY_IN_OPTIONS, SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
-import { withRootStore } from '../extensions'
+import { defaultFilterValues, userInitialData } from './user-data'
 import { userProps } from './user-props'
-import { translate } from '@translate'
 
 const fbProfileActions = (self) => ({
   updateFbAccessToken: (accesstoken: string) => {
@@ -65,7 +64,10 @@ const userActions = (self) => ({
       personalisedTargets,
       currentLBWinnings,
       showTournamentLeaderboard = false,
-      kycStatus
+      kycStatus,
+      userPartialBanned,
+      userPartialBannedState,
+      userPartialBannedStateId
     } = data
     self.isKycDone = kycStatus
     if (personalInformation) {
@@ -116,14 +118,17 @@ const userActions = (self) => ({
       self.currentLBWinnings = null
     }
     self.showTournamentLeaderboard = showTournamentLeaderboard
+    self.userPartialBanned = userPartialBanned
+    self.userPartialBannedState = userPartialBannedState
+    self.userPartialBannedStateId = userPartialBannedStateId
   },
 
-  updateSelectedStateName: (state: string) => {
+  updateSelectedStateName: (state: string): void => {
     const updatedAddress = { ...self.addressProof.address, state }
     self.addressProof = { ...self.addressProof, address: updatedAddress }
   },
 
-  updateMyMissionEarnedCoins: (data) => {
+  updateMyMissionEarnedCoins: (data): void => {
     data.forEach((item) => {
       self.personalisedTargets.activeTargets.forEach((target) => {
         if (target.targetId === +item.target_id) {
@@ -227,11 +232,15 @@ const userActions = (self) => ({
     try {
       const params = ['personal_info', 'account_detail']
       const result = yield Api.getCashierData({ info_params: `[${params.map((item) => `'${item}'`).join(',')}]` })
-      const { personalInformation, password, account, kycStatus } = result?.msg || {}
+      const { personalInformation, password, account, kycStatus, userPartialBanned, userPartialBannedState, userPartialBannedStateId } =
+        result?.msg || {}
       if (account) {
         self.account = account
       }
       self.isKycDone = kycStatus
+      self.userPartialBanned = userPartialBanned
+      self.userPartialBannedState = userPartialBannedState
+      self.userPartialBannedStateId = userPartialBannedStateId
       if (personalInformation) {
         self.personalInformation = { ...(self.personalInformation || {}), ...personalInformation }
       }
@@ -336,26 +345,17 @@ const userActions = (self) => ({
   /**
    *  Update user avatar to oge, nge, local.
    */
-  updateProfileImageDetails: flow(function *(payload: {
-    avatar_img: number
-    active_avatar: ACTIVE_AVATAR
-    avatar_external_image: string
-  }) {
+  updateProfileImageDetails: flow(function *(payload: { avatar_img: number; active_avatar: ACTIVE_AVATAR; avatar_external_image: string }) {
     try {
       self.isUpdatingProfileDetails = true
-      let isAvatarUpdateSuccessful = false
+      let isAvatarUpdateSuccessful
 
       const { avatar_img: avatarId, active_avatar: activeAvatar, avatar_external_image: avatarExternalImage } = payload
 
       if (activeAvatar === ACTIVE_AVATAR.EXTERNAL) {
-        const isExternalImageUpdated = yield self.uploadExternalImage({ image: avatarExternalImage })
-        isAvatarUpdateSuccessful = isExternalImageUpdated
+        isAvatarUpdateSuccessful = yield self.uploadExternalImage({ image: avatarExternalImage })
       } else {
-        const isImageSetToInternal = yield self.updateInternalAvatarId({
-          avatar_id: avatarId,
-          active_avatar: ACTIVE_AVATAR.INTERNAL
-        })
-        isAvatarUpdateSuccessful = isImageSetToInternal
+        isAvatarUpdateSuccessful = yield self.updateInternalAvatarId({ avatar_id: avatarId, active_avatar: ACTIVE_AVATAR.INTERNAL })
       }
 
       if (isAvatarUpdateSuccessful) {
@@ -635,11 +635,7 @@ const userActions = (self) => ({
       if (response.msg?.status === 'fail') {
         return false
       }
-      if (response.kind === 'ok') {
-        return true
-      } else {
-        return false
-      }
+      return response.kind === 'ok'
     } catch (e) {
       Logger.log('Error in updating avatar internal image.', e)
       self.isUpdatingProfileDetails = false
@@ -765,7 +761,7 @@ const personalisedTargetsActions = (self) => ({
 })
 
 const newKycActions = (self) => ({
-  shouldShowReKycModal: () => {
+  shouldShowReKycModal: (): void => {
     const reKycSeenDate = self.rootStore.AppStateStore.reKycModalSeenDate
     const seenDate = new Date(reKycSeenDate)
     const currentDate = new Date()
@@ -776,10 +772,10 @@ const newKycActions = (self) => ({
       self.updateIsReKycModalOpen(true)
     }
   },
-  updateIsReKycModalOpen: (state: boolean) => {
+  updateIsReKycModalOpen: (state: boolean): void => {
     self.isReKycModalOpen = state
   },
-  updateReKycStatus: (reset?: boolean) => {
+  updateReKycStatus: (reset?: boolean): void => {
     if (reset) {
       self.reKycStatus = ''
     } else {
@@ -801,19 +797,19 @@ const newKycActions = (self) => ({
       } else self.reKycStatus = ''
     }
   },
-  updateIsHyperKycFlowVisible: (value: boolean) => {
+  updateIsHyperKycFlowVisible: (value: boolean): void => {
     self.isHyperKycFlowVisible = value
   },
-  updateKycFetchingSteps: (steps: string[]) => {
+  updateKycFetchingSteps: (steps: string[]): void => {
     self.kycFetchingSteps = steps
   },
-  updateKycFetchingState: (state: ObjectType) => {
+  updateKycFetchingState: (state: ObjectType): void => {
     self.kycFetchingState = { ...self.kycFetchingState, ...state }
   },
-  updateIsPermissionPopupVisible: (value: boolean) => {
+  updateIsPermissionPopupVisible: (value: boolean): void => {
     self.isPermissionPopupVisible = value
   },
-  resetNewKycSate: () => {
+  resetNewKycSate: (): void => {
     self.kycFetchingSteps = DEFAULT_FETCHING_STEPS
     self.kycFetchingState = { active: 0, loop: false }
     self.isKycApiLoading = false
@@ -851,13 +847,13 @@ const newKycActions = (self) => ({
       }
     }
   },
-  updateKycIsUnableToFetch: (status) => {
+  updateKycIsUnableToFetch: (status: boolean): void => {
     self.kycIsUnableToFetch = status
   },
-  updateKycShowManualKyc: (status) => {
+  updateKycShowManualKyc: (status: boolean): void => {
     self.kycShowManualKyc = status
   },
-  updateKycDetails: (data) => {
+  updateKycDetails: (data): void => {
     const {
       kycActiveWorkflow,
       kycLastAttemptTime,
@@ -1050,7 +1046,8 @@ const newKycActions = (self) => ({
       const workflowParams = {
         documentId: 'pan',
         poaName: (address?.name || '').trim() || 'null',
-        poaDOB: address.dob && address.dob !== '000-00-00' ? formatDate(address.dob, DATE_FORMAT.DD_MM_YYYY_DASH, DATE_FORMAT.YYYY_MM_DD) : 'null'
+        poaDOB:
+          address.dob && address.dob !== '000-00-00' ? formatDate(address.dob, DATE_FORMAT.DD_MM_YYYY_DASH, DATE_FORMAT.YYYY_MM_DD) : 'null'
       }
       const result = yield launchHyperKyc(workflow, workflowParams, transactionId)
       self.isKycApiLoading = true
@@ -1171,11 +1168,11 @@ const newKycActions = (self) => ({
 })
 
 const userViews = (self) => ({
-  get isUsernameChangeAllowed() {
+  get isUsernameChangeAllowed(): boolean {
     return !self.userNameDetails?.isChanged && self.userNameDetails?.sessionCount && self.userNameDetails?.sessionCount < 3
   },
 
-  get isSupportCallAllowed() {
+  get isSupportCallAllowed(): boolean {
     const { supportConfig } = self.rootStore.AppStaticConfigStore
     if (self.personalInformation?.supportCallAllowed && supportConfig?.supportCallTimings) {
       const startTimeSeconds = formatHMSToSec(supportConfig.supportCallTimings.startTime)
@@ -1191,8 +1188,8 @@ const userViews = (self) => ({
     return false
   },
 
-  get filtersCount() {
-    const counts: any = {
+  get filtersCount(): { blinds: number; gameType: number; gameFormat: number; date: number; total: number } {
+    const counts = {
       blinds: 0,
       gameType: 0,
       gameFormat: 0,
@@ -1217,7 +1214,7 @@ const userViews = (self) => ({
     return counts
   },
 
-  get filtersUpdated() {
+  get filtersUpdated(): boolean {
     let areFiltersUnchanged = true
     Object.keys(self.coinEnquiryFiltersEdited).forEach((filterKey) => {
       areFiltersUnchanged = areFiltersUnchanged && self.coinEnquiryFiltersEdited[filterKey] === self.coinEnquiryFilters[filterKey]
@@ -1226,8 +1223,12 @@ const userViews = (self) => ({
     return !areFiltersUnchanged
   },
 
-  get isUserAvatarDotVisible() {
+  get isUserAvatarDotVisible(): boolean {
     return self.rootStore.MissionsStore.missionsCount > 0
+  },
+
+  get ftdFeaturedCode(): string {
+    return self.rootStore.UserStore.ftdBonus?.ftdFeaturedCode || ''
   }
 })
 

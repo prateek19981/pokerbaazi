@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { RefreshControl, View } from 'react-native'
+import { RefreshControl, ScrollView, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import Reanimated, { runOnJS, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
@@ -39,11 +39,11 @@ export interface HomeScreenProps {
   isRefreshing: boolean
   onRefresh: FunctionType
   showFtdTile?: boolean
-  appLanguage?: any
+  appLanguage?: string
   isLoading: boolean
 }
 
-const keyExtractor = (item: { key: any }, index: any) => `section-${item.key}-${index}`
+const keyExtractor = (item: { key: string }, index: number): string => `section-${item.key}-${index}`
 
 const HeaderRightComponent = observer(() => {
   const navigation = useNavigation()
@@ -71,7 +71,7 @@ const HeaderRightComponent = observer(() => {
 })
 
 const HeaderCenterComponent = React.memo(
-  ({ specialThemeAnthemConfig }: { specialThemeAnthemConfig: { enabled: boolean; audioUri: string; audioTitle: string; isLooping: boolean; imageUri: string }}) => {
+  ({ specialThemeAnthemConfig }: { specialThemeAnthemConfig: { enabled: boolean; audioUri: string; audioTitle: string; isLooping: boolean; imageUri: string } }) => {
     if (specialThemeAnthemConfig?.enabled && specialThemeAnthemConfig.audioUri) {
       return (
         <>
@@ -96,12 +96,14 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   const { fullHomeConfig, specialThemeAnthemConfig, supportConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
-  const { isM0M3User, appLanguage, appSessionCount } = store.AppStateStore
+  const { isM0M3User, appLanguage, appSessionCount, userPartiallyBannedStateId } = store.AppStateStore
+  const { ftdFeaturedCode } = store.UserStore
+
   const { avatarImage, activeAvatar = ACTIVE_AVATAR.INTERNAL, avatarExternalImage = '' } = store.AuthStore
 
   const { showSupportButtonHome = false, supportCallEnabled = false } = supportConfig || {}
 
-  const homeScrollRef = useRef<any>(null)
+  const homeScrollRef = useRef<ScrollView>(null)
   const scrollY = useSharedValue(0, true)
   const [isLargeSupportButtonVisible, setLargeSupportButtonVisible] = useState(true)
 
@@ -154,7 +156,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       lobby_name: 'Home Screen',
       redirection: data,
       banner_type: sectionName
-    }, true, true, Device?.isFree ? true : false)
+    }, true, true, Device.isFree)
 
     trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
       bannerName,
@@ -169,7 +171,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     setTimeout(() => homeScrollRef.current?.scrollToIndex({ index: 0 }), 100)
   }).current
 
-  const onMissionNudgePress = () => {
+  const onMissionNudgePress = (): void => {
     const missionIndex = fullHomeConfig?.homeConfig?.sections?.findIndex((section: HomeSectionType) => section.key === HOME_SECTIONS.MISSIONS)
     homeScrollRef.current?.scrollToIndex({ index: missionIndex, viewPosition: 0.5 })
   }
@@ -195,7 +197,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   useFocusEffect(
     useCallback(() => {
       store.AppStateStore.setHomeScreenFocused(true)
-      return () => {
+      return (): void => {
         // pause video on home screen de focused
         store.AppStateStore.setHomeScreenNpsVideoSliderPlaying(false)
         store.AppStateStore.setHomeScreenFocused(false)
@@ -205,7 +207,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   useFocusEffect(React.useCallback(() => {
     store.PlotlineStore?.setAutoscrollRef(homeScrollRef)
-    return () => {
+    return (): void => {
       store.PlotlineStore?.clearAutoscrollRef()
     }
   }, [homeScrollRef.current]))
@@ -217,6 +219,10 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const renderItem = useCallback(({ item, index }) => {
 
     if ((item.minSessions && item.minSessions > appSessionCount) || (item.maxSessions && item.maxSessions < appSessionCount)) {
+      return null
+    }
+
+    if (item.stateIds && !item.stateIds.includes(userPartiallyBannedStateId)){
       return null
     }
 
@@ -232,7 +238,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         scrollY={scrollY}
       />
     )
-  }, [fullHomeConfig, appLanguage, appSessionCount, isM0M3User.ftdFeaturedCode])
+  }, [fullHomeConfig, appLanguage, appSessionCount, isM0M3User, ftdFeaturedCode, userPartiallyBannedStateId])
 
   const HeaderComponent = useMemo(() => (
     <View style={styles.HeaderBackgroundContainer}>

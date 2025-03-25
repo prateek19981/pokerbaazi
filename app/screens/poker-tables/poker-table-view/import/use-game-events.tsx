@@ -1988,6 +1988,13 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             }
           })
         }
+      } else if (event === 'table-state-restriction-check') {
+        const { enabled, timeSpentToast } = store.AppStateStore.getUserStateRestrictedInfo()
+        if (enabled) {
+          table?.checkForStateRestriction(timeSpentToast, params.takeSeatTimestamp)
+        }
+      } else if (event === 'table-state-restriction-error') {
+        GameLobbyUtils.showStateBannedError(params.message)
       }
     } catch (e) {
       onCatch(e)

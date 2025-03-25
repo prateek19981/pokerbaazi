@@ -28,7 +28,7 @@ export enum AppLanguage {
 
 type ModalType = 'BLOCKED_USER' | 'POKER_BREAK' | 'STAKE_LIMIT' | null
 
-const errorMap: { [key: number]: ModalType } = {
+const RESPONSIBLE_GAMING_ERROR_MAP: { [key: number]: ModalType } = {
   5020: 'POKER_BREAK',
   5021: 'BLOCKED_USER',
   5005: 'STAKE_LIMIT',
@@ -36,6 +36,8 @@ const errorMap: { [key: number]: ModalType } = {
   602: 'BLOCKED_USER',
   124: 'STAKE_LIMIT'
 }
+
+const STATE_BANNED_ERROR_CODE = 5029
 
 type RGConfigType = {
   isVisible: boolean
@@ -45,6 +47,21 @@ type RGConfigType = {
   bigBlind?: string | number
   miniGameType?: string
   animate?: boolean
+}
+
+type StateRestrictionScreen = 'TOURNAMENT_LOBBY' | 'CASH_BUYIN' | 'TABLE_BUYIN' | 'TABLE_TOP_UP' | 'PRIVATE_TABLE_LOBBY'
+
+interface StateRestriction {
+  enabled: boolean
+  nudgeVisible: boolean
+  title?: string
+  subTitle?: string
+  isRestricted?: boolean
+  timeSpentToast?: {
+    title: string
+    initialIntervalMins: number
+    intervalMins: number
+  }
 }
 
 type AppStatePropsType = ModelProperties & {
@@ -78,6 +95,7 @@ type AppStatePropsType = ModelProperties & {
   wptWinnerModalSeenDate: string
   wptWinnerModalSeenCount: number
   tournamentCompletedWidgetViewCount: number
+  trophiesTutorialCount: number
   reKycModalSeenDate: string
   poyLeaderBoardScreenCount: number
   poyLeaderboardHomeModalSeenDate: string
@@ -117,6 +135,8 @@ type AppStateVolatileType = {
   completedTxnNudgeModalData: ObjectType[]
   linkingHandled: boolean
   sendKasperskyEvents: boolean
+  npcTopRankers: FirestoreNPCTopRankers | null
+  npcSeatedUsers: FirestoreNPCSeatedUsers | null
   fsUserData: FirestoreUserDataType | null
   rgConfig: RGConfigType
 
@@ -156,12 +176,14 @@ type AppStateViewsType = {
   isBombPotEnabled: boolean
   reKycDate: string
   personalisedTargets: ObjectType[]
-  tournamentAwardDetails: any
+  tournamentAwardDetails: ObjectType[]
   npcFreerollPrize: ObjectType
   npcPrize: ObjectType
   aicInviteData: ObjectType
   ngeEnvironmentCash: ObjectType
   ngeEnvironmentTourney: ObjectType
+  isUserPartiallyBanned: boolean
+  userPartiallyBannedStateId: number | null
 }
 
 type AppStateActionsType = ModelActions & {
@@ -171,7 +193,7 @@ type AppStateActionsType = ModelActions & {
   fetchNPCRankHolders: () => (() => void) | null
   fetchUserFireStoreData: () => (() => void) | null
   fetchNPCSeatedUsers: () => (() => void) | null
-  updateSeatedNPCUser: (tournamentId: number, userId: string) => void
+  updateNPCUserSeated: (key: string) => void
   fetchGlobalAppConfigFireStoreData: () => (() => void) | null
   updateUserFireStoreData: (data: FirestoreUserDataType) => Promise<void>
   deleteUserFireStoreData: (data: FirestoreUserDataTypeKeys[]) => Promise<void>
@@ -247,6 +269,7 @@ type AppStateActionsType = ModelActions & {
   setSendKasperskyEvents: (value: boolean) => void
   clearAppStateData: () => void
   clearTournamentAwardDetails: () => void
+  getUserStateRestrictedInfo: (screen?: StateRestrictionScreen) => StateRestriction
 }
 
 export type AppStateModelType = RootViewsType & AppStatePropsType & AppStateVolatileType & AppStateViewsType & AppStateActionsType
@@ -274,8 +297,8 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     }
 
     self.setNPCTopRankers(data)
-    self.rootStore.PokerTables?.openTables?.forEach?.(table => {
-      table.c?.fireAnimationEvent('table-update-npc-user', { animate: true})
+    self.rootStore.PokerTables?.openTables?.forEach?.((table: PokerTableType) => {
+      table.c?.fireAnimationEvent('table-update-npc-user', { animate: true })
     })
   }),
 
@@ -287,12 +310,12 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     }
 
     self.rootStore.PokerTables.openTables?.forEach?.((table: PokerTableType) => {
-      Object.keys(self.npcTopRankers).forEach((topRankerUserId) => {
+      self.npcTopRankers && Object.keys(self.npcTopRankers).forEach((topRankerUserId) => {
         if (table?.tourneyId) {
           const key = `T${table.tourneyId}_U${topRankerUserId}`
 
           // check for new entry in seated npc users
-          if (data[key] && !self.npcSeatedUsers?.[key]) {
+          if (data[key] && !self.npcSeatedUsers?.[key] && self.npcTopRankers) {
             const npcUser = self.npcTopRankers[topRankerUserId]
 
             // show toast
@@ -346,7 +369,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     } else if (self.isPokerBreakEnabled) {
       modalType = 'POKER_BREAK'
     } else if (errorCode) {
-      modalType = errorMap[errorCode]
+      modalType = RESPONSIBLE_GAMING_ERROR_MAP[errorCode]
     }
     if (modalType) {
       self.rgConfig = {
@@ -377,7 +400,11 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   },
 
   isRgErrorCode(error: number): boolean {
-    return error in errorMap
+    return error in RESPONSIBLE_GAMING_ERROR_MAP
+  },
+
+  isStateBannedCode(errorCode: number): boolean {
+    return errorCode === STATE_BANNED_ERROR_CODE
   },
 
   incrementNotificationShow: (): void => {
@@ -663,6 +690,54 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     }
   },
 
+  // state restriction
+
+  getUserStateRestrictedInfo: (screen?: StateRestrictionScreen):  StateRestriction => {
+
+    const result: StateRestriction = { enabled: false, nudgeVisible: false, isRestricted: false }
+
+    const stateId = self.userPartiallyBannedStateId
+    const banned = self.isUserPartiallyBanned
+
+    if (stateId && banned) {
+      const { enabled, statesConfig } = self.rootStore.AppStaticConfigStore.stateRestrictionConfig ?? {}
+      const state = statesConfig?.[stateId]
+      result.enabled = banned && enabled && state?.enable
+      result.timeSpentToast = state?.timeSpentToast
+
+      if (result.enabled && screen) {
+        const currentHour = new Date().getHours()
+        const { warningTime, restrictionTime, screenConfig } = state ?? {}
+
+        const data = screenConfig[screen] ?? screenConfig.DEFAULT
+        result.title = data.error?.title
+        result.subTitle = data.error?.subTitle
+
+        const isCurrentHourInRange = (hour: number, start: number, end: number): boolean => {
+          if (start > end) {
+            return hour < end || hour >= start
+          }
+          return start <= hour && hour < end
+        }
+
+        const isRestricted =  data.error?.alwaysEnabled || isCurrentHourInRange(currentHour, restrictionTime.start, restrictionTime.end)
+        const isWarning = data.warning?.alwaysEnabled || isCurrentHourInRange(currentHour, warningTime.start, warningTime.end)
+
+        if (isRestricted || isWarning) {
+          result.nudgeVisible = true
+          result.isRestricted = isRestricted
+
+          if (!isRestricted && data.warning) {
+            result.title = data.warning.title
+            result.subTitle = data.warning.subTitle
+          }
+        }
+      }
+    }
+
+    return result
+  },
+
   setTutorialCompleted: (status: boolean): void => {
     self.tutorialCompleted = status
   },
@@ -796,10 +871,12 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   updatePoyLeaderBoardScreenCount: (count: number): void => {
     self.poyLeaderBoardScreenCount = count
   },
+
   updateTournamentCompletedWidgetViewCount: (count: number): void => {
     self.tournamentCompletedWidgetViewCount = count
   },
-  updateTutorialTrophiesCount: (count): void => {
+
+  updateTutorialTrophiesCount: (count: number): void => {
     self.trophiesTutorialCount = count
   },
 
@@ -1006,7 +1083,7 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return self.fsUserData?.equityOutsTooltipCount || 0
   },
 
-  get tournamentAwardDetails(): any {
+  get tournamentAwardDetails(): ObjectType[] {
     return self.fsUserData?.tournament_awards_details || []
   },
 
@@ -1050,13 +1127,20 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return self.fsUserData?.aic || {}
   },
 
+  get isUserPartiallyBanned(): boolean {
+    return self.rootStore.UserStore.userPartialBanned
+  },
+
+  get userPartiallyBannedStateId(): number {
+    return self.rootStore.UserStore.userPartialBannedStateId
+  },
 
   get ngeEnvironmentCash(): ObjectType {
-    return self.rootStore.AppStaticConfigStore.ngeEnvConfig.ngeEnvList.find((environment: {key: string}) => environment.key === self.selectedNGECashEnvironment) || self.rootStore.AppStaticConfigStore.ngeEnvConfig.ngeEnvList[0]
+    return self.rootStore.AppStaticConfigStore.ngeEnvConfig.ngeEnvList.find((environment: { key: string }) => environment.key === self.selectedNGECashEnvironment) || self.rootStore.AppStaticConfigStore.ngeEnvConfig.ngeEnvList[0]
   },
 
   get ngeEnvironmentTourney(): ObjectType {
-    return self.rootStore.AppStaticConfigStore.ngeEnvConfig.ngeTourEnvList.find((environment: {key: string}) => environment.key === self.selectedNGETourneyEnvironment) || self.rootStore.AppStaticConfigStore.ngeEnvConfig.ngeTourEnvList[0]
+    return self.rootStore.AppStaticConfigStore.ngeEnvConfig.ngeTourEnvList.find((environment: { key: string }) => environment.key === self.selectedNGETourneyEnvironment) || self.rootStore.AppStaticConfigStore.ngeEnvConfig.ngeTourEnvList[0]
   }
 
 })

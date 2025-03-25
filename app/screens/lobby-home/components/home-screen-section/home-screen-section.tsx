@@ -1,14 +1,7 @@
-import React, { memo, useMemo } from 'react'
+import React, { FC, memo, useMemo } from 'react'
 import { View } from 'react-native'
 
-import {
-  CustomPlotlineWidget,
-  MissionsHomeProgressCard,
-  PersonalisedTargetsHomeScreenTileV2,
-  RecentlyPlayedGames,
-  SngListCompact,
-  UpdateUsernameBanner
-} from '@components'
+import { CustomPlotlineWidget, MissionsHomeProgressCard, PersonalisedTargetsHomeScreenTileV2, RecentlyPlayedGames, SngListCompact, UpdateUsernameBanner } from '@components'
 import { HOME_SECTIONS } from '@constants'
 
 import { HomeScreenSectionBody } from '../home-screen-section-body'
@@ -33,7 +26,7 @@ export interface HomeScreenSectionProps {
   scrollY: SharedValue<number>
 }
 
-const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
+const HomeScreenSectionComponent: FC<HomeScreenSectionProps> = (props) => {
   const { section, sectionIndex, homeConfig, navigateTo, homeBanners, appLanguage, scrollY } = props
 
   const homeConfigTheme = homeConfig?.theme?.lightTheme || {}
@@ -80,6 +73,7 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
   if (section.key) {
     switch (section.key) {
       case HOME_SECTIONS.COPYRIGHT:
+      case HOME_SECTIONS.TEXT_ONLY:
         return (
           <>
             {PlotlineWidgetTop}

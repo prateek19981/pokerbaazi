@@ -1,6 +1,15 @@
 import { Device } from '@baazi-games/rn-utils-device'
 
-import { COIN_TYPE, FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, GAME_TYPE, GameVariants, LOBBY_ID, OFPGameVariants } from '@constants'
+import {
+  COIN_TYPE,
+  FREEROLL_PRACTICE_TABS,
+  GAME_LIST_TYPE,
+  GAME_TYPE,
+  GameVariants,
+  LOBBY_ID,
+  OFPGameVariants,
+  SNACKBAR_STATUS
+} from '@constants'
 import { StoreRef } from '@models'
 import { CommonActions, StackActions } from '@react-navigation/native'
 import { translate } from '@translate'
@@ -383,5 +392,9 @@ export const GameLobbyUtils = {
     StoreRef.store?.AppStateStore?.showRGModal(isDark, errorCode, smallBlind, bigBlind, gameId, animate)
     StoreRef.store?.BuyinModalStore.setBuyInModalData(null)
     StoreRef.store?.BuyinModalStore.setAofModalData(null)
+  },
+
+  showStateBannedError: (message: string): void => {
+    StoreRef.store?.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: message }, { translate: false })
   }
 }

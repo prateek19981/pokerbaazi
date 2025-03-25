@@ -12,7 +12,10 @@ import {
   NUMBER_OF_CARDS,
   ROOM_JOIN_ERROR,
   SEAT_SHIFT_PROGRESS,
-  TABLE_QUIT_REASON
+  SNACKBAR_STATUS,
+  SnackbarDuration,
+  TABLE_QUIT_REASON,
+  ToasterPriority
 } from '@constants'
 import {
   ApiService,
@@ -28,7 +31,7 @@ import {
   shouldRefreshToken,
   TOURNAMENT_STAGE
 } from '@services'
-import { delay, Device } from '@utils'
+import { delay, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { destroy, flow, Instance, isAlive, ModelActions, types } from 'mobx-state-tree'
 import { PokerModalUserInfoUtils } from '../../screens/poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
@@ -38,6 +41,13 @@ import { ICreateTourneyNGE } from '../home-tourney-v2'
 import { EventQueueManager } from './event-queue-manager'
 import { StatsUsersInterface } from './index'
 import { BUY_IN_OPTIONS } from './poker-table-main'
+
+const STATE_RESTRICTION_TOASTER_OPTIONS: SnackbarOptions = {
+  priority: ToasterPriority.HIGH,
+  duration: SnackbarDuration.MEDIUM,
+  translate: false,
+  autoHide: true
+}
 
 const pokerTableProps = {
   roomId: types.string,
@@ -89,8 +99,8 @@ const pokerTableInitState = () => ({
   tourneyInfo: {},
   tourneyLobby: null,
   lastTourneyMicroNotificationShownTime: 0,
-  lastShownITMAwayPlace: -1
-
+  lastShownITMAwayPlace: -1,
+  nextStateRestrictionShowTime: 0
 })
 
 const pokerTableGameState = (self: any) => ({
@@ -1128,7 +1138,7 @@ const pokerTableEventActions = (self) => ({
 
   async joinSimilarTable() {
     if (!self.c.gameState?.isPracticeGame && self.rootStore.AppStateStore.shouldShowRGModal()) {
-      const {smallBlind, bigBlind, miniGameTypeId} = self.room.roomProperties
+      const { smallBlind, bigBlind, miniGameTypeId } = self.room.roomProperties
       self.rootStore?.AppStateStore.showRGModal(true, undefined, smallBlind, bigBlind, miniGameTypeId)
       return { isSuccess: false }
     }
@@ -1281,7 +1291,26 @@ const pokerTableEventActions = (self) => ({
     }
 
     return false
+  },
+
+  checkForStateRestriction: (timeSpentToast: { title: string; initialIntervalMins: number; intervalMins: number }, takeSeatTimestamp: number): void => {
+    const { initialIntervalMins, intervalMins, title } = timeSpentToast
+
+    if (!self.nextStateRestrictionShowTime) {
+      self.nextStateRestrictionShowTime = takeSeatTimestamp + (initialIntervalMins * 60 * 1000)
+    }
+
+    const nowTime = Date.now()
+    if (nowTime >= self.nextStateRestrictionShowTime) {
+      const minutesPlayed = Math.floor((nowTime - takeSeatTimestamp) / (intervalMins * 60000)) * intervalMins
+      self.nextStateRestrictionShowTime = nowTime + (intervalMins * 60 * 1000)
+
+      // show toast
+      self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: title.replace('__TIME__', String(minutesPlayed)) }, STATE_RESTRICTION_TOASTER_OPTIONS)
+      trackCustomEventFirebase(TRACK_EVENTS.GAME_STATE_RESTRICTION_TOAST_SHOWN, self.rootStore.AuthStore, { minutesPlayed })
+    }
   }
+
 })
 
 export type TableLbConfigType = {

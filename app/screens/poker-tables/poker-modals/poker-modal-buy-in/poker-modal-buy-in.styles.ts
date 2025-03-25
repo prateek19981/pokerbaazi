@@ -29,6 +29,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'center'
   } as ViewStyle,
 
+  ContainerRestricted: {
+    height: BUY_IN_MODAL_HEIGHT + 50
+  },
+
   ModalInfoContainer: {
     flex: 1,
     justifyContent: 'space-between'
@@ -245,6 +249,10 @@ export const styles = StyleSheet.create({
     borderRadius: 8
   } as ViewStyle,
 
+  MainButtonDisabled: {
+    opacity: 0.3
+  } as ViewStyle,
+
   ShowBuyInButton: {
     opacity: 1,
     backgroundColor: colors.palette.green0F
@@ -305,6 +313,10 @@ export const styles = StyleSheet.create({
     includeFontPadding: false,
     textAlign: 'center',
     marginTop: 7
-  } as TextStyle
+  } as TextStyle,
+
+  StateRestrictNudge: {
+    marginBottom: 16
+  } as ViewStyle
 
 })

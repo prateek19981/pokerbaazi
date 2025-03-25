@@ -13,48 +13,48 @@ import { makeStyles } from './list-item.styles'
 import newTag from '../../assets/new-tag.json'
 
 export interface HomeCashGamesItemInterface {
-  id?: number,
-  miniGameTypeId: number,
-  coinTypeId?: number,
-  bigBlind?: number,
-  smallBlind?: number,
-  joinedUserCount?: number,
-  minBuyIn?: number,
-  gameTitle? : string,
-  inviteCode?: string,
-  configId?: number,
-  antiBankingTime?: number,
-  disable?: boolean,
-  evChopFeePercentage?: number,
-  gameType?: string,
-  isAnonymous?: boolean,
-  isEvChopAllowed?: boolean,
-  isRabbitRunAllowed?: boolean,
-  isRit?: boolean,
-  isStraddle?: boolean,
-  lobbyId?: boolean,
-  maxBuyIn?: number,
-  roomName?: string,
-  serverAddress?: string,
-  sitoutTime?: number,
-  tableId?: number,
-  tableSize?: number,
-  hostUserName?: string,
+  id?: number
+  miniGameTypeId: number
+  coinTypeId?: number
+  bigBlind?: number
+  smallBlind?: number
+  joinedUserCount?: number
+  minBuyIn?: number
+  gameTitle?: string
+  inviteCode?: string
+  configId?: number
+  antiBankingTime?: number
+  disable?: boolean
+  evChopFeePercentage?: number
+  gameType?: string
+  isAnonymous?: boolean
+  isEvChopAllowed?: boolean
+  isRabbitRunAllowed?: boolean
+  isRit?: boolean
+  isStraddle?: boolean
+  lobbyId?: boolean
+  maxBuyIn?: number
+  roomName?: string
+  serverAddress?: string
+  sitoutTime?: number
+  tableId?: number
+  tableSize?: number
+  hostUserName?: string
   expiryTime: number
   isHosted?: boolean
 }
 
 export interface ListItemProps {
-  onPress: (item: object) => void
   item: HomeCashGamesItemInterface
   isLoading?: boolean
   index?: number
-  sharePrivateTable: (item: any) => void,
-  isShareableContent?: boolean,
-  modalShow: (id: any) => void,
-  bottomStrip?: boolean,
-  onDuplicate?: () => void,
+  isShareableContent?: boolean
+  bottomStrip?: boolean
   disabled?: boolean
+  onPress: (item: object) => void
+  sharePrivateTable: (item: any) => void
+  modalShow: (id: any) => void
+  onDuplicate?: () => void
 }
 
 interface BottomStripProps {
@@ -71,19 +71,19 @@ const BottomStrip = (props: BottomStripProps) => {
   const { isShareableContent, onDuplicate, sharePrivateTable, item } = props
   const { isHosted = false, hostUserName = '', inviteCode = '' } = item || {}
 
-  const privateTableShareTitle = translate(`accountApi.privateTableShareTitle`)
-  const privateTableShareMessage = translate(`accountApi.privateTableShareMessage`).replace('__PRIVATE_TABLE_CODE__', inviteCode)
-  const privateTableLinkTitle = translate(`accountApi.privateTableLinkTitle`)
-  const privateTableLinkDescription = translate(`accountApi.privateTableLinkDescription`).replace('__PRIVATE_TABLE_CODE__', inviteCode)
+  const privateTableShareTitle = translate('accountApi.privateTableShareTitle')
+  const privateTableShareMessage = translate('accountApi.privateTableShareMessage').replace('__PRIVATE_TABLE_CODE__', inviteCode)
+  const privateTableLinkTitle = translate('accountApi.privateTableLinkTitle')
+  const privateTableLinkDescription = translate('accountApi.privateTableLinkDescription').replace('__PRIVATE_TABLE_CODE__', inviteCode)
   const privateTableShareCustomMetadata = {
-    "redirection_type": REDIRECTION_TYPE.SCREEN,
-    "redirection_url": 'HomePrivateGamesJoinTableModal',
-    "invite_code": String(inviteCode),
+    'redirection_type': REDIRECTION_TYPE.SCREEN,
+    'redirection_url': 'HomePrivateGamesJoinTableModal',
+    'invite_code': String(inviteCode)
   }
 
   const onShare = useRef(async () => {
     try {
-      const branchObjectLink = await generateBranchObjectLink(privateTableLinkTitle, privateTableLinkDescription, privateTableShareCustomMetadata, translate(`accountApi.branchSharePrivateTableFeature`), translate(`accountApi.branchSharePrivateTableGenericChannel`), translate(`accountApi.branchSharePrivateTableCampaign`), translate(`accountApi.branchSharePrivateTableDesktopUrl`))
+      const branchObjectLink = await generateBranchObjectLink(privateTableLinkTitle, privateTableLinkDescription, privateTableShareCustomMetadata, translate('accountApi.branchSharePrivateTableFeature'), translate('accountApi.branchSharePrivateTableGenericChannel'), translate('accountApi.branchSharePrivateTableCampaign'), translate('accountApi.branchSharePrivateTableDesktopUrl'))
       await Share.share({
         message: privateTableShareMessage.replace('__LINK__', branchObjectLink.url),
         title: privateTableShareTitle
@@ -101,12 +101,12 @@ const BottomStrip = (props: BottomStripProps) => {
             <CustomFastText style={styles.DuplicateTable}>Duplicate Table</CustomFastText>
             <Icon name={'duplicate'} size={18} color={colors.filterCrossColor} style={styles.IconBorder} />
           </CustomTouchableOpacity>
-          )
+        )
         : (
           <View style={styles.Duplicate}>
             <CustomFastText style={styles.DuplicateTable}>Hosted By: {hostUserName || 'Anonymous'}</CustomFastText>
           </View>
-          )
+        )
       }
       {isShareableContent
         ? (
@@ -114,7 +114,7 @@ const BottomStrip = (props: BottomStripProps) => {
             <CustomFastText style={styles.InviteCode} numberOfLines={1} >Code: {inviteCode}</CustomFastText>
             <Icon name={'icon-share'} size={18} color={colors.filterCrossColor} style={styles.IconBorder} />
           </CustomTouchableOpacity>
-          )
+        )
         : null
       }
     </View>
@@ -161,7 +161,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
             {deleteEnabled &&
               <View style={styles.TimerWrapper} >
                 <CustomTouchableOpacity onPress={() => modalShow(configId)} style={styles.DeleteIconContainer} hitSlop={{ left: 10, right: 10 }}>
-                  <CustomImage source={images['private_delete_icon']} style={styles.DeleteIcon} />
+                  <CustomImage source={images.private_delete_icon} style={styles.DeleteIcon} />
                 </CustomTouchableOpacity>
               </View>
             }
@@ -173,13 +173,13 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
                 <CustomFastText style={styles.ContentValue}>{getContentValue(item)}</CustomFastText>
                 <CustomFastText style={styles.ContentText}>Blinds</CustomFastText>
               </View>
-                <View style={styles.MiddleContent}>
-                  <View style={styles.ContentIconContainer}>
-                    <CustomImage style={styles.ContentIcon} source={images.image_games_tournament_players} />
-                  </View>
-                  <CustomFastText style={styles.ContentValue}>{item && joinedUserCount}</CustomFastText>
-                  <CustomFastText style={styles.ContentText}>Playing</CustomFastText>
+              <View style={styles.MiddleContent}>
+                <View style={styles.ContentIconContainer}>
+                  <CustomImage style={styles.ContentIcon} source={images.image_games_tournament_players} />
                 </View>
+                <CustomFastText style={styles.ContentValue}>{item && joinedUserCount}</CustomFastText>
+                <CustomFastText style={styles.ContentText}>Playing</CustomFastText>
+              </View>
               <View style={styles.BottomContent}>
                 <View style={styles.ContentIconContainer}>
                   <CustomImage style={styles.ContentIcon} source={images.image_games_tournament_entry} />
@@ -187,23 +187,23 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
                 <CustomFastText style={styles.ContentValue}>
                   {item && convertNumberToCommasKLC(minBuyIn, true, false, false)}
                 </CustomFastText>
-                <CustomFastText style={styles.ContentText}>{translate(`privateTable.minBuyIn`)}</CustomFastText>
+                <CustomFastText style={styles.ContentText}>{translate('privateTable.minBuyIn')}</CustomFastText>
               </View>
             </View>
           </View>
           {BottomStripComponent}
         </View>
         <View style={styles.Badges}>
-        <View style={[styles.GameTypeBadge, GameVariantColorPresets[item.miniGameTypeId], item.miniGameTypeId === GAME_ID.SUPER_HOLD_EM && styles.GameTypeBadgeSuperHoldem]}>
-          <CustomFastText style={styles.GameTypeBadgeText}>{GameVariants[miniGameTypeId]}</CustomFastText>
-        </View>
+          <View style={[styles.GameTypeBadge, GameVariantColorPresets[item.miniGameTypeId], item.miniGameTypeId === GAME_ID.SUPER_HOLD_EM && styles.GameTypeBadgeSuperHoldem]}>
+            <CustomFastText style={styles.GameTypeBadgeText}>{GameVariants[miniGameTypeId]}</CustomFastText>
+          </View>
           {!bottomStrip
             ? <View style={[styles.LottieView, item.miniGameTypeId === GAME_ID.SUPER_HOLD_EM && styles.newFlagSuperHoldem]}>
-           <CustomLottieView style={styles.newFlag} source={newTag} autoPlay={true} loop={true} />
-           </View>
+              <CustomLottieView style={styles.newFlag} source={newTag} autoPlay={true} loop={true} />
+            </View>
             : <View style={[styles.ExpiryTag, item.miniGameTypeId === GAME_ID.SUPER_HOLD_EM && styles.SuperExpiryTag]}>
-           <CustomFastText style={styles.Expiry}>Expiry: {item.expiryTime || '24'} {item.expiryTime > 1 ? 'hrs' : 'hr'}</CustomFastText>
-         </View>
+              <CustomFastText style={styles.Expiry}>Expiry: {item.expiryTime || '24'} {item.expiryTime > 1 ? 'hrs' : 'hr'}</CustomFastText>
+            </View>
           }
         </View>
       </CustomReanimatedShadowedView>

@@ -12,6 +12,7 @@ import {
   Icon,
   RangeSlider,
   SliderType,
+  StateRestrictNudge,
   SwipeModal
 } from '@components'
 import {
@@ -163,7 +164,8 @@ const BuyInMainButtonComponent: FC<BuyInMainButtonComponentProps> = memo((props)
     hideBuyInButton,
     onPressBuyIn,
     onPressAddCash,
-    hide
+    hide,
+    disabled
   } = props
   let onButtonPress: (...args) => void = hide
   let buttonText: string = 'Retry'
@@ -182,9 +184,10 @@ const BuyInMainButtonComponent: FC<BuyInMainButtonComponentProps> = memo((props)
   return (
     <CustomPressable
       useRn={true}
-      style={[styles.MainButton, hideBuyInButton ? styles.HideBuyInButton : styles.ShowBuyInButton]}
+      style={[styles.MainButton, hideBuyInButton ? styles.HideBuyInButton : styles.ShowBuyInButton, disabled && styles.MainButtonDisabled]}
       onPress={onButtonPress}
       buttonType={ButtonType.LARGE}
+      disabled={disabled}
     >
       <CustomText style={styles.BuyInButtonText}>{buttonText}</CustomText>
     </CustomPressable>
@@ -514,6 +517,9 @@ const PokerModalBuyInComponent = memo(
     }))
 
     const isWaitingModal = newGameEngine && isDefaultBuyInEnabled && isWaitingListModal
+
+    const stateRestrictionInfo =  !isPracticeGame ? store.AppStateStore.getUserStateRestrictedInfo('TABLE_BUYIN') : {}
+
     return (
       <SwipeModal
         tag={'PokerModalBuyIn'}
@@ -531,7 +537,7 @@ const PokerModalBuyInComponent = memo(
         animationInDuration={300}
         animationOutDuration={100}
       >
-        <CustomPressable style={styles.Container} animated={false} onPress={Keyboard.dismiss}>
+        <CustomPressable style={[styles.Container, stateRestrictionInfo?.nudgeVisible && styles.ContainerRestricted]} animated={false} onPress={Keyboard.dismiss}>
           {loading
             ? (
               <LoaderComponent />
@@ -654,6 +660,15 @@ const PokerModalBuyInComponent = memo(
                   : (
                     <BuyInModalErrorComponent modalStatus={modalStatus} balanceText={buyInModalData.balanceText} />
                   )}
+                {stateRestrictionInfo?.nudgeVisible && (
+                  <StateRestrictNudge
+                    title={stateRestrictionInfo?.title}
+                    subTitle={stateRestrictionInfo?.subTitle}
+                    isRestricted={stateRestrictionInfo?.isRestricted}
+                    isDark
+                    style={styles.StateRestrictNudge}
+                  />
+                )}
                 <BuyInMainButtonComponent
                   modalStatus={modalStatus}
                   isWaitingModal={!!isWaitingModal}
@@ -665,6 +680,7 @@ const PokerModalBuyInComponent = memo(
                   onPressBuyIn={onPressBuyIn}
                   onPressAddCash={onPressAddCash}
                   hide={hide}
+                  disabled={stateRestrictionInfo?.isRestricted}
                 />
               </View>
               {buyInModalData.promoBalanceText && (
@@ -867,6 +883,12 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
           GameLobbyUtils.showRGModal({ errorCode: res?.messageCode, animate: true })
           return
         }
+
+        if (store.AppStateStore.isStateBannedCode(res?.messageCode)) {
+          GameLobbyUtils.showStateBannedError(res.message)
+          return
+        }
+
         const maxBuyIn = gameState.gameMaxBuyIn
         if (gameState.userStake >= maxBuyIn) {
           table.c?.joinGame(seatId, maxBuyIn, false)
@@ -913,6 +935,11 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         if (store.AppStateStore.isRgErrorCode(buyInData.messageCode)) {
           GameLobbyUtils.showRGModal({ errorCode: buyInData.messageCode, animate: false })
           buyInModalRef.current.hide()
+          return
+        }
+
+        if (store.AppStateStore.isStateBannedCode(buyInData?.messageCode)) {
+          GameLobbyUtils.showStateBannedError(buyInData.message)
           return
         }
 

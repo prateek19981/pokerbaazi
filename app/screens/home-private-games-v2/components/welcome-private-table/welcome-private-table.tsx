@@ -1,7 +1,7 @@
-import React, { memo, useRef } from 'react'
+import React, { FC, memo, useRef } from 'react'
 import { Pressable, View } from 'react-native'
-import { CustomImageBackground, CustomText, CustomTouchableOpacity } from '@components'
-import { deeplinkNavigate, images, REDIRECTION_TYPE, timeLeft } from '@utils'
+import { CustomImage, CustomText, CustomTouchableOpacity, StateRestrictNudge } from '@components'
+import { deeplinkNavigate, images, REDIRECTION_TYPE } from '@utils'
 import { useTheme } from '@theme'
 import { makeStyles } from './welcome-private-table.styles'
 import { useNavigation } from '@react-navigation/native'
@@ -14,11 +14,16 @@ export interface WelcomePrivateTablesProps {
   invitedTables: []
 }
 
-const WelcomePrivateTablesComponent = (props: WelcomePrivateTablesProps) => {
+const WelcomePrivateTablesComponent: FC<WelcomePrivateTablesProps> = (props: WelcomePrivateTablesProps) => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
+  const { isPokerBreakEnabled, isAccountBlocked, pokerBreakDate } = store.AppStateStore
+
+  const stateRestrictionInfo = store.AppStateStore.getUserStateRestrictedInfo('PRIVATE_TABLE_LOBBY')
+
+  const isPrivateTableCreationEnabled = !stateRestrictionInfo.isRestricted
 
   const { handleJoinPrivateTable, hostedTables, invitedTables } = props
 
@@ -31,10 +36,7 @@ const WelcomePrivateTablesComponent = (props: WelcomePrivateTablesProps) => {
   }
 
   const onRevertPokerBreak = React.useCallback(() => {
-    navigation.navigate('PokerBreak', {
-      tabName: 'Self Exclusion'
-    })
-
+    navigation.navigate('PokerBreak', { tabName: 'Self Exclusion' })
   }, [navigation])
 
   const onChatPress = React.useCallback(() => {
@@ -46,54 +48,51 @@ const WelcomePrivateTablesComponent = (props: WelcomePrivateTablesProps) => {
       <CustomText style={styles.PreHeader}>INTRODUCING</CustomText>
       <CustomText style={styles.Header}>Private Tables</CustomText>
       <CustomText style={styles.Description}>You can create your own private table and invite your friends to play with you</CustomText>
-      {store?.AppStateStore?.isPokerBreakEnabled || store?.AppStateStore?.isAccountBlocked
+      {isPokerBreakEnabled || isAccountBlocked
         ? (
-
           <>
-            {
-              store?.AppStateStore?.isAccountBlocked
-                ? (
-                  <Pressable style={styles.PokerBreakContainer} onPress={onChatPress}>
-                    <View style={styles.FlexRow}>
-                      <SVGS.AccountBlockSmall />
-                      <CustomText style={styles.PokerBreakTagline}>Your Account is blocked. </CustomText>
-                    </View>
-                    <View style={styles.FlexRow}>
-                      <CustomText style={styles.PokerBreakTime}>Get Help</CustomText>
-                      <SVGS.RightIcon />
-                    </View>
-                  </Pressable>
-                )
-                : (
-                  <Pressable style={styles.PokerBreakContainer} onPress={onRevertPokerBreak}>
-                    <View style={styles.FlexRow}>
-                      <SVGS.PokerBreakSmall />
-                      <CustomText style={styles.PokerBreakTagline}>Poker Break ends in</CustomText>
-                    </View>
-                    <View style={styles.FlexRow}>
-                      <CustomText style={styles.PokerBreakTime}>{store?.AppStateStore?.pokerBreakDate}</CustomText>
-                      <SVGS.RightIcon />
-                    </View>
-                  </Pressable>
-                )
-            }
-
+            {isAccountBlocked
+              ? (
+                <Pressable style={styles.PokerBreakContainer} onPress={onChatPress}>
+                  <View style={styles.FlexRow}>
+                    <SVGS.AccountBlockSmall />
+                    <CustomText style={styles.PokerBreakTagline}>Your Account is blocked. </CustomText>
+                  </View>
+                  <View style={styles.FlexRow}>
+                    <CustomText style={styles.PokerBreakTime}>Get Help</CustomText>
+                    <SVGS.RightIcon />
+                  </View>
+                </Pressable>
+              )
+              : (
+                <Pressable style={styles.PokerBreakContainer} onPress={onRevertPokerBreak}>
+                  <View style={styles.FlexRow}>
+                    <SVGS.PokerBreakSmall />
+                    <CustomText style={styles.PokerBreakTagline}>Poker Break ends in</CustomText>
+                  </View>
+                  <View style={styles.FlexRow}>
+                    <CustomText style={styles.PokerBreakTime}>{pokerBreakDate}</CustomText>
+                    <SVGS.RightIcon />
+                  </View>
+                </Pressable>
+              )}
           </>
         )
         : null}
+
       <View style={styles.ButtonContainer}>
         <CustomTouchableOpacity onPress={() => navigation.navigate('HomePrivateGamesJoinTableModal')}>
-          <CustomImageBackground source={images.join_table_cta} style={styles.JoinTableImage}>
-            <CustomText style={styles.JoinTable}>Join Table</CustomText>
-          </CustomImageBackground>
+          <CustomImage source={images.join_table_cta} style={styles.JoinTableImage} />
         </CustomTouchableOpacity>
 
-        <CustomTouchableOpacity onPress={onCreatePress}>
-          <CustomImageBackground source={images.create_table_cta} style={styles.CreateImage}>
-            <CustomText style={styles.CreateTable}>Create Table</CustomText>
-          </CustomImageBackground>
+        <CustomTouchableOpacity onPress={onCreatePress} disabled={!isPrivateTableCreationEnabled}>
+          <CustomImage
+            source={images.create_table_cta}
+            style={[styles.CreateImage, isPrivateTableCreationEnabled ? null : styles.CreateImageDisabled]}
+          />
         </CustomTouchableOpacity>
       </View>
+      {stateRestrictionInfo.nudgeVisible && <StateRestrictNudge title={stateRestrictionInfo.subTitle} />}
     </View>
   )
 }

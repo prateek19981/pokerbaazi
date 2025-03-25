@@ -25,6 +25,7 @@ import { DIALOG_STATE, SnackbarStatus, PaymentStatus, SNACKBAR_STATUS } from '@c
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
+import { DepositLimit } from './components/deposit-limits/deposit-limit.tsx'
 
 import { Ticket } from './components/ticket'
 
@@ -372,6 +373,8 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
           <Icon name={'more-arrow'} size={12} color={colors.palette.white} />
         </CustomTouchableOpacity>
       </CustomView>
+
+      <DepositLimit />
 
       {!tickets.length && recentlyPlayedCashGames?.length
         ? (

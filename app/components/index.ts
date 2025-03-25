@@ -170,6 +170,7 @@ export * from './skill-card-flip-view'
 export * from './skill-card-nps-view'
 export * from './nps-skill-card'
 export * from './skill-score'
+export * from './state-restrict-nudge'
 // UI revamp components
 export * from './two-line-header'
 // Only add poker school components here

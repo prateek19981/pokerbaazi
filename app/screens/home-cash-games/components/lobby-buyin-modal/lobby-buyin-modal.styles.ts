@@ -126,6 +126,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderRadius: 8
     } as ViewStyle,
 
+    BuyInButtonDisabled: {
+      backgroundColor: colors.palette.greyE9E
+    } as ViewStyle,
+
     DisabledBuyInButton: {
       flexDirection: 'row',
       backgroundColor: colors.palette.gray13,
@@ -266,5 +270,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
       marginVertical: 30,
       borderRadius: 7
+    } as ViewStyle,
+
+    StateRestrictNudge: {
+      marginHorizontal: 16,
+      marginTop: 16
     } as ViewStyle
   })

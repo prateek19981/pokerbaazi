@@ -59,6 +59,7 @@ export const CashBalanceSection: React.FunctionComponent<CashBalanceSectionProps
   const isFocused = useIsFocused()
   const store = useStores()
   const { bonus, commission, depositAmount, winAmount } = store.CashierStore
+  const { userPartialBanned, isKycDone } = store.UserStore
   const { birthdayMission = {} } = store.MissionsStore
   const navigation = useNavigation()
   const coinsLottieRef = useRef(null)
@@ -110,14 +111,6 @@ export const CashBalanceSection: React.FunctionComponent<CashBalanceSectionProps
     setRewardsTransferSuccess(false)
   }
 
-  const onAddCashPress = useRef((text: string, section: string) => {
-    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
-      clicked_item_text: text,
-      clicked_item_section: section
-    })
-    navigation.navigate('CashierAddCash')
-  }).current
-
   const onTransferPress = useRef(async () => {
     setRewardsTransferInProgress(true)
     const result = await store.WithDrawStore.transferRewardsToWithdrawable()
@@ -136,6 +129,24 @@ export const CashBalanceSection: React.FunctionComponent<CashBalanceSectionProps
     trackEventCleverTap(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore, { clicked_item_text: 'PROCEED' })
     navigation.navigate('DrawerKycWrapper')
   }).current
+
+  const onAddCashPress = (text: string, section: string) => {
+    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
+      clicked_item_text: text,
+      clicked_item_section: section
+    })
+    if (userPartialBanned && !isKycDone) {
+      openDialog('accountApi.kycPendingHeader', 'accountApi.kycPendingMessageDeposit', null, DIALOG_STATE.FAILURE, [
+        { actionText: 'PROCEED', action: onNavigation },
+        {
+          actionText: 'CANCEL',
+          style: { button: styles.CancelKYCButton, text: styles.CancelKYCText }
+        }
+      ])
+    } else {
+      navigation.navigate('CashierAddCash')
+    }
+  }
 
   const onWithdrawPress = async (text: string, section: string) => {
     try {

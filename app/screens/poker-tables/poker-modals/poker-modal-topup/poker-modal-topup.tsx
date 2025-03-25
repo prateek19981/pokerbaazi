@@ -11,6 +11,7 @@ import {
   Icon,
   RangeSlider,
   SliderType,
+  StateRestrictNudge,
   SwipeModal,
   SwipeModalRef
 } from '@components'
@@ -302,6 +303,8 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpComponentProp
     onTopUpPress(+topUpData.sliderContent)
   }, [topUpData.sliderContent, onTopUpPress, validateTopUpAmount])
 
+  const stateRestrictionInfo = !isPracticeGame ? store.AppStateStore.getUserStateRestrictedInfo('TABLE_TOP_UP') : {}
+
   return (
     <SwipeModal
       tag={'PokerModalTopUp'}
@@ -319,7 +322,7 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpComponentProp
     >
       <CustomTouchableOpacity
         activeOpacity={1}
-        style={styles.Container}
+        style={[styles.Container, stateRestrictionInfo?.nudgeVisible && styles.ContainerRestricted]}
         onPress={() => {
           Keyboard.dismiss()
         }}
@@ -421,6 +424,16 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpComponentProp
                   : (
                     <TopUpModalErrorComponent statusCode={statusCode} balance={balanceText} />
                   )}
+
+                {stateRestrictionInfo?.nudgeVisible && (
+                  <StateRestrictNudge
+                    title={stateRestrictionInfo?.title}
+                    subTitle={stateRestrictionInfo?.subTitle}
+                    isRestricted={stateRestrictionInfo?.isRestricted}
+                    isDark
+                    style={styles.StateRestrictNudge}
+                  />
+                )}
                 <View>
                   <MainButtonComponent
                     statusCode={statusCode}

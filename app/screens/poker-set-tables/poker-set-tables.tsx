@@ -128,6 +128,9 @@ export const PokerSetTables = observer(() => {
         if (store.AppStateStore.isRgErrorCode(data.errorCode)) {
           GameLobbyUtils.showRGModal({ errorCode: data.errorCode, animate: false })
         }
+        if (store.AppStateStore.isStateBannedCode(data.errorCode)) {
+          GameLobbyUtils.showStateBannedError(data.message)
+        }
         else {
           store.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
