@@ -6,6 +6,7 @@ import { StoreRef, useStores } from '@models'
 import { REGISTERED_TOURNEY_LISTING_STATUS_ORDER } from '@constants'
 import { Queries, useQuery } from '@services'
 import { TTourneyDetailsV2Type } from '../../models/home-tourney-v2'
+import { Device } from '@utils'
 
 const tourneyStatuses = ['ANNOUNCED', 'STARTING_NEXT', 'STARTING_LATER', 'STARTED', 'LATE_REG', 'FINISHED']
 
@@ -32,6 +33,11 @@ export enum LobbyType {
   FREE_ROLL_REGISTERED='FREE_ROLL_REGISTERED'
 }
 
+enum BuildType {
+  STAGE_PROD = 'STAGE-PROD',
+  STAGE_QA = 'QA'
+}
+
 const QUERY_MAP = {
   TOURNAMENT: Queries.GET_TOURNEY_LIST,
   TOURNAMENT_REGISTERED: Queries.GET_REGISTERED_TOURNEY_LIST,
@@ -45,6 +51,11 @@ export enum TourneyTab {
   SATELLITES = 'SATELLITES',
   SPECIAL1 = 'SPECIAL1',
   SPECIAL2 = 'SPECIAL2',
+}
+
+interface QueryVariables {
+  Tab: TourneyTab
+  buildType?: BuildType
 }
 
 export const getIsTourneyGraphQLEnabled = (lobbyType: LobbyType): boolean => {
@@ -65,11 +76,19 @@ export const getIsNGETourneyEnabled = (lobbyType: LobbyType): boolean => {
   return false
 }
 
+const getQueryVariables = (): QueryVariables => {
+  const variables: QueryVariables = { Tab: TourneyTab.ALL_NO_FILTER }
+  if (Device.isStaging) {
+    variables.buildType = Device.isProd ? BuildType.STAGE_PROD : BuildType.STAGE_QA
+  }
+  return variables
+}
+
 export const useTourneyListGraphQL = (lobbyType: LobbyType, onError: FunctionType): UseTourneyListGraphQLType => {
   const store = useStores()
 
   const { data, error, refetch } = useQuery(QUERY_MAP[lobbyType], {
-    variables: { Tab: TourneyTab.ALL_NO_FILTER },
+    variables: getQueryVariables(),
     errorPolicy: 'ignore',
     fetchPolicy: 'no-cache'
   })
@@ -165,7 +184,7 @@ export const useRegisteredTourneyGraphQL = (lobbyType: LobbyType, onError: Funct
   const store = useStores()
 
   const { data, error, refetch } = useQuery(QUERY_MAP[lobbyType], {
-    variables: { Tab: TourneyTab.ALL_NO_FILTER },
+    variables: getQueryVariables(),
     errorPolicy: 'ignore',
     fetchPolicy: 'no-cache'
   })
@@ -199,7 +218,7 @@ export const useRegisteredTourneyGraphQL = (lobbyType: LobbyType, onError: Funct
 export const useFeaturedTourneyListGraphQL = (lobbyType: LobbyType, onError: FunctionType): UseTourneyListGraphQLType => {
 
   const { data, error, refetch } = useQuery(QUERY_MAP[lobbyType], {
-    variables: { Tab: TourneyTab.ALL_NO_FILTER, Category: ['FEATURED'] },
+    variables: {  Category: ['FEATURED'], ...getQueryVariables() },
     errorPolicy: 'ignore',
     fetchPolicy: 'no-cache'
   })
