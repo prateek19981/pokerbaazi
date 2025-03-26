@@ -14,6 +14,9 @@ const LeaderBoardTransactionItem = React.memo((props: { transaction }) => {
 
   const { transaction } = props
 
+  const hideForPostNpc = !(transaction?.leaderboardBlinds || []).length && !transaction.stakesGroup
+  if (hideForPostNpc) return
+
   return (
     <CustomView>
       <CustomView style={styles.LBItemContainer}>
@@ -75,7 +78,7 @@ export const LeaderboardDetails = (props) => {
   return (
     <CustomView style={styles.Container}>
       <CustomScrollView>
-      <LeaderBoardTransactionItem transaction={transaction} />
+        <LeaderBoardTransactionItem transaction={transaction} />
         <CashierTransactionListItem
           title={cashierTransactionListItemData.title}
           transactionTime={cashierTransactionListItemData.time}
@@ -92,7 +95,7 @@ export const LeaderboardDetails = (props) => {
             <CustomText style={styles.LBStaticText}>{'Leaderboard timing '}</CustomText>
             <CustomText style={styles.LBDateText}>{leaderboardTime}</CustomText>
           </CustomView>
-          <CustomText ellipsizeMode="clip" numberOfLines={1} style={[styles.DottedLine,styles.DottedLineRelative]}>
+          <CustomText ellipsizeMode="clip" numberOfLines={1} style={[styles.DottedLine, styles.DottedLineRelative]}>
             ------------------------------------------------------------------------------------------------------------------------------
           </CustomText>
         </CustomView>

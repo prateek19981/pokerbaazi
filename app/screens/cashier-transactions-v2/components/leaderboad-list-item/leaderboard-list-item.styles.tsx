@@ -28,6 +28,10 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     justifyContent: 'space-between',
   },
 
+  LBItemContainerPT: {
+    paddingTop: 17
+  },
+
   LBBlindsIcon: {
     width: 14,
     height: 14
