@@ -8,6 +8,7 @@ export const tournamentConfig = {
   chatAudioEnabled: false,
   freerollGraphQLEnabled: false,
   ngeFreerollEnabled: false,
+  newTourneyDetailsDesign: false,
   specialTourneyData: {
     specialTourneyIdentifier: '',
     matchStartsWith: false,

@@ -101,6 +101,7 @@ type AppStatePropsType = ModelProperties & {
   poyLeaderboardHomeModalSeenDate: string
   selectedNGECashEnvironment: string
   selectedNGETourneyEnvironment: string
+  debugNewTourneyDetailsDesign: boolean
 
   // App configs
   configVersion: number
@@ -279,11 +280,16 @@ type AppStateActionsType = ModelActions & {
   clearAppStateData: () => void
   clearTournamentAwardDetails: () => void
   getUserStateRestrictedInfo: (screen?: StateRestrictionScreen) => StateRestriction
+  toggleDebugNewTourneyDetailsDesign: () => void
 }
 
 export type AppStateModelType = RootViewsType & AppStatePropsType & AppStateVolatileType & AppStateViewsType & AppStateActionsType
 
 const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
+  toggleDebugNewTourneyDetailsDesign: (): void => {
+    self.debugNewTourneyDetailsDesign = !self.debugNewTourneyDetailsDesign
+  },
+
   setUserFireStoreData: (data: FirestoreUserDataType): void => {
     if (!self.fsUserData) {
       self.appSessionCount = data.appSessionCount || 0
@@ -1254,7 +1260,8 @@ export const AppStateModel = types
     configVersion: 0,
     selectedNGECashEnvironment: Device.isProd ? 'prod' : 'qa',
     selectedNGETourneyEnvironment: Device.isProd ? 'prod' : 'tour-env-pb-pre-prod',
-    selfLastFireLikes: types.map(types.number)
+    selfLastFireLikes: types.map(types.number),
+    debugNewTourneyDetailsDesign: false
   })
   .volatile(() => ({
     fsUserData: null,

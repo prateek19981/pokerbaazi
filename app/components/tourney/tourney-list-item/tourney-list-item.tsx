@@ -63,7 +63,7 @@ const isSpecialTrophy = (tourney: TourneyType, specialTrophyIdentifiers: string[
   )
 }
 
-const getTourneyIcon = (tourney: TourneyType, specialTourneyData?: { specialTourneyIdentifier?: string; specialTrophyIdentifiers?: string[]; specialTourneyImageUrls?: { [key: string]: string }; matchStartsWith: boolean }, isTrophyCabinetEnabled = false): CustomImageSource => {
+export const getTourneyIcon = (tourney: TourneyType, specialTourneyData?: { specialTourneyIdentifier?: string; specialTrophyIdentifiers?: string[]; specialTourneyImageUrls?: { [key: string]: string }; matchStartsWith: boolean }, isTrophyCabinetEnabled = false): CustomImageSource => {
 
   if (isTrophyCabinetEnabled && tourney?.listingImg) return ({ uri: tourney.listingImg })
 

@@ -398,7 +398,13 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = (props) => {
           lobbyName: tourney.lobbyName,
           isNGE: tourney.isNGE,
           status: tourney.status,
-          trophyIcon: tourney.detailsImg
+          trophyIcon: tourney.detailsImg,
+          listingImg: tourney.listingImg,
+          isMultiDay: tourney.isMultiDay,
+          isFinalDay: tourney.isFinalDay,
+          parentTournamentId: tourney.parentTournamentId,
+          timerTournament: tourney.timerTournament,
+          bountyTournament: tourney.bountyTournament
         },
         initialTabName
       })

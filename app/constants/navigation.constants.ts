@@ -1,7 +1,10 @@
+import { FC } from 'react'
 import { ViewStyle } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
 import { Lotties } from '@assets'
+import { TabScreenProps } from '../screens/home-tourney-details-v3/components'
 import { RAF_TAB_NAMES } from './refer-a-friend.constants'
+import { HEADER_HEIGHT } from '../components/screen-header/screen-header.styles'
 
 export const FREEROLL_PRACTICE_TABS = {
   freeroll: {
@@ -380,5 +383,19 @@ export enum TourneyDetailsTabName {
   PrizeTab = 'Prize',
   SatellitesTab = 'Satellites',
   QualifiersTab = 'Qualifiers',
-  TablesTab = 'Tables'
+  TablesTab = 'Tables',
+  BlindStructureTab = 'Blind Structure'
 }
+
+export interface ITourneyDetailsV3Tabs {
+  name: TourneyDetailsTabName
+  component: FC<TabScreenProps>
+  label: string
+}
+
+export const TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT = 100
+export const TOURNEY_DETAILS_TAB_OUTER_HEIGHT = 56
+export const TOURNEY_DETAILS_TAB_INNER_HEIGHT = 32
+export const TOURNEY_DETAILS_SCREENS_PADDING = HEADER_HEIGHT + TOURNEY_DETAILS_TAB_OUTER_HEIGHT
+export const TOURNEY_DETAILS_DETAILS_PADDING = HEADER_HEIGHT + TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT + TOURNEY_DETAILS_TAB_OUTER_HEIGHT
+export const TOURNEY_DETAILS_IMAGE_CONTAINER_HEIGHT = HEADER_HEIGHT + TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT + TOURNEY_DETAILS_TAB_OUTER_HEIGHT

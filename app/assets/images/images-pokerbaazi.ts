@@ -88,6 +88,14 @@ export const AllImages = [
   'lb_rank_2',
   'lb_rank_3',
 
+  // tournament-details
+  'time_container_tag_blue',
+  'time_container_tag_red',
+  'time_container_tag_orange',
+  'time_container_tag_green',
+  'blind_level_icon',
+  'blinds_up_icon',
+
   // Splash the pot
   'splash_icon',
   'splashed_icon',
@@ -833,6 +841,14 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'verified_green': return getSource(require('./others/verified-green.webp'))
     case 'first_rank_icon_yellow_fill': return getSource(require('./others/first-rank-icon-yellow-fill.webp'))
     case 'flash_thunderbolt_icon_yellow_fill': return getSource(require('./others/flash-thunderbolt-icon-yellow-fill.webp'))
+
+    // tournament-details
+    case 'time_container_tag_orange': return getSource(require('./tournament-details/time-container-tag-orange.webp'))
+    case 'time_container_tag_blue': return getSource(require('./tournament-details/time-container-tag-blue.webp'))
+    case 'time_container_tag_red': return getSource(require('./tournament-details/time-container-tag-red.webp'))
+    case 'time_container_tag_green': return getSource(require('./tournament-details/time-container-tag-green.webp'))
+    case 'blind_level_icon': return getSource(require('./tournament-details/blind-level-icon.webp'))
+    case 'blinds_up_icon': return getSource(require('./tournament-details/blinds-up-icon.webp'))
 
     // Poker Table
     case 'table_switch_active':return getSource(require('./poker-table/table-switch-active.webp'))

@@ -1,0 +1,169 @@
+import { ITourneyDetails } from '@baazi-games/connector-services'
+import {
+  CustomFastText,
+  CustomTouchableOpacity, HEADER_HEIGHT,
+  IconHeader,
+  onPressInfo,
+  ScreenHeaderScrollable
+} from '@components'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
+import React, { FC, JSX, memo } from 'react'
+import { StyleSheet, TextStyle, View, ViewStyle } from 'react-native'
+import Reanimated, { SharedValue, useAnimatedStyle } from 'react-native-reanimated'
+import { TTourneyDetailsV2Type } from '../../../models/home-tourney-v2'
+
+const styles = StyleSheet.create({
+  ScrollableHeaderBackground: {
+    backgroundColor: colors.palette.transparent
+  } as ViewStyle,
+
+  ScreenHeaderContainer: {
+    backgroundColor: colors.palette.transparent,
+    position: 'absolute',
+    top: 0,
+    left: 0
+  } as ViewStyle,
+
+  CenterComponent: {
+    width: Device.screenWidth - 60 * 2,
+    marginHorizontal: 60,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  HeaderTitleText: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    textAlign: 'center'
+  } as TextStyle,
+
+  HeaderTitleTextSmall: {
+    fontSize: 12
+  } as TextStyle,
+
+  // Tooltip
+
+  TourneyDescriptionContainer: {
+    width: '100%'
+  } as ViewStyle,
+
+  TourneyNameText: {
+    flex: 1,
+    color: colors.palette.black00,
+    fontSize: 14,
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  TourneyDescriptionText: {
+    marginTop: 8,
+    color: colors.palette.grey4D5,
+    fontSize: 12,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  IconQuestion: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 32,
+    width: 24
+  }
+})
+
+interface HeaderCenterComponentProps {
+  tourneyName?: string
+  tourneyShortName?: string
+  dividerOffset: number
+  scrollY: SharedValue<number>
+}
+
+const HeaderCenterComponent: FC<HeaderCenterComponentProps> = memo((props) => {
+  const { tourneyName = '', tourneyShortName = '', dividerOffset = 0, scrollY } = props
+
+  const titleContainerStyle = useAnimatedStyle(() => {
+    const divider = dividerOffset + HEADER_HEIGHT
+    return {
+      opacity: scrollY.value >= 0 ? scrollY.value / divider : 0
+    }
+  }, [])
+
+  if (!tourneyName && !tourneyShortName) {
+    return null
+  }
+
+  return (
+    <Reanimated.View style={[styles.CenterComponent, titleContainerStyle]}>
+      <CustomFastText numberOfLines={1} style={[styles.HeaderTitleText, tourneyName?.length > 34 && styles.HeaderTitleTextSmall]}>
+        {tourneyShortName || tourneyName}
+      </CustomFastText>
+    </Reanimated.View>
+  )
+})
+
+interface HeaderRightComponentProps {
+  tourneyName?: string
+  tourneyShortName?: string
+  tourneyDescription?: string
+}
+
+const HeaderRightComponent: React.FunctionComponent<HeaderRightComponentProps> = (props) => {
+  const { tourneyName = '', tourneyShortName = '', tourneyDescription = '' } = props
+
+  const DescriptionModal = (): JSX.Element | null => (
+    <View style={styles.TourneyDescriptionContainer}>
+      <CustomFastText style={styles.TourneyNameText}>{tourneyShortName || tourneyName}</CustomFastText>
+      <CustomFastText style={styles.TourneyDescriptionText}>{tourneyDescription}</CustomFastText>
+    </View>
+  )
+
+  const showDescription = (): void => {
+    onPressInfo(DescriptionModal, false, 'Tournament Information')
+  }
+
+  if (!tourneyDescription) {
+    return null
+  }
+
+  return (
+    <CustomTouchableOpacity onPress={showDescription}>
+      <IconHeader icon="header-question" color={colors.palette.white} size={24} style={styles.IconQuestion} />
+    </CustomTouchableOpacity>
+  )
+}
+
+interface ITabBarScreenHeader {
+  tourney: TourneyType
+  tourneyDetails: TTourneyDetailsV2Type
+  scrollY: SharedValue<number>
+  headerLeftComponent: JSX.Element
+}
+
+export const TabBarScreenHeader: FC<ITabBarScreenHeader> = (props) => {
+  const { tourney, tourneyDetails, scrollY, headerLeftComponent } = props
+
+  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
+    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
+    : ({} as unknown as ITourneyDetails)
+
+  const { description = '' } = tournamentDetails
+
+  return (
+    <ScreenHeaderScrollable
+      dividerOffset={0}
+      scrollY={scrollY}
+      fadeTitleOnScroll={true}
+      scrollableHeaderBackgroundStyle={styles.ScrollableHeaderBackground}
+      centerComponent={<HeaderCenterComponent scrollY={scrollY} dividerOffset={0} tourneyName={tourney?.tourneyName} tourneyShortName={tourney?.tourneyShortName} />}
+      leftComponent={headerLeftComponent}
+      rightComponent={
+        <HeaderRightComponent
+          tourneyDescription={description}
+          tourneyName={tourney?.tourneyName}
+          tourneyShortName={tourney?.tourneyShortName}
+        />
+      }
+      containerStyle={styles.ScreenHeaderContainer}
+    />
+  )
+}

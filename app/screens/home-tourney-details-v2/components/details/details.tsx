@@ -74,8 +74,7 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
     tourneyStartTime = 0,
     tourneyEndTime,
     regStartTime,
-    startingStack = 0,
-    rebuyEndLevel = 0
+    startingStack = 0
   } = tournamentDetails
 
   const stakeDetails: IBlindStructureData[] = useMemo(() => (tourneyDetails?.stakeDetails || []) as IBlindStructureData[], [tourneyDetails?.stakeDetails])
@@ -89,7 +88,8 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
     nextBreakInSeconds = 0,
     isLateRegistrationActive,
     lateRegistrationEndingTimeStamp = 0,
-    nextLevelInSec = 0
+    nextLevelInSec = 0,
+    rebuyFinishLevel = 0
   } = dynamicLobbyData
 
   const currentBigBlind: number = useMemo((): number => {
@@ -155,9 +155,9 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
     navigation.navigate('HomeTourneyBlindsModalV2', {
       stakeDetails: (stakeDetails || []) as IBlindStructureData[],
       currentLevel: currentBlindLevel as IDynamicLobbyBlindLevel,
-      rebuyEndLevel
+      rebuyFinishLevel
     })
-  }, [rebuyEndLevel, stakeDetails, currentBlindLevel])
+  }, [rebuyFinishLevel, stakeDetails, currentBlindLevel])
 
   const TimeContainer = useMemo((): JSX.Element | null => {
     const { timeTitle, timeTitleValue, timeTitleSecondary, timeTitleValueSecondary } = getTimeValues
@@ -326,7 +326,7 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
       </View>
       <View style={styles.RowContainer}>
         <View style={styles.ContainerItemsFlexEnd}>
-          <CustomFastText style={styles.TextParagraph}>{rebuyEndLevel ? UNLIMITED_REBUY_TEXT : 'No'}</CustomFastText>
+          <CustomFastText style={styles.TextParagraph}>{rebuyFinishLevel ? UNLIMITED_REBUY_TEXT : 'No'}</CustomFastText>
         </View>
         <View style={styles.InsertView} />
         <View style={styles.ContainerItemsFlexStart}>
@@ -334,7 +334,7 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
         </View>
       </View>
     </CustomShadowedView>
-  ), [averageStackBB, averageStackFormatted, breakHeading, breakValue, isTourneyFinished, isTourneyOnBreak, rebuyEndLevel, startingStackBB, startingStackFormatted])
+  ), [averageStackBB, averageStackFormatted, breakHeading, breakValue, isTourneyFinished, isTourneyOnBreak, rebuyFinishLevel, startingStackBB, startingStackFormatted])
 
   return (
     <View style={styles.Container}>

@@ -109,7 +109,7 @@ export const AppDebug = observer(() => {
   const appSessionCountRef = useRef(null)
 
   const { biometricsConfig, ngeEnvConfig, gameTableComponentsConfig } = store.AppStaticConfigStore
-  const { isM0M3User, appSessionCount, resetNotificationValues, selectedNGECashEnvironment, selectedNGETourneyEnvironment } = store.AppStateStore
+  const { isM0M3User, appSessionCount, resetNotificationValues, selectedNGECashEnvironment, selectedNGETourneyEnvironment, debugNewTourneyDetailsDesign } = store.AppStateStore
   const { displaySegments, userConfigSegment } = store.AppConfigStore
   const { showResourceUsageModal, showDebugButton, showDebugInfo, networkLoggingEnabled, logsEnabled, storyBookEnabled, gameTableDebugEnabled, selectedTabsType } = store.DebuggerStore
   const appSessionCountValueRef = useRef(appSessionCount || 0)
@@ -287,6 +287,13 @@ export const AppDebug = observer(() => {
       title: 'Network Logs',
       onPress: store.DebuggerStore.toggleNetworkLogging,
       value: networkLoggingEnabled
+    },
+    {
+      key: 'new-tourney-details-design',
+      type: DebugMenuItem.TOGGLE,
+      title: 'New Tourney Design',
+      onPress: store.AppStateStore.toggleDebugNewTourneyDetailsDesign,
+      value: debugNewTourneyDetailsDesign
     },
     {
       key: ResetCountType.SESSION,
