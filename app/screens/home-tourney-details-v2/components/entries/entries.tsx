@@ -48,7 +48,8 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
     uniquePlayerCount = 0,
     reentryRebuyCount = 0,
     remainingPlayerCount = 0,
-    totalPrizePool = 0
+    totalPrizePool = 0,
+    paidPlaces = 0
   } = dynamicLobbyData
 
   const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
@@ -80,28 +81,24 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
 
   const totalEntries = uniquePlayerCount + reentryRebuyCount
 
-  if (totalEntries > 0) {
-    const totalEntriesFormatted = convertNumberToCommasKLC(totalEntries, false, true, true, false)
+  const totalEntriesFormatted = convertNumberToCommasKLC(totalEntries ||  '-', false, true, true, false)
 
-    if ([TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.LATE_REG].includes(tournamentStatus)) {
-      const remainingPlayersCount = convertNumberToCommasKLC(remainingPlayerCount, false, true, true, false)
-      contents.push({
-        value: `${remainingPlayersCount}/${totalEntriesFormatted}`,
-        label: 'Remaining Players',
-        image: images.image_games_tournament_players
-      })
-    } else {
-      contents.push({ value: String(totalEntriesFormatted), label: 'Total Entries', image: images.image_games_tournament_players })
-    }
+  if ([TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.LATE_REG].includes(tournamentStatus)) {
+    const remainingPlayersCount = convertNumberToCommasKLC(remainingPlayerCount, false, true, true, false)
+    contents.push({
+      value: `${remainingPlayersCount}/${totalEntriesFormatted}`,
+      label: 'Remaining Players',
+      image: images.image_games_tournament_players
+    })
+  } else {
+    contents.push({ value: String(totalEntriesFormatted), label: 'Total Entries', image: images.image_games_tournament_players })
   }
 
-  const totalPrizeAmount = convertNumberToCommasKLC(totalPrizePool, true, false, true, false)
+  const totalPrizeAmount = convertNumberToCommasKLC(totalPrizePool || '-', true, false, true, false)
   contents.push({ value: String(totalPrizeAmount), label: 'Prize Pool', image: images.image_games_tournament_prize })
 
-  if (prizeList?.length) {
-    const paidPlacesCount = convertNumberToCommasKLC(prizeList.length, false, true, true, false)
-    contents.push({ value: String(paidPlacesCount), label: 'Places Paid', image: getImage('coins_two_without_background') })
-  }
+  const paidPlacesCount = convertNumberToCommasKLC(paidPlaces || '-', false, true, true, false)
+  contents.push({ value: String(paidPlacesCount), label: 'Places Paid', image: getImage('coins_two_without_background') })
 
   const [searchInput, setSearchInput] = useState('')
   const currentUser: IRankListData | undefined = playerEntriesList?.find(
@@ -132,18 +129,15 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
     return false
   }, [tourney?.tourneyId, tourney?.tourneyName])
 
-  const SearchFilter = useMemo(() => {
-    if (tourney?.lobbyId === LOBBY_TYPE.SNG || isPlayerEntriesListEmpty) return null
-    return (
-      <View testID={'tournament-player-search'}>
-        <FilterSearchInput
-          onSearchFilter={onSearchFilter}
-          placeholder={translate('tourney.searchPlaceholderEntries')}
-          eventOnSearchTap={onSearchTapped}
-        />
-      </View>
-    )
-  }, [isPlayerEntriesListEmpty, onSearchFilter, onSearchTapped, tourney?.lobbyId])
+  const SearchFilter = useMemo(() => (
+    <View testID={'tournament-player-search'}>
+      <FilterSearchInput
+        onSearchFilter={onSearchFilter}
+        placeholder={translate('tourney.searchPlaceholderEntries')}
+        eventOnSearchTap={onSearchTapped}
+      />
+    </View>
+  ), [onSearchFilter, onSearchTapped])
 
   const openCareerProfile = useRef((userId: number, userName: string): void => {
     navigation.navigate('DrawerMyCareer', { userId, userName, from: 'HomeTourneyEntries' })

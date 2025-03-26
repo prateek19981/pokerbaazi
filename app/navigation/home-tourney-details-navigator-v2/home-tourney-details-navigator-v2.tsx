@@ -193,7 +193,7 @@ export const HomeTourneyDetailsTopNavigatorV2: FC<HomeTourneyDetailsTopNavigator
             <Screen
               {...screenProps}
               showMainSatelliteNudge={showMainSatelliteNudge}
-              tourneyDetails={{ ...tourneyDetails }}
+              tourneyDetails={tourneyDetails}
               tourney={tourney}
               openTableWithRoomId={openTableWithRoomId}
               openTableWithUserId={openTableWithUserId}
