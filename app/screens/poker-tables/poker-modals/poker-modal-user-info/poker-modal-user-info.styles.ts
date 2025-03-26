@@ -21,6 +21,10 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blackTransparent
   } as ViewStyle,
 
+  InfoAndStatsWrapper: {
+    backgroundColor: colors.sideDrawerBackgroundColorV2
+  } as ViewStyle,
+
   ContainerHidden: {
     display: 'none'
   } as ViewStyle,

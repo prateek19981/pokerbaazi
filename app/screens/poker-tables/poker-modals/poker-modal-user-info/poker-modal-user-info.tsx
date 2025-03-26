@@ -1,6 +1,6 @@
 import { CareerStatsInterface, PlayerTrophyListData } from '@baazi-games/js-api-services'
 import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
-import { ModalType, onPressSkillScoreInfo, SwipeModal } from '@components'
+import { CustomView, ModalType, onPressSkillScoreInfo, SwipeModal } from '@components'
 import { GameVariants, TABLE_PLAYER_STATS_TAB_ITEMS } from '@constants'
 import { DefaultCareerData, PokerTableType, useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
@@ -548,8 +548,11 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
         modalStyle={[styles.ModalStyle]}
       >
         <View style={[styles.Container, editMode ? styles.ContainerHidden : {}]}>
-          {UserInfoComponent}
-          {PlayerStatsComponent}
+          <CustomView style={styles.InfoAndStatsWrapper}>
+            {UserInfoComponent}
+            {PlayerStatsComponent}
+          </CustomView>
+
           <View style={styles.SubContainer}>
             {shouldShowPlayerTrophies
               ? (
