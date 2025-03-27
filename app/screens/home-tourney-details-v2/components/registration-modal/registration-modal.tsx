@@ -5,6 +5,7 @@ import {
   IBlindStructureData,
   IDynamicLobbyData,
   ITicketsData,
+  IUserTourneyStatus,
   ITourneyDetails
 } from '@baazi-games/connector-services'
 import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
@@ -76,15 +77,22 @@ const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Elem
     ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
     : DEFAULT_DYNAMIC_DATA
 
+  const userTournamentStatusData: IUserTourneyStatus = tourneyDetails?.userTourneyStatusData
+    ? (tourneyDetails.userTourneyStatusData as IUserTourneyStatus)
+    : ({} as unknown as IUserTourneyStatus)
+
+  const {
+    userTournamentStatus = TOURNEY_DETAILS_STATUS.REGISTER,
+    isUserRegistered = false
+  } = userTournamentStatusData
+
   const { currentBlindLevel = DEFAULT_BLIND_LEVEL } = dynamicLobbyData
 
   const {
     startingStack = 0,
     ticketAvailable = false,
     buyIn = 0,
-    isUserRegistered = false,
-    tickets = [],
-    tourneyStatus = TOURNEY_DETAILS_STATUS.REGISTER
+    tickets = []
   } = tournamentDetails
 
   const stakeDetails: IBlindStructureData[] = useMemo(
@@ -113,14 +121,14 @@ const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Elem
   let canRegisterOrUnregister: boolean
   let canRegister: boolean = false
 
-  if ([TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(tourneyStatus)) {
+  if ([TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(userTournamentStatus)) {
     buttonText = 'Register'
     canRegisterOrUnregister = true
     canRegister = true
-  } else if (tourneyStatus === TOURNEY_DETAILS_STATUS.UNREGISTER) {
+  } else if (userTournamentStatus === TOURNEY_DETAILS_STATUS.UNREGISTER) {
     buttonText = 'Unregister'
     canRegisterOrUnregister = true
-  } else if (tourneyStatus === TOURNEY_DETAILS_STATUS.BUY_CHIPS) {
+  } else if (userTournamentStatus === TOURNEY_DETAILS_STATUS.BUY_CHIPS) {
     buttonText = 'Add Cash'
     canRegisterOrUnregister = false
   } else {
@@ -132,9 +140,9 @@ const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Elem
 
   const register = async (): Promise<void> => {
     let action: REGISTER_ACTION
-    if ([TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(tourneyStatus)) {
+    if ([TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(userTournamentStatus)) {
       action = REGISTER_ACTION.REGISTER
-    } else if (tourneyStatus === TOURNEY_DETAILS_STATUS.UNREGISTER) {
+    } else if (userTournamentStatus === TOURNEY_DETAILS_STATUS.UNREGISTER) {
       action = REGISTER_ACTION.UNREGISTER
     } else {
       // Should never reach here for NGE

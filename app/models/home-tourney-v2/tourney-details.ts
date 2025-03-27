@@ -9,6 +9,7 @@ import {
   ITableListData,
   ITourneyDetails,
   IUserDynamicLobbyData,
+  IUserTourneyStatus,
   IWinnerListData,
   NGE_GENERIC_ERROR_CODES
 } from '@baazi-games/connector-services'
@@ -48,6 +49,7 @@ export enum TOURNEY_REQUESTS {
   TABLES_LIST = 'TABLES_LIST',
   PRIZE_LIST = 'PRIZE_LIST',
   WINNER_LIST = 'WINNER_LIST',
+  USER_TOURNEY_STATUS = 'USER_TOURNEY_STATUS'
 }
 
 type TRequestIdentifier = {
@@ -66,7 +68,8 @@ export const TOURNEY_REQUESTS_CACHE_DURATION: TLastFetchedTimestamps = {
   [TOURNEY_REQUESTS.RANK_LIST]: 10 * 1000,
   [TOURNEY_REQUESTS.TABLES_LIST]: 10 * 1000,
   [TOURNEY_REQUESTS.PRIZE_LIST]: 10 * 1000,
-  [TOURNEY_REQUESTS.WINNER_LIST]: 10 * 1000
+  [TOURNEY_REQUESTS.WINNER_LIST]: 10 * 1000,
+  [TOURNEY_REQUESTS.USER_TOURNEY_STATUS]: 0
 }
 
 const ErrorSnackbarOption: SnackbarOptions = {
@@ -75,13 +78,14 @@ const ErrorSnackbarOption: SnackbarOptions = {
   translate: false
 }
 
-export type TTourneyRequestsReturnType = Promise<void | undefined | ITourneyDetails | IDynamicLobbyData | IRankListData[] | ITableListData[] | ICombinedPrizeListData | IWinnerListData[]>[]
+export type TTourneyRequestsReturnType = Promise<void | undefined | ITourneyDetails | IDynamicLobbyData | IRankListData[] | ITableListData[] | ICombinedPrizeListData | IWinnerListData[] | IUserTourneyStatus>[]
 
 const initialState = {
   tournamentDetails: {},
   dynamicLobbyData: {},
   userDynamicLobbyData: {},
   playerEntriesList: [],
+  userTourneyStatusData: {},
   tableList: [],
   userTableMapping: {},
   prizeList: [],
@@ -347,6 +351,12 @@ const tourneyDetailsActions = (self) => ({
     self.setData({ stakeDetails: data })
   },
 
+  processUserTourneyStatus: (data: IUserTourneyStatus): void => {
+    if (data) {
+      self.setData({ userTourneyStatusData: data })
+    }
+  },
+
   handleLobbyEvent: (_type: string, event: string, params: any): void => {
     Logger.info(`TourneyDetailsV2::handleLobbyEvent - event: ${event}, params: ${JSON.stringify(params)}`)
     try {
@@ -362,6 +372,8 @@ const tourneyDetailsActions = (self) => ({
         self.processWinnerListData(params)
       } else if (event === 'tourney-rank-list-update') {
         self.processRankListData(params)
+      } else if (event === 'user-tourney-status') {
+        self.processUserTourneyStatus(params)
       } else if (event === 'go-to-table') {
         self.processGoToTable(params)
       }
@@ -709,6 +721,23 @@ const tourneyDetailsActions = (self) => ({
     return [] as IWinnerListData[]
   }),
 
+  getUserTourneyStatus: flow(function *() {
+    Logger.info(`TourneyDetailsV2::getUserTourneyStatus - connectorConnected: ${self.connector?.connected}`)
+    try {
+      yield self.joinTourneyLobby({ from: 'getUserTourneyStatus', timestamp: Date.now() })
+      Logger.info(`TourneyDetailsV2::getUserTourneyStatus - getUserTourneyStatus: ${self.room?.getUserTourneyStatus}`)
+      if (self.room?.getUserTourneyStatus) {
+        const result: IUserTourneyStatus = yield self.room.getUserTourneyStatus({ userId: self.rootStore.AuthStore.userId })
+        if (result) {
+          return result
+        }
+      }
+    } catch (error) {
+      Logger.error('TourneyDetailsV2::getUserTourneyStatus - error:', error)
+    }
+    return undefined
+  }),
+
   setTourneyRegistration: flow(function *(action: REGISTER_ACTION, ticketId?: number) {
     Logger.info(`TourneyDetailsV2::setTourneyRegistration - action: ${action}, ticketId: ${ticketId}`)
     try {
@@ -717,18 +746,17 @@ const tourneyDetailsActions = (self) => ({
         method = TOURNEY_REG_TYPE.TICKETS
       }
       yield self.joinTourneyLobby({ from: 'setTourneyRegistration', timestamp: Date.now() })
-      const tourneyStatus: number = self.tournamentDetails?.tourneyStatus || 0
+      const userTournamentStatus: number = self.userTourneyStatusData?.userTournamentStatus || 1
       const toRegister =
-        action === REGISTER_ACTION.REGISTER && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(tourneyStatus)
+        action === REGISTER_ACTION.REGISTER && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(userTournamentStatus)
       const response = yield self.room.registerTourney(
         self.roomName,
         method,
         toRegister,
-        tourneyStatus === TOURNEY_DETAILS_STATUS.LATE_REG,
-        self.tournamentDetails?.userBustOut,
+        userTournamentStatus === TOURNEY_DETAILS_STATUS.LATE_REG,
+        self.userTourneyStatusData?.isUserBurstOut,
         ticketId
       )
-      yield self.getTourneyDetails(true)
       if (response?.success) {
         self.setRegStatus(response?.message || '')
       } else {

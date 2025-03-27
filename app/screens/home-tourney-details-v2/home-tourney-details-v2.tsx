@@ -1,5 +1,5 @@
 import { SVGS } from '@assets'
-import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData, ITourneyDetails } from '@baazi-games/connector-services'
+import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData, ITourneyDetails, IUserTourneyStatus } from '@baazi-games/connector-services'
 import {
   CustomFastText,
   CustomPressable,
@@ -157,16 +157,23 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
     ? (tourneyDetails.tournamentDetails as ITourneyDetails)
     : ({} as unknown as ITourneyDetails)
 
+  const userTournamentStatusData: IUserTourneyStatus = tourneyDetails?.userTourneyStatusData
+    ? (tourneyDetails.userTourneyStatusData as IUserTourneyStatus)
+    : ({} as unknown as IUserTourneyStatus)
+
+  const {
+    userTournamentStatus = -1,
+    isUserRegistered = false,
+    isUserBurstOut = false
+  } = userTournamentStatusData
+
   const {
     ticketAvailable = false,
     parentTourneyDetails = undefined,
     isBonusChipsAllowed = false,
     buyIn = 0,
-    userBustOut = false,
-    isUserRegistered = false,
     description = '',
     isTourneyOnBreak = false,
-    tourneyStatus = -1,
     tourneyCoinType = COIN_TYPE.CASH
   } = tournamentDetails
 
@@ -174,7 +181,7 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
   const [fetching, setFetching] = useState<boolean>(true)
 
   const shouldShowTicketAvailability =
-    ticketAvailable && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(tourneyStatus)
+    ticketAvailable && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(userTournamentStatus)
 
   const { showSatelliteNudge } = store.HomeTourneysDetails
   const showMainSatelliteNudge = !!parentTourneyDetails && showSatelliteNudge
@@ -187,14 +194,14 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
     TOURNEY_DETAILS_STATUS.CANCELLED,
     TOURNEY_DETAILS_STATUS.REGISTERED,
     TOURNEY_DETAILS_STATUS.TICKET_UNAVAILABLE
-  ].includes(tourneyStatus)
+  ].includes(userTournamentStatus)
   const canUserRegister = [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG, TOURNEY_DETAILS_STATUS.BUY_CHIPS].includes(
-    tourneyStatus
+    userTournamentStatus
   )
 
-  const buttonDetails = TourneyDetailsPresets[tourneyStatus]
+  const buttonDetails = TourneyDetailsPresets[userTournamentStatus]
 
-  const getTourneyDetails = useRef(async (requests: TOURNEY_REQUESTS[] = [TOURNEY_REQUESTS.TOURNEY_DETAILS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA], forceFetch: boolean = false) => {
+  const getTourneyDetails = useRef(async (requests: TOURNEY_REQUESTS[] = [TOURNEY_REQUESTS.TOURNEY_DETAILS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA, TOURNEY_REQUESTS.USER_TOURNEY_STATUS], forceFetch: boolean = false) => {
     Logger.info('REQUESTS ====>', { requests })
     if (requests?.length) {
       setRefreshing(true)
@@ -212,6 +219,8 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
           promiseRequests.push(new Promise((resolve) => tourneyDetails?.getPrizeListNew(forceFetch).then(resolve)))
         } else if (request === TOURNEY_REQUESTS.WINNER_LIST) {
           promiseRequests.push(new Promise((resolve) => tourneyDetails?.getWinnerListNew(forceFetch).then(resolve)))
+        } else if (request === TOURNEY_REQUESTS.USER_TOURNEY_STATUS) {
+          promiseRequests.push(new Promise((resolve) => tourneyDetails?.getUserTourneyStatus().then(resolve)))
         }
       })
       await Promise.all(promiseRequests)
@@ -252,7 +261,7 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
       screenName: store.NavigationState.currentRouteName || '',
       gameType: GameVariants[tourney.gameId] || GameVariants[tourney.gameType],
       listType: LOBBY_TYPE[tourney.lobbyId] || tourney?.listType || '',
-      isLateReg: tourneyStatus === TOURNEY_DETAILS_STATUS.LATE_REG
+      isLateReg: userTournamentStatus === TOURNEY_DETAILS_STATUS.LATE_REG
     })
     tourneyDetailsModalRef.current?.show()
   }
@@ -277,10 +286,10 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
   }).current
 
   const onButtonPress = useCallback(() => {
-    if (!tourneyStatus) {
+    if (!userTournamentStatus) {
       return
     }
-    switch (tourneyStatus) {
+    switch (userTournamentStatus) {
       case TOURNEY_DETAILS_STATUS.REGISTER:
       case TOURNEY_DETAILS_STATUS.LATE_REG: {
         sendFirebaseEvent(TRACK_EVENTS.TOUR_REGISTER_CLICK)
@@ -308,7 +317,7 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
         break
       }
     }
-  }, [tourneyStatus])
+  }, [userTournamentStatus])
 
   useEffect(
     () => (): void => {
@@ -350,7 +359,10 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
 
   const onRetryPress = useRef(async () => {
     setFetching(true)
-    await getTourneyDetails([TOURNEY_REQUESTS.TOURNEY_DETAILS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA], true)
+    await getTourneyDetails(
+      [TOURNEY_REQUESTS.TOURNEY_DETAILS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA, TOURNEY_REQUESTS.USER_TOURNEY_STATUS],
+      true
+    )
     setFetching(false)
   }).current
 
@@ -372,7 +384,7 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
         tourneyDetails={tourneyDetails}
         buyIn={buyIn}
         isUserRegistered={isUserRegistered}
-        userBustOut={userBustOut}
+        userBustOut={isUserBurstOut}
         ticketAvailable={ticketAvailable}
         showPromoBalanceText={canUserRegister && !isBonusChipsAllowed}
       />

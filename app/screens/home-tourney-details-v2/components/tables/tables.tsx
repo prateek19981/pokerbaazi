@@ -111,7 +111,7 @@ export const Tables: FC<TabScreenProps> = observer((props) => {
 
   const renderItem = useCallback(({ item }: { item: ITableListData }) => {
     const openTablesRoomIds = store.PokerTables.openTablesRoomIds
-    const isOpenTable = openTablesRoomIds.includes(item.tableId)
+    const isOpenTable = openTablesRoomIds.includes(item.roomId)
 
     return (
       <CustomTouchableOpacity style={styles.ItemContainer} onPress={() => openTableWithRoomId(item.roomId)}>
