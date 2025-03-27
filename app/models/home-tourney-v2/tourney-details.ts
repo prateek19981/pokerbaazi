@@ -764,14 +764,15 @@ const tourneyDetailsActions = (self) => ({
         self.showSnackbarError('Unable to locate user')
         return
       }
-      if (!self.rootStore?.PokerTables?.canJoinTables) {
-        return GameLobbyUtils.showAlert()
-      }
       self.rootStore?.setIsTableOpening(true)
       yield self.joinTourneyLobby({ from: 'openTableWithUserId', timestamp: Date.now() })
       if (self.room?.observeTableRequest && userId) {
         const result: IObserveTable = yield self.room.observeTableRequest({ userId })
         if (result?.isSuccess && result?.tableId && result?.serverAddress && result?.roomName) {
+          const isOpenTable = self.rootStore.PokerTables.openTablesRoomIds.includes(result.roomName)
+          if (!self.rootStore?.PokerTables?.canJoinTables && !isOpenTable) {
+            return GameLobbyUtils.showAlert()
+          }
           const openTable: OpenTableType = {
             tableId: result.tableId,
             serverAddress: result.serverAddress,
@@ -802,15 +803,21 @@ const tourneyDetailsActions = (self) => ({
     self.rootStore?.setIsTableOpening(false)
   }),
 
-  openTableWithRoomId: (roomId?: string): void => {
+  openTableWithRoomId: flow(function *(roomId?: string) {
     Logger.info(`TourneyDetailsV2::openTableWithRoomId - roomId: ${roomId}`)
     try {
-      if (!self.rootStore?.PokerTables?.canJoinTables) {
+      const isOpenTable = self.rootStore.PokerTables.openTablesRoomIds.includes(roomId)
+      if (!self.rootStore?.PokerTables?.canJoinTables && !isOpenTable) {
         return GameLobbyUtils.showAlert()
       }
 
-      const tables: ITableListData[] = (self.tableList as ITableListData[])
-        .filter((table) => (roomId ? table.roomId === roomId : table.playerCount > 0))
+      let tables: ITableListData[]
+      if (self.tableList?.length) {
+        tables = (self.tableList as ITableListData[])
+      } else {
+        tables = yield self.getTableListNew()
+      }
+      tables = tables.filter((table) => (roomId ? table.roomId === roomId : table.playerCount > 0))
         .filter((table) => table !== null)
 
       if (tables?.length) {
@@ -838,7 +845,7 @@ const tourneyDetailsActions = (self) => ({
       Logger.error('TourneyDetailsV2::openTableWithRoomId - error:', error)
     }
     self.showSnackbarError('Something went wrong while fetching user table. Please try again')
-  }
+  })
 })
 
 export const TourneyDetailsV2Model = types
