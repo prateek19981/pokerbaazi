@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">RNBare</string>
+  <string name="app_name">Pokerbaazi</string>
+  <string name="expo_runtime_version">1.0.0</string>
 </resources>

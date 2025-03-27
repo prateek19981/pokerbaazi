@@ -4,7 +4,6 @@ apply plugin: 'com.facebook.react'
 apply plugin: 'com.google.firebase.firebase-perf'
 apply plugin: 'com.google.firebase.crashlytics'
 
-apply from: "../../node_modules/react-native-code-push/android/codepush.gradle"
 
 /**
  * This is the configuration block to customize your React Native Android app.
@@ -41,7 +40,7 @@ react {
   // bundleAssetName = "MyApplication.android.bundle"
   //
   //   The entry file for bundle generation. Default is 'index.android.js' or 'index.js'
-  // entryFile = file("../js/MyApplication.android.js")
+  // entryFile = file("../../index.js")
   //
   //   A list of extra flags to pass to the 'bundle' commands.
   //   See https://github.com/react-native-community/cli/blob/main/docs/commands.md#bundle
@@ -55,9 +54,10 @@ react {
   hermesFlags = ["-O", "-output-source-map"]
   //
   // Added by install-expo-modules - Commented because of the crash on app launch in release builds
-  //  entryFile = file(["node", "-e", "require('expo/scripts/resolveAppEntry')", rootDir.getAbsoluteFile().getParentFile().getAbsolutePath(), "android", "absolute"].execute(null, rootDir).text.trim())
-  //  cliFile = new File(["node", "--print", "require.resolve('@expo/cli')"].execute(null, rootDir).text.trim())
-  //  bundleCommand = "export:embed"
+   entryFile = file(["node", "-e", "require('expo/scripts/resolveAppEntry')", rootDir.getAbsoluteFile().getParentFile().getAbsolutePath(), "android", "absolute"].execute(null, rootDir).text.trim())
+   cliFile = new File(["node", "--print", "require.resolve('@expo/cli')"].execute(null, rootDir).text.trim())
+   bundleCommand = "export:embed"
+
 }
 
 /**
@@ -136,7 +136,6 @@ android {
       buildConfigField 'String', "RAZORPAY_KEY", '"rzp_live_F7ZGCHq6DOWMsO"'
       buildConfigField "String", "PLOTLINE_API_KEY", '"MDJjMDUzZGMtNTc0Yi00YzRiLTlmZmYtMDc5ZWFkMjMzNGZl"'
       resValue "string", "app_name", "PokerBaazi"
-      resValue "string", "CodePushDeploymentKey", '"vZdOwgyixmosKfPihEDk1RASfv-G9fOIDZCYa"'
       resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
       resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
       resValue "string", "UriScheme", '"pokerbaazi"'
@@ -149,6 +148,8 @@ android {
       resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
       resValue "string", "haptik_client_id", '"46150ed2100470ab56d1765141245db2f2da5874"'
       resValue "string", "haptik_business_id", '"5443"'
+      resValue "string", "expo_update_url", '"https://u.expo.dev/bbf9486b-9e2c-400b-860b-624f496de0b3"'
+      resValue "string", "expo_channel_name", '"{expo-channel-name:debugprod}"'
     }
 
     debugTest {
@@ -163,7 +164,6 @@ android {
       buildConfigField 'String', "RAZORPAY_KEY", '"rzp_test_4ggWwEACv8O2u2"'
       buildConfigField "String", "PLOTLINE_API_KEY", '"OTM2ZGRkMDYtNzFiYS00OTlkLTgyN2QtZDYwZjA1YjVkOGZl"'
       resValue "string", "app_name", "PokerBaazi"
-      resValue "string", "CodePushDeploymentKey", '"AF3uTc0wbWyr634ihBDdz22PvrkU-CNNre_V1"'
       resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
       resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
       resValue "string", "UriScheme", '"pokerbaazitest"'
@@ -176,6 +176,8 @@ android {
       resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
       resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
       resValue "string", "haptik_business_id", '"5443"'
+      resValue "string", "expo_update_url", '"https://u.expo.dev/bbf9486b-9e2c-400b-860b-624f496de0b3"'
+      resValue "string", "expo_channel_name", '"{expo-channel-name:debugtest}"'
     }
 
     stagingProd {
@@ -197,7 +199,6 @@ android {
       buildConfigField 'String', "RAZORPAY_KEY", '"rzp_live_F7ZGCHq6DOWMsO"'
       buildConfigField "String", "PLOTLINE_API_KEY", '"MDJjMDUzZGMtNTc0Yi00YzRiLTlmZmYtMDc5ZWFkMjMzNGZl"'
       resValue "string", "app_name", "PokerBaazi"
-      resValue "string", "CodePushDeploymentKey", '"vZdOwgyixmosKfPihEDk1RASfv-G9fOIDZCYa"'
       resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
       resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
       resValue "string", "UriScheme", '"pokerbaazi"'
@@ -211,6 +212,8 @@ android {
       resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
       resValue "string", "haptik_client_id", '"46150ed2100470ab56d1765141245db2f2da5874"'
       resValue "string", "haptik_business_id", '"5443"'
+      resValue "string", "expo_update_url", '"https://u.expo.dev/bbf9486b-9e2c-400b-860b-624f496de0b3"'
+      resValue "string", "expo_channel_name", '"{expo-channel-name:stagingprod}"'
     }
 
     stagingTest {
@@ -232,7 +235,6 @@ android {
       buildConfigField 'String', "RAZORPAY_KEY", '"rzp_test_4ggWwEACv8O2u2"'
       buildConfigField "String", "PLOTLINE_API_KEY", '"OTM2ZGRkMDYtNzFiYS00OTlkLTgyN2QtZDYwZjA1YjVkOGZl"'
       resValue "string", "app_name", "PokerBaazi"
-      resValue "string", "CodePushDeploymentKey", '"AF3uTc0wbWyr634ihBDdz22PvrkU-CNNre_V1"'
       resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
       resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
       resValue "string", "UriScheme", '"pokerbaazitest"'
@@ -246,6 +248,8 @@ android {
       resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
       resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
       resValue "string", "haptik_business_id", '"5443"'
+      resValue "string", "expo_update_url", '"https://u.expo.dev/bbf9486b-9e2c-400b-860b-624f496de0b3"'
+      resValue "string", "expo_channel_name", '"{expo-channel-name:stagingtest}"'
     }
 
     release {
@@ -268,7 +272,6 @@ android {
       buildConfigField 'String', "RAZORPAY_KEY", '"rzp_live_F7ZGCHq6DOWMsO"'
       buildConfigField "String", "PLOTLINE_API_KEY", '"MDJjMDUzZGMtNTc0Yi00YzRiLTlmZmYtMDc5ZWFkMjMzNGZl"'
       resValue "string", "app_name", "PokerBaazi"
-      resValue "string", "CodePushDeploymentKey", '"sqiCqIqiGyc2dFg2nh-wNQzRAApYXLQIPucrm"'
       resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
       resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
       resValue "string", "UriScheme", '"pokerbaazi"'
@@ -282,6 +285,8 @@ android {
       resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
       resValue "string", "haptik_client_id", '"46150ed2100470ab56d1765141245db2f2da5874"'
       resValue "string", "haptik_business_id", '"5443"'
+      resValue "string", "expo_update_url", '"https://u.expo.dev/bbf9486b-9e2c-400b-860b-624f496de0b3"'
+      resValue "string", "expo_channel_name", '"{expo-channel-name:release}"'
     }
 
     debugProdFree {
@@ -299,6 +304,8 @@ android {
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
       resValue "string", "clevertap_token", '"015-16b"'
       resValue "string", "truecaller_client_id", '"p6igirbcsfyjlxmnh7mie9hi-nl1ky_uvw6xvvearqy"'
+      resValue "string", "expo_update_url", '"https://u.expo.dev/bbf9486b-9e2c-400b-860b-624f496de0b3"'
+      resValue "string", "expo_channel_name", '"{expo-channel-name:debugprodfree}"'
     }
 
     debugTestFree {
@@ -316,6 +323,8 @@ android {
       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
       resValue "string", "clevertap_token", '"TEST-021-6c6"'
       resValue "string", "truecaller_client_id", '"ytpbps9k4a_tlz-wcnc8lywtur1ekaz8aladaardle4"'
+      resValue "string", "expo_update_url", '"https://u.expo.dev/bbf9486b-9e2c-400b-860b-624f496de0b3"'
+      resValue "string", "expo_channel_name", '"{expo-channel-name:debugtestfree}"'
     }
 
     stagingProdFree {
@@ -327,13 +336,14 @@ android {
       resValue "string", "BranchKey", '"key_live_gc93jFWyvfYM0fqbH1jzgcefttdXkCD4"'
       resValue "string", "BranchDomain", '"pbf2p.app.link"'
       resValue "string", "UriScheme", '"pokerbaazif2p"'
-      resValue "string", "CodePushDeploymentKey", '"QH-HNcdE28UWaEUq8vFRUjQAVYdkKK5DssawW"'
       resValue "string", "facebook_app_id", '"563504021450944"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
       resValue "string", "facebook_client_token", '"614e67f2d3289e5e62a5044d9ccaad6a"'
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
       resValue "string", "clevertap_token", '"015-16b"'
       resValue "string", "truecaller_client_id", '"p6igirbcsfyjlxmnh7mie9hi-nl1ky_uvw6xvvearqy"'
+      resValue "string", "expo_update_url", '"https://u.expo.dev/bbf9486b-9e2c-400b-860b-624f496de0b3"'
+      resValue "string", "expo_channel_name", '"{expo-channel-name:stagingprodfree}"'
     }
 
     stagingTestFree {
@@ -345,13 +355,14 @@ android {
       resValue "string", "BranchKey", '"key_test_ei79js6wBp0Q9hugO8gylaioErm7gCTp"'
       resValue "string", "BranchDomain", '"pbf2p.test-app.link"'
       resValue "string", "UriScheme", '"pokerbaazif2ptest"'
-      resValue "string", "CodePushDeploymentKey", '"HaiiF92gp-irz9JysGOZCdLl1uEjyfyRdeUJl"'
       resValue "string", "facebook_app_id", '"184157950400377"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
       resValue "string", "facebook_client_token", '"6876c58de1df97f168b72f46580c1b63"'
       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
       resValue "string", "clevertap_token", '"TEST-021-6c6"'
       resValue "string", "truecaller_client_id", '"ytpbps9k4a_tlz-wcnc8lywtur1ekaz8aladaardle4"'
+      resValue "string", "expo_update_url", '"https://u.expo.dev/bbf9486b-9e2c-400b-860b-624f496de0b3"'
+      resValue "string", "expo_channel_name", '"{expo-channel-name:stagingtestfree}"'
     }
 
     releaseFree {
@@ -363,13 +374,14 @@ android {
       resValue "string", "BranchKey", '"key_live_gc93jFWyvfYM0fqbH1jzgcefttdXkCD4"'
       resValue "string", "BranchDomain", '"pbf2p.app.link"'
       resValue "string", "UriScheme", '"pokerbaazif2p"'
-      resValue "string", "CodePushDeploymentKey", '"cXMdYGQ6tPN0OLszy_jzikWM7MiGihgbIodV5"'
       resValue "string", "facebook_app_id", '"563504021450944"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
       resValue "string", "facebook_client_token", '"614e67f2d3289e5e62a5044d9ccaad6a"'
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
       resValue "string", "clevertap_token", '"015-16b"'
       resValue "string", "truecaller_client_id", '"p6igirbcsfyjlxmnh7mie9hi-nl1ky_uvw6xvvearqy"'
+      resValue "string", "expo_update_url", '"https://u.expo.dev/bbf9486b-9e2c-400b-860b-624f496de0b3"'
+      resValue "string", "expo_channel_name", '"{expo-channel-name:releasefree}"'
     }
 }
 }
@@ -382,7 +394,6 @@ dependencies {
 
   implementation project(':lottie-react-native')
   implementation project(':react-native-branch')
-  implementation project(':react-native-fs')
   implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
   implementation 'androidx.multidex:multidex:2.0.1'
   implementation 'io.branch.sdk.android:library:5.11.0'

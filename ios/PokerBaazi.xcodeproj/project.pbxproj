@@ -44,7 +44,7 @@
 		2459E9BD29A24F81009CFC5E /* player_action_zoom_fast_fold.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2459E95F29A24F80009CFC5E /* player_action_zoom_fast_fold.mp3 */; };
 		2459E9C029A24F81009CFC5E /* card_deal_community.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2459E96229A24F80009CFC5E /* card_deal_community.mp3 */; };
 		2459E9C729A24F81009CFC5E /* player_action_fold_voice.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2459E96929A24F80009CFC5E /* player_action_fold_voice.mp3 */; };
-		246B16002BDB622900B6A9FA /* (null) in Resources */ = {isa = PBXBuildFile; };
+		246B16002BDB622900B6A9FA /* BuildFile in Resources */ = {isa = PBXBuildFile; };
 		2470DBE62B10F36800DB17BF /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2470DBE32B10F36800DB17BF /* AppDelegate.mm */; };
 		2470DBE72B10F36800DB17BF /* AppCenter-Config.plist in Resources */ = {isa = PBXBuildFile; fileRef = 2470DBE42B10F36800DB17BF /* AppCenter-Config.plist */; };
 		2480DCD02BA02C6C00E4E1EE /* bbc_unlock.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 2480DC672BA02C6C00E4E1EE /* bbc_unlock.lottie */; };
@@ -177,7 +177,6 @@
 		6E145775F91BB23AA243CC26 /* libPods-PokerBaazi-CleverTapNotification.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F3AFD1969BA38D4480C31A48 /* libPods-PokerBaazi-CleverTapNotification.a */; };
 		7903D9062C7C81F700BF5001 /* splash_pb_10th_anniversary.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 7903D9052C7C81F600BF5001 /* splash_pb_10th_anniversary.lottie */; };
 		792934EB2C9829EE000FB899 /* bomb_pot.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 792934EA2C9829EE000FB899 /* bomb_pot.mp3 */; };
-		7939C6C42CC9D86600F520E0 /* chips_offload.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 7939C6C32CC9D86600F520E0 /* chips_offload.lottie */; };
 		79B4978A2C46966600DDEEB1 /* splash_sound_mega_winner.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 79B497882C46966500DDEEB1 /* splash_sound_mega_winner.mp3 */; };
 		79B4978B2C46966600DDEEB1 /* splash_sound_normal_winner.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 79B497892C46966600DDEEB1 /* splash_sound_normal_winner.mp3 */; };
 		79DFA2FA2CC7D5E20021DFC7 /* bomb_pot_smoke.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 79DFA2F82CC7D5E20021DFC7 /* bomb_pot_smoke.lottie */; };
@@ -314,6 +313,7 @@
 		BC247ABC2C3D4F4E007BF487 /* uploading.lottie in Resources */ = {isa = PBXBuildFile; fileRef = BC247ABB2C3D4F4E007BF487 /* uploading.lottie */; };
 		BC3CC8132CEB5B0500DAE7E8 /* splash_shuffle.lottie in Resources */ = {isa = PBXBuildFile; fileRef = BC3CC8122CEB5B0500DAE7E8 /* splash_shuffle.lottie */; };
 		BC3CC8142CEB5B0500DAE7E8 /* mega_splash_shuffle.lottie in Resources */ = {isa = PBXBuildFile; fileRef = BC3CC8112CEB5B0500DAE7E8 /* mega_splash_shuffle.lottie */; };
+		D93799DF2D6473F800B906F4 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = D93799DD2D6473F800B906F4 /* Expo.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -677,6 +677,7 @@
 		BC3CC8122CEB5B0500DAE7E8 /* splash_shuffle.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = splash_shuffle.lottie; sourceTree = "<group>"; };
 		C3DD04CF16C4572A8D6CBA01 /* Pods-PokerBaazi-CleverTapNotification.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.release.xcconfig"; path = "Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.release.xcconfig"; sourceTree = "<group>"; };
 		CD24C39333EC0BE0275A2B7C /* Pods-PokerBaazi.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.release.xcconfig"; path = "Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.release.xcconfig"; sourceTree = "<group>"; };
+		D93799DD2D6473F800B906F4 /* Expo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
 		E6239CEE179866307037140E /* Pods-PokerBaazi.debugprod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.debugprod.xcconfig"; path = "Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.debugprod.xcconfig"; sourceTree = "<group>"; };
 		EA2B70C07616113654C51584 /* Pods-PokerBaazi.stagingtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.stagingtest.xcconfig"; path = "Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.stagingtest.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
@@ -1081,6 +1082,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				D93799DE2D6473F800B906F4 /* Supporting */,
 				2480DCCF2BA02C6C00E4E1EE /* Lotties */,
 				2459E90D29A24F80009CFC5E /* Sounds */,
 				5426A19E285B856600645145 /* NativeModules */,
@@ -1105,6 +1107,14 @@
 				5494BAEC26B198ED00A262D5 /* CleverTapNotification.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		D93799DE2D6473F800B906F4 /* Supporting */ = {
+			isa = PBXGroup;
+			children = (
+				D93799DD2D6473F800B906F4 /* Expo.plist */,
+			);
+			path = Supporting;
 			sourceTree = "<group>";
 		};
 		DC096DF0838F43A2B640DE06 /* Resources */ = {
@@ -1160,6 +1170,7 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "PokerBaazi" */;
 			buildPhases = (
 				17EEB56632F2F88A1CE51B19 /* [CP] Check Pods Manifest.lock */,
+				D91F55CF2D648FC0006DDD02 /* Run Script */,
 				FD10A7F022414F080027D42C /* Start Packager */,
 				10CA04F0BACA3E624C490982 /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
@@ -1480,8 +1491,7 @@
 				2480DD2D2BA02C6C00E4E1EE /* update.lottie in Resources */,
 				B75093CB2A3247BE0020800E /* h2d9_en.mp3 in Resources */,
 				248AF9B02C0D6525006710FC /* emoji_lottie_40.lottie in Resources */,
-				246B16002BDB622900B6A9FA /* (null) in Resources */,
-				7939C6C42CC9D86600F520E0 /* chips_offload.lottie in Resources */,
+				246B16002BDB622900B6A9FA /* BuildFile in Resources */,
 				B75093DC2A3247BE0020800E /* h1d20_en.mp3 in Resources */,
 				2480DCDD2BA02C6C00E4E1EE /* emoji_lottie_1.lottie in Resources */,
 				B75093F42A3247BE0020800E /* h2d8_en.mp3 in Resources */,
@@ -1497,6 +1507,7 @@
 				2480DD012BA02C6C00E4E1EE /* emoji_lottie_38.lottie in Resources */,
 				2480DD292BA02C6C00E4E1EE /* tutorial_cards_preview.lottie in Resources */,
 				2480DCEB2BA02C6C00E4E1EE /* emoji_lottie_16.lottie in Resources */,
+				D93799DF2D6473F800B906F4 /* Expo.plist in Resources */,
 				BB7C26BF2B176FC0003FD89B /* big_winner.mp3 in Resources */,
 				B75093E12A3247BE0020800E /* h1d27_en.mp3 in Resources */,
 				9A9CD47C2D7B118000F96D98 /* shuffled_up_deal.lottie in Resources */,
@@ -1617,6 +1628,7 @@
 				"${PODS_CONFIGURATION_BUILD_DIR}/CocoaLumberjack/CocoaLumberjackPrivacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/EXConstants/EXConstants.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/EXConstants/ExpoConstants_privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/EXUpdates/EXUpdates.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/ExpoFileSystem/ExpoFileSystem_privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseABTesting/FirebaseABTesting_Privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseCoreInternal/FirebaseCoreInternal_Privacy.bundle",
@@ -1635,9 +1647,11 @@
 				"${PODS_CONFIGURATION_BUILD_DIR}/PromisesSwift/Promises_Privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/RNCAsyncStorage/RNCAsyncStorage_resources.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/RNDeviceInfo/RNDeviceInfoPrivacyInfo.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/RNPermissions/RNPermissionsPrivacyInfo.bundle",
 				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/FontAwesome6_Brands.ttf",
 				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/FontAwesome6_Regular.ttf",
 				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/FontAwesome6_Solid.ttf",
+				"${PODS_CONFIGURATION_BUILD_DIR}/ReachabilitySwift/ReachabilitySwift.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/React-Core/RCTI18nStrings.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/gRPC-C++/gRPCCertificates-Cpp.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/leveldb-library/leveldb_Privacy.bundle",
@@ -1654,6 +1668,7 @@
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/CocoaLumberjackPrivacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EXConstants.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ExpoConstants_privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EXUpdates.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ExpoFileSystem_privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FirebaseABTesting_Privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FirebaseCoreInternal_Privacy.bundle",
@@ -1672,9 +1687,11 @@
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Promises_Privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RNCAsyncStorage_resources.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RNDeviceInfoPrivacyInfo.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RNPermissionsPrivacyInfo.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FontAwesome6_Brands.ttf",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FontAwesome6_Regular.ttf",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FontAwesome6_Solid.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ReachabilitySwift.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RCTI18nStrings.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/gRPCCertificates-Cpp.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/leveldb_Privacy.bundle",
@@ -1719,6 +1736,7 @@
 				"${PODS_CONFIGURATION_BUILD_DIR}/CocoaLumberjack/CocoaLumberjackPrivacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/EXConstants/EXConstants.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/EXConstants/ExpoConstants_privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/EXUpdates/EXUpdates.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/ExpoFileSystem/ExpoFileSystem_privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseABTesting/FirebaseABTesting_Privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseCoreInternal/FirebaseCoreInternal_Privacy.bundle",
@@ -1737,9 +1755,11 @@
 				"${PODS_CONFIGURATION_BUILD_DIR}/PromisesSwift/Promises_Privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/RNCAsyncStorage/RNCAsyncStorage_resources.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/RNDeviceInfo/RNDeviceInfoPrivacyInfo.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/RNPermissions/RNPermissionsPrivacyInfo.bundle",
 				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/FontAwesome6_Brands.ttf",
 				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/FontAwesome6_Regular.ttf",
 				"${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/FontAwesome6_Solid.ttf",
+				"${PODS_CONFIGURATION_BUILD_DIR}/ReachabilitySwift/ReachabilitySwift.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/React-Core/RCTI18nStrings.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/gRPC-C++/gRPCCertificates-Cpp.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/leveldb-library/leveldb_Privacy.bundle",
@@ -1757,6 +1777,7 @@
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/CocoaLumberjackPrivacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EXConstants.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ExpoConstants_privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EXUpdates.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ExpoFileSystem_privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FirebaseABTesting_Privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FirebaseCoreInternal_Privacy.bundle",
@@ -1775,9 +1796,11 @@
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Promises_Privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RNCAsyncStorage_resources.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RNDeviceInfoPrivacyInfo.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RNPermissionsPrivacyInfo.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FontAwesome6_Brands.ttf",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FontAwesome6_Regular.ttf",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FontAwesome6_Solid.ttf",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ReachabilitySwift.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RCTI18nStrings.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/gRPCCertificates-Cpp.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/leveldb_Privacy.bundle",
@@ -1845,6 +1868,24 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-PokerBaazi-CleverTapNotification/expo-configure-project.sh\"\n";
+		};
+		D91F55CF2D648FC0006DDD02 /* Run Script */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Run Script";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\nif [ \"$EXPO_CHANNEL_NAME\" ]; then\n  CHANNEL_NAME=\"$EXPO_CHANNEL_NAME\"\nelse\n  # Hardcoded fallback value\n  CHANNEL_NAME=\"release\"\n  echo \"EXPO_CHANNEL_NAME is not set, using default: $CHANNEL_NAME\"\nfi\n\n/usr/libexec/PlistBuddy -c \"Set :EXUpdatesRequestHeaders:expo-channel-name $CHANNEL_NAME\" \"${PROJECT_DIR}/Supporting/Expo.plist\"\n";
 		};
 		E54D9AACC39970465DC847A0 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -1985,11 +2026,12 @@
 				CODE_SIGN_ENTITLEMENTS = PokerBaazi/PokerBaaziDebugProd.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				ENABLE_BITCODE = NO;
 				EXCLUDED_ARCHS = "$(inherited)";
+				EXPO_CHANNEL_NAME = debugprod;
 				FACEBOOK_APP_ID = 500668337563975;
 				FACEBOOK_CLIENT_TOKEN = f07e7253eb073e3bc0f1de572305f777;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -2056,10 +2098,11 @@
 				CODE_SIGN_ENTITLEMENTS = PokerBaazi/PokerBaaziRelease.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "$(inherited)";
+				EXPO_CHANNEL_NAME = release;
 				FACEBOOK_APP_ID = 500668337563975;
 				FACEBOOK_CLIENT_TOKEN = f07e7253eb073e3bc0f1de572305f777;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
@@ -2211,10 +2254,13 @@
 				CLEVERTAP_TOKEN = "TEST-632-bca";
 				CODE_PUSH_DEPLOYMENT_KEY = "V-C2D1Ysx6wsxm1s9QgX_fqjR8SuKDuFUJjv1";
 				CODE_SIGN_ENTITLEMENTS = PokerBaazi/PokerBaazi.entitlements;
-				CURRENT_PROJECT_VERSION = 1;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "$(inherited)";
+				EXPO_CHANNEL_NAME = stagingtest;
 				FACEBOOK_APP_ID = 578496056538134;
 				FACEBOOK_CLIENT_TOKEN = bc54e107cd20cd40ae838477da53115d;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
@@ -2877,11 +2923,12 @@
 				CODE_SIGN_ENTITLEMENTS = PokerBaazi/PokerBaaziDebugTest.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				ENABLE_BITCODE = NO;
 				EXCLUDED_ARCHS = "$(inherited)";
+				EXPO_CHANNEL_NAME = debugtest;
 				FACEBOOK_APP_ID = 378086333414385;
 				FACEBOOK_CLIENT_TOKEN = bc54e107cd20cd40ae838477da53115d;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -3039,10 +3086,11 @@
 				CODE_SIGN_ENTITLEMENTS = PokerBaazi/PokerBaaziStagingProd.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "$(inherited)";
+				EXPO_CHANNEL_NAME = stagingprod;
 				FACEBOOK_APP_ID = 500668337563975;
 				FACEBOOK_CLIENT_TOKEN = f07e7253eb073e3bc0f1de572305f777;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";

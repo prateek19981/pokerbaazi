@@ -6,6 +6,7 @@
   <uses-permission android:name="android.permission.INTERNET" />
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
   <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+  <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
   
   <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
@@ -41,128 +42,77 @@
     tools:replace="android:supportsRtl,android:allowBackup,android:usesCleartextTraffic,android:theme"
     tools:targetApi="r"
   >
-
     <meta-data android:name="com.truecaller.android.sdk.ClientId" android:value="@string/truecaller_client_id"/>
-    <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@string/facebook_app_id" />
+    <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@string/facebook_app_id"/>
     <meta-data android:name="com.facebook.sdk.ClientToken" android:value="@string/facebook_client_token"/>
-
-    <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@mipmap/ic_stat_notification_icon" />
-    <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/colorPrimary" tools:replace="android:resource" />
-    <meta-data android:name="google_analytics_automatic_screen_reporting_enabled" android:value="false" tools:replace="android:value" />
-    <meta-data android:name="CLEVERTAP_INAPP_EXCLUDE" android:value="RNBootSplashActivity" />
+    <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@mipmap/ic_stat_notification_icon"/>
+    <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/colorPrimary" tools:replace="android:resource"/>
+    <meta-data android:name="google_analytics_automatic_screen_reporting_enabled" android:value="false" tools:replace="android:value"/>
+    <meta-data android:name="CLEVERTAP_INAPP_EXCLUDE" android:value="RNBootSplashActivity"/>
     <meta-data android:name="CLEVERTAP_ACCOUNT_ID" android:value="@string/clevertap_account_id"/>
     <meta-data android:name="CLEVERTAP_TOKEN" android:value="@string/clevertap_token"/>
-    <!-- IMPORTANT: To force use Google AD ID to uniquely identify  users, use the following meta tag. GDPR mandates that if you are using this tag, there is prominent disclosure to your end customer in their application. Read more about GDPR here - https://clevertap.com/blog/in-preparation-of-gdpr-compliance/ -->
     <meta-data android:name="com.google.android.gms.ads.AD_MANAGER_APP" android:value="true"/>
-
-    <!-- Branch init -->
-    <meta-data android:name="io.branch.sdk.BranchKey" android:value="@string/BranchKey" />
-    <!-- Branch testing (TestMode "true" to simulate fresh installs on dev environment) -->
-    <meta-data android:name="io.branch.sdk.TestMode" android:value="false" />
-    <!-- Branch install referrer tracking (optional) -->
-
-    <activity
-      android:name="com.baazigames.pokerbaazi.MainActivity"
-      android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|uiMode"
-      android:exported="true"
-      android:launchMode="singleTask"
-      android:screenOrientation="portrait"
-      android:windowSoftInputMode="adjustResize"
-      tools:ignore="LockedOrientationActivity">
-      <!-- Branch URI Scheme -->
+    <meta-data android:name="io.branch.sdk.BranchKey" android:value="@string/BranchKey"/>
+    <meta-data android:name="io.branch.sdk.TestMode" android:value="false"/>
+    <meta-data android:name="firebase_performance_logcat_enabled" android:value="false"/>
+    <meta-data android:name="expo.modules.updates.ENABLED" android:value="true"/>
+    <meta-data android:name="expo.modules.updates.EXPO_UPDATES_CHECK_ON_LAUNCH" android:value="NEVER"/>
+    <meta-data android:name="expo.modules.updates.EXPO_UPDATE_URL" android:value="@string/expo_update_url"/>
+    <meta-data android:name="expo.modules.updates.UPDATES_CONFIGURATION_REQUEST_HEADERS_KEY" android:value="@string/expo_channel_name"/>
+    <meta-data android:name="expo.modules.updates.EXPO_RUNTIME_VERSION" android:value="@string/expo_runtime_version"/>
+    <activity android:name="com.baazigames.pokerbaazi.MainActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|uiMode" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" tools:ignore="LockedOrientationActivity">
       <intent-filter>
-        <data android:scheme="@string/UriScheme" />
-        <action android:name="android.intent.action.VIEW" />
-
-        <category android:name="android.intent.category.DEFAULT" />
-        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="@string/UriScheme"/>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
       </intent-filter>
-      <!-- Branch App Links (optional) -->
       <intent-filter android:autoVerify="true">
-        <action android:name="android.intent.action.VIEW" />
-
-        <category android:name="android.intent.category.DEFAULT" />
-        <category android:name="android.intent.category.BROWSABLE" />
-
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
         <data android:scheme="https"/>
         <data android:host="@string/BranchDomain"/>
         <data android:host="pokerbaazi.com"/>
         <data android:host="www.pokerbaazi.com"/>
         <data android:host="mobile.alphabetabox.com"/>
       </intent-filter>
-
     </activity>
-
-    <activity
-      android:name="in.juspay.hypersdk.core.CustomtabResult"
-      android:exported="true"
-      tools:node="merge"
-    />
-
-    <activity
-      android:name="com.zoontek.rnbootsplash.RNBootSplashActivity"
-      android:exported="true"
-      android:launchMode="singleTask"
-      android:screenOrientation="portrait"
-      android:theme="@style/BootTheme"
-      android:windowSoftInputMode="adjustResize"
-      tools:ignore="LockedOrientationActivity">
+    <activity android:name="in.juspay.hypersdk.core.CustomtabResult" android:exported="true" tools:node="merge"/>
+    <activity android:name="com.zoontek.rnbootsplash.RNBootSplashActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait" android:theme="@style/BootTheme" android:windowSoftInputMode="adjustResize" tools:ignore="LockedOrientationActivity">
       <intent-filter>
-        <action android:name="android.intent.action.MAIN" />
-        <category android:name="android.intent.category.LAUNCHER" />
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
       </intent-filter>
     </activity>
-
-    <meta-data
-      android:name="firebase_performance_logcat_enabled"
-      android:value="false" />
-
-    <!-- Define a FileProvider for API24+ -->
-    <provider
-      android:name="androidx.core.content.FileProvider"
-      android:authorities="${applicationId}.provider"
-      android:exported="false"
-      android:grantUriPermissions="true">
+    <activity android:name="so.plotline.insights.Activities.PlotlineActivity" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:host="connect" android:scheme="plotline-a1048"/>
+      </intent-filter>
+    </activity>
+    <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.provider" android:exported="false" android:grantUriPermissions="true">
       <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/filepaths" tools:replace="android:resource"/>
     </provider>
-
-    <!-- Define a FacebookContentProvider for sharing content over facebook app -->
-    <provider
-      android:name="com.facebook.FacebookContentProvider"
-      android:authorities="@string/facebook_content_provider"
-      android:exported="true"
-      />
-
+    <provider android:name="com.facebook.FacebookContentProvider" android:authorities="@string/facebook_content_provider" android:exported="true"/>
     <receiver android:name="com.baazigames.pokerbaazi.UpdateReceiver" android:exported="true">
       <intent-filter>
-        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
       </intent-filter>
     </receiver>
-
     <service android:name="com.clevertap.android.sdk.pushnotification.fcm.FcmMessageListenerService" android:exported="true">
       <intent-filter>
         <action android:name="com.google.firebase.MESSAGING_EVENT"/>
       </intent-filter>
     </service>
-    <profileable android:shell="true" />
-
-    <!-- Plotline activity for capture screen-->
-    <activity android:name="so.plotline.insights.Activities.PlotlineActivity" android:exported="true">
-      <intent-filter>
-        <action android:name="android.intent.action.VIEW" />
-        <category android:name="android.intent.category.DEFAULT" />
-        <category android:name="android.intent.category.BROWSABLE" />
-        <data
-          android:host="connect"
-          android:scheme="plotline-a1048" />
-      </intent-filter>
-    </activity>
+    <profileable android:shell="true"/>
   </application>
-
   <queries>
     <intent>
-      <action android:name="android.intent.action.PICK" />
-      <data android:mimeType="*/*" />
+      <action android:name="android.intent.action.PICK"/>
+      <data android:mimeType="*/*"/>
     </intent>
   </queries>
 </manifest>

@@ -10,7 +10,6 @@
 
 #import <RNBootSplash.h>
 #import <Firebase.h>
-#import <CodePush/CodePush.h>
 #import <RNBranch/RNBranch.h>
 #import <SDWebImageWebPCoder/SDWebImageWebPCoder.h>
 #import <HPWebKit/HPWebKit-Swift.h>

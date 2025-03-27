@@ -2,10 +2,10 @@ import React, { ReactNode } from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
 import { styles } from './error-boundary.styles'
 import { translate } from '@translate'
-import CodePush from 'react-native-code-push'
 import { Logger } from '@services'
 import { CustomImage } from '@components'
 import { getImage } from '@assets'
+import { reloadAsync } from 'expo-updates'
 interface ErrorBoundaryProps {
   children: ReactNode
 }
@@ -29,10 +29,11 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
       throw error
     }, 500)
   }
+
   restartApp = () => {
     //restart app
     try {
-      CodePush.restartApp()
+      reloadAsync()
     } catch (e) {
       Logger.error(`Error in ErrorBoundary : "Restarting App" ${e}`, e)
     }

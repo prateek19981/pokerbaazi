@@ -1,38 +1,27 @@
-import React, { JSX, useState } from 'react'
+import React, { JSX, useRef, useState } from 'react'
 import { ActivityIndicator } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity } from '@components'
-import { CodePush, Logger } from '@services'
+import { UpdaterCodePush } from '@services'
 
 import { Box } from '../components/box'
 
 import { styles } from '../check-services.styles'
-
-type MetaDataType = {
-  version: string
-  description: string
-  deploymentKey: string
-}
+import { Logger } from '@services'
 
 export const CodePushScreen = (): JSX.Element => {
   const [hasLoading, setLoading] = useState<boolean>(false)
-  const [metadata, setMetadata] = useState<MetaDataType | null>(null)
+
+  const onError = useRef((type?, description?, error?) => {
+    Logger.error(`type - ${type} = description - ${description}`, error)
+  }).current
 
   const onCheck = async (): Promise<void> => {
     setLoading(true)
     try {
-      const isUpdate = await CodePush.checkForUpdate()
+      const isUpdate = await UpdaterCodePush.checkForUpdate(onError)
       if (isUpdate) {
-        await CodePush.sync()
-      } else {
-        const update = await CodePush.getUpdateMetadata(CodePush.UpdateState.RUNNING)
-        if (update) {
-          setMetadata({
-            version: `${update.appVersion}-${update.label}`,
-            description: update.description,
-            deploymentKey: update.deploymentKey
-          })
-        }
+        await UpdaterCodePush.sync(onError)
       }
     } catch (err) {
       Logger.error(JSON.stringify({ err }), err)
@@ -45,8 +34,8 @@ export const CodePushScreen = (): JSX.Element => {
       title={'CodePush'}
       subTitle={
         !hasLoading
-          ? (<CustomText style={styles.version} >{ metadata && `(${metadata.version})`}</CustomText>)
-          : (<ActivityIndicator animating size='small' style={styles.Loader}/>)
+          ? (<CustomText style={styles.version} >{''}</CustomText>)
+          : (<ActivityIndicator animating size='small' style={styles.Loader} />)
       }
       headerRight={(
         <CustomTouchableOpacity

@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "owner": "pokerbaazi-mobile-app",
+    "extra": {
+      "eas": {
+        "projectId": "bbf9486b-9e2c-400b-860b-624f496de0b3"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/bbf9486b-9e2c-400b-860b-624f496de0b3"
+    },
+    "android": {
+      "runtimeVersion": "1.0.0"
+    },
+    "ios": {
+      "runtimeVersion": "1.0.0"
+    }
+  }
+}

@@ -168,7 +168,7 @@ const enquireUser = async () => {
       ]
       : [
         { value: 'hard', name: 'Hard - Updates binary, uploads to S3 and TestFlight' },
-        { value: 'soft', name: 'Soft - Updates app JS-bundle only using CodePush' }
+        { value: 'soft', name: 'Soft - Updates app JS-bundle only using Expo Updates' }
       ]
   })
 

@@ -1,4 +1,3 @@
-import { UpdaterInfo } from '@baazi-games/rn-services-updater/src/types/types.ts'
 import React, { JSX, useMemo, useState } from 'react'
 import { Alert, ActivityIndicator, View } from 'react-native'
 
@@ -44,7 +43,7 @@ export const UpdaterService = (): JSX.Element => {
   )
 
   const [isLoading, setLoading] = useState<boolean>(false)
-  const [info, setInfo] = useState<UpdaterInfo | { networkError: boolean } | null>(null)
+  const [info, setInfo] = useState<any | { networkError: boolean } | null>(null)
   const [downloadProgress, setDownloadProgress] = useState<number>(0)
 
   const isUpdates = !!info

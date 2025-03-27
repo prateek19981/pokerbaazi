@@ -1,6 +1,6 @@
 export * from '@baazi-games/rn-services-logger'
 export * from '@baazi-games/connector-services'
-export * from '@baazi-games/rn-services-updater'
+export * from '@baazi-games/rn-services-updater-eas'
 export * from './juspay-payment'
 export * from './maintenance'
 export * from './clevertap'

@@ -1,6 +1,8 @@
 const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config')
+const { getDefaultConfig: getExpoMetroConfig } = require('expo/metro-config')
 
 const defaultConfig = getDefaultConfig(__dirname)
+const defaultExpoMetroConfig = getExpoMetroConfig(__dirname)
 const { resolver, transformer } = defaultConfig
 const { assetExts, sourceExts } = resolver
 
@@ -13,13 +15,14 @@ const { assetExts, sourceExts } = resolver
 const config = {
   transformer: {
     ...transformer,
-    babelTransformerPath: require.resolve('react-native-svg-transformer')
+    babelTransformerPath: require.resolve('react-native-svg-transformer'),
+    assetPlugins: ['expo-asset/tools/hashAssetFiles']
   },
   resolver: {
     ...resolver,
     assetExts: [...(assetExts.filter((ext) => ext !== 'svg')), 'lottie'],
-    sourceExts: [...sourceExts, 'svg']
+    sourceExts: [...sourceExts, 'svg', 'mjs']
   }
 }
 
-module.exports = mergeConfig(defaultConfig, config)
+module.exports = mergeConfig(defaultConfig, defaultExpoMetroConfig, config )

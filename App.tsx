@@ -1,25 +1,21 @@
+import 'expo-asset'
 import * as React from 'react'
+import { AppRegistry } from 'react-native'
 import App from './app/app'
-import { Device } from '@utils'
-import { CodePush } from '@services'
 import { enableFreeze } from 'react-native-screens'
+import { Device } from '@utils'
 
 enableFreeze(true)
 
-let RootComponent = App
-
-if (!Device.isDebug) {
-  RootComponent = CodePush({
-    checkFrequency: CodePush.CheckFrequency.MANUAL,
-    installMode: CodePush.InstallMode.ON_NEXT_RESTART,
-    mandatoryInstallMode: CodePush.InstallMode.ON_NEXT_RESTART,
-    rollbackRetryOptions: {
-      delayInHours: 0,
-      maxRetryAttempts: 100
-    }
-  })(() => (<App />))
-} else {
+const RootComponent = App
+if (Device.isDebug) {
   require('./app/services/debugging').setupDebuggingEnvironment()
 }
 
-export default RootComponent
+const ExpoWrapper = () => <RootComponent />
+
+// registerRootComponent calls AppRegistry.registerComponent('main', () => App);
+// It also ensures that whether you load the app in the Expo client or in a native build,
+// the environment is set up appropriately
+AppRegistry.registerComponent('PokerBaazi', () => ExpoWrapper)
+export default ExpoWrapper

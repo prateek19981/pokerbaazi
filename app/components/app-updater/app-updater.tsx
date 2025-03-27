@@ -4,9 +4,10 @@ import RNBootSplash from 'react-native-bootsplash'
 import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
-import { DATE_FORMAT, Device, FlatList, formatDate, PACK_VERSION } from '@utils'
+import { DATE_FORMAT, Device, FlatList, formatDate, Logger, PACK_VERSION } from '@utils'
 import { config } from '@config'
-import { CodePush, Logger, Updater } from '@services'
+import {  ErrorHandler, Updater } from '@services'
+
 import { useStores } from '@models'
 
 import { CustomLottieView } from '../custom-lottie-view'
@@ -29,25 +30,32 @@ interface IAppUpdaterProps {
   ref: IAppUpdaterRef
 }
 
-const enableUpdates = !Device.isDebug
+type UpdateInfoResponse = {
+  silentUpdate: boolean
+  networkError: Error
+} | null
 
-const onUpdaterError = (type?, description?) => {
-  Logger.error(`type - ${type} = description - ${description}`, new Error('AppUpdater:: Error while updating app'))
+const enableUpdates =  !Device.isDebug
+
+const onUpdaterError = (type?, description?, error?) => {
+  Logger.error(`type - ${type} = description - ${description}`, error)
 }
 
 const update = new Updater({
   version: config.VERSION_ROW,
-  url: Device.isIOS ? (
-    Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE_IOS : Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD_IOS : config.UPDATE_VERSION_URL_STAGING_TEST_IOS
-  ) : (
-    Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE_ANDROID : Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD_ANDROID : config.UPDATE_VERSION_URL_STAGING_TEST_ANDROID
-  ),
+  url: Device.isIOS
+    ? (
+      Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE_IOS : Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD_IOS : config.UPDATE_VERSION_URL_STAGING_TEST_IOS
+    )
+    : (
+      Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE_ANDROID : Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD_ANDROID : config.UPDATE_VERSION_URL_STAGING_TEST_ANDROID
+    ),
   storeUrl: (Device.isRelease && Device.isIOS) ? config.UPDATE_VERSION_URL_STORE_IOS : '',
   provider: Device.isRelease ? config.UPDATE_APK_PROVIDER_RELEASE : (Device.isProd ? config.UPDATE_APK_PROVIDER_STAGING_PROD : config.UPDATE_APK_PROVIDER_STAGING_TEST),
   enabled: {
     apk: enableUpdates && Device.isAndroid,
     ipa: enableUpdates && Device.isIOS,
-    app: enableUpdates,
+    app: enableUpdates
   },
   isIOS: Device.isIOS,
   isAndroid: Device.isAndroid,
@@ -55,24 +63,22 @@ const update = new Updater({
   onUpdaterError
 })
 
-const UpdateDownloader = ({ styles, progress }) => {
-  return (
-    <Animated.View style={styles.ProgressBarContainer}>
-      <View style={styles.DownloadProgressContainer}>
-        <CustomText style={styles.UpdateStatus}>Downloading</CustomText>
-        <CustomText style={styles.UpdateStatusProgress}> ({progress.progress}%)</CustomText>
-      </View>
-      <ProgressBar
-        progress={progress.progress}
-        width={Device.screenWidth * 0.6}
-        style={styles.ContainerProgress}
-        progressStyle={styles.Progress}
-      />
-    </Animated.View>
-  )
-}
+const UpdateDownloader = ({ styles, progress }) => (
+  <Animated.View style={styles.ProgressBarContainer}>
+    <View style={styles.DownloadProgressContainer}>
+      <CustomText style={styles.UpdateStatus}>Downloading</CustomText>
+      <CustomText style={styles.UpdateStatusProgress}> ({progress.progress}%)</CustomText>
+    </View>
+    <ProgressBar
+      progress={progress.progress}
+      width={Device.screenWidth * 0.6}
+      style={styles.ContainerProgress}
+      progressStyle={styles.Progress}
+    />
+  </Animated.View>
+)
 
-const AppUpdaterButtons = ({ styles, type, onLaterPress, onUpdatePress, onInstallUpdatePress, updateInfo, downloadProgress, }) => {
+const AppUpdaterButtons = ({ styles, type, onLaterPress, onUpdatePress, onInstallUpdatePress, updateInfo, downloadProgress }) => {
   if (type === 'modal') {
     return (
       <View style={styles.UpdateDialogButtonContainer}>
@@ -165,17 +171,15 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
     return renderChangeLogItem({ item: versionData })
   }, [])
 
-  const ListHeaderComponent = useMemo(() => {
-    return (
-      <>
-        <CustomTouchableOpacity style={styles.Center} onPress={onVersionPress}>
-          <CustomLottieView style={styles.ImageAvailable} source={Lotties.AppUpdates} autoPlay={true} loop={true} />
-        </CustomTouchableOpacity>
-        <CustomText style={styles.VersionChangelogTitle}>What's New</CustomText>
-        <CustomText style={styles.VersionChangelogSubTitle}>(Current Version - {PACK_VERSION})</CustomText>
-      </>
-    )
-  }, [isDark])
+  const ListHeaderComponent = useMemo(() => (
+    <>
+      <CustomTouchableOpacity style={styles.Center} onPress={onVersionPress}>
+        <CustomLottieView style={styles.ImageAvailable} source={Lotties.AppUpdates} autoPlay={true} loop={true} />
+      </CustomTouchableOpacity>
+      <CustomText style={styles.VersionChangelogTitle}>What's New</CustomText>
+      <CustomText style={styles.VersionChangelogSubTitle}>(Current Version - {PACK_VERSION})</CustomText>
+    </>
+  ), [isDark])
 
   return (
     <View style={styles.ChangelogContainer}>
@@ -191,11 +195,9 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
   )
 }
 
-const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
-
+const AppUpdaterView = observer(({ type, onLaterPress }: any) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
   const store = useStores()
 
   const { isDownloading, downloadProgress, updateInfo } = store.AppUpdateStore
@@ -211,11 +213,12 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
       await update.install()
     } catch (error) {
       Logger.error(`On Update game button press: ${error}`, error)
+      ErrorHandler.error(error)
     }
     store.AppUpdateStore.setDownloading(false)
   }
   const onInstallUpdatePress = useRef(() => {
-    CodePush.restartApp(false)
+    update.install()
   }).current
 
   const onVersionPress = () => {
@@ -234,35 +237,36 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
         isDark={isDark}
         onVersionPress={onVersionPress}
       />
-      {isDownloading ? (
-        <UpdateDownloader styles={styles} progress={downloadProgress} />
-      ) : (
-        <AppUpdaterButtons
-          styles={styles}
-          type={type}
-          onLaterPress={onLaterPress}
-          onUpdatePress={onUpdatePress}
-          updateInfo={updateInfo}
-          downloadProgress={downloadProgress}
-          onInstallUpdatePress={onInstallUpdatePress}
-        />
-      )}
+      {isDownloading
+        ? (
+          <UpdateDownloader styles={styles} progress={downloadProgress} />
+        )
+        : (
+          <AppUpdaterButtons
+            styles={styles}
+            type={type}
+            onLaterPress={onLaterPress}
+            onUpdatePress={onUpdatePress}
+            updateInfo={updateInfo}
+            downloadProgress={downloadProgress}
+            onInstallUpdatePress={onInstallUpdatePress}
+          />
+        )}
     </View>
   )
 })
 
-export const AppUpdater = observer(forwardRef((props:IAppUpdaterProps, ref: Ref<IAppUpdaterRef>) => {
+export const AppUpdater = observer(forwardRef((props: IAppUpdaterProps, ref: Ref<IAppUpdaterRef>) => {
 
   const { type, enabled = true } = props
   const store = useStores()
   const { updateInfo, isCheckingUpdates } = store.AppUpdateStore
-
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const checkForUpdate = useRef(async () => {
     store.AppUpdateStore.setCheckingUpdates(true)
-    let updateInfoResponse = null
+    let updateInfoResponse: UpdateInfoResponse = null
 
     if (enableUpdates) {
       try {

@@ -1,4 +1,5 @@
 package com.baazigames.pokerbaazi
+import expo.modules.ReactNativeHostWrapper
 
 import android.content.res.Configuration
 import android.util.Log
@@ -28,7 +29,6 @@ import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.facebook.react.defaults.DefaultReactNativeHost
 import com.facebook.react.modules.i18nmanager.I18nUtil
 import com.facebook.soloader.SoLoader
-import com.microsoft.codepush.react.CodePush
 import expo.modules.ApplicationLifecycleDispatcher
 import io.branch.rnbranch.RNBranchModule
 import org.json.JSONObject
@@ -38,7 +38,7 @@ class MainApplication : MultiDexApplication(), ReactApplication, CTPushNotificat
   private val TAG = "MainApplication"
 
   override val reactNativeHost: ReactNativeHost =
-    object : DefaultReactNativeHost(this) {
+    ReactNativeHostWrapper(this, object : DefaultReactNativeHost(this) {
       override fun getPackages(): List<ReactPackage> {
         // Packages that cannot be auto-linked yet can be added manually here, for example:
         val packages = PackageList(this).packages
@@ -58,11 +58,10 @@ class MainApplication : MultiDexApplication(), ReactApplication, CTPushNotificat
 
       override fun getUseDeveloperSupport(): Boolean = BuildConfig.DEBUG
 
-      override fun getJSBundleFile(): String? = CodePush.getJSBundleFile()
 
       override val isNewArchEnabled: Boolean = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED
       override val isHermesEnabled: Boolean = BuildConfig.IS_HERMES_ENABLED
-    }
+    })
 
   override val reactHost: ReactHost
     get() = getDefaultReactHost(applicationContext, reactNativeHost)
