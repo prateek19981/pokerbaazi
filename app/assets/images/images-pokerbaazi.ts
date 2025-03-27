@@ -1,8 +1,6 @@
 import { getRemoteSource, getSource } from '@baazi-games/rn-utils-images'
 import { CustomImageSource } from '@components'
-import { config } from '@config'
-
-const STATIC_IMAGE_CONFIG_BASE_URL = `${config.STATIC_IMAGE_CONFIG_BASE_URL}/assets`
+import { STATIC_IMAGE_CONFIG_BASE_URL } from '@assets'
 
 export const AllImages = [
   'image_cash_games_buyIn_icon',
@@ -247,6 +245,17 @@ export const AllImages = [
   'skill_card_rank_red_bg',
   'skill_card_rank_blue_bg',
 
+  // skill_score_versus_icon
+  'skill_card_bg',
+  'skill_card_stats_bg',
+  'skill_score_versus_icon',
+  'skill_card_stats_item_bg_single',
+  'skill_card_stats_item_bg_multi',
+  'skill_card_user_bg',
+  'skill_card_versus_icon',
+  'skill_score_label_multi_bg',
+  'skill_score_label_single_bg',
+
   'pineapple',
   'ofp_reward_block',
   'arrow_send',
@@ -465,6 +474,11 @@ export const AllImages = [
   'tournament_icon_bounty',
   'tournament_icon_multi_day',
   'tournament_icon_timer',
+  'tournament_icon_default_wpt',
+  'tournament_icon_trophy_wpt',
+  'tournament_icon_satellite_wpt',
+  'tournament_icon_bounty_wpt',
+  'tournament_icon_multi_day_wpt',
   'warning-white-border',
   'tournament_money',
   'tournament_ticket',
@@ -804,43 +818,43 @@ export const AllImages = [
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
-const getImageResource = (key: ImageType): { uri: string } | null  => {
+const getImageResource = (key: ImageType): { uri: string } | null => {
   switch (key) {
-    case 'bbc_very_cold': return getSource(require('./bbc/run-meter-very-cold.webp'))
-    case 'bbc_cold': return getSource(require('./bbc/run-meter-cold.webp'))
-    case 'bbc_neutral': return getSource(require('./bbc/run-meter-neutral.webp'))
-    case 'bbc_hot': return getSource(require('./bbc/run-meter-hot.webp'))
-    case 'bbc_very_hot': return getSource(require('./bbc/run-meter-very-hot.webp'))
-    case 'bbc_given_bg': return getSource(require('./bbc/bbc-given-bg.webp'))
-    case 'bbc_received_bg': return getSource(require('./bbc/bbc-received-bg.webp'))
-    case 'bbc_circular_bg': return getSource(require('./bbc/bbc-circular-bg.webp'))
-    case 'bbc_showdown_bg': return getSource(require('./bbc/bbc-showdown-bg.webp'))
-    case 'down_triangle_filled': return getSource(require('./others/down-triangle-filled.webp'))
-    case 'speedometer_needle': return getSource(require('./others/speedometer-needle.webp'))
-    case 'shahid_cards_pb_logo': return getSource(require('./others/shahid-cards-pb-logo.webp'))
+    case 'bbc_very_cold': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/bbc/run-meter-very-cold.webp`)
+    case 'bbc_cold': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/bbc/run-meter-cold.webp`)
+    case 'bbc_neutral': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/bbc/run-meter-neutral.webp`)
+    case 'bbc_hot': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/bbc/run-meter-hot.webp`)
+    case 'bbc_very_hot': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/bbc/run-meter-very-hot.webp`)
+    case 'bbc_given_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/bbc/bbc-given-bg.webp`)
+    case 'bbc_received_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/bbc/bbc-received-bg.webp`)
+    case 'bbc_circular_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/bbc/bbc-circular-bg.webp`)
+    case 'bbc_showdown_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/bbc/bbc-showdown-bg.webp`)
+    case 'down_triangle_filled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/down-triangle-filled.webp`)
+    case 'speedometer_needle': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/speedometer-needle.webp`)
+    case 'shahid_cards_pb_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/shahid-cards-pb-logo.webp`)
     case 'rabbit_icon_white_big': return getSource(require('./poker-table/rabbit-icon-white-big.webp'))
-    case 'button_light_blue': return getSource(require('./others/button-light-blue.webp'))
-    case 'suit_heart_red_filled': return getSource(require('./others/suit-heart-red-filled.webp'))
-    case 'suit_diamond_blue_filled': return getSource(require('./others/suit-diamond-blue-filled.webp'))
-    case 'suit_spade_black_filled': return getSource(require('./others/suit-spade-black-filled.webp'))
-    case 'suit_club_green_filled': return getSource(require('./others/suit-club-green-filled.webp'))
-    case 'fox_calm_greyscale': return getSource(require('./others/fox-calm-greyscale.webp'))
-    case 'fox_crying_greyscale': return getSource(require('./others/fox-crying-greyscale.webp'))
-    case 'shark_angry_greyscale': return getSource(require('./others/shark-angry-greyscale.webp'))
-    case 'stats_graph_filled_green': return getSource(require('./others/stats-graph-green-filled.webp'))
-    case 'top_score_yellow': return getSource(require('./others/top-score-yellow.webp'))
-    case 'history_yellow': return getSource(require('./others/history-yellow.webp'))
-    case 'lb_rank_1': return getSource(require('./others/lb-rank-1.webp'))
-    case 'lb_rank_2': return getSource(require('./others/lb-rank-2.webp'))
-    case 'lb_rank_3': return getSource(require('./others/lb-rank-3.webp'))
-    case 'play_white_outline': return getSource(require('./others/play-white-outline.webp'))
-    case 'info_white_outline': return getSource(require('./others/info-white-outline.webp'))
-    case 'gift_white_outline': return getSource(require('./others/gift-white-outline.webp'))
-    case 'hand_history_white_outline': return getSource(require('./others/hand-history-white-outline.webp'))
-    case 'cancel_blue_solid': return getSource(require('./others/cancel-blue-solid.webp'))
-    case 'verified_green': return getSource(require('./others/verified-green.webp'))
-    case 'first_rank_icon_yellow_fill': return getSource(require('./others/first-rank-icon-yellow-fill.webp'))
-    case 'flash_thunderbolt_icon_yellow_fill': return getSource(require('./others/flash-thunderbolt-icon-yellow-fill.webp'))
+    case 'button_light_blue': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/button-light-blue.webp`)
+    case 'suit_heart_red_filled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/suit-heart-red-filled.webp`)
+    case 'suit_diamond_blue_filled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/suit-diamond-blue-filled.webp`)
+    case 'suit_spade_black_filled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/suit-spade-black-filled.webp`)
+    case 'suit_club_green_filled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/suit-club-green-filled.webp`)
+    case 'fox_calm_greyscale': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/fox-calm-greyscale.webp`)
+    case 'fox_crying_greyscale': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/fox-crying-greyscale.webp`)
+    case 'shark_angry_greyscale': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/shark-angry-greyscale.webp`)
+    case 'stats_graph_filled_green': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/stats-graph-green-filled.webp`)
+    case 'top_score_yellow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/top-score-yellow.webp`)
+    case 'history_yellow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/history-yellow.webp`)
+    case 'lb_rank_1': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/lb-rank-1.webp`)
+    case 'lb_rank_2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/lb-rank-2.webp`)
+    case 'lb_rank_3': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/lb-rank-3.webp`)
+    case 'play_white_outline': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/play-white-outline.webp`)
+    case 'info_white_outline': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/info-white-outline.webp`)
+    case 'gift_white_outline': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/gift-white-outline.webp`)
+    case 'hand_history_white_outline': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/hand-history-white-outline.webp`)
+    case 'cancel_blue_solid': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/cancel-blue-solid.webp`)
+    case 'verified_green': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/verified-green.webp`)
+    case 'first_rank_icon_yellow_fill': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/first-rank-icon-yellow-fill.webp`)
+    case 'flash_thunderbolt_icon_yellow_fill': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/flash-thunderbolt-icon-yellow-fill.webp`)
 
     // tournament-details
     case 'time_container_tag_orange': return getSource(require('./tournament-details/time-container-tag-orange.webp'))
@@ -851,12 +865,12 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'blinds_up_icon': return getSource(require('./tournament-details/blinds-up-icon.webp'))
 
     // Poker Table
-    case 'table_switch_active':return getSource(require('./poker-table/table-switch-active.webp'))
+    case 'table_switch_active': return getSource(require('./poker-table/table-switch-active.webp'))
     case 'table_switch_active_ofc': return getSource(require('./poker-table/table-switch-active-ofc.webp'))
     case 'table_switch_normal': return getSource(require('./poker-table/table-switch-normal.webp'))
-    case 'table_switch_normal_ofc':return getSource(require('./poker-table/table-switch-normal-ofc.webp'))
-    case 'table_switch_normal_splash':return getSource(require('./poker-table/table-switch-splash.webp'))
-    case 'table_switch_active_splash':return getSource(require('./poker-table/table-switch-active-splash.webp'))
+    case 'table_switch_normal_ofc': return getSource(require('./poker-table/table-switch-normal-ofc.webp'))
+    case 'table_switch_normal_splash': return getSource(require('./poker-table/table-switch-splash.webp'))
+    case 'table_switch_active_splash': return getSource(require('./poker-table/table-switch-active-splash.webp'))
     case 'game_feature_icon_straddle': return getSource(require('./poker-table/table-specifications/game-feature-icon-straddle.webp'))
     case 'game_feature_icon_offload': return getSource(require('./poker-table/table-specifications/game-feature-icon-offload.webp'))
     case 'game_feature_icon_anti_banking': return getSource(require('./poker-table/table-specifications/game-feature-icon-anti-banking.webp'))
@@ -876,8 +890,8 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'modal_error_already_seated': return getSource(require('./poker-table/modal-error/modal-error-already-seated.webp'))
     case 'blinds_up_container': return getSource(require('./poker-table/blinds-up-container.webp'))
 
-    case 'image_thumb_slider_gameplay': return getSource(require('./common/thumb-slilder-gameplay.png'))
-    case 'image_reanimated_thumb_slider': return getSource(require('./common/image-reanimated-thumb-slider.webp'))
+    case 'image_thumb_slider_gameplay': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/thumb-slilder-gameplay.png`)
+    case 'image_reanimated_thumb_slider': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/image-reanimated-thumb-slider.webp`)
 
     case 'winner_info_win_type_bg': return getSource(require('./poker-table/winner-info-win-type-bg.webp'))
     case 'chips_offload_icon': return getSource(require('./poker-table/chips-offload-icon.webp'))
@@ -927,15 +941,17 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'icon_anonymous': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-anonymous.webp`)
     case 'icon_anonymous_disabled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-anonymous-disabled.webp`)
 
-    case 'splash_icon': return getSource(require('./splash-the-pot/splash-icon.webp'))
-    case 'splashed_icon': return getSource(require('./splash-the-pot/splashed-icon.webp'))
-    case 'splash_stats_icon': return getSource(require('./splash-the-pot/splash-stats-icon.webp'))
-    case 'splash_pot_icon': return getSource(require('./splash-the-pot/splash-pot-icon.webp'))
-    case 'splash_pool_icon': return getSource(require('./splash-the-pot/splash-pool-icon.webp'))
-    case 'splash_pot': return getSource(require('./splash-the-pot/splash-pot.webp'))
-    case 'mega_splash_pot': return getSource(require('./splash-the-pot/mega-splash-pot.webp'))
-    case 'splash_winner_popup': return getSource(require('./splash-the-pot/splash-winner-popup.webp'))
     case 'outs_drawing_dead_icon':return getSource(require('./poker-table/outs-drawing-dead-icon.webp'))
+
+    case 'splash_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/splash-icon.webp`)
+    case 'splashed_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/splashed-icon.webp`)
+    case 'splash_stats_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/splash-stats-icon.webp`)
+    case 'splash_pot_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/splash-pot-icon.webp`)
+    case 'splash_pool_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/splash-pool-icon.webp`)
+    case 'splash_pot': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/splash-pot.webp`)
+    case 'mega_splash_pot': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/mega-splash-pot.webp`)
+    case 'splash_winner_popup': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/splash-winner-popup.webp`)
+
     case 'background_ofc_1': return getSource(require('./ofc/background-ofc-1.webp'))
     case 'ofc_cell_badge_foul': return getSource(require('./ofc/ofc-cell-badge-foul.webp'))
     case 'ofc_cell_badge_ready': return getSource(require('./ofc/ofc-cell-badge-ready.webp'))
@@ -946,9 +962,9 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'ofc_fantasy_screen_center': return getSource(require('./ofc/fantasy-start-center-screen.webp'))
     case 'ofc_fantasy_badge': return getSource(require('./ofc/fantasy-badge/fantasy-badge.webp'))
     case 'image_fantasy_badge_hand_history': return getSource(require('./ofc/fantasy-badge.webp'))
-    case 'image_ofc_button_cross': return getSource(require('./others/cross-orange-filled-gradient.webp'))
-    case 'image_ofc_button_tick': return getSource(require('./others/tick-yellow-filled-gradient.webp'))
-    case 'image_ofc_rewards': return getSource(require('./others/ofc-rewards.webp'))
+    case 'image_ofc_button_cross': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/cross-orange-filled-gradient.webp`)
+    case 'image_ofc_button_tick': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/tick-yellow-filled-gradient.webp`)
+    case 'image_ofc_rewards': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/ofc-rewards.webp`)
     case 'ofc_game_card_regular': return getSource(require('./ofc/ofc-game-card-regular.webp'))
     case 'ofc_game_card_progressive': return getSource(require('./ofc/ofc-game-card-progressive.webp'))
     case 'ofc_game_card_ultimate': return getSource(require('./ofc/ofc-game-card-ultimate.webp'))
@@ -966,271 +982,289 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'image_ofc_vip': return getSource(require('./ofc/ofc-vip.webp'))
     case 'image_ofc_right_arrow': return getSource(require('./ofc/right-arrow.webp'))
     case 'image_cards_hand_history_ofp': return getSource(require('./ofc/cards.webp'))
-    case 'image_cash_money_rupee':return getSource(require('./ofc/cash-money-rupee.webp'))
-    case 'progress_value_bg':return getSource(require('./ofc/progress-value-bg.webp'))
-    case 'ofc_expiry_time_bg':return getSource(require('./ofc/ofc-expiry-time-bg.webp'))
-    case 'chevron_left':return getSource(require('./ofc/chevron-left.webp'))
-    case 'currency':return getSource(require('./ofc/currency.webp'))
-    case 'info':return getSource(require('./ofc/info.webp'))
-    case 'lock':return getSource(require('./ofc/lock.webp'))
-    case 'money_med':return getSource(require('./ofc/money-med.webp'))
-    case 'coin_balance':return getSource(require('./ofc/coin-balance.webp'))
-    case 'no_data':return getSource(require('./ofc/no-data.webp'))
-    case 'money_light_icon':return getSource(require('./ofc/money-light-icon.webp'))
-    case 'money_double':return getSource(require('./ofc/money-double.webp'))
-    case 'cash_money':return getSource(require('./ofc/cash-money.webp'))
-    case 'note':return getSource(require('./ofc/money.webp'))
-    case 'stars':return getSource(require('./ofc/stars.webp'))
-    case 'sparkling':return getSource(require('./ofc/sparkling.webp'))
-    case 'stopwatch':return getSource(require('./ofc/stopwatch.webp'))
-    case 'upgraded':return getSource(require('./ofc/upgraded.webp'))
-    case 'blinds_icon':return getSource(require('./ofc/blinds_icon.webp'))
+    case 'image_cash_money_rupee': return getSource(require('./ofc/cash-money-rupee.webp'))
+    case 'progress_value_bg': return getSource(require('./ofc/progress-value-bg.webp'))
+    case 'ofc_expiry_time_bg': return getSource(require('./ofc/ofc-expiry-time-bg.webp'))
+    case 'chevron_left': return getSource(require('./ofc/chevron-left.webp'))
+    case 'currency': return getSource(require('./ofc/currency.webp'))
+    case 'info': return getSource(require('./ofc/info.webp'))
+    case 'lock': return getSource(require('./ofc/lock.webp'))
+    case 'money_med': return getSource(require('./ofc/money-med.webp'))
+    case 'coin_balance': return getSource(require('./ofc/coin-balance.webp'))
+    case 'no_data': return getSource(require('./ofc/no-data.webp'))
+    case 'money_light_icon': return getSource(require('./ofc/money-light-icon.webp'))
+    case 'money_double': return getSource(require('./ofc/money-double.webp'))
+    case 'cash_money': return getSource(require('./ofc/cash-money.webp'))
+    case 'note': return getSource(require('./ofc/money.webp'))
+    case 'stars': return getSource(require('./ofc/stars.webp'))
+    case 'sparkling': return getSource(require('./ofc/sparkling.webp'))
+    case 'stopwatch': return getSource(require('./ofc/stopwatch.webp'))
+    case 'upgraded': return getSource(require('./ofc/upgraded.webp'))
+    case 'blinds_icon': return getSource(require('./ofc/blinds_icon.webp'))
 
     // Legacy User Mobile Mandate
-    case 'login_infographic_bg':return getSource(require('./others/login-infographic-bg.webp'))
-    case 'login_infographic_left':return getSource(require('./others/login-infographic-left.webp'))
-    case 'login_infographic_right':return getSource(require('./others/login-infographic-right.webp'))
-    case 'mobile_otp_infographic':return getSource(require('./others/mobile-otp-infographic.webp'))
+    case 'login_infographic_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/login-infographic-bg.webp`)
+    case 'login_infographic_left': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/login-infographic-left.webp`)
+    case 'login_infographic_right': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/login-infographic-right.webp`)
+    case 'mobile_otp_infographic': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/mobile-otp-infographic.webp`)
     case 'pineapple': return getSource(require('./ofc/pineapple.webp'))
     case 'ofp_reward_block': return getSource(require('./ofc/ofp-rewards-block.webp'))
     case 'arrow_send': return getSource(require('./ofc/send.webp'))
 
-    case 'image_cash_games_buyIn_icon': return getSource(require('./wallet/cash-games-buy-in-icon.webp'))
-    case 'image_chip': return getSource(require('./wallet/chip.webp'))
-    case 'image_info': return getSource(require('./wallet/info.webp'))
-    case 'releasable_deposit': return getSource(require('./wallet/deposit.webp'))
-    case 'releasable_bonus': return getSource(require('./wallet/releasable-bonus-title.webp'))
-    case 'image_tds_applicable': return getSource(require('./wallet/other-sections/tds-applicable.webp'))
-    case 'image_transactions': return getSource(require('./wallet/other-sections/my-transactions.webp'))
-    case 'image_bonus': return getSource(require('./wallet/other-sections/bonus-enquiry.webp'))
-    case 'image_lock': return getSource(require('./wallet/other-sections/responsible-gaming.webp'))
-    case 'image_offers': return getSource(require('./wallet/other-sections/offers.webp'))
-    case 'image_coins_summary': return getSource(require('./wallet/other-sections/coin-enquiry.webp'))
-    case 'image_account_security': return getSource(require('./wallet/other-sections/account-security.webp'))
-    case 'image_cashier_footer': return getSource(require('./wallet/cashier-footer.webp'))
-    case 'image_tds_certificate': return getSource(require('./wallet/other-sections/tds-certificate.webp'))
-    case 'image_redeem_gift_card': return getSource(require('./wallet/other-sections/redeem.webp'))
-    case 'post_signup_bonus_icon': return getSource(require('./wallet/other-sections/referral.webp'))
-    case 'image_cashier_faq': return getSource(require('./wallet/other-sections/faq.webp'))
-    case 'image_cashier_wallet': return getSource(require('./wallet/cashier-wallet.webp'))
-    case 'image_deposit_arrow': return getSource(require('./wallet/deposit-arrow.webp'))
-    case 'image_withdraw_arrow': return getSource(require('./wallet/withdraw-arrow.webp'))
-    case 'image_rewards_gift': return getSource(require('./wallet/rewards-gift.webp'))
-    case 'image_unused_balance': return getSource(require('./wallet/unused-balance.webp'))
-    case 'image_rewards_balance': return getSource(require('./wallet/rewards-balance.webp'))
-    case 'image_practice_chips': return getSource(require('./wallet/practice-chips.webp'))
-    case 'image_locked_balance': return getSource(require('./wallet/locked-balance.webp'))
-    case 'image_releasable_balance': return getSource(require('./wallet/releasable-bonus.webp'))
-    case 'image_withdrawable_balance': return getSource(require('./wallet/withdrawable-balance.webp'))
-    case 'image_unused_balance_dark': return getSource(require('./wallet/unused-balance-dark.webp'))
-    case 'image_rewards_balance_dark': return getSource(require('./wallet/rewards-balance-dark.webp'))
-    case 'image_practice_chips_dark': return getSource(require('./wallet/practice-chips-dark.webp'))
-    case 'image_locked_balance_dark': return getSource(require('./wallet/locked-balance-dark.webp'))
-    case 'image_withdrawable_balance_dark': return getSource(require('./wallet/withdrawable-balance-dark.webp'))
-    case 'image_releasable_balance_dark': return getSource(require('./wallet/releasable-bonus-dark.webp'))
-    case 'tick_green': return getSource(require('./wallet/tick-green.webp'))
-    case 'image_divider': return getSource(require('./wallet/divider.webp'))
-    case 'filter_icon': return getSource(require('./wallet/filter.webp'))
-    case 'image_password': return getSource(require('./account-security/password.webp'))
-    case 'image_biometric': return getSource(require('./account-security/biometric-security.webp'))
-    case 'image_bonus_blinds': return getSource(require('./ftd-bonus-details/blinds.webp'))
-    case 'image_bonus_money': return getSource(require('./ftd-bonus-details/money.webp'))
-    case 'image_bonus_released': return getSource(require('./ftd-bonus-details/released.webp'))
-    case 'claimed_bg_confetti': return getSource(require('./ftd-bonus-details/Confetti.webp'))
-    case 'released_bonus': return getSource(require('./ftd-bonus-details/bonus-released.webp'))
-    case 'bonus_claimed_icon': return getSource(require('./ftd-bonus-details/bonus-claimed-icon.webp'))
-    case 'bonus_claimed_text': return getSource(require('./ftd-bonus-details/bonus-claimed-text.webp'))
-    case 'bonus_ledger_header_icon': return getSource(require('./ftd-bonus-details/bonus-ledger-header-icon.webp'))
-    case 'casino_chip': return getSource(require('./ftd-bonus-details/casino-chip.webp'))
-    case 'image_gift_card': return getSource(require('./wallet/gift-card.webp'))
+    case 'image_cash_games_buyIn_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/cash-games-buy-in-icon.webp`)
+    case 'image_chip': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/chip.webp`)
+    case 'image_info': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/info.webp`)
+    case 'releasable_deposit': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/deposit.webp`)
+    case 'releasable_bonus': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/releasable-bonus-title.webp`)
+    case 'image_tds_applicable': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/other-sections/tds-applicable.webp`)
+    case 'image_transactions': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/other-sections/my-transactions.webp`)
+    case 'image_bonus': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/other-sections/bonus-enquiry.webp`)
+    case 'image_lock': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/other-sections/responsible-gaming.webp`)
+    case 'image_offers': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/other-sections/offers.webp`)
+    case 'image_coins_summary': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/other-sections/coin-enquiry.webp`)
+    case 'image_account_security': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/other-sections/account-security.webp`)
+    case 'image_cashier_footer': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/cashier-footer.webp`)
+    case 'image_tds_certificate': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/other-sections/tds-certificate.webp`)
+    case 'image_redeem_gift_card': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/other-sections/redeem.webp`)
+    case 'post_signup_bonus_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/other-sections/referral.webp`)
+    case 'image_cashier_faq': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/other-sections/faq.webp`)
+    case 'image_cashier_wallet': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/cashier-wallet.webp`)
+    case 'image_deposit_arrow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/deposit-arrow.webp`)
+    case 'image_withdraw_arrow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/withdraw-arrow.webp`)
+    case 'image_rewards_gift': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/rewards-gift.webp`)
+    case 'image_unused_balance': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/unused-balance.webp`)
+    case 'image_rewards_balance': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/rewards-balance.webp`)
+    case 'image_practice_chips': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/practice-chips.webp`)
+    case 'image_locked_balance': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/locked-balance.webp`)
+    case 'image_releasable_balance': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/releasable-bonus.webp`)
+    case 'image_withdrawable_balance': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/withdrawable-balance.webp`)
+    case 'image_unused_balance_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/unused-balance-dark.webp`)
+    case 'image_rewards_balance_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/rewards-balance-dark.webp`)
+    case 'image_practice_chips_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/practice-chips-dark.webp`)
+    case 'image_locked_balance_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/locked-balance-dark.webp`)
+    case 'image_withdrawable_balance_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/withdrawable-balance-dark.webp`)
+    case 'image_releasable_balance_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/releasable-bonus-dark.webp`)
+    case 'tick_green': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/tick-green.webp`)
+    case 'image_divider': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/divider.webp`)
+    case 'filter_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/filter.webp`)
+    case 'image_password': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/account-security/password.webp`)
+    case 'image_biometric': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/account-security/biometric-security.webp`)
+    case 'image_bonus_blinds': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ftd-bonus-details/blinds.webp`)
+    case 'image_bonus_money': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ftd-bonus-details/money.webp`)
+    case 'image_bonus_released': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ftd-bonus-details/released.webp`)
+    case 'claimed_bg_confetti': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ftd-bonus-details/Confetti.webp`)
+    case 'released_bonus': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ftd-bonus-details/bonus-released.webp`)
+    case 'bonus_claimed_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ftd-bonus-details/bonus-claimed-icon.webp`)
+    case 'bonus_claimed_text': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ftd-bonus-details/bonus-claimed-text.webp`)
+    case 'bonus_ledger_header_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ftd-bonus-details/bonus-ledger-header-icon.webp`)
+    case 'casino_chip': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ftd-bonus-details/casino-chip.webp`)
+    case 'image_gift_card': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/wallet/gift-card.webp`)
 
-    case 'game_career_banner': return getSource(require('./game-career/game-career-banner.webp'))
-    case 'skill_card_header_bg_dark':  return getSource(require('./game-career/skill-card-header-bg-dark.webp'))
-    case 'skill_card_header_self_bg_dark':  return getSource(require('./game-career/skill-card-header-self-bg-dark.webp'))
-    case 'you_tag_blue':  return getSource(require('./common/you-tag-blue.webp'))
-    case 'skill_card_versus_icon_light':  return getSource(require('./game-career/skill-card-versus-icon-light.webp'))
-    case 'skill_card_versus_icon_dark':  return getSource(require('./game-career/skill-card-versus-icon-dark.webp'))
-    case 'skill_score_self_score_bg':  return getSource(require('./game-career/skill-score-self-score-bg.webp'))
-    case 'skill_score_leaderboard_header_bg':  return getSource(require('./game-career/skill-score-leaderboard-header-bg.webp'))
-    case 'skill_card_ahead_crown':  return getSource(require('./game-career/skill-card-ahead-crown.webp'))
-    case 'skill_card_rank_red_bg':  return getSource(require('./game-career/skill-card-rank-red-bg.webp'))
-    case 'skill_card_rank_blue_bg':  return getSource(require('./game-career/skill-card-rank-blue-bg.webp'))
+    case 'game_career_banner': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/game-career-banner.webp`)
+    case 'skill_score_versus_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-score-versus-icon.webp`)
+    case 'skill_card_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-bg.webp`)
+    case 'skill_card_stats_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-stats-bg.webp`)
+    case 'you_tag_blue': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/you-tag-blue.webp`)
+    case 'skill_card_stats_item_bg_single': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-stats-item-bg-single.webp`)
+    case 'skill_card_stats_item_bg_multi': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-stats-item-bg-multi.webp`)
+    case 'skill_card_user_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-user-bg.webp`)
+    case 'skill_card_versus_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-versus-icon.webp`)
+    case 'skill_score_label_multi_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-score-label-multi-bg.webp`)
+    case 'skill_score_label_single_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-score-label-single-bg.webp`)
+    case 'skill_card_header_bg_dark':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-header-bg-dark.webp`)
+    case 'skill_card_header_self_bg_dark':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-header-self-bg-dark.webp`)
+    case 'skill_card_versus_icon_light':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-versus-icon-light.webp`)
+    case 'skill_card_versus_icon_dark':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-versus-icon-dark.webp`)
+    case 'skill_score_self_score_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-score-self-score-bg.webp`)
+    case 'skill_score_leaderboard_header_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-score-leaderboard-header-bg.webp`)
+    case 'skill_card_ahead_crown':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-ahead-crown.webp`)
+    case 'skill_card_rank_red_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-rank-red-bg.webp`)
+    case 'skill_card_rank_blue_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-rank-blue-bg.webp`)
 
-    case 'instant_withdraw_background': return getSource(require('./others/instant-withdraw-background.webp'))
-    case 'deposit_code_background': return getSource(require('./others/deposit-code-background.webp'))
-    case 'deposit_timer_background': return getSource(require('./others/deposit-timer-background.webp'))
-    case 'reverted_image': return getSource(require('./others/reverted-image.png'))
-    case 'rupee_coin_icon': return getSource(require('./others/rupee-coin-icon.webp'))
-    case 'image_games_chip': return getSource(require('../../screens/home-tourney-details/assets/games-chip.webp'))
-    case 'image_games_tournament_entry': return getSource(require('../../assets/images/others/tournament-entry-icon.webp'))
+    case 'instant_withdraw_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/instant-withdraw-background.webp`)
+    case 'deposit_code_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/deposit-code-background.webp`)
+    case 'deposit_timer_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/deposit-timer-background.webp`)
+    case 'reverted_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/reverted-image.png`)
+    case 'rupee_coin_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/rupee-coin-icon.webp`)
+    case 'image_games_chip': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney-details/games-chip.webp`)
+    case 'image_games_tournament_entry': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/tournament-entry-icon.webp`)
 
-    case 'tourney_item_background': return getSource(require('./cashier/tourney-bg.webp'))
-    case 'tourney_item_background_dark': return getSource(require('./cashier/tourney-bg-dark.webp'))
-    case 'image_pay_amazon': return getSource(require('./cashier/amazon-pay-round.webp'))
-    case 'image_axis': return getSource(require('./cashier/axis.webp'))
-    case 'image_pay_bhim': return getSource(require('./cashier/bhim-round.webp'))
-    case 'image_delete_icon': return getSource(require('./cashier/delete-icon.webp'))
-    case 'image_pay_federal': return getSource(require('./cashier/federal-bank.webp'))
-    case 'image_pay_generic_upi': return getSource(require('./cashier/generic-upi-round.webp'))
-    case 'image_pay_generic_wallet': return getSource(require('./cashier/generic-wallet-round.webp'))
-    case 'image_gpay': return getSource(require('./cashier/gpay.webp'))
-    case 'image_icici': return getSource(require('./cashier/icici.webp'))
-    case 'image_indian': return getSource(require('./cashier/indian-bank.webp'))
-    case 'image_indusind': return getSource(require('./cashier/indusind-bank.webp'))
-    case 'image_kotak': return getSource(require('./cashier/kotak.webp'))
-    case 'image_mobikwik': return getSource(require('./cashier/mobikwik.webp'))
-    case 'image_pay_airtel': return getSource(require('./cashier/pay-airtel-round.webp'))
-    case 'image_pay_cred': return getSource(require('./cashier/pay-cred-round.webp'))
-    case 'image_pay_freecharge': return getSource(require('./cashier/pay-freecharge-round.webp'))
-    case 'image_pay_gpay': return getSource(require('./cashier/pay-gplay-round.webp'))
-    case 'image_pay_imobile': return getSource(require('./cashier/pay-imobile.webp'))
-    case 'image_pay_jio': return getSource(require('./cashier/pay-jio-round.webp'))
-    case 'image_pay_ola': return getSource(require('./cashier/pay-ola-round.webp'))
-    case 'image_pay_paytm': return getSource(require('./cashier/pay-paytm-round.webp'))
-    case 'image_pay_payzapp': return getSource(require('./cashier/pay-payzapp-round.webp'))
-    case 'image_phonepe': return getSource(require('./cashier/phonepe.webp'))
-    case 'image_pay_yespay': return getSource(require('./cashier/pay-yespay-round.webp'))
-    case 'image_paytm': return getSource(require('./cashier/paytm.webp'))
-    case 'image_pay_phonepe': return getSource(require('./cashier/pay-phonepe-round.webp'))
-    case 'image_sbi': return getSource(require('./cashier/sbi.webp'))
-    case 'image_pay_whatsapp': return getSource(require('./cashier/whatsapp-round.webp'))
-    case 'image_yes': return getSource(require('./cashier/yes.webp'))
-    case 'gst_free_backdrop': return getSource(require('./cashier/back-drop.webp'))
-    case 'gst_free_light_top_backdrop': return getSource(require('./cashier/light-top-drop.webp'))
-    case 'gst_free_dark_top_backdrop': return getSource(require('./cashier/dark-top-drop.webp'))
-    case 'gst_free_bottom_backdrop': return getSource(require('./cashier/bottom-drop.webp'))
-    case 'image_generic_bank': return getSource(require('./cashier/generic-bank.webp'))
-    case 'image_generic_bank_dark': return getSource(require('./cashier/generic-bank-dark.png'))
-    case 'heart_empty': return getSource(require('./others/heart.webp'))
-    case 'heart_selected': return getSource(require('./others/heart-selected.webp'))
-    case 'heart_empty_dark': return getSource(require('./others/heart-empty-dark.webp'))
+    case 'tourney_item_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/tourney-bg.webp`)
+    case 'tourney_item_background_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/tourney-bg-dark.webp`)
+    case 'image_pay_amazon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/amazon-pay-round.webp`)
+    case 'image_axis': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/axis.webp`)
+    case 'image_pay_bhim': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/bhim-round.webp`)
+    case 'image_delete_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/delete-icon.webp`)
+    case 'image_pay_federal': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/federal-bank.webp`)
+    case 'image_pay_generic_upi': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/generic-upi-round.webp`)
+    case 'image_pay_generic_wallet': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/generic-wallet-round.webp`)
+    case 'image_gpay': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/gpay.webp`)
+    case 'image_icici': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/icici.webp`)
+    case 'image_indian': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/indian-bank.webp`)
+    case 'image_indusind': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/indusind-bank.webp`)
+    case 'image_kotak': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/kotak.webp`)
+    case 'image_mobikwik': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/mobikwik.webp`)
+    case 'image_pay_airtel': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/pay-airtel-round.webp`)
+    case 'image_pay_cred': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/pay-cred-round.webp`)
+    case 'image_pay_freecharge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/pay-freecharge-round.webp`)
+    case 'image_pay_gpay': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/pay-gplay-round.webp`)
+    case 'image_pay_imobile': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/pay-imobile.webp`)
+    case 'image_pay_jio': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/pay-jio-round.webp`)
+    case 'image_pay_ola': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/pay-ola-round.webp`)
+    case 'image_pay_paytm': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/pay-paytm-round.webp`)
+    case 'image_pay_payzapp': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/pay-payzapp-round.webp`)
+    case 'image_phonepe': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/phonepe.webp`)
+    case 'image_pay_yespay': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/pay-yespay-round.webp`)
+    case 'image_paytm': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/paytm.webp`)
+    case 'image_pay_phonepe': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/pay-phonepe-round.webp`)
+    case 'image_sbi': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/sbi.webp`)
+    case 'image_pay_whatsapp': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/whatsapp-round.webp`)
+    case 'image_yes': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/yes.webp`)
+    case 'gst_free_backdrop': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/back-drop.webp`)
+    case 'gst_free_light_top_backdrop': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/light-top-drop.webp`)
+    case 'gst_free_dark_top_backdrop': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/dark-top-drop.webp`)
+    case 'gst_free_bottom_backdrop': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/bottom-drop.webp`)
+    case 'image_generic_bank': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/generic-bank.webp`)
+    case 'image_generic_bank_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/generic-bank-dark.png`)
+    case 'heart_empty': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/heart.webp`)
+    case 'heart_selected': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/heart-selected.webp`)
+    case 'heart_empty_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/heart-empty-dark.webp`)
 
-    case 'image_kyc_shield': return getSource(require('./kyc/shield.webp'))
-    case 'image_kyc_flash': return getSource(require('./kyc/flash-icon.webp'))
-    case 'image_kyc_shield_img': return getSource(require('./kyc/shield-img.webp'))
-    case 'image_kyc_digilocker_img': return getSource(require('./kyc/digilocker-icon.webp'))
-    case 'image_kyc_digilocker_bg': return getSource(require('./kyc/digilocker-bg.webp'))
-    case 'image_kyc_info': return getSource(require('./kyc/info.webp'))
-    case 'image_kyc_circle_tick': return getSource(require('./kyc/circle-tick.webp'))
-    case 'image_kyc_edit_filled': return getSource(require('./kyc/edit-filled.webp'))
-    case 'image_kyc_loading_left': return getSource(require('./kyc/kyc-loading-left-bg.webp'))
-    case 'image_kyc_loading_right': return getSource(require('./kyc/kyc-loading-right-bg.webp'))
-    case 'image_kyc_selfie_1': return getSource(require('./kyc/selfie-1.webp'))
-    case 'image_kyc_selfie_2': return getSource(require('./kyc/selfie-2.webp'))
-    case 'image_kyc_selfie_3': return getSource(require('./kyc/selfie-3.webp'))
-    case 'image_kyc_arrow_down': return getSource(require('./kyc/chevron-right.webp'))
-    case 'image_kyc_aadhaar_header': return getSource(require('./kyc/aadhaar-header.webp'))
-    case 'image_kyc_bank_icon': return getSource(require('./kyc/bank-icon.webp'))
-    case 'image_kyc_pan_head': return getSource(require('./kyc/pan-head.webp'))
-    case 'image_kyc_passport_head': return getSource(require('./kyc/passport-head.webp'))
-    case 'image_kyc_voter_card_head': return getSource(require('./kyc/voter-card-head.webp'))
-    case 'image_kyc_unable_to_fetch': return getSource(require('./kyc/unable-to-fetch.webp'))
-    case 'image_kyc_dl_icon': return getSource(require('./kyc/dl-icon.webp'))
-    case 'image_kyc_voter_icon': return getSource(require('./kyc/voter-icon.webp'))
-    case 'image_kyc_passport_icon': return getSource(require('./kyc/passport.webp'))
-    case 'image_kyc_failed_icon': return getSource(require('./kyc/kyc-failed.webp'))
-    case 'image_kyc_new_pending_icon': return getSource(require('./kyc/kyc-pending.webp'))
-    case 'image_kyc_banned_state_icon': return getSource(require('./kyc/banned-state.webp'))
-    case 'image_kyc_upload_icon': return getSource(require('./kyc/upload-icon.webp'))
-    case 'image_kyc_download_icon': return getSource(require('./kyc/download-icon.webp'))
-    case 'image_kyc_info_icon': return getSource(require('./kyc/info-icon.webp'))
-    case 'image_kyc_support_icon': return getSource(require('./kyc/customer-service.webp'))
-    case 'image_kyc_checked_icon': return getSource(require('./kyc/checkbox-checked.webp'))
-    case 'image_kyc_unchecked_icon': return getSource(require('./kyc/checkbox-unchecked.webp'))
-    case 'image_kyc_gallery_icon': return getSource(require('./kyc/gallery.webp'))
-    case 'image_kyc_files_icon': return getSource(require('./kyc/files.webp'))
-    case 'image_kyc_documents_icon': return getSource(require('./kyc/documents.webp'))
-    case 'image_raf_info_banner': return getSource(require('./refer-a-friend/raf-info-banner.webp'))
-    case 'image_first_rank': return getSource(require('./cashier/first-rank.webp'))
-    case 'image_second_rank': return getSource(require('./cashier/second-rank.webp'))
-    case 'image_third_rank': return getSource(require('./cashier/third-rank.webp'))
-    case 'instant_withdraw_rounded_background': return getSource(require('./others/instant-withdraw-rounded-background.webp'))
+    case 'image_kyc_shield': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/shield.webp`)
+    case 'image_kyc_flash': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/flash-icon.webp`)
+    case 'image_kyc_shield_img': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/shield-img.webp`)
+    case 'image_kyc_digilocker_img': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/digilocker-icon.webp`)
+    case 'image_kyc_digilocker_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/digilocker-bg.webp`)
+    case 'image_kyc_info': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/info.webp`)
+    case 'image_kyc_circle_tick': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/circle-tick.webp`)
+    case 'image_kyc_edit_filled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/edit-filled.webp`)
+    case 'image_kyc_loading_left': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/kyc-loading-left-bg.webp`)
+    case 'image_kyc_loading_right': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/kyc-loading-right-bg.webp`)
+    case 'image_kyc_selfie_1': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/selfie-1.webp`)
+    case 'image_kyc_selfie_2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/selfie-2.webp`)
+    case 'image_kyc_selfie_3': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/selfie-3.webp`)
+    case 'image_kyc_arrow_down': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/chevron-right.webp`)
+    case 'image_kyc_aadhaar_header': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/aadhaar-header.webp`)
+    case 'image_kyc_bank_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/bank-icon.webp`)
+    case 'image_kyc_pan_head': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/pan-head.webp`)
+    case 'image_kyc_passport_head': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/passport-head.webp`)
+    case 'image_kyc_voter_card_head': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/voter-card-head.webp`)
+    case 'image_kyc_unable_to_fetch': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/unable-to-fetch.webp`)
+    case 'image_kyc_dl_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/dl-icon.webp`)
+    case 'image_kyc_voter_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/voter-icon.webp`)
+    case 'image_kyc_passport_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/passport.webp`)
+    case 'image_kyc_failed_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/kyc-failed.webp`)
+    case 'image_kyc_new_pending_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/kyc-pending.webp`)
+    case 'image_kyc_banned_state_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/banned-state.webp`)
+    case 'image_kyc_upload_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/upload-icon.webp`)
+    case 'image_kyc_download_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/download-icon.webp`)
+    case 'image_kyc_info_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/info-icon.webp`)
+    case 'image_kyc_support_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/customer-service.webp`)
+    case 'image_kyc_checked_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/checkbox-checked.webp`)
+    case 'image_kyc_unchecked_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/checkbox-unchecked.webp`)
+    case 'image_kyc_gallery_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/gallery.webp`)
+    case 'image_kyc_files_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/files.webp`)
+    case 'image_kyc_documents_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/documents.webp`)
+    case 'image_raf_info_banner': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/refer-a-friend/raf-info-banner.webp`)
+    case 'image_first_rank': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/first-rank.webp`)
+    case 'image_second_rank': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/second-rank.webp`)
+    case 'image_third_rank': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/third-rank.webp`)
+    case 'instant_withdraw_rounded_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/instant-withdraw-rounded-background.webp`)
     case 'pineapple_blue': return getSource(require('./ofc/pineapple-blue.webp'))
 
-    case 'leaderboard_round': return getSource(require('./leaderboard/leaderboard-round.webp'))
-    case 'hexagon_black': return getSource(require('./leaderboard/hexagon-black.webp'))
-    case 'leaderboard_winner_round': return getSource(require('./leaderboard/leaderboard-winner-round.webp'))
-    case 'leaderboard_background_1': return getSource(require('./leaderboard/background-1.webp'))
-    case 'leaderboard_background_2': return getSource(require('./leaderboard/background-2.webp'))
-    case 'leaderboard_background_3': return getSource(require('./leaderboard/background-3.webp'))
-    case 'leaderboard_background_4': return getSource(require('./leaderboard/background-4.webp'))
-    case 'ring_rank_1': return getSource(require('./leaderboard/ring-rank-1.webp'))
-    case 'ring_rank_2': return getSource(require('./leaderboard/ring-rank-2.webp'))
-    case 'ring_rank_3': return getSource(require('./leaderboard/ring-rank-3.webp'))
-    case 'ring_rank_4': return getSource(require('./leaderboard/ring-rank-4.webp'))
-    case 'text_congratulations': return getSource(require('./leaderboard/text-congratulations.webp'))
-    case 'avatar_ring_rank_1': return getSource(require('./common/avatar-ring-rank-1.webp'))
+    case 'leaderboard_round': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/leaderboard-round.webp`)
+    case 'hexagon_black': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/hexagon-black.webp`)
+    case 'leaderboard_winner_round': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/leaderboard-winner-round.webp`)
+    case 'leaderboard_background_1': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/background-1.webp`)
+    case 'leaderboard_background_2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/background-2.webp`)
+    case 'leaderboard_background_3': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/background-3.webp`)
+    case 'leaderboard_background_4': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/background-4.webp`)
+    case 'ring_rank_1': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/ring-rank-1.webp`)
+    case 'ring_rank_2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/ring-rank-2.webp`)
+    case 'ring_rank_3': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/ring-rank-3.webp`)
+    case 'ring_rank_4': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/ring-rank-4.webp`)
+    case 'text_congratulations': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/text-congratulations.webp`)
+    case 'avatar_ring_rank_1': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/avatar-ring-rank-1.webp`)
 
-    case 'rupee_coin_round_gradient': return getSource(require('./common/rupee-coin-round-gradient.webp'))
-    case 'notes_three': return getSource(require('./common/notes-three.webp'))
-    case 'left_quotes': return getSource(require('./common/left-quotes.webp'))
-    case 'cross_white_grey': return getSource(require('./common/cross-white-grey.webp'))
-    case 'coins_two_background': return getSource(require('./common/coins-two-background.webp'))
-    case 'coins_two_without_background': return getSource(require('./common/coins-two-without-background.webp'))
-    case 'trophy_star_background': return getSource(require('./common/trophy-star-background.webp'))
-    case 'podium_star': return getSource(require('./common/podium-star.webp'))
-    case 'share_filled_white': return getSource(require('./common/share-filled-white.png'))
-    case 'download_filled_white': return getSource(require('./common/download-filled-white.png'))
-    case 'image_bonus_kyc': return getSource(require('./kyc/bonus-kyc.webp'))
-    case 'image_bonus_cash': return getSource(require('./kyc/bonus-cash.webp'))
+    case 'rupee_coin_round_gradient': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/rupee-coin-round-gradient.webp`)
+    case 'notes_three': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/notes-three.webp`)
+    case 'left_quotes': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/left-quotes.webp`)
+    case 'cross_white_grey': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/cross-white-grey.webp`)
+    case 'coins_two_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/coins-two-background.webp`)
+    case 'coins_two_without_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/coins-two-without-background.webp`)
+    case 'trophy_star_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/trophy-star-background.webp`)
+    case 'podium_star': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/podium-star.webp`)
+    case 'share_filled_white': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/share-filled-white.png`)
+    case 'download_filled_white': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/download-filled-white.png`)
+    case 'image_bonus_kyc': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/bonus-kyc.webp`)
+    case 'image_bonus_cash': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/bonus-cash.webp`)
 
     // icons
-    case 'money_bag_green_icon_24px': return getSource(require('./icons/money-bag-green-icon-24px.webp'))
-    case 'money_coins_green_yellow_icon_24px': return getSource(require('./icons/money-coins-green-yellow-icon-24px.webp'))
-    case 'table_green_icon_24px': return getSource(require('./icons/table-green-icon-24px.webp'))
-    case 'trophy_yellow_icon_24px': return getSource(require('./icons/trophy-yellow-icon-24px.webp'))
+    case 'money_bag_green_icon_24px': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/money-bag-green-icon-24px.webp`)
+    case 'money_coins_green_yellow_icon_24px': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/money-coins-green-yellow-icon-24px.webp`)
+    case 'table_green_icon_24px': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/table-green-icon-24px.webp`)
+    case 'trophy_yellow_icon_24px': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/trophy-yellow-icon-24px.webp`)
 
     // avatars
-    case 'avatar_ring': return getSource(require('./avatars/avatar-ring.webp'))
+    case 'avatar_ring': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatars/avatar-ring.webp`)
+
+    case 'resp_gaming_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/logo.webp`)
+    case 'deposit_limit_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/deposit-limit.webp`)
+    case 'cash_limit_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/cash-limit.webp`)
+    case 'poker_break_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/poker-break.webp`)
+    case 'poker_table': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/poker-table.webp`)
+    case 'support_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/support-bg.webp`)
+    case 'learn_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/learn-bg.webp`)
+    case 'gradient': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/gradient.webp`)
+    case 'baazi_care_gradient': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/baazi-care-gradient.webp`)
+    case 'rg_edit_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/edit-icon.webp`)
+    case 'rg_info_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/info-icon.webp`)
+    case 'rg_shield_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/shield-icon.webp`)
+    case 'rg_thumb_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/thumb-icon.webp`)
+    case 'declaration_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/declaration-icon.webp`)
+    case 'edit_hand_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/edit-hand-icon.webp`)
+    case 'limit_change_arrow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/limit-change-arrow.webp`)
+    case 'check_box': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/check-box.webp`)
+    case 'check_box_selected': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/check-box-selected.webp`)
+    case 'deposit_limit_info_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/deposit-limit-info.webp`)
     case 'npc_ring' : return getSource(require('./npc/npc-ring.webp'))
     case 'npc_badge' : return getSource(require('./npc/npc-header.webp'))
     case 'npc_trophy': return getSource(require('./npc/npc-trophy.webp'))
-    case 'resp_gaming_logo': return getSource(require('./responsible-gaming/logo.webp'))
-    case 'deposit_limit_logo': return getSource(require('./responsible-gaming/deposit-limit.webp'))
-    case 'cash_limit_logo': return getSource(require('./responsible-gaming/cash-limit.webp'))
-    case 'poker_break_logo': return getSource(require('./responsible-gaming/poker-break.webp'))
-    case 'poker_table': return getSource(require('./responsible-gaming/poker-table.webp'))
-    case 'support_bg': return getSource(require('./responsible-gaming/support-bg.webp'))
-    case 'learn_bg': return getSource(require('./responsible-gaming/learn-bg.webp'))
-    case 'gradient': return getSource(require('./responsible-gaming/gradient.webp'))
-    case 'baazi_care_gradient': return getSource(require('./responsible-gaming/baazi-care-gradient.webp'))
-    case 'rg_edit_icon': return getSource(require('./responsible-gaming/edit-icon.webp'))
-    case 'rg_info_icon': return getSource(require('./responsible-gaming/info-icon.webp'))
-    case 'rg_shield_icon': return getSource(require('./responsible-gaming/shield-icon.webp'))
-    case 'rg_thumb_icon': return getSource(require('./responsible-gaming/thumb-icon.webp'))
-    case 'declaration_icon': return getSource(require('./responsible-gaming/declaration-icon.webp'))
-    case 'edit_hand_icon': return getSource(require('./responsible-gaming/edit-hand-icon.webp'))
-    case 'limit_change_arrow': return getSource(require('./responsible-gaming/limit-change-arrow.webp'))
-    case 'check_box': return getSource(require('./responsible-gaming/check-box.webp'))
-    case 'check_box_selected': return getSource(require('./responsible-gaming/check-box-selected.webp'))
-    case 'deposit_limit_info_icon': return getSource(require('./responsible-gaming/deposit-limit-info.webp'))
 
     case 'image_double_arrow': return getSource(require('./poker-table/double-arrow.webp'))
-    case 'image_lock_icon': return getSource(require('./responsible-gaming/lock-icon.webp'))
-    case 'image_rg_right_tick_icon': return getSource(require('./responsible-gaming/right-tick-icon.webp'))
-    case 'clock': return getSource(require('./responsible-gaming/clock.webp'))
-    case 'analyse_game': return getSource(require('./responsible-gaming/analyse-game.webp'))
-    case 'baazi_care_expert': return getSource(require('./responsible-gaming/baazi-care-expert.webp'))
-    case 'baazi_care_guidance': return getSource(require('./responsible-gaming/baazi-care-guidance.webp'))
-    case 'baazi_care_learn': return getSource(require('./responsible-gaming/baazi-care-learn.webp'))
-    case 'baazi_care_logo': return getSource(require('./responsible-gaming/baazi-care.webp'))
-    case 'bank_roll': return getSource(require('./responsible-gaming/bank-roll.webp'))
-    case 'be_responsible': return getSource(require('./responsible-gaming/be-responsible.webp'))
-    case 'select_game': return getSource(require('./responsible-gaming/select-game.webp'))
-    case 'poker_break_info_icon': return getSource(require('./responsible-gaming/poker-break-info.webp'))
-    case 'warning': return getSource(require('./responsible-gaming/warning.webp'))
 
-    case 'image_birthday_cake': return getSource(require('./others/birthday-cake.webp'))
-    case 'image_balloons': return getSource(require('./others/balloons.webp'))
-    case 'image_party_cap': return getSource(require('./others/party-cap.webp'))
-    case 'image_eclipse': return getSource(require('./others/eclipse.webp'))
+    // Responsible gaming
+    case 'image_lock_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/lock-icon.webp`)
+    case 'image_rg_right_tick_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/right-tick-icon.webp`)
+    case 'clock': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/clock.webp`)
+    case 'analyse_game': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/analyse-game.webp`)
+    case 'baazi_care_expert': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/baazi-care-expert.webp`)
+    case 'baazi_care_guidance': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/baazi-care-guidance.webp`)
+    case 'baazi_care_learn': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/baazi-care-learn.webp`)
+    case 'baazi_care_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/baazi-care.webp`)
+    case 'bank_roll': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/bank-roll.webp`)
+    case 'be_responsible': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/be-responsible.webp`)
+    case 'select_game': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/select-game.webp`)
+    case 'poker_break_info_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/poker-break-info.webp`)
+    case 'warning': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/warning.webp`)
 
-    case 'tournament_icon_all': return getSource(require('./tournament-icons/tournament-icon-all.webp'))
-    case 'tournament_icon_default': return getSource(require('./tournament-icons/tournament-icon-default.webp'))
-    case 'tournament_icon_satellite': return getSource(require('./tournament-icons/tournament-icon-satelltie.webp'))
-    case 'tournament_icon_bounty': return getSource(require('./tournament-icons/tournament-icon-bounty.webp'))
-    case 'tournament_icon_multi_day': return getSource(require('./tournament-icons/tournament-icon-multi-day.webp'))
-    case 'tournament_icon_timer': return getSource(require('./tournament-icons/tournament-icon-timer.webp'))
+    case 'image_birthday_cake': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/birthday-cake.webp`)
+    case 'image_balloons': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/balloons.webp`)
+    case 'image_party_cap': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/party-cap.webp`)
+    case 'image_eclipse': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/eclipse.webp`)
+
+    case 'tournament_icon_all': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/tournament-icon-all.webp`)
+    case 'tournament_icon_default': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/tournament-icon-default.webp`)
+    case 'tournament_icon_satellite': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/tournament-icon-satelltie.webp`)
+    case 'tournament_icon_bounty': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/tournament-icon-bounty.webp`)
+    case 'tournament_icon_multi_day': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/tournament-icon-multi-day.webp`)
+    case 'tournament_icon_timer': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/tournament-icon-timer.webp`)
+    case 'tournament_icon_default_wpt': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/tournament-icon-default-wpt.webp`)
+    case 'tournament_icon_trophy_wpt': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/tournament-icon-wpt-trophy.webp`)
+    case 'tournament_icon_satellite_wpt': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/tournament-icon-satelltie-wpt.webp`)
+    case 'tournament_icon_bounty_wpt': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/tournament-icon-bounty-wpt.webp`)
+    case 'tournament_icon_multi_day_wpt': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/tournament-icon-multi-day-wpt.webp`)
+
     case 'tournament_money': return getSource(require('./tournament-icons/money.webp'))
     case 'tournament_ticket': return getSource(require('./tournament-icons/ticket.webp'))
 
@@ -1567,11 +1601,649 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
   }
 }
 
+export const remoteImageMap: Record<string, { uri: string } | null>  = {
+  // Common Assets
+  'image_games_tournament_prize': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/tournament-prize-icon.webp`),
+  'image_games_tournament_entry': getImageResource('image_games_tournament_entry'), // Reused
+  'image_games_tournament_players': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/tournament-players-icon.webp`),
+  'image_games_rupee': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/rupee.webp`),
+  'image_games_recommended': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/recommended.webp`),
+  'image_table_link': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/table-link-image.webp`),
+  'logo_pb_blue_white': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/pb-logo-blue-white.webp`),
+  'logo_pb_blue_black': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/pb-logo-blue-black.webp`),
+  'logo_pb_white_white': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/pb-logo-white-white.webp`),
+  'image_tournament_first_prize': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/tournament-first-prize-icon.webp`),
+  'image_leaderboard_stats_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-user-stats/background.webp`),
+
+  'image_vip_congrats_backdrop': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/vip-congrats-backdrop.webp`),
+
+  'image_leaderboard_stats_active_badge': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-user-stats/active-badge.png`),
+
+  'image_button_inner_shadow_green': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/buttons/button-inner-shadow/button-inner-shadow-green.webp`),
+  'image_button_inner_shadow_red': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/buttons/button-inner-shadow/button-inner-shadow-red.webp`),
+  'image_button_inner_shadow_orange': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/buttons/button-inner-shadow/button-inner-shadow-orange.webp`),
+
+  'image_cash_games_blinds_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/game-list/cash-games/cash-game-list-item/cash-games-blinds-icon.png`),
+  'image_cash_games_players_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/game-list/cash-games/cash-game-list-item/cash-games-players-icon.png`),
+
+  'image_leaderboard_background_purple': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/leaderboard-daily-winnings/leaderboard-bg-purple.webp`),
+
+  'image_refer_invite_illustration': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/refer-&-earn/invite-friends-illustration.webp`),
+
+  'image_refer_nudge_illustration': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/refer-&-earn/nudge-illustration.webp`),
+
+  'image_withdrawable_earnings': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/refer-&-earn/withdrawable-earnings.webp`),
+
+  'update_username_avatar_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/update-username-banner/update-username-avatar-background.webp`),
+
+  'image_personalised_target': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/personalised-targets-profile-drawer-tile/personalised-target.webp`),
+
+  'expired_target_milestone_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-expired-targets/expired-target-milestone-bg.webp`),
+
+  'image_micro_stake_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/micro-stake-background/micro-stake-background.webp`),
+  'image_low_stake_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/low-stake-background/low-stake-background.webp`),
+  'image_nano_stake_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/nano-stake-background/nano-stake-background.webp`),
+  'image_mid_stake_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/mid-stake-background/mid-stake-background.webp`),
+  'image_high_stake_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/high-stake-background/high-stake-background.webp`),
+
+  'image_user_rank_winning_micro': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/user-rank-winning-micro/user-rank-winning-micro.webp`),
+  'image_user_rank_winning_low': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/user-rank-winning-low/user-rank-winning-low.webp`),
+  'image_user_rank_winning_mid': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/user-rank-winning-mid/user-rank-winning-mid.webp`),
+  'image_user_rank_winning_nano': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/user-rank-winning-nano/user-rank-winning-nano.webp`),
+  'image_user_rank_winning_high': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/user-rank-winning-high/user-rank-winning-high.webp`),
+
+  'image_blue_oval_shape': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/blue-oval-shape.webp`),
+  'nano-header-image': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/nano-header-image.webp`),
+  'image_purple_oval_shape': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/purple-oval-shape.webp`),
+  'image_dark_yellow_oval_shape': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/dark-yellow-oval-shape.webp`),
+  'image_red_oval_shape': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/red-oval-shape.webp`),
+  'image_vip_oval_shape': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/vip-oval-shape.webp`),
+  'image_congratulations': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/congratulations.webp`),
+
+  'image_time_bank_rule_1': getSource(require('../../screens/poker-tables/poker-table-view/assets/time-bank-rule-1.webp')),
+  'image_time_bank_rule_2': getSource(require('../../screens/poker-tables/poker-table-view/assets/time-bank-rule-2.webp')),
+
+  'image_cash_item_leaderboard': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/game-list/cash-games/cash-game-list-item/leaderboard-icon.webp`),
+
+  // Winner Popups
+  'image_bad_beat_hand_info_header_left': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/header_left.webp`),
+  'image_bad_beat_hand_info_header_right': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/header_right.webp`),
+  'image_bad_beat_hand_info_header_vs': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/vs.webp`),
+  'image_bad_beat_allin-flop': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/allin-flop.webp`),
+  'image_bad_beat_allin_pre_flop': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/allin-pre-flop.webp`),
+  'image_bad_beat_allin_turn': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/allin-turn.webp`),
+  'image_bad_beat_hand_info_footer_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/footer-bg.webp`),
+  'image_bad_beat_bg_win_loss': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/ic_won_or_lost_bg.webp`),
+
+  // BBC game type icons
+
+  'image_bad_beat_tournament': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/tournament.webp`),
+
+  // BBC rank images
+  'image_bad_beat_full_house': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/full-house.webp`),
+
+  'image_bad_beat_straight_flush': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/straight-flush.webp`),
+  'image_bad_beat_royal_flush': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/royal-flush.webp`),
+
+  // BBC hand info header
+  'image_bad_beat_given_unsel': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-list-header/given-unselected.webp`),
+  'image_bad_beat_received_unsel': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-list-header/received-unselected.webp`),
+  'image_bad_beat_given_sel': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-list-header/given-selected.webp`),
+  'image_bad_beat_received_sel': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-list-header/received-selected.webp`),
+
+  'image_video_play_button': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-common-modal/video-play-button.webp`),
+
+  'image_given_number_0': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/given_number_0.webp`),
+  'image_given_number_1': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/given_number_1.webp`),
+  'image_given_number_2': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/given_number_2.webp`),
+  'image_given_number_3': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/given_number_3.webp`),
+  'image_given_number_4': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/given_number_4.webp`),
+  'image_given_number_5': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/given_number_5.webp`),
+  'image_given_number_6': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/given_number_6.webp`),
+  'image_given_number_7': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/given_number_7.webp`),
+  'image_given_number_8': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/given_number_8.webp`),
+  'image_given_number_9': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/given_number_9.webp`),
+
+  'image_recieved_number_0': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/recieved_number_0.webp`),
+  'image_recieved_number_1': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/recieved_number_1.webp`),
+  'image_recieved_number_2': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/recieved_number_2.webp`),
+  'image_recieved_number_3': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/recieved_number_3.webp`),
+  'image_recieved_number_4': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/recieved_number_4.webp`),
+  'image_recieved_number_5': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/recieved_number_5.webp`),
+  'image_recieved_number_6': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/recieved_number_6.webp`),
+  'image_recieved_number_7': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/recieved_number_7.webp`),
+  'image_recieved_number_8': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/recieved_number_8.webp`),
+  'image_recieved_number_9': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/animated-numbers-with-images/recieved_number_9.webp`),
+
+  // Home Screen
+  'image_nps_music_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-home/nps-icon.webp`),
+  'image_payment_nudge_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-home/transaction-icon.webp`),
+  'image_placeholder_dark': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-home/placeholder-image-dark.webp`),
+  'image_placeholder_light': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-home/placeholder-image-light.webp`),
+  'username_alert': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-home/alert.webp`),
+
+  'header_wallet': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-home/header-wallet.webp`),
+
+  'image_app_launch_splash_placeholder': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-launch/app-launch-main/splash-image.webp`),
+  'image_door': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-debug/door.webp`),
+  'image_mode_prod': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-debug/mode-prod.webp`),
+  'image_mode_stage': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-debug/mode-stage.webp`),
+  'image_mode_test': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-debug/mode-test.webp`),
+  'image_ready': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-debug/ready.webp`),
+  'image_storybook': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-debug/storybook.webp`),
+  'image_playing_cards': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/playing-cards/playing_cards.webp`),
+  'image_suit': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/suit/suit.webp`),
+
+  'image_leaderboard_stats_coin': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-user-stats/coin.png`),
+  'image_leaderboard_stats_ledger': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-user-stats/ledger.png`),
+  'image_leaderboard_stats_lic': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-user-stats/lic.png`),
+  'image_leaderboard_stats_money': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-user-stats/money.png`),
+  'image_leaderboard_stats_rank': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-user-stats/rank.png`),
+  'image_leaderboard_stats_trophy': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-user-stats/trophy.png`),
+  'image_empty_box': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/empty-box.webp`),
+  'micro-stake-container': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/micro-stake-container/micro-stake-container.webp`),
+  'low-stake-container': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/low-stake-container/low-stake-container.webp`),
+  'nano-stake-container': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/nano-stake-container/nano-stake-container.webp`),
+  'mid-stake-container': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/mid-stake-container/mid-stake-container.webp`),
+  'high-stake-container': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/high-stake-container/high-stake-container.webp`),
+  'vip-stake-container': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/vip-stake-container.webp`),
+  'vip_stake_list_back': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/vip-list-item-back.webp`),
+
+  'image_shining_star': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/star-shine.webp`),
+  'image_cash_games_buy_in_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-my-tickets/cash-games-buy-in-icon.png`),
+  'image_guest_auto_logout': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/guest-screens/guest-auto-logout/guest-auto-logout.png`),
+  'image_alarm_clock': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney-details/alarm-clock.webp`),
+  'image_blind_structure': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney-details/blind-structure.webp`),
+  'image_game_cards': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney-details/game-cards.png`),
+  'image_games_chip': getImageResource('image_games_chip'), // Reused
+  'image_money': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney-details/money.png`),
+  'image_question': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney-details/question.png`),
+  'image_star': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney-details/star.png`),
+  'image_bug': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-drawer/bug.webp`),
+  'image_shadow_card': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-card/shadow/card-shadow.webp`),
+  'image_card_placeholder': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-card/shadow/card-placeholder.webp`),
+  'image_checkbox_checked': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/rn-elements/checked.png`),
+  'image_checkbox_unchecked': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/rn-elements/unchecked.png`),
+  'image_aof_allin_tile': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/game-list/all-in-or-fold/aof-game-list-item/aof-tile-allin.webp`),
+  'image_aof_fold_tile': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/game-list/all-in-or-fold/aof-game-list-item/aof-tile-fold.webp`),
+  'image_aof_buyin_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-cash-games/components/aof-buy-in-modal/aof-buy-in-bg.webp`),
+
+  'image_cash': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-hand-history/cash/cash.webp`),
+  'image_cash_new': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-hand-history/cash-new/cash-new.webp`),
+  'image_coin': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-hand-history/coin/coin.webp`),
+  'image_hands': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-hand-history/hands/hands.webp`),
+  'image_total_winnings': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard-user-model/total-winnings/total-winnings.webp`),
+  'image_buy_in_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-my-tickets-details/components/list-item/buy-in-icon.png`),
+  'image_money_earned': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/friends-invited/money-earned/money-earned.webp`),
+
+  'image_leaderboard_daily_winnings_banner': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/leaderboard-daily-winnings/banner-icon.png`),
+  'image_leaderboard_daily_winnings_no_winning': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/leaderboard-daily-winnings/no-winnings.png`),
+  'image_leaderboard_daily_winnings_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/leaderboard-daily-winnings/leaderboard-homepage-bg.png`), // Missing
+  'image_leaderboard_background_blue': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/leaderboard-daily-winnings/leaderboard-bg-blue.webp`),
+  'image_leaderboard_background_green': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/leaderboard-daily-winnings/leaderboard-bg-green.webp`),
+  'image_tourney_cup': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-winners/tourney-icon/tourney-icon.png`),
+  'image_share': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-private-games/share.png`),
+  'image_timer_left': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-private-games/time-left.png`),
+  'image_red_delete': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-private-games/red-delete.png`),
+  'image_blue_tick': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-private-games/blue-tick.png`),
+  'blinds_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-cash-games-item-modal/blinds-icon.png`),
+  'player_logo_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-cash-games-item-modal/player-logo-icon.png`),
+  'stakes_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-cash-games-item-modal/stakes-icon.png`),
+  'anonymous_available_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-cash-games-item-modal/anonymous-available-icon.webp`),
+  'rit_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-cash-games-item-modal/rit-icon.png`),
+  'straddle_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-cash-games-item-modal/straddle-icon.png`),
+  'image_open_table_white': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-highlight-active-table/open-table-icon-white.png`),
+  'image_open_table_yellow': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-highlight-active-table/open-table-icon-yellow.png`),
+
+  'image_hermes_logo': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-drawer/hermes-logo.png`),
+  'image_ios_logo': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-drawer/ios-logo.png`),
+  'image_android_logo': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-drawer/android-logo.png`),
+  'image_no_internet': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/generic-error-lottie/no-internet.webp`),
+  'image_no_results': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/generic-error-lottie/no-results.webp`),
+  'image_no_chats': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/generic-error-lottie/no-chats.webp`),
+  'image_no_leaderboard': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/generic-error-lottie/no-leaderboards.webp`),
+  'image_no_private_tables': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/generic-error-lottie/no-private-tables.webp`),
+  'image_cash_emoji': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/generic-error-lottie/cash-emoji.webp`),
+  'progress_drag_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/linear-progress/slider-drag-arrow.png`),
+  'progress_drag_icon_dark': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/linear-progress/slider-drag-arrow-dark.png`),
+
+  'image_ribbon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/custom-animated-button-with-lottie/ribbon.png`),
+  'image_arrow_forward': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/start-tutorial/arrow-forward.webp`),
+  'image_start_tutorial_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/start-tutorial/start-tutorial-background.webp`),
+  'image_learn_poker': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/start-tutorial/learn-poker.webp`),
+  'image_all_active_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney/all-active-icon.png`),
+  'image_nps_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney/nps-icon.png`),
+  'image_ppl_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney/ppl-icon.png`),
+  'image_satellites_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney/satellites-icon.png`),
+
+  'image_tournament_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/tourney/tourney-list-item/tournament-default-icon.webp`),
+  'image_satellite_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/tourney/tourney-list-item/tournament-ticket-icon.webp`),
+  'image_bounty_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/tourney/tourney-list-item/tournament-bounty-icon.webp`),
+  'image_multi_day_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/tourney/tourney-list-item/tournament-multi-day-icon.webp`),
+  'image_timer_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/tourney/tourney-list-item/tournament-timer-icon.png`),
+  'image_ribbon_lower': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/tourney/tourney-list-item/ribbon-lower.png`),
+  'image_ribbon_upper': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/tourney/tourney-list-item/ribbon-upper.png`),
+  'image_small_cup_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/tourney/tourney-list-item/small-cup-icon.png`),
+  'image_ticket_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/tourney/tourney-list-item/ticket-icon.png`),
+
+  'image_no_user': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney-details/image-no-user.webp`),
+  'image_leaderboard_badge_one': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/poker-special-series/leaderboard/leaderboard-badge-one.png`),
+  'image_leaderboard_badge_two': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/poker-special-series/leaderboard/leaderboard-badge-two.png`),
+  'image_leaderboard_badge_three': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/poker-special-series/leaderboard/leaderboard-badge-three.png`),
+
+  'image_play_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/audio-player-component/play.png`),
+  'image_pause_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/audio-player-component/pause.png`),
+
+  'image_time_bomb': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-sit-and-go/time-bomb/time-bomb.webp`),
+  'image_first_position_win': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-sit-and-go/1st/1st.webp`),
+  'image_player': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-sit-and-go/player/player.webp`),
+  'image_sng_regular_speed': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-sit-and-go/regular-speed/h-turbo.webp`),
+  'image_sng_turbo_speed': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-sit-and-go/turbo/h-turbo.webp`),
+  'image_sng_hyper_turbo_speed': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-sit-and-go/hyper-turbo/hh-turbo.webp`),
+  'image_sng_all_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-sit-and-go/all-icon.webp`),
+  'image_sng_heads_up_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-sit-and-go/heads-up-icon.webp`),
+  'image_sng_multi_way_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-sit-and-go/multi-way-icon.webp`),
+  'image_prize_ticket_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-sit-and-go/prize-ticket/prize-ticket.webp`),
+
+  // Filters
+  'image_filter_holdem': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-holdem.webp`),
+  'image_filter_plo': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-plo.webp`),
+  'image_filter_super_holdem': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-super-holdem.webp`),
+  'image_filter_low': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-low.webp`),
+  'image_filter_mid': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-mid.webp`),
+  'image_filter_high': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-high.webp`),
+  'image_filter_vip': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-vip.webp`),
+  'image_filter_fast': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-fast.webp`),
+  'image_filter_aof': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-aof.webp`),
+  'image_filter_featured': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-featured.webp`),
+  'image_filter_finished': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-finished.webp`),
+  'image_filter_started': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-started.webp`),
+  'image_filter_satellite': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-satellite.webp`),
+  'image_filter_upcoming': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-upcoming.webp`),
+  'image_filter_buy_in': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-buy-in.webp`),
+  'image_filter_my_tourney': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-my-tourney.webp`),
+
+  'image_refer_invite_banner': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/invite-banner/refer-invite-banner.png`),
+  'image_code_copy': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/invite-banner/Copy.png`),
+  'image_whatsapp_white': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/invite-banner/Whatsapp.png`),
+  'images_arrow_right': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/refer-&-earn/arrow-right.webp`),
+  'image_bonus_left': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/refer-&-earn/bonus-left.webp`),
+  'image_byot': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/refer-&-earn/byot.webp`),
+  'image_check_earnings': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/refer-&-earn/check-earnings.webp`),
+  'image_earn_more': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/refer-&-earn/earn-more.webp`),
+
+  'image_refer_invite_left': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/refer-&-earn/invite-left.webp`),
+  'image_more_merrier': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/refer-&-earn/more-merrier.webp`),
+  'image_next_milestone': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/refer-&-earn/next-milestone.webp`),
+
+  'image_refer_hiw_performance': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/refer-&-earn/performance-bonus.webp`),
+  'image_share_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/refer-&-earn/raf-share.webp`),
+  'images_refer_kyc': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/refer-&-earn/refer-kyc.webp`),
+  'image_refer_target': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/refer-&-earn/refer-target.webp`),
+
+  'image_refer_nudge_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-more-refer-a-friend/friends-invited/nudge-icon.png`),
+  'image_footer_referral_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/navigation/icon-footer-tab/footer-refer-icon.webp`),
+  'image_referral_empty_screen': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/referral-reward-popup-modal/refer-and-earn-empty-screen.webp`),
+  'image_referral_popup_modal': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/referral-reward-popup-modal/refer-and-earn-popup-modal.webp`),
+  'image_star_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/referral-reward-popup-modal/star.webp`),
+
+  'image_placeholder': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/custom-native-components/placeholder-image.jpg`),
+  'image_placeholder_transparent': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/custom-native-components/placeholder-image-transparent.png`),
+
+  'image_satellite_step_satty': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney-satellite-explanation/step-satty.webp`),
+  'image_satellite_tickets': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney-satellite-explanation/tickets.webp`),
+  'image_satellite_multi_flight': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney-satellite-explanation/multi-flight.webp`),
+  'image_no_internet_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/oge-authorization/no-internet.webp`),
+  'image_bulb': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/screen-blocker/bulb.webp`),
+  'baazi_fair_play': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/screen-blocker/baazi-fair-play.webp`),
+  'image_zoom_list': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-cash-games/zoom-card-icon.png`),
+  'image_switch_logo_yellow': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-cash-games/switch-logo-yellow.webp`),
+  'tick_circle': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/screen-blocker/tick-circle.webp`),
+  'image_aof_tag': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-hand-history/allin-fold/allin-fold-tag.webp`),
+
+  'more_app_appearance_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-app-appearnace-icon.webp`),
+  'more_game_settings_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-game-settings-icon.webp`),
+  'more_app_updates_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-app-updates-icon.webp`),
+  'more_app_music_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-app-music-icon.webp`),
+  'more_security_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-security-icon.webp`),
+  'more_invite_friends_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-invite-friends-icon.webp`),
+  'more_careers_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-careers-icon.webp`),
+  'more_helpdesk_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-helpdesk-icon.webp`),
+  'more_legality_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-legality-icon.webp`),
+  'more_logout_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-logout-icon.webp`),
+  'more_poker_school_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-poker-school-icon.webp`),
+  'more_privacy_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-privacy-icon.webp`),
+  'more_responsible_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-responsible-icon.webp`),
+  'more_rng_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-rng-icon.webp`),
+  'more_terms_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-terms-icon.webp`),
+  'more_about_us_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-about-us-icon.webp`),
+  'heart_attack_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/heart-attack.webp`),
+  'more_how_to_play_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-how-to-play-icon.webp`),
+  'more_fairplay_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-main/more-fairplay-icon.webp`),
+
+  'image_confetti': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/how-to-card/confetti.png`),
+  'image_ftd_unlocked': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/how-to-card/open-lock.png`),
+  'image_ftd_poker_table': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/how-to-card/poker-table.png`),
+  'image_ftd_coins_cash': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/how-to-card/coins-cash.png`),
+  'image_ftd_casino': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/how-to-card/casino-app.png`),
+
+  'ftd_home_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/ftd-bonus-tile-view/ftd-bg.png`),
+  'image_ftd_release': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/how-to-card/image-ftd-release.png`),
+  'my_career_score': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-game-profile/score.png`),
+  'my_career_clock': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-game-profile/clock.png`),
+  'image_turbo_tag_light': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-cash-games-item-modal/turbo-tag-light.webp`),
+  'image_turbo_tag_dark': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-cash-games-item-modal/turbo-tag-dark.webp`),
+  'image_turbo_tag_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-cash-games-item-modal/turbo-tag-bg.webp`),
+  'image_heads_up_tag_light': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-cash-games-item-modal/heads-up-tag-light.webp`),
+  'image_heads_up_tag_dark': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-cash-games-item-modal/heads-up-tag-dark.webp`),
+
+  'update_username_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/update-username-banner/update-username-background.webp`),
+
+  'edit_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-drawer/edit_icon.png`),
+  'bonus_image': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/post-signup-bonus/bonus_image.png`),
+  'how_to_play_tile_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/how-to-play-tile-view/learn-video.webp`),
+  'welcome_page': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/welcome-user/welcome-page.webp`),
+  'image_pokerbaazi': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/welcome-user/pokerbaazi.webp`),
+  'beg_player_button': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/welcome-user/beg-player-button.webp`),
+  'pro_player_button': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/welcome-user/pro-player-button.webp`),
+  'beg_player_avatar': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/welcome-user/beg-player-avatar.webp`),
+  'pro_player_avatar': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/welcome-user/pro-player-avatar.webp`),
+  'arrow_select': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/welcome-user/arrow-select.webp`),
+  'beg_user_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/loading-experience/beg-user-bg.webp`),
+  'pro_user_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/loading-experience/pro-user-bg.webp`),
+  'achievements_badge_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/loading-experience/achievements-badge-bg.webp`),
+  'image_poker_excellence': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/loading-experience/poker-excellence.webp`),
+  'image_poker_usercount': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/loading-experience/poker-usercount.webp`),
+  'image_poker_prizemoney': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/loading-experience/poker-prizemoney.webp`),
+
+  'close_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/video-home/close-icon.webp`),
+  'full_screen_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/video-home/full-screen-icon.webp`),
+
+  'poker_school_intro_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/poker-school-intro/poker-school-intro-bg.webp`),
+  'poker_school_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/poker-school-intro/poker-school-icon.webp`),
+
+  'image_target_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/personalised-targets-profile-drawer-tile/target-icon.webp`),
+  'image_right_arrow_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/personalised-targets-profile-drawer-tile/right-target-arrow.webp`),
+  'target_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/personalised-targets-bottom-modal/target-background.webp`),
+  'target_details_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/target-details-bg.webp`),
+  'close_circle_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/close-circle.webp`),
+  'target_coins': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/target-coins.webp`),
+  'progress_coin': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/progress-coin.webp`),
+  'progress_head': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/progress-head.webp`),
+  'claim_milestone_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/claim-milestone-bg.webp`),
+  'milestone_claimed': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/milestone-claimed.webp`),
+  'thin_check': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/thin-check.webp`),
+  'milestone_money': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/milestone-money.webp`),
+  'milestone_coin_shadow': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/milestone-coin-shadow.webp`),
+  'money_coin': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/money-coin.webp`),
+  'expired_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-expired-targets/expired-bg.webp`),
+  'expired_bg_overlay': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-expired-targets/expired-bg-overlay.webp`),
+  'expired_tag': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-expired-targets/expired-tag.webp`),
+  'expired_details_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-expired-targets/expired-details-bg.webp`),
+
+  'target_summary_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-target-summary/target-summary-bg.webp`),
+  'target_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-target-summary/target-icon.webp`),
+  'no_claim_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-target-summary/no-claim-icon.webp`),
+  'active_target_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-target-summary/active-target-bg.webp`),
+  'active_target_overlay': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-target-summary/active-target-overlay.webp`),
+  'active_target_tag': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-target-summary/active-target-tag.webp`),
+  'recent_claim_target_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-target-summary/recent-claim-icon.webp`),
+  'target_trophy': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-target-summary/target-trophy.webp`),
+  'no_active_target': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-target-summary/no-active-target.webp`),
+  'image_coins_stack': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/personalised-targets-home-screen-tile/coins-stack.webp`),
+  'image_target': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/personalised-targets-home-screen-tile/target.webp`),
+  'image_ticket_stub_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-all-tickets/ticket-stub-bg.webp`),
+  'image_dotted_divider': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-all-tickets/dotted-divider-line.webp`),
+  'no_claimed_details': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-coins-ledger/no-claimed-details.webp`),
+  'target_claim_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/claim-bg.webp`),
+  'app_theme_auto': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-theme/app-theme-auto.webp`),
+  'app_theme_light': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-theme/app-theme-light.webp`),
+  'app_theme_dark': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-settings/app-settings-theme/app-theme-dark.webp`),
+  'milestone_1': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/milestone-1.webp`),
+  'milestone_2': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/milestone-2.webp`),
+  'milestone_3': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/milestone-3.webp`),
+  'milestone_4': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/milestone-4.webp`),
+  'milestone_5': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/milestone-5.webp`),
+  'td_arc_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/td-arc-bg.webp`),
+  'target_details_header_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/target-details-header-bg.webp`),
+  'expired_target_header_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-expired-targets/expired-target-header-bg.webp`),
+  'image_claimed_milestone_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/completed-icon.webp`),
+
+  'image_prize_hint': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/personalised-targets-target-details/claim-hint.webp`),
+
+  'image_payment_failed': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/payment-nudge/payment-failed.webp`),
+  'image_payment_success': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/payment-nudge/payment-success.webp`),
+  'image_payment_in_progress': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/payment-nudge/payment-inprogress.webp`),
+  'image_buyIn_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/buyIn-icon.webp`),
+  'image_leaderboard_flag': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-flag.webp`),
+  'image_coin_stack_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/coins.webp`),
+  'image_rank_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/rank.webp`),
+  'image_is_live_in': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/live-in.webp`),
+  'image_leaderboard_not_started': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-not-started.webp`),
+  'image_nps_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/nps-leaderboard-bg.webp`),
+  'image_nps_gold_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/gold-medal.webp`),
+  'image_nps_silver_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/silver-medal.webp`),
+  'image_nps_bronze_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/bronze-medal.webp`),
+  'image_lic_1': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/lic-1.webp`),
+  'image_lic_2': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/lic-2.webp`),
+  'image_lic_3': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/lic-3.webp`),
+  'image_question_circle': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/question-circle.webp`),
+  'image_recent_winning_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/recent-winning-bg.webp`),
+  'image_no_winning': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/no-winning.webp`),
+  'image_winnings': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/winnings.webp`),
+  'image_leaderboard_money': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/money.webp`),
+  'image_leaderboard_rank': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/rank.webp`),
+  'image_insurance': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/insurance.webp`),
+  'image_calendar': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/calender.webp`),
+  'image_is_active': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/active-dot.webp`),
+  'image_profit_micro': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/profits-micro/profits_micro.webp`),
+  'image_profit_low': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/profits-low/profits_low.webp`),
+  'image_profit_mid': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/profits-mid/profits_mid.webp`),
+  'image_profit_high': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/profits-high/profits_high.webp`),
+  'leaderboard_button': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/leaderboard-button/leaderboard-button.webp`),
+  'image_leaderboard_medal_1': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/gold-medal.webp`),
+  'image_leaderboard_medal_2': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/silver-medal.webp`),
+  'image_leaderboard_medal_3': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/bronze-medal.webp`),
+
+  'image_vip_stake_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/vip-stake-background.webp`),
+
+  'image_user_rank_vip_backdrop': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/rank-item-vip-backdrop.webp`),
+  'image_user_rank_winner_vip_backdrop': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/user-rank-vip-winner-backdrop.webp`),
+
+  'image_sun_rays': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/sun-rays.webp`),
+  'image_big_arrow': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/big-arrow.webp`),
+  'image_vip_arrow': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/vip-arrow-right.webp`),
+  'image_double_quote': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/double-quote.webp`),
+  'image_money_bag_2': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/money-bag.webp`),
+  'image_left_quote': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/my-leaderboard/left-double-quote.webp`),
+  'image_gold_person': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/gold-person.webp`),
+  'image_sun': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/sun-icon/sun-icon.webp`),
+  'image_chip_micro': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/chip-micro.webp`),
+  'image_chip_low': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/chip-low.webp`),
+  'image_chip_mid': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/chip-mid.webp`),
+  'image_chip_high': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/chip-high.webp`),
+  'image_chip_vip': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/chip-vip.webp`),
+  'image_small_cup_3d_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard/trophy-3d.webp`),
+
+  'image_deal_icon_lobby': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-tourney-details/components/deal-making/deal-icon-tourney.webp`),
+
+  'image_nps_bottom_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/navigation/tab-bar-icon-nps/nps-bottom-icon.png`),
+  'image_glowing_tab': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/custom-animated-tab/glowing-tab.webp`),
+
+  'image_super_holdem_logo': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/game-list/cash-games/cash-game-list-item/super-holdem-logo.webp`),
+
+  'image_bbc_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-drawer/bbc-icon.webp`),
+  'image_fingerprint_thumb': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/slide-to-unlock/fingerprint-button.webp`),
+  'image_biometrics_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/authorization/authorization-biometrics/biometrics-bg.webp`),
+
+  // BBC game type icons
+  'image_bad_beat_aof': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/aof.webp`),
+  'image_bad_beat_cash_blue': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/cash-blue.webp`),
+  'image_bad_beat_cash': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/cash.webp`),
+  'image_bad_beat_freeroll': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/freeroll.webp`),
+  'image_bad_beat_switch': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/switch.webp`),
+  'image_bad_beat_practice': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/practice.webp`),
+  'image_bad_beat_sng': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/sng.webp`),
+
+  // BBC rank images
+  'image_bad_beat_high_card': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/high-card.webp`),
+  'image_bad_beat_pair': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/pair.webp`),
+  'image_bad_beat_two_pair': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/two-pair.webp`),
+  'image_bad_beat_3_kind': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/3-ofa-kind.webp`),
+  'image_bad_beat_straight': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/straight.webp`),
+  'image_bad_beat_flush': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/flush.webp`),
+  'image_bad_beat_4_kind': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/bad-beat-hand-info-card/4-ofa-kind.webp`),
+
+  // BBC hand info header
+  'image_background_pattern': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/showdown-hands/bg-pattern.webp`),
+  'image_total_hands_circle': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/showdown-hands/total-hands.webp`),
+  'image_run_meter_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/run-meter/run-meter-icon.webp`),
+  'image_run_meter_text_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/run-meter/run-meter-text-bg.webp`),
+  'image_my_bad_beats_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/my-bad-beats/my-bad-beats-bg.webp`),
+  'image_bad_beat_blur_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/components/my-bad-beats/my-bad-beats-blur-bg.webp`),
+  'image_no_bad_beat_given': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/no-bad-beat-given.webp`),
+  'image_no_bad_beat_received': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/bad-beat-counter/no-bad-beat-received.webp`),
+  'image_drawer_ev_line_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-hand-history-item-modal/ev-chop-line-bg.webp`),
+  'image_drawer_ev_line_bg_dark': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-hand-history-item-modal/ev-chop-line-bg-dark.webp`),
+
+  // poker-tv
+  'view_all_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/video-component/view-all-icon.webp`),
+  'play_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/video-component/play-icon.webp`),
+  'series_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/video-component/series-icon.webp`),
+  'share_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/video-component/share-icon.png`),
+  'thumbnail_sample': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/video-component/thumbnail.png`),
+  'image_learn_tab_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/navigation/poker-tv-navigator/learn-tab-icon.webp`),
+  'image_learn_tab_icon_focused': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/navigation/poker-tv-navigator/learn-tab-icon-focused.webp`),
+  'image_poker_tv_tab_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/navigation/poker-tv-navigator/poker-tv-tab-icon.webp`),
+  'image_poker_tv_tab_icon_focused': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/navigation/poker-tv-navigator/poker-tv-tab-icon-focused.webp`),
+  'image_translate_english': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/poker-tv-video-details/translate-english.webp`),
+  'image_translate_hindi': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/poker-tv-video-details/translate-hindi.webp`),
+  'image_poker_shorts_play': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/poker-tv-shorts/play.webp`),
+  'image_poker_tv_no_content': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/poker-tv-home/components/poker-tv-empty-list-component/poker-tv-no-content.webp`),
+
+  // facebook picture
+  'facebook_logo': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-my-info-modal/facebook.webp`),
+  'facebook_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-my-info-modal/facebook-background.webp`),
+  'sync_light': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-my-info-modal/sync-light.webp`),
+  'sync_dark': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-my-info-modal/sync-dark.webp`),
+  'delete_light': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-my-info-modal/delete-light.webp`),
+  'delete_dark': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-my-info-modal/delete-dark.webp`),
+
+  'image_leaderboard_plo_tile': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard-v2/plo-tile.webp`),
+  'image_leaderboard_my_leaderboard_tile': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard-v2/my-leaderboard-tile.webp`),
+  'image_leaderboard_texas_tile': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard-v2/texas-tile.webp`),
+  'image_trophy': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard-v2/trophy.webp`),
+  'image_leaderboard_badge': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard-v2/badge.webp`),
+  'image_leaderboard_coins': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/drawer-leaderboard-v2/coins.webp`),
+
+  // Leaderboard winnings
+  'image_trophy_lb': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/leaderboard-winnings/trophy.webp`),
+  'image_coins_lb': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/leaderboard-winnings/coins.webp`),
+
+  // Private table images
+  'image_private_home_header': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-private-games-v2/private-home-header-image.webp`),
+  'image_private_join_header': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-private-games-v2/private-join-header-image.webp`),
+  'image_private_share_header': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-private-games-v2/private-share-header-image.webp`),
+  'join_table_cta': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-private-games-v2/join-table-cta.webp`),
+  'create_table_cta': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-private-games-v2/create-table-cta.webp`),
+  'join_cta': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-private-games-v2/join-cta.webp`),
+  'private_plus_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-private-games-v2/create-plus-icon.webp`),
+  'private_searchbar': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-private-games-v2/search-bar.webp`),
+  'private_delete_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-private-games-v2/delete-icon.webp`),
+
+  // Money Maker Images
+  'medal_rank_1': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/money-maker/medal-rank-1.webp`),
+  'medal_rank_2': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/money-maker/medal-rank-2.webp`),
+  'medal_rank_3': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/money-maker/medal-rank-3.webp`),
+  'money_maker_gold_ring': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/money-maker/money-maker-gold-ring.webp`),
+  'money_maker_silver_ring': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/money-maker/money-maker-silver-ring.webp`),
+  'money_maker_bronze_ring': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/money-maker/money-maker-bronze-ring.webp`),
+  'silver_label': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/money-maker/silver-label.webp`),
+  'bronze_label': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/money-maker/bronze-label.webp`),
+  'gold_label': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/money-maker/gold-label.webp`),
+  'image_chip_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/header-add-cash-button/chip.webp`),
+  'image_no_notifications': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-inbox/no-notifications.webp`),
+
+  // Missions
+  'image_missions_money_bag': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/missions/money-bag.webp`),
+  'image_missions_target_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/missions/missions-target.webp`),
+  'image_missions_coins_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/missions/missions-coins.webp`),
+  'image_missions_screen_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/missions/missions-bg.webp`),
+  'image_missions_rewards_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/missions/reward-bg.webp`),
+  'image_mission_dart': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-drawer/mission-dart.webp`),
+  'image_mission_dart_light': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-drawer/mission-dart-light.webp`),
+  'image_no_missions': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/missions/no-missions.webp`),
+
+  // Raise A Bug Images
+  'image_technical_issue': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raise-a-bug/components/raise-a-bug-category-list/technical-issue.webp`),
+  'image_unfair_gameplay': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raise-a-bug/components/raise-a-bug-category-list/unfair-gameplay.webp`),
+  'image_report_issue': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raise-a-bug/components/raise-a-bug-ingress-button/report-issue.webp`),
+  'image_success_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raise-a-bug/success.webp`),
+  'image_failed_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raise-a-bug/error.webp`),
+  'image_warning_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raise-a-bug/warning.webp`),
+
+  // refer a friend
+  'image_reward_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raf-with-referral/reward-icon.webp`),
+  'image_clock_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raf-with-referral/clock.webp`),
+  'image_cash_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raf-with-referral/cash.webp`),
+  'image_whatsapp': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raf-with-referral/whatsapp.webp`),
+  'image_contacts': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raf-with-referral/contacts.webp`),
+  'image_blue_share': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raf-with-referral/share.webp`),
+  'image_white_share': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raf-with-referral/share-white.webp`),
+  'image_connector': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raf-with-referral/connector.webp`),
+  'image_player_single': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raf-without-referral/player.webp`),
+  'image_player_two': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raf-without-referral/player-two.webp`),
+  'image_player_three': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raf-without-referral/player-three.webp`),
+  'image_player_multi': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raf-without-referral/player-multi.webp`),
+  'image_down_arrow': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/raf-without-referral/down-arrow.webp`),
+
+  // Tournament Winners
+  'image_amount_background': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/tournament-winners/amount-background.webp`),
+  'image_winner_header': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/tournament-winners/winner-header.webp`),
+  'image_winner_card_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/tournament-winners/winner-card-background.webp`),
+  'image_champion_header': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/tournament-winners/champion-header.webp`),
+  'image_deal': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/tournament-winners-final-table/deal.webp`),
+  'image_ipm_logo': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/tournament-winners/ipm-logo.webp`),
+  'image_profile_last_item': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/tournament-winners/profile-circles.webp`),
+  'image_ipm_main_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/tournament-winners/background.webp`),
+  'image_ipm_main_bg_header': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/tournament-winners/header.webp`),
+  'image_gradient_arrow': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/tournament-winners/gradient-arrow.webp`),
+  'image_gradient_divider': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/tournament-winners/gradient-divider.webp`),
+  'image_profile_share': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/tournament-winners/ipm-share-icon.webp`),
+  'image_final_table_screen_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/tournament-winners-final-table/final-table-bg.webp`),
+  'image_last_card_data': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/tournament-winners/last-card-data.webp`),
+  'image_ipm_no_internet': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/tournament-winners/something-went-wrong-ipm.webp`),
+
+  // GOAT Winners
+  'image_goat_header': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/bg-top.webp`),
+  'image_goat_main': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/bg-bottom.webp`),
+  'image_goat_card': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/card-bg.webp`),
+  'image_goat_amount_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/divider.webp`),
+  'image_goat_gradient_divider': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/decorative-divider.webp`),
+  'image_goat_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-bg.webp`),
+  'image_goat_share': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-share.webp`),
+  'image_goat_summary_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-summary-bg.webp`),
+  'image_goat_summary_header': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-summary-header.webp`),
+  'image_goat_rank_one': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-rank-one.webp`),
+  'image_goat_rank_two': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-rank-two.webp`),
+  'image_goat_rank_three': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-rank-three.webp`),
+  'image_goat_rank_four': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-rank-four.webp`),
+  'image_goat_rank_five': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-rank-five.webp`),
+  'image_goat_rank_six': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-rank-six.webp`),
+  'image_goat_rank_seven': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-rank-seven.webp`),
+  'image_goat_rank_eight': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-rank-eight.webp`),
+  'image_goat_rank_summary': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-summary.webp`)
+}
+
+export type RemoteImageType = (keyof typeof remoteImageMap)
+
 const ImageMap = {}
 
-export const getImage = (key: ImageType): CustomImageSource => {
-  if (!ImageMap[key]) {
-    ImageMap[key] = getImageResource(key)
+export const getImage = (key: ImageType | RemoteImageType): CustomImageSource => {
+  if (remoteImageMap[key] && !ImageMap[key]) {
+    ImageMap[key] = remoteImageMap[key]
+  } else if (!ImageMap[key]) {
+    ImageMap[key] = getImageResource(key as ImageType)
   }
   return ImageMap[key]
 }

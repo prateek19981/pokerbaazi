@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { RefreshControl, ScrollView, View } from 'react-native'
+import { Alert, RefreshControl, View, ScrollView } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import Reanimated, { runOnJS, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'

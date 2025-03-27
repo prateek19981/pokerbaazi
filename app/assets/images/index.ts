@@ -1,5 +1,6 @@
 import { CustomImageSource } from '@components'
 import { getImage } from './images-pokerbaazi'
+import { config } from '@config'
 
 export { getOFCDeckCardImage, getPokerDeckCardImage, getPokerDeckCardFanImage, AllCards, CARD_ASPECT_RATIO } from './images-poker-cards'
 export type { DeckType, CardType, CardFanType } from './images-poker-cards'
@@ -11,6 +12,10 @@ export { getImage, AllImages } from './images-pokerbaazi'
 export type { ImageType } from './images-pokerbaazi'
 export { getOFCFantasyCountImage, OFCFantasyLetters } from './images-ofc'
 export type { OFCFantasyLettersType } from './images-ofc'
+
+export const STATIC_IMAGE_CONFIG_BASE_URL = `${config.STATIC_IMAGE_CONFIG_BASE_URL}/assets`
+
+export { remoteImageMap } from './images-pokerbaazi'
 
 export const getLbRankImage = (lbRank: number): CustomImageSource | null => {
   lbRank = Number(lbRank)

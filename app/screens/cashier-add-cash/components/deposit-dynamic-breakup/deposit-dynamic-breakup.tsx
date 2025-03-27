@@ -87,7 +87,7 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
           <CustomLinearGradient colors={ gstNoteColors } angle={180} style={styles.Gst100PercentContainer}>
             {userGstCollectionRate
               ? <SVGS.CoinIcon width={14} height={14} />
-              : <SVGS.CelebrationIcon width={14} height={14} />}
+              : <SVGS.CelebrationIcon width={22} height={21} style={styles.ConfettiIcon}/>}
             <CustomText style={styles.Gst100PercentText}>{userGstCollectionRate ? `${userGstCollectionRate}% of GST levied. Tap to see break down.` : 'Get 100% of requested amount as Deposit Balance'}</CustomText>
           </CustomLinearGradient>
         </CustomTouchableOpacity>

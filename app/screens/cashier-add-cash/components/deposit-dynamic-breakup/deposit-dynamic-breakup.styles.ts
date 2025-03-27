@@ -270,4 +270,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       height: 16,
       width: 16,
     },
+
+    ConfettiIcon: {position: 'absolute', left: 20}
   })

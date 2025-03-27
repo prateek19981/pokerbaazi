@@ -19,11 +19,10 @@ import { useTheme } from '@theme'
 import { makeStyles } from './tax-ledger-reset.styles'
 import Animated, { runOnJS, useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 import Collapsible from 'react-native-collapsible'
-import DownloadCircular from '../../assets/svgs/download-circular.svg'
-import ThingMind from '../../assets/svgs/thing-in-mind.svg'
-import DownloadIcon from '../../assets/svgs/download-icon.svg'
+
+
 import { config } from '@config'
-import { getImage } from '@assets'
+import { getImage, SVGS } from '@assets'
 
 const questionsData = [
   {
@@ -236,7 +235,7 @@ export const TaxLedgerReset: FunctionComponent = observer(() => {
           }
         </CustomText>
         <CustomTouchableOpacity style={styles.DownloadCircularButton} onPress={downloadLedgerCircular}>
-          <DownloadCircular />
+          <SVGS.DownloadCircular />
           <CustomText style={styles.DownloadCircularText}>{'Download Circular'}</CustomText>
         </CustomTouchableOpacity>
       </CustomView>
@@ -246,7 +245,7 @@ export const TaxLedgerReset: FunctionComponent = observer(() => {
   const ThingsToNote = () => (
     <CustomView style={styles.TipsContainer}>
       <CustomView style={styles.TipsContainerRow}>
-        <ThingMind />
+        <SVGS.ThingMind />
         <CustomText style={styles.TipsHeading}>{'Things To Note'}</CustomText>
       </CustomView>
       <CustomView style={styles.FlexDirectionRow}>
@@ -308,7 +307,7 @@ export const TaxLedgerReset: FunctionComponent = observer(() => {
               </CustomView>
               {tdsDeductionDetails()}
               <CustomTouchableOpacity style={styles.DownloadStatementButton} onPress={onDownload}>
-                <DownloadIcon />
+                <SVGS.DownloadIcon />
                 <CustomText style={styles.DownloadText}>{'Download Financial Statement - FY’24-25'}</CustomText>
               </CustomTouchableOpacity>
             </CustomView>

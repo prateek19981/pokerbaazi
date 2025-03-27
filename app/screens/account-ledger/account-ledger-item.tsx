@@ -5,8 +5,6 @@ import { CustomText, CustomView } from '@components'
 import ErrorInfoIcon from '../../components/transactions-cta-modal/assets/error-info-icon.svg'
 import { addCommasToNumber, DATE_FORMAT, getFormattedDate } from '@utils'
 import React from 'react'
-import AmountIncrease from '../../assets/svgs/amount-increase.svg'
-import AmountDecrease from '../../assets/svgs/amount-decrease.svg'
 import { SVGS } from '@assets'
 export const AccountLedgerItem = (props) => {
   const { colors } = useTheme()
@@ -22,7 +20,7 @@ export const AccountLedgerItem = (props) => {
           <CustomText numberOfLines={1} style={styles.FieldValue}>
             ₹{addCommasToNumber(+value)}
           </CustomText>
-          {amountStatus !== '' && (amountStatus === 'down' ? <AmountDecrease /> : <AmountIncrease />)}
+          {amountStatus !== '' && (amountStatus === 'down' ? <SVGS.AmountDecrease /> : <SVGS.AmountIncrease />)}
         </CustomView>
         <CustomText style={styles.FieldName}>{name}</CustomText>
       </View>

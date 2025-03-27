@@ -1,5 +1,6 @@
-import { getSource } from '@baazi-games/rn-utils-images'
+import { getRemoteSource } from '@baazi-games/rn-utils-images'
 import { StoreRef } from '@models'
+import { STATIC_IMAGE_CONFIG_BASE_URL } from '@assets'
 
 export const AllAvatarImages = [
   'none',
@@ -42,41 +43,41 @@ export const isValidAvatarImageType = (x: any): x is AvatarImageType => AllAvata
 
 const getAvatarResource = (key: AvatarImageType) => {
   switch (key) {
-    case 'none' : return getSource(require('../../components/icon-avatar/assets/avatar-1.webp'))
-    case 'image_avatar_1': return getSource(require('../../components/icon-avatar/assets/avatar-1.webp'))
-    case 'image_avatar_2': return getSource(require('../../components/icon-avatar/assets/avatar-2.webp'))
-    case 'image_avatar_3': return getSource(require('../../components/icon-avatar/assets/avatar-3.webp'))
-    case 'image_avatar_4': return getSource(require('../../components/icon-avatar/assets/avatar-4.webp'))
-    case 'image_avatar_5': return getSource(require('../../components/icon-avatar/assets/avatar-5.webp'))
-    case 'image_avatar_6': return getSource(require('../../components/icon-avatar/assets/avatar-6.webp'))
-    case 'image_avatar_7': return getSource(require('../../components/icon-avatar/assets/avatar-7.webp'))
-    case 'image_avatar_8': return getSource(require('../../components/icon-avatar/assets/avatar-8.webp'))
-    case 'image_avatar_9': return getSource(require('../../components/icon-avatar/assets/avatar-9.webp'))
-    case 'image_avatar_10': return getSource(require('../../components/icon-avatar/assets/avatar-10.webp'))
-    case 'image_avatar_11': return getSource(require('../../components/icon-avatar/assets/avatar-11.webp'))
-    case 'image_avatar_12': return getSource(require('../../components/icon-avatar/assets/avatar-12.webp'))
-    case 'image_avatar_13': return getSource(require('../../components/icon-avatar/assets/avatar-13.webp'))
-    case 'image_avatar_14': return getSource(require('../../components/icon-avatar/assets/avatar-14.webp'))
-    case 'image_avatar_15': return getSource(require('../../components/icon-avatar/assets/avatar-15.webp'))
-    case 'image_avatar_16': return getSource(require('../../components/icon-avatar/assets/avatar-16.webp'))
-    case 'image_avatar_17': return getSource(require('../../components/icon-avatar/assets/avatar-17.webp'))
-    case 'image_avatar_18': return getSource(require('../../components/icon-avatar/assets/avatar-18.webp'))
-    case 'image_avatar_19': return getSource(require('../../components/icon-avatar/assets/avatar-19.webp'))
-    case 'image_avatar_20': return getSource(require('../../components/icon-avatar/assets/avatar-20.webp'))
-    case 'image_avatar_21': return getSource(require('../../components/icon-avatar/assets/avatar-21.webp'))
-    case 'image_avatar_22': return getSource(require('../../components/icon-avatar/assets/avatar-22.webp'))
-    case 'image_avatar_23': return getSource(require('../../components/icon-avatar/assets/avatar-23.webp'))
-    case 'image_avatar_24': return getSource(require('../../components/icon-avatar/assets/avatar-24.webp'))
-    case 'image_avatar_25': return getSource(require('../../components/icon-avatar/assets/avatar-25.webp'))
-    case 'image_avatar_26': return getSource(require('../../components/icon-avatar/assets/avatar-26.webp'))
-    case 'image_avatar_27': return getSource(require('../../components/icon-avatar/assets/avatar-27.webp'))
-    case 'image_avatar_28': return getSource(require('../../components/icon-avatar/assets/avatar-28.webp'))
+    case 'none' : return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-1.webp`)
+    case 'image_avatar_1': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-1.webp`)
+    case 'image_avatar_2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-2.webp`)
+    case 'image_avatar_3': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-3.webp`)
+    case 'image_avatar_4': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-4.webp`)
+    case 'image_avatar_5': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-5.webp`)
+    case 'image_avatar_6': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-6.webp`)
+    case 'image_avatar_7': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-7.webp`)
+    case 'image_avatar_8': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-8.webp`)
+    case 'image_avatar_9': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-9.webp`)
+    case 'image_avatar_10': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-10.webp`)
+    case 'image_avatar_11': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-11.webp`)
+    case 'image_avatar_12': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-12.webp`)
+    case 'image_avatar_13': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-13.webp`)
+    case 'image_avatar_14': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-14.webp`)
+    case 'image_avatar_15': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-15.webp`)
+    case 'image_avatar_16': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-16.webp`)
+    case 'image_avatar_17': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-17.webp`)
+    case 'image_avatar_18': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-18.webp`)
+    case 'image_avatar_19': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-19.webp`)
+    case 'image_avatar_20': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-20.webp`)
+    case 'image_avatar_21': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-21.webp`)
+    case 'image_avatar_22': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-22.webp`)
+    case 'image_avatar_23': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-23.webp`)
+    case 'image_avatar_24': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-24.webp`)
+    case 'image_avatar_25': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-25.webp`)
+    case 'image_avatar_26': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-26.webp`)
+    case 'image_avatar_27': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-27.webp`)
+    case 'image_avatar_28': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/avatar-28.webp`)
 
-    case 'tutorial_image_avatar_101': return getSource(require('../../components/icon-avatar/assets/tutorial-avatar-1.webp'))
-    case 'tutorial_image_avatar_102': return getSource(require('../../components/icon-avatar/assets/tutorial-avatar-2.webp'))
-    case 'tutorial_image_avatar_103': return getSource(require('../../components/icon-avatar/assets/tutorial-avatar-3.webp'))
-    case 'tutorial_image_avatar_104': return getSource(require('../../components/icon-avatar/assets/tutorial-avatar-4.webp'))
-    case 'tutorial_image_avatar_105': return getSource(require('../../components/icon-avatar/assets/tutorial-avatar-5.webp'))
+    case 'tutorial_image_avatar_101': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/tutorial-avatar-1.webp`)
+    case 'tutorial_image_avatar_102': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/tutorial-avatar-2.webp`)
+    case 'tutorial_image_avatar_103': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/tutorial-avatar-3.webp`)
+    case 'tutorial_image_avatar_104': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/tutorial-avatar-4.webp`)
+    case 'tutorial_image_avatar_105': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/icon-avatar/tutorial-avatar-5.webp`)
     default:
       return null
   }

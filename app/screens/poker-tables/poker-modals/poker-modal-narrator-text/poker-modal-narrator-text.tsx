@@ -12,6 +12,7 @@ import { AppLanguage } from '../../../../models/app-state'
 import { NarratorTextProps } from './poker-modal-narrator-text.props'
 import { styles } from './poker-modal-narrator-text.styles'
 
+
 export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextProps, ref) => {
   const store = useStores()
 

@@ -76,6 +76,7 @@ export const makeStyles = (isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.white : colors.palette.black80,
     fontFamily: fonts.regular,
     marginBottom: 4,
+    marginTop: 2
   } as TextStyle,
   GstFreeText: {
     color: isDark ? colors.palette.white : colors.palette.blue04,

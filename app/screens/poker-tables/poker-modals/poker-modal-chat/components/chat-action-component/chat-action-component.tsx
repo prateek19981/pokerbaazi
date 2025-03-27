@@ -1,6 +1,6 @@
 import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Keyboard, TextInput, View } from 'react-native'
-import * as RNFS from 'react-native-fs'
+import * as FileSystem from 'expo-file-system'
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
 import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import Clipboard from '@react-native-clipboard/clipboard'
@@ -174,21 +174,34 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
   }
 
   const onSendAudio = useCallback(async () => {
-    const path = await AudioRecorderPlayer.stopRecorder()
-    recordingAnimationRef.current && recordingAnimationRef.current.stop()
-    const base64String = await RNFS.readFile(path, 'base64')
-    const data = {
-      voiceMessage: base64String,
-      voiceDuration: audioTimerText.timeValue,
-      type: 'AUDIO',
-      ...(replyInfo && {
-        replyToMessageType: replyInfo.replyMessageType,
-        replyToUsername: replyInfo.replyUsername,
-        replyToMessage: replyInfo.replyMessage
+    try {
+      await AudioRecorderPlayer.stopRecorder()
+      recordingAnimationRef.current && recordingAnimationRef.current.stop()
+
+      const audioFileType = Device.isIOS ? 'm4a' : 'mp4'
+      const path = `${FileSystem.cacheDirectory}sound.${audioFileType}` // Correctly formatted path
+
+      // Read the file as a base64 string
+      const base64String = await FileSystem.readAsStringAsync(path, {
+        encoding: FileSystem.EncodingType.Base64
       })
+
+      const data = {
+        voiceMessage: base64String,
+        voiceDuration: audioTimerText.timeValue,
+        type: 'AUDIO',
+        ...(replyInfo && {
+          replyToMessageType: replyInfo.replyMessageType,
+          replyToUsername: replyInfo.replyUsername,
+          replyToMessage: replyInfo.replyMessage
+        })
+      }
+
+      onSendPress(data)
+      setReplyInfo(null)
+    } catch (error) {
+      Logger.error('Error in sending audio', error)
     }
-    onSendPress(data)
-    setReplyInfo(null)
   }, [audioTimerText, replyInfo])
 
   const onDeleteAudio = useRef(async () => {
