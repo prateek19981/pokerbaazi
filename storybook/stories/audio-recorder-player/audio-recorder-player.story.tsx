@@ -1,6 +1,6 @@
 import React, { JSX, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
-import * as RNFS from 'react-native-fs'
+import * as FileSystem from 'expo-file-system'
 import { Buffer } from 'buffer'
 
 import { Device, AudioRecorderPlayer } from '@utils'
@@ -21,7 +21,9 @@ enum ENCODINGS {
   LENGTH
 }
 
-const downloadPath = Device.isIOS ? `file:///${RNFS.CachesDirectoryPath}/converted.m4a` : `${RNFS.CachesDirectoryPath}/converted.mp3`
+const downloadPath = Device.isIOS
+  ? `${FileSystem.cacheDirectory}converted.m4a`
+  : `${FileSystem.cacheDirectory}converted.mp3`
 
 export const AudioRecorderPlayerStory = (): JSX.Element => {
 
@@ -39,12 +41,13 @@ export const AudioRecorderPlayerStory = (): JSX.Element => {
   const recordingStarted = useRef(false)
   const playingStarted = useRef(false)
 
-  const stopRecording = async(): Promise<void> => {
+  const stopRecording = async (): Promise<void> => {
+    // Stop the recording
     const filePath = await AudioRecorderPlayer.stopRecorder()
     recordingStarted.current = false
     setRecording(false)
-
-    const base64String = await RNFS.readFile(filePath, 'base64')
+    // Read the file as base64
+    const base64String = await FileSystem.readAsStringAsync(filePath, { encoding: FileSystem.EncodingType.Base64 })
     const compressedData: string[] = []
     const decompressedData: string[] = []
 
@@ -98,20 +101,22 @@ export const AudioRecorderPlayerStory = (): JSX.Element => {
     setRecording(record)
   }
 
-  const togglePlaying = async(play = true, encoding?: ENCODINGS): Promise<void> => {
+  const togglePlaying = async (play = true, encoding?: ENCODINGS): Promise<void> => {
     if (playingStarted.current) {
+      // If playback has already started, either resume or pause based on the 'play' flag
       if (play) {
         await AudioRecorderPlayer.resumePlayer()
       } else {
         await AudioRecorderPlayer.pausePlayer()
       }
     } else if (play) {
+      // If starting playback for the first time
       console.log({ encoding })
-      if (encoding) {
-        await RNFS.writeFile(downloadPath, decompressedContent[encoding], 'base64')
-      } else {
-        await RNFS.writeFile(downloadPath, base64Content, 'base64')
-      }
+
+      const contentToWrite = encoding ? decompressedContent[encoding] : base64Content
+      await FileSystem.writeAsStringAsync(downloadPath, contentToWrite, { encoding: FileSystem.EncodingType.Base64 })
+
+      // Mark playback as started and begin playing the audio
       playingStarted.current = true
       await AudioRecorderPlayer.startPlayer(downloadPath, onPlayProgress)
     }

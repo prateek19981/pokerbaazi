@@ -1,9 +1,10 @@
 import cardType from 'credit-card-type'
 import { PaymentMethodSections } from '@constants'
 import { RNShare } from './index'
-import RNFileSystem from 'react-native-fs'
+import * as FileSystem from 'expo-file-system'
 import { Device } from '@baazi-games/rn-utils-device'
 import { SVGS } from '@assets'
+import { Logger } from '@utils'
 
 export const payOptionImageName = (name = '', method = '', isDark = false) => {
   name = (name || '').toLowerCase().replace(' ', '')
@@ -143,22 +144,29 @@ const getFileNameFromUrl = (url = '') => {
 }
 
 const getFilePath = (fileName: string, toCache?: boolean) => {
-  const basePath = toCache ? RNFileSystem.CachesDirectoryPath : RNFileSystem.DownloadDirectoryPath
-  return `${basePath}/${fileName}`
+  const basePath = toCache ? FileSystem.cacheDirectory : FileSystem.documentDirectory
+  return `${basePath}${fileName}`
 }
 
 const downloadInvoice = async (fromUrl: string, toFile: string, progressCallback?: FunctionType) => {
+  const callback = (downloadProgress) => {
+    if (progressCallback) {
+      progressCallback({ bytesWritten: downloadProgress.totalBytesWritten, contentLength: downloadProgress.totalBytesExpectedToWrite })
+    }
+  }
+
+  const downloadResumable = FileSystem.createDownloadResumable(
+    fromUrl,
+    toFile,
+    { sessionType: FileSystem.FileSystemSessionType.BACKGROUND },
+    callback
+  )
+
   try {
-    const result = await RNFileSystem.downloadFile({
-      fromUrl,
-      toFile,
-      background: true,
-      progress: progressCallback,
-      progressInterval: 1
-    }).promise
-    return { ...result, toFile }
+    const { uri } = await downloadResumable.downloadAsync()
+    return { uri, toFile } // Return the URI of the downloaded file
   } catch (error) {
-    console.log(`Invoice download - ${error}`)
+    Logger.error('Invoice download error -', error)
   }
   return null
 }
@@ -193,23 +201,25 @@ export const downloadFile = async (url: string, progressCallback: FunctionType =
   const toFile = getFilePath(getFileNameFromUrl(url), Device.isIOS)
   const downloadedResponse = await downloadInvoice(url, toFile, progressCallback)
 
-  if (downloadedResponse?.statusCode === 200) {
+  if (downloadedResponse?.uri) {
+    // Check if a valid URI was returned
     if (Device.isAndroid) {
       openDownloadedFile(toFile)
       return true
     } else {
       try {
-        await saveFile(toFile)
-        await RNFileSystem.unlink(toFile)
+        await saveFile(downloadedResponse.uri)
+        await FileSystem.deleteAsync(downloadedResponse.uri) // Delete without wrapping in an object
         return true
-      } catch ({ error }) {
-        if (error?.domain === 'CANCELLED') {
-          return false
+      } catch (error) {
+        if (error?.name === 'AbortError') {
+          Logger.error('Error in downloading file - ', error)
+          return false // Handle cancellation error
         }
       }
       return false
     }
   } else {
-    return false
+    return false // Handle the case where download response is not successful
   }
 }

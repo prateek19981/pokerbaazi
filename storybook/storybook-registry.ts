@@ -27,10 +27,12 @@ import {
   ToasterStory,
   TruecallerAuthStory,
   ShadowStory,
-  RiveSplash
+  RiveSplash,
+  SaveImageToGallery
 } from './stories'
 
 export const Stories = [
+  { name: 'SaveImageToGallery', title: 'Save Image To Gallery', component: SaveImageToGallery },
   { name: 'GameSoundsStory', title: 'Game Sounds', component: GameSoundsStory },
   { name: 'TableAnimationStory', title: 'Table Animations', component: TableAnimationStory },
   { name: 'TableAnimationsConfigStory', title: 'Table Animations Config', component: TableAnimationsConfigStory },

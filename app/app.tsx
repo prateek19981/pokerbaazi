@@ -39,8 +39,7 @@ import {
 } from '@services'
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
-import * as RNFS from 'react-native-fs'
-import { ENV } from './constants/connector.constants'
+import * as FileSystem from 'expo-file-system'
 import { getScreen } from '@screens'
 import ErrorBoundary from './screens/error-boundary/error-boundary'
 ReactScreens.enableScreens()
@@ -160,7 +159,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     ApiService.getInstance().logoutHandler(logout)
 
     // External packages required for Connector Services
-    ConnectorService.init({ config, Logger, ErrorHandler, RNFS, Device, getUnixTimeStamp })
+    ConnectorService.init({ config, Logger, ErrorHandler, IEFS: FileSystem, Device, getUnixTimeStamp })
 
     setCanRenderApp(true)
   }
