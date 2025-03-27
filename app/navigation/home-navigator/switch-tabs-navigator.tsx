@@ -2,13 +2,16 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import React, { useEffect, useMemo } from 'react'
 import { appOpenScript, Device, hideSplash, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { ErrorHandler } from '@services'
+import { checkAppMaintenance, ErrorHandler, Logger, MaintenanceDataInterface } from '@services'
 import { AOFModalBuyIn, LobbyBuyInModal } from '../../screens/home-cash-games/components'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '@theme'
 import { getScreen } from '@screens'
 import { ModalResponsibleGaming } from '../../screens/modal-responsible-gaming'
 import { TourneyNotification } from '../../components/toaster/component'
+import { useNavigation } from '@react-navigation/native'
+import { AppUpdateModal } from '@components'
+import { NativeStackNavigationOptions } from '@react-navigation/native-stack'
 
 const MainTabsScreenOptions = {
   lazy: false,
@@ -30,8 +33,37 @@ const MainTabs = createMaterialTopTabNavigator()
 let DebugModal = null
 let ResourceUsageModal = null
 
+export const useMaintenanceCheck = () => {
+  const navigation = useNavigation()
+  const hasNavigated = useRef(false)
+
+  const checkForMaintenance = async (): Promise<boolean> => {
+    if (hasNavigated.current) return false
+
+    let maintenanceData: MaintenanceDataInterface = null
+    try {
+      if (Device.isRelease) {
+        maintenanceData = await checkAppMaintenance()
+      }
+    } catch (err) {
+      Logger.error(`Error in fetching maintenance: ${err}`, err)
+    }
+    if (maintenanceData?.enabled) {
+      hasNavigated.current = true
+      navigation.navigate('AppLaunchMaintenance', { maintenanceData })
+      return true
+    }
+
+    return false
+  }
+  useEffect(() => {
+    checkForMaintenance()
+  }, [])
+}
+
 export const SwitchTabsNavigator = observer((props) => {
   const store = useStores()
+  useMaintenanceCheck()
 
   const PrivateNavigatorComponent = useMemo(() => {
     if (Device.isFree) {
@@ -97,12 +129,16 @@ export const SwitchTabsNavigator = observer((props) => {
           : (
             <MainTabs.Screen name="HomeNavigator" getComponent={() => PublicNavigatorComponent} />
           )}
+        <MainTabs.Screen name="AppLaunchMaintenance" getComponent={() => getScreen('AppLaunchMaintenance')} options={mainAppStyles} />
       </MainTabs.Navigator>
       {DebugModals}
       <LobbyBuyInModal />
       <ModalResponsibleGaming />
       <AOFModalBuyIn />
       <TourneyNotification />
+      <AppUpdateModal />
     </>
   )
 })
+
+const mainAppStyles: NativeStackNavigationOptions = {  animation: Device.isIOS ? 'simple_push' : 'none', animationDuration: 200, gestureEnabled: false}

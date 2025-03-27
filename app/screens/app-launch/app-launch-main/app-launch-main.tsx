@@ -3,18 +3,15 @@ import { Logger } from '@baazi-games/rn-services-logger'
 
 import {
   AppLogo,
-  AppUpdater,
   CustomFastText,
   CustomImage,
   CustomLottieView,
   CustomVideo,
-  IAppUpdaterRef,
   initIcons,
   ProgressBar
 } from '@components'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { checkAppMaintenance, MaintenanceDataInterface } from '@services'
 import { colors, darkColors } from '@theme'
 import {
   AndroidUtils,
@@ -50,11 +47,9 @@ const VIDEO_SPLASH_DURATION = 4 * 1000 // for the splash video of duration of 7.
 
 const APP_LAUNCH_PROGRESS = {
   NATIVE_SPLASH: { START: 10, END: 20, TEXT: 'Initializing' },
-  INITIALIZE: { START: 20, END: 40, TEXT: 'Initializing.' },
-  MAINTENANCE: { START: 40, END: 60, TEXT: 'Initializing..' },
-  UPDATES: { START: 60, END: 80, TEXT: 'Checking for updates...' },
-  BIOMETRICS: { START: 80, END: 95, TEXT: 'Authenticating Biometrics...' },
-  SESSION: { START: 80, END: 95, TEXT: 'Logging you in...' },
+  INITIALIZE: { START: 20, END: 60, TEXT: 'Initializing.' },
+  BIOMETRICS: { START: 60, END: 95, TEXT: 'Authenticating Biometrics...' },
+  SESSION: { START: 60, END: 95, TEXT: 'Logging you in...' },
   VIDEO: { START: 0, END: 100, TEXT: 'Logging you in...' }
 }
 
@@ -166,17 +161,14 @@ export const AppLaunchMain: FC = () => {
 
   const isAppLaunched = useRef<boolean>(false)
   const appLaunchTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  const appUpdaterRef = useRef<IAppUpdaterRef>(null)
   const isLock = useRef<boolean>(false)
   const queueRef = useRef<((value: unknown) => void)[]>([])
   const imageSplashRef = useRef<ICustomAnimationSplashRef>(null)
   const isVideoCompleted = useRef(false)
   const isAppLaunchChecksCompleted = useRef(false)
   const isWait = (): Promise<unknown> => (isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve())
-
   const [progress, setProgress] = useState(0)
   const [loadingText, setLoadingText] = useState(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT)
-  const [showUpdateModal, setShowUpdateModal] = useState(false)
 
   const progressContainerValue = useSharedValue(SPLASH_TYPE === SplashTypeEnum.VIDEO ? 0 : 1, true)
 
@@ -220,7 +212,6 @@ export const AppLaunchMain: FC = () => {
       if (!isLoggedIn) {
         store.BiometricsStore.toggleBiometrics(false, false)
       }
-
       store.AppStateStore.setAppLaunchChecksComplete(true)
     }
   }).current
@@ -243,7 +234,6 @@ export const AppLaunchMain: FC = () => {
 
     setProgress(APP_LAUNCH_PROGRESS.SESSION.END)
     await isWait()
-    await delay(250)
     if (checkSessionComplete) {
       setLoadingText('')
       isAppLaunchChecksCompleted.current = true
@@ -264,8 +254,8 @@ export const AppLaunchMain: FC = () => {
     setLoadingText(APP_LAUNCH_PROGRESS.INITIALIZE.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.INITIALIZE.START)
 
-    await initIcons()
-    await checkVersionAssets()
+    initIcons()
+    checkVersionAssets()
     initSounds()
     getCommonParams(true)
     await store.AuthStore.init()
@@ -279,49 +269,6 @@ export const AppLaunchMain: FC = () => {
     setProgress(APP_LAUNCH_PROGRESS.INITIALIZE.END)
   }
 
-  const checkForMaintenance = async (): Promise<boolean> => {
-    setLoadingText(APP_LAUNCH_PROGRESS.MAINTENANCE.TEXT)
-    setProgress(APP_LAUNCH_PROGRESS.MAINTENANCE.START)
-
-    let maintenanceData: MaintenanceDataInterface = null
-    try {
-      if (Device.isRelease) {
-        maintenanceData = await checkAppMaintenance()
-      }
-    } catch (err) {
-      Logger.error(`Error in fetching maintenance: ${err}`, err)
-    }
-    setProgress(APP_LAUNCH_PROGRESS.MAINTENANCE.END)
-    if (maintenanceData?.enabled) {
-      navigation.navigate('AppLaunchMaintenance', { maintenanceData })
-      return true
-    }
-
-    return false
-  }
-
-  const checkForUpdates = async (): Promise<boolean> => {
-    setLoadingText(APP_LAUNCH_PROGRESS.UPDATES.TEXT)
-    setProgress(APP_LAUNCH_PROGRESS.UPDATES.START)
-    const appUpdate = (await appUpdaterRef.current?.checkForUpdate()) || {}
-    setProgress(APP_LAUNCH_PROGRESS.UPDATES.END)
-    if (appUpdate.networkError) {
-      networkError('App Update')
-      return true
-    }
-    if (appUpdate.enabled && !appUpdate?.silentUpdate) {
-      // Do nothing as an update is available
-      setShowUpdateModal(true)
-      return true
-    }
-    return false
-  }
-
-  const onUpdateLaterPress = async (): Promise<void> => {
-    setShowUpdateModal(false)
-    await appCheckSession()
-  }
-
   const appLaunchTasks = async (): Promise<void> => {
     Logger.log('appLaunchTasks called')
     clearTimeout(appLaunchTimerRef.current)
@@ -329,13 +276,7 @@ export const AppLaunchMain: FC = () => {
 
     hideNativeSplash()
     await appInitialize()
-    const isMaintenanceAvailable = await checkForMaintenance()
-    if (!isMaintenanceAvailable) {
-      const isUpdateAvailable = await checkForUpdates()
-      if (!isUpdateAvailable) {
-        await appCheckSession()
-      }
-    }
+    await appCheckSession()
   }
 
   const onVideoCompleted = useRef((): void => {
@@ -351,7 +292,7 @@ export const AppLaunchMain: FC = () => {
         Logger.log('Calling appLaunchTasks from setTimeout')
         appLaunchTasks()
       }
-    }, 500)
+    }, 0)
 
     return (): void => {
       clearTimeout(appLaunchTimerRef.current)
@@ -383,7 +324,6 @@ export const AppLaunchMain: FC = () => {
           <ProgressBar progress={progress} width={200} style={styles.ContainerProgress} progressStyle={styles.Progress} duration={500} />
         </Animated.View>
       </View>
-      <AppUpdater type={'modal'} onUpdateLaterPress={onUpdateLaterPress} ref={appUpdaterRef} enabled={showUpdateModal} />
     </>
   )
 }

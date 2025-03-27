@@ -1,18 +1,20 @@
-import React, { useRef } from 'react'
-import { View } from 'react-native'
+import React, { useCallback, useRef } from 'react'
+import { BackHandler, View } from 'react-native'
 import { useTheme } from '@theme'
 
 import { ButtonType, CustomFastText, CustomLottieView, CustomPressable, ScreenHeader } from '@components'
-import { CodePush, MaintenanceDataInterface } from '@services'
+import { MaintenanceDataInterface } from '@services'
 import { Lotties } from '@assets'
+import {restartApp} from '@services'
 
 import { makeStyles } from './app-launch-maintenance.styles'
+import { useFocusEffect } from '@react-navigation/native'
 
 interface AppLaunchMaintenanceProps {
   route: any
 }
 
-export const AppLaunchMaintenance = (props:AppLaunchMaintenanceProps) => {
+export const AppLaunchMaintenance = (props: AppLaunchMaintenanceProps) => {
 
   const { route } = props
   const maintenanceData: MaintenanceDataInterface = route?.params?.maintenanceData || {}
@@ -20,7 +22,17 @@ export const AppLaunchMaintenance = (props:AppLaunchMaintenanceProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const restartApp = useRef(() => CodePush.restartApp(false)).current
+  const _restartApp = useRef(() => restartApp()).current
+
+  useFocusEffect(
+    useCallback(() => {
+      const onBackPress = () => true // Prevent back button press
+
+      BackHandler.addEventListener('hardwareBackPress', onBackPress)
+
+      return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+    }, [])
+  )
 
   return (
     <View style={styles.Container}>
@@ -30,7 +42,7 @@ export const AppLaunchMaintenance = (props:AppLaunchMaintenanceProps) => {
         <CustomLottieView style={styles.MaintenanceImage} source={Lotties.AppMaintenance} autoPlay loop />
         <CustomFastText style={styles.MaintenanceDialogDescription}>{maintenanceData?.messageDescription}</CustomFastText>
       </View>
-      <CustomPressable buttonType={ButtonType.LARGE} style={styles.TryAgain} onPress={restartApp}>
+      <CustomPressable buttonType={ButtonType.LARGE} style={styles.TryAgain} onPress={_restartApp}>
         <CustomFastText style={styles.TryAgainText}>TRY AGAIN</CustomFastText>
       </CustomPressable>
     </View>

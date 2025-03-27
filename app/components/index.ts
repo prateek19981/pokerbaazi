@@ -241,3 +241,4 @@ export * from './awards-trophy-video'
 export * from './share-trophy-modal'
 
 export * from './tds-bonus'
+export * from './app-update-modal'
