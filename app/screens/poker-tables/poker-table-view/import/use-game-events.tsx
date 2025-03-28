@@ -1377,7 +1377,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-interactive-rit-actions-hide') {
         modals.ritActionButton.current.hide()
       } else if (event === 'table-interactive-rit-message-show') {
-        modals.ritMessage.current.show(params.id, params.message, params.time)
+        modals.ritMessage.current.show(params.id, params.message, params.time, params.runId)
         sharedComponents.tableTabs?.current?.hideTabTimer(table.tableIndex)
       } else if (event === 'table-interactive-rit-message-hide') {
         modals.ritMessage.current.hide()

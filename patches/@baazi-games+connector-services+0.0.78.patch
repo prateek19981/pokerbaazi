@@ -1,0 +1,66 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/.DS_Store b/node_modules/@baazi-games/connector-services/connector-sfs/.DS_Store
+new file mode 100644
+index 0000000..e69de29
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts b/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts
+index b0e11fd..8d4a0d1 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts
+@@ -98,6 +98,7 @@ export interface GameMessageInterface {
+   countDown?: number
+   showLoader?: boolean
+   transferredChips?: number
++  runId?: number
+ }
+ 
+ export enum RoundName {
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-message.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-message.ts
+index a641b81..fb99bb9 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-message.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-game-message.ts
+@@ -14,7 +14,8 @@ async function processTableMessage(this: SfsConnector, response: any) {
+     id: GAME_MESSAGES.UNKNOWN,
+     message: '',
+     transferredChips: 0,
+-    time: 0
++    time: 0,
++    runId: null
+   }
+ 
+   const isShowMessage = response.isShowMessage
+@@ -33,7 +34,11 @@ async function processTableMessage(this: SfsConnector, response: any) {
+     gameMessage.transferredChips = this.parseInt(response?.data)
+     this.fireAnimationEvent('table-buyout-status-show', gameMessage)
+   } else if ((messageId === GAME_MESSAGES.INTERACTIVE_RIT || messageId === GAME_MESSAGES.INTERACTIVE_RIT_DECIDED) && isShowMessage) {
+-    gameMessage.time = this.parseInt(response?.data)
++    if (response?.data) {
++      const { ritTimer, runId } = JSON.parse(response?.data)
++      gameMessage.time = ritTimer
++      gameMessage.runId = runId
++    }
+     this.fireAnimationEvent('table-interactive-rit-message-show', gameMessage)
+   } else if (messageId === GAME_MESSAGES.INTERACTIVE_RIT_HIDE) {
+     this.fireAnimationEvent('table-interactive-rit-message-hide', {})
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+index d6ec630..30807e1 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+@@ -795,12 +795,17 @@ function getInteractiveRitMessage(this: RoomHandler, params: any) {
+ 
+   const result = {
+     message: '',
+-    time: 0
++    time: 0,
++    runId: null
+   }
+   const messageId = params.interactiveRitMessageResponseData?.messageID
+   if (messageId === GAME_MESSAGES.INTERACTIVE_RIT || messageId === GAME_MESSAGES.INTERACTIVE_RIT_DECIDED) {
+     result.message = params.interactiveRitMessageResponseData?.message
+-    result.time = this.parseInt(params.interactiveRitMessageResponseData?.data)
++    if (params.interactiveRitMessageResponseData?.data) {
++      const { ritTimer, runId } = JSON.parse(params.interactiveRitMessageResponseData?.data)
++      result.time = ritTimer
++      result.runId = runId
++    }
+   }
+   return result
+ }

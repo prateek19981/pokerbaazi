@@ -6,16 +6,18 @@ export interface RitMessageData {
   id: number
   message: string
   time: number
+  runId: number | null
 }
 
 export const InitailRitMessage = {
   id: 0,
   message: '',
-  time: 0
+  time: 0,
+  runId: null
 }
 
 export interface PokerModalRitMessageRef {
-  show: (id: number, text: string, time?: number) => Promise<void>
+  show: (id: number, text: string, time?: number, runId?: number) => Promise<void>
   hide: () => Promise<void>
 }
 
@@ -23,11 +25,11 @@ export const PokerModalRitMessage = forwardRef((_props, ref: Ref<PokerModalRitMe
   const messageRef = useRef<RitMessageRef>(null)
   const [messageData, setMessageData] = useState<RitMessageData>(InitailRitMessage)
 
-  const show = async (id: number, text: string, time: number = 0): Promise<void> => {
+  const show = async (id: number, text: string, time: number = 0, runId: number | null = null): Promise<void> => {
     if (messageData.message) {
       await messageRef.current?.hide()
     }
-    setMessageData({ message: text, id, time })
+    setMessageData({ message: text, id, time, runId })
   }
 
   const hide = async (): Promise<void> => {

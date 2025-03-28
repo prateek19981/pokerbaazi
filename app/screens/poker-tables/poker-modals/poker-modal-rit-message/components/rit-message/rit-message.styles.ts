@@ -1,20 +1,21 @@
 import { StyleSheet, ImageStyle, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
-import { Z_INDEX_BLOCKS } from '../../../../poker-table-view/poker-table-view.config'
+import { Z_INDEX_MODALS } from '../../../../poker-table-view/poker-table-view.config'
 
-const TIME_CONTAINER_HEIGHT = 20
+const TIME_CONTAINER_HEIGHT = 22
 const TIME_CONTAINER_WIDTH = TIME_CONTAINER_HEIGHT * 7.2
 
 export const styles = StyleSheet.create({
 
   Container: {
     position: 'absolute',
-    width: '100%',
+    width: '90%',
     justifyContent: 'center',
     alignItems: 'center',
+    alignSelf: 'center',
     bottom: Device.screenHeight / 3,
-    zIndex: Z_INDEX_BLOCKS.COMMON_MODAL
+    zIndex: Z_INDEX_MODALS.CHAT
   } as ViewStyle,
 
   RitMessageContainer: {
@@ -22,14 +23,18 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: 8
+    paddingVertical: 9
   } as ViewStyle,
 
   MessageText: {
-    fontSize: 11,
+    fontSize: 12,
     lineHeight: 16,
     fontFamily: fonts.medium,
     color: colors.palette.white
+  } as TextStyle,
+
+  MessageTextWithTime: {
+    marginTop: 5
   } as TextStyle,
 
   TimeInfoContainer: {
@@ -40,13 +45,31 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     top: -TIME_CONTAINER_HEIGHT / 1.7,
-    zIndex: Z_INDEX_BLOCKS.COMMON_MODAL + 1
+    zIndex: Z_INDEX_MODALS.CHAT + 1
+  } as ImageStyle,
+
+  RitInfo: {
+    height: 14,
+    width: 14,
+    left: -3
   } as ImageStyle,
 
   TimeLeft: {
-    fontFamily: fonts.medium,
-    color: colors.palette.white,
-    fontSize: 10
+    fontFamily: fonts.semibold,
+    color: colors.palette.green48,
+    fontSize: 11
+  } as TextStyle,
+
+  TimeLeftRIT: {
+    right: -3
+  } as TextStyle,
+
+  TimeLeftWarning: {
+    color: colors.palette.yellow0B
+  } as TextStyle,
+
+  TimeLeftHazard: {
+    color: colors.palette.red
   } as TextStyle
 
 })
