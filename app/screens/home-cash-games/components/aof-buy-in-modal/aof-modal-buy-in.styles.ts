@@ -72,6 +72,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       paddingHorizontal: 16
     } as ViewStyle,
 
+    HeaderRestricted: {
+      height: (MODAL_HEIGHT - 6) * 0.35
+    } as ViewStyle,
+
     Nodge: {
       alignSelf: 'center',
       backgroundColor: colors.palette.white,
@@ -134,6 +138,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderRadius: 8
     } as ViewStyle,
 
+    BuyInButtonDisabled: {
+      backgroundColor: colors.palette.greyA6A
+    } as ViewStyle,
+
     BuyInButtonText: {
       color: colors.palette.white,
       fontSize: 18,
@@ -150,6 +158,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       includeFontPadding: false,
       alignSelf: 'center'
     } as TextStyle,
+
+    BuyInTextDisabled: {
+      opacity: 0.5
+    },
 
     ContainerImage: {
       borderTopLeftRadius: MODAL_BORDER_RADIUS,
@@ -226,5 +238,11 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       transform: [{ rotate: '-180deg' }],
       top: -2,
       left: -4
+    } as ViewStyle,
+
+    StateRestrictNudge: {
+      marginHorizontal: 20,
+      marginTop: 16,
+      backgroundColor: colors.palette.black0090
     } as ViewStyle
   })

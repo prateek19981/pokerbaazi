@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
 
-import { CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTextInput, SwipeModal } from '@components'
+import { CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTextInput, StateRestrictNudge, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, Device, images, RequestTrace, TRACE_TYPE, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -116,6 +116,9 @@ const AOFModalBuyInComponent = memo(
       toggleAddCash
     }))
 
+    const stateRestrictionInfo =  store.AppStateStore.getUserStateRestrictedInfo('CASH_BUYIN')
+    const isBuyInDisabled = stateRestrictionInfo?.isRestricted
+
     return (
       <SwipeModal
         tag={'AofGameBuyIn'}
@@ -140,7 +143,7 @@ const AOFModalBuyInComponent = memo(
         <CustomImageBackground source={images.image_aof_buyin_bg} contentFit={'contain'} style={styles.ContainerImage}>
           <CustomPressable animated={false} style={styles.Container} onPress={Keyboard.dismiss}>
             <View style={styles.Nodge} />
-            <View style={styles.Header}>
+            <View style={[styles.Header, stateRestrictionInfo?.nudgeVisible && styles.HeaderRestricted]}>
               <View style={styles.TitleContainer}>
                 <CustomImage style={styles.Chips} source={images.image_chips} />
                 <CustomText style={styles.Title}>
@@ -166,12 +169,21 @@ const AOFModalBuyInComponent = memo(
               </View>
             </View>
             <View style={styles.ContentContainer}>
+              {stateRestrictionInfo?.nudgeVisible && (
+                <StateRestrictNudge
+                  title={stateRestrictionInfo?.title}
+                  subTitle={stateRestrictionInfo?.subTitle}
+                  isRestricted={stateRestrictionInfo?.isRestricted}
+                  isDark
+                  style={styles.StateRestrictNudge}
+                />
+              )}
               <View ref={errorFalseRef}>
-                <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn}>
-                  <CustomText style={styles.BuyInButtonText}>Buy-in For ₹</CustomText>
+                <CustomPressable disabled={isBuyInDisabled} animated={true} style={[styles.BuyInButton, isBuyInDisabled && styles.BuyInButtonDisabled]} onPress={onPressBuyIn}>
+                  <CustomText style={[styles.BuyInButtonText, isBuyInDisabled && styles.BuyInTextDisabled]}>Buy-in For ₹</CustomText>
                   <CustomTextInput
                     ref={inputRef}
-                    style={styles.BuyInInput}
+                    style={[styles.BuyInInput, isBuyInDisabled && styles.BuyInTextDisabled]}
                     keyboardType={'number-pad'}
                     maxLength={7}
                     returnKeyType={'done'}

@@ -137,6 +137,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const handleJoinSimilarTable = useRef(async () => {
     const activeTable = store.PokerTables?.activeTable
+
+    const { isRestricted } = store.AppStateStore.getUserStateRestrictedInfo()
+    if (!activeTable?.c?.gameState?.isPracticeGame && isRestricted) {
+      GameLobbyUtils.showStateBannedError()
+      return
+    }
+
     if (!(activeTable?.pingDisconnect || activeTable?.isReconnecting)) {
       await PokerGameUtils.handleJoinSimilar(store, navigation, blockerRef)
     }

@@ -2,7 +2,7 @@ import React, { forwardRef, Ref, useCallback, useImperativeHandle, useRef, useSt
 import { ActivityIndicator, View } from 'react-native'
 
 import { CheckboxButtonGlow, CustomText, CustomTouchableOpacity } from '@components'
-import { toPosition, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { GameLobbyUtils, toPosition, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 import { PokerModalJoinWaitingListData, PokerModalJoinWaitingListProps, PokerModalJoinWaitingListRef, UserBalanceInfo } from './poker-modal-join-waiting-list.props'
 import { styles } from './poker-modal-join-waiting-list.styles'
@@ -72,6 +72,13 @@ export const PokerModalJoinWaitingList = observer(forwardRef((props: PokerModalJ
       store.AppStateStore.showRGModal(true, undefined, gameState.gameSmallBlind, gameState.gameBigBlind, gameState.gameId)
       return
     }
+
+    const { isRestricted } = store.AppStateStore.getUserStateRestrictedInfo()
+    if (!gameState?.isPracticeGame && isRestricted) {
+      GameLobbyUtils.showStateBannedError()
+      return
+    }
+
     if (!defaultBuyInPreference?.isSelected && !isChecked && table.newGameEngine && !table.isTableAllInFold && isDefaultBuyInEnabled) {
       const result: UserBalanceInfo = await table.c?.getUserBalanceInfo()
       if (result.success) {

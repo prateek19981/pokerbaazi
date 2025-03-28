@@ -49,7 +49,7 @@ type RGConfigType = {
   animate?: boolean
 }
 
-type StateRestrictionScreen = 'TOURNAMENT_LOBBY' | 'CASH_BUYIN' | 'TABLE_BUYIN' | 'TABLE_TOP_UP' | 'PRIVATE_TABLE_LOBBY'
+type StateRestrictionScreen = 'TOURNAMENT_LOBBY' | 'CASH_BUYIN' | 'TABLE_BUYIN' | 'TABLE_TOP_UP' | 'PRIVATE_TABLE_LOBBY' | 'DEFAULT'
 
 interface StateRestriction {
   enabled: boolean
@@ -419,7 +419,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   },
 
   isStateBannedCode(errorCode: number): boolean {
-    return errorCode === STATE_BANNED_ERROR_CODE
+    return errorCode == STATE_BANNED_ERROR_CODE
   },
 
   incrementNotificationShow: (): void => {
@@ -731,7 +731,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
 
   // state restriction
 
-  getUserStateRestrictedInfo: (screen?: StateRestrictionScreen):  StateRestriction => {
+  getUserStateRestrictedInfo: (screen: StateRestrictionScreen = 'DEFAULT'):  StateRestriction => {
 
     const result: StateRestriction = { enabled: false, nudgeVisible: false, isRestricted: false }
 

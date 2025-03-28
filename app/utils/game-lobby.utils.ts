@@ -8,7 +8,8 @@ import {
   GameVariants,
   LOBBY_ID,
   OFPGameVariants,
-  SNACKBAR_STATUS
+  SNACKBAR_STATUS,
+  ToasterPriority
 } from '@constants'
 import { StoreRef } from '@models'
 import { CommonActions, StackActions } from '@react-navigation/native'
@@ -396,7 +397,8 @@ export const GameLobbyUtils = {
     StoreRef.store?.BuyinModalStore.setAofModalData(null)
   },
 
-  showStateBannedError: (message: string): void => {
-    StoreRef.store?.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: message }, { translate: false })
+  showStateBannedError: (message?: string): void => {
+    const error = message ?? 'Buy-in is currently blocked due to regulatory restrictions'
+    StoreRef.store?.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error }, { translate: false, priority: ToasterPriority.HIGH })
   }
 }

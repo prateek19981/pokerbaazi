@@ -40,7 +40,10 @@ export const makeStyles = (isDark = false, isRestricted = false) => ({
   Exclaimation: {
     color: colors.palette.white,
     fontFamily: fonts.bold,
-    fontSize: 18
+    fontSize: 18,
+    textAlign: 'center',
+    verticalAlign: 'middle',
+    lineHeight: 22
   } as TextStyle,
 
   TitleContainer: {

@@ -878,6 +878,14 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     }
     try {
       if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+
+        // Check for state restriction
+        const { isRestricted } = store.AppStateStore.getUserStateRestrictedInfo()
+        if (!table?.c?.gameState?.isPracticeGame && isRestricted) {
+          GameLobbyUtils.showStateBannedError()
+          return
+        }
+
         const res = await table.c?.reserveSeat(seatId, true)
         if (store.AppStateStore.isRgErrorCode(res?.messageCode)) {
           GameLobbyUtils.showRGModal({ errorCode: res?.messageCode, animate: true })
