@@ -60,6 +60,8 @@ const ThirdRowContent = ({ userPrize, isBusted, walletAmount, isHighlight }): JS
   }
 }
 
+const ItemSeparator = (): JSX.Element => <View style={styles.ItemSeparator} />
+
 interface RankingListRowProps {
   item: IRankListData
   isHighlight: boolean
@@ -89,8 +91,7 @@ export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((prop
               <CustomFastText style={styles.ReEntryText}>{item.instanceNumber}</CustomFastText>
             </View>
           )
-          : null
-        }
+          : null}
       </View>
       <ThirdRowContent userPrize={userPrize} isBusted={isBusted} walletAmount={walletAmount} isHighlight={isHighlight} />
       {isBounty && <CustomFastText style={styles.BountyLabel}>{item.bountyAmount}</CustomFastText>}
@@ -101,7 +102,9 @@ export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((prop
             disabled={!showTableIcon}
             style={[styles.TableLabel, !showTableIcon ? styles.TableLabelHidden : {}]}
             hitSlop={styles.TableLabelHitSlop}
-            onPress={() => { openTableWithUserId(item.userId) }}
+            onPress={() => {
+              openTableWithUserId(item.userId)
+            }}
           >
             <CustomImageBackground source={images.image_table_link} style={styles.TableImageStyle}>
               <IconHeader onPress={undefined} icon={'header-back'} size={16} color={colors.palette.white} style={styles.IconBack} />
@@ -109,6 +112,7 @@ export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((prop
           </CustomTouchableOpacity>
         )
         : null}
+      {!isHighlight ? <ItemSeparator /> : null}
     </View>
   )
 })

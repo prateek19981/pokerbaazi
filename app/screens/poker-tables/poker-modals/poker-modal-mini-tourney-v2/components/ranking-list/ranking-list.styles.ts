@@ -1,5 +1,7 @@
+import React from 'react'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { colors, fonts, pokerTableColors } from '@theme'
+import Reanimated from 'react-native-reanimated'
 import { TOURNEY_MODAL_WIDTH } from '../../../constants'
 import { Device } from '@baazi-games/rn-utils-device'
 import { ELIMINATED_PRIZE_WIDTH, ITEM_HEIGHT, RANK_WIDTH } from '../ranking-list-row/ranking-list-row.styles'
@@ -62,12 +64,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContainer: {
-    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
-    paddingBottom: ITEM_HEIGHT
+    flex: 1,
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2
   } as ViewStyle,
 
   FlashListContentContainer: {
-    paddingBottom: 30
+    paddingBottom: ITEM_HEIGHT * 2
   } as ViewStyle,
 
   ListFooter: {
@@ -152,13 +154,6 @@ export const styles = StyleSheet.create({
     paddingTop: 50
   } as ViewStyle,
 
-  ItemSeparator: {
-    backgroundColor: colors.palette.white008,
-    height: 1,
-    width: TOURNEY_MODAL_WIDTH - 24,
-    marginLeft: 12
-  } as ViewStyle,
-
   StickyContainer: {
     position: 'absolute',
     flex: 1,
@@ -166,6 +161,29 @@ export const styles = StyleSheet.create({
     left: 0,
     bottom: 0,
     backgroundColor: colors.palette.blue322,
-    paddingBottom: Device.insetBottom ? 10 : 0
+    paddingBottom: Device.insetBottom ? Device.insetBottom : 10
+  } as ViewStyle,
+
+  ScrollToButton: {
+    position: 'absolute',
+    bottom: 100,
+    right: 20,
+    height: 44,
+    width: 44,
+    borderRadius: 22,
+    backgroundColor: pokerTableColors.sideDrawerBackgroundColorV2,
+    borderWidth: 1,
+    borderColor: colors.palette.white008,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden'
+  } as ViewStyle,
+
+  IconBack: {
+    height: '100%',
+    width: '100%',
+    transform: [{ rotate: '90deg' }],
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ViewStyle
 })

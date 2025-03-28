@@ -8,13 +8,15 @@ import {
 } from '@baazi-games/connector-services'
 import { Device } from '@baazi-games/rn-utils-device'
 
-import { CustomFastText, CustomFlashList, GenericErrorLottie } from '@components'
+import { AnimationType, CustomFastText, CustomPressable, GenericErrorLottie, IconHeader } from '@components'
 import { TOURNEY_LIST_STATUS } from '@constants'
 import { useStores } from '@models'
+import { FlashList } from '@shopify/flash-list'
+import { colors } from '@theme'
 import { images } from '@utils'
 import React, { FunctionComponent, JSX, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { View } from 'react-native'
-import Reanimated, { FadeIn, FadeInDown } from 'react-native-reanimated'
+import { NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
+import Reanimated, { FadeIn, FadeInDown, runOnJS } from 'react-native-reanimated'
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
 import { ITourneyHeaderData } from '../../poker-modal-mini-tourney-v2.props.ts'
 import { RankingListRow } from '../ranking-list-row/ranking-list-row'
@@ -30,10 +32,6 @@ const EmptyList = (): JSX.Element => (
     isLottie={false}
     isImage={true}
   />
-)
-
-const ItemSeparator = (): JSX.Element => (
-  <View style={styles.ItemSeparator} />
 )
 
 const ListHeader = ({ isBounty }): JSX.Element => (
@@ -53,7 +51,13 @@ const getIsSelfUser = (userNickname: string, userName: string | undefined): bool
   )
 }
 
-const RankRowContainer = Device.isIOS ? Reanimated.View : View
+const getSelfClickScrollIndex = (playerItemUserIndex: number): number => {
+  if (playerItemUserIndex >= 0 && playerItemUserIndex <= 6) {
+    return 0
+  } else {
+    return playerItemUserIndex - 2
+  }
+}
 
 interface RankingListProps {
   tourneyHeaderData: ITourneyHeaderData
@@ -63,15 +67,31 @@ interface RankingListProps {
 export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {
   const { openTableWithUserId, tourneyHeaderData } = props
 
-  const dynamicLobbyData: IDynamicLobbyData = ((tourneyHeaderData.tourneyLobby?.dynamicLobbyData || DEFAULT_DYNAMIC_DATA) as IDynamicLobbyData)
+  const dynamicLobbyData: IDynamicLobbyData = (tourneyHeaderData.tourneyLobby?.dynamicLobbyData ||
+    DEFAULT_DYNAMIC_DATA) as IDynamicLobbyData
 
+  const listRef = useRef<FlashList<IRankListData>>(null)
   const [selfItem, setSelfItem] = useState<IRankListData | null | undefined>(null)
   const [loading, setLoading] = useState(true)
   const [rankList, setRankList] = useState<IRankListData[]>([])
   const [prizeList, setPrizeList] = useState<IPrizeListData[]>([])
+  const [scrollTo, setScrollTo] = useState(0)
+
+  const onScrollListener = (event: NativeSyntheticEvent<NativeScrollEvent>): void => {
+    const positionY = event.nativeEvent.contentOffset.y
+
+    if (positionY > ITEM_HEIGHT * 5) {
+      runOnJS(setScrollTo)(1)
+    } else {
+      runOnJS(setScrollTo)(0)
+    }
+  }
 
   const store = useStores()
-  const isFinished = useMemo(() => Number(dynamicLobbyData?.tournamentStatus) === TOURNEY_LIST_STATUS.FINISHED, [dynamicLobbyData?.tournamentStatus])
+  const isFinished = useMemo(
+    () => Number(dynamicLobbyData?.tournamentStatus) === TOURNEY_LIST_STATUS.FINISHED,
+    [dynamicLobbyData?.tournamentStatus]
+  )
 
   const playerItemUserIndex: number = useMemo(() => {
     if (rankList?.length) {
@@ -88,8 +108,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
     let userPrize: IPrizeListData | null | undefined = null
     const isBusted = item.status === 0
 
-    const showUserPrize =
-        isFinished || (isBusted && !dynamicLobbyData?.isLateRegistrationActive && item.rank <= (prizeList?.length || 0))
+    const showUserPrize = isFinished || (isBusted && !dynamicLobbyData?.isLateRegistrationActive && item.rank <= (prizeList?.length || 0))
     if (showUserPrize) {
       userPrize = prizeList?.length ? prizeList?.find((prize: IPrizeListData) => item.rank === prize.rank) : null
     }
@@ -97,7 +116,8 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
     const showTableIcon = !userPrize && !isBusted
 
     if (
-      (dynamicLobbyData?.tournamentStatus === TOURNEY_LIST_STATUS.REGISTERING || dynamicLobbyData?.tournamentStatus === TOURNEY_LIST_STATUS.LATE_REG) &&
+      (dynamicLobbyData?.tournamentStatus === TOURNEY_LIST_STATUS.REGISTERING ||
+          dynamicLobbyData?.tournamentStatus === TOURNEY_LIST_STATUS.LATE_REG) &&
         !(item.walletAmount > 0) &&
         !isBusted
     ) {
@@ -124,18 +144,38 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
         openTableWithUserId={openTableWithUserId}
       />
     )
-  }, [isFinished, dynamicLobbyData?.isLateRegistrationActive, dynamicLobbyData?.tournamentStatus, dynamicLobbyData?.isBounty, dynamicLobbyData?.startingStack, prizeList, tourneyHeaderData?.table, openTableWithUserId])
+  }, [
+    isFinished,
+    dynamicLobbyData?.isLateRegistrationActive,
+    dynamicLobbyData?.tournamentStatus,
+    dynamicLobbyData?.isBounty,
+    dynamicLobbyData?.startingStack,
+    prizeList,
+    tourneyHeaderData?.table,
+    openTableWithUserId
+  ])
 
   const StickySelfRow = useMemo(() => {
     if (selfItem) {
+      const onPress = (): void => {
+        listRef.current?.scrollToIndex({ animated: true, index: getSelfClickScrollIndex(playerItemUserIndex) })
+      }
       return (
-        <RankRowContainer entering={Device.isIOS ? FadeInDown : undefined} style={styles.StickyContainer}>
+        <CustomPressable
+          useRn={false}
+          activeOpacity={0.9}
+          animated={Device.isIOS}
+          animationType={AnimationType.OPACITY}
+          entering={Device.isIOS ? FadeInDown : undefined}
+          style={styles.StickyContainer}
+          onPress={onPress}
+        >
           {renderItem({ item: selfItem })}
-        </RankRowContainer>
+        </CustomPressable>
       )
     }
     return null
-  }, [renderItem, selfItem])
+  }, [renderItem, selfItem, playerItemUserIndex])
 
   const onViewableItemsChanged = useCallback(({ viewableItems }) => {
     const currentUserIndex = viewableItems.findIndex((item: { item: { userName: string } }) =>
@@ -170,6 +210,29 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
     setLoading(false)
   }).current
 
+  const scrollToTop = useRef(() => {
+    listRef.current?.scrollToIndex({ animated: true, index: 0 })
+  }).current
+
+  const ScrollToButton = useMemo(() => {
+    if (scrollTo) {
+      return (
+        <CustomPressable
+          style={styles.ScrollToButton}
+          onPress={scrollToTop}
+          animationType={AnimationType.OPACITY}
+          useRn={false}
+          activeOpacity={0.9}
+          animated={true}
+          entering={FadeInDown}
+        >
+          <IconHeader icon={'header-back'} size={30} color={colors.palette.white} style={styles.IconBack} />
+        </CustomPressable>
+      )
+    }
+    return null
+  }, [scrollTo])
+
   useEffect(() => {
     getData()
   }, [])
@@ -182,22 +245,22 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
           <TabLoader />
         )
         : (
-          <Reanimated.View entering={FadeIn}>
-            <CustomFlashList
-              initialScrollIndex={playerItemUserIndex > 5 ? playerItemUserIndex - 2 : 0}
+          <Reanimated.View entering={FadeIn} style={styles.ListContainer}>
+            <FlashList
+              ref={listRef}
               data={rankList?.length ? rankList : []}
               renderItem={renderItem}
+              onScroll={onScrollListener}
               estimatedItemSize={ITEM_HEIGHT}
               keyExtractor={(item, index) => item.userName + index}
               ListEmptyComponent={EmptyList}
-              ItemSeparatorComponent={ItemSeparator}
-              containerStyle={styles.ListContainer}
               contentContainerStyle={styles.FlashListContentContainer}
               onViewableItemsChanged={onViewableItemsChanged}
             />
           </Reanimated.View>
         )}
       {StickySelfRow}
+      {ScrollToButton}
     </>
   )
 })

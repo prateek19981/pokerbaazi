@@ -71,6 +71,7 @@ export const BlindList: FunctionComponent<BlindListProps> = observer((props) => 
             </View>
           )
           : null}
+        <ItemSeparator />
       </CustomTouchableOpacity>
     )
   }, [currentLevel, rebuyFinishLevel])
@@ -87,7 +88,6 @@ export const BlindList: FunctionComponent<BlindListProps> = observer((props) => 
           showsVerticalScrollIndicator={false}
           keyExtractor={(item: IBlindStructureData) => String(item.level)}
           ListEmptyComponent={EmptyList}
-          ItemSeparatorComponent={ItemSeparator}
           containerStyle={styles.ListContainer}
           contentContainerStyle={styles.FlashListContentContainer}
         />

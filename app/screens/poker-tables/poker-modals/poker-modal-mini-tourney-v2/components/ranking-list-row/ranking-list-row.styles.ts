@@ -164,5 +164,14 @@ export const styles = StyleSheet.create({
 
   BustedBadge: {
     backgroundColor: colors.palette.redE85
+  } as ViewStyle,
+
+  ItemSeparator: {
+    position: 'absolute',
+    bottom: 0,
+    backgroundColor: colors.palette.white008,
+    height: 1,
+    width: TOURNEY_MODAL_WIDTH - 24,
+    marginLeft: 12
   } as ViewStyle
 })

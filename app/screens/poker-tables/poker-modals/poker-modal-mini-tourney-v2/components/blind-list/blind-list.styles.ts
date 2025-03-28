@@ -163,6 +163,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ItemSeparator: {
+    position: 'absolute',
+    bottom: 0,
     backgroundColor: colors.palette.white008,
     height: 1,
     width: TOURNEY_MODAL_WIDTH - 24,
