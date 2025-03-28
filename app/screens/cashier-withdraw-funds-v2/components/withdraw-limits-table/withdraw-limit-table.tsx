@@ -21,8 +21,11 @@ export const WithdrawLimitTable = observer((props: WithdrawLimitTableProps) => {
     rateOfNormalWithdrawFee,
     rateOfInstantWithdrawalFee,
     instantWithdrawalAvailableCount,
-    instantWithdrawalMaxCount,
+    instantWithdrawalMaxCount
   } = store.WithDrawStore
+
+  const { withdrawSettingIconContent } = store.AppStaticConfigStore?.cashierConfig || {}
+  const { standardNoWithdrawalText, standardFreeWithdrawalInitialText, standardFreeWithdrawalLaterText } = withdrawSettingIconContent
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -42,13 +45,15 @@ export const WithdrawLimitTable = observer((props: WithdrawLimitTableProps) => {
           </CustomView>
           <CustomView style={styles.LimitTextRows}>
             <CustomText style={styles.LimitFeeText}>{`fee @${rateOfInstantWithdrawalFee}% applicable`}</CustomText>
-            {!isInstantWithdrawCountExhausted ? (
-              <CustomText style={styles.LimitLeftText}>{`${instantWithdrawalAvailableCount}/${instantWithdrawalMaxCount} left`}</CustomText>
-            ) : (
-              <CustomText
-                style={[styles.LimitLeftText, styles.LimitLeftRedText]}
-              >{`${instantWithdrawalMaxCount}/${instantWithdrawalMaxCount} Used`}</CustomText>
-            )}
+            {!isInstantWithdrawCountExhausted
+              ? (
+                <CustomText style={styles.LimitLeftText}>{`${instantWithdrawalAvailableCount}/${instantWithdrawalMaxCount} left`}</CustomText>
+              )
+              : (
+                <CustomText
+                  style={[styles.LimitLeftText, styles.LimitLeftRedText]}
+                >{`${instantWithdrawalMaxCount}/${instantWithdrawalMaxCount} Used`}</CustomText>
+              )}
           </CustomView>
         </CustomView>
         <CustomView style={styles.LimitRows}>
@@ -57,38 +62,43 @@ export const WithdrawLimitTable = observer((props: WithdrawLimitTableProps) => {
             <CustomText style={styles.LimitCountText}>Unlimited*</CustomText>
           </CustomView>
           <CustomView style={styles.LimitTextRows}>
-            <CustomView style={styles.FeeRowStyle}>
-              <CustomText style={styles.LimitStarText}>*</CustomText>
-              <CustomText style={styles.LimitMonthlyText}>{`${normalFreeMonthlyWithdrawCount} Free every month`}</CustomText>
-              <CustomText style={[styles.LimitFeeText, styles.LimitMarginText]}>{`then`}</CustomText>
-              <CustomText style={styles.LimitFeeText}>{`fee applicable @${rateOfNormalWithdrawFee}%`}</CustomText>
-            </CustomView>
+            {normalFreeMonthlyWithdrawCount > 0
+              ? <CustomView style={styles.FeeRowStyle}>
+                <CustomText style={styles.LimitMonthlyText}>{standardFreeWithdrawalInitialText.replace('__STANDARD_WITHDRAW_COUNT__', normalFreeMonthlyWithdrawCount?.toString())}</CustomText>
+                <CustomText style={styles.LimitFeeText}>{standardFreeWithdrawalLaterText.replace('__STANDARD_WITHDRAW_FEE__', rateOfNormalWithdrawFee?.toString())}</CustomText>
+              </CustomView> :
+              <CustomView style={styles.FeeRowStyle}>
+                <CustomText style={styles.LimitFeeText}>{standardNoWithdrawalText?.replace('__STANDARD_WITHDRAW_FEE__', rateOfNormalWithdrawFee?.toString())}</CustomText>
+              </CustomView>
+            }
 
-            {!isNormalWithdrawCountExhausted ? (
-              <CustomText
-                style={styles.LimitLeftText}
-              >{`${normalWithdrawalAvailableCount}/${normalFreeMonthlyWithdrawCount} Free left`}</CustomText>
-            ) : (
-              <CustomText
-                style={[styles.LimitLeftText, styles.LimitLeftRedText]}
-              >{`${normalFreeMonthlyWithdrawCount}/${normalFreeMonthlyWithdrawCount} Used`}</CustomText>
-            )}
+            {normalFreeMonthlyWithdrawCount > 0
+              ? !isNormalWithdrawCountExhausted
+                ? (
+                  <CustomText
+                    style={styles.LimitLeftText}
+                  >{`${normalWithdrawalAvailableCount}/${normalFreeMonthlyWithdrawCount} Free left`}</CustomText>
+                )
+                : (
+                  <CustomText
+                    style={[styles.LimitLeftText, styles.LimitLeftRedText]}
+                  >{`${normalFreeMonthlyWithdrawCount}/${normalFreeMonthlyWithdrawCount} Used`}</CustomText>
+                )
+              : null}
           </CustomView>
         </CustomView>
       </CustomView>
     )
   }
-  const renderLimitCell = (available, total, style = {}) => {
-    return (
-      <CustomView
-        style={[styles.ColumnFlex, styles.RowItemContainer, style, available < withdrawCountLimitThreshold && styles.ErrorContainer]}
-      >
-        <CustomText style={[styles.SubHeading, available < withdrawCountLimitThreshold && styles.ErrorText]}>
-          {available}/{total}
-        </CustomText>
-      </CustomView>
-    )
-  }
+  const renderLimitCell = (available, total, style = {}): React.JSX.Element => (
+    <CustomView
+      style={[styles.ColumnFlex, styles.RowItemContainer, style, available < withdrawCountLimitThreshold && styles.ErrorContainer]}
+    >
+      <CustomText style={[styles.SubHeading, available < withdrawCountLimitThreshold && styles.ErrorText]}>
+        {available}/{total}
+      </CustomText>
+    </CustomView>
+  )
 
   return (
     <CustomView style={containerStyle}>

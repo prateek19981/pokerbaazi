@@ -780,7 +780,18 @@ export const AllImages = [
   'micro_interaction_rank_up_image',
   'micro_interaction_rank_down_image',
   'micro_interaction_itm_image',
-  'micro_interaction_itm_coin_image'
+  'micro_interaction_itm_coin_image',
+
+  // TDS Promotion
+  'tds_promotion_icon',
+  'tds_promotion_withdraw',
+  'tds_promotion_wallet',
+  'tds_promotion_timer',
+  'tds_promotion_carnival_text',
+  'tds_promotion_pop_up_bg',
+  'tds_progress_bg',
+  'tds_promotion_icon_glow',
+  'tds_promotion_banner'
 
 ] as const
 export type ImageType = (typeof AllImages)[number]
@@ -1525,6 +1536,16 @@ const getImageResource = (key: ImageType): { uri: string } | null  => {
     case 'image_nps_post_three_medals': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-three-medals.webp`)
     case 'image_nps_champion': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/champion.webp`)
     case 'image_nps_fire_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-likes-fire-icon.webp`)
+
+    case 'tds_promotion_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-promo-icon.webp`)
+    case 'tds_promotion_withdraw': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-withdraw.webp`)
+    case 'tds_promotion_wallet': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-wallet.webp`)
+    case 'tds_promotion_timer': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-timer.webp`)
+    case 'tds_promotion_carnival_text': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-carnival-text.webp`)
+    case 'tds_promotion_pop_up_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-pop-up-bg.webp`)
+    case 'tds_progress_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-progress-bg.webp`)
+    case 'tds_promotion_icon_glow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-promotion-icon-glow.webp`)
+    case 'tds_promotion_banner': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-promo-banner.webp`)
 
     default: return null
   }

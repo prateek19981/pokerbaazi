@@ -1,5 +1,5 @@
 import { SVGS } from '@assets'
-import { CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { CustomText, CustomTouchableOpacity, CustomView, Icon, TdsBonus } from '@components'
 import { TransactionStatus, isTdsDeducted, isTransactionSuccess } from '@constants'
 import { useTheme } from '@theme'
 import { addCommasToNumber } from '@utils'
@@ -19,8 +19,8 @@ interface TransactionItemFooterProps {
   onRevertPress?: FunctionType
 }
 const Mode = {
-  instant: "instant",
-  normal: "normal"
+  instant: 'instant',
+  normal: 'normal'
 }
 
 export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer = false, setIsStandardTimer, refreshTransactionListWithoutLoading, showRevert = false, status, feeType, onRevertPress = () => {}, withdrawMessages }: TransactionItemFooterProps) => {
@@ -42,7 +42,7 @@ export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer
             {!(Number(transaction.feeDeducted) > 0) && <CustomText style={styles.FreeText}>{'Free'}</CustomText>}
             {Number(transaction.feeDeducted) > 0 && (
               <CustomText style={!!transaction.isRefunded && styles.LineThrough}>{`-₹${addCommasToNumber(
-                transaction.feeDeducted,
+                transaction.feeDeducted
               )}`}</CustomText>
             )}
             {!!transaction.isRefunded && Number(transaction.feeDeducted) > 0 && (
@@ -52,28 +52,33 @@ export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer
           <CustomText style={styles.DeductionTitle}>{feeType || 'Fee Deducted'}</CustomText>
         </CustomView>
         <CustomView style={styles.ColumnContainer}>
-          {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) ? (
-            <CustomText style={styles.DeductionValue}>To be calculated</CustomText>
-          ) : (
-            <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</CustomText>
-          )}
+          {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status)
+            ? (
+              <CustomText style={styles.DeductionValue}>To be calculated</CustomText>
+            )
+            : (
+              <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</CustomText>
+            )}
           <CustomText style={styles.DeductionTitle}>
             {isTdsDeducted(transaction.status) || transaction.withdrawType === Mode.instant ? 'TDS Deducted' : 'TDS Applicable'}
           </CustomText>
         </CustomView>
-        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) ? (
-          ''
-        ) : (
-          <CustomView style={styles.AmountCreditContainer}>
-            <CustomView>
-              <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.creditedAmount) || 0}</CustomText>
-              <CustomText style={styles.DeductionTitle}>
-                {isTdsDeducted(transaction?.status) || transaction.withdrawType === Mode.instant ? 'Net Paid' : 'Net Payable'}
-              </CustomText>
+        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status)
+          ? (
+            ''
+          )
+          : (
+            <CustomView style={styles.AmountCreditContainer}>
+              <CustomView>
+                <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.creditedAmount) || 0}</CustomText>
+                <CustomText style={styles.DeductionTitle}>
+                  {isTdsDeducted(transaction?.status) || transaction.withdrawType === Mode.instant ? 'Net Paid' : 'Net Payable'}
+                </CustomText>
+              </CustomView>
             </CustomView>
-          </CustomView>
-        )}
+          )}
       </CustomView>
+      {transaction?.tdsBonus?.isApplied ? <TdsBonus isStandardWithdraw={transaction.withdrawType === Mode.normal} containerStyle={styles.TdsBonusStyle} amountStyle={styles.TdsAmount} bonusAmount={transaction?.tdsBonus?.amount} isSuccess={isTransactionSuccess(status)} isTdsCalculated={isTdsDeducted(transaction.status)}/> : null}
       {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) && !isWithdrawReverted && (
         <CustomView style={styles.TdsApplicable}>
           <Icon name={'info-icon-cashier'} size={18} color={colors.palette.grey} style={styles.TdsApplicableIcon} />
@@ -93,16 +98,18 @@ export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer
       </CustomView>
       {status === TransactionStatus.PENDING &&
         transaction.withdrawType === Mode.normal &&
-        (isStandardTimer === true && transaction.isFraud === false ? null : (
-          <CustomView style={styles.WithdrawMessageContainer}>
-            <CustomText style={styles.WithdrawRefundText}>
-              {
-              transaction.isFraud
-                ? withdrawMessages.standard.fraudProcessing
-                : withdrawMessages.standard.placedTatBreached + ' Tap to know more.'}
-            </CustomText>
-          </CustomView>
-        ))}
+        (isStandardTimer && transaction.isFraud === false
+          ? null
+          : (
+            <CustomView style={styles.WithdrawMessageContainer}>
+              <CustomText style={styles.WithdrawRefundText}>
+                {
+                  transaction.isFraud
+                    ? withdrawMessages.standard.fraudProcessing
+                    : withdrawMessages.standard.placedTatBreached + ' Tap to know more.'}
+              </CustomText>
+            </CustomView>
+          ))}
       {showRevert && (
         <CustomView>
           {isStandardTimer && (

@@ -47,7 +47,7 @@
   "dependencies": {
     "@apollo/client": "3.10.6",
     "@baazi-games/connector-services": "0.0.75",
-    "@baazi-games/js-api-services": "0.1.155",
+    "@baazi-games/js-api-services": "0.1.156",
     "@baazi-games/js-common-utils": "0.2.47",
     "@baazi-games/pb-hand-replayer": "2.1.63",
     "@baazi-games/poker-rush": "0.0.10",

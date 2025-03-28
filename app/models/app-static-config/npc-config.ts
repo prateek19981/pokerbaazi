@@ -20,7 +20,7 @@ export const npcConfig = {
       points: [
         {
           id: 0,
-          text: 'Step 1: Top the Medal Tally Leaderboard in your State during the National Poker Series India 2025 and win a prize of 2 Lac'
+          text: 'Step 1: Top the Medal Tally Leaderboard in your State during the National Poker Series India 2025 and  win a prize of ₹2,00,000 in the form of unused cash'
         },
         {
           id: 1,
@@ -57,7 +57,7 @@ export const npcConfig = {
       points: [
         {
           id: 0,
-          text: 'The 1st ranked player from each State/Union Territory Leaderboard, determined by total points based on Medal Tally, wins a cash prize of ₹2,00,000. Only the highest-ranked player in each State/Union Territory qualifies for the National Poker Champion Showdown.'
+          text: 'The 1st ranked player from each State/Union Territory Leaderboard, determined by total points based on Medal Tally, win a prize of ₹2,00,000 in the form of unused cash. Only the highest-ranked player in each State/Union Territory qualifies for the National Poker Champion Showdown.'
         },
         {
           id: 1,

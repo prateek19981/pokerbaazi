@@ -8,7 +8,15 @@ import { addCommasToNumber, convertNumberToCommasKLC } from '@baazi-games/js-com
 export const DeductionLimitModal = () => {
   const { colors, isDark } = useTheme()
   const store = useStores()
-  const { tdsPercentage, withdrawLimits, tdsDetails, isCohortUser, isStandardWithdrawalChargable, normalFreeMonthlyWithdrawCount, rateOfNormalWithdrawFee } = store.WithDrawStore
+  const {
+    tdsPercentage,
+    withdrawLimits,
+    tdsDetails,
+    isCohortUser,
+    isStandardWithdrawalChargable,
+    normalFreeMonthlyWithdrawCount,
+    rateOfNormalWithdrawFee
+  } = store.WithDrawStore
 
   const { instant, normal } = tdsDetails
 
@@ -20,6 +28,7 @@ export const DeductionLimitModal = () => {
     instant: '__INSTANT_WITHDRAW_FEE__% of withdrawal amount. You can check your instant withdrawal limit in the table below-',
     standard: 'Currently, fee is not applicable on standard withdrawals.',
     tds: 'As per law, it is calculated @__TDS_PERCENTAGE__% of net winnings.',
+    standardWithdrawalCountText: 'First __STANDARD_WITHDRAW_COUNT__ standard withdrawals free every month, after that __STANDARD_WITHDRAW_FEE__% of withdrawal amount.'
   }
 
   const renderLimitItem = (item, index) => {
@@ -54,7 +63,7 @@ export const DeductionLimitModal = () => {
             <CustomText style={styles.DeductionSubtitle}>{'1. Instant: '}</CustomText>
             {`${withdrawDeductionDialogContent.instant?.replace(
               '__INSTANT_WITHDRAW_FEE__',
-              instant?.rateOfFee ? String(instant?.rateOfFee) : '2.25',
+              instant?.rateOfFee ? String(instant?.rateOfFee) : '2.25'
             )}`}
           </CustomText>
         </CustomView>
@@ -76,7 +85,7 @@ export const DeductionLimitModal = () => {
         <CustomText style={styles.LeftTextStatus}>
           <CustomText style={styles.DeductionSubtitle}>{'2. Standard: '}</CustomText>
           {!isCohortUser && isStandardWithdrawalChargable
-            ? `First ${normalFreeMonthlyWithdrawCount} standard withdrawals free every month, after that ${rateOfNormalWithdrawFee}% of withdrawal amount.\n\n`
+            ? `${withdrawDeductionDialogContent?.standardWithdrawalCountText?.replace('__STANDARD_WITHDRAW_COUNT__', normalFreeMonthlyWithdrawCount?.toString())?.replace('__STANDARD_WITHDRAW_FEE__', rateOfNormalWithdrawFee?.toString())}\n\n`
             : `${normal?.rateOfFee ? `${normal?.rateOfFee}% of withdrawal amount` : withdrawDeductionDialogContent.standard}\n\n`}
           {}
           <CustomText style={styles.BoldText}>{'TDS:'}</CustomText>

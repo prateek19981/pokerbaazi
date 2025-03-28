@@ -7,58 +7,58 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      marginTop: 1,
+      marginTop: 1
     },
     HeadingColumnFlex: {
       flex: 0.3,
       alignItems: 'center',
-      justifyContent: 'center',
+      justifyContent: 'center'
     },
     ColumnFlex: {
       flex: 0.23,
       alignItems: 'center',
-      justifyContent: 'center',
+      justifyContent: 'center'
     },
     Heading: {
       fontSize: 10,
       color: isDark ? colors.palette.white : colors.palette.black212,
-      fontFamily: fonts.medium,
+      fontFamily: fonts.medium
     },
     HeadingItemContainer: {
       paddingVertical: 8,
-      backgroundColor: isDark ? colors.palette.black46 : colors.palette.blueF4,
+      backgroundColor: isDark ? colors.palette.black46 : colors.palette.blueF4
     },
     SubHeading: {
       color: isDark ? colors.palette.white : colors.palette.blue67,
       fontSize: 12,
-      fontFamily: fonts.medium,
+      fontFamily: fonts.medium
     },
     RowItemContainer: {
       paddingVertical: 16,
-      backgroundColor: isDark ? colors.palette.grey373 : colors.palette.greyF7,
+      backgroundColor: isDark ? colors.palette.grey373 : colors.palette.greyF7
     },
     ErrorContainer: {
       backgroundColor: isDark ? colors.palette.red2424 : colors.palette.redFFF,
       borderWidth: isDark ? 1 : 0,
-      borderColor: colors.palette.orange244,
+      borderColor: colors.palette.orange244
     },
     ErrorText: {
-      color: isDark ? colors.palette.redF27 : colors.palette.redA80,
+      color: isDark ? colors.palette.redF27 : colors.palette.redA80
     },
     BorderTopLeftRadius: {
-      borderTopLeftRadius: 8,
+      borderTopLeftRadius: 8
     },
     BorderTopRightRadius: {
-      borderTopRightRadius: 8,
+      borderTopRightRadius: 8
     },
     BorderBottomLeftRadius: {
-      borderBottomLeftRadius: 8,
+      borderBottomLeftRadius: 8
     },
     BorderBottomRightRadius: {
-      borderBottomRightRadius: 8,
+      borderBottomRightRadius: 8
     },
     LimitRowsContainer: {
-      marginBottom: -12,
+      marginBottom: -12
     },
     LimitRows: {
       marginBottom: 12,
@@ -67,54 +67,53 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderRadius: 8,
       borderWidth: 1,
       borderColor: colors.palette.greyE9E,
-      backgroundColor: colors.palette.grey95,
+      backgroundColor: colors.palette.grey95
     },
     LimitTextRows: {
       flexDirection: 'row',
       justifyContent: 'space-between',
-      alignItems: 'center',
+      alignItems: 'center'
     },
     LimitTypeText: {
       fontSize: 14,
       fontFamily: fonts.medium,
       marginBottom: 4,
-      color: colors.palette.grey373,
+      color: colors.palette.grey373
     },
     LimitCountText: {
       fontSize: 12,
       fontFamily: fonts.semibold,
-      color: colors.palette.green4E,
+      color: colors.palette.green4E
     },
     LimitFeeText: {
       fontSize: 10,
-      color: colors.palette.grey909,
+      color: colors.palette.grey909
     },
     LimitMarginText: {
-      marginRight: 2,
+      marginRight: 2
     },
     LimitLeftText: {
       fontSize: 9,
-      color: colors.palette.black80,
+      color: colors.palette.black80
     },
     LimitLeftRedText: {
-      color: colors.palette.redD5,
+      color: colors.palette.redD5
     },
     FeeRowStyle: {
       flexDirection: 'row',
       alignItems: 'center',
       paddingRight: 4,
       flex: 1,
-      flexWrap: 'wrap',
+      flexWrap: 'wrap'
     },
     LimitStarText: {
       fontSize: 9,
       fontFamily: fonts.semibold,
-      color: colors.palette.black18,
+      color: colors.palette.black18
     },
     LimitMonthlyText: {
       fontSize: 10,
       fontFamily: fonts.bold,
-      color: colors.palette.grey909,
-      paddingRight: 3,
-    },
+      color: colors.palette.grey909
+    }
   })

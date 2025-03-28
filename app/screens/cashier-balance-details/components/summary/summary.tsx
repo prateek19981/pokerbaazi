@@ -35,19 +35,24 @@ export const Summary: FunctionComponent = observer(() => {
   const styles = makeStyles(colors, isDark)
   const rootStore = useStores()
   const { winnings, nonTaxableWithdrawalAmount, isWithdrawableBalanceLoading } = rootStore.LockedAmountStore
+  const {cashierConfig} = rootStore.AppStaticConfigStore
+  const {withdrawInfoTdsText = ''} = cashierConfig || {}
 
   return (
     <View style={styles.Container}>
-      {isWithdrawableBalanceLoading ? (
-        <LoadProgress visible={true} />
-      ) : (
-        <View>
-          <CustomText style={styles.SubHeadingText}>{'This is the amount that you can withdraw from your PokerBaazi wallet to your bank account.'}</CustomText>
-          <Field title={'Winnings'} amount={+winnings} />
-          <View style={styles.SeparatorStyle} />
-          <Field title={'TDS Exempted Limit'} amount={+nonTaxableWithdrawalAmount} />
-        </View>
-      )}
+      {isWithdrawableBalanceLoading
+        ? (
+          <LoadProgress visible={true} />
+        )
+        : (
+          <View>
+            <CustomText style={styles.SubHeadingText}>{'This is the amount that you can withdraw from your PokerBaazi wallet to your bank account.'}</CustomText>
+            {withdrawInfoTdsText != '' ? <CustomText style={styles.SubHeadingSecondText}>{withdrawInfoTdsText}</CustomText> : null}
+            <Field title={'Winnings'} amount={+winnings} />
+            <View style={styles.SeparatorStyle} />
+            <Field title={'TDS Exempted Limit'} amount={+nonTaxableWithdrawalAmount} />
+          </View>
+        )}
     </View>
   )
 })

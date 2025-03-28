@@ -10,6 +10,14 @@ export const PopUpForWithdrawLimits = () => {
   const styles = makeStyles(colors, isDark)
   const store = useStores()
   const withdrawCountLimitThreshold = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawCountLimitThreshold || 3
+  const {withdrawSettingIconContent} = store.AppStaticConfigStore?.cashierConfig || {}
+  const {cohortFreeWithdrawalText, cohortNoFreeWithdrawalText} = withdrawSettingIconContent || {}
+  const {
+    withdrawalCountLimits,
+    isStandardWithdrawalChargable,
+    normalFreeMonthlyWithdrawCount,
+    rateOfNormalWithdrawFee
+  } = store.WithDrawStore
 
   return (
     <CustomView style={styles.WithdrawLimitsPopup}>
@@ -19,8 +27,7 @@ export const PopUpForWithdrawLimits = () => {
         {' 00:00:00 to 23:59:59\n'}
         <CustomText style={styles.SemiBoldText}>{'Weekly:'}</CustomText>
         {' Mon to Sun\n'}
-        <CustomText style={styles.SemiBoldText}>{'Monthly:'}</CustomText>
-        {' 1st to 30th or 31st'}
+        {!isStandardWithdrawalChargable || withdrawalCountLimits ? normalFreeMonthlyWithdrawCount > 0 ? cohortFreeWithdrawalText?.replace('__STANDARD_WITHDRAW_COUNT__', normalFreeMonthlyWithdrawCount?.toString()) : cohortNoFreeWithdrawalText?.replace('__STANDARD_WITHDRAW_FEE__', rateOfNormalWithdrawFee?.toString()) : null}
       </CustomText>
       <WithdrawLimitTable containerStyle={styles.WithdrawLimitsTableContainer} withdrawCountLimitThreshold={withdrawCountLimitThreshold} />
     </CustomView>

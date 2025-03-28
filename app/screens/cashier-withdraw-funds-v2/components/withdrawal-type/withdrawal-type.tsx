@@ -52,7 +52,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const withdrawCountLimitThreshold = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawCountLimitThreshold || 3
   const standardWithdrawDesc =
     store.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.standard?.desc || 'Processed by the end of next calendar day'
-  const { isStandardWithdrawalChargable, normalFreeMonthlyWithdrawCount, normalFreeMonthlyWithdrawConsumedCount } = store.WithDrawStore
+  const { isStandardWithdrawalChargable, normalFreeMonthlyWithdrawCount, normalFreeMonthlyWithdrawConsumedCount, tdsBonusWithdrawCheck } = store.WithDrawStore
   const withdrawModeCommonProps = {
     instantMaxCount,
     instantAvailableCount,
@@ -176,6 +176,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
           selected={mode === WithdrawalType.NORMAL}
           type={WithdrawalType.NORMAL}
           disabled={isStandardWithdrawDisable()}
+          standardWithdrawRate={normalWithdrawDetails?.applicableFeeRate || 0}
           {...withdrawModeCommonProps}
         />
 
@@ -201,6 +202,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
           taxBreakup={taxBreakup}
           withdrawDetails={withdrawDetails}
           withdrawalAmount={withdrawalAmount}
+          tdsBonusWithdrawCheck={tdsBonusWithdrawCheck}
         />
       </CustomScrollView>
 

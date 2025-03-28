@@ -27,6 +27,9 @@ import { OtherOptions } from './components/other-options'
 import { SettingsNote } from './components/settings-note'
 import { LinkedAccount } from './components/linked-account'
 import { PtWithdrawStreakModal } from './components/pt-withdraw-streak-modal'
+import { TdsPromotionPopUpModal } from './components/tds-promotion-pop-up-modal'
+import { TdsPromotionProgress } from './components/tds-promotion-progress'
+import TDSPromotionModal from './components/tds-promotion-modal/tds-promotion-modal'
 
 const screenId = 'Withdraw.main'
 
@@ -57,10 +60,15 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     withdrawalCountLimits,
     withdrawLimitsNoteDisplayedCount,
     isStandardWithdrawalChargable,
-    isInstantWithdrawDisabled
+    isInstantWithdrawDisabled,
+    tdsBonus
   } = store.WithDrawStore
+  const { tdsPromotionPopupViewCount, updateTdsPromotionPopupViewCount } = store.AppStateStore
+  const tdsPromotionPopupMaxViewCount = store.AppStaticConfigStore?.cashierConfig.tdsPromotionPopupMaxViewCount || 2
   const { account: bankDetails } = store.UserStore
   const { getWithdrawStreakEnableActiveTargets } = store.PersonalisedTargetStoreV2
+  const [showTdsPromoPopUp, setShowTdsPromoPopUp] = useState(false)
+  const isTdsBonusActive = tdsBonus.isActive && new Date(tdsBonus.validTill).getTime() > Date.now()
 
   const withdrawStreakEnableActiveTargets = getWithdrawStreakEnableActiveTargets()
 
@@ -75,13 +83,14 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const [isVisiblePtActiveStreakModal, setIsVisiblePtActiveStreakModal] = useState(false)
   const [isPaymentModeVisible, setPaymentModeVisible] = useState(false)
+  const [isTDSPromotionModalVisible, setTDSPromotionModalVisible] = useState(false)
   const animatedValue = useRef(new Animated.Value(0)).current
   const showAlert = Number(withdrawalAmount) > Number(winBalance) && Number(withdrawalAmount) <= Number(withdrawableAmount)
 
   const isFTWUser = !(bankDetails?.upiStatus === ACCOUNT_STATUS.SUCCESS || bankDetails?.bankStatus === ACCOUNT_STATUS.SUCCESS)
 
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       setLoading(true)
       if (fetchData) {
         await store.WithDrawStore.getWithdrawData()
@@ -91,6 +100,17 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     })()
     return closeWithdrawTypeModal
   }, [])
+
+  useEffect(() => {
+    if (
+      tdsBonus.isActive &&
+      new Date(tdsBonus.validTill).getTime() > Date.now() &&
+      tdsPromotionPopupViewCount < tdsPromotionPopupMaxViewCount
+    ) {
+      trackEventCleverTap(TRACK_EVENTS.WITHDRAW_TDS_CARNIVAL_SPLASH_APPEARED, store.AuthStore)
+      setShowTdsPromoPopUp(true)
+    }
+  }, [tdsBonus])
 
   useEffect(() => {
     if (!isLoading && (isStandardWithdrawalChargable ? false : !withdrawalCountLimits)) {
@@ -152,19 +172,18 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     setPaymentModeVisible(false)
   }
 
-  const isInstantWithdrawLimitExhausted = (intAmount) => (
+  const isInstantWithdrawLimitExhausted = (intAmount) =>
     !instantWithdrawalAvailableCount ||
-      intAmount > perTransactionAmountLimit ||
-      intAmount > dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed
-  )
+    intAmount > perTransactionAmountLimit ||
+    intAmount > dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed
 
-  const isInstantUsed = (intAmount) => intAmount > perTransactionAmountLimit || intAmount > dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed
+  const isInstantUsed = (intAmount) =>
+    intAmount > perTransactionAmountLimit || intAmount > dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed
 
-  const isInstantWithdrawLimitExhaustedInitially = () => (
+  const isInstantWithdrawLimitExhaustedInitially = () =>
     !instantWithdrawalAvailableCount ||
-      perTransactionAmountLimit < minimumWithdrawAllowed ||
-      dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed < minimumWithdrawAllowed
-  )
+    perTransactionAmountLimit < minimumWithdrawAllowed ||
+    dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed < minimumWithdrawAllowed
 
   const getPerTransactionAmountLimitText = () => {
     const dailyTransactionAmountLimitRemaining = dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed
@@ -245,7 +264,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   const onClickWithdraw = (): void => {
-    console.log({ withdrawStreakEnableActiveTargets })
     if (withdrawStreakEnableActiveTargets.length > 0) {
       setIsVisiblePtActiveStreakModal(true)
     } else {
@@ -328,7 +346,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     taxBreakup: [
       {
         info: 'TDS Exempted Limit',
-        value: nonTaxableAmount
+        value: Math.max(0, nonTaxableAmount)
       },
       {
         info: 'Taxable Amount',
@@ -359,13 +377,39 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           screenId={screenId}
           onClickWithdraw={onClickWithdraw}
         />
+        {isTdsBonusActive && (
+          <TdsPromotionProgress
+            withdrawCount={tdsBonus.totalCount}
+            witdrawLeft={tdsBonus.totalCount - tdsBonus.consumedCount}
+            currentWithdrawAmount={tdsBonus.consumedAmount}
+            maxWithdrawAmount={tdsBonus.maxAmountLimit}
+            onInfoPress={() => {
+              trackEventCleverTap(TRACK_EVENTS.WITHDRAW_TDS_WIDGET_INFO_ICON_CLICKED, store.AuthStore)
+              setTDSPromotionModalVisible(true)
+            }}
+            validTill={tdsBonus.validTill}
+          />
+        )}
         <LinkedAccount withdrawState={withdrawState} withdrawalAmount={withdrawalAmount} />
         <OtherOptions />
         <CustomImage source={getImage('image_cashier_footer')} style={styles.FooterImage} />
       </CustomScrollView>
 
+      <TDSPromotionModal
+        isVisible={isTDSPromotionModalVisible}
+        onModalHide={() => setTDSPromotionModalVisible(false)}
+        maxWithdrawAmount={tdsBonus.maxAmountLimit}
+        withdrawCount={tdsBonus.totalCount}
+        validUntilDate={tdsBonus.validTill}
+      />
+
       {isVisibleWithdrawalTypeModal && <WithdrawTypeModal {...withdrawTypeProps} isVisible={!isPaymentModeVisible && isTDSDialogOpen} />}
-      <PtWithdrawStreakModal activeTargets={withdrawStreakEnableActiveTargets} isVisible={isVisiblePtActiveStreakModal} onModalHide= {() => setIsVisiblePtActiveStreakModal(false)} onConfirm={onConfirmBreakWithdrawStreak}/>
+      <PtWithdrawStreakModal
+        activeTargets={withdrawStreakEnableActiveTargets}
+        isVisible={isVisiblePtActiveStreakModal}
+        onModalHide={() => setIsVisiblePtActiveStreakModal(false)}
+        onConfirm={onConfirmBreakWithdrawStreak}
+      />
       {isPaymentModeVisible && (
         <PaymentModes
           isVisible
@@ -375,6 +419,16 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         />
       )}
       {isWithdrawLoading && <LoadProgress visible containerStyle={styles.AbsoluteCenter} />}
+      <TdsPromotionPopUpModal
+        isVisible={showTdsPromoPopUp}
+        onModalHide={() => {
+          setShowTdsPromoPopUp(false)
+          updateTdsPromotionPopupViewCount()
+        }}
+        maxWinning={tdsBonus.maxAmountLimit}
+        validTill={tdsBonus.validTill}
+        maxWithdrawal={tdsBonus.totalCount}
+      />
     </CustomView>
   )
 })

@@ -1,5 +1,5 @@
-import { fonts } from "@theme"
-import { StyleSheet, ViewStyle, TextStyle } from "react-native"
+import { fonts } from '@theme'
+import { StyleSheet, ViewStyle, TextStyle } from 'react-native'
 
 export const makeStyles = (colors: any) => StyleSheet.create({
 
@@ -7,7 +7,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     color: colors.palette.greyD0,
     marginTop: -7,
     opacity: 0.5,
-    marginHorizontal: 16,
+    marginHorizontal: 16
   },
 
   FooterContainer: {
@@ -52,7 +52,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   AmountDetailSeparator: {
     borderLeftWidth: 1,
-    borderColor: colors.palette.greyD3D,
+    borderColor: colors.palette.greyD3D
   } as TextStyle,
 
   LineThrough: {
@@ -64,22 +64,22 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     fontSize: 11,
     flex: 1,
     lineHeight: 15,
-    paddingRight: 8,
+    paddingRight: 8
   },
   TdsApplicable: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    justifyContent: "center",
+    justifyContent: 'center',
     backgroundColor: colors.palette.greyF2,
     paddingVertical: 8,
     marginHorizontal: 16,
     paddingHorizontal: 14,
     borderRadius: 52,
-    marginBottom: 12,
+    marginBottom: 12
   },
   TdsApplicableIcon: {
     marginRight: 4,
-    paddingLeft: 8,
+    paddingLeft: 8
   },
   WithdrawBankDetailsContainer: {
     backgroundColor: colors.palette.greyF2,
@@ -101,7 +101,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
   TextAlignCenter: {
     textAlign: 'center',
-    marginVertical: 8,
+    marginVertical: 8
   },
   BankDetailSeparator: {
     width: 1,
@@ -176,7 +176,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   RevertContainerWithNoTimer: {
     borderTopWidth: 0.5,
-    borderTopColor: colors.palette.greyE9E,
+    borderTopColor: colors.palette.greyE9E
   },
 
   RevertButton: {
@@ -222,4 +222,13 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     fontSize: 11,
     flex: 1
   },
+  TdsBonusStyle: {
+    marginHorizontal: 16,
+    marginBottom: 12,
+    borderRadius: 4
+  },
+  TdsAmount: {
+    fontSize: 12,
+    lineHeight: 15
+  }
 })

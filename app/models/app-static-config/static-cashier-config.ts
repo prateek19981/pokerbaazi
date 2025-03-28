@@ -111,7 +111,8 @@ export const cashierConfig = {
     subHeading: 'Deductions include a withdrawal fee and TDS:',
     tds: 'As per law, it is calculated @__TDS_PERCENTAGE__% of net winnings.',
     withdrawalFee:
-      'A small fee helps us facilitate safe & secure transactions where you can enjoy seamless, on-demand withdrawals any time.'
+      'A small fee helps us facilitate safe & secure transactions where you can enjoy seamless, on-demand withdrawals any time.',
+    standardWithdrawalCountText: 'First __STANDARD_WITHDRAW_COUNT__ standard withdrawals free every month, after that __STANDARD_WITHDRAW_FEE__% of withdrawal amount.'
   },
   withdrawFailedMessage:
     'Sorry, the transaction failed as your bank server is not responding. Please retry after sometime or try withdrawing to a different bank account.',
@@ -136,5 +137,28 @@ export const cashierConfig = {
   withdrawTimeout: 10000,
   withdrawalsUptoMessage: 'Up to ₹1Lac per transaction',
   birthdayDepositCode: 'BIRTHDAY',
-  paymentButtonsDebounce: 1000
+  paymentButtonsDebounce: 1000,
+  withdrawSettingIconContent: {
+    standardFreeWithdrawalInitialText: '*__STANDARD_WITHDRAW_COUNT__ Free every month ',
+    standardFreeWithdrawalLaterText: 'then fee applicable @__STANDARD_WITHDRAW_FEE__%',
+    standardNoWithdrawalText: 'Fee Applicable at __STANDARD_WITHDRAW_FEE__% on all Standard Withdrawals',
+    cohortFreeWithdrawalText: '__STANDARD_WITHDRAW_COUNT__ Standard Withdrawals of the month is free from processing fee',
+    cohortNoFreeWithdrawalText: 'All Standard Withdrawals will be charged at __STANDARD_WITHDRAW_FEE__%'
+  },
+  withdrawflowStandardNoFreeText: 'Fee Applicable at __STANDARD_WITHDRAW_FEE__%',
+  tdsPromotionPopupMaxViewCount: 2,
+  tdsPromoPopupContent: {
+    subHeader: 'Get TDS-Free Withdrawals',
+    info1: 'Enjoy __WITHDRAW_COUNT__ TDS-Free withdrawals up to ₹__MAX_WINNING__',
+    info2: 'Get TDS refunded instantly in your PB Wallet*',
+    info3: 'Limited Time Offer—!\nValid till __TILL_DATE__',
+    infoModalHeader: 'GET TDS-FREE WITHDRAWALS\n UP TO ₹__MAX_WINNING__!',
+    bannerLink: 'https://mobile.alphabetabox.com/config/assets/tds-promotion/tds-promo-banner.webp'
+  },
+  tdsProgressTile: {
+    header: 'TDS Carnival',
+    subHeader: 'Enjoy __WITHDRAW_COUNT__ TDS-Free withdrawals up to ₹__MAX_WINNING__'
+  },
+  withdrawInfoTdsText: 'TDS, if applicable, applies to the net withdrawal after fees.',
+  withdrawFlowStandardCountExhaustedText: 'Free withdrawal next available from 1st __NEXT_MONTH__'
 }

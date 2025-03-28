@@ -1,9 +1,9 @@
-import { CustomImageBackground, CustomText, CustomView, Icon, DeductionLimitModal } from '@components'
+import { CustomImageBackground, CustomText, CustomView, Icon, DeductionLimitModal, TdsBonus } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import React, { Fragment } from 'react'
 import { makeStyles } from './withdrawal-breakup.styles'
-import { DIALOG_STATE, WithdrawalType, isTdsDeducted } from '@constants'
+import { DIALOG_STATE, WithdrawalType, isTdsDeducted, isTransactionSuccess } from '@constants'
 import { addCommasToNumber, fixedToDecimal } from '@baazi-games/js-common-utils'
 import { getImage } from '@assets'
 
@@ -22,23 +22,23 @@ export const WithdrawalBreakup = ({ transaction }) => {
       status: DIALOG_STATE.NONE,
       header: 'accountApi.DeductionsInfoHeader',
       style: styles.SupportMailText,
-      renderCustomView: DeductionLimitModal,
+      renderCustomView: DeductionLimitModal
     })
   }
   const taxBreakup = [
     {
       info: 'TDS Exempted Limit',
-      value: transaction.tdsExemptionLimit,
+      value: Math.max(0, transaction.tdsExemptionLimit)
     },
     {
       info: 'Taxable Amount',
-      value: transaction.taxableAmount,
+      value: transaction.taxableAmount
     },
     {
       info: `TDS on Winnings @${30}%`,
       value: transaction.tdsDeducted,
-      isNegative: transaction.tdsDeducted > 0,
-    },
+      isNegative: transaction.tdsDeducted > 0
+    }
   ]
   return (
     <CustomView style={styles.WithdrawBreakupContainer}>
@@ -59,9 +59,7 @@ export const WithdrawalBreakup = ({ transaction }) => {
         </CustomView>
         <CustomView style={styles.WithdrawFeeContainer}>
           <CustomView style={styles.WithdrawBreakupKey}>
-            <CustomText style={styles.WithdrawBreakupKey}>{`${
-              transaction.withdrawType === WithdrawalType.INSTANT ? 'Instant' : 'Standard'
-            } withdrawal`}</CustomText>
+            <CustomText style={styles.WithdrawBreakupKey}>{`${transaction.withdrawType === WithdrawalType.INSTANT ? 'Instant' : 'Standard'} withdrawal`}</CustomText>
             <CustomText style={styles.WithdrawBreakupKey}>{`fee ${transaction.feeRate ? '@' + transaction.feeRate + '%' : ''}`}</CustomText>
           </CustomView>
           <CustomText style={styles.WithdrawBreakupValue}>
@@ -70,11 +68,13 @@ export const WithdrawalBreakup = ({ transaction }) => {
             )}
             {!(Number(transaction.feeDeducted) > 0) && <CustomText style={styles.FreeText}>{' Free'}</CustomText>}
             {Number(transaction.feeDeducted) > 0 &&
-              (transaction.isRefunded ? (
-                <CustomText style={styles.FeeRefunded}>{`-₹${transaction.feeDeducted}`}</CustomText>
-              ) : (
-                <CustomText>{`-₹${addCommasToNumber(transaction.feeDeducted)}`}</CustomText>
-              ))}
+              (transaction.isRefunded
+                ? (
+                  <CustomText style={styles.FeeRefunded}>{`-₹${transaction.feeDeducted}`}</CustomText>
+                )
+                : (
+                  <CustomText>{`-₹${addCommasToNumber(transaction.feeDeducted)}`}</CustomText>
+                ))}
             {!!transaction.isRefunded && Number(transaction.feeDeducted) > 0 && (
               <CustomText style={styles.FreeText}>{' Refunded'}</CustomText>
             )}
@@ -94,39 +94,49 @@ export const WithdrawalBreakup = ({ transaction }) => {
                 : ' ₹' + addCommasToNumber(transaction.tdsDeducted)}
           </CustomText>
         </CustomView>
-        {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus) ? (
-          <CustomView style={styles.TdsApplicable}>
-            <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} />
-            <CustomText style={styles.TdsText}>
-              TDS will be calculated as per your tax ledger at the time of processing your request
-            </CustomText>
-          </CustomView>
-        ) : (
-          <CustomView style={styles.TaxesBreakupContainer}>
-            {taxBreakup.map(({ info, value, isNegative }, index) => (
-              <Fragment key={`info-${index}`}>
-                <CustomView style={styles.TaxesItemContainer}>
-                  <CustomText style={styles.BreakupDetailTexts}>{info}</CustomText>
-                  <CustomText style={styles.BreakupDetailValues}>
-                    {isNegative ? '-' : ''}
-                    {'\u20B9'}
-                    {addCommasToNumber(fixedToDecimal(value, 2, true, true))}
-                  </CustomText>
-                </CustomView>
-              </Fragment>
-            ))}
-          </CustomView>
-        )}
+        {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus)
+          ? (
+            <>
+              {transaction?.tdsBonus?.isApplied ? <TdsBonus isStandardWithdraw={transaction.withdrawType === WithdrawalType.NORMAL} containerStyle={styles.TdsBonusNormalStyle} bonusAmount={transaction?.tdsBonus?.amount} isTdsCalculated={isTdsDeducted(transaction?.paymentStatus)}/> : null}
+              <CustomView style={styles.TdsApplicable}>
+                <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} />
+                <CustomText style={styles.TdsText}>
+                  TDS will be calculated as per your tax ledger at the time of processing your request
+                </CustomText>
+              </CustomView>
+            </>
+          )
+          : (
+            <>
+              <CustomView style={styles.TaxesBreakupContainer}>
+                {taxBreakup.map(({ info, value, isNegative }, index) => (
+                  <Fragment key={`info-${index}`}>
+                    <CustomView style={styles.TaxesItemContainer}>
+                      <CustomText style={styles.BreakupDetailTexts}>{info}</CustomText>
+                      <CustomText style={styles.BreakupDetailValues}>
+                        {isNegative ? '-' : ''}
+                        {'\u20B9'}
+                        {addCommasToNumber(fixedToDecimal(value, 2, true, true))}
+                      </CustomText>
+                    </CustomView>
+                  </Fragment>
+                ))}
+              </CustomView>
+              {transaction?.tdsBonus?.isApplied ? <TdsBonus isStandardWithdraw={transaction.withdrawType === WithdrawalType.NORMAL} containerStyle={styles.TdsBonusInstantStyle} bonusAmount={transaction?.tdsBonus?.amount} isTdsCalculated={isTdsDeducted(transaction?.paymentStatus)} isSuccess={isTransactionSuccess(transaction?.paymentStatus?.toUpperCase())} /> : null}
+            </>
+          )}
       </CustomView>
       <CustomView style={styles.TotalAmountContainer}>
         <CustomText style={styles.TotalAmountPaidText}>
           {isTdsDeducted(transaction?.paymentStatus) || transaction.withdrawType === WithdrawalType.INSTANT ? 'Net Paid' : 'Net Payable'}
         </CustomText>
-        {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus) ? (
-          <CustomText style={styles.ToBeCalculatedText}>To be calculated </CustomText>
-        ) : (
-          <CustomText style={styles.TotalAmountPaidValueText}>₹{addCommasToNumber(transaction.creditedAmount)}</CustomText>
-        )}
+        {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus)
+          ? (
+            <CustomText style={styles.ToBeCalculatedText}>To be calculated </CustomText>
+          )
+          : (
+            <CustomText style={styles.TotalAmountPaidValueText}>₹{addCommasToNumber(transaction.creditedAmount)}</CustomText>
+          )}
       </CustomView>
 
       {transaction.withdrawType === WithdrawalType.INSTANT && (

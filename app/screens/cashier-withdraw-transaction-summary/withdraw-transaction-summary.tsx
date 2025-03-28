@@ -8,7 +8,7 @@ import {
   WITHDRAW_STATUS_POLLING_INTERVAL,
   WITHDRAW_TIMEOUT,
   WithdrawPaymentStatus,
-  WithdrawStatusConfig,
+  WithdrawStatusConfig
 } from '@constants'
 
 import { REDIRECTION_TYPE, TRACK_EVENTS, deeplinkNavigate, secureMobileNo, trackEventCleverTap } from '@utils'
@@ -49,7 +49,7 @@ const withdrawStatusInitialData: WithdrawStatusResponseType = {
   is_first_time_withdrawal: false,
   rate_of_discount_applicable: 0,
   process_type: '',
-  last_status_updated_in_secs: 0,
+  last_status_updated_in_secs: 0
 }
 
 const withdrawPendingMessageNoFee =
@@ -57,7 +57,7 @@ const withdrawPendingMessageNoFee =
 
 export const WithdrawTransactionSummary = observer(() => {
   const store = useStores()
-  const { lastWithdrawTxnId, isInstantWithdraw, intAmount, tdsPercentage, tdsDetails } = store.WithDrawStore
+  const { lastWithdrawTxnId, isInstantWithdraw, intAmount, tdsPercentage, tdsDetails, tdsBonusWithdrawCheck } = store.WithDrawStore
 
   const { account: bankDetails, personalInformation } = store.UserStore
 
@@ -68,13 +68,14 @@ export const WithdrawTransactionSummary = observer(() => {
     store.AppStaticConfigStore?.cashierConfig?.withdrawStatusFinalPollingInterval || WITHDRAW_STATUS_FINAL_POLLING_INTERVAL
   const withdrawFinalTimeout = store.AppStaticConfigStore?.cashierConfig?.withdrawFinalTimeout || WITHDRAW_FINAL_TIMEOUT
 
+  const  randomIntFromInterval = (min, max): number => Math.floor(Math.random() * (max - min + 1) + min)
   const {
     withdrawFailedMessage = '',
     withdrawPendingMessage = '',
     withdrawProcessingMessage = '',
     withdrawPlacedHeadingTitle = '',
     withdrawPlacedHeadingSubtitle = '',
-    didYouKnowFacts = [],
+    didYouKnowFacts = []
   } = store.AppStaticConfigStore?.cashierConfig || {}
 
   const navigation = useNavigation()
@@ -96,10 +97,6 @@ export const WithdrawTransactionSummary = observer(() => {
       personalInformation.lastName !== 'none' ? personalInformation.lastName : ''
     }`
 
-  function randomIntFromInterval(min, max) {
-    return Math.floor(Math.random() * (max - min + 1) + min)
-  }
-
   const onRefresh = useRef(async () => {
     if (lastWithdrawTxnId) {
       const result: WithdrawStatusResponseType = await store.PaymentStore.getWithdrawPaymentStatus(lastWithdrawTxnId)
@@ -107,7 +104,7 @@ export const WithdrawTransactionSummary = observer(() => {
     }
   }).current
 
-  const startPaymentStatusPolling = useRef(async (pollingInterval, timeout, shouldStartFinalPollingInterval) => {
+  const startPaymentStatusPolling = useRef((pollingInterval, timeout, shouldStartFinalPollingInterval) => {
     if (timer.current) return null
     timer.current = setInterval(async () => {
       const result: WithdrawStatusResponseType = await store.PaymentStore.getWithdrawPaymentStatus(lastWithdrawTxnId)
@@ -189,7 +186,7 @@ export const WithdrawTransactionSummary = observer(() => {
       applicableFeeAmount,
       finalFeeRate,
       finalFeeAmount,
-      amount: isInstantWithdraw ? instant?.amount : normal?.amount,
+      amount: isInstantWithdraw ? instant?.amount : normal?.amount
     }
   }
 
@@ -209,29 +206,29 @@ export const WithdrawTransactionSummary = observer(() => {
 
   const WithdrawScreenMessages = {
     [WithdrawPaymentStatus.PENDING]: {
-      desc: withdrawBreakupDetails.finalFeeAmount > 0 ? withdrawPendingMessage : withdrawPendingMessageNoFee,
+      desc: withdrawBreakupDetails.finalFeeAmount > 0 ? withdrawPendingMessage : withdrawPendingMessageNoFee
     },
     [WithdrawPaymentStatus.FAILED]: {
-      desc: withdrawFailedMessage,
+      desc: withdrawFailedMessage
     },
     [WithdrawPaymentStatus.PROCESSING]: {
-      desc: withdrawProcessingMessage,
-    },
+      desc: withdrawProcessingMessage
+    }
   }
 
   const placecdInteractionDetail = withdrawStatus.type === WithdrawPaymentStatus.WITHDRAW_PLACED && {
-    title: withdrawPlacedHeadingTitle ?? `Yay! You're all set.`,
+    title: withdrawPlacedHeadingTitle ?? 'Yay! You\'re all set.',
     subtitle: withdrawPlacedHeadingSubtitle ?? 'Amount will be credited to your bank account by the end of next calendar day.',
-    time: 0,
+    time: 0
   }
 
   const successInteractionDetail =
     withdrawStatus.type === WithdrawPaymentStatus.SUCCESS
       ? {
-          title: 'WOAH! That was quick!',
-          subtitle: 'Amount credited ',
-          time: withdrawStatusData.last_status_updated_in_secs,
-        }
+        title: 'WOAH! That was quick!',
+        subtitle: 'Amount credited ',
+        time: withdrawStatusData.last_status_updated_in_secs
+      }
       : placecdInteractionDetail
 
   return (
@@ -250,27 +247,27 @@ export const WithdrawTransactionSummary = observer(() => {
       userInteractionDetail={
         withdrawStatus.type === WithdrawPaymentStatus.PROCESSING
           ? {
-              title: 'Did you know?',
-              subtitle: didYouKnowFacts.length > 0 && didYouKnowFacts[rndInt],
-              time: 0,
-            }
+            title: 'Did you know?',
+            subtitle: didYouKnowFacts.length > 0 && didYouKnowFacts[rndInt],
+            time: 0
+          }
           : successInteractionDetail
       }
       taxes={withdrawStatusData.tds_amount || tds}
       breakup={[
         {
           info: 'TDS Exempted Limit',
-          value: nonTaxableAmount,
+          value: Math.max(0, nonTaxableAmount)
         },
         {
           info: 'Taxable Amount',
-          value: taxableAmount,
+          value: taxableAmount
         },
         {
           info: `TDS on Winnings @${tdsPercentage || 30}%`,
           value: withdrawStatusData.tds_amount || tds,
-          isNegative: tds > 0 || withdrawStatusData.tds_amount > 0,
-        },
+          isNegative: tds > 0 || withdrawStatusData.tds_amount > 0
+        }
       ]}
       modeType={withdrawStatusData.process_type || (isInstantWithdraw ? 'instant' : 'normal')}
       withdrawBreakupDetails={withdrawBreakupDetails}
@@ -287,6 +284,7 @@ export const WithdrawTransactionSummary = observer(() => {
       onPressNeedHelp={onPressNeedHelp}
       requestedAmount={intAmount}
       onBackButtonPress={onBackButtonPress}
+      tdsBonusWithdrawCheck={tdsBonusWithdrawCheck}
     />
   )
 })

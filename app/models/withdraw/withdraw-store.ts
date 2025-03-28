@@ -63,6 +63,17 @@ const withdrawActions = (self) => ({
     self.normalFreeMonthlyWithdrawConsumedCount = data.normal_free_monthly_withdraw_consumed_count
     self.isCohortUser = data.cohort_user
     self.isInstantWithdrawDisabled = data.is_instant_withdraw_disabled
+    if (data.tds_bonus) {
+      const {
+        is_active: isActive = false,
+        valid_till: validTill = '',
+        max_amount_limit: maxAmountLimit = 0,
+        consumed_amount: consumedAmount = 0,
+        total_count: totalCount = 0,
+        consumed_count: consumedCount = 0
+      } = data.tds_bonus
+      self.tdsBonus = { isActive, validTill, maxAmountLimit, consumedAmount, totalCount, consumedCount }
+    }
   },
 
   resetWithdrawLimitsViewCount: flow(function *() {
@@ -258,6 +269,7 @@ const withdrawActions = (self) => ({
         self.updateTdsDetails(msg)
         self.amount = ''
         self.isPostWithdrawAmountLoading = false
+        self.tdsBonusWithdrawCheck = {isApplied: msg.tdsBonus.isApplied, amount: msg.tdsBonus.amount}
       } catch (error) {
         self.isPostWithdrawAmountLoading = false
         self.rootStore.onApiError({ error, defaultError: 'postWithdrawAmountFailed', sentryLogText: 'postWithdrawAmount' })
@@ -335,7 +347,19 @@ export const WithdrawModel = types
     rateOfNormalWithdrawFee: 0,
     rateOfInstantWithdrawalFee: 0,
     isCohortUser: false,
-    isInstantWithdrawDisabled: false
+    isInstantWithdrawDisabled: false,
+    tdsBonus: {
+      isActive: false,
+      validTill: '',
+      maxAmountLimit: 0,
+      consumedAmount: 0,
+      totalCount: 0,
+      consumedCount: 0
+    },
+    tdsBonusWithdrawCheck: {
+      isApplied: false,
+      amount: 0
+    }
   }))
   .props({
     withdrawLimitsNoteDisplayedCount: 0

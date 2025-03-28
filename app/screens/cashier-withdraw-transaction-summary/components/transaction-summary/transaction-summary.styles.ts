@@ -385,5 +385,17 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     CopiedText: {
       color: colors.palette.gre7A7,
       fontSize: 12
+    },
+
+    TdsBonusStyle: {
+      marginHorizontal: -16,
+      marginBottom: -14,
+      borderBottomLeftRadius: 8,
+      borderBottomRightRadius: 8,
+      paddingVertical: 12
+    },
+    TdsPrimaryTextStyle: {
+      fontSize: 14,
+      lineHeight: 17
     }
   })

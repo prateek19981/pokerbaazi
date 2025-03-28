@@ -70,6 +70,7 @@ export type FirestoreUserDataType = {
     active_avatar?: string
     avatar_external_image?: string
   }
+  tdsPromotionPopupViewCount?: number
 }
 
 export type FirestoreUserDataTypeKeys = keyof FirestoreUserDataType

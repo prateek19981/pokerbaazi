@@ -238,3 +238,5 @@ export * from './trophy-cabinet-popup-modal'
 export * from './trophy-cabinet-cta'
 export * from './awards-trophy-video'
 export * from './share-trophy-modal'
+
+export * from './tds-bonus'

@@ -1,0 +1,1 @@
+export * from './tds-promotion-pop-up-modal'

@@ -188,6 +188,7 @@ type AppStateViewsType = {
   ngeEnvironmentTourney: ObjectType
   isUserPartiallyBanned: boolean
   userPartiallyBannedStateId: number | null
+  tdsPromotionPopupViewCount: number
 }
 
 type AppStateActionsType = ModelActions & {
@@ -936,6 +937,14 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.selectedNGETourneyEnvironment = value
   },
 
+  updateTdsPromotionPopupViewCount: (): void => {
+    try {
+      self.updateUserFireStoreData({ tdsPromotionPopupViewCount: (self.tdsPromotionPopupViewCount || 0) + 1 })
+    } catch (error) {
+      Logger.error(`AppStateStore::updateTdsPromotionPopupViewCount - error: ${error}`, error)
+    }
+  },
+
   clearAppStateData: (): void => {
     self.appSessionCount = 0
     self.lastSessionTimeStamp = 0
@@ -1193,6 +1202,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get ngeEnvironmentTourney(): ObjectType {
     return self.rootStore.AppStaticConfigStore.ngeEnvConfig.ngeTourEnvList.find((environment: { key: string }) => environment.key === self.selectedNGETourneyEnvironment) || self.rootStore.AppStaticConfigStore.ngeEnvConfig.ngeTourEnvList[0]
+  },
+
+  get tdsPromotionPopupViewCount(): number {
+    return self.fsUserData?.tdsPromotionPopupViewCount || 0
   }
 
 })

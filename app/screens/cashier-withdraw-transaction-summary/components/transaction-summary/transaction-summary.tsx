@@ -10,7 +10,8 @@ import {
   CustomView,
   Dots,
   Icon,
-  ScreenHeader
+  ScreenHeader,
+  TdsBonus
 } from '@components'
 import { Device } from '@baazi-games/rn-utils-device'
 import { useTheme } from '@theme'
@@ -25,6 +26,7 @@ import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { SVGS } from '@assets'
 import { Breakup } from '../breakup'
+import { BonusTextAnimation } from '../tds-bonus-animation'
 
 interface TransactionSummaryProps {
   statusTitle: string
@@ -49,6 +51,10 @@ interface TransactionSummaryProps {
   onPressNeedHelp: FunctionType
   onBackButtonPress: FunctionType
   requestedAmount: number
+  tdsBonusWithdrawCheck: {
+    isApplied: boolean
+    amount: number
+  }
 }
 
 export const TransactionSummary = (props: TransactionSummaryProps) => {
@@ -76,7 +82,8 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
     sendEventsOnTap,
     onPressNeedHelp,
     requestedAmount,
-    onBackButtonPress
+    onBackButtonPress,
+    tdsBonusWithdrawCheck
   } = props
   const [showBreakup, setShowBreakup] = useState(false)
   const scrollViewRef = useRef()
@@ -218,6 +225,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
           </CustomView>
         </CustomView>
       </CustomView>
+      {tdsBonusWithdrawCheck.isApplied && <TdsBonus containerStyle={styles.TdsBonusStyle} isStandardWithdraw={modeType === WithdrawalType.NORMAL} bonusAmount={tdsBonusWithdrawCheck.amount} isSuccess={statusType === WithdrawPaymentStatus.SUCCESS} primaryTextStyle={styles.TdsPrimaryTextStyle}/>}
     </CustomView>
   )
 
@@ -304,7 +312,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
             )}
           </CustomView>
           <CustomText style={styles.Description}>{statusSubTitle}</CustomText>
-
+          {modeType !== WithdrawalType.NORMAL && tdsBonusWithdrawCheck.isApplied && statusType === WithdrawPaymentStatus.SUCCESS && <BonusTextAnimation bonusAmount={tdsBonusWithdrawCheck.amount}/>}
           {RenderAmountDetails()}
 
           <CustomTouchableOpacity onPress={onClickViewDetails} style={styles.ViewDetailsContainer}>
@@ -321,6 +329,8 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
               withdrawBreakupDetails={withdrawBreakupDetails}
               onTaxBreakupPress={onTaxBreakupPress}
               amount={amount}
+              tdsBonusWithdrawCheck={tdsBonusWithdrawCheck}
+              isWithdrawSuccess={statusType === WithdrawPaymentStatus.SUCCESS}
             />
           </Collapsible>
         </CustomView>

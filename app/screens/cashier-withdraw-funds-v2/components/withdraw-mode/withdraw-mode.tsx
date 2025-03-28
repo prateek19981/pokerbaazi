@@ -29,6 +29,8 @@ export type WithdrawModeProps = {
   isStandardWithdrawalChargable: boolean
   isInstantUsed: boolean
   isInstantWithdrawDisabled: boolean
+  standardWithdrawRate?: number
+  isAicMember?: boolean
 }
 export const WithdrawMode = (props: WithdrawModeProps) => {
   const { colors, isDark } = useTheme()
@@ -55,7 +57,9 @@ export const WithdrawMode = (props: WithdrawModeProps) => {
     normalFreeMonthlyWithdrawConsumedCount,
     isStandardWithdrawalChargable,
     isInstantUsed,
-    isInstantWithdrawDisabled
+    isInstantWithdrawDisabled,
+    standardWithdrawRate = 0,
+    isAicMember = false
   } = props
 
   const unSelectedBorder = isDark
@@ -65,6 +69,8 @@ export const WithdrawMode = (props: WithdrawModeProps) => {
   const opacity = disabled ? 0.4 : 1
   const store = useStores()
   const withdrawCountLimitThreshold = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawCountLimitThreshold || 3
+  const withdrawflowStandardNoFreeText = store.AppStaticConfigStore?.cashierConfig?.withdrawflowStandardNoFreeText || 'Fee Applicable at __STANDARD_WITHDRAW_FEE__%'
+  const withdrawFlowStandardCountExhaustedText = store.AppStaticConfigStore?.cashierConfig?.withdrawFlowStandardCountExhaustedText || 'Free withdrawal next available from 1st __NEXT_MONTH__'
 
   const instantLimits = withdrawalCountLimits?.instant
   const standardLimits = withdrawalCountLimits?.standard
@@ -73,39 +79,52 @@ export const WithdrawMode = (props: WithdrawModeProps) => {
     const withdrawCountLimits = isInstantWithdraw ? instantLimits : standardLimits
     const isLowWithdrawCounts = withdrawCountLimits && withdrawCountLimits?.least_available?.available < withdrawCountLimitThreshold
     const renderOldFlow =
-      (isInstantWithdrawLimitExhausted || isInstantWithdrawDisabled) && isInstantWithdraw ? (
-        <CustomText style={withdrawCountLimits ? styles.SelectedModeSubTextError : styles.InstantWithdrawLimitExhaustedMessage}>
-          {(isInstantWithdrawLimitUnavailable || isInstantWithdrawDisabled)
-            ? 'Instant Withdrawals unavailable at the moment'
-            : isInstantUsed
-              ? 'The amount requested is not eligible for instant withdrawals'
-              : 'You have reached your instant withdrawal limit for today'}
-        </CustomText>
-      ) : withdrawCountLimits ? (
-        `${withdrawCountLimits?.least_available?.available}/${withdrawCountLimits?.least_available?.total} ${withdrawCountLimits?.least_available?.type} withdrawals left`
-      ) : (
-        `${availableCount}/${maxCount} Withdrawal left today`
-      )
+      (isInstantWithdrawLimitExhausted || isInstantWithdrawDisabled) && isInstantWithdraw
+        ? (
+          <CustomText style={withdrawCountLimits ? styles.SelectedModeSubTextError : styles.InstantWithdrawLimitExhaustedMessage}>
+            {(isInstantWithdrawLimitUnavailable || isInstantWithdrawDisabled)
+              ? 'Instant Withdrawals unavailable at the moment'
+              : isInstantUsed
+                ? 'The amount requested is not eligible for instant withdrawals'
+                : 'You have reached your instant withdrawal limit for today'}
+          </CustomText>
+        )
+        : withdrawCountLimits
+          ? (
+            `${withdrawCountLimits?.least_available?.available}/${withdrawCountLimits?.least_available?.total} ${withdrawCountLimits?.least_available?.type} withdrawals left`
+          )
+          : (
+            `${availableCount}/${maxCount} Withdrawal left today`
+          )
 
     const normalWithdrawalAvailableCount = normalFreeMonthlyWithdrawCount - normalFreeMonthlyWithdrawConsumedCount
     const isNormalWithdrawCountExhausted = normalWithdrawalAvailableCount <= 0
 
     const nextMonth = moment().add(1, 'months').format('MMM')
-    const renderNewStandardFlow = isNormalWithdrawCountExhausted ? (
-      <CustomView style={styles.WithdrawModeFooterText}>
-        <CustomText
-          style={[styles.FooterMessage, styles.FooterMessageValue, styles.FooterRedMessage]}
-        >{`${normalFreeMonthlyWithdrawCount}/${normalFreeMonthlyWithdrawCount} Used`}</CustomText>
-        <CustomText style={styles.FooterMessage}>{`Free withdrawal next available from 1st ${nextMonth}`}</CustomText>
+    const renderNewStandardFlow = normalFreeMonthlyWithdrawCount > 0
+      ? isNormalWithdrawCountExhausted
+        ? (isAicMember ?
+          <CustomView style={styles.WithdrawModeFooterText}>
+            <CustomText style={styles.FooterMessage}>{withdrawflowStandardNoFreeText?.replace('__STANDARD_WITHDRAW_FEE__', standardWithdrawRate?.toString())}</CustomText>
+          </CustomView> :
+          <CustomView style={styles.WithdrawModeFooterText}>
+            <CustomText
+              style={[styles.FooterMessage, styles.FooterMessageValue, styles.FooterRedMessage]}
+            >{`${normalFreeMonthlyWithdrawCount}/${normalFreeMonthlyWithdrawCount} Used`}</CustomText>
+            <CustomText style={styles.FooterMessage}>{withdrawFlowStandardCountExhaustedText?.replace('__NEXT_MONTH__', nextMonth)}</CustomText>
+          </CustomView>
+        )
+        : (
+          <CustomView style={styles.WithdrawModeFooterText}>
+            <CustomText
+              style={[styles.FooterMessage, styles.FooterMessageValue, styles.FooterGreenMessage]}
+            >{`${normalWithdrawalAvailableCount}/${normalFreeMonthlyWithdrawCount} Free`}</CustomText>
+            <CustomText style={styles.FooterMessage}>withdrawals left this month</CustomText>
+          </CustomView>
+        )
+      : <CustomView style={styles.WithdrawModeFooterText}>
+        <CustomText style={styles.FooterMessage}>{withdrawflowStandardNoFreeText?.replace('__STANDARD_WITHDRAW_FEE__', standardWithdrawRate?.toString())}</CustomText>
       </CustomView>
-    ) : (
-      <CustomView style={styles.WithdrawModeFooterText}>
-        <CustomText
-          style={[styles.FooterMessage, styles.FooterMessageValue, styles.FooterGreenMessage]}
-        >{`${normalWithdrawalAvailableCount}/${normalFreeMonthlyWithdrawCount} Free`}</CustomText>
-        <CustomText style={styles.FooterMessage}>withdrawals left this month</CustomText>
-      </CustomView>
-    )
     return (
       <CustomView style={styles.WithdrawModeFooter}>
         <CustomText style={[styles.SelectedModeSubText, isLowWithdrawCounts && styles.SelectedModeSubTextError]}>
@@ -125,11 +144,13 @@ export const WithdrawMode = (props: WithdrawModeProps) => {
       <CustomLinearGradient colors={borderColors} style={styles.WithdrawModeContainer} useAngle={true} angle={90}>
         <CustomTouchableOpacity disabled={disabled} onPress={onPress} activeOpacity={1} style={styles.UpiContainer}>
           <CustomView style={styles.UpiMainRow}>
-            {selected ? (
-              <Icon name={'radio-checked'} style={styles.CheckedIcon} />
-            ) : (
-              <Icon name={'radio-unchecked'} style={styles.UncheckedIcon} />
-            )}
+            {selected
+              ? (
+                <Icon name={'radio-checked'} style={styles.CheckedIcon} />
+              )
+              : (
+                <Icon name={'radio-unchecked'} style={styles.UncheckedIcon} />
+              )}
             <CustomView style={styles.ModeTitleContainer}>
               <CustomView style={styles.RowCentered}>
                 <CustomText style={styles.ModeTitle}>{title}</CustomText>
@@ -147,11 +168,13 @@ export const WithdrawMode = (props: WithdrawModeProps) => {
                     {applicableFee}{' '}
                   </CustomText>
                 )}
-                {fee > 0 ? (
-                  <CustomText style={styles.BlackMediumText}>{'\u20B9' + fee}</CustomText>
-                ) : (
-                  <CustomText style={styles.GreenText}>{'FREE'}</CustomText>
-                )}
+                {fee > 0
+                  ? (
+                    <CustomText style={styles.BlackMediumText}>{'\u20B9' + fee}</CustomText>
+                  )
+                  : (
+                    <CustomText style={styles.GreenText}>{'FREE'}</CustomText>
+                  )}
               </CustomView>
               {feeText && <CustomText style={[styles.LightGreySmallText, styles.FeeText]}>{feeText}</CustomText>}
             </CustomView>

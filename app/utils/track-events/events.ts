@@ -676,6 +676,10 @@ export const TRACK_EVENTS = {
   NPC_STATE_RANK_CARD_CLICKED: 'npc_state_rank_card_clicked',
   NPC_VIEW_ALL_STATE_RANKING_CLICKED: 'npc_view_all_state_ranking_clicked',
 
+  // TDS Promotion
+  WITHDRAW_TDS_CARNIVAL_SPLASH_APPEARED: 'withdraw_tds_carnival_splash_appeared',
+  WITHDRAW_TDS_WIDGET_INFO_ICON_CLICKED: 'withdraw_tds_widget_info_icon_clicked',
+
   ...PERSONALISED_TARGET_EVENTS,
   ...PERSONALISED_TARGET_EVENTS_V2,
   ...TRUECALLER_EVENTS,
