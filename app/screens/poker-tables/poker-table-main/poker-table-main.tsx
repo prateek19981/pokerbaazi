@@ -371,7 +371,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       const hardwareBackAction = (): null | boolean | undefined => {
         if (Device.isFree) {
-          table.c?.fireAnimationEvent('table-open-close-tutorial-modal')
+          table?.c?.fireAnimationEvent('table-open-close-tutorial-modal', {})
         } else if (gameState?.isFreeRollTourney) {
           navigation.navigate('HomePracticeGames', { from: 'PokerTable' })
         } else if (gameState?.isSng) {
