@@ -208,7 +208,7 @@ export const NPSStateHeroes: React.FunctionComponent<NPSStateHeroesProps> = obse
         </ViewShot>
         <CustomView style={styles.AnimationMessageContainer}>
           <CustomText style={styles.AnimationMessage} numberOfLines={2}>
-            The most-liked player will win a flagship tournament ticket
+            The most-hyped player will win a flagship tournament ticket
           </CustomText>
           <FireLikesButton userId={stateHero.userId} containerStyle={styles.AnimationImageContainer} onPress={onFireButtonPress}/>
         </CustomView>
