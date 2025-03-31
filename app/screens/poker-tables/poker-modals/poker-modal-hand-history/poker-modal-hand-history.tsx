@@ -80,9 +80,10 @@ export const PokerModalHandHistory = memo(
         tableId: table.id,
         gameName,
         miniGamesTypeId,
-        numberOfSeats: gameState?.gameNumberOfSeats
+        numberOfSeats: gameState?.gameNumberOfSeats,
+        isInteractiveRitEnabled: store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled
       })
-    }, [data.handHistory, handIndex, navigation, store.AuthStore, store.PokerTables.activeTable])
+    }, [data.handHistory, handIndex, navigation, store.AppStaticConfigStore, store.AuthStore, store.PokerTables.activeTable])
 
     const putData = useRef(() => {
       if (isModalOpen.current && handHistoryData.current) {

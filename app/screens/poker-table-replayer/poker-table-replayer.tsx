@@ -35,6 +35,7 @@ interface RouteParams {
   miniGamesTypeId: any
   handData: any
   numberOfSeats?: number
+  isInteractiveRitEnabled?: boolean
 }
 
 interface PokerTableReplayerProps {
@@ -46,7 +47,7 @@ interface PokerTableReplayerProps {
 export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route }) => {
   const index = route?.params?.index ?? -1
 
-  const { handHistoryList, handData, isAPIHandHistory, isPokerShotsHandHistory, gameName, numberOfSeats } = route?.params || {}
+  const { handHistoryList, handData, isAPIHandHistory, isPokerShotsHandHistory, gameName, numberOfSeats, isInteractiveRitEnabled } = route?.params || {}
 
   const navigation = useNavigation()
   const [tableVisible, setTableVisible] = useState(false)
@@ -128,7 +129,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
         const type = API_GAME_NAME_TYPES[gameName] || 'tournament'
         const handDetailResponse = await store.GamingHistoryStore.getHandHistoryDetail(type, handId, gameId, tournamentTypeId)
         const { detailList, summaryList } = handDetailResponse
-        hand = parseAPIHandHistory({ ...hand, ...handDetailResponse }, detailList, summaryList)
+        hand = parseAPIHandHistory({ ...handDetailResponse, ...hand }, detailList, summaryList)
       } else if (isPokerShotsHandHistory) {
         hand = parseAPIResponseHandHistory(handData)
       }
@@ -188,6 +189,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
             onActionPress={handleActionPress}
             sharingEnabled={handReplayerConfig?.sharingEnabled}
             numberOfSeats={seats}
+            isInteractiveRitEnabled={isInteractiveRitEnabled}
           />
           <ActiveTableBadge handReplayer style={styles.ActiveTableStyle} />
         </>

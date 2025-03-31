@@ -58,7 +58,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
       table_id: tableId,
       hand_id: hands[index].handId
     })
-    navigation.navigate('PokerTableReplayer', { index, handHistoryList: hands, isAPIHandHistory: true, tableId, gameName, miniGamesTypeId })
+    navigation.navigate('PokerTableReplayer', { index, handHistoryList: hands, isAPIHandHistory: true, tableId, gameName, miniGamesTypeId, isInteractiveRitEnabled: store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled })
   }
 
   const onEndReached = async () => {

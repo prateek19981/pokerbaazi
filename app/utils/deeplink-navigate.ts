@@ -325,7 +325,8 @@ export const deeplinkNavigate = async (item: DeeplinkNavigationDataType, source 
     RootNavigation.navigate('PokerTableReplayer', {
       isPokerShotsHandHistory: true,
       gameName: 'ring',
-      handData
+      handData,
+      isInteractiveRitEnabled: StoreRef.store?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled
     })
   }
 }

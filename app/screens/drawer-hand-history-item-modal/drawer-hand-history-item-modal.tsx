@@ -62,7 +62,8 @@ export const DrawerHandHistoryItemModal = observer((props: DrawerHandHistoryItem
       isAPIHandHistory: true,
       tableId,
       gameName: name,
-      miniGamesTypeId
+      miniGamesTypeId,
+      isInteractiveRitEnabled: store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled
     })
   }
 

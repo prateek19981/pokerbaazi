@@ -217,7 +217,8 @@ const SplashListItemComponent: FC<SplashListItemProps> = (props) => {
         bigBlind
       },
       isAPIHandHistory: true,
-      gameName: 'ring'
+      gameName: 'ring',
+      isInteractiveRitEnabled: store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled
     }
     navigation.navigate('PokerTableReplayer', params)
   }
