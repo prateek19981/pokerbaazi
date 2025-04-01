@@ -4,7 +4,7 @@ import { PLOTLINE_WIDGET_KEY_PREFIX, PLOTLINE_WIDGET_TYPE } from '@constants'
 
 export const camelize = (str: string): string => str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (_m, chr) => chr.toUpperCase())
 
-export const getDeepClone = (collectionObj:  ObjectType ): ObjectType => {
+export const getDeepClone = (collectionObj: object): object => {
   if (collectionObj && Object.keys(collectionObj).length) {
     const keys = Object.keys(collectionObj)
     const filterObject = {}
@@ -14,7 +14,7 @@ export const getDeepClone = (collectionObj:  ObjectType ): ObjectType => {
           typeof collectionObj[key] === 'object' && !Array.isArray(collectionObj[key])
             ? getDeepClone(collectionObj[key])
             : Array.isArray(collectionObj[key]) && collectionObj[key].length
-              ? collectionObj[key].map((item: { [key: string]: ObjectType }) => getDeepClone(item))
+              ? collectionObj[key].map((item: { [key: string]: object }) => getDeepClone(item))
               : collectionObj[key]
       }
     }

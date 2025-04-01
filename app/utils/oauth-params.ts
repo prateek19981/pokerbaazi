@@ -1,8 +1,8 @@
-import { PixelRatio } from 'react-native'
-import ReactNativeIdfaAaid from '@sparkfabrik/react-native-idfa-aaid'
 import { Device } from '@baazi-games/rn-utils-device'
 
 import { BaaziLocationCheck, GameLoginApiRequest, getFirebaseNotificationToken, KasperskyLoginParams, Logger, Shield } from '@services'
+import ReactNativeIdfaAaid from '@sparkfabrik/react-native-idfa-aaid'
+import { PixelRatio } from 'react-native'
 
 import { BUILD_VERSION, PACK_VERSION } from './version'
 
@@ -39,11 +39,12 @@ const getDeviceId = (): string => {
   }
 }
 
-const getDeviceAdId = async () => {
+const getDeviceAdId = async (): Promise<string> => {
   try {
     const response = await ReactNativeIdfaAaid.getAdvertisingInfo()
     return response.id || 'NOT_FOUND'
-  } catch (e) {
+  } catch (error) {
+    Logger.error('OAuthParams::getDeviceAdId - NOT_FOUND, error:', error)
     return 'NOT_FOUND'
   }
 }
@@ -51,8 +52,8 @@ const getDeviceAdId = async () => {
 const getOS = (): string => {
   try {
     return Device.systemName + ' ' + Device.systemVersion
-  } catch (e) {
-    Logger.error('getOS: NOT_FOUND', e)
+  } catch (error) {
+    Logger.error('OAuthParams::getOS - NOT_FOUND, error:', error)
     return 'NOT_FOUND'
   }
 }
@@ -60,13 +61,13 @@ const getOS = (): string => {
 const getDeviceModel = (): string => {
   try {
     return Device.model
-  } catch (e) {
-    Logger.error('getDeviceModel: NOT_FOUND', e)
+  } catch (error) {
+    Logger.error('OAuthParams::getDeviceModel - NOT_FOUND, error:', error)
     return 'NOT_FOUND'
   }
 }
 
-const getCommonParams = async (forceRefresh = false) => {
+const getCommonParams = async (forceRefresh = false): Promise<CommonDeviceParamsInterface> => {
   if (!commonDeviceParams || forceRefresh) {
     const firebaseData = await getFirebaseNotificationToken()
 
@@ -83,21 +84,19 @@ const getCommonParams = async (forceRefresh = false) => {
       pack_version: PACK_VERSION,
       build_version: BUILD_VERSION,
       device_token: firebaseData.deviceToken,
-      user_id_game: await Shield.getSessionId(),
+      user_id_game: await Shield.getSessionId()
     }
   }
   return commonDeviceParams
 }
 
-const getSignInParams = async () => {
+const getSignInParams = async (): Promise<CommonDeviceParamsInterface> => {
   try {
-    const commonParams = await getCommonParams()
     // Specify sign-in specific params if any
-    return {
-      ...commonParams,
-    }
+    return await getCommonParams()
+
   } catch (error) {
-    Logger.error(`Error while preparing sign in params: ${error}`, error)
+    Logger.error('OAuthParams::getSignInParams - error:', error)
     // Return required fields with default values
     return {
       app_type: 0,
@@ -108,27 +107,25 @@ const getSignInParams = async () => {
       device_model: '',
       device_unique_id: '',
       pack_version: '',
-      build_version: '',
+      build_version: ''
     }
   }
 }
 
-const getSignUpParams = async (signUpCode?: string) => {
+const getSignUpParams = async (signUpCode?: string): Promise<SignUpParamsType> => {
   try {
     const commonParams = await getCommonParams()
     // Specify signup specific params
-    const signUpParams: any = {
-      reg_type_id: 2, // Default for mobile app
-    }
-    if (signUpCode) signUpParams['sign_up_code'] = signUpCode
-    return {
-      ...commonParams,
-      ...signUpParams,
-    }
+    const signUpParams: SignUpParamsType = { ...commonParams }
+    signUpParams.reg_type_id = 2
+    if (signUpCode) signUpParams.sign_up_code = signUpCode
+
+    return signUpParams
   } catch (error) {
     Logger.error(`Error while preparing sign up params: ${error}`, error)
     // Return required fields with default values
     return {
+      reg_type_id: 2, // Default for mobile app
       app_type: 0,
       device_type: '2',
       device_fingerprint: 'NOT_FOUND',
@@ -137,7 +134,7 @@ const getSignUpParams = async (signUpCode?: string) => {
       device_model: '',
       device_unique_id: '',
       pack_version: '',
-      build_version: '',
+      build_version: ''
     }
   }
 }
@@ -152,46 +149,43 @@ const getGameLoginParams = async (): Promise<GameLoginApiRequest> => {
       device_identifiers: {
         device_ad_identifier: commonParams.device_ad_identifier,
         device_fingerprint: commonParams.device_fingerprint,
-        device_unique_id: commonParams.device_unique_id,
+        device_unique_id: commonParams.device_unique_id
       },
       device_info: {
         device_model: commonParams.device_model,
         operating_system: commonParams.operating_system,
-        screen_size: commonParams.screen_size,
-      },
+        screen_size: commonParams.screen_size
+      }
     }
   }
   return gameLoginParams
 }
 
 let gameLoginLocationCheckParams: BaaziLocationCheck | null = null
-const getGameLoginLocationCheckParams = async (userSession: any): Promise<BaaziLocationCheck> => {
+const getGameLoginLocationCheckParams = async (userSession: string): Promise<BaaziLocationCheck> => {
   if (!gameLoginLocationCheckParams) {
     const commonParams = await getCommonParams()
     gameLoginLocationCheckParams = {
       app_type: commonParams.app_type,
       login_ref_no: userSession,
       organization_name: 'POKERBAAZI',
-      user_id_game: await Shield.getSessionId(),
+      user_id_game: await Shield.getSessionId()
     }
   }
   return gameLoginLocationCheckParams
 }
 
-const getKasperskyLoginParams = (deviceTag: string): KasperskyLoginParams => {
-  const kasperskyLoginParams = {
-    cid: Device.isTest ? 12301 : 12302,
-    phase: 'login',
-    action: 'risk_level',
-    device_tag: deviceTag,
-    device_type: 'MOBILE',
-    ksid: '',
-    vn: Device.systemVersion,
-    os: Device.OS,
-    result: 'success'
-  }
-  return kasperskyLoginParams
-}
+const getKasperskyLoginParams = (deviceTag: string): KasperskyLoginParams => ({
+  cid: Device.isTest ? 12301 : 12302,
+  phase: 'login',
+  action: 'risk_level',
+  device_tag: deviceTag,
+  device_type: 'MOBILE',
+  ksid: '',
+  vn: Device.systemVersion,
+  os: Device.OS,
+  result: 'success'
+})
 
 export {
   getSignInParams,

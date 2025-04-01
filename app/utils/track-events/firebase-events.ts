@@ -10,7 +10,7 @@ export const getAppInstanceId = async (): Promise<string | null> => await analyt
 
 export const setFireBaseUserProperty = (key: string, value: string): Promise<void> => analytics().setUserProperty(key, String(value))
 
-export const trackCustomEventFirebase = async (eventName: string, authDetails: any, eventData: ObjectType = {}): Promise<void> => {
+export const trackCustomEventFirebase = async (eventName: string, authDetails: UserType, eventData: ObjectType = {}): Promise<void> => {
   Logger.log(`FirebaseEvents::trackCustomEventFirebase - eventName: ${eventName}`)
   const deviceParams = await getCommonParams()
   try {
@@ -19,8 +19,8 @@ export const trackCustomEventFirebase = async (eventName: string, authDetails: a
       ...convertValuesToString(deviceParams),
       app_instance_id: await getAppInstanceId(),
       user_ID: parseString((authDetails?.userId)),
-      user_login_status: parseString(!!authDetails.isLoggedIn),
-      user_registration_status: parseString(!!authDetails.isLoggedIn),
+      user_login_status: parseString(authDetails.isLoggedIn),
+      user_registration_status: parseString(authDetails.isLoggedIn),
       hit_timestamp: parseString(getFormattedDate(Date.now(), DATE_FORMAT.E_LLL_dd_yyyy_HH_mm_ss_z))
     }
 
@@ -34,7 +34,7 @@ export const trackCustomEventFirebase = async (eventName: string, authDetails: a
   }
 }
 
-export const trackCustomEventFirebaseWithJustEventData = async (eventName: string, authDetails, eventData: ObjectType = {}): Promise<void> => {
+export const trackCustomEventFirebaseWithJustEventData = async (eventName: string, authDetails: UserType, eventData: ObjectType = {}): Promise<void> => {
   Logger.log(`FirebaseEvents::trackCustomEventFirebaseWithJustEventData - eventName: ${eventName}`)
   try {
     const data = convertValuesToString(eventData)
@@ -89,7 +89,7 @@ export const trackEventFirebaseLogin = async (userId: string, username: string, 
   }
 
   const eventData = { clicked_item_text: 'Login', clicked_item_section: 'LoginScreen', method }
-  trackCustomEventFirebase(TRACK_EVENTS.LOGIN, { userId, isLoggedIn: true }, eventData)
+  trackCustomEventFirebase(TRACK_EVENTS.LOGIN, { userId, username, isLoggedIn: true }, eventData)
 }
 
 export const trackScreenViewFirebase = (screenView: string): void => {

@@ -38,19 +38,24 @@ type CustomImageSourceType = {
 type Timeout = ReturnType<typeof setTimeout> | null | undefined;
 
 type CommonDeviceParamsInterface = {
-  device_fingerprint: string
+  device_fingerprint?: string
   app_type: number
-  for_app: number
-  screen_size: string
-  operating_system: string
-  device_type: string
-  device_model: string
-  device_unique_id: string
-  device_ad_identifier: string
-  pack_version: string
+  screen_size?: string
+  operating_system?: string
+  device_type?: string
+  device_model?: string
+  device_unique_id?: string
+  pack_version?: string
+  for_app?: number
+  device_ad_identifier?: string
   build_version: string
-  device_token: string
-  user_id_game: string
+  device_token?: string
+  user_id_game?: string
+}
+
+type SignUpParamsType = CommonDeviceParamsInterface & {
+  reg_type_id?: number
+  sign_up_code?: string
 }
 
 type RequestTrace = {

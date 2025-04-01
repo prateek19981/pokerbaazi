@@ -22,6 +22,10 @@ const CustomTypes = {
   APIRequest: 'readonly',
   APIResponseAttributes: 'readonly',
   APIResponse: 'readonly',
+  SignUpParamsType: 'readonly',
+
+  /* user types */
+  UserType: 'readonly',
 
   /* leaderboard types */
   LeaderboardDataType: 'readonly',

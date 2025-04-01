@@ -8,7 +8,6 @@ import { trackEventCleverTap, trackEventCleverTapOnBoard, trackEventCleverTapReg
 import { trackCustomEventFB } from './facebook-events'
 import { TRACK_EVENTS } from './events'
 import { SignInMethods } from '../oauth-constants'
-import { crashlyticsRegistration } from './crashlytics-events'
 
 export const trackScreenView = (screenView: string): void => {
   screenView && trackScreenViewFirebase(screenView.trim())
@@ -25,7 +24,6 @@ export const trackEventRegistration = async (userId: string, username: string, u
   if (method === translate(SignInMethods.SignInTrueCaller)) {
     trackEventCleverTap(TRACK_EVENTS.TRUECALLER_SIGNUP_SUCCESSFUL, { userNickname: username, userId, isLoggedIn: true })
   }
-  crashlyticsRegistration(userId, username, method, deviceParams)
 }
 
 export const trackEventLogin = async (userId: string, username: string, user: any, method: string): Promise<void> => {
@@ -56,5 +54,4 @@ export const trackEventLogin = async (userId: string, username: string, user: an
     },
     false
   )
-  crashlyticsRegistration(userId, username, method, deviceParams)
 }
