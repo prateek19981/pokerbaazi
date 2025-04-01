@@ -128,12 +128,16 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   const STATUS_ENUM = isNewListing ? TOURNEY_LISTING_STATUS : TOURNEY_LIST_STATUS
 
   const lateRegEndTime = useMemo(() => {
-    if (isNGE && status === STATUS_ENUM.LATE_REG && tourney.lateRegEndTime && tourney.lateRegEndTime > Date.now()) {
-      return Math.ceil((tourney.lateRegEndTime - Date.now()) / 1000 / 60)
+    if (isNGE) {
+      if (status === STATUS_ENUM.LATE_REG && tourney.lateRegEndTime && tourney.lateRegEndTime > Date.now()) {
+        return Math.ceil((tourney.lateRegEndTime - Date.now()) / 1000 / 60)
+      } else {
+        return 0
+      }
     } else {
       return tourney.lateRegEndTime
     }
-  }, [tourney.lateRegEndTime, status, startTime])
+  }, [tourney.lateRegEndTime, status])
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
