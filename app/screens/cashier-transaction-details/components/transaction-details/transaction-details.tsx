@@ -1,5 +1,4 @@
 import { PRIZE_TYPES, TOURNAMENT_BUY_IN_KEYS, TransactionStatus, TransactionSubType, TransactionType, TransactionsConfig, isTransactionFailed, isTransactionSuccess } from '@constants'
-import { useTheme } from '@theme'
 import { DATE_FORMAT, getFormattedDate } from '@utils'
 import React from 'react'
 import { BonusRewardDetails } from '../bonus-reward-details'
@@ -12,11 +11,8 @@ import { OfcRewardDetails } from '../ofc-reward-details'
 import { PersonalisedTargetDetails } from '../personalised-target-details'
 import { TourneyDetails } from '../tourney-details'
 import { WithdrawDetails } from '../withdraw-details'
-import { makeStyles } from './transaction-details.styles'
 
 export const TransactionDetails = (props) => {
-  const { colors } = useTheme()
-  const styles = makeStyles(colors)
 
   const {
     transaction,
@@ -40,21 +36,15 @@ export const TransactionDetails = (props) => {
     instantWithdrawMessages
   } = props || {}
 
-  const addIndianLocaleToNumber = (number: number) => {
-    return number.toLocaleString('en-In')
-  }
+  const addIndianLocaleToNumber = (number: number) => number.toLocaleString('en-In')
 
   const availableBalance = addIndianLocaleToNumber(transactionDetails?.balance)
   const isReward = transaction.prizeType === PRIZE_TYPES.COMMISSION
-  const isSubTypeDeposit = transactionType === TransactionType.DEPOSIT
-  const isSubTypeWithdraw = transactionDetails.subTypeKey === TransactionSubType.WITHDRAW
   const isTypeLeaderboard = transactionType === TransactionType.LEADERBOARD || transactionDetails.subTypeKey === TransactionType.LEADERBOARD
   const isTypeGameplay = transactionType === TransactionType.GAMEPLAY
   const isSubTypeWithdrawFeeRefund = transactionDetails.subTypeKey === TransactionSubType.WITHDRAW_FEE_REFUND
   const isTypePersonalisedTarget =
     transactionDetails.subTypeKey === TransactionType.PERSONALISED_TARGET || transactionType === TransactionType.PERSONALISED_TARGET
-
-  const isAutoTdsDeducted = transaction.subTypeKey === 'Auto_TDS_Deduction'
 
   const showCashBreakup =
     (statusConfig.showCashBreakup || transactionDetails.subTypeKey === TransactionType.CASHBACK) &&

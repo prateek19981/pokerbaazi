@@ -4,11 +4,12 @@ import React, { useState } from 'react'
 import { makeStyles } from '../../tax-ledger-reset.styles'
 import { addCommasToNumber } from '@utils'
 import { NativeSyntheticEvent, TextLayoutEventData } from 'react-native'
+import { DATE_FORMAT, formatDate } from '@utils'
 
 export const AutoTdsDeductionBreakup = React.memo(({ data }: { data: { amountToBeDeducted; balanceToBeCarryforwardNt; lastFyBalanceSummary } }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
+  const currentFy = formatDate(data?.date, DATE_FORMAT.YY)
   const { amountToBeDeducted, balanceToBeCarryforwardNt, lastFyBalanceSummary = {} } = data || {}
 
   const [netWinningsText, setNetWinningsText] = useState('Net Winnings (A+D)-(B+C+E)')
@@ -25,7 +26,7 @@ export const AutoTdsDeductionBreakup = React.memo(({ data }: { data: { amountToB
       type: 'B'
     },
     {
-      title: 'Opening Balance FY’25',
+      title: `Opening Balance FY’${currentFy}`,
       value: '₹' + addCommasToNumber(lastFyBalanceSummary.openingBalance),
       type: 'C'
     },
@@ -35,7 +36,7 @@ export const AutoTdsDeductionBreakup = React.memo(({ data }: { data: { amountToB
       type: 'D'
     },
     {
-      title: 'Net Winnings Withdrawn in FY’25',
+      title: `Net Winnings Withdrawn in FY’${currentFy}`,
       value: '₹' + addCommasToNumber(lastFyBalanceSummary.netWinningsWithdrawal),
       type: 'E'
     }
@@ -56,7 +57,7 @@ export const AutoTdsDeductionBreakup = React.memo(({ data }: { data: { amountToB
       <CustomView style={styles.Separator} />
       <CustomView style={styles.TdsDeductionDetailItem}>
         <CustomText style={styles.TdsCarriedForwardAmount}>{'₹'}{addCommasToNumber(balanceToBeCarryforwardNt)}</CustomText>
-        <CustomText style={styles.TdsDeductionText}>{'Non- taxable balance carried in FY\'26'}</CustomText>
+        <CustomText style={styles.TdsDeductionText}>{`Non- taxable balance carried in FY'${+currentFy + 1}`}</CustomText>
       </CustomView>
     </CustomView>
   )
