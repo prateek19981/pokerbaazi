@@ -26,7 +26,7 @@ import {
 
 import { TourneyListItemProps } from './tourney-list-item.props'
 import { makeStyles, TOURNEY_CARD_HEIGHT, TOURNEY_CARD_TOP_HEIGHT } from './tourney-list-item.styles'
-import { BottomContainerData, FeaturedIcon } from './components'
+import { BottomContainerData, FeaturedIcon, NGEDebugInfo } from './components'
 import { useStores } from '@models'
 
 const isSpecialTourney = (tourney: TourneyType, specialTourneyIdentifier: string, matchStartsWith = false): boolean => {
@@ -222,7 +222,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
       <CustomShadowedView style={[styles.CardContainer, { height: cardHeight }, style]}>
         <View style={[styles.CardTopContainer, !showBottomContainer && styles.CardTopContainerNoBottom]}>
           <CustomImage source={getTourneyIcon(tourney, specialTourneyData, isTrophyCabinetEnabled)} style={styles.TournamentImage} resizeMode={'contain'} />
-          {(showDebugInfo && isNGE)
+          {(showDebugInfo && isNGE && !Device.isRelease)
             ? (
               <View style={styles.NGETagContainer}>
                 <CustomFastText style={styles.NGETag}>NGE</CustomFastText>
@@ -289,6 +289,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
           )
           : null}
         {featured ? <FeaturedIcon /> : null}
+        {showDebugInfo && isNGE && !Device.isRelease ? <NGEDebugInfo tourney={tourney} /> : null}
         {(showBetaTagOnNGE && isNGE) ? <BetaTag /> : null}
       </CustomShadowedView>
     </Container>

@@ -382,6 +382,28 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.bold,
     color: colors.palette.white,
     fontSize: 11
+  } as TextStyle,
+
+  NGEBetaInfoContainer: {
+    position: 'absolute',
+    bottom: 0,
+    right: 0,
+    zIndex: 2,
+    width: '100%',
+    backgroundColor: colors.palette.greyEDF,
+    borderBottomRightRadius: 8,
+    borderBottomLeftRadius: 8,
+    height: TOURNEY_CARD_BOTTOM_HEIGHT,
+    paddingHorizontal: 6,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  NGEBetaInfoText: {
+    color: colors.palette.black00,
+    fontSize: 10,
+    fontFamily: fonts.medium
   } as TextStyle
 
 })

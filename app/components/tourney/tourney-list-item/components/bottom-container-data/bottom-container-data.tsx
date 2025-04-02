@@ -72,6 +72,27 @@ export const FeaturedIcon = (): JSX.Element => {
   )
 }
 
+interface INGEDebugInfoProps {
+  tourney: TourneyType
+}
+
+export const NGEDebugInfo: FC<INGEDebugInfoProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const { tourney } = props
+
+  return (
+    <View style={styles.NGEBetaInfoContainer}>
+      <CustomFastText style={styles.NGEBetaInfoText} numberOfLines={1}>
+        {`${tourney.lobbyName}`}
+      </CustomFastText>
+      <CustomFastText style={styles.NGEBetaInfoText} numberOfLines={1}>
+        {`${tourney?.serverUrl?.split(';')[0]?.split('.')[0]}`}
+      </CustomFastText>
+    </View>
+  )
+}
+
 const getTimeHelperText = (completionTime: number, timeHelperTemplate: string, timeHelperTemplateReplaceKey: string): string => {
   if (completionTime && timeHelperTemplate && timeHelperTemplateReplaceKey && timeHelperTemplate.includes(timeHelperTemplateReplaceKey)) {
     let timeHelperDuration = appendTextForSingular(completionTime, 'min', 's')
