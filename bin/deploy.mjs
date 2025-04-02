@@ -288,6 +288,25 @@ const  saveChanges =  async () => {
 }
 
 welcomeUser()
+
+const checkBranchUpToDate = async () => {
+  try {
+    const branchName = (await execCommand('git rev-parse --abbrev-ref HEAD')).stdout.trim()
+    if (['master', 'master-bak'].includes(branchName)) {
+      return
+    }
+    await execCommand('git fetch origin master --prune --force')
+  } catch (e) {}
+  const output = await execCommand('git rev-list --left-right --count origin/master...HEAD')
+
+  const [behind] = output.trim().split('\t').map(Number)
+
+  if (behind > 0) {
+    console.error(chalk.red('ERROR: Your branch is not up to date with origin/master. Please pull or rebase before pushing.'))
+    process.exit(1)
+  }
+}
+
 ensureFiles({
   [packageFile]: null,
   [packageLock]: null,
@@ -295,6 +314,7 @@ ensureFiles({
   [buildGradleFile]: null
 })
   .then(async () => {
+    await checkBranchUpToDate()
     explainUser()
     await enquireUser()
     await saveChanges()
