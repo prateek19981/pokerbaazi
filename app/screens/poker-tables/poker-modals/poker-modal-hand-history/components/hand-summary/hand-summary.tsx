@@ -43,7 +43,9 @@ export const HandSummary = memo((props: HandSummaryProps) => {
   const communityCardsSecondBoard = isDoubleBoard ? communityCardsDoubleBoard : communityCardsRIT
 
   const table = store.PokerTables.activeTable as PokerTableType
-  const { frontCardType, backCardType } = table.currentTheme
+
+  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
+  const { frontCardType, backCardType } = currentTheme || {}
 
   return (
     <ScrollView style={styles.ScrollView}>

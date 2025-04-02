@@ -11,6 +11,7 @@ import { PokerTableViewNew, PokerTableViewNewModel } from './poker-table-view-ne
 import { PokerTableViewTutorialModel } from './poker-table-view-tutorial'
 import { SnackbarData } from '../toaster'
 import { PokerTableModelOFC, PokerTableViewOFC } from './poker-table-view-ofc'
+import { AllDecks } from '@assets'
 
 export interface BetOptionValue {numerator: number; denominator: number}
 export interface SettingsOption {title: string; isSelected?: boolean; desc?: string; values?: string[]; isDisabled?: boolean ;onStateDesc?: string;offStateDesc?: string}
@@ -113,11 +114,12 @@ const RecentlyPlayedCashGamesModel = types.model({
   bigBlind: types.optional(types.number, 0),
   lobbyId: types.number
 })
+export const DeckTypeEnum = types.enumeration('DeckType', AllDecks)
 
 const CurrentThemeModel = types.model({
   backgroundType: 'classic',
-  backCardType: 'classic',
-  frontCardType: 'classic'
+  backCardType: DeckTypeEnum,
+  frontCardType: DeckTypeEnum
 })
 
 const PokerTableSettingsModel = types.model({
@@ -129,7 +131,7 @@ const PokerTableSettingsModel = types.model({
     preFlop: initialPreFlops,
     betOptions: initialBetOptions
   }),
-  currentTheme: types.optional(CurrentThemeModel, { backgroundType: 'classic', backCardType: 'classic', frontCardType: 'classic'}),
+  currentTheme: types.optional(CurrentThemeModel, { backgroundType: 'classic', backCardType: 'classic', frontCardType: 'classic' }),
   chatSettings: types.frozen<PokerTableChatOptions>({
     muteSpectator: false,
     hideChatBubble: false,

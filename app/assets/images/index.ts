@@ -4,6 +4,7 @@ import { config } from '@config'
 
 export { getOFCDeckCardImage, getPokerDeckCardImage, getPokerDeckCardFanImage, AllCards, CARD_ASPECT_RATIO } from './images-poker-cards'
 export type { DeckType, CardType, CardFanType } from './images-poker-cards'
+export { AllDecks } from './images-poker-cards'
 export { EmojiPreset, getEmojiImage } from './images-emojis'
 export type { EmojiImageType } from './images-emojis'
 export { getAvatarIcon, getAvatarImage } from './images-avatars'
