@@ -127,7 +127,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
     const convertedAnteAmount = ante ? convertNumberToCommasKLC(ante, false, false, false, false) : 0
 
     let text: string = `Blinds: ${convertedSmallBlind}/${convertedBigBlind}${ante > 0 ? ` (${convertedAnteAmount})` : ''}`
-    if (nextLevelInSec) {
+    if (nextLevelInSec && nextLevelInSec > 0) {
       text += ` (in ${Math.ceil(nextLevelInSec / 60)}m)`
     }
     return text ? <CustomFastText style={styles.TableName}>{text}</CustomFastText> : null
