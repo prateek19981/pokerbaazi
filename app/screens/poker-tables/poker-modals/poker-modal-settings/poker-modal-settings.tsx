@@ -42,7 +42,7 @@ interface SettingsData {
   activeTable: PokerTableType | null
 }
 export interface SettingsRef {
-  show: (tab: TAB_ITEMS) => void
+  show: (tab?: TAB_ITEMS) => void
   hide: () => void
 }
 

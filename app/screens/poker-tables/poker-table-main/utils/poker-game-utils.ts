@@ -456,34 +456,33 @@ export const PokerGameUtils = {
 
     if (infoTypeConfig.buttons?.length) {
       const currentUser = gameState?.userSeats?.find((user: PokerTableUserSeatModel) => user.username === sfsLoginDetails.username)
-      if (currentUser) {
-        const buttons: TableInfoButtonInterface[] = []
-        infoTypeConfig.buttons.forEach((button: IButton) => {
-          if (button.key === InfoPopupButtonType.CONFIGURE) {
-            modalConfig.configureButton = {
-              label: button.label || '',
-              handler: (): void => {
-                sharedComponents?.commonModalTableInfo?.current?.hide()
-                if (popupInfoType === InfoType.AOF) {
-                  modals?.removeChips?.current?.show()
-                } else if (popupInfoType === InfoType.RUN_IT_MULTIPLE_TIMES) {
-                  sharedComponents?.settings?.current?.show()
-                }
-              },
-              customStyle: button.customStyle || {}
-            }
-            return
-          }
-          buttons.push({
+      const buttons: TableInfoButtonInterface[] = []
+      infoTypeConfig.buttons.forEach((button: IButton) => {
+        if (button.key === InfoPopupButtonType.CONFIGURE) {
+          if (!currentUser) return
+          modalConfig.configureButton = {
             label: button.label || '',
             handler: (): void => {
               sharedComponents?.commonModalTableInfo?.current?.hide()
+              if (popupInfoType === InfoType.AOF) {
+                modals?.removeChips?.current?.show()
+              } else if (popupInfoType === InfoType.RUN_IT_MULTIPLE_TIMES) {
+                sharedComponents?.settings?.current?.show()
+              }
             },
             customStyle: button.customStyle || {}
-          })
+          }
+          return
+        }
+        buttons.push({
+          label: button.label || '',
+          handler: (): void => {
+            sharedComponents?.commonModalTableInfo?.current?.hide()
+          },
+          customStyle: button.customStyle || {}
         })
-        modalConfig.buttons = [...buttons]
-      }
+      })
+      modalConfig.buttons = [...buttons]
     }
 
     if (popupInfoType === InfoType.CHIPS_OFFLOADING) {
