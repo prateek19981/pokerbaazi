@@ -1,6 +1,6 @@
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import { appOpenScript, Device, hideSplash, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { checkAppMaintenance, ErrorHandler, Logger, MaintenanceDataInterface } from '@services'
 import { AOFModalBuyIn, LobbyBuyInModal } from '../../screens/home-cash-games/components'

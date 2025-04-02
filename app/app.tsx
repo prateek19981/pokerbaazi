@@ -39,7 +39,7 @@ import {
 } from '@services'
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
-import * as FileSystem from 'expo-file-system'
+import * as ExpoFileSystem from 'expo-file-system'
 import { getScreen } from '@screens'
 import ErrorBoundary from './screens/error-boundary/error-boundary'
 ReactScreens.enableScreens()
@@ -158,8 +158,13 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     })
     ApiService.getInstance().logoutHandler(logout)
 
+    const FileSystem = {
+      writeAsStringAsync: (fileUri, contents, options) => ExpoFileSystem.writeAsStringAsync(fileUri, contents, options),
+      documentDirectory: ExpoFileSystem.documentDirectory,
+    }
+
     // External packages required for Connector Services
-    ConnectorService.init({ config, Logger, ErrorHandler, IEFS: FileSystem, Device, getUnixTimeStamp })
+    ConnectorService.init({ config, Logger, ErrorHandler, FileSystem, Device, getUnixTimeStamp })
 
     setCanRenderApp(true)
   }
