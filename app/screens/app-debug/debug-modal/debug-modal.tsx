@@ -14,6 +14,7 @@ import { BlurView } from '@react-native-community/blur'
 import { images } from '@utils'
 import { config as apiConfig, connectorConfig } from '@services'
 import { config } from '@config'
+import { Environment } from '../../../models/environment'
 
 const BUTTON_SIZE = 50
 const MIN_TRANSLATE_X = 0
@@ -87,6 +88,7 @@ export const DebugModal = observer(() => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const  previousTourneyEnvServerUrls = useRef(null)
 
   const { showDebugModal, showDebugButton } = store.DebuggerStore
   const { ngeEnvironmentCash, ngeEnvironmentTourney } = store.AppStateStore
@@ -100,7 +102,22 @@ export const DebugModal = observer(() => {
   }, [ngeEnvironmentCash])
 
   useEffect(() => {
-    if (ngeEnvironmentTourney && !Device.isProd) store.AuthStore.joinAllTourneyCommunicationServers()
+    // Diconnect with the current tourney servers and make fresh connection with new server
+    // Done to ensure on changing QA envs autoJoin table can be triggered
+    if (ngeEnvironmentTourney && !Device.isProd) {
+      const { serverUrls } = ngeEnvironmentTourney ?? {}
+      const sfsConnectorKeys = Object.keys(Environment.sfsConnectors)
+      previousTourneyEnvServerUrls.current?.forEach((serverUrl: string) => {
+        sfsConnectorKeys.find((address: string) => {
+          if (address === serverUrl) {
+            if (store.ngeTourCommLobbyConnectors[address]) delete store.ngeTourCommLobbyConnectors[address]
+            Environment.sfsConnectors[address]?.disconnect()
+          }
+        })
+      })
+      previousTourneyEnvServerUrls.current = serverUrls
+      store.AuthStore.joinAllTourneyCommunicationServers()
+    }
   }, [ngeEnvironmentTourney])
 
   if (showDebugModal) {

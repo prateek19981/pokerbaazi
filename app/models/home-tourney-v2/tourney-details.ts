@@ -395,8 +395,8 @@ const tourneyDetailsActions = (self) => ({
       if (!self.connector?.connected) {
         self.address = self.serverUrl.split(';')[0]
         Logger.info(`TourneyDetailsV2::joinTourneyLobby - address: ${self.address} roomName: ${self.roomName}`)
-
-        self.connector = yield self.rootStore.AuthStore.joinTourneyCommunicationServer(self.address)
+        const { zone, useSSL } = self.rootStore.AppStateStore.ngeEnvironmentTourney ?? {}
+        self.connector = yield self.rootStore.AuthStore.joinTourneyCommunicationServer(self.address, zone, useSSL)
         Logger.info(`TourneyDetailsV2::joinTourneyLobby - connected, address: ${self.address} roomName: ${self.roomName}`)
       }
 
