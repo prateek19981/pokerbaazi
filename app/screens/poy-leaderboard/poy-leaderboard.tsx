@@ -68,7 +68,7 @@ export const PoyLeaderboard: FunctionComponent<ClaimDetailsProps> = observer(({ 
     isOpenedFromUserListInfo,
     updateIsOpenedFromUserListInfo
   } = store.PoyLeaderboardStore
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   const [reloadScreen, setReloadScreen] = useState('start')
 
   const fetchData = async (): Promise<void> => {
@@ -76,11 +76,15 @@ export const PoyLeaderboard: FunctionComponent<ClaimDetailsProps> = observer(({ 
       setIsLoading(true)
       await fetchSkillScoreData()
       setIsLoading(false)
+    } else {
+      setIsLoading(false)
     }
   }
+
   useEffect(() => {
     fetchData()
   }, [isPreCaseActive])
+
   useEffect(() => (): void => updatePoyLeaderBoardScreenCount(poyLeaderBoardScreenCount + 1), [])
 
   const sectionsList = (isPreCaseActive ? preCase : duringCase).sectionsOrder.map((key) => ({
@@ -260,10 +264,31 @@ export const PoyLeaderboard: FunctionComponent<ClaimDetailsProps> = observer(({ 
     }
   }
 
+  if (isLoading) {
+    return (
+      <View style={styles.Container}>
+        <CustomView style={styles.HeaderContainer}>
+          <ScreenHeaderScrollableImage
+            scrollY={scrollY}
+            imageSource={{ uri: mainScreen?.headerImageUri }}
+            imageRatio={mainScreen?.headerImageRatio}
+            imageContainerStyle={styles.HeaderImageContainer}
+          />
+        </CustomView>
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
+        <ScreenHeaderScrollable
+          scrollY={scrollY}
+          dividerOffset={120}
+          title={mainScreen?.screenTitle}
+          onBackButtonPress={onBackButtonPress}
+          scrollableHeaderBackgroundStyle={headerOverflowStyle}
+        />
+      </View>
+    )
+  }
   return (
     <View style={styles.Container}>
       <ScreenHeaderScrollableOverflow scrollY={scrollY} scrollableHeaderOverflowStyle={headerOverflowStyle} />
-
       <Reanimated.ScrollView
         ref={scrollViewRef}
         onScroll={onScrollListener}
@@ -279,6 +304,7 @@ export const PoyLeaderboard: FunctionComponent<ClaimDetailsProps> = observer(({ 
             imageContainerStyle={styles.HeaderImageContainer}
           />
         </CustomView>
+
         <CustomView style={styles.Body} key={reloadScreen}>
           <CustomView style={styles.EndOnContainer}>
             <CustomImage style={styles.EndOnClock} source={getImage('poy_leaderboard_clock')} />
@@ -300,7 +326,6 @@ export const PoyLeaderboard: FunctionComponent<ClaimDetailsProps> = observer(({ 
         onBackButtonPress={onBackButtonPress}
         scrollableHeaderBackgroundStyle={headerOverflowStyle}
       />
-      {isLoading && <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />}
       <InfoPageModal />
     </View>
   )

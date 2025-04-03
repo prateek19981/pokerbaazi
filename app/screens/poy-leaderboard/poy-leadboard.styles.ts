@@ -1,3 +1,4 @@
+import { Device } from '@baazi-games/rn-utils-device'
 import { createStyleSheet, fonts } from '@theme'
 import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
 
@@ -10,11 +11,6 @@ export const makeStyles = createStyleSheet((colors) => ({
   AbsoluteCenter: {
     justifyContent: 'center',
     alignItems: 'center',
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    top: 0,
-    bottom: 0,
     elevation: 7
   } as ViewStyle,
 
