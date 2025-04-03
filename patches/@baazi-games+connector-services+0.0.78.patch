@@ -92,3 +92,147 @@ index 841b805..46e5896 100644
        this.initSFS()
      }
    }
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/set-table-settings.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/set-table-settings.ts
+index 55bc3b8..1b02d73 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/set-table-settings.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/set-table-settings.ts
+@@ -5,6 +5,8 @@ export type SettingOptions = {
+   autoMuck: boolean
+   showHandStrength: boolean
+   interactiveRit: boolean
++  sortBySuit: boolean
++  sortByRank: boolean
+ }
+ 
+ /**
+@@ -34,6 +36,8 @@ async function setTableSettings(this: SfsConnector, settingOptions: SettingOptio
+       showHandStrength: settingOptions.showHandStrength ? 1 : 0,
+       autoMuck: settingOptions.autoMuck ? 1 : 0,
+       interactiveRit: settingOptions.interactiveRit,
++      sortBySuit: settingOptions.sortBySuit,
++      sortByRank: settingOptions.sortByRank,
+       ...requiredBuyInPreferences,
+       userId,
+     },
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+index d6ec630..aa8af71 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+@@ -122,7 +122,7 @@ function getGameNumberOfCards(this: RoomHandler) {
+ }
+ 
+ function checkUserTakeSeatInfo(this: RoomHandler) {
+-  const userInRoom = this?.sfs?.userManager?.getUserByName(sfsLoginDetails.username)
++  const userInRoom = this.sfs?.userManager?.getUserByName(sfsLoginDetails.username)
+   if (userInRoom) {
+     const userTakeSeat = this.getSFSVariable(userInRoom, 'sfsUserSpecificData')?.takeSeatData?.roomNameTakeSeatTimeMap
+     const roomName = this.room.name ?? ''
+@@ -138,7 +138,7 @@ function checkUserTakeSeatInfo(this: RoomHandler) {
+  * @returns `{ avatarId: any, activeAvatar: 'internal'|'external', avatarExternalImage: '', userId: any, level: any, device: any, location: any }`
+  */
+ function getUserData(this: RoomHandler, username: string) {
+-  const userInRoom = this?.sfs?.userManager?.getUserByName(username)
++  const userInRoom = this.sfs?.userManager?.getUserByName(username)
+   const result = {
+     avatarId: null,
+     level: null,
+@@ -293,28 +293,6 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
+   return result
+ }
+ 
+-/**
+- * returns the notes about the users on the table
+- * @param params any
+- * @returns `Array<any>`
+- */
+-function getUserNotesInfo(this: RoomHandler, params: any) {
+-  const currentUserNotes = params?.playerNotesResponseData?.notes || []
+-  const result = []
+-
+-  if (currentUserNotes.length) {
+-    const userNotesInfo: any = Object.values(currentUserNotes)
+-    for (const user of userNotesInfo) {
+-      result.push({
+-        userName: this.parseString(user.opponentUsername),
+-        color: this.decodeBase64(this.parseString(user.color)),
+-        message: this.decodeBase64(this.parseString(user.message))
+-      })
+-    }
+-  }
+-  return result
+-}
+-
+ /**
+  * returns the notes about a user
+  * @param params any
+@@ -782,6 +760,26 @@ function getInteractiveRitActions(this: RoomHandler, params: { interactiveRitOpt
+ interface InteractiveRITMessage {
+   message: string
+ }
++
++
++/**
++ * defines the structure of the user settings in the response
++ */
++interface UserSettingsType {
++  autoMuck: number
++  autoTopUpStakeThreshold: number
++  autoTopUpValue: number
++  avatarImage: number
++  defaultBuyInPercentage: number
++  interactiveRit: boolean
++  isAutoTopUpAllowed: number
++  isDefaultBuyinAllowed: number
++  showHandStrength: number
++  sortByRank: boolean
++  sortBySuit: boolean
++  userId: number
++}
++
+ /**
+  * returns the message of Interactive RIT state
+  * @param this RoomHandler
+@@ -805,6 +803,17 @@ function getInteractiveRitMessage(this: RoomHandler, params: any) {
+   return result
+ }
+ 
++/**
++ * returns the user settings
++ * @param this RoomHandler
++ * @param params any
++ * @returns `UserSettings`
++ */
++function getUserSettings(this: RoomHandler) {
++  const userInRoom = this.sfs?.userManager?.getUserByName(sfsLoginDetails.username)
++  return this.getSFSVariable(userInRoom, 'userThemeSettings')
++}
++
+ /**
+  * returns the information about state of the user
+  * @param params any
+@@ -1017,6 +1026,7 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+     const splashThePotInfo: SplashThePot = getSplashThePotInfo.call(this, params)
+     const interactiveRitActions: InteractiveRIT = getInteractiveRitActions.call(this, params)
+     const interactiveRitMessage: InteractiveRITMessage = getInteractiveRitMessage.call(this, params)
++    const userSettings: UserSettingsType = getUserSettings.call(this)
+ 
+     const {
+       userSeated,
+@@ -1377,6 +1387,9 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+     this.fireAnimationEvent('table-player-update-leaderboard-rank', {})
+     this.fireAnimationEvent('table-details-reset-leaderboard-data', {})
+ 
++    if (userSettings) {
++      this.fireAnimationEvent('table-update-user-settings', userSettings)
++    }
+     // Tournament Specific Handling
+     if (isTourney) {
+       const tourneySpecificGameState: any = {}
+@@ -1516,6 +1529,7 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+       }
+ 
+       this.gameState.setState(tourneySpecificGameState)
++
+     }
+ 
+     checkUserTakeSeatInfo.call(this)

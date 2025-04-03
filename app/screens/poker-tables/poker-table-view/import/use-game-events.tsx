@@ -2050,6 +2050,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
       } else if (event === 'table-state-restriction-error') {
         GameLobbyUtils.showStateBannedError(params.message)
+      } else if (event === 'table-update-user-settings') {
+        store.PokerTables.setSettingsData(params)
       }
     } catch (e) {
       onCatch(e)

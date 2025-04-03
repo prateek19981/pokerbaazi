@@ -1,5 +1,4 @@
 import { initialListSwitchItems } from '../../poker-tables'
-import { MigrationDataType, MigrationFunctionType } from './store-migration'
 
 /* to add new option of Running It Multiple Times in the existing settings
  * we should keep v0-v1 for now

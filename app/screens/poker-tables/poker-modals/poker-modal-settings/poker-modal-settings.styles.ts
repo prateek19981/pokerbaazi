@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
 
   ModalContainer: {
     position: 'absolute',
-    height: 550,
+    height: 600,
     bottom: 0,
     left: 0,
     right: 0

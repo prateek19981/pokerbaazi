@@ -66,6 +66,8 @@ export enum SETTINGS_OPTIONS {
   dealerVoice,
   vibration,
   runItMultipleTimes,
+  sortBySuit,
+  sortByRank
 }
 
 export enum BUY_IN_OPTIONS {
@@ -93,7 +95,9 @@ export const initialListSwitchItems = [
   { title: 'Sounds', isSelected: true },
   { title: 'Dealer Voice', isSelected: true },
   { title: 'Vibration', isSelected: true },
-  { title: 'Run It Multiple Times', isSelected: true, onStateDesc: 'Turning this off will run the board once', offStateDesc: 'Turning this on will give you option to run the board once, twice or twice⁺¹ if you are ahead' }
+  { title: 'Run It Multiple Times', isSelected: true, onStateDesc: 'Turning this off will run the board once', offStateDesc: 'Turning this on will give you option to run the board once, twice or twice⁺¹ if you are ahead' },
+  { title: 'Sort By Suit', isSelected: false },
+  { title: 'Sort By Rank', isSelected: false }
 ]
 
 export const initialPreFlops = [
@@ -581,7 +585,9 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     const ngeSettingOptions = {
       autoMuck: settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       showHandStrength: settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
-      interactiveRit: settingOptions[SETTINGS_OPTIONS.runItMultipleTimes]?.isSelected
+      interactiveRit: settingOptions[SETTINGS_OPTIONS.runItMultipleTimes]?.isSelected,
+      sortBySuit: settingOptions[SETTINGS_OPTIONS.sortBySuit]?.isSelected,
+      sortByRank: settingOptions[SETTINGS_OPTIONS.sortByRank]?.isSelected
     }
     Environment.ngeMainLobbyConnector?.setTableSettings(
       ngeSettingOptions,
@@ -591,11 +597,6 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
       activeAvatar as ACTIVE_AVATAR,
       avatarExternalImage
     )
-
-    // Todo [Ankit]: Integrate RIT multiple times backend event
-
-    // TODO: since the listener on OGE for change in settings has been removed
-    // self.setSettingsData(false)
   }),
 
   saveTableSettings: flow(function *(tableSettings: any) {
@@ -609,47 +610,48 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     }
   }),
 
-  saveTableSwitchSettings: flow(function *(settingOptions: any, buyInPreferences: any) {
+  saveTableSwitchSettings: flow(function *(settingOptions: any, buyInPreferences: any): void {
     self.pokerTableSettings.currentSettings.settingOptions = settingOptions
     self.pokerTableSettings.currentSettings.buyInPreferences = buyInPreferences
     yield self.setTableSettings(settingOptions, buyInPreferences)
   }),
 
-  setThemeSettings: (backgroundType: string, frontCardType: string, backCardType: string) => {
+  setThemeSettings: (backgroundType: string, frontCardType: string, backCardType: string): void => {
     self.pokerTableSettings.currentTheme = { backCardType, backgroundType, frontCardType }
   },
 
-  setOfcThemeSettings: (backgroundType: string, frontCardType: string, backCardType: string) => {
+  setOfcThemeSettings: (backgroundType: string, frontCardType: string, backCardType: string): void => {
     self.pokerTableSettings.ofcTheme = { backCardType, backgroundType, frontCardType }
   },
 
-  setChatSettings: (key: string) => {
+  setChatSettings: (key: string): void => {
     const oldSettings = { ...self.pokerTableSettings.chatSettings }
     const oldValue = self.pokerTableSettings.chatSettings[key]
     self.pokerTableSettings.chatSettings = { ...oldSettings, [key]: !oldValue }
   },
 
-  setSettingsData: (data: any) => {
+  setSettingsData: (data: any): void => {
     const oldSettings = self.pokerTableSettings.currentSettings
     const settingOptions = [...oldSettings.settingOptions]
     const buyInPreferences: { title: string; options: Array<any> } = oldSettings.buyInPreferences ? { ...oldSettings.buyInPreferences } : initialBuyInPreferences
 
     if (data) {
-      const { autoMuck, showHandStrength, interactiveRit, isDefaultBuyInAllowed, defaultBuyInPct, isAutoTopUpAllowed, autoTopUpStakeThreshold, autoTopUpValue } = data
-      settingOptions[SETTINGS_OPTIONS.muckHand].isSelected = autoMuck
-      settingOptions[SETTINGS_OPTIONS.runItMultipleTimes].isSelected = interactiveRit
-      settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected = showHandStrength
-      buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected = isDefaultBuyInAllowed
-      buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].defaultBuyInPct = defaultBuyInPct
-      buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].isSelected = isAutoTopUpAllowed
-      buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpStakeThreshold = autoTopUpStakeThreshold
-      buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpValue = autoTopUpValue
+      settingOptions[SETTINGS_OPTIONS.muckHand].isSelected = !!(data.autoMuck ?? settingOptions[SETTINGS_OPTIONS.muckHand].isSelected)
+      settingOptions[SETTINGS_OPTIONS.runItMultipleTimes].isSelected = !!(data.interactiveRit ?? settingOptions[SETTINGS_OPTIONS.runItMultipleTimes].isSelected)
+      settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected = !!(data.showHandStrength ?? settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected)
+      settingOptions[SETTINGS_OPTIONS.sortByRank].isSelected = !!(data.sortByRank ?? settingOptions[SETTINGS_OPTIONS.sortByRank].isSelected)
+      settingOptions[SETTINGS_OPTIONS.sortBySuit].isSelected = !!(data.sortBySuit ?? settingOptions[SETTINGS_OPTIONS.sortBySuit].isSelected)
+      buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected = !!(data.isDefaultBuyinAllowed ?? buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected)
+      buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].defaultBuyInPct = data.defaultBuyInPercentage ?? buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].defaultBuyInPct
+      buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].isSelected = !!(data.isAutoTopUpAllowed ?? buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].isSelected)
+      buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpStakeThreshold = data.autoTopUpStakeThreshold ?? buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpStakeThreshold
+      buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpValue = data.autoTopUpValue ?? buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpValue
     }
 
     self.pokerTableSettings.currentSettings = { ...oldSettings, settingOptions: [...settingOptions], buyInPreferences: { ...buyInPreferences, options: [...buyInPreferences.options] } }
   },
 
-  setUserAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => {
+  setUserAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string): void => {
     self.openTables.forEach((table: PokerTableType) => {
       table.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
     })
@@ -662,44 +664,44 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     self.emojiUsed = emojiUsed
   },
 
-  hideRabbitTapEmoji: () => {
+  hideRabbitTapEmoji: (): void => {
     self.rabbitTapEmoji = false
   },
 
-  showRabbitTapEmoji: () => {
+  showRabbitTapEmoji: (): void => {
     self.rabbitTapEmoji = true
   },
 
-  incrementPreflopExtraTimerInfoCount: () => {
+  incrementPreflopExtraTimerInfoCount: (): void => {
     self.preflopExtraTimerInfoCount += 1
   },
 
-  resetPreflopExtraTimerInfoCount: () => {
+  resetPreflopExtraTimerInfoCount: (): void => {
     self.preflopExtraTimerInfoCount = 0
   },
 
-  incrementPreflopExtraTimerSheetCount: () => {
+  incrementPreflopExtraTimerSheetCount: (): void => {
     self.preflopExtraTimerSheetCount += 1
   },
 
-  resetPreflopExtraTimerSheetCount: () => {
+  resetPreflopExtraTimerSheetCount: (): void => {
     self.preflopExtraTimerSheetCount = 0
   },
 
-  incrementSplashThePotInfoSheetCount: () => {
+  incrementSplashThePotInfoSheetCount: (): void => {
     self.splashThePotInfoSheetCount += 1
   },
 
-  resetSplashThePotInfoSheetCount: () => {
+  resetSplashThePotInfoSheetCount: (): void => {
     self.splashThePotInfoSheetCount = 0
   },
 
-  showNewTagOnThrowable: (id: number) => {
+  showNewTagOnThrowable: (id: number): boolean => {
     const throwableConfig = self.rootStore.AppStaticConfigStore.throwableConfig
     return throwableConfig?.newTag?.includes(id) && (self.throwableUsed[`emojiId-${id}`] || 0) < throwableConfig.newTagCount
   },
 
-  showNewTagOnEmoji: (id: number) => {
+  showNewTagOnEmoji: (id: number): boolean => {
     const emojiConfig = self.rootStore.AppStaticConfigStore.emojiConfig
     return emojiConfig?.newTag?.includes(id) && (self.emojiUsed[`emojiId-${id}`] || 0) < emojiConfig.newTagCount
   },
@@ -711,7 +713,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     self.throwableUsed = throwableUsed
   },
 
-  setCashGamesRecentlyPlayedFrequency: (gameType: string, smallBlind: number, bigBlind: number, isCashGame = true, isPracticeGame = false, lobbyId = LOBBY_ID.RING_GAME) => {
+  setCashGamesRecentlyPlayedFrequency: (gameType: string, smallBlind: number, bigBlind: number, isCashGame = true, isPracticeGame = false, lobbyId = LOBBY_ID.RING_GAME): void => {
     if (isCashGame && !isPracticeGame) {
       const cashGamesItemIndex = self.recentlyPlayedCashGames.findIndex((item: CashGameTableType) => (
         item.gameType === gameType && item.smallBlind === smallBlind && item.bigBlind === bigBlind && item.lobbyId === lobbyId
@@ -722,7 +724,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
       self.recentlyPlayedCashGames.unshift({ gameType, smallBlind, bigBlind, lobbyId })
     }
   },
-  setOFCGamesRecentlyPlayedFrequency: (fantasyGroupId: number, pointValue: number, isCashGame = true, isPracticeGame = false, lobbyId = LOBBY_ID.OPEN_FACE) => {
+  setOFCGamesRecentlyPlayedFrequency: (fantasyGroupId: number, pointValue: number, isCashGame = true, isPracticeGame = false, lobbyId = LOBBY_ID.OPEN_FACE): void => {
     const ofpGamesItemIndex = self.recentlyPlayedCashGames.findIndex((item: CashGameTableType) => (
       Number(item.gameType) === Number(fantasyGroupId) && item.bigBlind === pointValue && item.smallBlind === pointValue && item.lobbyId === lobbyId
     ))
@@ -731,13 +733,13 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     }
     self.recentlyPlayedCashGames.unshift({ gameType: fantasyGroupId, smallBlind: pointValue, bigBlind: pointValue, lobbyId })
   },
-  setSelectedEmojiSectionId: (selectedId: string) => {
+  setSelectedEmojiSectionId: (selectedId: string): void => {
     if (self.selectedEmojiSectionId !== selectedId) {
       self.selectedEmojiSectionId = selectedId
     }
   },
 
-  formatBalance: () => {
+  formatBalance: (): void => {
     self.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
     const { settingOptions } = self.pokerTableSettings.currentSettings
     if (settingOptions) {
@@ -761,7 +763,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     }
   },
 
-  toggleStackInBB: (tournament: boolean) => {
+  toggleStackInBB: (tournament: boolean): void => {
     try {
       const { settingOptions } = self.pokerTableSettings.currentSettings
       if (settingOptions) {
@@ -785,7 +787,7 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
 })
 
 const newServerTableMainActions = (self: ObjectType) => ({
-  setZoomLobby: function (name: string, address: string) {
+  setZoomLobby: function (name: string, address: string): void {
     self.zoomLobbyAddress = address
     self.zoomLobbyName = name
   },

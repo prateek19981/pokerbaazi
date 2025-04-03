@@ -1,6 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   ContentContainer: {
@@ -8,8 +7,7 @@ export const styles = StyleSheet.create({
     margin: 16,
     borderRadius: 16,
     backgroundColor: colors.palette.blue836,
-    gap: 16,
-    height: 400
+    gap: 16
   } as ViewStyle,
 
   OtherSettingsText: {

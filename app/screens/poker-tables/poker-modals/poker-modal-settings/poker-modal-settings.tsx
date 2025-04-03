@@ -72,26 +72,6 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
 
   const showBuyInPreferences = newGameEngine && !isTableAllInFold && !isTourney && (defaultBuyinEnabled || autoTopUpEnabled)
 
-  const loadTableSettings = (tab: TAB_ITEMS = TAB_ITEMS.BASIC): void => {
-    if (!store?.PokerTables?.activeTable) return // fix for NGEB-5924
-    const { buyInPreferences, preFlop, betOptions, settingOptions } = store.PokerTables.pokerTableSettings.currentSettings
-    tableSettingsRef.buyInPreferences = buyInPreferences
-    tableSettingsRef.preFlop = preFlop
-    tableSettingsRef.betOptions = betOptions
-    tableSettingsRef.settingOptions = settingOptions
-
-    initialDefaultBuyInRef.current = tableSettingsRef.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.defaultBuyInPct || null
-    buyInPreferenceRef.current?.loadSettings()
-
-    const { isTourney, newGameEngine, isTableAllInFold } = store.PokerTables.activeTable
-    const showBuyInPreferences = newGameEngine && !isTableAllInFold && !isTourney && (defaultBuyinEnabled || autoTopUpEnabled)
-
-    setSettingsData({
-      selectedTab: tab === TAB_ITEMS.BUY_IN && !showBuyInPreferences ? TAB_ITEMS.BASIC : tab,
-      activeTable: store.PokerTables.activeTable
-    })
-  }
-
   const saveModalSettings = async (): Promise<void> => {
     await store.PokerTables.saveTableSettings(tableSettingsRef)
   }

@@ -19,7 +19,7 @@ enum StoresType {
 }
 
 type MigrationDataType = {
-  [key in StoresType]?: ObjectType
+  [key in StoresType]?: object
 }
 type MigrationFunctionType = (data: MigrationDataType) => MigrationDataType
 
