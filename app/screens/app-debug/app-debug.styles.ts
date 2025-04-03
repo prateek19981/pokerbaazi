@@ -84,7 +84,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   MenuItem: {
     flex: 1,
-    position: 'relative',
     width: '100%',
     paddingHorizontal: 20,
     paddingVertical: 8,
@@ -176,6 +175,54 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.inverseWhiteBlackColor,
     marginVertical: 10,
     textAlign: 'center'
+  } as TextStyle,
+
+  StatusItem: {
+    flex: 1,
+    width: '100%',
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderColor: colors.palette.greyEB,
+    borderTopWidth: 1
+  } as ViewStyle,
+
+  StatusItemExtra: {
+    backgroundColor: colors.palette.blueCFF
+  } as ViewStyle,
+
+  StatusTitleContainer: {
+    flex: 1
+  } as ViewStyle,
+
+  StatusItemTitle: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor
+  } as ViewStyle,
+
+  StatusItemSubTitle: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor
+  } as ViewStyle,
+
+  StatusText: {
+    fontSize: 10,
+    fontFamily: fonts.bold
+  } as TextStyle,
+
+  Red: {
+    color: colors.palette.red
+  } as TextStyle,
+
+  Orange: {
+    color: colors.palette.orange
+  } as TextStyle,
+
+  Green: {
+    color: colors.palette.green036
   } as TextStyle
 
 })

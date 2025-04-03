@@ -23,15 +23,25 @@ enum DebugMenuItem {
   TEXT = 'TEXT',
   CUSTOM = 'CUSTOM',
   NAVIGATION = 'NAVIGATION',
+  HEADER = 'HEADER',
+  SERVER_STATUS = 'SERVER_STATUS',
 }
 
 enum DebugTabsType {
+  SETTINGS = 'SETTINGS',
   TOGGLE = 'TOGGLE',
   SEGMENT = 'SEGMENT',
   NAVIGATION = 'NAVIGATION',
   CUSTOM = 'CUSTOM',
   GAME_TABLE = 'GAME_TABLE',
-  QA_ENV = 'QA_ENV'
+  CASH_ENV = 'CASH_ENV',
+  TOURNEY_ENV = 'TOURNEY_ENV'
+}
+
+type TabType = {
+  key: DebugTabsType
+  title: string
+  selected: boolean
 }
 
 enum ResetCountType {
@@ -55,7 +65,7 @@ enum ResetCountType {
   SKILL_CARD_TUTORIAL = 'skill-card-tutorial',
   SKILL_CARD_TABLE_TUTORIAL = 'skill-card-table-tutorial',
   SKILL_CARD_FLIP_TIP = 'skill-card-flip-tip',
-  RITM = 'run-it-multiple-times',
+  RIT_M = 'run-it-multiple-times',
   RIT_PLUS_ONE = 'rit-plus-one'
 }
 
@@ -69,7 +79,7 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.OFP_TIP_GT,
   ResetCountType.OFP_TIP_EF,
   ResetCountType.OFP_TIP_RF,
-  ResetCountType.RITM,
+  ResetCountType.RIT_M,
   ResetCountType.RIT_PLUS_ONE,
   ResetCountType.BOMB_INFO,
   ResetCountType.CHIPS_INFO,
@@ -91,11 +101,45 @@ interface MenuItem extends DeeplinkNavigationDataType {
   title?: string
   subTitle?: string
   value?: boolean | string
+  serverUrls?: string[]
 }
 
 interface IResetContentProps {
   type?: ResetCountType | string
 }
+
+interface ServerStatusProps {
+  serverUrls?: string[]
+}
+
+export const ServerStatus = observer(({ serverUrls }: ServerStatusProps) => {
+  const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const addresses = new Set<string>([...(serverUrls || []), ...Object.keys(store.ngeTourCommLobbyConnectors)])
+
+  return Array.from(addresses)?.map((address) => {
+    const connected = store.ngeTourCommLobbyConnectors[address]?.isServerConnected
+    const loggedIn = store.ngeTourCommLobbyConnectors[address]?.isServerLoggedIn
+    const addressInServerUrls = serverUrls?.includes(address)
+
+    return (
+      <View key={`ServerStatus-${address}`} style={[styles.StatusItem, !addressInServerUrls ? {} : styles.StatusItemExtra]}>
+        <View style={styles.StatusTitleContainer}>
+          <CustomFastText style={styles.StatusItemTitle}>{address.replace('-mainlobby-0.alphabetabox.com:443', '')}</CustomFastText>
+          <CustomFastText style={styles.StatusItemSubTitle}>{address}</CustomFastText>
+        </View>
+        <View>
+          <CustomFastText style={[styles.StatusText, loggedIn ? styles.Green : connected ? styles.Orange : styles.Red]}>
+            {loggedIn ? 'Connected' : connected ? 'Not Logged In' : 'Disconnected'}
+          </CustomFastText>
+        </View>
+      </View>
+    )
+  })
+
+})
 
 export const AppDebug = observer(() => {
   const store = useStores()
@@ -105,7 +149,7 @@ export const AppDebug = observer(() => {
 
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
   const [imageChanged, setImageChanged] = useState(false)
-  const [activeTab, setActiveTab] = useState(DebugTabsType.TOGGLE)
+  const [activeTab, setActiveTab] = useState(DebugTabsType.SETTINGS)
   const [nativeData, setNativeData] = useState<CTUserSegment | null>(null)
 
   const appSessionCountRef = useRef(null)
@@ -113,7 +157,22 @@ export const AppDebug = observer(() => {
   const { biometricsConfig, ngeEnvConfig, gameTableComponentsConfig } = store.AppStaticConfigStore
   const { isM0M3User, appSessionCount, resetNotificationValues, selectedNGECashEnvironment, selectedNGETourneyEnvironment, debugNewTourneyDetailsDesign } = store.AppStateStore
   const { displaySegments, userConfigSegment } = store.AppConfigStore
-  const { showResourceUsageModal, showDebugButton, showDebugInfo, networkLoggingEnabled, logsEnabled, storyBookEnabled, gameTableDebugEnabled, selectedTabsType } = store.DebuggerStore
+  const {
+    showResourceUsageModal,
+    showDebugButton,
+    showDebugInfo,
+    networkLoggingEnabled,
+    logsEnabled,
+    storyBookEnabled,
+    gameTableDebugEnabled,
+    selectedTabsType,
+    toggleMenuVisible,
+    navigationMenuVisible,
+    segmentsMenuVisible,
+    customMenuVisible,
+    cashGameEnvMenuVisible,
+    tourneyEnvMenuVisible
+  } = store.DebuggerStore
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
   const navigateTo = useRef((item: MenuItem) => {
@@ -155,7 +214,7 @@ export const AppDebug = observer(() => {
       navigation.navigate('TutorialStartScreen')
     } else {
       Alert.alert(translate('tutorial.alreadyJoined'), translate('tutorial.alreadyActiveTable'), [
-        { text: translate('commonMessages.continue'), onPress: (): void => { console.log('openTutorial')} }
+        { text: translate('commonMessages.continue'), onPress: (): void => { Logger.log('openTutorial')} }
       ])
     }
   }).current
@@ -246,7 +305,7 @@ export const AppDebug = observer(() => {
     store.AppStateStore.setSelectedNGETourneyEnvironment(item.key)
   }
 
-  const toggleItems = [
+  const settingItems = [
     {
       key: 'userId',
       type: DebugMenuItem.TEXT,
@@ -267,6 +326,52 @@ export const AppDebug = observer(() => {
       title: 'App Version',
       value: `${PACK_VERSION} (${BUILD_VERSION})`
     },
+    {
+      key: 'toggle',
+      type: DebugMenuItem.TOGGLE,
+      title: 'Toggle Menu',
+      onPress: store.DebuggerStore.toggleToggleMenuVisible,
+      value: toggleMenuVisible
+    },
+    {
+      key: 'navigation',
+      type: DebugMenuItem.TOGGLE,
+      title: 'Navigation Menu',
+      onPress: store.DebuggerStore.toggleNavigationMenuVisible,
+      value: navigationMenuVisible
+    },
+    {
+      key: 'segments',
+      type: DebugMenuItem.TOGGLE,
+      title: 'Segments Menu',
+      onPress: store.DebuggerStore.toggleSegmentsMenuVisible,
+      value: segmentsMenuVisible
+    },
+    {
+      key: 'custom',
+      type: DebugMenuItem.TOGGLE,
+      title: 'Custom Menu',
+      onPress: store.DebuggerStore.toggleCustomMenuVisible,
+      value: customMenuVisible
+    },
+    {
+      key: 'cash-game-env',
+      type: DebugMenuItem.TOGGLE,
+      title: 'Cash Game Env Menu',
+      onPress: store.DebuggerStore.toggleCashGameEnvMenuVisible,
+      value: cashGameEnvMenuVisible
+    },
+    {
+      key: 'tourney-env',
+      type: DebugMenuItem.TOGGLE,
+      title: 'Tournament Env Menu',
+      onPress: store.DebuggerStore.toggleTourneyEnvMenuVisible,
+      value: tourneyEnvMenuVisible
+    }
+  ]
+
+  const toggleItems = [
+
     {
       key: 'expo-runtime',
       type: DebugMenuItem.TEXT,
@@ -393,9 +498,9 @@ export const AppDebug = observer(() => {
       value: isM0M3User
     },
     {
-      key: ResetCountType.RITM,
+      key: ResetCountType.RIT_M,
       type: DebugMenuItem.TOGGLE,
-      title: 'Reset RIMT Popup',
+      title: 'Reset RIT Popup',
       onPress: onPressMoM3,
       value: isM0M3User
     },
@@ -659,10 +764,9 @@ export const AppDebug = observer(() => {
     }
   ]
 
-  const ngeEnvItems = useMemo(() => {
+  const cashGameEnvItems = useMemo(() => {
     const result: object[] = []
 
-    result.push({ key: 'cash-header', header: 'Cash games QA Envs', type: 'header' })
     ngeEnvConfig.ngeEnvList.forEach((item: { key: string }) => {
       result.push({
         ...item,
@@ -672,24 +776,30 @@ export const AppDebug = observer(() => {
       })
     })
 
+    return result
+  }, [ngeEnvConfig, selectedNGECashEnvironment, selectedNGETourneyEnvironment])
+
+  const tournamentEnvItems = useMemo(() => {
+    const result: object[] = []
     const tournamentConfig = ngeEnvConfig.ngeTourEnvList
 
+    let selectedServerUrls: string[] = []
     if (tournamentConfig?.length) {
-      result.push({
-        key: 'tour-header',
-        header: 'Tournament QA Envs',
-        type: 'header'
-      })
-
-      tournamentConfig.forEach((item: { key: string }) => {
+      tournamentConfig.forEach((item: { key: string; serverUrls: string[] }) => {
         result.push({
           ...item,
           onPress: changeTourNgeEnv,
           type: DebugMenuItem.TOGGLE,
           value: item.key === selectedNGETourneyEnvironment
         })
+        if (item.key === selectedNGETourneyEnvironment){
+          selectedServerUrls = item.serverUrls
+        }
       })
     }
+
+    result.push({ key: 'tour-header', type: DebugMenuItem.HEADER, header: 'Tournament Env Status' })
+    result.push({ key: 'tour-server-status', type: DebugMenuItem.SERVER_STATUS, serverUrls: selectedServerUrls })
 
     return result
   }, [ngeEnvConfig, selectedNGECashEnvironment, selectedNGETourneyEnvironment])
@@ -744,23 +854,26 @@ export const AppDebug = observer(() => {
     return items
   }, [gameTableComponentsConfig, gameTableDebugEnabled, selectedTabsType])
 
-  const tabs = [
-    { key: DebugTabsType.TOGGLE, title: 'Toggle', selected: activeTab === DebugTabsType.TOGGLE },
-    { key: DebugTabsType.NAVIGATION, title: 'Navigation', selected: activeTab === DebugTabsType.NAVIGATION },
-    { key: DebugTabsType.SEGMENT, title: 'Segments', selected: activeTab === DebugTabsType.SEGMENT },
-    { key: DebugTabsType.CUSTOM, title: 'Custom', selected: activeTab === DebugTabsType.CUSTOM }
+  const tabs: TabType[]  = [
+    { key: DebugTabsType.SETTINGS, title: 'Settings', selected: activeTab === DebugTabsType.SETTINGS }
   ]
-
+  toggleMenuVisible && tabs.push({ key: DebugTabsType.TOGGLE, title: 'Toggle', selected: activeTab === DebugTabsType.TOGGLE })
+  navigationMenuVisible && tabs.push({ key: DebugTabsType.NAVIGATION, title: 'Navigation', selected: activeTab === DebugTabsType.NAVIGATION })
+  segmentsMenuVisible && tabs.push({ key: DebugTabsType.SEGMENT, title: 'Segments', selected: activeTab === DebugTabsType.SEGMENT })
+  customMenuVisible && tabs.push({ key: DebugTabsType.CUSTOM, title: 'Custom', selected: activeTab === DebugTabsType.CUSTOM })
   gameTableDebugEnabled && tabs.push({ key: DebugTabsType.GAME_TABLE, title: 'Game Table', selected: activeTab === DebugTabsType.GAME_TABLE })
-  Device.isTest && tabs.push({ key: DebugTabsType.QA_ENV, title: 'QA Env', selected: activeTab === DebugTabsType.QA_ENV })
+  cashGameEnvMenuVisible && tabs.push({ key: DebugTabsType.CASH_ENV, title: 'Cash Env', selected: activeTab === DebugTabsType.CASH_ENV })
+  tourneyEnvMenuVisible && tabs.push({ key: DebugTabsType.TOURNEY_ENV, title: 'Tourney Env', selected: activeTab === DebugTabsType.TOURNEY_ENV })
 
   const menuItems = {
+    [DebugTabsType.SETTINGS]: settingItems,
     [DebugTabsType.TOGGLE]: toggleItems,
     [DebugTabsType.NAVIGATION]: navigationItems,
     [DebugTabsType.SEGMENT]: segmentItems,
     [DebugTabsType.CUSTOM]: customItems,
     [DebugTabsType.GAME_TABLE]: gameTableComponents,
-    [DebugTabsType.QA_ENV]: ngeEnvItems
+    [DebugTabsType.CASH_ENV]: cashGameEnvItems,
+    [DebugTabsType.TOURNEY_ENV]: tournamentEnvItems
   }
 
   const handleValueChange = (text: string): void => {
@@ -840,7 +953,7 @@ export const AppDebug = observer(() => {
       case ResetCountType.PF_ET_SHEET:
         onPress = resetPreflopExtraTimerSheet
         break
-      case ResetCountType.RITM:
+      case ResetCountType.RIT_M:
         onPress = resetRunItMultipleTimesSheet
         break
       case ResetCountType.RIT_PLUS_ONE:
@@ -940,11 +1053,16 @@ export const AppDebug = observer(() => {
       </View>
       <ScrollView contentContainerStyle={styles.SubContainer} showsVerticalScrollIndicator={false}>
         {menuItems[activeTab]?.map((menuItem: MenuItem): JSX.Element | null => {
-          const isHeader = menuItem.type === 'header'
+          const isHeader = menuItem.type === DebugMenuItem.HEADER
           if (menuItem.disabled) return null
           const isToggle = menuItem.type === DebugMenuItem.TOGGLE
           const isNavigation = menuItem.type === DebugMenuItem.NAVIGATION
           const isValue = menuItem.type === DebugMenuItem.TEXT
+
+          if (menuItem.type === DebugMenuItem.SERVER_STATUS){
+            return <ServerStatus serverUrls={menuItem.serverUrls} key={menuItem.key} />
+          }
+
           return (
             <CustomTouchableOpacity
               key={menuItem.key}

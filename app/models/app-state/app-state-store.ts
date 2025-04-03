@@ -1259,7 +1259,7 @@ export const AppStateModel = types
     poyLeaderboardHomeModalSeenDate: '',
     configVersion: 0,
     selectedNGECashEnvironment: Device.isProd ? 'prod' : 'qa',
-    selectedNGETourneyEnvironment: Device.isProd ? 'prod' : 'tour-env-pb-pre-prod',
+    selectedNGETourneyEnvironment: Device.isProd ? 'prod' : 'multi-cluster',
     selfLastFireLikes: types.map(types.number),
     debugNewTourneyDetailsDesign: false
   })

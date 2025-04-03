@@ -12,8 +12,7 @@ import { makeStyles } from './debug-modal.styles'
 import { AppDebug } from '../app-debug'
 import { BlurView } from '@react-native-community/blur'
 import { images } from '@utils'
-import { config as apiConfig, connectorConfig } from '@services'
-import { config } from '@config'
+import { config as apiConfig } from '@services'
 import { Environment } from '../../../models/environment'
 
 const BUTTON_SIZE = 50

@@ -12,7 +12,13 @@ export const DebuggerModel = types
     logsEnabled: false,
     storyBookEnabled: false,
     gameTableDebugEnabled: false,
-    selectedTabsType: Device.isAndroid ? TABS_TYPE.REANIMATED : TABS_TYPE.REANIMATED_GESTURE
+    selectedTabsType: Device.isAndroid ? TABS_TYPE.REANIMATED : TABS_TYPE.REANIMATED_GESTURE,
+    toggleMenuVisible: false,
+    navigationMenuVisible: false,
+    segmentsMenuVisible: false,
+    customMenuVisible: false,
+    cashGameEnvMenuVisible: false,
+    tourneyEnvMenuVisible: false
   })
   .volatile(() => ({
     showNetworkLogs: false,
@@ -21,52 +27,76 @@ export const DebuggerModel = types
   }))
   .actions((self) => ({
 
-    toggleNetworkLogging: () => {
+    toggleNetworkLogging: (): void => {
       self.networkLoggingEnabled = !self.networkLoggingEnabled
       if (self.networkLoggingEnabled) {
         startNetworkLogging({ forceEnable: true })
       }
     },
 
-    setShowNetworkLogs: (value) => {
+    setShowNetworkLogs: (value: boolean): void => {
       if (self.showNetworkLogs !== value) self.showNetworkLogs = value
     },
 
-    setShowDebugModal: (value) => {
+    setShowDebugModal: (value: boolean): void => {
       if (self.showDebugModal !== value) self.showDebugModal = value
     },
 
-    toggleDebugButton: () => {
+    toggleDebugButton: (): void => {
       self.showDebugButton = !self.showDebugButton
     },
 
-    toggleDebugInfo: () => {
+    toggleDebugInfo: (): void => {
       self.showDebugInfo = !self.showDebugInfo
     },
 
-    toggleShowResourceUsageModal: () => {
+    toggleShowResourceUsageModal: (): void => {
       self.showResourceUsageModal = !self.showResourceUsageModal
     },
 
-    toggleLogsEnabled: () => {
+    toggleLogsEnabled: (): void => {
       self.logsEnabled = !self.logsEnabled
       Logger.setEnableLogs(self.logsEnabled)
     },
 
-    toggleStorybookEnabled: () => {
+    toggleStorybookEnabled: (): void => {
       self.storyBookEnabled = !self.storyBookEnabled
     },
 
-    toggleGameTableDebugEnabled: () => {
+    toggleGameTableDebugEnabled: (): void => {
       self.gameTableDebugEnabled = !self.gameTableDebugEnabled
     },
 
-    setSelectedTabsType: (value) => {
+    toggleToggleMenuVisible: (): void => {
+      self.toggleMenuVisible = !self.toggleMenuVisible
+    },
+
+    toggleNavigationMenuVisible: (): void => {
+      self.navigationMenuVisible = !self.navigationMenuVisible
+    },
+
+    toggleSegmentsMenuVisible: (): void => {
+      self.segmentsMenuVisible = !self.segmentsMenuVisible
+    },
+
+    toggleCustomMenuVisible: (): void => {
+      self.customMenuVisible = !self.customMenuVisible
+    },
+
+    toggleCashGameEnvMenuVisible: (): void => {
+      self.cashGameEnvMenuVisible = !self.cashGameEnvMenuVisible
+    },
+
+    toggleTourneyEnvMenuVisible: (): void => {
+      self.tourneyEnvMenuVisible = !self.tourneyEnvMenuVisible
+    },
+
+    setSelectedTabsType: (value: TABS_TYPE): void => {
       if (self.selectedTabsType !== value) {
         self.selectedTabsType = value
       } else {
         self.selectedTabsType = TABS_TYPE.REANIMATED_GESTURE
       }
-    },
+    }
 
   }))
