@@ -4,9 +4,7 @@ import {
   DEFAULT_DYNAMIC_DATA,
   IBlindStructureData,
   IDynamicLobbyBlindLevel,
-  IDynamicLobbyData,
-  IParentSattyTourneyData,
-  ITourneyDetails
+  IDynamicLobbyData
 } from '@baazi-games/connector-services'
 import { CustomFastText, CustomImage, CustomLottieView, CustomShadowedView, CustomTouchableOpacity, Icon } from '@components'
 import { TOURNEY_LIST_STATUS } from '@constants'
@@ -15,7 +13,7 @@ import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate, images } from '@utils'
 import React, { JSX, useCallback, useMemo, useRef } from 'react'
 import { ScrollView, View } from 'react-native'
-import { convertParentSattyToTourneyType, getBreakDetails, getCurrentLevel, getTimeHeading, UNLIMITED_REBUY_TEXT } from '../../utils/helper'
+import { getBreakDetails, getCurrentLevel, getTimeHeading, UNLIMITED_REBUY_TEXT } from '../../utils/helper'
 import { DealMaking } from '../deal-making/deal-making'
 import { MainContainer } from '../main-container/main-container'
 import { BlindsUpComponentNGE } from './blinds-up'
@@ -65,17 +63,7 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
 
   const { tourneyDetails, tourney } = props
 
-  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
-    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
-    : ({} as unknown as ITourneyDetails)
-
-  const {
-    parentTourneyDetails,
-    tourneyStartTime = 0,
-    tourneyEndTime,
-    regStartTime,
-    startingStack = 0
-  } = tournamentDetails
+  const parentTourney: TourneyType | undefined = tourneyDetails?.parentTourney || undefined
 
   const stakeDetails: IBlindStructureData[] = useMemo(() => (tourneyDetails?.stakeDetails || []) as IBlindStructureData[], [tourneyDetails?.stakeDetails])
 
@@ -89,7 +77,11 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
     isLateRegistrationActive,
     lateRegistrationEndingTimeStamp = 0,
     nextLevelInSec = 0,
-    rebuyFinishLevel = 0
+    rebuyFinishLevel = 0,
+    startingStack = 0,
+    tourneyStartTimestamp = 0,
+    tourneyEndTimestamp = 0,
+    regStartTimestamp = 0
   } = dynamicLobbyData
 
   const currentBigBlind: number = useMemo((): number => {
@@ -113,9 +105,8 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
     stakeDetails
   )
 
-  const onParentTourneyPress = useRef((pressedParentTourney: IParentSattyTourneyData) => {
-    const convertedTourney: TourneyType = convertParentSattyToTourneyType(pressedParentTourney)
-    const pushAction = StackActions.push('HomeTourneyDetails', { tourney: convertedTourney })
+  const onParentTourneyPress = useRef((pressedParentTourney: TourneyType) => {
+    const pushAction = StackActions.push('HomeTourneyDetails', { tourney: pressedParentTourney })
     navigation.dispatch(pushAction)
   }).current
 
@@ -125,9 +116,9 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
     let timeTitleSecondary = ''
     let timeTitleValueSecondary = ''
 
-    const startTime = getFormattedDate(tourneyStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm)
-    const endTime = getFormattedDate(tourneyEndTime, DATE_FORMAT.MMM_DD_YYYY_HHmm)
-    const registrationTime = getFormattedDate(regStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm)
+    const startTime = getFormattedDate(tourneyStartTimestamp, DATE_FORMAT.MMM_DD_YYYY_HHmm)
+    const endTime = getFormattedDate(tourneyEndTimestamp, DATE_FORMAT.MMM_DD_YYYY_HHmm)
+    const registrationTime = getFormattedDate(regStartTimestamp, DATE_FORMAT.MMM_DD_YYYY_HHmm)
 
     if ([TOURNEY_LIST_STATUS.LATE_REG, TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.SEATING].includes(tournamentStatus)) {
       timeTitle = 'Started on '
@@ -149,7 +140,7 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
     }
 
     return { timeTitle, timeTitleValue, timeTitleSecondary, timeTitleValueSecondary }
-  }, [regStartTime, tournamentStatus, tourneyEndTime, tourneyStartTime])
+  }, [regStartTimestamp, tournamentStatus, tourneyEndTimestamp, tourneyStartTimestamp])
 
   const onBlindStructurePress = useCallback(() => {
     navigation.navigate('HomeTourneyBlindsModalV2', {
@@ -167,9 +158,9 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
           <CustomFastText style={styles.TimeTitle}>{getTimeHeading(tournamentStatus)}</CustomFastText>
           <StartsInComponentNGE
             lateRegEndTime={lateRegistrationEndingTimeStamp}
-            tourneyStartTime={tourneyStartTime || 0}
-            tourneyEndTime={tourneyEndTime || 0}
-            regStartTime={regStartTime}
+            tourneyStartTime={tourneyStartTimestamp || 0}
+            tourneyEndTime={tourneyEndTimestamp || 0}
+            regStartTime={regStartTimestamp}
             status={tournamentStatus}
             isTourneyOnBreak={isTourneyOnBreak}
           />
@@ -224,7 +215,7 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
                   lateRegEndTime={lateRegistrationEndingTimeStamp}
                   status={tournamentStatus}
                   isTourneyOnBreak={isTourneyOnBreak}
-                  tourneyStartTime={tourneyStartTime || 0}
+                  tourneyStartTime={tourneyStartTimestamp || 0}
                 />
               </View>
             </View>
@@ -232,7 +223,7 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
           : null}
       </CustomShadowedView>
     )
-  }, [currentLevelBigBlind, currentLevelLabel, currentLevelNumber, currentLevelSmallBlind, getTimeValues, isLateRegistrationActive, isTourneyFinished, isTourneyOnBreak, lateRegistrationEndingTimeStamp, nextLevelInSec, regStartTime, stakeDetails])
+  }, [currentLevelBigBlind, currentLevelLabel, currentLevelNumber, currentLevelSmallBlind, getTimeValues, isLateRegistrationActive, isTourneyFinished, isTourneyOnBreak, lateRegistrationEndingTimeStamp, nextLevelInSec, regStartTimestamp, stakeDetails])
 
   const SecondaryContainer = useMemo((): JSX.Element => (
     <CustomShadowedView style={styles.SecondCardContainer}>
@@ -343,7 +334,7 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
         <View style={styles.ContentContainer}>
           <MainContainer tourneyDetails={tourneyDetails} tourney={tourney} />
           {TimeContainer}
-          {parentTourneyDetails ? <SatelliteToComponent tourney={parentTourneyDetails} onPress={onParentTourneyPress} /> : null}
+          {parentTourney ? <SatelliteToComponent tourney={parentTourney} onPress={onParentTourneyPress} /> : null}
           {SecondaryContainer}
           <BlindStructureView onPress={onBlindStructurePress} />
         </View>

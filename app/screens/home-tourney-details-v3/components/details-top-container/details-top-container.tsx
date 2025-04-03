@@ -1,14 +1,8 @@
 import { getImage } from '@assets'
-import {
-  DEFAULT_BLIND_LEVEL,
-  DEFAULT_DYNAMIC_DATA,
-  IBlindStructureData,
-  IDynamicLobbyData,
-  ITourneyDetails
-} from '@baazi-games/connector-services'
+import { DEFAULT_BLIND_LEVEL, DEFAULT_DYNAMIC_DATA, IBlindStructureData, IDynamicLobbyData } from '@baazi-games/connector-services'
 import { EBuyinBreakupTypes, IBuyinBreakupData } from '@baazi-games/connector-services/connector-sfs/constants.ts'
 import { CustomFastText, CustomImage, CustomImageBackground, CustomShadowedView, CustomTouchableOpacity, onPressInfo } from '@components'
-import { TOURNEY_LIST_STATUS } from '@constants'
+import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate, images } from '@utils'
@@ -19,7 +13,7 @@ import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { getCurrentLevel, getTimeContainerTagValues, getTimeHeading, getTransformedBuyinBreakup } from '../../utils/helper'
 import { BlindsUpComponentNGE } from '../blinds-up/blinds-up'
 import { LateRegComponentNGE } from '../late-reg/late-reg'
-import { ContentObject, ListHeader } from '../list-header/list-header'
+import { ContentObject } from '../list-header/list-header'
 import { StartsInComponentNGE } from '../starts-in/starts-in'
 import { makeStyles } from './details-top-container.styles'
 
@@ -52,14 +46,15 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     totalPrizePool = 0,
     rebuyFinishLevel = 0,
     reentryRebuyCount = 0,
-    uniquePlayerCount = 0
+    uniquePlayerCount = 0,
+    registerCoinTypes = [],
+    tourneyStartTimestamp = 0,
+    tourneyEndTimestamp = 0,
+    regStartTimestamp = 0,
+    buyInDetails = [],
+    totalBuyin = 0
   } = dynamicLobbyData
-
-  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
-    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
-    : ({} as unknown as ITourneyDetails)
-
-  const { isEntryTicket = false, buyIn = 0, tourneyStartTime = 0, tourneyEndTime, regStartTime, buyInDetails = [] } = tournamentDetails
+  const isEntryTicket: boolean = registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET
 
   const isTourneyFinished = [TOURNEY_LIST_STATUS.FINISHED].includes(tournamentStatus)
 
@@ -69,9 +64,9 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     let timeTitleSecondary = ''
     let timeTitleValueSecondary = ''
 
-    const startTime = getFormattedDate(tourneyStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm)
-    const endTime = getFormattedDate(tourneyEndTime, DATE_FORMAT.MMM_DD_YYYY_HHmm)
-    const registrationTime = getFormattedDate(regStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm)
+    const startTime = getFormattedDate(tourneyStartTimestamp, DATE_FORMAT.MMM_DD_YYYY_HHmm)
+    const endTime = getFormattedDate(tourneyEndTimestamp, DATE_FORMAT.MMM_DD_YYYY_HHmm)
+    const registrationTime = getFormattedDate(regStartTimestamp, DATE_FORMAT.MMM_DD_YYYY_HHmm)
 
     if ([TOURNEY_LIST_STATUS.LATE_REG, TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.SEATING].includes(tournamentStatus)) {
       timeTitle = 'Started on '
@@ -93,7 +88,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     }
 
     return { timeTitle, timeTitleValue, timeTitleSecondary, timeTitleValueSecondary }
-  }, [regStartTime, tournamentStatus, tourneyEndTime, tourneyStartTime])
+  }, [regStartTimestamp, tournamentStatus, tourneyEndTimestamp, tourneyStartTimestamp])
 
   const { timeTitle, timeTitleValue, timeTitleSecondary, timeTitleValueSecondary } = getTimeValues
 
@@ -148,7 +143,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     {
       label: translate('tourney.buyIn'),
       image: isEntryTicket ? images.image_ticket_icon : images.image_games_tournament_entry,
-      value: isEntryTicket ? `(${translate('tourney.ticket')})` : `${convertNumberToCommasKLC(Number(buyIn), true, false, true)}`,
+      value: isEntryTicket ? `(${translate('tourney.ticket')})` : `${convertNumberToCommasKLC(Number(totalBuyin), true, false, true)}`,
       showInfoIcon: !isEntryTicket,
       onInfoIconPress: onBuyinInfoPress
     },
@@ -177,9 +172,9 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
         </View>
         <StartsInComponentNGE
           lateRegEndTime={lateRegistrationEndingTimeStamp}
-          tourneyStartTime={tourneyStartTime || 0}
-          tourneyEndTime={tourneyEndTime || 0}
-          regStartTime={regStartTime}
+          tourneyStartTime={tourneyStartTimestamp || 0}
+          tourneyEndTime={tourneyEndTimestamp || 0}
+          regStartTime={regStartTimestamp}
           status={tournamentStatus}
           isTourneyOnBreak={isTourneyOnBreak}
           color={timeContainerTag.color}
@@ -235,7 +230,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
                   lateRegEndTime={lateRegistrationEndingTimeStamp}
                   status={tournamentStatus}
                   isTourneyOnBreak={isTourneyOnBreak}
-                  tourneyStartTime={tourneyStartTime || 0}
+                  tourneyStartTime={tourneyStartTimestamp || 0}
                 />
                 <CustomFastText style={styles.TextMinion}>Late Reg</CustomFastText>
               </View>

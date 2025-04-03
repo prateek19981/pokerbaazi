@@ -6,13 +6,12 @@ import {
   IDynamicLobbyData,
   IPrizeListData,
   IRankListData,
-  ITourneyDetails,
   IWinnerListData
 } from '@baazi-games/connector-services'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
 import { CustomFastText, CustomFlashList, CustomTouchableOpacity, FilterSearchInput, GenericErrorLottie, Switch } from '@components'
-import { LOBBY_TYPE, TOURNEY_LIST_STATUS } from '@constants'
+import { TOURNEY_LIST_STATUS } from '@constants'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/core'
 import { useTheme } from '@theme'
@@ -26,6 +25,10 @@ import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'
 import { ContentObject, ListHeader } from '../list-header/list-header'
 import { TabScreenProps } from '../tab-screen.props'
 import { makeStyles } from './entries.styles'
+
+interface ICustomRankListData extends IRankListData {
+  isFooter?: boolean
+}
 
 export const Entries: FC<TabScreenProps> = observer((props) => {
   const store = useStores()
@@ -49,14 +52,9 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
     reentryRebuyCount = 0,
     remainingPlayerCount = 0,
     totalPrizePool = 0,
-    paidPlaces = 0
+    paidPlaces = 0,
+    startingStack = 0
   } = dynamicLobbyData
-
-  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
-    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
-    : ({} as unknown as ITourneyDetails)
-
-  const { startingStack = 0 } = tournamentDetails
 
   const playerEntriesList: IRankListData[] = tourneyDetails?.playerEntriesList?.length
     ? (tourneyDetails.playerEntriesList as IRankListData[])
@@ -101,7 +99,7 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
   contents.push({ value: String(paidPlacesCount), label: 'Places Paid', image: getImage('coins_two_without_background') })
 
   const [searchInput, setSearchInput] = useState('')
-  const currentUser: IRankListData | undefined = playerEntriesList?.find(
+  const currentUser: ICustomRankListData | undefined = playerEntriesList?.find(
     (item: IRankListData) => item.userId === Number(store.AuthStore.userId)
   )
   const showPrize =
@@ -143,7 +141,7 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
     navigation.navigate('DrawerMyCareer', { userId, userName, from: 'HomeTourneyEntries' })
   }).current
 
-  const renderItem = useCallback(({ item }: { item: IRankListData }) => {
+  const renderItem = useCallback(({ item }: { item: ICustomRankListData }) => {
     let userPrize: IPrizeListData | IWinnerListData | undefined = undefined
     if (showPrize) {
       if (tournamentStatus === TOURNEY_LIST_STATUS.FINISHED && winnerList?.length) {
@@ -168,7 +166,7 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
     return (
       <EntriesRow
         userPrize={userPrize}
-        isCurrentUser={item.isFooter && (item.userId === currentUser?.userId)}
+        isCurrentUser={item.isFooter === true && (item.userId === currentUser?.userId)}
         item={item}
         openTableWithUserId={openTableWithUserId}
         openCareerProfile={openCareerProfile}
@@ -192,7 +190,14 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
     startingStack
   ])
 
-  const RenderFooter = useCallback(() => renderItem({ item: { ...currentUser, isFooter: true } }), [currentUser, renderItem])
+  const RenderFooter = useCallback(() => {
+    if (currentUser) {
+      return (
+        renderItem({ item: { ...currentUser, isFooter: true } })
+      )
+    }
+    return null
+  }, [currentUser, renderItem])
 
   const emptyFilteredListProps = {
     detail: 'No player found',

@@ -1,10 +1,11 @@
 import { Logger } from '@baazi-games/rn-services-logger'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ApolloQueryResult } from '@apollo/client'
 
 import { StoreRef, useStores } from '@models'
 import { REGISTERED_TOURNEY_LISTING_STATUS_ORDER } from '@constants'
 import { Queries, useQuery } from '@services'
+import { TTourneyDetailsV2Type } from '../../models/home-tourney-v2'
 
 const tourneyStatuses = ['ANNOUNCED', 'STARTING_NEXT', 'STARTING_LATER', 'STARTED', 'LATE_REG', 'FINISHED']
 
@@ -211,4 +212,73 @@ export const useFeaturedTourneyListGraphQL = (lobbyType: LobbyType, onError: Fun
   }
 
   return { data, fetchTourneys }
+}
+
+interface UseParentSattyListGraphQLType {
+  satelliteList: TourneyType[]
+  parentTourney?: TourneyType
+  fetchParentSattyData: () => Promise<ApolloQueryResult<TournamentListData>>
+}
+
+export const useParentSattyListGraphQL = (tourneyId: number, tourneyDetails: TTourneyDetailsV2Type, onError: FunctionType): UseParentSattyListGraphQLType => {
+  const { data, error, refetch } = useQuery(QUERY_MAP[LobbyType.TOURNAMENT], {
+    variables: { Tab: TourneyTab.ALL_NO_FILTER },
+    errorPolicy: 'ignore',
+    fetchPolicy: 'no-cache'
+  })
+
+  const [satelliteList, setSatelliteList] = useState<TourneyType[]>([])
+  const [parentTourney, setParentTourney] = useState<TourneyType | undefined>(undefined)
+
+  const fetchParentSattyData = useRef(async () => await refetch({ Tab: TourneyTab.ALL_NO_FILTER })).current
+
+  useEffect(() => {
+    const allTourneysLocal: TourneyType[] = []
+    const satelliteListLocal: TourneyType[] = []
+    let parentTourneyLocal: TourneyType | undefined = undefined
+
+    if (data?.listTournamentsV2?.tournamentList) {
+      tourneyStatuses.forEach((tourneyStatus) => {
+        if (data.listTournamentsV2.tournamentList[tourneyStatus]) {
+          allTourneysLocal.push(...data.listTournamentsV2.tournamentList[tourneyStatus])
+        }
+      })
+
+      const selfTourney: TourneyType | undefined = allTourneysLocal?.find((tourney: TourneyType) => tourney.tourneyId === tourneyId)
+
+      allTourneysLocal?.forEach((tourney: TourneyType) => {
+        let foundTournament = false
+        if (tourney.parentTournamentId === tourneyId) {
+          foundTournament = true
+          satelliteListLocal.push(tourney)
+        }
+
+        if (selfTourney?.parentTournamentId === tourney.tourneyId) {
+          foundTournament = true
+          parentTourneyLocal = tourney
+        }
+
+        if (foundTournament) {
+          tourney.playerCount = tourney.playerCount + (tourney.totalRebuyCount || 0) + (tourney.totalReentryCount || 0)
+          tourney.lateRegEndTime = tourney.lateRegistrationEndTimeStamp || 0
+          tourney.isFinalDay = !tourney.parentTournamentId && tourney.isMultiDay
+          tourney.satelliteCount =
+            allTourneysLocal?.filter((findTourney: TourneyType) => findTourney.parentTournamentId === tourney.tourneyId).length || 0
+        }
+
+      })
+      tourneyDetails.setData({ parentTourney: parentTourneyLocal, satelliteList: satelliteListLocal })
+      setParentTourney(parentTourneyLocal)
+      setSatelliteList(satelliteListLocal)
+    }
+  }, [data, tourneyDetails, tourneyId])
+
+  useEffect(() => {
+    if (error) {
+      onError?.()
+      Logger.error('UseTourneyList::useParentSattyListGraphQL - Error: ', error)
+    }
+  }, [error, onError])
+
+  return { parentTourney, fetchParentSattyData, satelliteList }
 }

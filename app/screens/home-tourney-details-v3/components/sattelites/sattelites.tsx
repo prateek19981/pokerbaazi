@@ -1,5 +1,3 @@
-import { IParentSattyTourneyData, ITourneyDetails } from '@baazi-games/connector-services'
-
 import { TourneyListItem } from '@components'
 import { GAME_TYPE } from '@constants'
 import { StackActions, useNavigation } from '@react-navigation/native'
@@ -7,7 +5,6 @@ import { useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 import React, { FC, JSX, useCallback, useRef } from 'react'
 import { FlatList, View } from 'react-native'
-import { convertParentSattyToTourneyType } from '../../utils/helper'
 import { TabScreenProps } from '../tab-screen.props'
 
 import { makeStyles } from './sattelites.styles'
@@ -21,11 +18,7 @@ export const Sattelites: FC<TabScreenProps> = observer((props) => {
   const styles = makeStyles(colors, isDark)
 
   const { tourneyDetails } = props
-  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
-    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
-    : ({} as unknown as ITourneyDetails)
-
-  const { satelliteTourneyList = [] } = tournamentDetails
+  const satelliteList: TourneyType[] = tourneyDetails?.satelliteList || []
 
   const onTourneyPress = useRef((tourney: TourneyType) => {
     const pushAction = StackActions.push('HomeTourneyDetails', {
@@ -46,15 +39,12 @@ export const Sattelites: FC<TabScreenProps> = observer((props) => {
   }).current
 
   const renderListItem = useCallback(
-    ({ item }: { item: IParentSattyTourneyData }): JSX.Element => {
-      const convertedTourney: TourneyType = convertParentSattyToTourneyType(item)
-      return <TourneyListItem tourney={convertedTourney} onPress={onTourneyPress} isNewListing={false} />
-    },
+    ({ item }: { item: TourneyType }): JSX.Element => <TourneyListItem tourney={item} onPress={onTourneyPress} isNewListing={true} />,
     [onTourneyPress]
   )
 
   const getItemLayout = (
-    _: ArrayLike<IParentSattyTourneyData> | undefined | null,
+    _: ArrayLike<TourneyType> | undefined | null,
     index: number
   ): { length: number; offset: number; index: number } => ({
     length: ITEM_HEIGHT,
@@ -66,7 +56,7 @@ export const Sattelites: FC<TabScreenProps> = observer((props) => {
 
   return (
     <View style={styles.Container}>
-      <FlatList data={satelliteTourneyList} renderItem={renderListItem} getItemLayout={getItemLayout} keyExtractor={keyExtractor} />
+      <FlatList data={satelliteList} renderItem={renderListItem} getItemLayout={getItemLayout} keyExtractor={keyExtractor} />
     </View>
   )
 })

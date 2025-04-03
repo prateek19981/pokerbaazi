@@ -3,11 +3,10 @@ import {
   EBuyinBreakupTypes,
   IBlindStructureData,
   IBuyinBreakupData,
-  IDynamicLobbyBlindLevel,
-  IParentSattyTourneyData
+  IDynamicLobbyBlindLevel
 } from '@baazi-games/connector-services'
 import { CustomImageSource } from '@components'
-import { GAME_ID, GAME_TYPE, LOBBY_ID, TOURNEY_LIST_STATUS } from '@constants'
+import { TOURNEY_LIST_STATUS } from '@constants'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC, getDateDiffInMilliseconds, getSplitDateTime, getSplitDateTimeWithSeconds } from '@utils'
 
@@ -174,53 +173,6 @@ export const getTransformedBuyinBreakup = (buyInDetails: IBuyinBreakupData[]): T
     feePercentage: totalBuyIn > 0 ? Math.round((totalFee / totalBuyIn) * 100) : 0
   }
 }
-
-export const convertParentSattyToTourneyType = (parentSattyTourney: IParentSattyTourneyData): TourneyType => ({
-  tourneyId: parentSattyTourney.tourneyId,
-  tourneyName: parentSattyTourney.tourneyName,
-  tourneyShortName: parentSattyTourney.tourneyShortName,
-  isNGE: true,
-  status: parentSattyTourney.tourneyStatus,
-  serverUrl: parentSattyTourney.serverUrl,
-  lobbyName: parentSattyTourney.lobbyName,
-  startTime: parentSattyTourney.startTime,
-  winAmount: parentSattyTourney.prizeAmount,
-  gameType: GAME_TYPE.TOURNAMENT,
-  playerCount: parentSattyTourney.playerCount,
-  buyIn: parentSattyTourney.buyIn,
-  // Below are required but unknown
-  firstRankPrize: 1,
-  prizeTicketsCount: 1,
-  isEntryTicket: false,
-  isPrizeTicket: true,
-  isSatellite: true,
-  multiDayType: 0,
-  isMultiDay: false,
-  parentTournamentId: 0,
-  satelliteCount: 0,
-  // Below are unknown
-  serverId: 0,
-  isFinalDay: false,
-  listType: '',
-  featured: false,
-  bountyTournament: false,
-  lateRegEndTime: 0,
-  blindIncrementInterval: 0,
-  gameId: GAME_ID.HOLD_EM,
-  completionTime: 0,
-  isAddon: false,
-  detailsImg: '',
-  isRebuy: false,
-  lateRegistrationEndTimeStamp: 0,
-  lobbyId: LOBBY_ID.TOURNAMENT,
-  maxPlayers: 8,
-  showNps: false,
-  timerTournament: false,
-  winTheButtons: false,
-  tourneyMaxPlayers: 2000,
-  remainingPlayersCount: parentSattyTourney.playerCount,
-  tournamentMinPlayers: 2
-})
 
 export type TGetTimeContainerTagValues = {
   imageSource: CustomImageSource

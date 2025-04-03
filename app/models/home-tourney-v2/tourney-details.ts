@@ -7,7 +7,7 @@ import {
   IPrizeListData,
   IRankListData,
   ITableListData,
-  ITourneyDetails,
+  ITicketsData,
   IUserDynamicLobbyData,
   IUserTourneyStatus,
   IWinnerListData,
@@ -42,7 +42,7 @@ import { SnackbarData } from '../toaster'
 import { ICreateTourneyNGE } from './home-tourney-details'
 
 export enum TOURNEY_REQUESTS {
-  TOURNEY_DETAILS = 'TOURNEY_DETAILS',
+  TOURNEY_TICKETS = 'TOURNEY_TICKETS',
   DYNAMIC_LOBBY_DATA = 'DYNAMIC_LOBBY_DATA',
   USER_DYNAMIC_LOBBY_DATA = 'USER_DYNAMIC_LOBBY_DATA',
   RANK_LIST = 'RANK_LIST',
@@ -62,7 +62,7 @@ export type TLastFetchedTimestamps = {
 }
 
 export const TOURNEY_REQUESTS_CACHE_DURATION: TLastFetchedTimestamps = {
-  [TOURNEY_REQUESTS.TOURNEY_DETAILS]: 10 * 1000,
+  [TOURNEY_REQUESTS.TOURNEY_TICKETS]: 10 * 1000,
   [TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA]: 10 * 1000,
   [TOURNEY_REQUESTS.USER_DYNAMIC_LOBBY_DATA]: 10 * 1000,
   [TOURNEY_REQUESTS.RANK_LIST]: 10 * 1000,
@@ -78,10 +78,12 @@ const ErrorSnackbarOption: SnackbarOptions = {
   translate: false
 }
 
-export type TTourneyRequestsReturnType = Promise<void | undefined | ITourneyDetails | IDynamicLobbyData | IRankListData[] | ITableListData[] | ICombinedPrizeListData | IWinnerListData[] | IUserTourneyStatus>[]
+export type TTourneyRequestsReturnType = Promise<void | undefined | IDynamicLobbyData | IRankListData[] | ITableListData[] | ICombinedPrizeListData | IWinnerListData[] | IUserTourneyStatus>[]
 
 const initialState = {
-  tournamentDetails: {},
+  satelliteList: [],
+  parentTourney: undefined,
+  tourneyTickets: undefined,
   dynamicLobbyData: {},
   userDynamicLobbyData: {},
   playerEntriesList: [],
@@ -97,6 +99,7 @@ const initialState = {
   connected: false,
   roomJoinQueue: new AsyncQueueV2(),
   lastFetchedTimestampTourneyDetails: 0,
+  lastFetchedTimestampTourneyTickets: 0,
   lastFetchedTimestampDynamicLobbyData: 0,
   lastFetchedTimestampUserDynamicLobbyData: 0,
   lastFetchedTimestampRankList: 0,
@@ -147,7 +150,7 @@ const tourneyDetailsHooks = (self) => ({
 })
 
 const tourneyDetailsActions = (self) => ({
-  setData: (data: ObjectType): void => {
+  setData: (data: object): void => {
     if (data) {
       Object.keys(data).forEach((key: string) => (self[key] = data[key]))
     }
@@ -251,9 +254,9 @@ const tourneyDetailsActions = (self) => ({
     }
   },
 
-  processTourneyDetailsData: (params: { details: ITourneyDetails }): void => {
-    if (params?.details) {
-      self.setData({ tournamentDetails: params.details as ITourneyDetails })
+  processTourneyTicketsData: (params: { tickets: ITicketsData[] }): void => {
+    if (params?.tickets) {
+      self.setData({ tourneyTickets: params.tickets as ITicketsData[] })
     }
   },
 
@@ -360,8 +363,8 @@ const tourneyDetailsActions = (self) => ({
   handleLobbyEvent: (_type: string, event: string, params: any): void => {
     Logger.info(`TourneyDetailsV2::handleLobbyEvent - event: ${event}, params: ${JSON.stringify(params)}`)
     try {
-      if (event === 'tourney-details') {
-        self.processTourneyDetailsData(params)
+      if (event === 'tourney-tickets') {
+        self.processTourneyTicketsData(params)
       } else if (event === 'tourney-dynamic-lobby-data') {
         self.processDynamicLobbyData(params)
       } else if (event === 'tourney-user-dynamic-lobby-data') {
@@ -446,24 +449,24 @@ const tourneyDetailsActions = (self) => ({
     }
   }),
 
-  getTourneyDetails: flow(function *(forceFetch: boolean = false) {
-    Logger.info(`TourneyDetailsV2::getTourneyDetails - connectorConnected: ${self.connector?.connected}`)
+  getTourneyTickets: flow(function *(forceFetch: boolean = false) {
+    Logger.info(`TourneyDetailsV2::getTourneyTickets - connectorConnected: ${self.connector?.connected}`)
     try {
-      yield self.joinTourneyLobby({ from: 'getTourneyDetails', timestamp: Date.now() })
-      Logger.info(`TourneyDetailsV2::getTourneyDetails - getTourneyDetails: ${self.room?.getTourneyDetails}`)
-      if (self.room?.getTourneyDetails) {
+      yield self.joinTourneyLobby({ from: 'getTourneyTickets', timestamp: Date.now() })
+      Logger.info(`TourneyDetailsV2::getTourneyTickets - getTourneyTickets: ${self.room?.getTourneyTickets}`)
+      if (self.room?.getTourneyTickets) {
         const shouldRequest: boolean =
           forceFetch ||
-          !self.tournamentDetails?.tourneyName ||
-          Date.now() > self.lastFetchedTimestampTourneyDetails + TOURNEY_REQUESTS_CACHE_DURATION[TOURNEY_REQUESTS.TOURNEY_DETAILS]
+          !self.tourneyTickets ||
+          Date.now() > self.lastFetchedTimestampTourneyTickets + TOURNEY_REQUESTS_CACHE_DURATION[TOURNEY_REQUESTS.TOURNEY_TICKETS]
         Logger.info(
-          '\nTourneyDetailsV2::getTourneyDetails - CACHE_CHECK',
+          '\nTourneyDetailsV2::getTourneyTickets - CACHE_CHECK',
           JSON.stringify(
             {
-              lastFetchedTimestamp: self.lastFetchedTimestampTourneyDetails,
+              lastFetchedTimestamp: self.lastFetchedTimestampTourneyTickets,
               currentTime: Date.now(),
-              cacheDuration: `${TOURNEY_REQUESTS_CACHE_DURATION[TOURNEY_REQUESTS.TOURNEY_DETAILS]}ms`,
-              timeElapsed: `${Date.now() - self.lastFetchedTimestampTourneyDetails}ms`,
+              cacheDuration: `${TOURNEY_REQUESTS_CACHE_DURATION[TOURNEY_REQUESTS.TOURNEY_TICKETS]}ms`,
+              timeElapsed: `${Date.now() - self.lastFetchedTimestampTourneyTickets}ms`,
               shouldRequest,
               forceFetch
             },
@@ -473,23 +476,21 @@ const tourneyDetailsActions = (self) => ({
         )
 
         if (shouldRequest) {
-          Logger.info('TourneyDetailsV2::getTourneyDetails - FETCHING_NEW')
-          const result = yield self.room.getTourneyDetails()
-          if (result?.details) {
-            self.lastFetchedTimestampTourneyDetails = Date.now()
-            self.setIsSuccess(true)
-            return result.details as ITourneyDetails
+          Logger.info('TourneyDetailsV2::getTourneyTickets - FETCHING_NEW')
+          const result = yield self.room.getTourneyTickets({ user_id: self.rootStore.AuthStore.userId })
+          if (result?.tickets) {
+            self.lastFetchedTimestampTourneyTickets = Date.now()
+            return result.tickets as ITicketsData[]
           }
         } else {
-          Logger.info('TourneyDetailsV2::getTourneyDetails - RETURN_FROM_CACHE')
-          return self.tournamentDetails as ITourneyDetails
+          Logger.info('TourneyDetailsV2::getTourneyTickets - RETURN_FROM_CACHE')
+          return self.tourneyTickets as ITicketsData[]
         }
       }
     } catch (error) {
       Logger.error('TourneyDetailsV2::getTourneyDetails - error:', error)
     }
-    self.setIsSuccess(false)
-    return undefined
+    return [] as ITicketsData[]
   }),
 
   getDynamicLobbyData: flow(function *(forceFetch: boolean = false) {
@@ -793,6 +794,7 @@ const tourneyDetailsActions = (self) => ({
         self.userTourneyStatusData?.isUserBurstOut,
         ticketId
       )
+      yield self.getUserTourneyStatus()
       if (response?.success) {
         self.setRegStatus(response?.message || '')
       } else {

@@ -159,16 +159,26 @@ const FirstItemRowContent = (props: { isCurrentUser: boolean; rank: number }): J
   )
 }
 
-const SecondItemRowContent = (props: { isCurrentUser: boolean; userName: string; instanceNumber: number }): JSX.Element => {
-  const { isCurrentUser, userName, instanceNumber } = props
+const SecondItemRowContent = (props: { isCurrentUser: boolean; userName: string; instanceNumber: number; location: string }): JSX.Element => {
+  const { isCurrentUser, userName, instanceNumber, location = '' } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   return (
     <View style={styles.SecondItemRowContent}>
-      <CustomFastText numberOfLines={1} style={[styles.TextParagraph, styles.UsernameText, isCurrentUser && styles.LinearGradientText]}>
-        {userName}
-      </CustomFastText>
+      <View>
+        <CustomFastText numberOfLines={1} style={[styles.TextParagraph, styles.UsernameText, isCurrentUser && styles.LinearGradientText]}>
+          {userName}
+        </CustomFastText>
+        {location
+          ? (
+            <CustomFastText numberOfLines={1} style={[styles.TextParagraph, styles.LocationText, isCurrentUser && styles.LinearGradientLocationText]}>
+              {location}
+            </CustomFastText>
+          )
+          : null
+        }
+      </View>
       {instanceNumber > 1
         ? (
           <View style={styles.ReEntryContainer}>
@@ -244,6 +254,7 @@ interface IRowContentProps {
   walletAmount: number
   rank: number
   userName: string
+  location: string
   bigBlind: number
   showInBB: boolean
   instanceNumber: number
@@ -260,6 +271,7 @@ const RowContent: FC<IRowContentProps> = (props) => {
     walletAmount = 0,
     rank = 0,
     userName = '',
+    location = '',
     bigBlind = 0,
     showInBB = false,
     instanceNumber = 0
@@ -267,7 +279,7 @@ const RowContent: FC<IRowContentProps> = (props) => {
   return (
     <>
       <FirstItemRowContent isCurrentUser={isCurrentUser} rank={rank} />
-      <SecondItemRowContent isCurrentUser={isCurrentUser} userName={userName} instanceNumber={instanceNumber} />
+      <SecondItemRowContent isCurrentUser={isCurrentUser} userName={userName} location={location} instanceNumber={instanceNumber} />
       {showTableIcon && <ThirdItemRowContent showTableIcon={showTableIcon} onTablePress={onTablePress} onRowPress={onRowPress} />}
       <FourthItemRowContent
         userPrize={userPrize}
@@ -334,6 +346,7 @@ export const EntriesRow: FC<EntriesScreenRowProps> = (props) => {
           rank={item?.rank || 0}
           instanceNumber={item?.instanceNumber || 0}
           userName={item?.userName || ''}
+          location={item?.location || ''}
           bigBlind={bigBlind}
           showInBB={showInBB}
         />

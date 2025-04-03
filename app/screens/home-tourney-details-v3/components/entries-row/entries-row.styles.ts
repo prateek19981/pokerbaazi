@@ -131,10 +131,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexShrink: 1
   } as TextStyle,
 
+  LocationText: {
+    marginTop: 4,
+    flexShrink: 1,
+    fontSize: 11,
+    color: colors.palette.grey909
+  } as TextStyle,
+
   TextParagraph: {
     fontSize: 13,
     color: isDark ? colors.palette.whiteEA : colors.palette.black00,
-    fontFamily: fonts.regular
+    fontFamily: fonts.medium
   } as TextStyle,
 
   TextPrimary: {
@@ -179,6 +186,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   LinearGradientText: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  LinearGradientLocationText: {
     color: colors.palette.white,
     fontFamily: fonts.medium
   } as TextStyle,

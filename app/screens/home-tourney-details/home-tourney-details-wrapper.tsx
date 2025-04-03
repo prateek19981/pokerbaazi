@@ -12,11 +12,10 @@ export const HomeTourneyDetailsWrapper: FC<HomeTourneyDetailsWrapperProps> = (pr
 
   const { newTourneyDetailsDesign = false } = store.AppStaticConfigStore?.tournamentConfig || {}
 
-  const isNew = Device.isRelease
-    ? newTourneyDetailsDesign
-    : newTourneyDetailsDesign || store.AppStateStore.debugNewTourneyDetailsDesign
-
   if (tourney?.isNGE) {
+    const isNew = Device.isRelease
+      ? newTourneyDetailsDesign
+      : newTourneyDetailsDesign || store.AppStateStore.debugNewTourneyDetailsDesign
     if (isNew) {
       return <HomeTourneyDetailsV3 {...props} />
     }

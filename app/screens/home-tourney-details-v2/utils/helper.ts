@@ -1,5 +1,5 @@
-import { IBlindStructureData, IDynamicLobbyBlindLevel, IParentSattyTourneyData } from '@baazi-games/connector-services'
-import { GAME_ID, GAME_TYPE, LOBBY_ID, TOURNEY_LIST_STATUS } from '@constants'
+import { IBlindStructureData, IDynamicLobbyBlindLevel } from '@baazi-games/connector-services'
+import { TOURNEY_LIST_STATUS } from '@constants'
 import { convertNumberToCommasKLC, getDateDiffInMilliseconds, getSplitDateTime, getSplitDateTimeWithSeconds } from '@utils'
 
 export const UNLIMITED_REBUY_TEXT = 'Allowed'
@@ -105,50 +105,3 @@ export const getBreakDetails = (nextBreakInSeconds: number, status: number): TGe
     }
   }
 }
-
-export const convertParentSattyToTourneyType = (parentSattyTourney: IParentSattyTourneyData): TourneyType => ({
-  tourneyId: parentSattyTourney.tourneyId,
-  tourneyName: parentSattyTourney.tourneyName,
-  tourneyShortName: parentSattyTourney.tourneyShortName,
-  isNGE: true,
-  status: parentSattyTourney.tourneyStatus,
-  serverUrl: parentSattyTourney.serverUrl,
-  lobbyName: parentSattyTourney.lobbyName,
-  startTime: parentSattyTourney.startTime,
-  winAmount: parentSattyTourney.prizeAmount,
-  gameType: GAME_TYPE.TOURNAMENT,
-  playerCount: parentSattyTourney.playerCount,
-  buyIn: parentSattyTourney.buyIn,
-  // Below are required but unknown
-  firstRankPrize: 1,
-  prizeTicketsCount: 1,
-  isEntryTicket: false,
-  isPrizeTicket: true,
-  isSatellite: true,
-  multiDayType: 0,
-  isMultiDay: false,
-  parentTournamentId: 0,
-  satelliteCount: 0,
-  // Below are unknown
-  serverId: 0,
-  isFinalDay: false,
-  listType: '',
-  featured: false,
-  bountyTournament: false,
-  lateRegEndTime: 0,
-  blindIncrementInterval: 0,
-  gameId: GAME_ID.HOLD_EM,
-  completionTime: 0,
-  isAddon: false,
-  detailsImg: '',
-  isRebuy: false,
-  lateRegistrationEndTimeStamp: 0,
-  lobbyId: LOBBY_ID.TOURNAMENT,
-  maxPlayers: 8,
-  showNps: false,
-  timerTournament: false,
-  winTheButtons: false,
-  tourneyMaxPlayers: 2000,
-  remainingPlayersCount: parentSattyTourney.playerCount,
-  tournamentMinPlayers: 2
-})

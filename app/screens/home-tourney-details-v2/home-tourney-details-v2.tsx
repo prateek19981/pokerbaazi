@@ -1,5 +1,5 @@
 import { SVGS } from '@assets'
-import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData, ITourneyDetails, IUserTourneyStatus } from '@baazi-games/connector-services'
+import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData, ITicketsData, IUserTourneyStatus } from '@baazi-games/connector-services'
 import {
   CustomFastText,
   CustomPressable,
@@ -32,6 +32,7 @@ import { ICreateTourneyNGE, TTourneyDetailsV2Type } from '../../models/home-tour
 import { TOURNEY_REQUESTS, TTourneyRequestsReturnType } from '../../models/home-tourney-v2/tourney-details'
 import { HomeTourneyDetailsTopNavigatorV2 } from '../../navigation/home-tourney-details-navigator-v2'
 import { HomeTourneyDetailsWrapperProps } from '../home-tourney-details/home-tourney-details-wrapper.props'
+import { useParentSattyListGraphQL } from '../home-tourney/use-tourney-list'
 
 import { PokerModalCommon, PokerModalCommonRef } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
 import { Footer, Loader, TourneyRegistrationModal, TourneyRegistrationModalRef } from './components'
@@ -151,40 +152,34 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
   const dynamicLobbyData: IDynamicLobbyData = tourneyDetails?.dynamicLobbyData
     ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
     : DEFAULT_DYNAMIC_DATA
-  const { tournamentStatus = 0 } = dynamicLobbyData
-
-  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
-    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
-    : ({} as unknown as ITourneyDetails)
+  const {
+    tournamentStatus = 0,
+    isPromoBalanceAllowed = true,
+    tourneyDesc = '',
+    isTourneyOnBreak = false,
+    registerCoinTypes = [],
+    totalBuyin = 0
+  } = dynamicLobbyData
 
   const userTournamentStatusData: IUserTourneyStatus = tourneyDetails?.userTourneyStatusData
     ? (tourneyDetails.userTourneyStatusData as IUserTourneyStatus)
     : ({} as unknown as IUserTourneyStatus)
 
-  const {
-    userTournamentStatus = -1,
-    isUserRegistered = false,
-    isUserBurstOut = false
-  } = userTournamentStatusData
+  const { userTournamentStatus = -1 } = userTournamentStatusData
 
-  const {
-    ticketAvailable = false,
-    parentTourneyDetails = undefined,
-    isBonusChipsAllowed = false,
-    buyIn = 0,
-    description = '',
-    isTourneyOnBreak = false,
-    tourneyCoinType = COIN_TYPE.CASH
-  } = tournamentDetails
+  const tourneyTickets: ITicketsData[] | undefined = tourneyDetails?.tourneyTickets
+    ? (tourneyDetails.tourneyTickets as ITicketsData[])
+    : undefined
 
-  const [isRefreshing, setRefreshing] = useState<boolean>(false)
+  const parentTourney: TourneyType | undefined = tourneyDetails?.parentTourney || undefined
+
   const [fetching, setFetching] = useState<boolean>(true)
 
-  const shouldShowTicketAvailability =
-    ticketAvailable && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(userTournamentStatus)
+  const shouldShowTicketAvailability: boolean =
+    !!tourneyTickets?.length && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(userTournamentStatus)
 
   const { showSatelliteNudge } = store.HomeTourneysDetails
-  const showMainSatelliteNudge = !!parentTourneyDetails && showSatelliteNudge
+  const showMainSatelliteNudge = !!parentTourney && showSatelliteNudge
 
   const buttonDisabled = [
     TOURNEY_DETAILS_STATUS.ANNOUNCED,
@@ -201,15 +196,12 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
 
   const buttonDetails = TourneyDetailsPresets[userTournamentStatus]
 
-  const getTourneyDetails = useRef(async (requests: TOURNEY_REQUESTS[] = [TOURNEY_REQUESTS.TOURNEY_DETAILS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA, TOURNEY_REQUESTS.USER_TOURNEY_STATUS], forceFetch: boolean = false) => {
+  const getTourneyDetails = useRef(async (requests: TOURNEY_REQUESTS[] = [TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA, TOURNEY_REQUESTS.USER_TOURNEY_STATUS], forceFetch: boolean = false) => {
     Logger.info('REQUESTS ====>', { requests })
     if (requests?.length) {
-      setRefreshing(true)
       const promiseRequests: TTourneyRequestsReturnType = []
       requests.forEach((request: TOURNEY_REQUESTS) => {
-        if (request === TOURNEY_REQUESTS.TOURNEY_DETAILS) {
-          promiseRequests.push(new Promise((resolve) => tourneyDetails?.getTourneyDetails(forceFetch).then(resolve)))
-        } else if (request === TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA) {
+        if (request === TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA) {
           promiseRequests.push(new Promise((resolve) => tourneyDetails?.getDynamicLobbyData(forceFetch).then(resolve)))
         } else if (request === TOURNEY_REQUESTS.RANK_LIST) {
           promiseRequests.push(new Promise((resolve) => tourneyDetails?.getRankListNew(forceFetch).then(resolve)))
@@ -225,13 +217,20 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
       })
       await Promise.all(promiseRequests)
       setFetching(false)
-      setRefreshing(false)
     }
   }).current
+
+  const onGraphQLQueryError = useRef(() => {
+    Logger.error('HomeTourneyDetailsV2::onGraphQLQueryError', new Error('Error in fetching tourney listing from tourney details'))
+  }).current
+
+  const { fetchParentSattyData } = useParentSattyListGraphQL(tourney.tourneyId, tourneyDetails, onGraphQLQueryError)
 
   useFocusEffect(
     useCallback(() => {
       getTourneyDetails()
+      tourneyDetails?.getTourneyTickets?.()
+      fetchParentSattyData()
       return (): void => {
         unsubscribeBalance.current?.()
       }
@@ -346,7 +345,7 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
         getTourneyDetails([TOURNEY_REQUESTS.PRIZE_LIST])
         break
       case TourneyDetailsTabName.DetailsTab:
-        getTourneyDetails([TOURNEY_REQUESTS.TOURNEY_DETAILS])
+        getTourneyDetails([TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA])
         break
       case TourneyDetailsTabName.QualifiersTab:
       case TourneyDetailsTabName.SatellitesTab:
@@ -359,10 +358,7 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
 
   const onRetryPress = useRef(async () => {
     setFetching(true)
-    await getTourneyDetails(
-      [TOURNEY_REQUESTS.TOURNEY_DETAILS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA, TOURNEY_REQUESTS.USER_TOURNEY_STATUS],
-      true
-    )
+    await getTourneyDetails([TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA, TOURNEY_REQUESTS.USER_TOURNEY_STATUS], true)
     setFetching(false)
   }).current
 
@@ -378,22 +374,13 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
 
   return (
     <>
-      <TourneyRegistrationModal
-        ref={tourneyDetailsModalRef}
-        tourney={tourney}
-        tourneyDetails={tourneyDetails}
-        buyIn={buyIn}
-        isUserRegistered={isUserRegistered}
-        userBustOut={isUserBurstOut}
-        ticketAvailable={ticketAvailable}
-        showPromoBalanceText={canUserRegister && !isBonusChipsAllowed}
-      />
+      <TourneyRegistrationModal ref={tourneyDetailsModalRef} tourneyDetails={tourneyDetails} />
       <View style={styles.Container}>
         <ScreenHeader
           centerComponent={<HeaderCenterComponent tourneyName={tourney?.tourneyName} tourneyShortName={tourney?.tourneyShortName} />}
           rightComponent={
             <HeaderRightComponent
-              tourneyDescription={description}
+              tourneyDescription={tourneyDesc}
               tourneyName={tourney?.tourneyName}
               tourneyShortName={tourney?.tourneyShortName}
             />
@@ -453,11 +440,11 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
                   buttonDisabled={buttonDisabled}
                   canUserRegister={canUserRegister}
                   isUserError={store?.AppStateStore?.isPokerBreakEnabled || store?.AppStateStore?.isAccountBlocked}
-                  isBonusChipsAllowed={isBonusChipsAllowed}
+                  isBonusChipsAllowed={isPromoBalanceAllowed}
                   isBreak={isTourneyOnBreak}
-                  buyIn={buyIn}
+                  buyIn={totalBuyin}
                   showMainSatelliteNudge={showMainSatelliteNudge}
-                  isTicketOnly={tourneyCoinType === COIN_TYPE.TICKET}
+                  isTicketOnly={registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET}
                 />
               </>
             )

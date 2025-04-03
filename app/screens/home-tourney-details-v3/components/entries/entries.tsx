@@ -7,7 +7,6 @@ import {
   IDynamicLobbyData,
   IPrizeListData,
   IRankListData,
-  ITourneyDetails,
   IWinnerListData
 } from '@baazi-games/connector-services'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
@@ -45,9 +44,12 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
 
   const [isLoading, setIsLoading] = useState(true)
   const [isRefreshing, setIsRefreshing] = useState(false)
-  const [rankListData, setRankListData] = useState<IRankListData[]>([])
   const [prizeListData, setPrizeListData] = useState<IPrizeListData[]>([])
   const [winnerListData, setWinnerListData] = useState<IWinnerListData[]>([])
+
+  const rankListData: IRankListData[] = tourneyDetails?.playerEntriesList?.length
+    ? (tourneyDetails.playerEntriesList as IRankListData[])
+    : ([] as IRankListData[])
 
   const stakeDetails: IBlindStructureData[] = useMemo(() => (tourneyDetails?.stakeDetails || []) as IBlindStructureData[], [tourneyDetails?.stakeDetails])
 
@@ -63,14 +65,9 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
     reentryRebuyCount = 0,
     remainingPlayerCount = 0,
     totalPrizePool = 0,
-    paidPlaces = 0
+    paidPlaces = 0,
+    startingStack = 0
   } = dynamicLobbyData
-
-  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
-    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
-    : ({} as unknown as ITourneyDetails)
-
-  const { startingStack = 0 } = tournamentDetails
 
   const onBBToggle = useRef(() => {
     store.PokerTables.toggleStackInBB(true)
@@ -257,9 +254,7 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
       }
       const result = await Promise.all(promiseRequests)
       if (result) {
-        const rankListResult = result[0] as IRankListData[]
         const prizeListResult = result[1] as ICombinedPrizeListData
-        setRankListData(rankListResult?.length ? rankListResult : [])
         setPrizeListData(prizeListResult?.prizeList || [])
 
         if (tournamentStatus === TOURNEY_LIST_STATUS.FINISHED) {

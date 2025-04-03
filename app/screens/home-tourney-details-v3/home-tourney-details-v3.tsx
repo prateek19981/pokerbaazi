@@ -1,4 +1,5 @@
-import { ITourneyDetails, IUserTourneyStatus } from '@baazi-games/connector-services'
+import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData, IUserTourneyStatus } from '@baazi-games/connector-services'
+import { ITicketsData } from '@baazi-games/connector-services/connector-sfs/constants.ts'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { CustomTouchableOpacity, GenericErrorLottie, IconHeader, ScreenHeader } from '@components'
 import { COIN_TYPE, GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, TourneyDetailsTabName } from '@constants'
@@ -14,10 +15,11 @@ import { ICreateTourneyNGE, TTourneyDetailsV2Type } from '../../models/home-tour
 import { TOURNEY_REQUESTS, TTourneyRequestsReturnType } from '../../models/home-tourney-v2/tourney-details'
 import { HomeTourneyDetailsTopNavigatorV3 } from '../../navigation/home-tourney-details-navigator-v3'
 import { HomeTourneyDetailsWrapperProps } from '../home-tourney-details/home-tourney-details-wrapper.props'
+import { useParentSattyListGraphQL } from '../home-tourney/use-tourney-list'
 
 import { PokerModalCommon, PokerModalCommonRef } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
 import { Footer, Loader, TourneyRegistrationModal, TourneyRegistrationModalRef } from './components'
-import { PokerBreakContainer } from './components/poker-break-container/poker-break-container.tsx'
+import { PokerBreakContainer } from './components/poker-break-container/poker-break-container'
 import { makeStyles } from './home-tourney-details-v3.styles'
 
 export interface IRegFeedback {
@@ -78,28 +80,31 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     header: 'Info'
   })
 
-  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
-    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
-    : ({} as unknown as ITourneyDetails)
+  const tourneyTickets: ITicketsData[] | undefined = tourneyDetails?.tourneyTickets
+    ? (tourneyDetails.tourneyTickets as ITicketsData[])
+    : undefined
+
+  const dynamicLobbyData: IDynamicLobbyData = tourneyDetails?.dynamicLobbyData
+    ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
+    : DEFAULT_DYNAMIC_DATA
 
   const userTournamentStatusData: IUserTourneyStatus = tourneyDetails?.userTourneyStatusData
     ? (tourneyDetails.userTourneyStatusData as IUserTourneyStatus)
     : ({} as unknown as IUserTourneyStatus)
 
-  const { userTournamentStatus = -1, isUserRegistered = false, isUserBurstOut = false } = userTournamentStatusData
+  const { userTournamentStatus = -1 } = userTournamentStatusData
 
   const {
-    ticketAvailable = false,
-    isBonusChipsAllowed = false,
-    buyIn = 0,
+    isPromoBalanceAllowed = false,
     isTourneyOnBreak = false,
-    tourneyCoinType = COIN_TYPE.CASH
-  } = tournamentDetails
+    registerCoinTypes = [],
+    totalBuyin = 0
+  } = dynamicLobbyData
 
   const [fetching, setFetching] = useState<boolean>(true)
 
   const shouldShowTicketAvailability =
-    ticketAvailable && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(userTournamentStatus)
+    !!tourneyTickets?.length && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(userTournamentStatus)
 
   const buttonDisabled = [
     TOURNEY_DETAILS_STATUS.ANNOUNCED,
@@ -181,7 +186,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
 
   const getTourneyDetails = useRef(
     async (
-      requests: TOURNEY_REQUESTS[] = [TOURNEY_REQUESTS.TOURNEY_DETAILS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA],
+      requests: TOURNEY_REQUESTS[] = [TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA, TOURNEY_REQUESTS.USER_TOURNEY_STATUS],
       forceFetch: boolean = false
     ) => {
       const startTimeStamp = Date.now()
@@ -189,8 +194,8 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
       if (requests?.length) {
         const promiseRequests: TTourneyRequestsReturnType = []
         requests.forEach((request: TOURNEY_REQUESTS) => {
-          if (request === TOURNEY_REQUESTS.TOURNEY_DETAILS) {
-            promiseRequests.push(new Promise((resolve) => tourneyDetails?.getTourneyDetails(forceFetch).then(resolve)))
+          if (request === TOURNEY_REQUESTS.USER_TOURNEY_STATUS) {
+            promiseRequests.push(new Promise((resolve) => tourneyDetails?.getUserTourneyStatus().then(resolve)))
           } else if (request === TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA) {
             promiseRequests.push(new Promise((resolve) => tourneyDetails?.getDynamicLobbyData(forceFetch).then(resolve)))
           } else if (request === TOURNEY_REQUESTS.RANK_LIST) {
@@ -212,12 +217,20 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
 
   const onTabPress = useRef((tabName: TourneyDetailsTabName) => {
     Logger.info(`HomeTourneyDetailsV3::onTabPress - tabName - ${tabName}`)
-    getTourneyDetails([TOURNEY_REQUESTS.TOURNEY_DETAILS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA])
+    getTourneyDetails([TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA])
   }).current
+
+  const onGraphQLQueryError = useRef(() => {
+    Logger.error('HomeTourneyDetailsV3::onGraphQLQueryError', new Error('Error in fetching tourney listing from tourney details'))
+  }).current
+
+  const { fetchParentSattyData } = useParentSattyListGraphQL(tourney.tourneyId, tourneyDetails, onGraphQLQueryError)
 
   useFocusEffect(
     useCallback(() => {
       getTourneyDetails()
+      tourneyDetails?.getTourneyTickets?.()
+      fetchParentSattyData()
       return (): void => {
         unsubscribeBalance.current?.()
       }
@@ -240,22 +253,13 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
 
   const onRetryPress = useRef(async () => {
     setFetching(true)
-    await getTourneyDetails([TOURNEY_REQUESTS.TOURNEY_DETAILS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA], true)
+    await getTourneyDetails([TOURNEY_REQUESTS.USER_TOURNEY_STATUS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA], true)
     setFetching(false)
   }).current
 
   return (
     <>
-      <TourneyRegistrationModal
-        ref={tourneyDetailsModalRef}
-        tourney={tourney}
-        tourneyDetails={tourneyDetails}
-        buyIn={buyIn}
-        isUserRegistered={isUserRegistered}
-        userBustOut={isUserBurstOut}
-        ticketAvailable={ticketAvailable}
-        showPromoBalanceText={canUserRegister && !isBonusChipsAllowed}
-      />
+      <TourneyRegistrationModal ref={tourneyDetailsModalRef} tourneyDetails={tourneyDetails} />
       <View style={styles.Container}>
         <ScreenHeader
           onBackButtonPress={onBackButtonPress}
@@ -286,10 +290,10 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
                   buttonDisabled={buttonDisabled}
                   canUserRegister={canUserRegister}
                   isUserError={store?.AppStateStore?.isPokerBreakEnabled || store?.AppStateStore?.isAccountBlocked}
-                  isBonusChipsAllowed={isBonusChipsAllowed}
+                  isBonusChipsAllowed={isPromoBalanceAllowed}
                   isBreak={isTourneyOnBreak}
-                  buyIn={buyIn}
-                  isTicketOnly={tourneyCoinType === COIN_TYPE.TICKET}
+                  buyIn={totalBuyin}
+                  isTicketOnly={registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET}
                 />
               </>
             )

@@ -1,10 +1,11 @@
-import { ITourneyDetails } from '@baazi-games/connector-services'
+import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData } from '@baazi-games/connector-services'
 import { ITourneyDetailsV3Tabs, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT, TOURNEY_LIST_STATUS, TourneyDetailsTabName } from '@constants'
 import { useStores } from '@models'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '@theme'
 import { Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import React, { JSX, FC, useRef, useState } from 'react'
+import { observer } from 'mobx-react-lite'
+import React, { JSX, FC, useRef, useState, useEffect } from 'react'
 import { StyleSheet } from 'react-native'
 import { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 import { TTourneyDetailsV2Type } from '../../models/home-tourney-v2'
@@ -65,6 +66,22 @@ const customClampNumber = (value: number, min: number, max: number): number => {
   return Math.min(Math.max(value, min), max)
 }
 
+const getTourneyTabsInOrder = (tournamentStatus: number, satelliteTourneyCount: number, isFinalDay: boolean): ITourneyDetailsV3Tabs[] => {
+  const newTabs: ITourneyDetailsV3Tabs[] = [...TourneyDetailsTabs]
+  if (ShowTablesTabArray.includes(tournamentStatus)) {
+    newTabs.splice(3, 0, TablesTab)
+  }
+  if (satelliteTourneyCount) {
+    const satelliteTabLabel = isFinalDay ? TourneyDetailsTabName.QualifiersTab : TourneyDetailsTabName.SatellitesTab
+    if (NotStartedArray.includes(tournamentStatus)) {
+      newTabs.splice(1, 0, { ...SatelliteTab, label: `${satelliteTabLabel} (${satelliteTourneyCount})` })
+    } else {
+      newTabs.push({ ...SatelliteTab, label: `${satelliteTabLabel} (${satelliteTourneyCount})` })
+    }
+  }
+  return newTabs
+}
+
 export interface HomeTourneyDetailsTopNavigatorV3Props extends HomeTourneyDetailsWrapperProps {
   openTableWithRoomId: (roomId?: string) => void
   openTableWithUserId: (userId: number) => Promise<void>
@@ -74,7 +91,7 @@ export interface HomeTourneyDetailsTopNavigatorV3Props extends HomeTourneyDetail
   headerLeftComponent: JSX.Element
 }
 
-export const HomeTourneyDetailsTopNavigatorV3: FC<HomeTourneyDetailsTopNavigatorV3Props> = (props) => {
+export const HomeTourneyDetailsTopNavigatorV3: FC<HomeTourneyDetailsTopNavigatorV3Props> = observer((props) => {
   const { tourney, initialTabName = TourneyDetailsTabs[0].name } = props.route?.params || {}
   const { openTableWithRoomId, openTableWithUserId, tourneyDetails, onTabPress, getTourneyDetails, headerLeftComponent } = props
 
@@ -85,43 +102,32 @@ export const HomeTourneyDetailsTopNavigatorV3: FC<HomeTourneyDetailsTopNavigator
     scrollY.value = customClampNumber(y, 0, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT)
   })
 
-  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
-    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
-    : ({} as unknown as ITourneyDetails)
-
-  const { isFinalDay, status = 0 } = tournamentDetails
-  const satelliteTourneyCount = tournamentDetails?.satelliteTourneyList?.length || 0
+  const dynamicLobbyData: IDynamicLobbyData = tourneyDetails?.dynamicLobbyData
+    ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
+    : DEFAULT_DYNAMIC_DATA
+  const { isFinalDay = false, tournamentStatus = 0 } = dynamicLobbyData
 
   const tabBarRef = useRef<ITabBarRef | null>(null)
   const tabBarLogicalRef = useRef<ITabBarLogicalRef | null>(null)
   const [initialTab, setInitialTab] = useState<TourneyDetailsTabName>(initialTabName)
-
-  const satelliteTabLabel = isFinalDay ? TourneyDetailsTabName.QualifiersTab : TourneyDetailsTabName.SatellitesTab
-
-  const tourneyTabs: ITourneyDetailsV3Tabs[] = [...TourneyDetailsTabs]
-
-  if (ShowTablesTabArray.includes(status)) {
-    tourneyTabs.splice(3, 0, TablesTab)
-  }
-
-  if (satelliteTourneyCount) {
-    if (NotStartedArray.includes(status)) {
-      tourneyTabs.splice(1, 0, { ...SatelliteTab, label: `${satelliteTabLabel} (${satelliteTourneyCount})` })
-    } else {
-      tourneyTabs.push({ ...SatelliteTab, label: `${satelliteTabLabel} (${satelliteTourneyCount})` })
-    }
-  }
-
-  if ([TOURNEY_LIST_STATUS.FINISHED, TOURNEY_LIST_STATUS.STARTED].includes(status)) {
-    if (initialTab !== TourneyDetailsTabs[1].name) {
-      setInitialTab(TourneyDetailsTabs[1].name)
-      onTabPress(TourneyDetailsTabs[1].name)
-    }
-  }
+  const [tabs, setTabs] = useState<ITourneyDetailsV3Tabs[]>([...TourneyDetailsTabs])
 
   const onTabBarPress = useRef((routeName: TourneyDetailsTabName): void => {
     tabBarLogicalRef.current?.onPress(routeName)
   }).current
+
+  useEffect(() => {
+    const newTabs = getTourneyTabsInOrder(tournamentStatus, tourneyDetails?.satelliteList?.length || 0, isFinalDay)
+    setTabs([...newTabs])
+
+    if ([TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.FINISHED].includes(tournamentStatus)) {
+      if (initialTab !== TourneyDetailsTabs[1].name) {
+        onTabPress(TourneyDetailsTabs[1].name)
+        setInitialTab(TourneyDetailsTabs[1].name)
+      }
+    }
+
+  }, [tournamentStatus, tourneyDetails?.satelliteList?.length, isFinalDay, initialTab])
 
   return (
     <>
@@ -138,7 +144,7 @@ export const HomeTourneyDetailsTopNavigatorV3: FC<HomeTourneyDetailsTopNavigator
         sceneContainerStyle={{ backgroundColor: colors.screenBackgroundColorHigh }}
         initialRouteName={initialTab}
       >
-        {tourneyTabs.map(({ name, component: Screen }) => {
+        {tabs.map(({ name, component: Screen }) => {
           const onTabChange = (): void => {
             if (name) {
               onTabPress(name)
@@ -175,10 +181,10 @@ export const HomeTourneyDetailsTopNavigatorV3: FC<HomeTourneyDetailsTopNavigator
         ref={tabBarRef}
         tourney={tourney}
         tourneyDetails={tourneyDetails}
-        tourneyTabs={tourneyTabs}
+        tourneyTabs={tabs}
         scrollY={scrollY}
         headerLeftComponent={headerLeftComponent}
       />
     </>
   )
-}
+})

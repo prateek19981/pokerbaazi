@@ -1,4 +1,4 @@
-import { ITourneyDetails } from '@baazi-games/connector-services'
+import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData } from '@baazi-games/connector-services'
 import {
   CustomFastText,
   CustomTouchableOpacity,
@@ -139,11 +139,11 @@ interface ITabBarScreenHeader {
 export const TabBarScreenHeader: FC<ITabBarScreenHeader> = (props) => {
   const { tourney, tourneyDetails, scrollY, headerLeftComponent } = props
 
-  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
-    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
-    : ({} as unknown as ITourneyDetails)
+  const dynamicLobbyData: IDynamicLobbyData = tourneyDetails?.dynamicLobbyData
+    ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
+    : DEFAULT_DYNAMIC_DATA
 
-  const { description = '' } = tournamentDetails
+  const { tourneyDesc = '' } = dynamicLobbyData
 
   return (
     <ScreenHeaderScrollable
@@ -155,7 +155,7 @@ export const TabBarScreenHeader: FC<ITabBarScreenHeader> = (props) => {
       leftComponent={headerLeftComponent}
       rightComponent={
         <HeaderRightComponent
-          tourneyDescription={description}
+          tourneyDescription={tourneyDesc}
           tourneyName={tourney?.tourneyName}
           tourneyShortName={tourney?.tourneyShortName}
         />

@@ -1,4 +1,4 @@
-import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData, ITourneyDetails } from '@baazi-games/connector-services'
+import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData } from '@baazi-games/connector-services'
 import { BottomSheetDialogProps, CustomFastText, CustomImage, CustomTouchableOpacity, getTourneyIcon, HEADER_HEIGHT } from '@components'
 import { GameVariants, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT, TOURNEY_LIST_STATUS } from '@constants'
 import { useStores } from '@models'
@@ -153,15 +153,17 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
   const dynamicLobbyData: IDynamicLobbyData = tourneyDetails?.dynamicLobbyData
     ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
     : DEFAULT_DYNAMIC_DATA
-  const { tournamentStatus = 0, gameId = 1, numberOfSeats = 8 } = dynamicLobbyData
-
-  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
-    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
-    : ({} as unknown as ITourneyDetails)
+  const {
+    tournamentStatus = 0,
+    gameId = 1,
+    numberOfSeats = 8,
+    dealMakingEnabled = false,
+    dealMakingContinue = false,
+    dealDone = false
+  } = dynamicLobbyData
 
   const isTourneyFinished = tournamentStatus === TOURNEY_LIST_STATUS.FINISHED
 
-  const { dealDone = false, dealMakingContinue = false, dealMakingEnabled = false  } = tournamentDetails
   const isDealVisible = dealMakingEnabled && (!isTourneyFinished || dealDone)
 
   const onDealPress = useCallback(() => {

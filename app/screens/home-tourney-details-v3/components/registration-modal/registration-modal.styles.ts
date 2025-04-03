@@ -238,34 +238,22 @@ export const styles = StyleSheet.create({
     color: colors.palette.red06
   } as TextStyle,
 
-  ToolTipContentContainer: {
-    justifyContent: 'flex-start',
-    alignItems: 'flex-start'
+  TourneyDescriptionContainer: {
+    width: '100%'
   } as ViewStyle,
-  ToolTipContent: {
-    fontSize: 11,
-    color: colors.palette.white,
-    letterSpacing: 0.4
+
+  TourneyNameText: {
+    flex: 1,
+    color: colors.palette.black00,
+    fontSize: 14,
+    fontFamily: fonts.semibold
   } as TextStyle,
-  ToolTipIcon: {
-    marginTop: Device.isAndroid ? 3 : 0,
-    marginLeft: 4
-  },
-  DropDownContainer: {
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 4.5,
-    borderRadius: 8,
-    height: 'auto',
-    width: 300,
-    position: 'relative',
-    bottom: 100,
-    left: 50
-  } as ViewStyle
+
+  TourneyDescriptionText: {
+    marginTop: 8,
+    color: colors.palette.grey4D5,
+    fontSize: 12,
+    fontFamily: fonts.medium
+  } as TextStyle
 
 })

@@ -1,67 +1,99 @@
-import { getImage } from '@assets'
-import { IParentSattyTourneyData, ITourneyDetails } from '@baazi-games/connector-services'
-import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, ReanimatedScrollView } from '@components'
+import {
+  AnimationType,
+  CustomFastText,
+  CustomImage,
+  CustomShadowedView,
+  CustomTouchable,
+  getTourneyIcon,
+  ReanimatedScrollView
+} from '@components'
+import { config } from '@config'
 import { TOURNEY_DETAILS_DETAILS_PADDING } from '@constants'
+import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
+import { getDate, getTime } from '@utils'
+import { observer } from 'mobx-react-lite'
 import React, { FC, JSX, useCallback, useRef, useState } from 'react'
 import { RefreshControl, View } from 'react-native'
-import Reanimated, { useAnimatedRef } from 'react-native-reanimated'
-import { TOURNEY_REQUESTS } from '../../../../models/home-tourney-v2/tourney-details.ts'
-import { convertParentSattyToTourneyType } from '../../utils/helper'
+import { TouchableOpacity } from 'react-native-gesture-handler'
+import Reanimated, { FadeInDown, FadeInLeft, useAnimatedRef } from 'react-native-reanimated'
+import { TOURNEY_REQUESTS, TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2/tourney-details'
 import { DetailsBottomContainer } from '../details-bottom-container/details-bottom-container'
 import { DetailsTopContainer } from '../details-top-container/details-top-container'
 import { TabScreenProps } from '../tab-screen.props'
 import { makeStyles } from './details.styles'
 
 interface ISatelliteToComponentProps {
-  openSatelliteExplanation: () => void
-  parentTourneyDetails: IParentSattyTourneyData | undefined | null
-  onParentTourneyPress: (pressedParentTourney: IParentSattyTourneyData) => void
+  tourneyDetails: TTourneyDetailsV2Type
 }
 
-const SatelliteToComponent: FC<ISatelliteToComponentProps> = (props): JSX.Element => {
+const SatelliteToComponent: FC<ISatelliteToComponentProps> = observer((props): JSX.Element | null => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const navigation = useNavigation()
+  const store = useStores()
 
-  const { openSatelliteExplanation, parentTourneyDetails, onParentTourneyPress } = props
+  const { tourneyDetails } = props
+
+  const parentTourney: TourneyType | undefined = tourneyDetails?.parentTourney || (undefined as unknown as TourneyType)
+  const { specialTourneyData } = store.AppStaticConfigStore?.tournamentConfig || {}
+  const isTrophyCabinetEnabled = store.AppStaticConfigStore?.trophyCabinetConfig?.enabled
+
+  const onParentTourneyPress = useRef((pressedParentTourney: TourneyType) => {
+    const pushAction = StackActions.push('HomeTourneyDetails', { tourney: pressedParentTourney })
+    navigation.dispatch(pushAction)
+  }).current
+
+  const openSatelliteExplanation = useRef(() => {
+    navigation.navigate('HomeTourneySatelliteExplanation')
+  }).current
 
   const openParentTourney = useCallback(() => {
-    if (!!onParentTourneyPress && parentTourneyDetails) {
-      onParentTourneyPress(parentTourneyDetails)
+    if (!!onParentTourneyPress && parentTourney) {
+      onParentTourneyPress(parentTourney)
     }
-  }, [parentTourneyDetails, onParentTourneyPress])
+  }, [parentTourney, onParentTourneyPress])
+
+  const tourneyStartTime = `${parentTourney?.startTime ? `${getDate(parentTourney.startTime)} ${getTime(parentTourney.startTime)}` : ''}`
+
+  if (!parentTourney) {
+    return null
+  }
 
   return (
-    <CustomTouchableOpacity onPress={openParentTourney}>
+    <CustomTouchable useRn={false} animated={true} animationType={AnimationType.OPACITY} entering={FadeInLeft} onPress={openParentTourney}>
       <CustomShadowedView style={styles.SatelliteToContainer}>
         <View style={styles.SatelliteTopContainer}>
-          <CustomImage source={getImage('tournament_icon_satellite')} style={styles.SatelliteToImage} />
+          <CustomImage source={getTourneyIcon(parentTourney, specialTourneyData, isTrophyCabinetEnabled)} style={styles.SatelliteToImage} />
           <View style={styles.SatelliteToNameContainer}>
             <CustomFastText numberOfLines={1} style={styles.LinkText}>
-              Satellite to <CustomFastText style={[styles.LinkText, styles.ParentTournamentName]}>{parentTourneyDetails?.tourneyName || 'NPS #67 Tornado 1Cr GTD'}</CustomFastText>
+              {'Satellite to '}
+              <CustomFastText style={[styles.LinkText, styles.ParentTournamentName]}>
+                {parentTourney?.tourneyShortName || parentTourney?.tourneyName || 'Parent Tournament'}
+              </CustomFastText>
             </CustomFastText>
             <CustomFastText numberOfLines={1} style={styles.LinkTimeText}>
-              Starts on <CustomFastText style={[styles.LinkTimeText, styles.ParentTournamentTime]}>{parentTourneyDetails?.tourneyName || '15 Mar, 2025 at 18:30'}</CustomFastText>
+              {'Starts on '}
+              <CustomFastText style={[styles.LinkTimeText, styles.ParentTournamentTime]}>{tourneyStartTime}</CustomFastText>
             </CustomFastText>
           </View>
         </View>
         <View style={styles.SatelliteBottomContainer}>
-          <CustomTouchableOpacity style={styles.SatelliteFooterContainer} onPress={openSatelliteExplanation}>
+          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} containerStyle={styles.SatelliteFooterContainer} onPress={openSatelliteExplanation}>
             <CustomFastText style={styles.SatelliteFooterText}>What are Satellites & Flights</CustomFastText>
-          </CustomTouchableOpacity>
+          </TouchableOpacity>
           <View style={styles.SatelliteBottomSeparator} />
-          <CustomTouchableOpacity style={styles.SatelliteFooterContainer} onPress={openParentTourney}>
+          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} containerStyle={styles.SatelliteFooterContainer} onPress={openParentTourney}>
             <CustomFastText style={styles.SatelliteFooterText}>View Details</CustomFastText>
-          </CustomTouchableOpacity>
+          </TouchableOpacity>
         </View>
       </CustomShadowedView>
-    </CustomTouchableOpacity>
+    </CustomTouchable>
   )
-}
+})
 
-export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
-  const navigation = useNavigation()
+export const Details: React.FunctionComponent<TabScreenProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -71,25 +103,9 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
 
   const scrollRef = useAnimatedRef<Reanimated.ScrollView>()
 
-  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
-    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
-    : ({} as unknown as ITourneyDetails)
-
-  const { parentTourneyDetails } = tournamentDetails
-
-  const onParentTourneyPress = useRef((pressedParentTourney: IParentSattyTourneyData) => {
-    const convertedTourney: TourneyType = convertParentSattyToTourneyType(pressedParentTourney)
-    const pushAction = StackActions.push('HomeTourneyDetails', { tourney: convertedTourney })
-    navigation.dispatch(pushAction)
-  }).current
-
-  const openSatelliteExplanation = useRef(() => {
-    navigation.navigate('HomeTourneySatelliteExplanation')
-  }).current
-
   const onRefresh = useRef(async () => {
     setIsRefreshing(true)
-    await getTourneyDetails([TOURNEY_REQUESTS.TOURNEY_DETAILS])
+    await getTourneyDetails([TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA])
     setIsRefreshing(false)
   }).current
 
@@ -103,6 +119,7 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
     <ReanimatedScrollView
       ref={scrollRef}
       style={styles.Container}
+      entering={FadeInDown}
       showsVerticalScrollIndicator={false}
       onScroll={onScrollListener}
       refreshControl={
@@ -111,10 +128,8 @@ export const Details: React.FunctionComponent<TabScreenProps> = (props) => {
       contentContainerStyle={styles.ContentContainer}
     >
       <DetailsTopContainer tourneyDetails={tourneyDetails} />
-      {parentTourneyDetails
-        ? <SatelliteToComponent parentTourneyDetails={parentTourneyDetails} onParentTourneyPress={onParentTourneyPress} openSatelliteExplanation={openSatelliteExplanation} />
-        : null}
+      <SatelliteToComponent tourneyDetails={tourneyDetails} />
       <DetailsBottomContainer tourneyDetails={tourneyDetails} />
     </ReanimatedScrollView>
   )
-}
+})

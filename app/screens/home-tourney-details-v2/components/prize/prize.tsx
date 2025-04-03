@@ -1,5 +1,5 @@
 import { getImage, getLbRankImage } from '@assets'
-import { DEFAULT_DYNAMIC_DATA, IClubbedPrizeListData, IDynamicLobbyData, ITourneyDetails } from '@baazi-games/connector-services'
+import { DEFAULT_DYNAMIC_DATA, IClubbedPrizeListData, IDynamicLobbyData } from '@baazi-games/connector-services'
 import { CustomFastText, CustomFlashList, CustomImage, CustomShadowedView } from '@components'
 import { TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
@@ -23,19 +23,14 @@ export const Prize: FC<TabScreenProps> = (props) => {
     ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
     : DEFAULT_DYNAMIC_DATA
 
-  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
-    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
-    : ({} as unknown as ITourneyDetails)
-
-  const { description = '' } = tournamentDetails
-
   const {
     paidPlaces = 0,
     tournamentStatus = 0,
     uniquePlayerCount = 0,
     reentryRebuyCount = 0,
     remainingPlayerCount = 0,
-    totalPrizePool = 0
+    totalPrizePool = 0,
+    tourneyDesc = ''
   } = dynamicLobbyData
 
   const clubbedPrizeList: IClubbedPrizeListData[] = tourneyDetails?.clubbedPrizeList?.length
@@ -130,7 +125,7 @@ export const Prize: FC<TabScreenProps> = (props) => {
         contentContainerStyle={styles.FlatListContentContainer}
         ListEmptyComponent={() => (
           <View style={styles.EmptyList}>
-            <CustomFastText style={styles.EmptyListText}>{description}</CustomFastText>
+            <CustomFastText style={styles.EmptyListText}>{tourneyDesc}</CustomFastText>
           </View>
         )}
       />

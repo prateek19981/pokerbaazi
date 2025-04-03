@@ -1,4 +1,4 @@
-import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData, ITourneyDetails } from '@baazi-games/connector-services'
+import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData } from '@baazi-games/connector-services'
 
 import { CustomFastText, CustomImage, CustomLinearGradient, CustomPressable, CustomTouchableOpacity, ReactNativeModal } from '@components'
 import { TOURNEY_LIST_STATUS } from '@constants'
@@ -29,13 +29,7 @@ export const DealMaking: React.FunctionComponent<DealMakingProps> = observer((pr
   const dynamicLobbyData: IDynamicLobbyData = tourneyDetails?.dynamicLobbyData
     ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
     : DEFAULT_DYNAMIC_DATA
-  const { tournamentStatus = 0 } = dynamicLobbyData
-
-  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
-    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
-    : ({} as unknown as ITourneyDetails)
-
-  const { dealDone = false, dealMakingContinue = false, dealMakingEnabled = false } = tournamentDetails
+  const { tournamentStatus = 0, dealMakingEnabled = false, dealDone = false, dealMakingContinue = true } = dynamicLobbyData
 
   const isTourneyFinished = tournamentStatus === TOURNEY_LIST_STATUS.FINISHED
   const isVisible = dealMakingEnabled && (!isTourneyFinished || dealDone)

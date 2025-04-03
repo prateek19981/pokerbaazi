@@ -1,7 +1,8 @@
 import { getImage } from '@assets'
-import { ITourneyDetails } from '@baazi-games/connector-services'
+import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData } from '@baazi-games/connector-services'
 
 import { CustomFastText, CustomImage, CustomPressable, CustomTouchableOpacity, ReactNativeModal } from '@components'
+import { COIN_TYPE } from '@constants'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
@@ -23,11 +24,13 @@ export const BuyIn: React.FunctionComponent<BuyInProps> = observer((props) => {
   const styles = makeStyles(colors, isDark)
 
   const { tourneyDetails } = props
-  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
-    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
-    : ({} as unknown as ITourneyDetails)
 
-  const { buyInDetails = [], buyIn = 0, isEntryTicket = false } = tournamentDetails
+  const dynamicLobbyData: IDynamicLobbyData = tourneyDetails?.dynamicLobbyData
+    ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
+    : DEFAULT_DYNAMIC_DATA
+
+  const { registerCoinTypes = [], totalBuyin = 0, buyInDetails = [] } = dynamicLobbyData
+  const isEntryTicket = registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET
 
   const [isBuyInToolTipVisible, setBuyInToolTipVisible] = useState(false)
   const [buyInToolTipPosition, setBuyInToolTipPosition] = useState({ top: 0, left: 0 })
@@ -114,7 +117,7 @@ export const BuyIn: React.FunctionComponent<BuyInProps> = observer((props) => {
         <View style={styles.RowContainerCentered}>
           <CustomImage source={isEntryTicket ? images.image_ticket_icon : images.image_games_tournament_entry} style={styles.IconStyle} />
           <CustomFastText style={isEntryTicket ? styles.TextTicketHeadline : styles.TextHeadline}>
-            {isEntryTicket ? `(${translate('tourney.ticket')})` : convertNumberToCommasKLC(Number(buyIn), true, false, true)}
+            {isEntryTicket ? `(${translate('tourney.ticket')})` : convertNumberToCommasKLC(Number(totalBuyin), true, false, true)}
           </CustomFastText>
         </View>
         <View style={[styles.RowContainerCentered, styles.MainContainerLabel]}>

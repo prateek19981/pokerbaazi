@@ -1,4 +1,4 @@
-import { CustomFastText, CustomTouchableOpacity, HEADER_HEIGHT } from '@components'
+import { CustomFastText, CustomTouchableOpacity, HEADER_HEIGHT, ReanimatedFlatList } from '@components'
 import {
   ITourneyDetailsV3Tabs,
   TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT,
@@ -9,7 +9,12 @@ import {
 import { colors, fonts } from '@theme'
 import React, { forwardRef, JSX, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { FlatList, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import Reanimated, { SharedValue, useAnimatedStyle, withTiming } from 'react-native-reanimated'
+import Reanimated, {
+  LinearTransition,
+  SharedValue,
+  useAnimatedStyle,
+  withTiming
+} from 'react-native-reanimated'
 
 const styles = StyleSheet.create({
   TabViewContainer: {
@@ -122,10 +127,12 @@ export const TabBarTabs = memo(forwardRef((props: ITabBarTabsProps, ref: Ref<ITa
 
   return (
     <Reanimated.View style={[styles.TabViewContainer, translateStyle]}>
-      <FlatList
+      <ReanimatedFlatList
         ref={tabScrollRef}
         data={tourneyTabs}
         renderItem={renderItem}
+        keyExtractor={(item: ITourneyDetailsV3Tabs) => item.name}
+        itemLayoutAnimation={LinearTransition}
         horizontal={true}
         showsHorizontalScrollIndicator={false}
         style={styles.ContainerStyle}
