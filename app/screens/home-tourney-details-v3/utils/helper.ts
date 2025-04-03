@@ -13,7 +13,7 @@ import { convertNumberToCommasKLC, getDateDiffInMilliseconds, getSplitDateTime, 
 
 export const getTimeHeading = (status: number): string => {
   if (status === TOURNEY_LIST_STATUS.ANNOUNCED) {
-    return 'Registrations opening in'
+    return 'Reg. opens in'
   } else if (status === TOURNEY_LIST_STATUS.REGISTERING) {
     return 'Starting in'
   } else if ([TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.SEATING, 4, 7].includes(status)) {

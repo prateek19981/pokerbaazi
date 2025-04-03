@@ -32,9 +32,11 @@ export const GameLobbyUtils = {
       if (StoreRef.store?.NavigationState.currentRouteName !== 'Home') {
         RootNavigation.dispatch(StackActions.popToTop())
       }
-      InteractionManager.runAfterInteractions(() => {
-        RootNavigation.navigate('PokerTableMain', { openTableIds: openTableIds, disableAnimation: true, hideHandHistoryModal })
-      })
+      setTimeout(() => {
+        InteractionManager.runAfterInteractions(() => {
+          RootNavigation.navigate('PokerTableMain', { openTableIds: openTableIds, disableAnimation: true, hideHandHistoryModal })
+        })
+      }, 50)
     }
 
     if (showLoader) {
