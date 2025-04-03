@@ -76,8 +76,6 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
     store.PokerTables.toggleStackInBB(true)
   }).current
 
-  const contents: ContentObject[] = []
-
   const currentBigBlind: number = useMemo((): number => {
     if (currentBlindLevel?.bigBlind) {
       return currentBlindLevel?.bigBlind
@@ -85,15 +83,15 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
     return stakeDetails[0]?.bigBlind || 0
   }, [currentBlindLevel?.bigBlind, stakeDetails])
 
+  const contents: ContentObject[] = []
   const totalEntries = uniquePlayerCount + reentryRebuyCount
-
-  const totalEntriesFormatted = convertNumberToCommasKLC(totalEntries ||  '-', false, true, true, false)
+  const totalEntriesFormatted = convertNumberToCommasKLC(totalEntries ||  0, false, true, true, false)
 
   if ([TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.LATE_REG].includes(tournamentStatus)) {
     const remainingPlayersCount = convertNumberToCommasKLC(remainingPlayerCount, false, true, true, false)
     contents.push({
       value: `${remainingPlayersCount}/${totalEntriesFormatted}`,
-      label: 'Remaining Players',
+      label: 'Remaining',
       image: images.image_games_tournament_players
     })
   } else {

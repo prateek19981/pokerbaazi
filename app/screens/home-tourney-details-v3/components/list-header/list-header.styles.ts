@@ -12,6 +12,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Container: {
+    paddingHorizontal: 16,
     backgroundColor: colors.cardViewBackgroundColor,
     height: 70,
     flexDirection: 'row',
@@ -25,16 +26,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ContentInnerContainer: {
-    alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   ContentInnerContainerLeft: {
+    alignSelf: 'flex-start',
     alignItems: 'flex-start',
     justifyContent: 'center'
   } as ViewStyle,
 
   ContentInnerContainerRight: {
+    alignSelf: 'flex-end',
     alignItems: 'flex-end',
     justifyContent: 'center'
   } as ViewStyle,

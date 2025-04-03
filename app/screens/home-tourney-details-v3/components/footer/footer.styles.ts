@@ -19,9 +19,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     alignContent: 'center',
     flexDirection: 'row',
-    paddingHorizontal: 32,
+    paddingHorizontal: 16,
     borderTopWidth: 0.5,
-    borderColor: isDark ? colors.cardViewBackgroundColor : colors.palette.greyDB,
+    borderColor: isDark ? colors.cardViewBackgroundColor : colors.palette.greyDB
   } as ViewStyle,
 
   ButtonTriggerTableContainer: {
@@ -31,7 +31,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   ButtonTriggerTableText: {
@@ -39,12 +39,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.white,
     paddingHorizontal: 0,
-    paddingVertical: 0,
+    paddingVertical: 0
   } as TextStyle,
 
   ButtonTriggerBuyin: {
     fontSize: 16,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   ButtonTriggerBuyinFreeTicket: {
@@ -69,16 +69,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 16,
     alignItems: 'center',
     justifyContent: 'flex-start',
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   ArrowIcon: {
-    marginLeft: 3,
+    marginLeft: 3
   },
 
   BreakIcon: {
     width: 20,
-    height: 20,
+    height: 20
   } as ImageStyle,
 
   BreakText: {
@@ -88,5 +88,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'left',
     color: colors.palette.white,
     fontFamily: fonts.medium
-  } as TextStyle,
+  } as TextStyle
 })

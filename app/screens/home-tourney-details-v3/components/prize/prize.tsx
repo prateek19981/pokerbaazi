@@ -48,30 +48,26 @@ export const Prize: FC<TabScreenProps> = (props) => {
     totalPrizePool = 0
   } = dynamicLobbyData
 
-  const totalPrizeAmount = convertNumberToCommasKLC(totalPrizePool, true, false, true, false)
   const contents: ContentObject[] = []
-
   const totalEntries = uniquePlayerCount + reentryRebuyCount
-  if (totalEntries > 0) {
-    const totalEntriesFormatted = convertNumberToCommasKLC(totalEntries, false, true, true, false)
-    if ([TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.LATE_REG].includes(tournamentStatus)) {
-      const remainingPlayersCount = convertNumberToCommasKLC(remainingPlayerCount, false, true, true, false)
-      contents.push({
-        value: `${remainingPlayersCount}/${totalEntriesFormatted}`,
-        label: 'Remaining Players',
-        image: images.image_games_tournament_players
-      })
-    } else {
-      contents.push({ value: String(totalEntriesFormatted), label: 'Total Entries', image: images.image_games_tournament_players })
-    }
+  const totalEntriesFormatted = convertNumberToCommasKLC(totalEntries ||  0, false, true, true, false)
+
+  if ([TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.LATE_REG].includes(tournamentStatus)) {
+    const remainingPlayersCount = convertNumberToCommasKLC(remainingPlayerCount, false, true, true, false)
+    contents.push({
+      value: `${remainingPlayersCount}/${totalEntriesFormatted}`,
+      label: 'Remaining',
+      image: images.image_games_tournament_players
+    })
+  } else {
+    contents.push({ value: String(totalEntriesFormatted), label: 'Total Entries', image: images.image_games_tournament_players })
   }
 
+  const totalPrizeAmount = convertNumberToCommasKLC(totalPrizePool || '-', true, false, true, false)
   contents.push({ value: String(totalPrizeAmount), label: 'Prize Pool', image: images.image_games_tournament_prize })
 
-  if (paidPlaces) {
-    const paidPlacesCount = convertNumberToCommasKLC(paidPlaces, false, true, true, false)
-    contents.push({ value: String(paidPlacesCount), label: 'Places Paid', image: getImage('coins_two_without_background') })
-  }
+  const paidPlacesCount = convertNumberToCommasKLC(paidPlaces || '-', false, true, true, false)
+  contents.push({ value: String(paidPlacesCount), label: 'Places Paid', image: getImage('coins_two_without_background') })
 
   const renderItem = useCallback(({ item }: { item: IClubbedPrizeListData }) => {
     const isPodium = [1, 2, 3].includes(Number(item.rank))

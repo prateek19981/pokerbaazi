@@ -7,7 +7,7 @@ import {
   ITourneyDetails
 } from '@baazi-games/connector-services'
 import { EBuyinBreakupTypes, IBuyinBreakupData } from '@baazi-games/connector-services/connector-sfs/constants.ts'
-import { CustomFastText, CustomImageBackground, CustomShadowedView, onPressInfo } from '@components'
+import { CustomFastText, CustomImage, CustomImageBackground, CustomShadowedView, CustomTouchableOpacity, onPressInfo } from '@components'
 import { TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -155,7 +155,9 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     {
       label: translate('tourney.prize'),
       image: getImage('tournament_icon_default'),
-      value: `${convertNumberToCommasKLC(totalPrizePool || '-', true, true, true)}`
+      value: `₹${convertNumberToCommasKLC(totalPrizePool || 0, true, true, true)}`,
+      imageStyle: styles.PrizeImage,
+      valueStyle: styles.PrizeValue
     },
     {
       label: entrantsText,
@@ -209,35 +211,70 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
         ? (
           <View style={styles.LevelContainer}>
             <View style={styles.TimeSecondItem}>
-              <CustomFastText style={styles.TextParagraph}>{`${currentLevelSmallBlind}/${currentLevelBigBlind}`}</CustomFastText>
-              <CustomFastText style={styles.TextMinion}>
-                {`${currentLevelLabel}`}
-                {currentLevelNumber > 0 ? <CustomFastText style={styles.ActiveLevel}>{` ${currentLevelNumber}`}</CustomFastText> : null}
-              </CustomFastText>
+              <View style={styles.TimeSecondItemLeft}>
+                <CustomFastText style={styles.TextParagraph}>{`${currentLevelSmallBlind}/${currentLevelBigBlind}`}</CustomFastText>
+                <CustomFastText style={styles.TextMinion}>
+                  {`${currentLevelLabel}`}
+                  {currentLevelNumber > 0 ? <CustomFastText style={styles.ActiveLevel}>{` ${currentLevelNumber}`}</CustomFastText> : null}
+                </CustomFastText>
+              </View>
             </View>
             <View style={styles.TimeSecondItem}>
               <BlindsUpComponentNGE
                 nextLevelIn={nextLevelInSec}
                 levelPeriod={blindLevelIncrementTime || 1}
-                status={tournamentStatus}
+                tournamentStatus={tournamentStatus}
                 isTourneyOnBreak={isTourneyOnBreak}
               />
               <CustomFastText style={styles.TextMinion}>Blinds Up</CustomFastText>
             </View>
             <View style={styles.TimeSecondItem}>
-              <LateRegComponentNGE
-                lateRegAvailable={isLateRegistrationActive}
-                lateRegEndTime={lateRegistrationEndingTimeStamp}
-                status={tournamentStatus}
-                isTourneyOnBreak={isTourneyOnBreak}
-                tourneyStartTime={tourneyStartTime || 0}
-              />
-              <CustomFastText style={styles.TextMinion}>Late Reg</CustomFastText>
+              <View style={styles.TimeSecondItemRight}>
+                <LateRegComponentNGE
+                  lateRegAvailable={isLateRegistrationActive}
+                  lateRegEndTime={lateRegistrationEndingTimeStamp}
+                  status={tournamentStatus}
+                  isTourneyOnBreak={isTourneyOnBreak}
+                  tourneyStartTime={tourneyStartTime || 0}
+                />
+                <CustomFastText style={styles.TextMinion}>Late Reg</CustomFastText>
+              </View>
             </View>
           </View>
         )
         : null}
-      <ListHeader contents={buyInContent} isCardView={false} containerStyle={styles.BuyinContainerStyle} />
+      <View style={styles.BuyinPrizeInfoContainer}>
+        <CustomTouchableOpacity onPress={onBuyinInfoPress} disabled={isEntryTicket} style={styles.TimeSecondItem}>
+          <View style={styles.TimeSecondItemLeft}>
+            <View style={styles.BuyinPrizeInfoInnerContainer}>
+              <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[0].imageStyle]} source={buyInContent[0].image} />
+              <CustomFastText style={[styles.TextParagraph, buyInContent[0].valueStyle]}>{`${buyInContent[0].value}`}</CustomFastText>
+            </View>
+            <View style={styles.BuyinLabelContainer}>
+              <CustomFastText style={styles.TextMinion}>{`${buyInContent[0].label}`}</CustomFastText>
+              <CustomImage style={styles.InfoIcon} source={getImage('image_info')} />
+            </View>
+          </View>
+        </CustomTouchableOpacity>
+        <View style={styles.TimeSecondItem}>
+          <View style={styles.BuyinPrizeInfoInnerContainer}>
+            <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[1].imageStyle]} source={buyInContent[1].image} />
+            <CustomFastText style={[styles.TextParagraph, buyInContent[1].valueStyle]}>{`${buyInContent[1].value}`}</CustomFastText>
+          </View>
+          <CustomFastText style={styles.TextMinion}>{`${buyInContent[1].label}`}</CustomFastText>
+        </View>
+        <View style={styles.TimeSecondItem}>
+          <View style={styles.TimeSecondItemRight}>
+            <View style={styles.BuyinPrizeInfoInnerContainer}>
+              <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[2].imageStyle]} source={buyInContent[2].image} />
+              <CustomFastText style={[styles.TextParagraph, buyInContent[2].valueStyle]}>{`${buyInContent[2].value}`}</CustomFastText>
+            </View>
+            <View>
+              <CustomFastText style={styles.TextMinion}>{`${buyInContent[2].label}`}</CustomFastText>
+            </View>
+          </View>
+        </View>
+      </View>
     </CustomShadowedView>
   )
 })

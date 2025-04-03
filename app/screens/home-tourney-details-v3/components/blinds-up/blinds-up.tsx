@@ -9,7 +9,7 @@ import { ImageStyle, StyleSheet, TextStyle, View, ViewStyle } from 'react-native
 interface IBlindsUpComponentProps {
   nextLevelIn: number
   levelPeriod: number
-  status: TOURNEY_LIST_STATUS
+  tournamentStatus: TOURNEY_LIST_STATUS
   isTourneyOnBreak: boolean
 }
 
@@ -42,7 +42,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 })
 
 export const BlindsUpComponentNGE = memo((props: IBlindsUpComponentProps) => {
-  const { nextLevelIn, levelPeriod, status, isTourneyOnBreak } = props
+  const { nextLevelIn, levelPeriod, tournamentStatus, isTourneyOnBreak } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -67,7 +67,7 @@ export const BlindsUpComponentNGE = memo((props: IBlindsUpComponentProps) => {
   }).current
 
   useEffect(() => {
-    if (![TOURNEY_LIST_STATUS.ANNOUNCED, TOURNEY_LIST_STATUS.REGISTERING].includes(status)) {
+    if (![TOURNEY_LIST_STATUS.ANNOUNCED, TOURNEY_LIST_STATUS.REGISTERING].includes(tournamentStatus)) {
       resetCountdownInterval()
       if ( nextLevelIn != null && nextLevelIn >= 0) {
         setNextLevelInValue(nextLevelIn)
@@ -76,13 +76,13 @@ export const BlindsUpComponentNGE = memo((props: IBlindsUpComponentProps) => {
         }
       }
     }
-  }, [nextLevelIn, isTourneyOnBreak, status])
+  }, [nextLevelIn, isTourneyOnBreak, tournamentStatus])
 
   useEffect(() => (): void => {
     resetCountdownInterval()
   }, [])
 
-  if ([TOURNEY_LIST_STATUS.ANNOUNCED, TOURNEY_LIST_STATUS.REGISTERING].includes(status)) {
+  if ([TOURNEY_LIST_STATUS.ANNOUNCED, TOURNEY_LIST_STATUS.REGISTERING].includes(tournamentStatus)) {
     return (
       <View style={styles.BlindsUpIconContainer}>
         <CustomImage source={getImage('blinds_up_icon')} style={styles.BlindsUpIcon} />
@@ -92,6 +92,6 @@ export const BlindsUpComponentNGE = memo((props: IBlindsUpComponentProps) => {
   }
 
   return (
-    <CustomFastText style={[styles.TextParagraph, ![TOURNEY_LIST_STATUS.ANNOUNCED, TOURNEY_LIST_STATUS.REGISTERING].includes(status) ? styles.TextParagraphBlindsUp : {}]}>{blindsUpValue}</CustomFastText>
+    <CustomFastText style={[styles.TextParagraph, ![TOURNEY_LIST_STATUS.ANNOUNCED, TOURNEY_LIST_STATUS.REGISTERING].includes(tournamentStatus) ? styles.TextParagraphBlindsUp : {}]}>{blindsUpValue}</CustomFastText>
   )
 })

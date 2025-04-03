@@ -88,7 +88,8 @@ export const Tables: FC<TabScreenProps> = observer((props) => {
     currentBlindLevel = DEFAULT_BLIND_LEVEL,
     uniquePlayerCount = 0,
     reentryRebuyCount = 0,
-    remainingPlayerCount = 0
+    remainingPlayerCount = 0,
+    averageStack = 0
   } = dynamicLobbyData
 
   const currentBigBlind: number = useMemo((): number => currentBlindLevel?.bigBlind || 0, [currentBlindLevel?.bigBlind])
@@ -104,7 +105,7 @@ export const Tables: FC<TabScreenProps> = observer((props) => {
       const remainingPlayersCount = convertNumberToCommasKLC(remainingPlayerCount, false, true, true, false)
       contents.push({
         value: `${remainingPlayersCount}/${totalEntriesFormatted}`,
-        label: 'Remaining Players',
+        label: 'Remaining',
         image: images.image_games_tournament_players
       })
     } else {
@@ -112,7 +113,8 @@ export const Tables: FC<TabScreenProps> = observer((props) => {
     }
   }
 
-  contents.push({ value: String(tableListCount), label: 'Total Tables', image: images.image_table_link, imageStyle: styles.TableImageIconStyle })
+  contents.push({ value: String(tableListCount), label: 'Tables', image: images.image_table_link, imageStyle: styles.TableImageIconStyle })
+  contents.push({ value: `${averageStack ? convertNumberToCommasKLC(averageStack, true, false, true) || '-' : '-'}`, label: 'Avg Stack', image: images.image_games_chip })
 
   const renderItem = useCallback(({ item }: { item: ITableListData }) => {
     const openTablesRoomIds = store.PokerTables.openTablesRoomIds

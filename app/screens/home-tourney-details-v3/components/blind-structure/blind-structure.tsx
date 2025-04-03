@@ -3,8 +3,7 @@ import {
   DEFAULT_BLIND_LEVEL,
   DEFAULT_DYNAMIC_DATA,
   IBlindStructureData,
-  IDynamicLobbyData,
-  ITourneyDetails
+  IDynamicLobbyData
 } from '@baazi-games/connector-services'
 import { CustomFastText, CustomImage, CustomLinearGradient, GenericErrorLottie } from '@components'
 import { IBlindStructure } from '@constants'
@@ -53,13 +52,7 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
     ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
     : DEFAULT_DYNAMIC_DATA
 
-  const { currentBlindLevel = DEFAULT_BLIND_LEVEL, tournamentStatus = 0, lateRegisterFinishLevel = 0, rebuyFinishLevel = 0 } = dynamicLobbyData
-
-  const tournamentDetails: ITourneyDetails = tourneyDetails?.tournamentDetails
-    ? (tourneyDetails.tournamentDetails as ITourneyDetails)
-    : ({} as unknown as ITourneyDetails)
-
-  const { startingStack = 0 } = tournamentDetails
+  const { currentBlindLevel = DEFAULT_BLIND_LEVEL, tournamentStatus = 0, lateRegisterFinishLevel = 0, rebuyFinishLevel = 0, startingStack = 0 } = dynamicLobbyData
 
   const stakeDetails: ICustomBlindStructureData[] = useMemo(() => {
     if (tourneyDetails?.stakeDetails?.length) {
@@ -80,6 +73,11 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
       return []
     }
   }, [tourneyDetails?.stakeDetails, lateRegisterFinishLevel, rebuyFinishLevel, currentBlindLevel?.tournamentLevel])
+
+  const startingStackFormatted = useMemo(
+    () => (startingStack ? convertNumberToCommasKLC(startingStack, true, false, true) : '-'),
+    [startingStack]
+  )
 
   const { currentLevelLabel, currentLevelSmallBlind, currentLevelBigBlind, currentLevelNumber } = getCurrentLevel(
     tournamentStatus,
@@ -188,6 +186,11 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
       value: `${currentLevelSmallBlind}/${currentLevelBigBlind}`,
       label: `${currentLevelLabel}${currentLevelNumber > 0 ? ` ${currentLevelNumber}` : ''}`,
       image: getImage('blind_level_icon')
+    },
+    {
+      value: `${startingStackFormatted}`,
+      label: 'Starting Stack',
+      image: images.image_games_chip
     },
     {
       value: `${stakeDetails?.[0]?.levelPeriod || 0} Mins`,

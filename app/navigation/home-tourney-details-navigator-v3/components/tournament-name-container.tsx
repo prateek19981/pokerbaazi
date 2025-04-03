@@ -144,7 +144,10 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
   const isTrophyCabinetEnabled = store.AppStaticConfigStore?.trophyCabinetConfig?.enabled
 
   const opacityStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(scrollY.value, [0, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT], [1, 0], Extrapolation.CLAMP)
+    opacity: interpolate(scrollY.value, [0, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT * 0.8, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT], [1, 0, 0], Extrapolation.CLAMP),
+    transform: [{
+      translateY: -scrollY.value
+    }]
   }))
 
   const dynamicLobbyData: IDynamicLobbyData = tourneyDetails?.dynamicLobbyData

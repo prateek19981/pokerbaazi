@@ -1,16 +1,17 @@
 import { ITourneyDetails } from '@baazi-games/connector-services'
 import {
   CustomFastText,
-  CustomTouchableOpacity, HEADER_HEIGHT,
+  CustomTouchableOpacity,
   IconHeader,
   onPressInfo,
   ScreenHeaderScrollable
 } from '@components'
+import { TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT } from '@constants'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import React, { FC, JSX, memo } from 'react'
 import { StyleSheet, TextStyle, View, ViewStyle } from 'react-native'
-import Reanimated, { SharedValue, useAnimatedStyle } from 'react-native-reanimated'
+import Reanimated, { Extrapolation, interpolate, SharedValue, useAnimatedStyle } from 'react-native-reanimated'
 import { TTourneyDetailsV2Type } from '../../../models/home-tourney-v2'
 
 const styles = StyleSheet.create({
@@ -74,19 +75,15 @@ const styles = StyleSheet.create({
 interface HeaderCenterComponentProps {
   tourneyName?: string
   tourneyShortName?: string
-  dividerOffset: number
   scrollY: SharedValue<number>
 }
 
 const HeaderCenterComponent: FC<HeaderCenterComponentProps> = memo((props) => {
-  const { tourneyName = '', tourneyShortName = '', dividerOffset = 0, scrollY } = props
+  const { tourneyName = '', tourneyShortName = '', scrollY } = props
 
-  const titleContainerStyle = useAnimatedStyle(() => {
-    const divider = dividerOffset + HEADER_HEIGHT
-    return {
-      opacity: scrollY.value >= 0 ? scrollY.value / divider : 0
-    }
-  }, [])
+  const titleContainerStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(scrollY.value, [0, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT * 0.75, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT], [0, 0, 1], Extrapolation.CLAMP)
+  }), [])
 
   if (!tourneyName && !tourneyShortName) {
     return null
@@ -154,7 +151,7 @@ export const TabBarScreenHeader: FC<ITabBarScreenHeader> = (props) => {
       scrollY={scrollY}
       fadeTitleOnScroll={true}
       scrollableHeaderBackgroundStyle={styles.ScrollableHeaderBackground}
-      centerComponent={<HeaderCenterComponent scrollY={scrollY} dividerOffset={0} tourneyName={tourney?.tourneyName} tourneyShortName={tourney?.tourneyShortName} />}
+      centerComponent={<HeaderCenterComponent scrollY={scrollY} tourneyName={tourney?.tourneyName} tourneyShortName={tourney?.tourneyShortName} />}
       leftComponent={headerLeftComponent}
       rightComponent={
         <HeaderRightComponent

@@ -1,7 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
-const BORDER_RADIUS = 12
+const BORDER_RADIUS = 16
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
@@ -12,7 +12,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingVertical: 10
+    paddingVertical: 6
   } as ViewStyle,
 
   ContentContainer: {
@@ -20,7 +20,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    height: 40
+    height: 44
   } as ViewStyle,
 
   ItemSeparator: {
@@ -28,12 +28,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignSelf: 'center',
     position: 'absolute',
     bottom: 0,
-    backgroundColor: isDark ? colors.palette.grey36 : colors.palette.greyEDF,
+    backgroundColor: isDark ? colors.palette.grey36 : colors.palette.greyF5,
     height: 1
   } as ViewStyle,
 
   LabelContainer: {
-    // backgroundColor: 'red',
     justifyContent: 'center',
     height: '100%'
   } as ViewStyle,

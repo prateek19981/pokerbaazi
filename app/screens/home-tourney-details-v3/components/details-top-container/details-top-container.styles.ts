@@ -1,7 +1,7 @@
 import { fonts } from '@theme'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-const BORDER_RADIUS = 12
+const BORDER_RADIUS = 16
 const IMAGE_ASPECT_RATIO = 238 / 52
 const IMAGE_HEIGHT = 52
 const IMAGE_WIDTH = IMAGE_HEIGHT * IMAGE_ASPECT_RATIO
@@ -81,16 +81,28 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   LevelContainer: {
-    height: 70,
+    paddingHorizontal: 16,
+    paddingBottom: 16,
+    paddingTop: 8,
     width: '100%',
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-end',
     justifyContent: 'center'
   } as ViewStyle,
 
   TimeSecondItem: {
-    flex: 1,
+    flex: 0.333,
     alignItems: 'center'
+  } as ViewStyle,
+
+  TimeSecondItemLeft: {
+    alignItems: 'flex-start',
+    alignSelf: 'flex-start'
+  } as ViewStyle,
+
+  TimeSecondItemRight: {
+    alignItems: 'flex-end',
+    alignSelf: 'flex-end'
   } as ViewStyle,
 
   TextMinion: {
@@ -107,16 +119,56 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ActiveLevel: {
+    fontFamily: fonts.semibold,
     color: colors.palette.green4E
   } as TextStyle,
 
-  BuyinContainerStyle: {
+  BuyinPrizeInfoContainer: {
+    paddingHorizontal: 16,
+    paddingVertical: 16,
     width: '100%',
-    height: 70,
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'center',
     borderBottomLeftRadius: BORDER_RADIUS,
     borderBottomRightRadius: BORDER_RADIUS,
     backgroundColor: colors.palette.blueEDF
   } as ViewStyle,
+
+  BuyinPrizeInfoInnerContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  BuyinPrizeInfoImage: {
+    height: 18,
+    width: 18,
+    marginRight: 4
+  } as ImageStyle,
+
+  PrizeImage: {
+    width: 24,
+    height: 24
+  } as ImageStyle,
+
+  PrizeValue: {
+    color: colors.palette.orange805,
+    fontSize: 22,
+    textAlign: 'center',
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  BuyinLabelContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  InfoIcon: {
+    width: 10,
+    height: 10,
+    marginTop: 4,
+    marginLeft: 4
+  } as ImageStyle,
 
   BuyinBreakupContainer: {
     width: '100%',
