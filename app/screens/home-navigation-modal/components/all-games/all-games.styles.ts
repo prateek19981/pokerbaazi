@@ -94,8 +94,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   NewTagContainer: {
-    left: -22,
-    height: 0,
+    left: -22
   } as ViewStyle,
 
   NewTagLottie: {
