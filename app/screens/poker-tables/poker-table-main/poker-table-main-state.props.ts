@@ -20,10 +20,12 @@ export interface EvChopDetailsData {
 }
 
 export interface PlayerSplashDetails {
+  splashSharedBonusAmount: number
   splashDropAmount: number
   splashCollectionAmount: number
   nonSplashAmount: number
   isEvChopSplash: boolean
+  splashContestedAmount: number
 }
 
 export interface HandSplashDetails {
@@ -33,6 +35,7 @@ export interface HandSplashDetails {
   isSplashIllusion: boolean
   isMegaSplash: boolean
   isSuperMegaSplash: boolean
+  splashSharedAmount: number
 }
 
 export interface ThemeColor {

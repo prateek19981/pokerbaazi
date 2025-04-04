@@ -1,5 +1,6 @@
 import { Lotties } from '@assets'
 import { CustomLottieView } from '@components'
+import { useStores } from '@models'
 import React, { memo, useEffect, useRef } from 'react'
 import { TimelineConstants } from '../../block-splash-the-pot'
 
@@ -12,6 +13,8 @@ interface SplashThePotAnimationTeaseProps {
 
 const SplashThePotAnimationTeaseComponent = (props: SplashThePotAnimationTeaseProps) => {
   const { onTeaseAnimationStarted, onTeaseAnimationFinished } = props
+  const store = useStores()
+  const { isSplashV2Enabled } = store.AppStaticConfigStore?.splashThePotV2Config || {}
 
   const timeoutRef = useRef<any>(undefined)
 
@@ -27,10 +30,11 @@ const SplashThePotAnimationTeaseComponent = (props: SplashThePotAnimationTeasePr
     clearTimeout(timeoutRef.current)
   }, [])
 
+  const SplashTease = isSplashV2Enabled ? Lotties.SplashPotTeaseV2 : Lotties.SplashPotTease
   return (
     <CustomLottieView
       style={styles.TeaseLottie}
-      source={Lotties.SplashPotTease}
+      source={SplashTease}
       onAnimationLoaded={onAnimationLoaded}
       autoPlay={true}
       loop={true}

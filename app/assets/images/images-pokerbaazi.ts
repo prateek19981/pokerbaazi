@@ -110,6 +110,13 @@ export const AllImages = [
   'mega_splash_pot',
   'splash_winner_popup',
 
+  // Splash the pot v2
+
+  'splash_v2_icon',
+  'splashed_v2_icon',
+  'splash_v2_stats_icon',
+  'mega_splash_background',
+
   'winner_info_win_type_bg',
 
   'personalized_targets',
@@ -1185,6 +1192,12 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'splash_pot': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/splash-pot.webp`)
     case 'mega_splash_pot': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/mega-splash-pot.webp`)
     case 'splash_winner_popup': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/splash-winner-popup.webp`)
+
+    // Splash the Pot v2
+    case 'splash_v2_icon': return getSource(require('./splash-the-pot-v2/splash-v2-icon.webp'))
+    case 'splashed_v2_icon' : return getSource(require('./splash-the-pot-v2/splashed-v2-icon.webp'))
+    case 'splash_v2_stats_icon': return getSource(require('./splash-the-pot-v2/splash-v2-stats-icon.webp'))
+    case 'mega_splash_background': return getSource(require('./splash-the-pot-v2/mega-splash-background.webp'))
 
     case 'background_ofc_1': return getSource(require('./ofc/background-ofc-1.webp'))
     case 'ofc_cell_badge_foul': return getSource(require('./ofc/ofc-cell-badge-foul.webp'))
@@ -2510,7 +2523,7 @@ export const remoteImageMap: Record<string, { uri: string } | null> = {
   'private_searchbar': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-private-games-v2/search-bar.webp`),
   'private_delete_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-private-games-v2/delete-icon.webp`),
 
-  // Money Maker Images
+  // MoneyMaker Images
   'medal_rank_1': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/money-maker/medal-rank-1.webp`),
   'medal_rank_2': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/money-maker/medal-rank-2.webp`),
   'medal_rank_3': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/money-maker/medal-rank-3.webp`),

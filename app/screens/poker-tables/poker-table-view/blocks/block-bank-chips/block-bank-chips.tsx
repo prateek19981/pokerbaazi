@@ -10,21 +10,21 @@ const BlockBankChipsComponent = forwardRef((props: BlockBankChipsProps, ref: Ref
   const winChipsRef = useRef<WinChipsRef>(null)
   const potChipsRef = useRef<PotChipsRef>(null)
 
-  const winChips = useRef((animate: boolean, winnerSeatIds: number[], play: (soundName: string) => Promise<void>, soundName: string) => {
+  const winChips = useRef((animate: boolean, winnerSeatIds: number[], play: (soundName: string) => Promise<void>, soundName: string, splashWinnerSeatIds: number[]) => {
     potChipsRef.current?.collectChips()
     if (animate && winnerSeatIds?.length) {
       if (play) {
         setTimeout(() => { play(soundName) }, DURATION_BLOCKS.BANK_CHIPS_WIN_DISTRIBUTE)
       }
-      winChipsRef.current?.winChips(winnerSeatIds, WIN_CHIPS_ANIMATION_TYPE.WIN)
+      winChipsRef.current?.winChips(winnerSeatIds, WIN_CHIPS_ANIMATION_TYPE.WIN, splashWinnerSeatIds)
     }
   }).current
 
-  const collectAnteChips = async (seatIds: number[], animate: boolean = true): Promise<void> => {
+  const collectAnteChips = useRef(async (seatIds: number[], animate: boolean = true): Promise<void> => {
     if (animate) {
-      await winChipsRef.current?.winChips(seatIds, WIN_CHIPS_ANIMATION_TYPE.CHIP_COLLECT)
+      await winChipsRef.current?.winChips(seatIds, WIN_CHIPS_ANIMATION_TYPE.CHIP_COLLECT, [])
     }
-  }
+  }).current
 
   const updatePotsAmounts = useRef((pots: string[]) => {
     potChipsRef.current?.updatePotChips(pots)

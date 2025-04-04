@@ -15,10 +15,12 @@ import Animated, {
   runOnUI,
   measure
 } from 'react-native-reanimated'
-import { playerActionText } from '../hand-detail/hand-detail.tsx'
-import { EVCashoutTag } from '../hand-summary/hand-summary'
+import { playerActionText } from '@utils'
+import { EVCashoutTag, SplashTag } from '../hand-summary/hand-summary'
 import { HandText } from '../hand-text/hand-text'
 import { ViewStyle } from 'react-native'
+import { getStyles } from '../hand-summary/hand-summary'
+import { StyleType } from '../../poker-modal-hand-history.props'
 
 interface PlayerSplashDetailsInterface {
   splashDropAmount: number
@@ -41,6 +43,7 @@ interface PotDetailsComponentInterface {
   evBigBlind: number
   isEvChopSplash: boolean
   playerSplashDetails: PlayerSplashDetailsInterface
+  splashContestedAmount: number
 }
 
 interface PlayerDetailsInterface {
@@ -63,7 +66,7 @@ interface HoleCardsProp {
 const HoleCards = ({ holeCards, style, frontCardType, backCardType }: HoleCardsProp): JSX.Element => {
   const cards: ReactElement[] = []
   for (let i = 0; i < holeCards.length; i++) {
-    cards.push(<IconCard key={`key${i}`} deckType={holeCards[i] !== 'CB' ? frontCardType : backCardType} cardType={holeCards[i]} style={[styles.CardIcon, styles.AbsolutePosition, { left: i * 17 }]} />)
+    cards.push(<IconCard key={`key${i}`} deckType={holeCards[i] !== 'CB' ? frontCardType : backCardType} cardType={holeCards[i]} style={getStyles(i, StyleType.IMAGE)} />)
   }
   return <CustomView style={[styles.HoleCardsContainer, style]}>{cards}</CustomView>
 }
@@ -103,7 +106,8 @@ const OverViewCard: React.FC<{
     potDetailsListRef,
     evBigBlind,
     isEvChopSplash,
-    playerSplashDetails
+    playerSplashDetails,
+    splashContestedAmount
   }: PotDetailsComponentInterface): JSX.Element => (
     <Animated.View style={styles.EVExpandedContainer} ref={potDetailsListRef} key={Math.random()}>
       {equity.map((potItem, potIndex) => {
@@ -128,11 +132,11 @@ const OverViewCard: React.FC<{
                 style={styles.EVPotAmountText}
               >{`${convertNumberToCommasKLC(winningAmount, true, false, false)}(${PokerGameUtils.getFormattedGameBalance(winningAmount, evBigBlind, true)})`}</CustomFastText>
             </CustomView>
-            {playerSplashDetails?.splashDropAmount && potIndex === 0
+            {splashContestedAmount && potIndex === 0
               ? (
                 <CustomFastText
                   style={styles.SplashEvInfoText}
-                >{`(Includes a splash of ${convertNumberToCommasKLC(splashDropAmount, true, false, false)})`}</CustomFastText>
+                >{`(Includes a splash of ${convertNumberToCommasKLC(splashContestedAmount ?? 0, true, false, false)})`}</CustomFastText>
               )
               : null}
           </CustomView>
@@ -167,6 +171,8 @@ const OverViewCard: React.FC<{
       potDetailsOpen.value = !potDetailsOpen.value
     }
 
+    const contestedAmount = (splashInfo?.splashDropAmount ?? 0) - (splashInfo?.splashSharedAmount ?? 0)
+
     return (
       <CustomView key={item.username} style={styles.ItemContainer}>
         <CustomView style={styles.Item}>
@@ -190,9 +196,9 @@ const OverViewCard: React.FC<{
             <CustomView style={styles.PlayerItemWinningAmountContainer}>
               <CustomView style={styles.PlayerDetailsTagsContainer}>
                 {item?.evChopDetails?.isAvailed ? <EVCashoutTag /> : null}
-                {item?.splashDetails?.splashDropAmount
+                {item?.splashDetails?.splashContestedAmount
                   ? (
-                    <CustomFastText style={styles.SplashTypeText}>{`${splashInfo?.isMegaSplash ? 'Mega ' : ''}Splash`}</CustomFastText>
+                    <SplashTag isMegaSplash={splashInfo?.isMegaSplash} />
                   )
                   : null}
               </CustomView>
@@ -212,11 +218,11 @@ const OverViewCard: React.FC<{
                   )
                   : null}
               </CustomView>
-              {!item?.evChopDetails?.isAvailed && item?.splashDetails?.splashDropAmount
+              {!item?.evChopDetails?.isAvailed && item?.splashDetails?.splashContestedAmount
                 ? (
                   <CustomFastText
                     style={styles.SplashInfoText}
-                  >{`(Includes a splash of ${convertNumberToCommasKLC(splashInfo?.splashDropAmount, true, false, false)})`}</CustomFastText>
+                  >{`(Includes a splash of ${convertNumberToCommasKLC(item.splashDetails.splashContestedAmount, true, false, false)})`}</CustomFastText>
                 )
                 : null}
               <HandText item={item} />
@@ -229,6 +235,7 @@ const OverViewCard: React.FC<{
               <Animated.View style={potDetailsHeightAnimatedStyles}>
                 <PotDetailsComponent
                   splashDropAmount={splashInfo?.splashDropAmount ?? 0}
+                  splashContestedAmount={contestedAmount}
                   playerSplashDetails={
                     item?.splashDetails ?? { splashDropAmount: 0, splashCollectionAmount: 0, nonSplashAmount: 0, isEvChopSplash: false }
                   }
@@ -254,7 +261,7 @@ const OverViewCard: React.FC<{
           <CustomView>
             <CustomView style={styles.CommunityCardContainer}>
               {communityCards.map((card, index) => (
-                <IconCard key={`${card}-${index}`} deckType={card !== 'CB' ? frontCardType : backCardType} cardType={card as CardType} style={styles.CardIcon} />
+                <IconCard key={`${card}-${index}`} deckType={card !== 'CB' ? frontCardType : backCardType} cardType={card as CardType} style={getStyles(index, StyleType.IMAGE)} />
               ))}
             </CustomView>
             {communityCardsSecondBoard.length
@@ -263,10 +270,10 @@ const OverViewCard: React.FC<{
                   {communityCardsSecondBoard.map((card, index) =>
                     communityCards.find((item) => item === card && card !== 'CB')
                       ? (
-                        <CustomView key={index} style={styles.CardIcon} />
+                        <CustomView key={index} style={getStyles(index, StyleType.VIEW)} />
                       )
                       : (
-                        <IconCard key={`${card}-${index}`} deckType={card !== 'CB' ? frontCardType : backCardType} cardType={card as CardType} style={styles.CardIcon} />
+                        <IconCard key={`${card}-${index}`} deckType={card !== 'CB' ? frontCardType : backCardType} cardType={card as CardType} style={getStyles(index, StyleType.IMAGE)} />
                       )
                   )}
                 </CustomView>
@@ -278,10 +285,10 @@ const OverViewCard: React.FC<{
                   {communityCardsThirdBoard.map((card, index) =>
                     communityCards.find((item) => item === card && card !== 'CB')
                       ? (
-                        <CustomView key={index} style={styles.CardIcon} />
+                        <CustomView key={index} style={getStyles(index, StyleType.VIEW)} />
                       )
                       : (
-                        <IconCard key={`${card}-${index}`} deckType={card !== 'CB' ? frontCardType : backCardType} cardType={card as CardType} style={styles.CardIcon} />
+                        <IconCard key={`${card}-${index}`} deckType={card !== 'CB' ? frontCardType : backCardType} cardType={card as CardType} style={getStyles(index, StyleType.IMAGE)} />
                       )
                   )}
                 </CustomView>

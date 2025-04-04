@@ -1,8 +1,11 @@
+import { CARD_ASPECT_RATIO } from '@assets'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 const DEFINED_SCALE = 12
+const CARD_WIDTH = 23.5
+const CARD_HEIGHT = CARD_WIDTH / CARD_ASPECT_RATIO
 
 export const styles = StyleSheet.create({
 
@@ -36,7 +39,8 @@ export const styles = StyleSheet.create({
   ItemHeaderContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4
+    gap: 4,
+    flex: 1
   } as ViewStyle,
 
   RoundContainer: {
@@ -51,9 +55,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CardIcon: {
-    width: 23.5,
-    height: 32.5,
-    borderRadius: 3
+    width: CARD_WIDTH,
+    height: CARD_HEIGHT,
+    borderWidth: 1,
+    borderRadius: 4,
+    borderColor: colors.palette.black10
   } as ViewStyle,
 
   LastCardsMargin: {
@@ -106,7 +112,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ItemHeaderCardContainer: {
-    flexDirection: 'row'
+    flexDirection: 'row',
+    marginLeft: 5
   } as ViewStyle,
 
   SecondBoardCardContainer: {
@@ -140,8 +147,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: 12,
-    alignItems: 'flex-start',
-    height: 72
+    alignItems: 'flex-start'
   } as ViewStyle,
 
   PositionText: {
@@ -166,7 +172,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HoleCards: {
-    height: 32,
+    height: CARD_HEIGHT,
+    width: CARD_WIDTH,
     marginLeft: 4,
     marginBottom: 4
   } as ViewStyle,
@@ -208,33 +215,30 @@ export const styles = StyleSheet.create({
   SplashInfoIcon: {
     padding: 4,
     backgroundColor: colors.palette.black1C1,
-    borderRadius: 4,
+    borderRadius: 6,
     borderColor: colors.palette.orangeE9C,
-    borderWidth: 0.5,
+    borderWidth: 1,
     minWidth: 65,
     alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
 
   SplashInfoIconText: {
-    fontSize: 8,
+    fontSize: 10,
     color: colors.palette.orangeE9C,
-    fontFamily: fonts.bold
-  } as TextStyle,
-
-  SplashInfoIconTitle: {
-    fontFamily: fonts.regular
+    fontFamily: fonts.medium
   } as TextStyle,
 
   HandTypeContainer: {
     flexDirection: 'row',
-    gap: 5
+    gap: 5,
+    alignItems: 'center'
   } as ViewStyle,
 
   BombPotInfoContainer: {
     flexDirection: 'row',
     padding: 4,
-    borderRadius: 4,
+    borderRadius: 6,
     backgroundColor: colors.palette.black2A30,
     alignItems: 'center',
     gap: 5
@@ -247,14 +251,18 @@ export const styles = StyleSheet.create({
 
   BombPotText: {
     color: colors.palette.orange,
-    fontSize: 8,
-    fontFamily: fonts.semibold
+    fontSize: 10,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   BombPotAmount: {
-    fontSize: 8,
-    fontFamily: fonts.bold,
+    fontSize: 10,
+    fontFamily: fonts.medium,
     color: colors.palette.orange
+  } as TextStyle,
+
+  BombPotAmountBB: {
+    fontSize: 8
   } as TextStyle,
 
   PointText: {
@@ -678,5 +686,17 @@ export const styles = StyleSheet.create({
   EVCashoutTag: {
     alignSelf: 'center',
     marginRight: 4
+  } as ViewStyle,
+
+  SharedBonusText: {
+    marginTop: 4,
+    fontSize: 10,
+    color: colors.palette.white,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  FeatureInnerContainer: {
+    alignItems: 'flex-end',
+    gap: 4
   } as ViewStyle
 })

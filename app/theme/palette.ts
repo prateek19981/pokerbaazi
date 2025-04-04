@@ -1705,5 +1705,10 @@ export const palette = {
   brown462: 'rgba(181, 137, 46, 0.20)',
   brown1842: 'rgba(251, 236, 184, 0.20)',
   whitebrown54: 'rgba(255, 255, 255, 0.54)',
-  black2A2AD: '#2A2A2D'
+  black2A2AD: '#2A2A2D',
+  yellowF5: '#F5F2BA',
+  yellowCB: '#CBC5A3',
+  yellowCC: '#CCB483',
+  yellowB7: '#B7AD75',
+  yellowFEE: '#FEEF75'
 }

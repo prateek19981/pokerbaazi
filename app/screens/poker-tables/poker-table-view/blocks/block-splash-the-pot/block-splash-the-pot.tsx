@@ -64,14 +64,14 @@ export const BlockSplashThePotComponent = forwardRef((props: BlockSplashThePotPr
     trackEventCleverTap(TRACK_EVENTS.STP_ICON_CLICKED, store.AuthStore, {
       list_type: getGameListType(gameState),
       game_type: GameVariants[table?.gameId],
-      big_blind: gameState?.gameBigBlind,
+      big_blind: gameState?.gameBigBlind
     })
   }).current
 
   useImperativeHandle(ref, () => ({
     reset,
     showSplashAnimation,
-    showSplashWinnerAnimation,
+    showSplashWinnerAnimation
   }))
 
   useEffect(() => (() => {
@@ -111,9 +111,9 @@ export const BlockSplashThePot = forwardRef((props: BlockSplashThePotProps, ref:
   useImperativeHandle(ref, () => ({
     show,
     hide,
-    reset: () => splashThePotRef.current?.reset(),
-    showSplashAnimation: (params, animate) => splashThePotRef.current?.showSplashAnimation(params, animate),
-    showSplashWinnerAnimation: (params) => splashThePotRef.current?.showSplashWinnerAnimation(params),
+    reset: (): void => splashThePotRef.current?.reset(),
+    showSplashAnimation: (params, animate): void => splashThePotRef.current?.showSplashAnimation(params, animate),
+    showSplashWinnerAnimation: (params): void => splashThePotRef.current?.showSplashWinnerAnimation(params)
   }))
 
   if (!isSplashEnabledOnTable) {

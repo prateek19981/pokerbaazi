@@ -64,6 +64,7 @@ enum ResetCountType {
   OFP_REWARD_VIEW = 'ofp-reward-count',
   WITHDRAW_NOTE_VIEW = 'withdraw-note-view-count',
   STP_INFO_SHEET = 'splash-popup-count',
+  STP_TWO_SHEET = 'splash-two-popup-count',
   USER_INFO_TOUR_CAREER_CT = 'user-info-tour-career-count',
   SKILL_CARD_TUTORIAL = 'skill-card-tutorial',
   SKILL_CARD_TABLE_TUTORIAL = 'skill-card-table-tutorial',
@@ -241,7 +242,7 @@ export const AppDebug = observer(() => {
       navigation.navigate('TutorialStartScreen')
     } else {
       Alert.alert(translate('tutorial.alreadyJoined'), translate('tutorial.alreadyActiveTable'), [
-        { text: translate('commonMessages.continue'), onPress: (): void => { Logger.log('openTutorial')} }
+        { text: translate('commonMessages.continue'), onPress: (): void => { Logger.log('openTutorial') } }
       ])
     }
   }).current
@@ -535,6 +536,13 @@ export const AppDebug = observer(() => {
       key: ResetCountType.STP_INFO_SHEET,
       type: DebugMenuItem.TOGGLE,
       title: 'Splash The Pot Sheet',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.STP_TWO_SHEET,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Splash the Pot 2 Sheet',
       onPress: onPressMoM3,
       value: isM0M3User
     },
@@ -881,7 +889,7 @@ export const AppDebug = observer(() => {
           type: DebugMenuItem.TOGGLE,
           value: item.key === selectedNGETourneyEnvironment
         })
-        if (item.key === selectedNGETourneyEnvironment){
+        if (item.key === selectedNGETourneyEnvironment) {
           selectedServerUrls = item.serverUrls
         }
       })
@@ -943,7 +951,7 @@ export const AppDebug = observer(() => {
     return items
   }, [gameTableComponentsConfig, gameTableDebugEnabled, selectedTabsType])
 
-  const tabs: TabType[]  = [
+  const tabs: TabType[] = [
     { key: DebugTabsType.SETTINGS, title: 'Settings', selected: activeTab === DebugTabsType.SETTINGS }
   ]
   toggleMenuVisible && tabs.push({ key: DebugTabsType.TOGGLE, title: 'Toggle', selected: activeTab === DebugTabsType.TOGGLE })
@@ -1105,6 +1113,10 @@ export const AppDebug = observer(() => {
     store?.PokerTables?.resetSplashThePotInfoSheetCount()
   }
 
+  const resetsplashThePotV2InfoSheetCount = (): void => {
+    store?.PokerTables?.resetsplashThePotV2InfoSheetCount()
+  }
+
   const ResetContent: FC<IResetContentProps> = (props) => {
     let onPress: FunctionType | null = null
     switch (props.type) {
@@ -1140,6 +1152,9 @@ export const AppDebug = observer(() => {
         break
       case ResetCountType.ML_TIP_SELF_ROW:
         onPress = resetMiniLobbySelfRowTip
+        break
+      case ResetCountType.STP_TWO_SHEET:
+        onPress = resetsplashThePotV2InfoSheetCount
         break
       case ResetCountType.OFP_TIP_RF:
         onPress = resetOFCTipReFantasyCount
@@ -1285,7 +1300,7 @@ export const AppDebug = observer(() => {
           const isNavigation = menuItem.type === DebugMenuItem.NAVIGATION
           const isValue = menuItem.type === DebugMenuItem.TEXT
 
-          if (menuItem.type === DebugMenuItem.SERVER_STATUS){
+          if (menuItem.type === DebugMenuItem.SERVER_STATUS) {
             return <ServerStatus serverUrls={menuItem.serverUrls} key={menuItem.key} />
           }
 

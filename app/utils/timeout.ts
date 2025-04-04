@@ -31,3 +31,9 @@ export class Timer {
     this.remaining = 0
   }
 }
+
+export const customClearTimeout = (timeout: Timeout): void => {
+  if (timeout) {
+    clearTimeout(timeout)
+  }
+}

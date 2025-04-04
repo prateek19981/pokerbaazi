@@ -42,6 +42,7 @@ export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = 
   const isInteractiveRitEnabled = store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled ?? false
   const pokerTableSpecifications = store.AppStaticConfigStore?.pokerTableSpecifications as TableSpecificationInterface[]
   const isEvCashoutEnabled = store.AppStaticConfigStore?.evCashoutConfig?.isEvCashoutEnabled ?? false
+  const { isSplashV2Enabled } = store.AppStaticConfigStore?.splashThePotV2Config || {}
   const state = { ...gameState, chipsOffloadEnabled, isInteractiveRitEnabled, isEvCashoutEnabled } as State
 
   const data = useRef(getTableSpecifications(pokerTableSpecifications, state)).current
@@ -68,6 +69,22 @@ export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = 
         section.content = 'When two or more players involved in the hand are all-in and agree to “Run it Twice”, the remaining board will get dealt twice.'
         section.contents = []
       }
+
+      if (isSplashV2Enabled && section.key === POKER_TABLE_SPECIFICATIONS_KEY.SPLASH) {
+        section.title = 'Splash the Pot 2.0'
+        section.icon = 'splash_v2_icon'
+        section.extraInfo = {
+          SHARED_PERCENTAGE: {
+            key: 'Shared Splash',
+            value: `${gameState?.ngeGameConfig?.splashSharedPercentage || 0}%`
+          }
+        }
+        section.content = 'Splash the pot feature drops money directly onto your cash game tables randomly in real time.'
+        section.knowMore = {
+          key: InfoType.SPLASH_THE_POT_V2
+        }
+      }
+
       if (!isEvCashoutEnabled && section.key === POKER_TABLE_SPECIFICATIONS_KEY.EV_CASHOUT) return <></>
 
       return (
@@ -138,15 +155,17 @@ export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = 
               </CustomView>
             )
             : null}
-          {section?.knowMore ? (
-            <CustomTouchableOpacity
-              activeOpacity={0.8}
-              onPress={() => handlePressKnowMore(section.knowMore?.key)}
-              style={styles.SectionKnowMoreContainer}
-            >
-              <CustomFastText style={styles.KnowMoreText}>Know More</CustomFastText>
-            </CustomTouchableOpacity>
-          ) : null}
+          {section?.knowMore
+            ? (
+              <CustomTouchableOpacity
+                activeOpacity={0.8}
+                onPress={() => handlePressKnowMore(section.knowMore?.key)}
+                style={styles.SectionKnowMoreContainer}
+              >
+                <CustomFastText style={styles.KnowMoreText}>Know More</CustomFastText>
+              </CustomTouchableOpacity>
+            )
+            : null}
         </CustomView>
       </CustomView>
     ),

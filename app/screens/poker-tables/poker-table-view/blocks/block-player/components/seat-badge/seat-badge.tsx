@@ -2,11 +2,12 @@ import { parseBool } from '@baazi-games/js-common-utils'
 import { IAICMemberData } from '@models'
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 
-import { CustomFastText, CustomImage } from '@components'
-import { images } from '@utils'
 import { AIC_BG_COLOR, AIC_BORDER_COLOR, DEFAULT_BG_COLOR, DEFAULT_BORDER_COLOR, styles } from './seat-badge.styles'
 import { ColorValue, View } from 'react-native'
 import { AicPowerUpBadge, AicPowerUpBadgeRef } from '../aic-power-up-badge'
+import { CustomFastText, CustomImage } from '@components'
+import { images } from '@utils'
+import { SplashWinnerBadge, SplashWinnerBadgeRef } from '../splash-winner'
 
 const SeatDividerImage = images.image_divider
 
@@ -17,6 +18,7 @@ export interface SeatBadgeRef {
   setBalance: (value: string) => void
   updateBorder: (color?: ColorValue | null) => void
   setIsAICMember: (aicData?: IAICMemberData | undefined | null) => void
+  showSplashWinner: () => void
 }
 
 const getBorderColor = (isUserAICMember: boolean, currentBorderColor: string): string => {
@@ -31,6 +33,7 @@ const getBackgroundColor = (isUserAICMember: boolean): string => isUserAICMember
 const SeatBadgeComponent = forwardRef((_, ref: Ref<SeatBadgeRef>) => {
 
   const aicPowerUpBadgeRef = useRef<AicPowerUpBadgeRef>(null)
+  const splashWinnerBadgeRef = useRef<SplashWinnerBadgeRef>(null)
 
   const [borderColor, setBorderColor] = useState(DEFAULT_BORDER_COLOR)
   const [badgeUsername, setBadgeUsername] = useState('')
@@ -105,6 +108,10 @@ const SeatBadgeComponent = forwardRef((_, ref: Ref<SeatBadgeRef>) => {
     }
   }, [borderColor])
 
+  const showSplashWinner = useRef(() => {
+    splashWinnerBadgeRef.current?.show()
+  }).current
+
   const getUsername = useRef(() => badgeDataRef.badgeUsername).current
 
   const getBalance = useRef(() => badgeDataRef.badgeBalance.balance).current
@@ -115,16 +122,27 @@ const SeatBadgeComponent = forwardRef((_, ref: Ref<SeatBadgeRef>) => {
     setUsername,
     setBalance,
     updateBorder,
-    setIsAICMember
+    setIsAICMember,
+    showSplashWinner
   }))
 
   return (
-    <View style={[styles.Badge, { borderColor: finalBorderColor, backgroundColor: finalBackgroundColor }]} pointerEvents={'none'}>
-      <CustomFastText style={[styles.CommonBadgeText, styles.Username]} numberOfLines={1}>{badgeUsername}</CustomFastText>
+    <View style={[styles.Badge, { borderColor: finalBorderColor, backgroundColor: finalBackgroundColor }]} pointerEvents="none">
+      <CustomFastText style={[styles.CommonBadgeText, styles.Username]} numberOfLines={1}>
+        {badgeUsername}
+      </CustomFastText>
       <CustomImage source={SeatDividerImage} style={styles.Divider} />
       <CustomFastText style={[styles.CommonBadgeText, styles.Balance]} numberOfLines={1}>
-        {badgeBalance.balance}{badgeBalance.isBB ? <CustomFastText style={[styles.CommonBadgeText, styles.Balance, styles.AmountBB]}>BB</CustomFastText> : null}
+        {badgeBalance.balance}
+        {badgeBalance.isBB
+          ? (
+            <CustomFastText style={[styles.CommonBadgeText, styles.Balance, styles.AmountBB]}>
+              BB
+            </CustomFastText>
+          )
+          : null}
       </CustomFastText>
+      <SplashWinnerBadge ref = {splashWinnerBadgeRef} />
       <AicPowerUpBadge ref={aicPowerUpBadgeRef} />
     </View>
   )

@@ -68,23 +68,23 @@ export const SplashList = observer((props: SplashListComponentProps) => {
     }
   }, [tabFocused, filterDetails.numberOfFilters])
 
-  const renderItem = useRef(({ item, index }) => {
-    return (
-      <SplashListItem
-        onPressShowDistributionModal={splashModalRef.current?.show || (() => {})}
-        isGlobalList={tabKey === SPLASH_HAND_SECTION_TABS.splashWinners.tabKey}
-        isBiggestSplash={tabKey === SPLASH_HAND_SECTION_TABS.splashWinners.tabKey && index === 0}
-        handTime={item?.handTime}
-        handId={item?.handId}
-        miniGameTypeId={item?.miniGameTypeId}
-        bigBlind={item?.bigBlind}
-        smallBlind={item?.smallBlind}
-        isMegaSplash={item?.isMegaSplash}
-        totalSplashAmount={item?.totalSplashAmount}
-        winners={item?.winners}
-      />
-    )
-  }).current
+  const renderItem = useRef(({ item, index }) => (
+    <SplashListItem
+      onPressShowDistributionModal={splashModalRef.current?.show || (() => {})}
+      isGlobalList={tabKey === SPLASH_HAND_SECTION_TABS.splashWinners.tabKey}
+      isBiggestSplash={tabKey === SPLASH_HAND_SECTION_TABS.splashWinners.tabKey && index === 0}
+      handTime={item?.handTime}
+      handId={item?.handId}
+      miniGameTypeId={item?.miniGameTypeId}
+      bigBlind={item?.bigBlind}
+      smallBlind={item?.smallBlind}
+      isMegaSplash={item?.isMegaSplash}
+      totalSplashAmount={item?.totalSplashAmount}
+      splashSharedAmount={item?.splashSharedAmount}
+      splashSharedUsers={item?.splashSharedUsers}
+      winners={item?.winners}
+    />
+  )).current
 
   return (
     <>

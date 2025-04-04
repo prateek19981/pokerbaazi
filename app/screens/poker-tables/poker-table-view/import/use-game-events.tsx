@@ -41,7 +41,7 @@ import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shar
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { tableBackgrounds, tableDesks } from '../assets'
 import { EV_KEYS, RITType } from '../../poker-modals'
-import { EvCashout } from '../blocks/block-player/components'
+import { EvCashout, SharedSplashItem } from '../blocks/block-player/components'
 
 const getPots = (pots: number[] = [], potsRIT: number[] = [], potsRIT2: number[] = [], potsDoubleBoard: number[] = [], bigBlind: number = 1, isStackBB: boolean = false): (string | number)[] => {
   const finalPots: (string | number)[] = []
@@ -479,7 +479,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     onSnapshot(store.PokerTables.pokerTableSettings.currentTheme, applyTableTheme)
 
     const disposer1 = autorun(() => {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
       ((_) => {
         if (!table.isTableExiting && table.isAlive) {
           try {
@@ -533,7 +533,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     })
 
     const disposer2 = autorun(() => {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
       ((_) => {
         const gameState = table?.c?.gameState
         if (gameState) {
@@ -1081,12 +1081,18 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         blocks.userChips?.current?.betChips(userChips)
       } else if (event === 'table-move-chips-win-chips') {
         try {
+          const { isSplashV2Enabled } = store.AppStaticConfigStore?.splashThePotV2Config || {}
           const winnerSeatIds: number[] = params?.winnerInfo?.map(chip => Number(chip.seatId)) || []
+          const splashWinnerSeatIds: number[] = isSplashV2Enabled
+            ? params?.winnerInfo
+              ?.filter((winner: { isSplashPotWinner: boolean }) => winner.isSplashPotWinner)
+              ?.map((chip: { seatId: number }) => Number(chip.seatId)) || []
+            : []
           const isSelfWinner = winnerSeatIds.includes(Number(gameState?.userSeatId))
           const soundName: SoundType = isSelfWinner
             ? gameState?.isAllInFold ? 'winnerAof' : 'chipDistribution'
             : 'chipDistributionOpponent'
-          blocks.bankChips?.current?.winChips(shouldAnimate, winnerSeatIds, play, soundName)
+          blocks.bankChips?.current?.winChips(shouldAnimate, winnerSeatIds, play, soundName, splashWinnerSeatIds)
         } catch (err) {
           onCatch(err)
         }
@@ -1173,6 +1179,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-winner-popup-show') {
         const { userWinType, winningInBB, noOfWinners, winnerInfo, winInfo } = params
         const { handDetails, winningBestHandRank, showWinnerPopups, minimumWinningsInBB } = store.AppStaticConfigStore.gameTableConfig
+        const { isSplashV2Enabled } = store.AppStaticConfigStore.splashThePotV2Config || {}
 
         const minWinInBBByGameId = minimumWinningsInBB ? Number(minimumWinningsInBB[table?.gameId || GAME_ID.HOLD_EM] || 150) : 150
         const winningBestHandRankByGameId = winningBestHandRank ? Number(winningBestHandRank[table?.gameId || GAME_ID.HOLD_EM] || 4) : 4
@@ -1194,7 +1201,11 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         if (showWinnerPopups && !gameState?.isTourney) {
           if (winInfo.isMegaSplash) {
             response.winnerPopupType = WinnerPopupType.MEGA_SPLASH
-            modals.winnerPopupNew?.current?.show(response)
+            if (isSplashV2Enabled) {
+              modals.winnerPopupNew?.current?.show(response)
+            } else {
+              modals.winnerPopup?.current?.show(response)
+            }
             return
           }
 
@@ -1278,7 +1289,10 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           }
         }
       } else if (event === 'table-winner-show') {
-        if (params.hideSplash) {
+
+        const { isSplashV2Enabled } = store.AppStaticConfigStore?.splashThePotV2Config || {}
+
+        if (params.hideSplash && !isSplashV2Enabled) {
           const winnerSeatIds: number[] = params?.winnerInfo?.filter((winner) => winner.isSplashPotWinner)?.map((winner) => Number(winner.seatId)) || []
           blocks.splashThePot?.current?.showSplashWinnerAnimation(winnerSeatIds)
         }
@@ -1301,9 +1315,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
           formattedProfit = [0, '0', '0BB'].includes(formattedProfit) ? '' : `+${formattedProfit}`
 
-          const visibility = blocks.player?.current?.getByIndex(winner.seatId)?.getVisibility()
+          const player = blocks.player?.current?.getByIndex(winner.seatId)
 
-          if (!visibility) {
+          if (!player.getVisibility()) {
             return
           }
 
@@ -1315,6 +1329,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             winner.isSplashPotWinner
           )
 
+          if (winner.isSplashPotWinner && isSplashV2Enabled) {
+            player?.showSplashWinner()
+          }
         })
 
       } else if (event === 'table-win-type-show') {
@@ -1910,9 +1927,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-personalized-targets-hide') {
         blocks.personalizedTargets?.current?.hide(params.hideBlock)
       } else if (event === 'table-splash-the-pot-show') {
-        blocks.splashThePot.current?.show(params)
+        blocks.splashThePot?.current?.show(params)
       } else if (event === 'table-splash-the-pot-hide') {
-        blocks.splashThePot.current?.hide(params)
+        blocks.splashThePot?.current?.hide(params)
       } else if (event === 'table-splash-the-pot-illusion') {
         blocks.splashThePot.current?.showSplashAnimation({ amount: 0, isMegaSplash: false })
       } else if (event === 'table-splash-the-pot-drop') {
@@ -1996,8 +2013,6 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
               min_buyin: gameState?.gameMinBuyIn,
               max_buyin: gameState?.gameMaxBuyIn
             })
-          } else {
-            PokerGameUtils.showInfoPopup(sharedComponents, modals, table)
           }
         }
       } else if (event === 'table-update-theme') {
@@ -2217,6 +2232,44 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         GameLobbyUtils.showStateBannedError(params.message)
       } else if (event === 'table-update-user-settings') {
         store.PokerTables.setSettingsData(params)
+      } else if (event === 'table-show-shared-splash-animation') {
+        const { isSplashV2Enabled } = store.AppStaticConfigStore?.splashThePotV2Config || {}
+        if (!isSplashV2Enabled) return
+        Object.keys(params || {}).forEach((key) => {
+          if (!Number.isInteger(Number(key))) return
+
+          const userSeat = params[key] as SharedSplashItem
+          const player = blocks.player?.current?.getByIndex(userSeat.seatId) as BlockPlayerRef
+          if (!player?.getVisibility()) return
+
+          const isCurrentUser = gameState?.currentUser?.userId === userSeat?.userId
+
+          const isSitOut = !Object.keys(params)
+            .filter(k => !isNaN(Number(k)))
+            .some(k => (params[k] as SharedSplashItem).userId === gameState?.currentUser?.userId)
+
+          if (isSitOut || !gameState?.userSeated) {
+            player.showSplashSharedAmount(userSeat.sharedAmount)
+          } else if (isCurrentUser) {
+            player.showSplashSharedLottie(userSeat.sharedAmount, true)
+          }
+
+        })
+      } else if (event === 'table-show-shared-splash-amount') {
+        gameState?.userSeats?.forEach((userSeat) => {
+          const player = blocks.player?.current?.getByIndex(userSeat.seatId) as BlockPlayerRef
+          const isSitOut = userSeat.state === 'sitOut' || userSeat.state === 'waitingForBlinds' || userSeat.state === 'disconnectedNotPlaying'
+          if (!player?.getVisibility() || isSitOut) return
+
+          player.showSplashSharedAmount(params?.amount)
+        })
+      } else if (event === 'table-hide-shared-splash-amount') {
+        gameState?.userSeats?.forEach((userSeat) => {
+          const player = blocks.player?.current?.getByIndex(userSeat.seatId) as BlockPlayerRef
+          if (!player?.getVisibility()) return
+
+          player.hideSplashSharedAnimation()
+        })
       }
     } catch (e) {
       onCatch(e)

@@ -28,7 +28,7 @@ import {
 } from '@utils'
 import { COIN_TYPE, GAME_LIST_TYPE, getOFCGameTypeImage, getOFCGameTypeShadow, LOBBY_ID, OFPGameVariants } from '@constants'
 import { Logger, OFC_BUY_IN_MESSAGE_CODE } from '@services'
-import { getImage, ImageType} from '@assets'
+import { getImage, ImageType } from '@assets'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { colors } from '@theme'

@@ -1,10 +1,10 @@
 import { getFormattedPokerHandStrengthByString } from '@baazi-games/js-common-utils'
+import { getActionColorTheme, playerActionText } from '@utils'
 import React, { memo } from 'react'
 import { View } from 'react-native'
 
 import { CustomFastText } from '@components'
 import { PokerTableHandHistoryPlayerDetails } from '../../../../poker-table-main/poker-table-main-state.props.ts'
-import { getActionColorTheme, playerActionText } from '../hand-detail/hand-detail'
 
 import { styles } from './hand-text.style'
 

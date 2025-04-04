@@ -1,6 +1,6 @@
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import {
   LEADERBOARD_ICON_POSITION,
   LEADERBOARD_ICON_SIZE
@@ -19,12 +19,12 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth,
     top: LOTTIE_POSITION,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   SplashLottie: {
     height: '100%',
-    width: '100%',
+    width: '100%'
   } as ViewStyle,
 
   SplashLottieAmountContainer: {
@@ -37,7 +37,16 @@ export const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: colors.palette.yellow85,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  SplashV2AmountContainer: {
+    borderRadius: 0,
+    backgroundColor: colors.palette.transparent,
+    width: 190 * LOTTIE_SCREEN_RATIO,
+    height: 60 * LOTTIE_SCREEN_RATIO,
+    borderWidth: 0,
+    padding: 0
   } as ViewStyle,
 
   SplashLottieAmount: {
@@ -51,9 +60,13 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 2,
     textAlign: 'center',
-    textAlignVertical: 'center',
+    textAlignVertical: 'center'
   } as TextStyle,
 
+  SplashV2LottieAmount: {
+    borderWidth: 0,
+    fontSize: 22 * LOTTIE_SCREEN_RATIO
+  } as TextStyle,
 
   SplashLottieAmountNormalContainer: {
     position: 'absolute',
@@ -61,8 +74,15 @@ export const styles = StyleSheet.create({
     borderRadius: 100 * LOTTIE_SCREEN_RATIO,
     zIndex: Z_INDEX_BLOCKS.SPLASH_THE_POT + 1,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
+
+  SplashV2SlotsOverlay: {
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ImageStyle,
 
   SplashLottieNormalAmount: {
     fontFamily: fonts.bold,
@@ -72,7 +92,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 2 * LOTTIE_SCREEN_RATIO,
     textShadowColor: colors.palette.black00,
     textShadowOffset: { width: 0, height: 1.5 * LOTTIE_SCREEN_RATIO },
-    textShadowRadius: 0,
+    textShadowRadius: 0
   } as TextStyle,
 
   SplashLottieSlotsAmountContainer: {
@@ -83,12 +103,18 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    overflow: 'hidden'
+  } as ViewStyle,
+
+  SplashV2SlotsAmountContainer: {
+    borderRadius: 100 * LOTTIE_SCREEN_RATIO,
+    borderWidth: 0
   } as ViewStyle,
 
   AnimatedSplashBBText: {
     color: colors.palette.brown9A,
     fontSize: 14 * LOTTIE_SCREEN_RATIO,
-    fontFamily: fonts.bold,
-  } as TextStyle,
+    fontFamily: fonts.bold
+  } as TextStyle
 
 })

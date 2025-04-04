@@ -1,9 +1,8 @@
 import React, { memo, ReactElement, JSX } from 'react'
 
 import { CustomFastText, CustomImage, CustomView, IconCard } from '@components'
-import { convertNumberToCommasKLC, ScrollView } from '@utils'
+import { convertNumberToCommasKLC, playerActionText, ScrollView } from '@utils'
 import { PokerTableType, useStores } from '@models'
-import { playerActionText } from '../hand-detail/hand-detail'
 
 import { styles } from './hand-summary.style'
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
@@ -11,7 +10,8 @@ import { PokerModalHandHistoryDataRef } from '../../poker-modal-hand-history.pro
 import { HandText } from '../hand-text/hand-text'
 import { HandSplashDetails } from '../../../../../poker-tables/poker-table-main/poker-table-main-state.props'
 import { CardType, DeckType, getImage } from '@assets'
-import { ViewStyle } from 'react-native'
+import { ImageStyle, ViewStyle } from 'react-native'
+import { StyleType } from '../../poker-modal-hand-history.props'
 
 export interface HandSummaryProps {
   data?: PokerModalHandHistoryDataRef
@@ -25,6 +25,14 @@ interface HoleCards {
   frontCardType?: DeckType
 }
 
+export const getStyles = (index: number, type: StyleType ): ImageStyle[] | ViewStyle[] => {
+  if (index === 0) {
+    return [styles.CardIcon, type === StyleType.VIEW ? styles.InitialCardWithoutBorder : styles.InitialCardBack]
+  } else {
+    return [styles.CardIcon, type === StyleType.VIEW ? styles.NextCardWithoutBorder : styles.NextCardBack]
+  }
+}
+
 const HoleCards = (props: HoleCards): JSX.Element => {
   const { holeCards, backCardType = 'classic', frontCardType = 'classic' } = props
   const cards: ReactElement[] = []
@@ -34,7 +42,7 @@ const HoleCards = (props: HoleCards): JSX.Element => {
         key={`key${i}`}
         deckType={holeCards[i] === 'CB' ? backCardType : frontCardType}
         cardType={holeCards[i]}
-        style={[styles.CardIcon, styles.AbsolutePosition, { left: i * 17 }]}
+        style={getStyles(i, StyleType.IMAGE)}
       />
     )
   }
@@ -98,15 +106,15 @@ export const HandSummary = memo((props: HandSummaryProps) => {
           <CustomView>
             <CustomView style={styles.CommunityCardContainer}>
               {communityCards.map((card, index) =>
-                <IconCard key={`${card}-${index}`} deckType={card === 'CB' ? backCardType : frontCardType} cardType={card} style={styles.CardIcon} />
+                <IconCard key={`${card}-${index}`} deckType={card === 'CB' ? backCardType : frontCardType} cardType={card} style={getStyles(index, StyleType.IMAGE)} />
               )}
             </CustomView>
             {communityCardsSecondBoard.length
               ? <CustomView style={styles.CommunityCardSecondBoardContainer}>
                 {communityCardsSecondBoard.map((card, index) =>
                   communityCards.find(item => item === card && card !== 'CB')
-                    ? <CustomView key={`${card}-${index}`} style={styles.CardIcon} />
-                    : <IconCard key={`${card}-${index}`} deckType={card === 'CB' ? backCardType : frontCardType} cardType={card} style={styles.CardIcon} />
+                    ? <CustomView key={`${card}-${index}`} style={getStyles(index, StyleType.VIEW)} />
+                    : <IconCard key={`${card}-${index}`} deckType={card === 'CB' ? backCardType : frontCardType} cardType={card} style={getStyles(index, StyleType.IMAGE)} />
                 )}
               </CustomView>
               : null}
@@ -114,8 +122,8 @@ export const HandSummary = memo((props: HandSummaryProps) => {
               ? <CustomView style={styles.CommunityCardSecondBoardContainer}>
                 {communityCardsThirdBoard.map((card, index) =>
                   communityCards.find(item => item === card && card !== 'CB')
-                    ? <CustomView key={`${card}-${index}`} style={styles.CardIcon} />
-                    : <IconCard key={`${card}-${index}`} deckType={card === 'CB' ? backCardType : frontCardType} cardType={card} style={styles.CardIcon} />
+                    ? <CustomView key={`${card}-${index}`} style={getStyles(index, StyleType.VIEW)} />
+                    : <IconCard key={`${card}-${index}`} deckType={card === 'CB' ? backCardType : frontCardType} cardType={card} style={getStyles(index, StyleType.IMAGE)} />
                 )}
               </CustomView>
               : null}
@@ -125,9 +133,27 @@ export const HandSummary = memo((props: HandSummaryProps) => {
       <CustomView style={styles.HandsContainer}>
         <CustomView style={styles.PotDetails}>
           <CustomFastText style={styles.TotalPotText}>Total Pot</CustomFastText>
-          <CustomFastText style={styles.PotAmountText}>
-            {convertNumberToCommasKLC(totalPot, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(totalPot, bigBlind, true)})
-          </CustomFastText>
+          <CustomView style= {styles.PotAmountContainer}>
+            <CustomFastText style={styles.PotAmountText}>
+              {convertNumberToCommasKLC(totalPot, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(totalPot, bigBlind, true)})
+            </CustomFastText>
+            {splashDetails?.splashDropAmount
+              ? (
+                <CustomView style={styles.SplashInfoIcon}>
+                  <CustomFastText style={styles.SplashInfoIconText}>
+                    {`${splashDetails?.isMegaSplash ? 'Mega ' : ''}Splash`}
+                  </CustomFastText>
+                  <CustomFastText style={styles.SplashInfoIconText}>
+                    {convertNumberToCommasKLC(splashDetails?.splashDropAmount, true, false, false)}
+                  </CustomFastText>
+                </CustomView>
+              )
+              : null}
+            {splashDetails?.splashSharedAmount
+              ? <CustomFastText style={styles.SharedBonusText}>{`${convertNumberToCommasKLC(splashDetails.splashSharedAmount, true, false, false)} Splash divided among ${playerDetails.length} players`}</CustomFastText>
+              : null}
+          </CustomView>
+
         </CustomView>
         <CustomView style={styles.PlayerDetails}>
           {playerDetails.map((item) => {
@@ -153,7 +179,7 @@ export const HandSummary = memo((props: HandSummaryProps) => {
                       ? (
                         <CustomView style={styles.PlayerSpecialFeature}>
                           {item?.evChopDetails?.isAvailed ? <EVCashoutTag /> : null}
-                          {item?.splashDetails?.splashDropAmount ? <SplashTag isMegaSplash={splashDetails?.isMegaSplash} /> : null}
+                          {item?.splashDetails?.splashContestedAmount ? <SplashTag isMegaSplash={splashDetails?.isMegaSplash} /> : null}
                         </CustomView>
                       )
                       : null}

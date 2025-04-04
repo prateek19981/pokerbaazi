@@ -25,7 +25,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   TitleContainer: {
     alignItems: 'center',
     justifyContent: 'center',
-    marginVertical: 20,
+    marginVertical: 20
   } as ViewStyle,
 
   TitleText: {
@@ -44,7 +44,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   UserNameIconContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   UserIconContainer: {
@@ -59,13 +59,13 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   UserNameContainer: {
     justifyContent: 'center',
-    marginLeft: 8,
+    marginLeft: 8
   } as ViewStyle,
 
   UserNameText: {
     color: colors.palette.black212,
     fontSize: 15,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   SplashAmountContainer: {
@@ -78,18 +78,35 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   RupeeCoinImage: {
     width: 20,
     height: 20,
-    marginRight: 8,
+    marginRight: 8
   },
 
   SplashAmountText: {
     color: colors.palette.brown04,
     fontSize: 18,
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.semibold
   } as TextStyle,
 
   LineBreakContainer: {
     height: 0.7,
     marginHorizontal: 20,
     backgroundColor: colors.palette.greyE9E
-  } as ViewStyle
+  } as ViewStyle,
+
+  SplashSharedContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'center',
+    marginTop: 5
+  } as ViewStyle,
+
+  SplashSharedInfo: {
+    color: colors.palette.brown04,
+    fontFamily: fonts.medium,
+    fontSize: 16
+  } as TextStyle,
+
+  SplashSharedAmount: {
+    fontFamily: fonts.bold
+  } as TextStyle
 })

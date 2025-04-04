@@ -4,7 +4,7 @@ import { convertNumberToCommasKLC } from '@services'
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
 import React from 'react'
 import { EVCashoutTag } from '../hand-summary/hand-summary'
-import { getActionColorTheme, playerActionText } from '../hand-detail/hand-detail'
+import { getActionColorTheme, playerActionText } from '@utils'
 import { PokerTableType, useStores } from '@models'
 import { styles } from '../hand-detail/hand-detail.style'
 
@@ -25,10 +25,11 @@ interface DetailItemProps {
   frontCardType: DeckType
   backCardType: DeckType
   totalEVChop: boolean
-  splashDetails: { splashDropAmount?: number; isMegaSplash?: boolean }
+  splashDetails: { splashDropAmount?: number; isMegaSplash?: boolean; splashSharedAmount: number }
   ante: number
   bigBlind: number
   isBombPot?: boolean
+  numberOfPlayers: number
   lastRound?: any
   index: number
   hasRit2: boolean
@@ -41,7 +42,6 @@ const DetailItem: React.FC<DetailItemProps> = ({
   hasRit2,
   communityCards,
   communityCardsSecondBoard,
-  communityCardsThirdBoard,
   frontCardType,
   backCardType,
   totalEVChop,
@@ -50,7 +50,8 @@ const DetailItem: React.FC<DetailItemProps> = ({
   bigBlind,
   isBombPot,
   lastRound,
-  index
+  index,
+  numberOfPlayers
 }) => {
   const store = useStores()
   const table = store.PokerTables.activeTable as PokerTableType
@@ -64,90 +65,76 @@ const DetailItem: React.FC<DetailItemProps> = ({
         </CustomView>
 
         <CustomView style={styles.FeatureContainer}>
-          <CustomView style={styles.HandTypeContainer}>
-            {!table.c?.gameState?.ngeGameConfig?.isRit && !!(hasRit2 || (!isDoubleBoard && communityCardsSecondBoard.length)) && <CustomImage source={getImage(hasRit2 ? 'rit_plus_one' : 'rit')} style={styles.HandTypeIcon} contentFit={'contain'} />}
-            {(splashDetails?.splashDropAmount || isBombPot) && roundName === 'Preflop'
-              ? (
-                <>
-                  {splashDetails?.splashDropAmount
-                    ? (
-                      <CustomView style={styles.SplashInfoIcon}>
-                        <CustomFastText
-                          style={[styles.SplashInfoIconText, styles.SplashInfoIconTitle]}
-                        >{`${splashDetails?.isMegaSplash ? 'Mega ' : ''}Splash`}</CustomFastText>
-                        <CustomFastText style={styles.SplashInfoIconText}>{splashDetails?.splashDropAmount}</CustomFastText>
-                      </CustomView>
-                    )
-                    : null}
-                  {isBombPot
-                    ? (
-                      <CustomView style={styles.BombPotInfoContainer}>
-                        <CustomImage source={getImage('bomb_pot_icon')} contentFit={'contain'} style={styles.BombPotIcon} />
-                        <CustomView>
-                          <CustomFastText style={styles.BombPotText}>Bomb Pot</CustomFastText>
-                          <CustomFastText style={styles.BombPotAmount}>{`${ante}BB Ante`}</CustomFastText>
+          <CustomView style={styles.FeatureInnerContainer}>
+            <CustomView style={styles.HandTypeContainer}>
+              {!table.c?.gameState?.ngeGameConfig?.isRit && !!(hasRit2 || (!isDoubleBoard && communityCardsSecondBoard.length)) && (
+                <CustomImage source={getImage(hasRit2 ? 'rit_plus_one' : 'rit')} style={styles.HandTypeIcon} contentFit={'contain'} />
+              )}
+              {(splashDetails?.splashDropAmount || isBombPot) && roundName === 'Preflop'
+                ? (
+                  <>
+                    {splashDetails?.splashDropAmount
+                      ? (
+                        <CustomView style={styles.SplashInfoIcon}>
+                          <CustomFastText style={styles.SplashInfoIconText}>
+                            {`${splashDetails?.isMegaSplash ? 'Mega ' : ''}Splash`}
+                          </CustomFastText>
+                          <CustomFastText style={styles.SplashInfoIconText}>
+                            {convertNumberToCommasKLC(splashDetails?.splashDropAmount, true, false, false)}
+                          </CustomFastText>
                         </CustomView>
-                      </CustomView>
-                    )
-                    : null}
-                </>
-
+                      )
+                      : null}
+                    {isBombPot
+                      ? (
+                        <CustomView style={styles.BombPotInfoContainer}>
+                          <CustomImage source={getImage('bomb_pot_icon')} contentFit={'contain'} style={styles.BombPotIcon} />
+                          <CustomView>
+                            <CustomFastText style={styles.BombPotText}>Bomb Pot</CustomFastText>
+                            <CustomFastText style={styles.BombPotAmount}>
+                              {`${ante}`}
+                              <CustomFastText style={[styles.BombPotAmount, styles.BombPotAmountBB]}>
+                                {'BB'}
+                              </CustomFastText>
+                              <CustomFastText style={styles.BombPotAmount}>
+                                {' Ante'}
+                              </CustomFastText>
+                            </CustomFastText>
+                          </CustomView>
+                        </CustomView>
+                      )
+                      : null}
+                  </>
+                )
+                : null}
+            </CustomView>
+            {splashDetails?.splashSharedAmount && roundName === 'Preflop'
+              ? (
+                <CustomFastText style={styles.SharedBonusText}>
+                  {`${convertNumberToCommasKLC(splashDetails.splashSharedAmount, true, false, false)} Splash divided among ${numberOfPlayers} players`}
+                </CustomFastText>
               )
               : null}
           </CustomView>
-
         </CustomView>
         {communityCards?.length && roundName !== 'Preflop'
-          ? <CustomView style={isDoubleBoard ? styles.CardsContainer : {}}>
-            <CustomView style={styles.ItemHeaderCardContainer}>
-              {communityCards?.map(
-                (card, index) =>
-                  FrontCardCount[roundName] > index && (
-                    <IconCard
-                      key={`${card}-${index}`}
-                      deckType={card !== 'CB' ? frontCardType : backCardType}
-                      cardType={card as CardType}
-                      // style={styles.CardIcon}
-                      style={[styles.CardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}
-                    />
-                  )
-              )}
+          ? (
+            <CustomView style={isDoubleBoard ? styles.CardsContainer : {}}>
+              <CustomView style={styles.ItemHeaderCardContainer}>
+                {communityCards?.map(
+                  (card, index) =>
+                    FrontCardCount[roundName] > index && (
+                      <IconCard
+                        key={`${card}-${index}`}
+                        deckType={card !== 'CB' ? frontCardType : backCardType}
+                        cardType={card as CardType}
+                        style={[styles.CardIcon, [1, 2].includes(index) && styles.NextCardBack, [3, 4].includes(index) && styles.LastCardsMargin]}
+                      />
+                    )
+                )}
+              </CustomView>
             </CustomView>
-            {communityCardsSecondBoard?.length
-              ? (
-                <CustomView style={styles.CommunityCardSecondBoardContainer}>
-                  {communityCardsSecondBoard.map(
-                    (card, index) =>
-                      FrontCardCount[roundName] > index && (
-                        <IconCard
-                          key={`${card}-${index}`}
-                          cardType={card as CardType}
-                          deckType={card !== 'CB' ? frontCardType : backCardType}
-                          style={[styles.CardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}
-                        />
-                      )
-                  )}
-                </CustomView>
-              )
-              : null}
-            {communityCardsThirdBoard?.length
-              ? (
-                <CustomView style={styles.CommunityCardSecondBoardContainer}>
-                  {communityCardsThirdBoard.map(
-                    (card, index) =>
-                      FrontCardCount[roundName] > index && (
-                        <IconCard
-                          key={`${card}-${index}`}
-                          deckType={card !== 'CB' ? frontCardType : backCardType}
-                          cardType={card as CardType}
-                          style={[styles.CardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}
-                        />
-                      )
-                  )}
-                </CustomView>
-              )
-              : null}
-          </CustomView>
+          )
           : null}
       </CustomView>
       <CustomView style={styles.RoundInfoContainer}>

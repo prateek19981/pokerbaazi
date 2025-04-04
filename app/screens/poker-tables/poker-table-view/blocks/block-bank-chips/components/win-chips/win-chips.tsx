@@ -35,7 +35,7 @@ export enum WIN_CHIPS_ANIMATION_TYPE {
   CHIP_COLLECT = 'CHIP_COLLECT'
 }
 
-const WIN_CHIPS_ANIMATION_CONFIG: { [key: string]: IGetWinChipsConfig} = {
+const WIN_CHIPS_ANIMATION_CONFIG: { [key: string]: IGetWinChipsConfig } = {
   WIN: {
     winChipsCount: DEFAULT_WIN_CHIPS_COUNT,
     singleChipMoveDuration: DEFAULT_SINGLE_CHIP_MOVE_DURATION,
@@ -53,7 +53,7 @@ const WIN_CHIPS_ANIMATION_CONFIG: { [key: string]: IGetWinChipsConfig} = {
 }
 
 export interface WinChipsRef {
-  winChips: (seats: number[], animationType: WIN_CHIPS_ANIMATION_TYPE) => Promise<void>
+  winChips: (seats: number[], animationType: WIN_CHIPS_ANIMATION_TYPE, splashWinnerSeatIds: number[]) => Promise<void>
   reset: () => void
 }
 
@@ -70,10 +70,11 @@ interface BankWinProps {
   winAnimate: SharedValue<number>
   bank: StaticPoint
   winChipsConfig: IGetWinChipsConfig
+  chipType: ChipType
 }
 
 const BankWin: React.FunctionComponent<BankWinProps> = memo((props) => {
-  const { bank, chipIndex, seatId, points, winAnimate, winChipsConfig } = props
+  const { bank, chipIndex, seatId, points, winAnimate, winChipsConfig, chipType } = props
 
   const point = winChipsConfig.isReverse ? points.chips[Number(seatId)] : points.seats[Number(seatId)]
   const params = point.params
@@ -89,32 +90,36 @@ const BankWin: React.FunctionComponent<BankWinProps> = memo((props) => {
     }
   })
 
-  return <ReanimatedCustomImage style={[styles.WinChip, chipStyle]} source={images[ChipType.Default]} contentFit={'contain'} />
+  return <ReanimatedCustomImage style={[styles.WinChip, chipStyle]} source={chipType ? images[chipType] : images[ChipType.Default]} contentFit={'contain'} />
 })
 
 const WinChipsComponent = forwardRef((props: WinChipsProps, ref: Ref<WinChipsRef>): JSX.Element[] | null => {
   const { bank, points } = props
 
   const [seatIds, setSeatIds] = useState<number[]>([])
+  const [splashSeatIds, setSplashSeatIds] = useState<number[]>([])
   const [winChipsConfig, setWinChipsConfig] = useState<IGetWinChipsConfig>(WIN_CHIPS_ANIMATION_CONFIG[WIN_CHIPS_ANIMATION_TYPE.WIN])
   const winAnimate = useSharedValue(winChipsConfig.isReverse ? winChipsConfig.totalWinChipsDuration : 0, true)
 
-  const winChips = useRef(async (seats: number[], animationType: WIN_CHIPS_ANIMATION_TYPE) => {
+  const winChips = useRef(async (seats: number[], animationType: WIN_CHIPS_ANIMATION_TYPE, splashWinnerSeatIds: number[]) => {
     const localWinChipsConfig = WIN_CHIPS_ANIMATION_CONFIG[animationType] || WIN_CHIPS_ANIMATION_CONFIG[WIN_CHIPS_ANIMATION_TYPE.WIN]
     setWinChipsConfig(localWinChipsConfig)
     winAnimate.value = localWinChipsConfig.isReverse ? winChipsConfig.totalWinChipsDuration : 0
     setSeatIds(seats)
+    setSplashSeatIds(splashWinnerSeatIds)
     const finished = await animateTiming(winAnimate, localWinChipsConfig.isReverse ? 0 : winChipsConfig.totalWinChipsDuration, {
       duration: winChipsConfig.totalWinChipsDuration
     })
     if (finished) {
       setSeatIds([])
+      setSplashSeatIds([])
     }
   }).current
 
   const reset = useRef(() => {
     cancelAnimation(winAnimate)
     setSeatIds([])
+    setSplashSeatIds([])
   }).current
 
   useImperativeHandle(ref, () => ({ winChips, reset }))
@@ -136,6 +141,7 @@ const WinChipsComponent = forwardRef((props: WinChipsProps, ref: Ref<WinChipsRef
             winAnimate={winAnimate}
             chipIndex={chipIndex}
             winChipsConfig={winChipsConfig}
+            chipType={splashSeatIds?.includes(seatId) ? ChipType.Golden : ChipType.Default}
           />
         ))}
     </Fragment>

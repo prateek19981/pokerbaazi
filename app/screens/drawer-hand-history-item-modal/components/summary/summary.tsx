@@ -48,6 +48,7 @@ interface PotDetailsComponentInterface {
   potDetailsListRef: Ref<Animated.View>
   styles: { [key: string]: ImageStyle | ViewStyle | TextStyle }
   splashAmount: number
+  splashSharedAmount: number
   totalSplash: number
   evChopDetails: {
     equityPotDetails: {
@@ -66,46 +67,54 @@ const PotDetailsComponent = ({
   splashAmount,
   totalSplash,
   evChopDetails,
-  bigBlind
-}: PotDetailsComponentInterface): JSX.Element => (
-  <Animated.View style={styles.PotDetailsContainer} ref={potDetailsListRef}>
-    {evChopDetails?.equityPotDetails?.map((potItem, potIndex: number) => {
-      const isMainPot = potIndex === 0
-      const evTotalAmount = potItem?.potAmount + (isMainPot && totalSplash ? totalSplash : 0)
-      const winningAmount = potItem?.evAmountWon + (isMainPot && evChopDetails?.isAvailed ? splashAmount : 0)
+  bigBlind,
+  splashSharedAmount
+}: PotDetailsComponentInterface): JSX.Element => {
 
-      return (
-        <CustomView
-          style={[
-            styles.PotDetailsRowContainer,
-            potIndex !== evChopDetails?.equityPotDetails?.length - 1 ? styles.PotDetailsRowBottomBorder : {}
-          ]}
-        >
-          <CustomView style={styles.PotDetailsRow}>
-            <CustomView style={styles.PotDetailsRowContent}>
+  const remainingAmount = (totalSplash || 0) - (splashSharedAmount || 0)
+
+  return (
+    <Animated.View style={styles.PotDetailsContainer} ref={potDetailsListRef}>
+      {evChopDetails?.equityPotDetails?.map((potItem, potIndex: number) => {
+        const isMainPot = potIndex === 0
+        const evTotalAmount = potItem?.potAmount + (isMainPot && totalSplash ? totalSplash : 0)
+        const winningAmount = potItem?.evAmountWon + (isMainPot && evChopDetails?.isAvailed ? splashAmount : 0)
+
+        return (
+          <CustomView
+            key={potIndex}
+            style={[
+              styles.PotDetailsRowContainer,
+              potIndex !== evChopDetails?.equityPotDetails?.length - 1 ? styles.PotDetailsRowBottomBorder : {}
+            ]}
+          >
+            <CustomView style={styles.PotDetailsRow}>
+              <CustomView style={styles.PotDetailsRowContent}>
+                <CustomFastText
+                  style={styles.EVStatsText}
+                >{`Pot ${potIndex + 1} : ${convertNumberToCommasKLC(evTotalAmount, true, false, false)} `}</CustomFastText>
+                <CustomView style={styles.EVStatsDivider} />
+                <CustomFastText style={styles.EVStatsText}>Equity: </CustomFastText>
+                <CustomFastText style={styles.EVStatsText}>{Number(potItem?.equityPercentage).toFixed(2)}%</CustomFastText>
+              </CustomView>
               <CustomFastText
-                style={styles.EVStatsText}
-              >{`Pot ${potIndex + 1} : ${convertNumberToCommasKLC(evTotalAmount, true, false, false)} `}</CustomFastText>
-              <CustomView style={styles.EVStatsDivider} />
-              <CustomFastText style={styles.EVStatsText}>Equity: </CustomFastText>
-              <CustomFastText style={styles.EVStatsText}>{Number(potItem?.equityPercentage).toFixed(2)}%</CustomFastText>
+                style={styles.EVPotAmountText}
+              >{`${convertNumberToCommasKLC(winningAmount, true, false, false)}(${PokerGameUtils.getFormattedGameBalance(potItem?.evAmountWon, bigBlind, true)})`}</CustomFastText>
             </CustomView>
-            <CustomFastText
-              style={styles.EVPotAmountText}
-            >{`${convertNumberToCommasKLC(winningAmount, true, false, false)}(${PokerGameUtils.getFormattedGameBalance(potItem?.evAmountWon, bigBlind, true)})`}</CustomFastText>
+            {totalSplash > 0 && potIndex === 0
+              ? (
+                <CustomFastText
+                  style={styles.EVStatsText}
+                >{`(Includes a Splash of ${convertNumberToCommasKLC(remainingAmount, true, false, false)})`}</CustomFastText>
+              )
+              : null}
           </CustomView>
-          {totalSplash > 0 && potIndex === 0
-            ? (
-              <CustomFastText
-                style={styles.EVStatsText}
-              >{`(Includes Splash of ${convertNumberToCommasKLC(totalSplash, true, false, false)})`}</CustomFastText>
-            )
-            : null}
-        </CustomView>
-      )
-    })}
-  </Animated.View>
-)
+        )
+      })}
+    </Animated.View>
+  )
+
+}
 
 const HandRecord = ({
   playerCards,
@@ -123,7 +132,9 @@ const HandRecord = ({
   splashDropped,
   isSummaryScreen,
   evChopDetails,
-  totalSplash
+  totalSplash,
+  splashContestedAmount,
+  splashSharedAmount
 }): JSX.Element => {
   const { isDark } = useTheme()
   const potDetailsOpen = useSharedValue<boolean>(false)
@@ -202,7 +213,7 @@ const HandRecord = ({
             <CustomView style={styles.ActionTextContainer}>
               <CustomText style={styles.ActionText}>{position}</CustomText>
             </CustomView>
-            {splashAmount
+            {splashContestedAmount
               ? (
                 <CustomView>
                   <CustomFastText style={styles.SplashTextHeader}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH`}</CustomFastText>
@@ -251,6 +262,7 @@ const HandRecord = ({
           frontCardType={frontCardType}
           backCardType={backCardType}
         />
+        {splashContestedAmount && !evChopDetails?.isAvailed ? (<CustomFastText style={styles.EVStatsText}>{`(Includes a Splash of ${splashContestedAmount ?? 0})`}</CustomFastText>) : null}
       </CustomView>
       {!isSummaryScreen
         ? (
@@ -258,6 +270,7 @@ const HandRecord = ({
             <PotDetailsComponent
               splashAmount={splashAmount}
               totalSplash={totalSplash}
+              splashSharedAmount={splashSharedAmount}
               potDetailsListRef={potDetailsListRef}
               evChopDetails={evChopDetails}
               bigBlind={bigBlind}
@@ -360,7 +373,7 @@ export const Summary = observer((props: SummaryProps) => {
   }
 
   const TopContainer = (): JSX.Element => (
-    <CustomView style={[styles.SummaryCardHeader, tableRit2Cards.length ? styles.TripleBoardCardHeader : null]}>
+    <CustomView style={styles.SummaryCardHeader}>
       <CustomView style={styles.SummaryCard}>
         <CustomText style={styles.SummaryCardTitle}>
           {isSummaryScreen ? translate('handHistory.boardCards') : translate('handHistory.overview')}

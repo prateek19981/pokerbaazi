@@ -82,7 +82,8 @@ export enum InfoType {
   BOMB_POT_DOUBLE_BOARD = 'bombPotDoubleBoard',
   INTERACTIVE_RUN_IT_TWICE = 'interactiveRit',
   RUN_IT_MULTIPLE_TIMES = 'runItMultipleTimes',
-  EV_CASHOUT = 'evCashout'
+  EV_CASHOUT = 'evCashout',
+  SPLASH_THE_POT_V2 = 'splashThePotV2',
 }
 
 export enum InfoPopupButtonType {
@@ -131,6 +132,7 @@ interface TableInfoModalConfig {
   bombPot: InfoModalConfig
   chipsOffload: InfoModalConfig
   splashThePot: InfoModalConfig
+  splashThePotV2: InfoModalConfig
   timeBank: InfoModalConfig
   superHoldem: InfoModalConfig
   aof: InfoModalConfig
@@ -437,6 +439,18 @@ export const PokerGameUtils = {
           !table.isPracticeTable &&
           !table.isTourney &&
           store?.AppStateStore?.showBombPotDoubleBoardInfoPopUp
+        ){
+          return true
+        }
+        else if (
+          infoType === InfoType.SPLASH_THE_POT_V2 &&
+          table.newGameEngine &&
+          !table.isPrivateTable &&
+          !table.isPracticeTable &&
+          !table.isTourney &&
+          store?.AppStaticConfigStore?.splashThePotV2Config?.isSplashV2Enabled &&
+          (store?.PokerTables?.splashThePotV2InfoSheetCount ?? 0) <
+          (store?.AppStaticConfigStore?.splashThePotV2Config?.splashThePotV2MaxInfoSheetCount ?? 3)
         ) {
           return true
         } else {
@@ -504,6 +518,16 @@ export const PokerGameUtils = {
       }))
     }
 
+    if (popupInfoType === InfoType.SPLASH_THE_POT_V2) {
+      modalConfig.description = infoTypeConfig.description.map(desc => ({
+        image: desc.image ? images[desc.image] || getImage(desc.image as ImageType) : '',
+        text: desc.text
+          ?.replace('__SHARED_PERCENTAGE__', `${gameState.ngeGameConfig?.splashSharedPercentage || 0}`)
+          .replace('__REMAINING__', `${100 - (gameState.ngeGameConfig?.splashSharedPercentage || 0)}`),
+        header: desc.header || ''
+      }))
+    }
+
     if (!infoModalType) {
       if (popupInfoType === InfoType.TIME_BANK) {
         store?.PokerTables?.incrementPreflopExtraTimerSheetCount()
@@ -519,6 +543,8 @@ export const PokerGameUtils = {
         store?.AppStateStore?.updateRIMultipleTimesInfoPopupCount()
       } else if (popupInfoType === InfoType.EV_CASHOUT) {
         store?.AppStateStore?.updateEVCashoutInfoPopupCount()
+      } else if (popupInfoType === InfoType.SPLASH_THE_POT_V2) {
+        store?.PokerTables?.incrementsplashThePotV2InfoSheetCount()
       }
     }
 
@@ -528,7 +554,6 @@ export const PokerGameUtils = {
   showInfoPopup: (sharedComponents: SharedComponentsRef, modals: Modals | null, table: PokerTableType, infoModalType?: InfoType): void => {
     const tableInfoModalConfig = StoreRef.store?.AppStaticConfigStore?.tableInfoModalConfig ?? ({} as TableInfoModalConfig)
     if (!tableInfoModalConfig) return
-
     const showInfoPopupConfig = PokerGameUtils.getInfoPopup(
       tableInfoModalConfig as TableInfoModalConfig,
       table,

@@ -1,4 +1,3 @@
-import { Ref } from 'react'
 import { PlayerPoints } from '../../import/use-game-points'
 import { SoundType } from '@utils'
 
@@ -8,7 +7,8 @@ export enum ChipType {
   Maroon = 'image_chip_maroon',
   Green = 'image_chip_green',
   Purple = 'image_chip_purple',
-  Yellow = 'image_chip_yellow'
+  Yellow = 'image_chip_yellow',
+  Golden = 'image_chip_golden',
 }
 
 export enum StackChipType {
@@ -22,7 +22,7 @@ export enum StackChipType {
 
 export interface BlockBankChipsRef {
   animateSplashPot: (duration?: number) => void
-  winChips: (animate: boolean, winnerSeatIds: number[], play: (soundName: string) => Promise<void>, soundName: SoundType) => void
+  winChips: (animate: boolean, winnerSeatIds: number[], play: (soundName: string) => Promise<void>, soundName: SoundType, splashWinnerSeatIds: number[]) => void
   updatePotsAmounts: (pots: string[]) => void
   updateTotalPotAmount: (totalPotAmount: string, splashPotAmount?: string, isBombPot?: boolean) => void
   reset: () => void
@@ -33,28 +33,7 @@ export interface BlockBankChipsProps {
   points: PlayerPoints
 }
 
-export const getChipType = (index: number) => {
-  switch (index % 7) {
-    case 0:
-      return ChipType.Default
-    case 1:
-      return ChipType.Blue
-    case 2:
-      return ChipType.Purple
-    case 3:
-      return ChipType.Green
-    case 4:
-      return ChipType.Maroon
-    case 5:
-      return ChipType.Yellow
-    case 6:
-      return ChipType.Default
-    default:
-      return ChipType.Default
-  }
-}
-
-export const getStackChipType = (index: number) => {
+export const getStackChipType = (index: number): StackChipType => {
   switch (index % 7) {
     case 0:
       return StackChipType.Default

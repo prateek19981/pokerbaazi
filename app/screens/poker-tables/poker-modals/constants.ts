@@ -13,8 +13,8 @@ export const POPUP_MARGIN_HORIZONTAL = (Device.screenWidth - POPUP_WIDTH) / 2
 export const USER_INFO_THROWABLE_CONTAINER_HEIGHT = Device.horizontalScale(72) + Device.verticalScale(10)
 export const USER_INFO_NOTES_CONTAINER_HEIGHT = 180
 export const USER_INFO_EMOJI_CONTAINER_HEIGHT = 260
-export const RIT_GRADIENT_START = {x: 0, y: 0}
-export const RIT_GRADIENT_END = {x: 1, y: 0}
+export const RIT_GRADIENT_START = { x: 0, y: 0 }
+export const RIT_GRADIENT_END = { x: 1, y: 0 }
 
 export const RIT_GRADIENT_COLOR_SCHEME = [
   colors.palette.transparent,

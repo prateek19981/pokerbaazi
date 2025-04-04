@@ -1,4 +1,4 @@
-import React, { FC, JSX, memo } from 'react'
+import React, { JSX, memo } from 'react'
 import { styles } from './poker-modal-stats-game-results.styles'
 import { CustomFastText, CustomView, GenericErrorLottie, CustomText } from '@components'
 import { colors } from '@theme'
@@ -14,6 +14,7 @@ interface UserProfitLossListInterface {
   buyIn: number
   playerCount: number
   chipsOffloaded: number
+  splashSharedAmount: number
 }
 
 interface ActivePlayersProps {
@@ -89,13 +90,21 @@ const ActivePlayers = (props: ActivePlayersProps): JSX.Element => {
               : null}
           </CustomFastText>
         </CustomView>
-        {item?.chipsOffloaded
+        {(item?.splashSharedAmount || item?.chipsOffloaded)
           ? (
             <CustomText style={[styles.OffloadedText, isSelf && styles.SelfPlayerText]}>
-              {`(${PokerGameUtils.getFormattedGameBalance(item.chipsOffloaded, gameBigBlind, isStackBB)} Offloaded)`}
+              (
+              {item?.chipsOffloaded ?
+                `${PokerGameUtils.getFormattedGameBalance(item?.chipsOffloaded, gameBigBlind, isStackBB)} Offloaded`
+                : null}
+              {item?.chipsOffloaded && item?.splashSharedAmount ? ' + ' : null}
+              {item?.splashSharedAmount ?
+                `${PokerGameUtils.getFormattedGameBalance(item?.splashSharedAmount, gameBigBlind, isStackBB)} Splash`
+                : null}
+              )
             </CustomText>
           )
-          : null}
+          : null }
       </CustomView>
     )
   }

@@ -3,7 +3,7 @@ import { BottomSheetFlatList } from '@gorhom/bottom-sheet'
 import { StoreRef } from '@models'
 import React, { JSX, memo, useCallback } from 'react'
 import { View } from 'react-native'
-import { LOBBY_TABLE_SPECIFICATIONS_KEY, LobbyFeatureSpecificationsInterface, POKER_TABLE_SPECIFICATIONS_KEY } from '../../screens/poker-tables/poker-modals/poker-modal-stats/components'
+import { LOBBY_TABLE_SPECIFICATIONS_KEY, LobbyFeatureSpecificationsInterface } from '../../screens/poker-tables/poker-modals/poker-modal-stats/components'
 import { CustomFastText, CustomImage, CustomView } from '../custom-native-components'
 import { BottomSheetDialogProps } from '../toaster/component/bottom-sheet/bottom-sheet'
 import { styles } from './cash-games-features-info-popup.styles'
@@ -17,11 +17,19 @@ const FeatureRow = memo((props: IFeatureRowProps) => {
   const { feature } = props
   const isInteractiveRitEnabled = StoreRef.store?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled
   const { isEvCashoutEnabled } = StoreRef.store?.AppStaticConfigStore?.evCashoutConfig || {}
+  const { isSplashV2Enabled, splashSharedAmountPercentage } = StoreRef.store?.AppStaticConfigStore?.splashThePotV2Config || {}
+
   if (!isInteractiveRitEnabled && feature.key === LOBBY_TABLE_SPECIFICATIONS_KEY.RUN_IT_MULTIPLE_TIMES) {
     feature.title = 'Run It Twice'
     feature.icon = 'game_feature_icon_rit'
     feature.content = 'When two or more players involved in the hand are all-in and agree to “Run it Twice”, the remaining board will get dealt twice.'
     feature.contents = []
+  }
+
+  if (isSplashV2Enabled && feature.key === LOBBY_TABLE_SPECIFICATIONS_KEY.SPLASH) {
+    feature.title = 'Splash the Pot 2.0'
+    feature.icon = 'splash_v2_icon',
+    feature.content = `Splash the pot feature drops money directly onto your cash game tables randomly in real time. ${Number(splashSharedAmountPercentage)}% of the amount will be divided amongst all the active players before the action even starts. Players will compete for the rest of the ${100 - Number(splashSharedAmountPercentage)}% of the amount.`
   }
 
   if (!isEvCashoutEnabled && feature.key === LOBBY_TABLE_SPECIFICATIONS_KEY.EV_CASHOUT) return null

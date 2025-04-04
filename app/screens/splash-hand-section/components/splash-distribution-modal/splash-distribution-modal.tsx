@@ -2,7 +2,6 @@ import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { images } from '@utils'
 import React, { useRef, forwardRef, useState, useImperativeHandle, Ref } from 'react'
 import { CustomImage, CustomText, CustomView, IconAvatar } from '@components'
-import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { getAvatarIcon } from '@assets'
 import { SwipeModal, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
@@ -10,29 +9,34 @@ import { Winner } from '../splash-list-item/splash-list-item'
 
 import { makeStyles } from './splash-distribution-modal.styles'
 
+export interface SplashDistributionProps {
+  splashSharedAmount: number
+  splashSharedUsers: number
+  winners: Winner[]
+}
+
 export interface SplashDistributionModalRef {
-  show: (winners: Winner[]) => void
+  show: (data: SplashDistributionProps) => void
   hide: () => void
 }
 
 export const SplashDistributionModal = forwardRef((_, ref: Ref<SplashDistributionModalRef>) => {
-  const store = useStores()
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const modalRef = useRef<SwipeModalRef>(null)
-  const [winnersData, setWinnersData] = useState< Winner[]>([])
+  const [winnersData, setWinnersData] = useState<SplashDistributionProps | null>(null)
 
   const hide = useRef(() => {
     modalRef.current?.hide()
   }).current
 
   const onModalHide = useRef(() => {
-    setWinnersData([])
+    setWinnersData(null)
   }).current
 
   useImperativeHandle(ref, () => ({ show: setWinnersData, hide }))
 
-  if (!winnersData?.length) {
+  if (!winnersData?.winners?.length) {
     return null
   }
 
@@ -54,7 +58,7 @@ export const SplashDistributionModal = forwardRef((_, ref: Ref<SplashDistributio
         </CustomView>
       </CustomView>
       <CustomView style={styles.Container}>
-        {winnersData?.map((item, index) => (
+        {winnersData.winners?.map((item, index) => (
           <CustomView key={index}>
             <CustomView style={styles.UserInfoContainer}>
               <CustomView style={styles.UserNameIconContainer}>
@@ -76,13 +80,22 @@ export const SplashDistributionModal = forwardRef((_, ref: Ref<SplashDistributio
               <CustomView style={styles.SplashAmountContainer}>
                 <CustomImage source={images.image_games_tournament_entry} style={styles.RupeeCoinImage} />
                 <CustomText style={styles.SplashAmountText} numberOfLines={1}>
-                  {`₹${convertNumberToCommasKLC(item?.splashAmount || 0, false, true, true)}`}
+                  {`₹${convertNumberToCommasKLC(item?.splashContestedAmount || 0, false, true, true)}`}
                 </CustomText>
               </CustomView>
             </CustomView>
-            {index < winnersData.length - 1 && <CustomView style={styles.LineBreakContainer} />}
+            {index < winnersData.winners?.length - 1 && <CustomView style={styles.LineBreakContainer} />}
           </CustomView>
         ))}
+        {winnersData.splashSharedAmount && winnersData.splashSharedUsers
+          ? (
+            <CustomView style= {styles.SplashSharedContainer}>
+              <CustomImage source={images.image_games_tournament_entry} style={styles.RupeeCoinImage} />
+              <CustomText style={styles.SplashSharedInfo}><CustomText style={styles.SplashSharedAmount}>{`₹${convertNumberToCommasKLC(winnersData.splashSharedAmount || 0, false, true, true)}`} </CustomText>divided among {winnersData?.splashSharedUsers} users</CustomText>
+            </CustomView>
+          )
+          : null}
+
       </CustomView>
     </SwipeModal>
   )

@@ -25,7 +25,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ItemHeaderContainer: {
     paddingHorizontal: 16,
     flexDirection: 'row',
-    height: 52,
+    height: 56,
     justifyContent: 'space-between',
     alignItems: 'center'
   } as ViewStyle,
@@ -267,6 +267,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PreflopHeaderContainer: {
     flexDirection: 'row',
+    justifyContent: 'flex-end',
     gap: 8
   } as ViewStyle,
 
@@ -275,7 +276,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 0.5,
     backgroundColor: colors.palette.yellowED,
     borderRadius: 4,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   SplashType: {
@@ -291,5 +292,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.bold,
     lineHeight: 12,
     color: colors.palette.brown763
+  } as TextStyle,
+
+  SharedBonusText: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    marginTop: 4
   } as TextStyle
 })

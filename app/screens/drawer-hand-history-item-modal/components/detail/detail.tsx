@@ -107,15 +107,18 @@ const DetailItem = (props): JSX.Element => {
   const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
   const { frontCardType, backCardType } = currentTheme
 
-  const { type, tableCards, usersAction, isLastActionRound, bigBlind, handData } = props
-  const { splashAmount, megaSplashDropped, isBombPot, bombAnte, isInteractive, tableRitCards, tableRit2Cards, doubleBoardCards } = handData
-  const filteredTableCards = tableCards.filter(card => card !== 'folded')
+  const { type, tableCards, usersAction, isLastActionRound, bigBlind, handData, splashData } = props
 
-  const HeaderComponent = (): JSX.Element  => (
+  const { splashAmount, megaSplashDropped, isBombPot, bombAnte, isInteractive, tableRitCards, tableRit2Cards, doubleBoardCards } = handData
+  const filteredTableCards = tableCards.filter((card) => card !== 'folded')
+
+  const HeaderComponent = (): JSX.Element => (
     <CustomView style={styles.ItemHeaderContainer}>
       <CustomView style={styles.ItemHeader}>
         <CustomText style={styles.ItemHeaderText}>{type}</CustomText>
-        {isInteractive && isLastActionRound && (tableRit2Cards.length || tableRitCards.length) && <CustomImage source={getImage(tableRit2Cards.length ? 'rit_plus_one' : 'rit')} style={styles.RitIcon} contentFit={'contain'} />}
+        {isInteractive && isLastActionRound && (tableRit2Cards.length || tableRitCards.length) && (
+          <CustomImage source={getImage(tableRit2Cards.length ? 'rit_plus_one' : 'rit')} style={styles.RitIcon} contentFit={'contain'} />
+        )}
       </CustomView>
       {tableCards.length && type !== 'Pre-Flop'
         ? (
@@ -134,23 +137,26 @@ const DetailItem = (props): JSX.Element => {
         )
         : splashAmount || isBombPot
           ? (
-            <CustomView style={styles.PreflopHeaderContainer}>
-              {splashAmount
-                ? (
-                  <CustomView style={styles.SplashDetailHeaderContainer}>
-                    <CustomFastText style={styles.SplashType}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH`}</CustomFastText>
-                    <CustomFastText style={styles.SplashAmount}>{convertNumberToCommasKLC(splashAmount, false, true)}</CustomFastText>
-                  </CustomView>
-                )
-                : null}
-              {isBombPot
-                ? (
-                  <CustomView style={styles.SplashDetailHeaderContainer}>
-                    <CustomFastText style={styles.SplashType}>BOMB POT</CustomFastText>
-                    <CustomFastText style={styles.SplashAmount}>{`${bombAnte / bigBlind}BB Ante`}</CustomFastText>
-                  </CustomView>
-                )
-                : null}
+            <CustomView>
+              <CustomView style={styles.PreflopHeaderContainer}>
+                {splashAmount
+                  ? (
+                    <CustomView style={styles.SplashDetailHeaderContainer}>
+                      <CustomFastText style={styles.SplashType}>{`${megaSplashDropped ? 'MEGA ' : ''}SPLASH`}</CustomFastText>
+                      <CustomFastText style={styles.SplashAmount}>{convertNumberToCommasKLC(splashAmount, false, true)}</CustomFastText>
+                    </CustomView>
+                  )
+                  : null}
+                {isBombPot
+                  ? (
+                    <CustomView style={styles.SplashDetailHeaderContainer}>
+                      <CustomFastText style={styles.SplashType}>BOMB POT</CustomFastText>
+                      <CustomFastText style={styles.SplashAmount}>{`${bombAnte / bigBlind}BB Ante`}</CustomFastText>
+                    </CustomView>
+                  )
+                  : null}
+              </CustomView>
+              {splashData?.sharedAmount ? <CustomFastText style ={styles.SharedBonusText}>{`${convertNumberToCommasKLC(splashData.sharedAmount ?? 0, true, false, false)} Splash divided among ${splashData.numberOfPlayers} players`}</CustomFastText> : null}
             </CustomView>
           )
           : (
@@ -210,6 +216,7 @@ export const Detail = observer((props: DetailProps) => {
 
   const { flop, preFlop, river, turn, ante } = store.GamingHistoryStore.handsData[handId]?.detailList || {}
   const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
+  const gameSplashData = store.GamingHistoryStore.handsData[handId]?.gameSplashDetails || {}
   const { evRoundName = null } = summaryData.length > 0 && summaryData[0]
 
   const flatListRef = useRef<FlatList>(null)
@@ -286,6 +293,7 @@ export const Detail = observer((props: DetailProps) => {
         ? (
           <DetailItem
             handData={handData}
+            splashData={gameSplashData}
             type={item.type}
             {...item.data}
             isLastActionRound={index === sections.length - 2}

@@ -1,8 +1,11 @@
+import { CARD_ASPECT_RATIO } from '@assets'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-const DEFINED_SCALE = 16
+const DEFINED_SCALE = 12
+const CARD_WIDTH = 23.5
+const CARD_HEIGHT = CARD_WIDTH / CARD_ASPECT_RATIO
 
 export const styles = StyleSheet.create({
   ScrollView: {
@@ -43,7 +46,8 @@ export const styles = StyleSheet.create({
 
   Item: {
     flexDirection: 'row',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    paddingHorizontal: 4
   } as ViewStyle,
 
   HeaderContainer: {
@@ -51,10 +55,11 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: 12,
     backgroundColor: colors.palette.blueE2C,
     flexDirection: 'row',
-    alignItem: 'center',
+    alignItems: 'center',
     justifyContent: 'space-between',
     padding: DEFINED_SCALE,
-    paddingTop: DEFINED_SCALE / 2
+    paddingVertical: DEFINED_SCALE * 1.5,
+    paddingBottom: 26
   } as ViewStyle,
 
   LeftHeaderContainer: {
@@ -64,11 +69,14 @@ export const styles = StyleSheet.create({
   PotDetails: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: DEFINED_SCALE,
-    paddingVertical: 10,
-    alignItems: 'center',
+    padding: DEFINED_SCALE,
     borderBottomWidth: 0.5,
     borderColor: colors.palette.gray34
+  } as ViewStyle,
+
+  PotAmountContainer: {
+    alignItems: 'flex-end',
+    gap: 8
   } as ViewStyle,
 
   BombPotContainer: {
@@ -91,8 +99,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HoleCards: {
-    height: 32,
-    marginLeft: 4,
+    height: CARD_HEIGHT,
+    width: CARD_WIDTH,
     marginTop: 2
   } as ViewStyle,
 
@@ -232,10 +240,11 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CardIcon: {
-    width: 23.5,
-    height: 32.5,
-    borderRadius: 3,
-    marginLeft: -4
+    width: CARD_WIDTH,
+    height: CARD_HEIGHT,
+    borderWidth: 1,
+    borderRadius: 4,
+    borderColor: colors.palette.black10
   } as ViewStyle,
 
   CommunityCardsContainer: {
@@ -402,5 +411,46 @@ export const styles = StyleSheet.create({
   PlayerSpecialFeature: {
     flexDirection: 'row',
     gap: 8
+  } as ViewStyle,
+
+  SplashInfoIcon: {
+    padding: 4,
+    backgroundColor: colors.palette.black1C1,
+    borderRadius: 6,
+    borderColor: colors.palette.orangeE9C,
+    borderWidth: 1,
+    minWidth: 65,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  SplashInfoIconText: {
+    fontSize: 10,
+    color: colors.palette.orangeE9C,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  SharedBonusText: {
+    fontSize: 10,
+    color: colors.palette.white,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  InitialCardBack: {
+    marginLeft: 0
+  } as ImageStyle,
+
+  NextCardBack: {
+    marginLeft: -5.5
+  } as ImageStyle,
+
+  InitialCardWithoutBorder: {
+    borderWidth: 0,
+    marginLeft: 0
+  } as ViewStyle,
+
+  NextCardWithoutBorder: {
+    borderWidth: 0,
+    marginLeft: -5.5
   } as ViewStyle
 })

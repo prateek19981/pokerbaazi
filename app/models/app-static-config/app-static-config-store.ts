@@ -109,6 +109,7 @@ import { ticketRefundConfig } from './ticket-refund-config.ts'
 import { moneyMakerConfig } from './money-maker-config'
 import { messageConfig } from './message-config.ts'
 import { pbUpgradeConfig } from './pb-upgrade-config.ts'
+import { splashThePotV2Config } from './splash-the-pot-v2-config.ts'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -190,6 +191,7 @@ export const AppStaticConfigData = {
   ofcRewardsConfig,
   raiseABugConfig,
   splashThePotConfig,
+  splashThePotV2Config,
   festivitiesConfig,
   rafConfig,
   userSegmentConfig,
@@ -471,6 +473,7 @@ export const AppStaticConfigModel = types
     ofcGameConfig: types.frozen(AppStaticConfigData.ofcGameConfig),
     ofcRewardsConfig: types.frozen(AppStaticConfigData.ofcRewardsConfig),
     splashThePotConfig: types.frozen(AppStaticConfigData.splashThePotConfig),
+    splashThePotV2Config: types.frozen(AppStaticConfigData.splashThePotV2Config),
     festivitiesConfig: types.frozen(AppStaticConfigData.festivitiesConfig),
     userSegmentConfig: types.frozen(AppStaticConfigData.userSegmentConfig),
     tournamentWinnersConfig: types.frozen(AppStaticConfigData.tournamentWinnersConfig),

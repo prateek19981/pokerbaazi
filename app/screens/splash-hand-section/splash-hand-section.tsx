@@ -25,7 +25,7 @@ interface ISplashTabs {
   label: string
 }
 
-const TABS :ISplashTabs[] = [
+const TABS: ISplashTabs[] = [
   {
     tabKey: SPLASH_HAND_SECTION_TABS.splashWinners.tabKey,
     name: SPLASH_HAND_SECTION_TABS.splashWinners.name,
@@ -40,7 +40,7 @@ const TABS :ISplashTabs[] = [
     tabKey: SPLASH_HAND_SECTION_TABS.faqs.tabKey,
     name: SPLASH_HAND_SECTION_TABS.faqs.name,
     label: SPLASH_HAND_SECTION_TABS.faqs.label
-  },
+  }
 ]
 
 export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = observer(({ route }) => {
@@ -54,7 +54,7 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
 
   const splashModalRef = useRef<SplashDistributionModalRef>(null)
 
-  const translateY = useRef(new Animated.Value(tabName === SPLASH_HAND_SECTION_TABS.faqs.name ? FILTERS_CONTAINER_HEIGHT: 0)).current
+  const translateY = useRef(new Animated.Value(tabName === SPLASH_HAND_SECTION_TABS.faqs.name ? FILTERS_CONTAINER_HEIGHT : 0)).current
   const isFiltersVisible = useRef(true)
   const scrollYPosition = useRef(0)
 
@@ -94,7 +94,7 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
         />
       </Animated.View>
     </View>
-    ), [])
+  ), [])
 
   const onScrollListener = useRef((e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const newScrollYPosition = e?.nativeEvent?.contentOffset?.y
@@ -109,7 +109,7 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
           Animated.timing(translateY, {
             toValue: -FILTERS_CONTAINER_HEIGHT,
             useNativeDriver: true,
-            duration: 500,
+            duration: 500
           }).start()
         }
       } else if (direction === 'down') {
@@ -118,7 +118,7 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
           Animated.timing(translateY, {
             toValue: 0,
             useNativeDriver: true,
-            duration: 500,
+            duration: 500
           }).start()
         }
       }
@@ -128,17 +128,15 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
 
   const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 3)
 
-  const getTabOptions = useCallback((label: string) => {
-    return {
-      tabBarItemStyle: [styles.TabBarItem],
-      tabBarLabel: ({ focused }) => <CustomText style={[styles.LabelStyle, {
-        color: focused
-          ? colors.bottomTabNavigatorIconColorActive
-          : colors.bottomTabNavigatorIconColorInactive,
-        fontWeight: focused ? LABEL_FONT_WEIGHT_FOCUSSED : LABEL_FONT_WEIGHT_UNFOCUSSED
-      }]}>{label}</CustomText>,
-    }
-  }, [])
+  const getTabOptions = useCallback((label: string) => ({
+    tabBarItemStyle: [styles.TabBarItem],
+    tabBarLabel: ({ focused }) => <CustomText style={[styles.LabelStyle, {
+      color: focused
+        ? colors.bottomTabNavigatorIconColorActive
+        : colors.bottomTabNavigatorIconColorInactive,
+      fontWeight: focused ? LABEL_FONT_WEIGHT_FOCUSSED : LABEL_FONT_WEIGHT_UNFOCUSSED
+    }]}>{label}</CustomText>
+  }), [])
 
   const renderTab = useRef((tab: ISplashTabs) => {
     const isFaqTab = tab.tabKey === SPLASH_HAND_SECTION_TABS.faqs.tabKey
@@ -162,10 +160,8 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
     }
   }).current
 
-  useEffect(() => {
-    return () => {
-      store.SplashHandLeaderboardStore.clearList()
-    }
+  useEffect(() => () => {
+    store.SplashHandLeaderboardStore.clearList()
   }, [])
 
   return (

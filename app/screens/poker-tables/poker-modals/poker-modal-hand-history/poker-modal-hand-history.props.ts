@@ -33,3 +33,8 @@ export enum TAB_ITEMS {
   SUMMARY ='Summary',
   NONE = 'none'
 }
+
+export enum StyleType {
+  IMAGE = 'image',
+  VIEW = 'view'
+}

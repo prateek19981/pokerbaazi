@@ -3,6 +3,8 @@ import { fonts } from '@theme'
 import { Device } from '@utils'
 import { HAND_HISTORY_LIST_PADDING_BOTTOM } from '@constants'
 
+const DEFINED_SCALE = 12
+
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     FullFlex: {
@@ -43,7 +45,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     BodyContainer: {
       flexDirection: 'row',
       justifyContent: 'space-between',
-      alignItems: 'flex-end'
+      alignItems: 'flex-start'
     } as ViewStyle,
 
     ActionTextContainer: {
@@ -168,13 +170,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     SummaryCardHeader: {
       flexDirection: 'row',
       paddingHorizontal: 16,
-      height: 52,
       justifyContent: 'space-between',
-      alignItems: 'center'
-    } as ViewStyle,
-
-    TripleBoardCardHeader: {
-      height: 76
+      alignItems: 'center',
+      paddingVertical: DEFINED_SCALE * 1.5,
+      paddingBottom: 28
     } as ViewStyle,
 
     SummaryCard: {
@@ -358,5 +357,5 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: colors.palette.black212,
       fontSize: 12,
       fontFamily: fonts.medium
-    } as TextStyle,
+    } as TextStyle
   })

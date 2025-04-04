@@ -152,10 +152,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   KnowMoreText: {
-    color: colors.palette.blue4A,
+    color: colors.palette.white,
+    textDecorationLine: 'underline',
     fontSize: 11,
     lineHeight: 14,
-    fontFamily: fonts.semibold
+    fontFamily: fonts.regular
   } as TextStyle
 
 })

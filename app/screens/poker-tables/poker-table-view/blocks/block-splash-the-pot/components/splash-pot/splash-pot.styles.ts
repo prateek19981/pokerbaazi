@@ -4,7 +4,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Z_INDEX_BLOCKS } from '../../../../poker-table-view.config'
 
 export const IMAGE_RATIO = 119 / 105
-export const IMAGE_SIZE = 52 * Device.tableScale
+export const IMAGE_SIZE = 16 * Device.tableScale
 export const styles = StyleSheet.create({
 
   Container: {
@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     top: -Device.tableShift,
     left: -Device.tableShiftHorizontal,
     width: Device.screenWidth,
-    height: Device.screenHeight,
+    height: Device.screenHeight
   } as ViewStyle,
 
   SplashDropWrapper: {
@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignSelf: 'center',
     top: Device.tableShift + (320 * Device.tableScale),
-    width: (IMAGE_SIZE) + 100 * Device.tableScale,
+    width: (IMAGE_SIZE) + 100 * Device.tableScale
   } as ViewStyle,
 
   SplashPotContainer: {
@@ -30,12 +30,12 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   SplashPot: {
     height: IMAGE_SIZE * IMAGE_RATIO,
-    width: IMAGE_SIZE,
+    width: IMAGE_SIZE
   } as ImageStyle,
 
   SplashAmountContainer: {
@@ -48,11 +48,11 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.yellow85,
     alignItems: 'center',
     justifyContent: 'center',
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as ViewStyle,
 
   MegaSplashAmountContainer: {
-    borderColor: colors.palette.goldBF5,
+    borderColor: colors.palette.goldBF5
   } as ViewStyle,
 
   SplashAmountTextContainer: {
@@ -63,7 +63,7 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.brown966,
     alignItems: 'center',
     justifyContent: 'center',
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as ViewStyle,
 
   SplashAmount: {
@@ -74,6 +74,6 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginHorizontal: 6 * Device.tableScale,
     marginVertical: 0.6 * Device.tableScale
-  } as TextStyle,
+  } as TextStyle
 
 })

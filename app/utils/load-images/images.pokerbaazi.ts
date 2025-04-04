@@ -199,6 +199,8 @@ export const images = {
   'image_time_bank_rule_2': getSource(require('../../screens/poker-tables/poker-table-view/assets/time-bank-rule-2.webp')),
   'image_splash_the_pot_rule_1': getSource(require('../../screens/poker-tables/poker-table-view/assets/splash-the-pot-rule-1.webp')),
   'image_splash_the_pot_rule_2': getSource(require('../../screens/poker-tables/poker-table-view/assets/splash-the-pot-rule-2.webp')),
+  'image_splash_the_pot_v2_rule_1': getSource(require('../../screens/poker-tables/poker-table-view/assets/splash-the-pot-v2-rule-1.webp')),
+  'image_splash_the_pot_v2_rule_2': getSource(require('../../screens/poker-tables/poker-table-view/assets/splash-the-pot-v2-rule-2.webp')),
   'image_extra_time_button': getSource(require('../../screens/poker-tables/poker-table-view/assets/extra-time-button.webp')),
   'image_extra_time_button_clicked': getSource(
     require('../../screens/poker-tables/poker-table-view/assets/extra-time-button-clicked.webp')
@@ -229,6 +231,7 @@ export const images = {
   'image_chip_green': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip-green.webp')),
   'image_chip_purple': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip-purple.webp')),
   'image_chip_yellow': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip-yellow.webp')),
+  'image_chip_golden': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip-golden.webp')),
 
   'image_stack_chip_default': getSource(
     require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/stack-chip.webp')

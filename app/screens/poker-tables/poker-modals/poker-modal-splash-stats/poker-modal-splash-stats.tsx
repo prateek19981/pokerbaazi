@@ -72,11 +72,14 @@ const StatsHeader = (props: SplashStatsHeaderProps): React.JSX.Element => {
   const stakeType = getStakeType(`${stake}`.toLowerCase())
   const showPromotionalBanner = store.AppStaticConfigStore.splashThePotConfig?.splashPromotionBannerStakes?.[bigBlind]
 
+  const { isSplashV2Enabled } = store.AppStaticConfigStore?.splashThePotV2Config || {}
+  const statImage = isSplashV2Enabled ? 'splash_v2_stats_icon' : 'splash_stats_icon'
+
   return (
     <CustomView style={[styles.StatsHeaderContainer, showPromotionalBanner ? styles.StatsDarkHeader : {}]}>
       <CustomView style={styles.SplashHeaderTextContainer}>
         <CustomView style={styles.SplashHeadingContainer}>
-          <CustomImage source={getImage('splash_stats_icon')} contentFit={'contain'} style={styles.SplashIcon} />
+          <CustomImage source={getImage(statImage)} contentFit={'contain'} style={styles.SplashIcon} />
           <CustomFastText style={styles.SplashDropsHeading}>Splash Drops</CustomFastText>
         </CustomView>
         <CustomView style={styles.SplashTimeInfoContainer}>
@@ -232,6 +235,7 @@ export const PokerModalSplashStats = memo(forwardRef((_: PokerModalSplashStatsPr
 
     const result: SplashStatsResponse = await store.SplashHandLeaderboardStore.fetchTableSplashStats(payload)
     if (result) {
+      console.log('result', result)
       const bigBlind = gameState?.gameBigBlind || 1
       const smallBlind = gameState?.gameSmallBlind || 1
       const splashPool = Object.values(result.splashPoolContributors || []).reduce((poolSum, item) => poolSum + item, 0)
@@ -340,6 +344,7 @@ export const PokerModalSplashStats = memo(forwardRef((_: PokerModalSplashStatsPr
       renderContent={true}
       onModalShow={onModalShow}
     >
+      {console.log(statsData)}
       {!statsData.loaded
         ? <Loader />
         : (
@@ -350,6 +355,7 @@ export const PokerModalSplashStats = memo(forwardRef((_: PokerModalSplashStatsPr
               gameId={statsData?.gameId}
             />
             <CustomView style={styles.StatsListContainer}>
+              {console.log(statsData.splashPool)}
               {statsData.splashPool
                 ? (
                   <CustomImageBackground style={styles.SplashPoolContainer} contentFit={'contain'} source={getImage('splash_pool_icon')}>

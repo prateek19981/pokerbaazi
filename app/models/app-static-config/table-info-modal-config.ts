@@ -8,7 +8,8 @@ export const tableInfoModalConfig = {
     'splashThePot',
     'timeBank',
     'superHoldem',
-    'aof'
+    'aof',
+    'splashThePotV2'
   ],
   evCashout: {
     description: [
@@ -145,6 +146,28 @@ export const tableInfoModalConfig = {
       }
     ],
     header: 'Introducing Splash the Pot',
+    note: 'Hands to be ‘Splashed’ and the splash rewards are selected using our Random Number Generator (RNG).',
+    imageWidth: 60,
+    imageHeight: 71.2,
+    buttons: [
+      {
+        key: 'understood',
+        label: 'Understood'
+      }
+    ]
+  },
+  splashThePotV2: {
+    description: [
+      {
+        image: 'image_splash_the_pot_v2_rule_1',
+        text: 'Splash the Pot is a unique game feature that drops money directly onto your cash game table in random hands!'
+      },
+      {
+        image: 'image_splash_the_pot_v2_rule_2',
+        text: 'Pots are boosted as an ante with real money, in real-time! Splashes can range from 5BB to a whopping 1000BB. Now, __SHARED_PERCENTAGE__% of the amount will be divided amongst all seated players before the action starts!. Players will be competing for rest of __REMAINING__%.'
+      }
+    ],
+    header: 'Introducing Splash The Pot 2.0',
     note: 'Hands to be ‘Splashed’ and the splash rewards are selected using our Random Number Generator (RNG).',
     imageWidth: 60,
     imageHeight: 71.2,

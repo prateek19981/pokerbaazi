@@ -14,9 +14,9 @@ import { PokerTableModelOFC, PokerTableViewOFC } from './poker-table-view-ofc'
 import { AllDecks } from '@assets'
 
 interface PokerTableThemes {
-  backgroundType: 'classic'|'modern'|'futuristic'|'retro'|'theme5'|'theme6'
-  backCardType: 'classic'|'fullColor'|'fourColor'|'bigFoot'
-  frontCardType: 'classic'|'fullColor'|'fourColor'|'bigFoot'
+  backgroundType: 'classic' | 'modern' | 'futuristic' | 'retro' | 'theme5' | 'theme6'
+  backCardType: 'classic' | 'fullColor' | 'fourColor' | 'bigFoot'
+  frontCardType: 'classic' | 'fullColor' | 'fourColor' | 'bigFoot'
 }
 
 interface PokerTableChatOptions {
@@ -310,7 +310,7 @@ const pokerTableMainActions = (self) => ({
     return null
   },
 
-  getNextActiveTable: (currentlyActiveTable: PokerTableType): PokerTableType| null => {
+  getNextActiveTable: (currentlyActiveTable: PokerTableType): PokerTableType | null => {
     if (self.openTables.length === 1) {
       return null
     }
@@ -524,7 +524,8 @@ const pokerTableModalProps = {
   rabbitTapEmoji: types.optional(types.boolean, true),
   preflopExtraTimerInfoCount: types.optional(types.number, 0),
   preflopExtraTimerSheetCount: types.optional(types.number, 0),
-  splashThePotInfoSheetCount: types.optional(types.number, 0)
+  splashThePotInfoSheetCount: types.optional(types.number, 0),
+  splashThePotV2InfoSheetCount: types.optional(types.number, 0)
 }
 
 const pokerTableSettingsActions = (self) => ({
@@ -659,6 +660,14 @@ const pokerTableSettingsActions = (self) => ({
 
   incrementSplashThePotInfoSheetCount: (): void => {
     self.splashThePotInfoSheetCount += 1
+  },
+
+  incrementsplashThePotV2InfoSheetCount: (): void => {
+    self.splashThePotV2InfoSheetCount += 1
+  },
+
+  resetsplashThePotV2InfoSheetCount: (): void => {
+    self.splashThePotV2InfoSheetCount = 0
   },
 
   resetSplashThePotInfoSheetCount: (): void => {
@@ -886,7 +895,7 @@ const newServerTableMainActions = (self) => ({
       return { success: true }
     } catch (err) {
       Logger.error(`PokerTableMain::fetchAutoOpenTables - error: ${err}`, err)
-      return { success: false }
+      return { err, success: false }
     }
   }),
   clearPlayerNotes: function () {

@@ -29,13 +29,13 @@ export interface SplashAnimationProps {
 }
 
 export const activeBackgroundColor = colors.palette.blackT80
-export const darkBackgroundColor = colors.palette.black1
+export const darkBackgroundColor = colors.palette.blackT80
 export const transparentBackgroundColor = colors.palette.transparent
 
 enum BACKGROUND_DURATIONS {
-  NORMAL_FADE_IN= 2700,
+  NORMAL_FADE_IN = 2700,
   NORMAL_FADE_OUT = 1200,
-  MEGA_FADE_IN= 3000,
+  MEGA_FADE_IN = 3000,
   MEGA_FADE_OUT = 9200,
   SHOW_DELAY = 860,
   ACTIVE = 1000,
@@ -63,7 +63,7 @@ const SplashAnimationComponent = forwardRef((props: SplashAnimationProps, ref: F
 
   const splashBackgroundAnimatedStyle = useAnimatedStyle(() => ({
     backgroundColor: backgroundColor.value,
-    opacity: backgroundOpacity.value,
+    opacity: backgroundOpacity.value
   }), [])
 
   const onTeaseAnimationFinished = useRef(() => {
@@ -126,16 +126,18 @@ const SplashAnimationComponent = forwardRef((props: SplashAnimationProps, ref: F
     }
   }, [splashData])
 
-  useImperativeHandle(ref, () => ({ showSplashAnimation, showSplashWinnerAnimation, reset  }))
+  useImperativeHandle(ref, () => ({ showSplashAnimation, showSplashWinnerAnimation, reset }))
 
   return (
     <>
-      {splashData?.dropAmount === 0 && splashData.animate ? (
-        <SplashThePotAnimationTease
-          onTeaseAnimationStarted={onSplashAnimationStarted}
-          onTeaseAnimationFinished={onTeaseAnimationFinished}
-        />
-      ) : null}
+      {splashData?.dropAmount === 0 && splashData.animate
+        ? (
+          <SplashThePotAnimationTease
+            onTeaseAnimationStarted={onSplashAnimationStarted}
+            onTeaseAnimationFinished={onTeaseAnimationFinished}
+          />
+        )
+        : null}
       <SplashPotWrapper
         ref={splashPotWrapperRef}
         splashData={splashData}

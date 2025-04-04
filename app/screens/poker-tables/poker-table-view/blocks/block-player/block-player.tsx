@@ -3,7 +3,7 @@ import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle,
 import { Pressable, ViewStyle } from 'react-native'
 import Animated, { SharedValue, useAnimatedStyle } from 'react-native-reanimated'
 
-import { IAICMemberData, useStores } from '@models'
+import { IAICMemberData, PokerTableType, useStores } from '@models'
 import { Device } from '@utils'
 import { ACTIVE_AVATAR } from '@constants'
 
@@ -13,7 +13,7 @@ import { BlockPlayerTurnsBadge, StatusLabels, StatusLabelsRef } from './status-l
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { BountyChips, BountyChipsRef } from './bounty-chips/bounty-chips'
 import { LayoutType } from '../../import/use-game-points-layout'
-import { Seat, SeatRef, WinType, WinTypeRef, EvCashoutType, EvCashoutTypeRef, EvCashout } from './components'
+import { Seat, SeatRef, WinType, WinTypeRef, EvCashoutType, EvCashoutTypeRef, EvCashout, SplashSharedAmount, ISplashSharedAmountRef } from './components'
 
 import { styles } from './block-player.styles'
 import { AicPowerUp, AicPowerUpRef } from './components/aic-power-up'
@@ -26,6 +26,7 @@ export interface BlockPlayerProps {
   seatIndex?: number
   blocksNotInitialized: SharedValue<boolean>
   onPress?: (seatIndex: number, lbRank: number) => void
+  table: PokerTableType
 }
 
 export interface BlockPlayerRef {
@@ -49,12 +50,17 @@ export interface BlockPlayerRef {
   isCrownVisible: () => boolean
   setEvCashoutType: (type: EvCashout) => void
   setAICData: (aicData: IAICMemberData | undefined | null) => void
+  showSplashWinner: () => void
+  showSplashSharedLottie: (amount: number, isCurrentUser: boolean) => void
+  showSplashSharedAmount: (amount: number) => void
+  hideSplashSharedAnimation: () => void
 }
 
 export interface BlockPlayersProps {
   points: PlayerPoints
   blocksNotInitialized: SharedValue<boolean>
   onPress?: (seatIndex: number) => void
+  table: PokerTableType
 }
 
 export interface BlockPlayersRef {
@@ -64,19 +70,21 @@ export interface BlockPlayersRef {
 
 export const OPPONENT_POWER_UP_RESET_DELAY = 4000
 
+export const SPLASH_SHOW_AMOUNT_DELAY = 2100
+
 const AnimatedPress = Animated.createAnimatedComponent(Pressable)
 
 export type { BlockPlayerTurnsBadge }
 
 export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRef<BlockPlayerRef>) => {
 
-  const { point, onPress, seatIndex = -1, blocksNotInitialized } = props
+  const { point, onPress, seatIndex = -1, blocksNotInitialized, table } = props
   const store = useStores()
 
   const seatRef = useRef<SeatButtonRef>(null)
   const statusRef = useRef<StatusLabelsRef>(null)
   const bountyChipRef = useRef<BountyChipsRef>(null)
-
+  const splashSharedAmountRef = useRef<ISplashSharedAmountRef>(null)
   const playerSeatRef = useRef<SeatRef>(null)
   const winTypeRef = useRef<WinTypeRef>(null)
   const evCashoutTypeRef = useRef<EvCashoutTypeRef>(null)
@@ -124,6 +132,14 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     }
   }).current
 
+  const onSharedLottieFinish = useRef((amount: number): void => {
+    table?.c?.fireAnimationEvent('table-show-shared-splash-amount', { amount })
+  }).current
+
+  const showSplashSharedAnimation = useRef((amount: number, isCurrentUser: boolean): void => {
+    splashSharedAmountRef.current?.show(amount, isCurrentUser)
+  }).current
+
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
@@ -131,10 +147,6 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     setUsername: (value: string): void => {
       playerSeatRef.current?.setUsername(value)
-    },
-
-    showTooltip: (value: boolean): void => {
-      playerSeatRef.current?.showTooltip(value)
     },
 
     getBalance: (): string | undefined => playerSeatRef.current?.getBalance(),
@@ -199,7 +211,21 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       evCashoutTypeRef.current?.showEvCashoutType(type)
     },
 
-    setAICData
+    setAICData,
+
+    showSplashWinner: (): void => {
+      playerSeatRef.current?.showSplashWinner()
+    },
+
+    showSplashSharedLottie: showSplashSharedAnimation,
+
+    showSplashSharedAmount: (amount: number): void => {
+      splashSharedAmountRef.current?.show(amount, false)
+    },
+
+    hideSplashSharedAnimation: (): void => {
+      splashSharedAmountRef.current?.hide()
+    }
 
   }))
 
@@ -214,6 +240,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         <AicPowerUp ref={aicPowerUpParticlesRef} />
         <SeatButton ref={seatRef} />
         <WinType ref={winTypeRef} />
+        <SplashSharedAmount ref={splashSharedAmountRef} onLottieFinish={onSharedLottieFinish} />
         <Seat ref={playerSeatRef} />
         <EvCashoutType ref={evCashoutTypeRef} />
       </AnimatedPress>
@@ -284,7 +311,7 @@ export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderP
 })
 
 export const BlockPlayers = forwardRef((props: BlockPlayersProps, ref: Ref<BlockPlayersRef>) => {
-  const { points, blocksNotInitialized, onPress } = props
+  const { points, blocksNotInitialized, onPress, table } = props
 
   const playerRefs = useRef<BlockPlayerRef[] | null[]>([])
 
@@ -294,6 +321,6 @@ export const BlockPlayers = forwardRef((props: BlockPlayersProps, ref: Ref<Block
   }))
 
   return (<>
-    {points.seats?.map((point, seatIndex) => <BlockPlayer key={seatIndex} point={point} seatIndex={seatIndex} onPress={onPress} blocksNotInitialized={blocksNotInitialized} ref={(playerRef) => { playerRefs.current[seatIndex] = playerRef }} />)}
+    {points.seats?.map((point, seatIndex) => <BlockPlayer key={seatIndex} table={table} point={point} seatIndex={seatIndex} onPress={onPress} blocksNotInitialized={blocksNotInitialized} ref={(playerRef) => { playerRefs.current[seatIndex] = playerRef }} />)}
   </>)
 })

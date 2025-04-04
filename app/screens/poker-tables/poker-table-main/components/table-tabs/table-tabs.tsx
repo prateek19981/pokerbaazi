@@ -55,6 +55,8 @@ export const TableTabs = observer(forwardRef((props: TableTabsProps, ref: Ref<Ta
   const { handleOpenTable, onJoinSimilarPress } = props
   const store = useStores()
 
+  const { isSplashV2Enabled } = store.AppStaticConfigStore?.splashThePotV2Config || {}
+
   const { isEnabled: areFestivitiesEnabled, enabledLobbyTypes } = store.AppStaticConfigStore?.festivitiesConfig || {}
   const displayFestivities = areFestivitiesEnabled && enabledLobbyTypes && enabledLobbyTypes.includes(store.PokerTables.activeTable?.lobbyId as number)
 
@@ -145,7 +147,7 @@ export const TableTabs = observer(forwardRef((props: TableTabsProps, ref: Ref<Ta
                   <>
                     {!cards[index]?.length ?
                       isSplash
-                        ? <CustomLottieView style={styles.TeaseLottie} source={Lotties.SplashPotTease} autoPlay={true} loop={false} resizeMode={'contain'} />
+                        ? <CustomLottieView style={styles.TeaseLottie} source={isSplashV2Enabled ? Lotties.SplashPotTeaseV2 : Lotties.SplashPotTease} autoPlay={true} loop={false} resizeMode={'contain'} />
                         : (
                           <CustomFastText style={styles.PokerTableTabsButtonTitle}>
                             {GameVariantsShort[table?.gameId || 1]?.toUpperCase() || ''}

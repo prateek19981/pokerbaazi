@@ -10,6 +10,7 @@ import { getPointCoordinates } from '../../import/use-game-points-native'
 import { DURATION_TYPE, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 import { TimelineConstants } from '../block-splash-the-pot'
 import { styles } from './block-winner.styles'
+import { useStores } from '@models'
 
 export interface BlockWinnerProps {
   point: FloatingPoint
@@ -21,15 +22,15 @@ export interface BlockWinnerProps {
 
 export interface BlockWinnerRef {
   show: (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean, isSplashPotWinner?: boolean) => Promise<void>
-  hide: (animate: boolean) => Promise<void>
-  reset: (animate?: boolean) => Promise<void>
+  hide: (animate: boolean) => void
+  reset: (animate?: boolean) => void
 }
 
 export interface WinnerAmountRef {
-  setAmountData: (amountData: { amount: string, isBB: boolean }) => void
+  setAmountData: (amountData: { amount: string; isBB: boolean }) => void
 }
 
-const glowSource = images['image_winner_top_glow']
+const glowSource = images.image_winner_top_glow
 
 const WinnerAmount = forwardRef((_, ref: Ref<WinnerAmountRef>) => {
   const [amountData, setAmountData] = useState({
@@ -54,6 +55,9 @@ enum LOTTIE_TYPE {
 
 export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRef<BlockWinnerRef>) => {
 
+  const store = useStores()
+  const { isSplashV2Enabled } = store.AppStaticConfigStore?.splashThePotV2Config || {}
+
   const { point, visible = false, blocksNotInitialized, duration: DURATION } = props
 
   const visibility = useSharedValue(visible ? 1 : 0, true)
@@ -69,7 +73,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
       case LOTTIE_TYPE.BUTTON:
         return Lotties.WinnerButton
       case LOTTIE_TYPE.SPLASH:
-        return Lotties.SplashPotWinner
+        return isSplashV2Enabled ? Lotties.SplashPotWinnerV2 : Lotties.SplashPotWinner
       default:
         return Lotties.WinnerNew
     }
@@ -106,20 +110,22 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
 
     const coords = getPointCoordinates(params.value, seatShiftTimeline)
 
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity: visibility.value,
-      transform: [
-        { translateX: coords.translateX },
-        { translateY: coords.translateY },
-        { scale: visibility.value },
-      ],
-    } : {
-      opacity: visibility.value,
-      translateX: coords.translateX,
-      translateY: coords.translateY,
-      scaleX: visibility.value,
-      scaleY: visibility.value,
-    }
+    return Device.isIOS || blocksNotInitialized.value
+      ? {
+        opacity: visibility.value,
+        transform: [
+          { translateX: coords.translateX },
+          { translateY: coords.translateY },
+          { scale: visibility.value }
+        ]
+      }
+      : {
+        opacity: visibility.value,
+        translateX: coords.translateX,
+        translateY: coords.translateY,
+        scaleX: visibility.value,
+        scaleY: visibility.value
+      }
   })
 
   const resetSpinningState = useRef(() => {
@@ -179,20 +185,18 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
     resetSpinningState()
   }).current
 
-  const hide = useRef(async (animate: boolean) => {
+  const hide = useRef((animate: boolean) => {
     hideReset(animate, DURATION.WINNER_HIDE)
   }).current
 
-  const reset = useRef(async (animate: boolean = false) => {
+  const reset = useRef((animate: boolean = false) => {
     hideReset(animate, DURATION.RESET)
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide, reset }))
 
-  useEffect(() => {
-    return () => {
-      clearTimeout(timeoutRef.current)
-    }
+  useEffect(() => () => {
+    clearTimeout(timeoutRef.current)
   }, [])
 
   return (
@@ -206,7 +210,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
 })
 
 export interface BlockWinnersProps {
-  ref?: Ref<BlockWinnersRef>,
+  ref?: Ref<BlockWinnersRef>
   duration: DURATION_TYPE
   points: PlayerPoints
   blocksNotInitialized: SharedValue<boolean>
@@ -224,14 +228,14 @@ export const BlockWinners = forwardRef((props: BlockWinnersProps, ref: Ref<Block
   const winnerRefs = useRef<BlockWinnerRef[]>([])
 
   useImperativeHandle(ref, () => ({
-    getByIndex: (winnerIndex) => winnerRefs.current[winnerIndex],
-    getAll: () => winnerRefs.current,
+    getByIndex: (winnerIndex): BlockWinnerRef => winnerRefs.current[winnerIndex],
+    getAll: (): BlockWinnerRef[] => winnerRefs.current
   }))
 
   return (
     <>
       {points.winners.map((point, index) => (
-        <BlockWinner key={`winner-${index}`} duration={duration} ref={(ref) => { winnerRefs.current[index] = ref }} point={point} blocksNotInitialized={blocksNotInitialized} />
+        <BlockWinner key={`winner-${index}`} duration={duration} ref={(ref) => { if (ref) { winnerRefs.current[index] = ref } }} point={point} blocksNotInitialized={blocksNotInitialized} />
       ))}
     </>
   )

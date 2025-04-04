@@ -23,7 +23,7 @@ interface IHandItemCard {
   showHandPlayIcon: boolean
 }
 
-export const EVCashoutTag = ({ fromMSite, evAmount }: { fromMSite: boolean;evAmount: number }): JSX.Element => {
+export const EVCashoutTag = ({ fromMSite, evAmount }: { fromMSite: boolean; evAmount: number }): JSX.Element => {
   if (!fromMSite) {
     return (
       <CustomView style={styles.EVCashoutTagContainer}>

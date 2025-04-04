@@ -103,6 +103,14 @@ export const SplashLotties = {
   SplashPot10thAnniversary: { uri: 'splash_pb_10th_anniversary.lottie' }
 }
 
+export const SplashV2Lotties = {
+  SplashPotNormalV2: { uri: 'splash_pot_normal_v2.lottie' },
+  SplashPotTeaseV2: { uri: 'splash_pot_tease_v2.lottie' },
+  SplashPotMegaV2: { uri: 'splash_pot_mega_v2.lottie' },
+  SplashPotWinnerV2: { uri: 'splash_pot_winner_v2.lottie' },
+  SplashPotWinnerText: { uri: 'splash_pot_winner_text.lottie' }
+}
+
 export const BombPotLotties = {
   BombPot: { uri: 'bomb_pot_bomb.lottie' },
   BombPotSmoke: { uri: 'bomb_pot_smoke.lottie' }
@@ -118,6 +126,7 @@ export const Lotties = {
   ...SplashLotties,
   ...LeaderboardLotties,
   ...BombPotLotties,
+  ...SplashV2Lotties,
 
   /** Game Blocks */
   Timer: { uri: 'timer.lottie' },

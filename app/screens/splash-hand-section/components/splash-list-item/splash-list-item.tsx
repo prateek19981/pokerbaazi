@@ -24,6 +24,7 @@ import { parseAPIHandHistory, transformHandHistory } from '@baazi-games/pb-hand-
 import { PokerModalWinnerPopupUtils } from '../../../poker-tables/poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.utils'
 import { makeStyles } from './splash-list-item.styles'
 import { HandHistory } from '@baazi-games/pb-hand-replayer/src/typings'
+import { SplashDistributionProps } from '../splash-distribution-modal'
 
 export interface Winner {
   rank: number
@@ -33,10 +34,11 @@ export interface Winner {
   username: string
   userId: number
   splashAmount: number
+  splashContestedAmount: number
 }
 
 export interface SplashListItemProps {
-  onPressShowDistributionModal: (winners: Winner[]) => void
+  onPressShowDistributionModal: (data: SplashDistributionProps) => void
   isGlobalList: boolean
   isBiggestSplash: boolean
   handTime: string
@@ -46,6 +48,8 @@ export interface SplashListItemProps {
   smallBlind: number
   isMegaSplash: boolean
   totalSplashAmount: number
+  splashSharedAmount: number
+  splashSharedUsers: number
   winners: Winner[]
 }
 
@@ -151,6 +155,8 @@ const SplashListItemComponent: FC<SplashListItemProps> = (props) => {
     smallBlind,
     isMegaSplash,
     totalSplashAmount,
+    splashSharedAmount,
+    splashSharedUsers,
     winners
   } = props
   const { colors, isDark } = useTheme()
@@ -223,6 +229,8 @@ const SplashListItemComponent: FC<SplashListItemProps> = (props) => {
     navigation.navigate('PokerTableReplayer', params)
   }
 
+  const buttonText = winners?.length > 1  ? `+${winners.length - 1} more` : 'Details'
+
   return (
     <CustomView style={[styles.Container, isBiggestSplash && styles.BiggestSplashContainer]}>
       {isBiggestSplash && (
@@ -264,15 +272,17 @@ const SplashListItemComponent: FC<SplashListItemProps> = (props) => {
                     {userData?.username}
                   </CustomFastText>
                 </CustomView>
-                {winners.length > 1 && (
-                  <CustomTouchableOpacity
-                    hitSlop={{ top: 10, right: 10, bottom: 10, left: 10 }}
-                    style={styles.MorePlayersContainer}
-                    onPress={() => onPressShowDistributionModal(winners)}
-                  >
-                    <CustomFastText style={styles.MorePlayerText}>+{`${winners.length - 1}`} more</CustomFastText>
-                  </CustomTouchableOpacity>
-                )}
+                <CustomTouchableOpacity
+                  hitSlop={{ top: 10, right: 10, bottom: 10, left: 10 }}
+                  style={styles.MorePlayersContainer}
+                  onPress={() => onPressShowDistributionModal({
+                    winners: winners,
+                    splashSharedUsers: splashSharedUsers,
+                    splashSharedAmount: splashSharedAmount
+                  })}
+                >
+                  <CustomFastText style={styles.MorePlayerText}>{buttonText}</CustomFastText>
+                </CustomTouchableOpacity>
               </CustomView>
               <CustomView style={styles.HandTimeContainer}>
                 <CustomFastText style={[styles.HandTimeText, isBiggestSplash && styles.BiggestSplashHandTimeText]}>
