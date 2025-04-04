@@ -1,7 +1,7 @@
 import React, { FC, ForwardedRef, forwardRef, JSX, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, StyleProp, TextStyle, View, ViewStyle } from 'react-native'
 
-import { CustomFastText, CustomImage, CustomImageSource, CustomImageStyle, CustomTouchableOpacity } from '../custom-native-components'
+import { CustomFastText, CustomImage, CustomImageSource, CustomImageStyle, CustomTouchableOpacity, CustomView } from '../custom-native-components'
 import { CustomLinearGradient } from '../custom-linear-gradient'
 import { ContainerColors, IndicatorColor, styles } from './game-message.style'
 import { Timer, TimerRef } from '../timer'
@@ -100,13 +100,19 @@ export const GameMessageComponent: FC<GameMessageProps> = (props) => {
   }).current
 
   const Title = (): JSX.Element | null => {
+    const ConditionalTouchable = !onTitlePress ?  CustomView : CustomTouchableOpacity
+
     if (TitleComponent) return <TitleComponent />
     else if (title) {
       return (
-        <CustomTouchableOpacity style={[styles.TitleContainer, titleContainerStyle]} onPress={onTitleComponentPress} hitSlop={styles.HitSlop}>
+        <ConditionalTouchable style={[styles.TitleContainer, titleContainerStyle]} onPress={onTitleComponentPress} hitSlop={styles.HitSlop}>
           <CustomFastText style={[styles.TitleText, titleTextStyle]}>{title}</CustomFastText>
-          {headerImageSource ? <CustomImage source={headerImageSource} style={[styles.HeaderImage, headerImageStyle]} contentFit={'contain'} /> : null}
-        </CustomTouchableOpacity>
+          {headerImageSource
+            ? (
+              <CustomImage source={headerImageSource} style={[styles.HeaderImage, headerImageStyle]} contentFit={'contain'} />
+            )
+            : null}
+        </ConditionalTouchable>
       )
     }
     return null

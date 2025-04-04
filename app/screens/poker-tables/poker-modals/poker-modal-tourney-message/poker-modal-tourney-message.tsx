@@ -46,7 +46,7 @@ const InitialMessageData: TourneyMessageDataInterface = {
   countDown: 0
 }
 
-const getHeaderImage = (messageId: number): CustomImageSource => {
+const getHeaderImage = (messageId: number): CustomImageSource | null => {
   switch (messageId) {
     case TOURNEY_MESSAGES.BLINDS_UP: {
       return images.image_up_green_icon
@@ -57,8 +57,13 @@ const getHeaderImage = (messageId: number): CustomImageSource => {
     case TOURNEY_MESSAGES.DEAL_IN_PROGRESS: {
       return images.image_deal_icon
     }
-    default: {
+    case TOURNEY_MESSAGES.HAND_FOR_HAND: {
       return getImage('image_info')
+    }
+    // removed "image_info" from Title as it indicates clickability
+    // of Title which is only being supported for HAND_FOR_HAND as of now
+    default: {
+      return null
     }
   }
 }
