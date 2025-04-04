@@ -1,3 +1,6 @@
 export * from './poker-tv-series-header'
 export * from './poker-tv-horizontal-content-list'
 export * from './poker-tv-empty-list-component'
+export * from './poker-tv-video-list-card'
+export * from './poker-tv-shorts-list-card'
+export * from './poker-tv-error'

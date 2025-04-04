@@ -1,7 +1,10 @@
+import { Logger } from '@services'
 import { Audio } from 'expo-av'
 const playerInstance = new Audio.Sound()
 
 const loadedSounds = {}
+const localSounds: Audio.Sound[] = []
+
 const AudioPlayer = {
 
   playerInstance,
@@ -22,7 +25,23 @@ const AudioPlayer = {
   },
 
   stop: () => {
-    playerInstance.stopAsync()
+    try {
+      playerInstance.stopAsync()
+    } catch (e) {
+      Logger.log('Error in Stopping audio: ', e)
+    }
+  },
+
+  stopAllLocalSounds: async () => {
+    try {
+      for (const sound of localSounds) {
+        await sound.stopAsync()
+        await sound.unloadAsync()
+      }
+      localSounds.length = 0 // to remove all existing locally loaded audios
+    } catch (e) {
+      Logger.log('Error in Stopping audio: ', e)
+    }
   },
 
   setProgressListener: (progressListener) => {
@@ -34,8 +53,9 @@ const AudioPlayer = {
   },
 
   // To Play Local Files (JS Bundle)
-  loadLocalAudio: async (audioURL, isLooping: boolean) => {
+  loadLocalAudio: async (audioURL, isLooping = false) => {
     const { sound } = await Audio.Sound.createAsync(audioURL, { isLooping })
+    localSounds.push(sound)
     return sound
   }
 }

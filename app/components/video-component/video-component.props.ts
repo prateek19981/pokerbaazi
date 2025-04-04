@@ -16,7 +16,7 @@ export interface OverlayProps extends OverlayHiddenProps{
   showPlayIcon?: boolean
   showLiveIcon?: boolean
   showProgress?: boolean
-  onOverlayPress?: ()=>void
+  onOverlayPress?: () => void
   overlayPressOpacity?: number
   titleStyle?: TextStyle
   showUpcomingContainer?: boolean
@@ -32,14 +32,15 @@ export interface VideoComponentProps {
   PlayerComponent?: ReactNode
   showOverlay?: boolean
   plotlineTestId?: string
+  aspectRatio?: number
 }
 
 export type VideoComponentType = 'carousel' | 'videos-horizontal-list' | 'videos-vertical-list' | 'videos-playing' | 'shorts-list' | 'sub-series' | 'shorts-playing'
 
 export interface PlayIconCenterProps {
-    show: boolean
-    isPlayIconSmall?: boolean
-    isAbsolute?: boolean
+  show: boolean
+  isPlayIconSmall?: boolean
+  isAbsolute?: boolean
 }
 
 export interface LoadingIconProps {

@@ -71,17 +71,60 @@ export const webViewConfig: WebViewProps = {
   androidLayerType: Device.isAndroid && Device.getAndroidVersion() <= ANDROID_HARDWARE_LAYER_MIN_VERSION ? 'hardware' : 'none',
   javaScriptEnabled: true,
   injectedJavaScript: runOnJS,
-  pointerEvents: 'none',
+  pointerEvents: 'none'
 }
 
 export const shareTemplate: { shareMessage: string; shareTitle: string } = {
-  shareMessage: `Watched "__VIDEO_TITLE__" on PokerTV? \nWatch Now: __LINK__`,
-  shareTitle: translate(`pokerTv.pokerTvMain`),
+  shareMessage: 'You have got to check out "__VIDEO_TITLE__" on Poker TV!  __LINK__',
+  shareTitle: translate('pokerTv.pokerTvMain')
 }
 
 export const shareNpsTemplate: { shareMessage: string; shareTitle: string } = {
-  shareMessage: `Caught "__VIDEO_TITLE__" on the National Poker Series India 2025 yet? Don't fold. Watch Now: __LINK__`,
-  shareTitle: translate(`pokerTv.pokerTvMain`),
+  shareMessage: 'Caught "__VIDEO_TITLE__" on the National Poker Series India 2025 yet? Don\'t fold. Watch Now: __LINK__',
+  shareTitle: translate('pokerTv.pokerTvMain')
+}
+
+export const shareSeriesGroupTemplate: { shareMessage: string; shareTitle: string } = {
+  shareMessage: 'You have got to check out "__VIDEO_TITLE__" on Poker TV!  __LINK__',
+  shareTitle: translate('pokerTv.pokerTvMain')
 }
 
 export const UpcomingContainerColor = [colors.palette.orangeA00, colors.palette.orangeA00, colors.palette.orange492]
+
+// new constants revamp
+export enum SECTION_LAYOUT_TYPE { // add your section layout types here.
+  TOP_BANNER = 'topBanner',
+  CATEGORY = 'category',
+  LEARN_WIDGET = 'learnWidget',
+  PLAYERS_TAGS = 'playersTags',
+  SHORTS_HORIZONTAL = 'shortsHorizontal',
+  TAGS = 'tags',
+  VIDEO_HORIZONTAL = 'videoHorizontal',
+  VIDEO_VERTICAL = 'videoVertical',
+  VIDEO_GRID = 'videoGrid',
+  VIDEO_HORIZONTAL_TAG = 'videoHorizontalTag', // highlighted_tag
+  VIDEO_HORIZONTAL_CAROUSEL = 'videoHorizontalCarousel',
+  PREV = 'prev',
+  MID_VIDEO_BANNER = 'midVideoBanner'
+}
+
+export enum CARD_LAYOUT_TYPE {
+  EXPANDED_THUMBNAIL = 'expandedThumbnail',
+  TINY_THUMBNAIL = 'tinyThumbnail'
+}
+
+export const POKER_TV_DEEPLINKED_SCREENS = [
+  'PokerTvSeriesGroup',
+  'PokerTvVideoDetails',
+  'PokerTvShorts',
+  'ShortsSeries',
+  'VideosSeries',
+  'PokerTvVideosList',
+  'PokerTvShortsList'
+]
+
+// animations constant
+export const TAB_HEIGHT_SERIES_NAVIGATOR = 42
+export const TAB_HEIGHT_FILTER_SERIES_SCREENS = 48
+export const HEIGHT_ANIMATION_OFFSET = 50
+export const AUTOPAUSE_VIDEO_OFFSET = 100

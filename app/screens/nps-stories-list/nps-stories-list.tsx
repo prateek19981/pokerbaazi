@@ -30,7 +30,7 @@ export const NpsStoriesList = observer((props: NpsStoriesListInterface) => {
   const [isRefreshing, setRefreshing] = useState(false)
   const { subSeriesId } = props.route.params
   const npsStoriesList = npsShortVideo && npsShortVideo.shorts ? npsShortVideo.shorts : []
-
+  const title = npsShortVideo?.title || 'Players Stories'
   const fetchStories = async () => {
     try {
       const result = await store.NPSStore.fetchNpsSections(
@@ -85,7 +85,7 @@ export const NpsStoriesList = observer((props: NpsStoriesListInterface) => {
 
   return (
     <CustomView style={styles.Container}>
-      <ScreenHeader title={'Players Stories'} containerStyle={styles.HeaderContainerStyle} />
+      <ScreenHeader title={title} containerStyle={styles.HeaderContainerStyle} />
       {isLoading
         ? (
           <LoadProgress />

@@ -529,17 +529,30 @@ export const TRACK_EVENTS = {
   DEPOSIT_LIKE_BUTTON_CLICKED: 'deposit_like_button_clicked',
 
   // poker tv
-  VIDEO_CATEGORY_CLICKED: 'video_category_clicked',
-  CATEGORY_SECTION_CLICKED: 'category_section_clicked',
+  VIDEO_CATEGORY_CLICKED: 'video_category_clicked', //depricated
+  SHORTS_CATEGORY_CLICKED: 'shorts_category_clicked', //depricated
+  CATEGORY_SECTION_CLICKED: 'category_section_clicked', //depricated section clicked
+
+  VIEW_ALL: 'view_all',
   TAB_CHANGED: 'tab_changed',
   LANG_CHANGED_POKER_TV: 'lang_changed_poker_tv',
-  VIEW_ALL: 'view_all',
   VIDEO_SHARED: 'video_shared',
   VIDEO_REWATCH: 'video_rewatch',
   SHORTS_SHARED: 'shorts_shared',
   SHORTS_VIEWED: 'shorts_viewed',
-  SHORTS_CATEGORY_CLICKED: 'shorts_category_clicked',
   WATCH_TIME_ENDED: 'watch_time_ended',
+  // additional events of revamp
+  SERIES_DROPDOWN_CLICKED: 'series_dropdown_clicked',
+  PLAYER_CLICKED: 'player_clicked',
+  CATEGORY_CLICKED: 'category_clicked',
+  TAG_CLICKED: 'tag_clicked',
+  HASHTAGS_CLICKED: 'hashtags_clicked',
+  CATEGORY_SHARED: 'category_shared',
+  PLAYER_SHARED: 'player_shared',
+  TAG_SHARED: 'tag_shared',
+  TOP_VIDEO_PLAY_ACTION: 'top_video_play_action',
+  SERIES_FILTER_APPLIED: 'series_filter_applied',
+  POKER_TV_HOME_SCREEN_ITEM_CLICKED: 'poker_tv_home_screen_item_clicked',
 
   // Winner-Popups events
   WINNER_HAND_STRENGTH_POPUP: 'winner_hand_strength_popup',

@@ -12,6 +12,7 @@ export const AudioPlayerModel = types
     totalDuration: 0,
     currentTime: 0,
     forcePause: false,
+    playHomeLaunchSound: true
   }))
   .extend(withRootStore)
   .views(self => ({
@@ -59,4 +60,8 @@ export const AudioPlayerModel = types
     setPlayOnLaunch: (value: boolean) => {
       self.playOnLaunch = value
     },
+    setPlayHomeLaunchSound: (value: boolean) => {
+      self.playHomeLaunchSound = value
+    }
+
   }))

@@ -7,9 +7,8 @@ import { CustomFastText, Icon } from '@components'
 import { useNavigation } from '@react-navigation/core'
 
 import { styles } from './network-error.styles'
-import { NetworkErrorProps } from '../../poker-tv-shorts.props'
 
-export const NetworkError: FC<NetworkErrorProps> = memo(() => {
+export const NetworkError: FC = memo(() => {
   const navigation = useNavigation()
 
   const handleGoBack = useRef((): void => {

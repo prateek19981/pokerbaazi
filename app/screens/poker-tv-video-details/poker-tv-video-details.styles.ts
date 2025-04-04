@@ -7,29 +7,29 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     width: '100%',
-    backgroundColor: colors.palette.blue01F,
+    backgroundColor: colors.palette.black0F
   } as ViewStyle,
 
   HeaderContainerStyle: {
-    backgroundColor: colors.palette.blue01F,
+    backgroundColor: colors.palette.black00
   } as ViewStyle,
 
   VideoPlayerContainer: {
     height: Device.windowWidth * VIDEO_ASPECT_RATIO,
     width: Device.windowWidth,
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.palette.transparent
   } as ViewStyle,
 
   VideoDetails: {
     width: '100%',
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   VideoDescription: {
     width: '100%',
     paddingTop: 16,
     paddingHorizontal: 16,
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   ShareAndTranslateContainer: {
@@ -38,36 +38,37 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: 16,
     marginBottom: 16,
-    paddingHorizontal: 16,
+    paddingHorizontal: 16
   } as ViewStyle,
 
   TagsScrollContainer: {
     minHeight: 24,
     width: '100%',
-    marginTop: 12,
+    marginTop: 12
   } as ViewStyle,
 
   TagsContentContainer: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 16
   } as ViewStyle,
 
   SingleTagContainer: {
-    padding: 5,
+    padding: 4,
     paddingHorizontal: 12,
     marginRight: 8,
-    borderColor: colors.palette.blue1D2,
-    backgroundColor: colors.palette.black00,
+    borderColor: colors.palette.white008,
+    backgroundColor: colors.palette.black0F,
     borderWidth: 1,
-    borderRadius: 44,
+    borderRadius: 44
   } as ViewStyle,
 
   ShareContainer: {
-    height: 24,
-    minWidth: 40,
     borderRadius: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
     backgroundColor: colors.palette.black00,
     justifyContent: 'center',
     alignItems: 'center',
+    elevation: 1
   } as ViewStyle,
 
   TranslateContainer: {
@@ -76,28 +77,32 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 8,
     backgroundColor: colors.palette.black00,
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   TitleStyle: {
     color: colors.palette.white,
     fontSize: 14,
     fontFamily: fonts.medium,
+    lineHeight: 18
   } as TextStyle,
 
   DescriptionStyle: {
-    color: colors.palette.grayBD,
+    color: colors.palette.greyD3D,
     marginTop: 4,
-    fontSize: 14,
+    lineHeight: 16,
+    fontSize: 12
   } as TextStyle,
 
   Tag: {
-    color: colors.palette.greyA6A,
+    color: colors.palette.blue100,
     fontSize: 12,
+    fontFamily: fonts.regular,
+    lineHeight: 14
   } as TextStyle,
 
   Line: {
-    backgroundColor: colors.palette.blue1D2,
+    backgroundColor: colors.palette.black212,
     height: 1,
     width: '100%',
     marginBottom: 16
@@ -106,19 +111,19 @@ export const styles = StyleSheet.create({
   TranslateText: {
     color: colors.palette.grayBD,
     fontSize: 10,
-    marginRight: 8,
+    marginRight: 8
   } as TextStyle,
 
   ShareIcon: {
     height: 24,
-    width: 24,
+    width: 24
   } as ImageStyle,
 
   TapBlocker: {
     top: 0,
     height: 50,
     width: '100%',
-    position: 'absolute',
+    position: 'absolute'
   } as ViewStyle,
 
   ReadMoreStyle: {
@@ -126,10 +131,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ScrollContainer: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   ScrollContentContainer: {
     paddingBottom: 20
-  } as ViewStyle,
+  } as ViewStyle
 })

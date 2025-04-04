@@ -26,7 +26,7 @@ import {
 import { openFullInternalBrowser } from './in-app-browser'
 import { dialPhoneNumber } from './phone-number'
 import { TRACK_EVENTS, trackEventCleverTap } from './track-events'
-import { POKER_VIDEO_DETAILS_FROM_TYPE } from '@constants'
+import { POKER_TV_DEEPLINKED_SCREENS, POKER_VIDEO_DETAILS_FROM_TYPE } from '@constants'
 
 const LOBBY_LISTING_SCREENS = [...CASH_LOBBY_LISTING_SCREENS, ...TOURNEY_LISTING_SCREENS, ...PRACTICE_LOBBY_LISTING_SCREENS]
 
@@ -188,7 +188,10 @@ export const deeplinkNavigate = async (item: DeeplinkNavigationDataType, source 
     const navigationScreen = SCREEN_MAPPING[trimmedRedirectionUrl] || trimmedRedirectionUrl
     // handling for getting stringified video object from back office
     const isPokerTvVideoDetailsRedirection = trimmedRedirectionUrl === 'PokerTvVideoDetails'
-    const pokerTvVideoDetailsExtraParams: ObjectType = {}
+    const pokerTvVideoDetailsExtraParams: ObjectType = { ...item.redirectionParams.extraParams }
+    const isPokerTvShortsRedirection = trimmedRedirectionUrl === 'PokerTvShorts'
+    const pokerTvShortsExtraParams: ObjectType = { ...item.redirectionParams.extraParams }
+
     if (isPokerTvVideoDetailsRedirection) {
       const extraParams = item.redirectionParams.extraParams
       if (extraParams?.video) {
@@ -207,8 +210,34 @@ export const deeplinkNavigate = async (item: DeeplinkNavigationDataType, source 
         pokerTvVideoDetailsExtraParams.video = video
         pokerTvVideoDetailsExtraParams.from = POKER_VIDEO_DETAILS_FROM_TYPE.other
       }
+    } else if (isPokerTvShortsRedirection) {
+      const extraParams = item.redirectionParams.extraParams
+      if (extraParams?.shortsItem) {
+        const shortsString = item?.redirectionParams?.extraParams?.shortsItem || ''
+        let shortsItem
+        if (typeof shortsString === 'string') {
+          try {
+            shortsItem = JSON.parse(shortsString)
+          } catch (error) {
+            console.error('Invalid JSON format:', error)
+            shortsItem = shortsString
+          }
+        } else {
+          shortsItem = shortsString
+        }
+        pokerTvShortsExtraParams.shortsItem = shortsItem
+      }
     }
-    const params = isPokerTvVideoDetailsRedirection ? pokerTvVideoDetailsExtraParams : item.redirectionParams.extraParams
+
+    const params = (isPokerTvVideoDetailsRedirection || isPokerTvShortsRedirection)
+      ? isPokerTvShortsRedirection
+        ? pokerTvShortsExtraParams
+        : pokerTvVideoDetailsExtraParams
+      : item.redirectionParams.extraParams
+
+    if (POKER_TV_DEEPLINKED_SCREENS.includes(trimmedRedirectionUrl)) {
+      RootNavigation.navigate('PokerTV', { screen: 'PokerTvHome', params: {tab: 'PokerTvMain'}})
+    }
 
     RootNavigation.navigate(
       navigationScreen, {

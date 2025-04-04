@@ -186,7 +186,7 @@ export const Lotties = {
   FooterMenuDark: { uri: 'footer_menu_dark.lottie' },
   FooterMenuLight: { uri: 'footer_menu_light.lottie' },
   FooterRefer: { uri: 'footer_refer.lottie' },
-  FooterPokerTv: { uri: 'footer_poker_tv.lottie' },
+  FooterPokerTv: { uri: 'footer_poker_tv_v2.lottie' },
   FooterLearnPoker: { uri: 'footer_learn_poker.lottie' },
   FooterPokerShots: { uri: 'footer_poker_shots.lottie' },
   NPSHomeLight: { uri: 'nps_active.lottie' },
@@ -285,7 +285,11 @@ export const Lotties = {
   GoldenConfetti: require('./json/golden_confetti.json'),
 
   MoneyMakerSelected: { uri: 'money_maker_selected.lottie' },
-  MoneyMakerUnSelected: { uri: 'money_maker_unselected.lottie' }
+  MoneyMakerUnSelected: { uri: 'money_maker_unselected.lottie' },
+
+  /** Poker Tv */
+  PokerTvNewTag: { uri: 'poker_tv_new_tag.lottie' },
+  PokerTvTransition: require('./json/poker-tv-transition.json')
 }
 
 export const getEmojiSource = (lottieId: number, required = false): { uri: string } =>

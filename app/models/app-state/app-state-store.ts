@@ -108,6 +108,7 @@ type AppStatePropsType = ModelProperties & {
   selectedNGETourneyEnvironment: string
   debugNewTourneyDetailsDesign: boolean
   gameTableHandTaggingInfoTooltipCount: number
+  pokerTvTransitionTimestamp: number
 
   // START: Temporary for dynamic board card delays and speeds
   flopFlip: number
@@ -1421,9 +1422,10 @@ export const AppStateModel = types
     flopFlip: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_FLIP,
     flopDelay: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD_DELAY,
     flopSpread: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD,
-    turnFlip: DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP
+    turnFlip: DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP,
     // END: Temporary for dynamic board card delays and speeds
 
+    pokerTvTransitionTimestamp: 0
   })
   .volatile(() => ({
     fsUserData: null,

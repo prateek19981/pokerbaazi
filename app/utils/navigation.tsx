@@ -44,7 +44,8 @@ export const getActiveRouteName = (state: NavigationState | PartialState<Navigat
 
 export const getTabOptions = (tabItem: TabItem, tabBarBadgeValue: number|null = null): ScreenOptionsType => ({
   tabBarTestID: `test-${tabItem.key}`,
-  tabBarStyle: tabItem.label ? { position: 'absolute',  borderTopWidth: 0, }
+  tabBarStyle: tabItem.label
+    ? { position: 'absolute',  borderTopWidth: 0 }
     : { display: 'none',  borderTopWidth: 0 },
   tabBarIcon: ({ focused }) => <TabBarIcon focused={focused} tabItem={tabItem} />,
   tabBarLabel: ({ focused }) => <TabBarLabel focused={focused} tabItem={tabItem} />,
@@ -79,7 +80,7 @@ export const appOpenScript = async (): Promise<void> => {
   }
 }
 
-export const schoolTabBarListeners = (screenName: string): {tabPress: () => void} => ({
+export const schoolTabBarListeners = (screenName: string): { tabPress: () => void } => ({
   tabPress: (): void => {
     const eventData = { footerValue: screenName + '_clicked' }
     trackPokerSchoolEvent(TRACK_EVENTS.FOOTER_LIST, StoreRef.store?.AuthStore, eventData)

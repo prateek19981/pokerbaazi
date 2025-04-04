@@ -76,6 +76,7 @@ type ExtraParamsType = {
   minBuyIn?: string
   sortBy?: string
   video?: ObjectType
+  shortsItem?: ObjectType
   TARGET_ID?: number
   MILESTONE_ID?: number
 }

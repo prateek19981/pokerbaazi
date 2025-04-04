@@ -243,6 +243,9 @@ export * from './share-trophy-modal'
 
 export * from './tds-bonus'
 export * from './app-update-modal'
+export * from './poker-tv-transition'
+export * from './poker-tv-modal'
+export * from './poker-tv-network-error'
 
 //Dynamic MSite Component
 

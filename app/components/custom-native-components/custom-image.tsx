@@ -28,6 +28,8 @@ export interface CustomImageProps extends ViewProps {
   tintColor?: number | string
   testID?: string
   style?: StyleProp<ImageStyle>
+  height?: number
+  width?: number
 
   onLoadStart?(): void
   onProgress?(event: OnProgressEvent): void

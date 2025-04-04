@@ -127,15 +127,18 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
   }
 
-  const playHomeMusic = useCallback((): void => {
+  const playHomeMusic = useCallback(async (): Promise<void> => {
     if (homeMusicConfig.enabled && homeMusicConfig.audioUrl && store.AudioPlayerStore.playOnLaunch) {
-      ExpoAudioPlayer.load(homeMusicConfig.audioUrl, false, true)
-      ExpoAudioPlayer.setProgressListener((progress) => {
-        if (progress.didJustFinish) {
-          setIsHomeAudioPlayed(true)
-          store.AICStore.shouldShowInviteModal()
-        }
-      })
+      await ExpoAudioPlayer.load(homeMusicConfig.audioUrl, false, false)
+      if (store.AudioPlayerStore.playHomeLaunchSound){
+        ExpoAudioPlayer.play()
+        ExpoAudioPlayer.setProgressListener((progress) => {
+          if (progress.didJustFinish) {
+            setIsHomeAudioPlayed(true)
+            store.AICStore.shouldShowInviteModal()
+          }
+        })
+      }
     }
     else setIsHomeAudioPlayed(true)
   }, [homeMusicConfig])

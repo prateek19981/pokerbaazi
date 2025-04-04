@@ -1,19 +1,25 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { colors, fonts, palette } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
-import { HEADER_HEIGHT } from '@constants'
+
+export const TABBAR_HEIGHT = 32
+export const TABBAR_WIDTH = 206
+export const LEFT_ALINGNMENT = (Device.windowWidth - TABBAR_WIDTH) / 2
+export const TABBAR_BACKGROUND_COLOR = palette.blackA3
 
 export const styles = StyleSheet.create({
 
   Container: {
     position: 'absolute',
     flexDirection: 'row',
-    height: HEADER_HEIGHT,
-    paddingTop: Device.statusBarHeight,
-    backgroundColor: colors.palette.transparent,
-    flex: 1,
-    width: Device.screenWidth,
-    alignItems: 'center'
+    justifyContent: 'space-between',
+    left: LEFT_ALINGNMENT,
+    height: TABBAR_HEIGHT,
+    width: TABBAR_WIDTH,
+    borderRadius: TABBAR_HEIGHT / 2,
+    top: Device.statusBarHeight,
+    borderWidth: 1,
+    borderColor: palette.whiteF29
   } as ViewStyle,
 
   TabBarButton: {
@@ -25,14 +31,9 @@ export const styles = StyleSheet.create({
     justifyContent: 'center'
   } as ViewStyle,
 
-  TabBarButtonFocused: {
-    borderBottomWidth: 2,
-    borderColor: colors.palette.white
-  } as ViewStyle,
-
   TabIcon: {
-    width: 22,
-    height: 22
+    width: 16,
+    height: 16
   },
 
   TabUnfocusedStyle: {
@@ -40,15 +41,41 @@ export const styles = StyleSheet.create({
   },
 
   TabLabel: {
-    marginLeft: 12,
+    marginLeft: 4,
     fontFamily: fonts.medium,
-    fontSize: 16,
+    fontSize: 14,
     textTransform: 'none',
-    color: colors.tabBarInactiveTextColor
+    color: colors.palette.grey909
   } as TextStyle,
 
   TabLabelFocused: {
     color: colors.palette.white
-  } as TextStyle
+  } as TextStyle,
+
+  BlurContainer: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: TABBAR_HEIGHT / 2,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: palette.black00
+  } as ViewStyle,
+
+  BlackBackgroundLayer: {
+    position: 'absolute',
+    width: TABBAR_WIDTH,
+    left: -TABBAR_WIDTH,
+    top: 0,
+    bottom: 0,
+    backgroundColor: TABBAR_BACKGROUND_COLOR
+  } as ViewStyle,
+
+  SearchContainer: {
+    position: 'absolute',
+    right: 16 - (Device.windowWidth - TABBAR_WIDTH) / 2,
+    height: 30,
+    width: 30,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle
 
 })

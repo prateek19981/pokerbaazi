@@ -254,8 +254,8 @@ export const FooterTabsMain: TabItemsData = {
     }
   },
   PokerTV: {
-    iconActive: 'footer-poker-tv-active',
-    iconInactive: 'footer-poker-tv-inactive',
+    iconActive: 'footer-poker-tv-active1',
+    iconInactive: 'footer-poker-tv-inactive1',
     iconSize: 24,
     label: 'Poker TV',
     key: 'poker-tv',
@@ -383,7 +383,10 @@ export const POKER_TV_TAB_NAME = {
   [POKER_TV_TABS.learn.name]: 'learn'
 }
 
-export const POKER_TV_SERIES_LISTING_TABS = {
+export const POKER_TV_SERIES_LISTING_TABS: {
+  videos: { name: 'VideosSeries'; label: 'Videos' }
+  shorts: { name: 'ShortsSeries'; label: 'Bytes' }
+} = {
   videos: {
     name: 'VideosSeries',
     label: 'Videos'
@@ -434,6 +437,7 @@ export const BottomTabScreens = [
   RAF_TAB_NAMES.NO_REFERRALS,
   RAF_TAB_NAMES.REFERRED_BY,
   'NPS',
+  'PokerTvHome',
   ...PokerShotsScreens
 ]
 

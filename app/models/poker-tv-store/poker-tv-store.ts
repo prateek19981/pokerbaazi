@@ -14,6 +14,10 @@ const pokerTvActions = (self) => ({
     self.videoListingData = []
   },
 
+  setModalVisibility: function (flag){
+    self.pokerTvModalVisibility = flag
+  },
+
   updateSectionCategories: function () {
     const pokerTvMap = new Map()
     const learnMap = new Map()
@@ -24,7 +28,7 @@ const pokerTvActions = (self) => ({
         const subSeriesCategories = item.subSeries.map((item) => ({
           id: item.id || 0,
           title: item.title || '',
-          description: item.description || '',
+          description: item.description || ''
         }))
         pokerTvMap.set(itemId, { title, subSeriesCategories })
       }
@@ -38,7 +42,7 @@ const pokerTvActions = (self) => ({
         const subSeriesCategories = item.subSeries.map((item) => ({
           id: item.id || 0,
           title: item.title || '',
-          description: item.description || '',
+          description: item.description || ''
         }))
         learnMap.set(itemId, { title, subSeriesCategories })
       }
@@ -49,16 +53,32 @@ const pokerTvActions = (self) => ({
     self.sectionCategoriesLearn = learnMap
   },
 
-  fetchPokerTvHomeData: flow(function* (section?: 'poker_tv' | 'learn' | '', lang?: AVAILABLE_LANG) {
+  fetchPokerTvSeriesGroupData: flow(function *(id: number, type: 'category'|'tag'|'player', section: 'poker-tv'|'learn', lang: 'en'|'hi' ) {
     try {
-      self.isLoading = true
+      const payload = { id, type, section, lang }
+      const response = yield Api.getPokerTvSeriesGroupData(payload)
+      if (response.kind === 'ok') {
+        return response.msg
+      } else {
+        throw ( 'Error in success response.')
+      }
+    } catch (error){
+      Logger.log(`[Poker Tv] [fetchPokerTvSeriesGroupData] error, sectionId ${section}, sectionType ${lang}`, error)
+      // self.rootStore.onApiError({ error, defaultError: 'getPokerTvDataFailed', sentryLogText: 'getPokerTvHomeData' })
+    }
+
+  }),
+
+  fetchPokerTvHomeData: flow(function *(section?: 'poker_tv' | 'learn' | '', lang?: AVAILABLE_LANG) {
+    try {
       const params = {
         section,
         lang,
-        app_version: PACK_VERSION,
+        app_version: PACK_VERSION
       }
-      const response = yield Api.getPokerTvHomeData(params)
+      const response = yield Api.getPokerTvHomeDataV2(params)
       const data = response?.msg || {}
+      // console.log(data)
       if (data) {
         const { pokerTv, learn, sections } = data
         if (section) {
@@ -68,6 +88,11 @@ const pokerTvActions = (self) => ({
           self.pokerTvSectionData = pokerTv
           self.learnSectionData = learn
         }
+
+        // updating the featured categories
+        self.pokerTvFeaturedCategories = (self.pokerTvSectionData.find(item => item.id === 'category') || {})?.data?.categoryData || []
+        self.learnFeaturedCategories = (self.learnSectionData.find(item => item.id === 'category') || {})?.data?.categoryData || []
+
         self.updateSectionCategories()
       }
     } catch (error) {
@@ -76,23 +101,31 @@ const pokerTvActions = (self) => ({
     }
   }),
 
-  fetchSubSeriesData: flow(function* (
+  fetchSubSeriesData: flow(function *(
     sectionId: number,
     sectionType: 'series' | 'sub_series',
     lang: AVAILABLE_LANG,
     section: 'poker_tv' | 'learn',
     limit = 1000,
     offset = 0,
+    groupType = null,
+    groupId = null,
+    videoId = 0
   ) {
     try {
-      const params = {
+      const params: ObjectType = {
         id: sectionId,
         type: sectionType,
         lang,
         limit,
         offset,
         section,
-        app_version: PACK_VERSION,
+        app_version: PACK_VERSION
+      }
+      if (groupType && (groupType === 'player' || groupType === 'tag') && videoId) {
+        params.group_type = groupType
+        params.group_id = groupId
+        params.id = videoId
       }
       const response = yield Api.getPokerTvSeriesData(params)
       const data = response?.msg || {}
@@ -104,35 +137,39 @@ const pokerTvActions = (self) => ({
     } catch (error) {
       Logger.log(
         `Poker Tv fetchSubSeriesData error, sectionId ${sectionId}, sectionType ${sectionType}, lang ${lang}, section ${section}`,
-        error,
+        error
       )
       self.rootStore.onApiError({ error, defaultError: 'getPokerTvDataFailed', sentryLogText: 'getPokerTvSeriesData' })
     }
   }),
 
-  fetchPokerTvSeriesDetails: flow(function* (
+  fetchPokerTvSeriesDetails: flow(function *(
     seriesId: number,
     section?: 'poker_tv' | 'learn' | '',
     lang?: AVAILABLE_LANG,
-    type?: 'videos' | 'shorts',
+    contentType?: 'videos' | 'shorts',
+    groupType?: 'category'|'player'|'tag',
+    subSeriesId?: number
   ) {
     try {
-      self.isLoading = true
+      const payloadType = (groupType === 'player' || groupType === 'tag') ? groupType : 'series'
       const payload = {
-        type: 'series',
+        type: payloadType,
         section,
         lang,
         id: seriesId,
-        content_type: type,
-        app_version: PACK_VERSION,
+        content_type: contentType,
+        app_version: PACK_VERSION
       }
+      if (groupType !== 'player' && groupType !== 'tag' && subSeriesId ) {payload.subSeriesId = subSeriesId}
       const response = yield Api.getPokerTvSeriesDetails(payload)
+
       const data = response?.msg || {}
       if (data) {
-        if (type === POKER_TV_SERIES_CONTENT_TYPE.VIDEOS) {
+        if (contentType === POKER_TV_SERIES_CONTENT_TYPE.VIDEOS) {
           self.pokerTvSeriesVideosList = data
           return self.pokerTvSeriesVideosList
-        } else if (type === POKER_TV_SERIES_CONTENT_TYPE.SHORTS) {
+        } else if (contentType === POKER_TV_SERIES_CONTENT_TYPE.SHORTS) {
           self.pokerTvSeriesShortsList = data
           return self.pokerTvSeriesShortsList
         }
@@ -143,12 +180,63 @@ const pokerTvActions = (self) => ({
     }
   }),
 
-  fetchShorts: flow(function* ({ id, subSeriesId, limit = 10 }: { id: number; subSeriesId: number; limit: number }) {
+  fetchPokerTvSeriesDetailsV2: flow(function *(
+    seriesId: number,
+    section?: 'poker_tv' | 'learn' | '',
+    lang?: AVAILABLE_LANG,
+    contentType?: 'videos' | 'shorts',
+    groupType?: 'category'|'player'|'tag',
+    subSeriesId?: number
+  ) {
     try {
+      const payloadType = (groupType === 'player' || groupType === 'tag') ? groupType : 'series'
       const payload = {
+        type: payloadType,
+        section,
+        lang,
+        id: seriesId,
+        content_type: contentType,
+        app_version: PACK_VERSION
+      }
+      if (groupType !== 'player' && groupType !== 'tag' && subSeriesId ) {payload.subSeriesId = subSeriesId}
+      const response = yield Api.getPokerTvSeriesDetails(payload)
+
+      const data = response?.msg || {}
+      if (data) {
+        return data
+      } else {
+        return null
+      }
+    } catch (error) {
+      Logger.log(`Poker Tv fetchPokerTvSeriesDetails error, sectionId ${section}, sectionType ${lang}`, error)
+      self.rootStore.onApiError({ error, defaultError: 'getPokerTvDataFailed', sentryLogText: 'getPokerTvSeriesDetails' })
+    }
+  }),
+
+  clearPokerTvSeriesShortsList: () => {
+    self.pokerTvSeriesShortsList = {}
+  },
+
+  clearPokerTvSeriesVideosList: () => {
+    self.pokerTvSeriesVideosList = {}
+  },
+
+  fetchShorts: flow(function *({ id, subSeriesId, limit = 10, groupType = 'category', groupId = 0  }: {
+    id: number
+    subSeriesId: number
+    limit: number
+    groupType: 'category' | 'tag' | 'player'
+    groupId: number
+  }) {
+    try {
+      const payload: ObjectType = {
         sub_series_id: subSeriesId,
         id,
-        limit,
+        limit
+      }
+      if (groupType !== 'category') {
+        payload.group_type = groupType
+        payload.group_id = groupId
       }
       const response = yield Api.getPokerTvShortsData(payload)
       const data = response?.msg || {}
@@ -158,7 +246,28 @@ const pokerTvActions = (self) => ({
     }
   }),
 
-  postUserActivity: flow(function* (videoId: number) {
+  fetchFloaterButtonData: flow(function *(section?: 'poker_tv' | 'learn' | '', lang?: string){
+    try {
+      const params = {
+        section,
+        lang,
+        app_version: PACK_VERSION
+      }
+      const response = yield Api.getPokerTvFloaterData(params)
+      const data = response?.msg || {}
+      if (data) {
+        self.buttonData = data
+        return self.buttonData
+      }
+    } catch (error) {
+      Logger.log(
+        `Poker Tv fetchFloaterButtonData error, lang ${lang}, section ${section}`,
+        error
+      )
+    }
+  }),
+
+  postUserActivity: flow(function *(videoId: number) {
     try {
       const lastVideoPlayed = self.videosWatched[videoId]
       if (lastVideoPlayed) {
@@ -166,19 +275,21 @@ const pokerTvActions = (self) => ({
           // last video id is -99. ideally should not happen.
         } else {
           const payload = {
+            group_id: lastVideoPlayed.groupId,
+            group_type: lastVideoPlayed.groupType,
             section: lastVideoPlayed.section,
             video_id: lastVideoPlayed.videoId,
             series_id: lastVideoPlayed.seriesId,
             sub_series_id: lastVideoPlayed.subSeriesId,
             video_duration_watched: lastVideoPlayed.videoDurationWatched,
-            finished_video: lastVideoPlayed.finishedVideo,
+            finished_video: lastVideoPlayed.finishedVideo
           }
           trackEventCleverTap(TRACK_EVENTS.WATCH_TIME_ENDED, self.rootStore.AuthStore, {
             video_name: lastVideoPlayed.videoName,
             video_url: lastVideoPlayed.videoUrl,
             subseries_name: lastVideoPlayed.subseriesName,
             series_name: lastVideoPlayed.seriesName,
-            end_time: formatSecToHMS(lastVideoPlayed.videoDurationWatched ?? 0),
+            end_time: formatSecToHMS(lastVideoPlayed.videoDurationWatched ?? 0)
           })
 
           const response = yield Api.postVideoWatchedActivityPokerTv(payload)
@@ -198,7 +309,7 @@ const pokerTvActions = (self) => ({
     }
   }),
 
-  updateWatchedVideos: flow(function* (videoData: {
+  updateWatchedVideos: function (videoData: {
     section: 'learn' | 'poker_tv'
     videoId: number
     seriesId: number
@@ -209,7 +320,20 @@ const pokerTvActions = (self) => ({
     if (videoData?.videoId) {
       self.videosWatched[videoData.videoId] = videoData
     }
+  },
+
+  setShowPokerTvTransition: (function (flag: boolean): void {
+    self.showPokerTvTransition = flag
+    self.showPokerTvTransitionFirstTime = false
   }),
+
+  setShowFloaterButton: (function (flag: boolean): void {
+    self.showFloaterButton = flag
+  }),
+
+  setSeriesSelectedFilterId: (function (id: null|number) {
+    self.seriesSelectedFilterId = id
+  })
 })
 
 export const PokerTvModel = types
@@ -228,8 +352,14 @@ export const PokerTvModel = types
     pokerTvSeriesData: {},
     pokerTvSeriesVideosList: {},
     pokerTvSeriesShortsList: {},
+    pokerTvFeaturedCategories: [],
+    learnFeaturedCategories: [],
+    buttonData: {},
+    // new flags
+    seriesSelectedFilterId: null,
+    showPokerTvTransition: false,
+    showPokerTvTransitionFirstTime: true,
+    pokerTvModalVisibility: false,
+    showFloaterButton: false
   }))
   .actions(pokerTvActions)
-  .props({
-    // videosWatched: types.frozen
-  })

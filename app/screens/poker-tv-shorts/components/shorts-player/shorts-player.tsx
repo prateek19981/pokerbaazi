@@ -12,20 +12,20 @@ import { translate } from '@translate'
 import { styles } from './shorts-player.styles'
 import { CustomFastText, CustomImage, CustomImageBackground, CustomTouchableOpacity, Icon } from '@components'
 import { ShortsPlayerProps } from '../../poker-tv-shorts.props'
-import { REDIRECTION_TYPE, TRACK_EVENTS, generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
+import { ExpoAudioPlayer, REDIRECTION_TYPE, TRACK_EVENTS, generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
 import { SNACKBAR_STATUS, YOUTUBE_SHORTS_FRAME_HEIGHT, shareTemplate, webViewConfig, POKER_TV_SERIES_NAVIGATION_TYPE, shareNpsTemplate } from '@constants'
 
 // NOTE: In this component, we are using state and ref both to handle play pause state as there are issues with the library frocessing the state variables.
 // We have added our own patch to expose webview js injections.
 
-export const ShortsPlayer = forwardRef<any, ShortsPlayerProps>(
+export const ShortsPlayer = forwardRef<FlatList, ShortsPlayerProps>(
   (
     { item, index, isCurrentlyVisible, mute, subSeriesName, totalItems, setMute, onError, subSeriesId, seriesName, isFromNps },
-    ref: ForwardedRef<FlatList>,
+    ref: ForwardedRef<FlatList>
   ) => {
     const store = useStores()
     const playerRef = useRef(null)
-    const branchLinkRef = useRef(null)
+    const branchLinkRef = useRef<null|string>(null)
     const navigation = useNavigation()
 
     const [loading, setLoading] = useState<boolean>(index === 0)
@@ -37,36 +37,48 @@ export const ShortsPlayer = forwardRef<any, ShortsPlayerProps>(
           series_name: seriesName,
           subseries_name: subSeriesName,
           video_name: item?.title,
-          shorts_name: item?.title,
+          shorts_name: item?.title || item?.name,
           shorts_url: item?.url,
-          screen_name: 'PokerTvShorts',
+          screen_name: 'PokerTvShorts'
         })
         playerRef?.current?.playVideo?.()
         setShouldPlay(true)
       } else if (!isCurrentlyVisible) playerRef?.current?.seekTo(0)
     }, [isCurrentlyVisible])
 
-    const appStateChangeHandler = () => {
+    const appStateChangeHandler = (): void => {
       setShouldPlay(false)
       playerRef?.current?.pauseVideo?.()
     }
 
     useEffect(() => {
       const subscription = AppState.addEventListener('change', appStateChangeHandler)
-      return () => {
+      return (): void => {
         subscription.remove()
       }
     }, [])
 
-    const handleFinishPlaying = () => {
+    const handleFinishPlaying = (): void => {
       if (index !== totalItems - 1)
         ref?.current?.scrollToIndex({
-          index: index + 1,
+          index: index + 1
         })
       else playerRef?.current?.seekTo(0)
     }
 
-    const onStateChange = (state) => {
+    const stopHomeAudio = async (state): Promise<void> => {
+      try {
+        if (state === 'buffering' || state === 'unstarted' || state === 'playing') {
+          await ExpoAudioPlayer.stop()
+          await ExpoAudioPlayer.stopAllLocalSounds()
+        }
+      } catch (e) {
+        console.log('[poker tv] shorts player, audio stopping error', JSON.stringify(e))
+      }
+    }
+    const onStateChange = (state): void => {
+      // stopping any background audio , in case of deeplink navigation.
+      stopHomeAudio(state)
       if (state === 'ended') {
         handleFinishPlaying()
       } else if (!isCurrentlyVisible) {
@@ -75,7 +87,7 @@ export const ShortsPlayer = forwardRef<any, ShortsPlayerProps>(
       }
     }
 
-    const handlePlayPause = () => {
+    const handlePlayPause = (): void => {
       setShouldPlay((prev) => !prev)
     }
 
@@ -83,16 +95,17 @@ export const ShortsPlayer = forwardRef<any, ShortsPlayerProps>(
       navigation.goBack()
     }).current
 
-    const handleMute = () => {
+    const handleMute = (): void => {
       setMute((prev) => !prev)
     }
 
-    const handleCategoryRedirect = () => {
-      isFromNps ? navigation.replace('NpsStoriesList', { subSeriesId }) : 
-        navigation.replace('PokerTvShortsList', { navigationType: POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES, subSeriesId })
+    const handleCategoryRedirect = (): void => {
+      isFromNps
+        ? navigation.replace('NpsStoriesList', { subSeriesId })
+        : navigation.replace('PokerTvShortsList', { navigationType: POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES, subSeriesId })
     }
 
-    const onPlayerReady = () => {
+    const onPlayerReady = (): void => {
       setLoading(false)
     }
 
@@ -103,20 +116,20 @@ export const ShortsPlayer = forwardRef<any, ShortsPlayerProps>(
         shortsItem: item,
         subSeriesId,
         subSeriesName,
-        seriesName,
-      }),
+        seriesName
+      })
     }
-    const getBranchData = async () => {
+    const getBranchData = async (): Promise<void> => {
       if (!branchLinkRef.current) {
         try {
           const branchLinkData = await generateBranchObjectLink(
             shareTemplate.shareTitle,
             shareTemplate.shareTitle,
             referShareCustomMetadata,
-            translate(`inviteAndEarn.branchShareReferFeature`),
-            translate(`inviteAndEarn.branchShareReferGenericChannel`),
-            translate(`inviteAndEarn.branchShareReferCampaign`),
-            translate(`inviteAndEarn.branchShareReferDesktopUrl`),
+            translate('inviteAndEarn.branchShareReferFeature'),
+            translate('inviteAndEarn.branchShareReferGenericChannel'),
+            translate('inviteAndEarn.branchShareReferCampaign'),
+            translate('inviteAndEarn.branchShareReferDesktopUrl')
           )
           if (branchLinkData.url) {
             branchLinkRef.current = branchLinkData.url
@@ -127,15 +140,15 @@ export const ShortsPlayer = forwardRef<any, ShortsPlayerProps>(
       }
     }
 
-    const handleShareShorts = async () => {
+    const handleShareShorts = async (): Promise<void> => {
       const shareData = isFromNps ? shareNpsTemplate : shareTemplate
       playerRef?.current?.pauseVideo?.()
       setShouldPlay(false)
       await getBranchData()
       const shareOptions = {
         title: shareData.shareTitle,
-        message: shareData.shareMessage.replace('__VIDEO_TITLE__', item?.title).replace('__LINK__', branchLinkRef.current),
-        failOnCancel: false,
+        message: shareData.shareMessage.replace('__VIDEO_TITLE__', item?.title || item?.name).replace('__LINK__', branchLinkRef.current || ''),
+        failOnCancel: false
       }
       try {
         const response = await RNShare.open(shareOptions)
@@ -143,13 +156,13 @@ export const ShortsPlayer = forwardRef<any, ShortsPlayerProps>(
           trackEventCleverTap(TRACK_EVENTS.SHORTS_SHARED, store.AuthStore, {
             series_name: seriesName,
             subseries_name: subSeriesName,
-            video_name: item?.title,
+            video_name: item?.title || item?.name
           })
         }
-      } catch (error) {
+      } catch (e) {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,
-          error: `pokerTv.errorSharing`,
+          error: 'pokerTv.errorSharing'
         })
       }
     }
@@ -192,7 +205,7 @@ export const ShortsPlayer = forwardRef<any, ShortsPlayerProps>(
         {/* Play Button */}
         {isVisibleOnPause && (
           <Animated.View style={styles.PlayPauseButton} entering={FadeIn} exiting={FadeOut}>
-            <CustomImage height={72} width={72} source={images['image_poker_shorts_play']} />
+            <CustomImage height={72} width={72} source={images.image_poker_shorts_play} />
           </Animated.View>
         )}
         {/* Mute Button */}
@@ -225,5 +238,5 @@ export const ShortsPlayer = forwardRef<any, ShortsPlayerProps>(
         )}
       </Pressable>
     )
-  },
+  }
 )

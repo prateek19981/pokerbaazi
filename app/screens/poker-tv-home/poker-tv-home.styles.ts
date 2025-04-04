@@ -1,7 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
-import { HEADER_HEIGHT } from '@constants'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -12,7 +11,7 @@ export const styles = StyleSheet.create({
   Loader: { backgroundColor: colors.palette.blue01F, flex: 1, alignItems: 'center', justifyContent: 'center' } as ViewStyle,
   FlatList: {
     flex: 1,
-    backgroundColor: colors.palette.blue01F
+    backgroundColor: colors.palette.black0F
   } as ViewStyle,
 
   TranslateButtonContainer: {
@@ -36,11 +35,6 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     marginRight: 8
   } as TextStyle,
-
-  PaddingBottom: {
-    paddingBottom: Device.windowHeight * 0.1,
-    paddingTop: HEADER_HEIGHT
-  } as ViewStyle,
 
   SectionContainerStyle: {
     marginBottom: 12

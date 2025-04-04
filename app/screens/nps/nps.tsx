@@ -128,6 +128,7 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
 
   useEffect(() => {
     if (npsMusicConfig.enabled && playAudio && playOnLaunch){
+      store.AudioPlayerStore.setPlayHomeLaunchSound(false)
       loadAudio()
     }
     return (): void => {

@@ -4,8 +4,8 @@ import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs'
 
 export const styles = StyleSheet.create({
   SceneContainerStyle: {
-    backgroundColor: colors.palette.blue01F,
-  } as ViewStyle,
+    backgroundColor: colors.palette.blue01F
+  } as ViewStyle
 })
 
 export const TabBarOptions: BottomTabNavigationOptions = {
@@ -13,5 +13,5 @@ export const TabBarOptions: BottomTabNavigationOptions = {
   tabBarShowLabel: false,
   lazy: true,
   headerShown: false,
-  unmountOnBlur: true,
+  unmountOnBlur: true
 }

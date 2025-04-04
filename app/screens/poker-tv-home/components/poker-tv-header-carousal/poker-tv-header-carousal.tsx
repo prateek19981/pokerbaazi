@@ -13,10 +13,11 @@ const panGestureHandlerProps = { activeOffsetX: [-10, 10], activeOffsetY: [-1000
 interface PokerTvHeaderCarousalProps {
   items: ArrayType
   tab: string
+  aspectRatio?: number
 }
 
 export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
-  const { items, tab } = props
+  const { items, tab, aspectRatio = 0 } = props
   const navigation = useNavigation()
   const store = useStores()
   const paginateAndSwipe = items?.length > 1
@@ -26,7 +27,7 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
       shortsItem: item?.short,
       subSeriesId: 0,
       subSeriesName: '',
-      seriesName: '',
+      seriesName: ''
     }
     navigation.navigate('PokerTvShorts', params)
   }).current
@@ -35,23 +36,25 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
     if (store?.isLobbyConnected) {
       const params = {
         video: isLive ? item?.liveVideo : item?.video,
-        from: POKER_VIDEO_DETAILS_FROM_TYPE.other,
+        from: POKER_VIDEO_DETAILS_FROM_TYPE.other
       }
       navigation.navigate('PokerTvVideoDetails', params)
     } else {
       store.ToasterStore.showSnackbar({
         status: SNACKBAR_STATUS.ERROR,
-        error: `pokerTv.errorNetworkPlayingVideoRedirect`,
+        error: 'pokerTv.errorNetworkPlayingVideoRedirect'
       })
     }
   }).current
 
   const handleSeriesRedirection = useRef((item) => {
     const bannerSeries = item?.series || {}
+    const subSeriesId = bannerSeries.subSeries?.[0]?.id
+
     const params = {
       seriesId: bannerSeries?.id,
-      subSeriesId: bannerSeries?.subSeries[0]?.id,
-      seriesTitle: bannerSeries?.title,
+      subSeriesId: subSeriesId,
+      seriesTitle: bannerSeries?.title
     }
     navigation.navigate('PokerTvSeriesDetails', params)
   }).current
@@ -86,40 +89,45 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
     const showLiveIcon = isLiveVideo && checkIsBefore(new Date(item?.liveVideo?.startingAt), new Date())
     const onPress = () => onPressCarouselItem(item, isLiveVideo ? { isLive: showLiveIcon } : {})
     return (
-        <CustomView testID={`${tab}-carousel-item-${index}`} key={index} style={styles.CarousalContainer}>
-          <VideoComponent
-            overlay={{
-              title: item?.title,
-              thumbnail: { uri: item?.thumbnailUrl },
-              overlayPressOpacity: 1,
-              showLiveIcon,
-              showUpcomingContainer: isLiveVideo && !showLiveIcon,
-              upcomingDateTime: (isLiveVideo && item?.liveVideo?.startingAt) || '',
-              onOverlayPress: onPress
-            }}
-            type={'carousel'}
-          />
-        </CustomView>
+      <CustomView testID={`${tab}-carousel-item-${index}`} key={index} style={styles.CarousalContainer}>
+        <VideoComponent
+          aspectRatio={aspectRatio}
+          overlay={{
+            title: item?.title,
+            thumbnail: { uri: item?.thumbnailUrl },
+            overlayPressOpacity: 1,
+            showLiveIcon,
+            showUpcomingContainer: isLiveVideo && !showLiveIcon,
+            upcomingDateTime: (isLiveVideo && item?.liveVideo?.startingAt) || '',
+            onOverlayPress: onPress
+          }}
+          type={'carousel'}
+        />
+      </CustomView>
     )
   },
-  [tab],
+  [tab]
   )
+  const height = aspectRatio !== 0 ? Device.screenWidth * aspectRatio : 240 * (Device.screenWidth / 430)
 
   return (
-    <TinyCarouselReanimated
-      panGestureHandlerProps={panGestureHandlerProps}
-      height={240 * (Device.screenWidth / 430)}
-      paginationDotStyle={styles.PaginationDotStyle}
-      items={items}
-      renderItem={renderItem}
-      paginationDotActiveScale={1.5}
-      paginationDotInactiveScale={1}
-      paginationActiveColor={colors.palette.white}
-      paginationInactiveColor={colors.palette.white}
-      autoplay={paginateAndSwipe}
-      showPaginationDots={paginateAndSwipe}
-      autoPlayInterval={3000}
-      loop={paginateAndSwipe}
-    />
+    <CustomView testID={`${tab}-carousel`}>
+      <TinyCarouselReanimated
+        panGestureHandlerProps={panGestureHandlerProps}
+        height={height - 20}
+        paginationDotStyle={styles.PaginationDotStyle}
+        items={items}
+        renderItem={renderItem}
+        paginationDotActiveScale={1.5}
+        paginationDotInactiveScale={1}
+        paginationActiveColor={colors.palette.white}
+        paginationInactiveColor={colors.palette.white}
+        autoplay={paginateAndSwipe}
+        showPaginationDots={paginateAndSwipe}
+        autoPlayInterval={3000}
+        loop={paginateAndSwipe}
+        paginationStyle={styles.PaginationContainer}
+      />
+    </CustomView>
   )
 }

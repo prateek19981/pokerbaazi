@@ -1,0 +1,1 @@
+export * from './pokert-tv-media-list-vertical'

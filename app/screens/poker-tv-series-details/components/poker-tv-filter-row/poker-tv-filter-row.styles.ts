@@ -1,22 +1,22 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { fonts, palette } from '@theme'
 
 export const styles = StyleSheet.create({
   FiltersScrollContainer: {
     minHeight: 24,
-    paddingVertical: 8,
+    paddingTop: 16
   } as ViewStyle,
 
   FiltersContentContainer: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 16
   } as ViewStyle,
 
   SingleFilterContainer: {
     paddingHorizontal: 12,
     padding: 5,
     marginRight: 8,
-    borderColor: colors.palette.grey646,
-    backgroundColor: colors.palette.transparent,
+    borderColor: palette.grey646,
+    backgroundColor: palette.transparent,
     borderWidth: 1,
     borderRadius: 8,
     height: 32,
@@ -25,7 +25,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Filter: {
-    color: colors.palette.grey646,
+    color: palette.greyA6A,
+    fontFamily: fonts.medium,
     fontSize: 12,
     lineHeight: 16
   } as TextStyle,
@@ -33,8 +34,8 @@ export const styles = StyleSheet.create({
   SingleFilterSelectedContainer: {
     paddingHorizontal: 12,
     marginRight: 8,
-    borderColor: colors.palette.white,
-    backgroundColor: colors.palette.transparent,
+    borderColor: palette.white,
+    backgroundColor: palette.white,
     borderWidth: 1,
     borderRadius: 8,
     height: 32,
@@ -43,8 +44,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FilterSelected: {
-    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    color: palette.black212,
     fontSize: 12,
     lineHeight: 16
-  } as TextStyle,
+  } as TextStyle
 })

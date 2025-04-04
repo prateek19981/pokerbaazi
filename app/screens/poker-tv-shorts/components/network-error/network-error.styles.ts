@@ -6,7 +6,7 @@ import { YOUTUBE_SHORTS_FRAME_HEIGHT } from '@constants'
 
 export const styles = StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.blue01F,
+    backgroundColor: colors.palette.black00,
     height: YOUTUBE_SHORTS_FRAME_HEIGHT,
     marginTop: Device.statusBarHeight,
     width: '100%',

@@ -131,7 +131,7 @@ export * from './game-career/components/game-career-player-rank/game-career-play
 export * from './nps'
 export * from './nps-new-updates'
 export * from './trophy-and-cabinets/trophy-and-cabinet.styles.ts'
-
+export * from './poker-tv-categories'
 export * from './trophy-events'
 export * from './aic-congratulations'
 
@@ -249,7 +249,10 @@ export const AllScreens = [
   'TrophyEvents',
   'TrophyCabinetMsite',
   //AIC
-  'AicCongratulations'
+  'AicCongratulations',
+  'PokerTvCategories',
+  'PokerTvSeriesGroup'
+
 ] as const
 export type ScreenType = (typeof AllScreens)[number]
 
@@ -454,6 +457,10 @@ const getScreenResource = (key: ScreenType): JSX.Element | null => {
       return require('./trophy-events/trophy-events').TrophyEvents
     case 'AicCongratulations':
       return require('./aic-congratulations/aic-congratulations-screen').AicCongratulations
+    case 'PokerTvCategories':
+      return require('./poker-tv-categories/poker-tv-categories').PokerTvCategories
+    case 'PokerTvSeriesGroup':
+      return require('./poker-tv-series-group/poker-tv-series-group').PokerTvSeriesGroup
     default:
       return null
   }

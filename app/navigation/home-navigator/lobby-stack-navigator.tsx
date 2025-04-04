@@ -34,10 +34,12 @@ import {
   TrophyCabinetModal,
   AwardsTrophyVideo,
   NpcFreeRollModal,
+  PokerTvTransition,
   NpcGlorificationModal,
   AllInClubInvitation,
   PokerBreakModal,
-  AicBuyingModal
+  AicBuyingModal,
+  PokerTvModal
 } from '@components'
 import { colors } from '@theme'
 import { getScreen } from '@screens'
@@ -229,11 +231,14 @@ const AppModals = observer(() => {
         ? (store.TournamentWinnersStore.showConfigTournamentWinnersModal
             || store.TrophyCabinetStore.isTrophyVideoVisible
             || store.TrophyCabinetStore.shouldShowIngressModal) && store.NavigationState.currentRouteName === 'Home'
-          ? (store.TrophyCabinetStore.isTrophyVideoVisible && store.AppStaticConfigStore.trophyCabinetConfig.enabled)
-            ? <AwardsTrophyVideo />
-            : store.TrophyCabinetStore.shouldShowIngressModal
-              ? <TrophyCabinetModal/>
-              : <WinnersPopupModal />
+            || store.PokerTvStore.showPokerTvTransition
+          ? store.PokerTvStore.showPokerTvTransition
+            ? <PokerTvTransition/>
+            : (store.TrophyCabinetStore.isTrophyVideoVisible && store.AppStaticConfigStore.trophyCabinetConfig.enabled)
+              ? <AwardsTrophyVideo />
+              : store.TrophyCabinetStore.shouldShowIngressModal
+                ? <TrophyCabinetModal/>
+                : <WinnersPopupModal />
           : <>
             <ReferralRewardPopupModal />
             <BannerModal />
@@ -268,6 +273,7 @@ const AppModals = observer(() => {
             <NpcGlorificationModal/>
             <AicBuyingModal/>
             <AllInClubInvitation/>
+            <PokerTvModal />
           </>
         : null
       }
@@ -542,6 +548,9 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="NpcLeaderboard" getComponent={() => Screens.NpcScreen} options={styles.mainScreenConfig} />
           {/* AIC */}
           <LobbyStack.Screen name="AicCongratulationsScreen" getComponent={() => Screens.AicCongratulationsScreen} options={styles.mainScreenConfig} />
+
+          <LobbyStack.Screen name="PokerTvCategories" getComponent={() =>  getScreen('PokerTvCategories')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvSeriesGroup" getComponent={() => getScreen('PokerTvSeriesGroup')} options={styles.mainScreenConfig} />
           {/** Storybook for non-release modes */}
           {StoryBook}
 

@@ -5,35 +5,36 @@ import {
   CustomView,
   CustomText,
   CustomScrollView,
-  CustomImage,
   CustomTouchableOpacity,
   ScreenHeader,
   PLAYER_STATES,
-  CollapsibleText
-} from '@components'
+  CollapsibleText,
+  Icon } from '@components'
 import { PokerTvVideoDetailsProps, TagsRowProps } from './poker-tv-video-details.props'
 import { translate } from '@translate'
-import { TRACK_EVENTS, images, trackEventCleverTap, REDIRECTION_TYPE, generateBranchObjectLink, RNShare } from '@utils'
-import { PokerTvHorizontalContentList } from '../poker-tv-home/components'
+import { TRACK_EVENTS, trackEventCleverTap, REDIRECTION_TYPE, generateBranchObjectLink, RNShare, ExpoAudioPlayer } from '@utils'
 import { PokerTvYoutubeIframe } from './components/poker-tv-youtube-iframe'
 import {
   POKER_TV_TABS,
   POKER_VIDEO_DETAILS_FROM_TYPE,
   SNACKBAR_STATUS,
-  TITLE_TYPE,
   shareTemplate,
-  POKER_TV_SERIES_CONTENT_TYPE,
-  POKER_TV_SERIES_NAVIGATION_TYPE,
   shareNpsTemplate
 } from '@constants'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { useFocusEffect, useNavigation } from '@react-navigation/core'
 import { Logger } from '@services'
+import { palette } from '@theme'
+import * as Loader from '../poker-tv-home/components/loader/loader'
+import { PokerTvMoreVideos } from './components/poker-tv-more-videos'
 
 const TagsRow = (props: TagsRowProps) => {
-  const { tagsData = [], onTagPress } = props
-  if (!tagsData.length) {
+  const { tagsData = [], sectionTitleToUse, subSeriesIdToUse, title } = props
+  const navigation = useNavigation()
+  const store = useStores()
+  const selectedTab = store.PokerTvStore.selectedTab
+  if (!tagsData.length || !tagsData[0]?.name) {
     return <></>
   }
   return (
@@ -44,13 +45,26 @@ const TagsRow = (props: TagsRowProps) => {
       showsHorizontalScrollIndicator={false}
       bounces={false}
     >
-      {tagsData.map((item) => {
-        const onPress = () => {
-          onTagPress(item)
+      {tagsData.map((item, index) => {
+        const onPress = (): void => {
+          trackEventCleverTap(TRACK_EVENTS.HASHTAGS_CLICKED, store?.AuthStore, {
+            series_name: sectionTitleToUse,
+            sub_series_id: subSeriesIdToUse,
+            screen_name: 'PokerTvVideoDetails',
+            video_name: title,
+            hash_tag: item?.name
+          })
+
+          item?.id && navigation.navigate('PokerTvSeriesGroup', {
+            groupId: item?.id,
+            from: selectedTab,
+            groupType: 'tag',
+            title: item?.name
+          })
         }
         return (
-          <CustomTouchableOpacity activeOpacity={0} disabled key={item} style={styles.SingleTagContainer} onPress={onPress}>
-            <CustomText style={styles.Tag}>{'#' + item}</CustomText>
+          <CustomTouchableOpacity key={`${item?.id}-${index}`} style={styles.SingleTagContainer} onPress={onPress}>
+            <CustomText style={styles.Tag}>{item?.name}</CustomText>
           </CustomTouchableOpacity>
         )
       })}
@@ -70,7 +84,9 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     sectionTitle = '',
     from = POKER_VIDEO_DETAILS_FROM_TYPE.series,
     selectedTabSection = '',
-    isFromNps = false
+    isFromNps = false,
+    groupType,
+    groupId
   } = props?.route?.params || {}
 
   const {
@@ -87,8 +103,6 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     thumbnailUrl = ''
   } = video
 
-  // console.log(props?.route?.params)
-
   const isRedirectedFromSeries = from === POKER_VIDEO_DETAILS_FROM_TYPE.series // limit this screen functionality to just play video in case of isRedirectedFromOther.
 
   const start = videoDurationWatched
@@ -99,6 +113,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   const [upcomingData, setUpcomingData] = useState(null)
   const [isShareModalOpen, setIsShareModalOpen] = useState(false)
   const [unmountPlayer, setUnmountPlayer] = useState(false)
+  const [loading, setLoading] = useState(true)
 
   const { appLanguage } = store.AppStateStore
   const {
@@ -113,8 +128,11 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   } = store.PokerTvStore
 
   // CONTINUE WATCHING CHANGES: in case we get section id in the video, we will use that for fetching upcoming data, this is the case for continue watching.
+  const isContinueWactchingTagOrPlayer = (video.groupType === 'tag' || video.groupType === 'player') && sectionId === -99
   const subSeriesIdToUse = video.subSeriesId || subSeriesId
-  const sectionIdToUse = video.seriesId || sectionId
+  const sectionIdToUse = video.seriesId || (isContinueWactchingTagOrPlayer ? 0 : sectionId)
+  const groupIdToUse = video.groupId || groupId
+  const groupTypeToUse = video.groupType || groupType
 
   // we dont get section title, on home -> banner video item , so fetching it from our locally saved section map.
   // This means when this screen is opened from a deeplink  section title will most probably be empty.
@@ -131,6 +149,8 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
       fromDeepLink: true,
       sectionId: sectionIdToUse,
       subSeriesId: subSeriesIdToUse,
+      groupId: groupIdToUse,
+      groupType: groupTypeToUse,
       sectionTitle: sectionTitleToUse,
       selectedTabSection: selectedTab,
       from,
@@ -251,12 +271,27 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   }
 
   const getVideoListingData = async () => {
-    const videoListingData = await fetchSubSeriesData(subSeriesIdToUse, 'sub_series', store.AppStateStore.appLanguage, selectedTab)
-    const videoInVideoData = videoListingData.videos.find((video) => video.id === id)
+    setLoading( true)
+    const videoListingData = await fetchSubSeriesData(
+      subSeriesIdToUse,
+      'sub_series',
+      store.AppStateStore.appLanguage,
+      selectedTab,
+      undefined,
+      undefined,
+      groupTypeToUse,
+      groupIdToUse,
+      id
+    )
+
+    setLoading( false)
+
+    const videoInVideoData = videoListingData.videos?.find((video) => video.id === id)
     if (percentageCompleted && videoDuration) {
       videoInVideoData.percentageCompleted = percentageCompleted
       videoInVideoData.videoDurationWatched = videoDurationWatched
     }
+    videoInVideoData && ( videoInVideoData.tags = tags)
 
     if (videoInVideoData) {
       if (fromDeepLink || store?.isLobbyConnected) {
@@ -264,8 +299,11 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
           video: videoInVideoData,
           sectionId: sectionIdToUse,
           sectionTitle: sectionTitleToUse,
+          groupId: groupIdToUse,
+          groupType: groupTypeToUse,
           subSeriesId: subSeriesIdToUse,
-          isFromNps: isFromNps
+          isFromNps: isFromNps,
+          tags: tags
         }
         navigation.navigate('PokerTvVideoDetails', params)
       } else {
@@ -275,23 +313,32 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
         })
       }
     } else {
-      store.ToasterStore.showSnackbar({
-        status: SNACKBAR_STATUS.ERROR,
-        error: 'pokerTv.errorLanguageSwitch'
-      })
+      // As there is no language change option no need for this error flow now
+      // store.ToasterStore.showSnackbar({
+      //   status: SNACKBAR_STATUS.ERROR,
+      //   error: 'pokerTv.errorLanguageSwitch'
+      // })
     }
   }
+  const stopAppLaunchSound = async () => {
+    await ExpoAudioPlayer.stop()
+    await ExpoAudioPlayer.stopAllLocalSounds()
+  }
 
-  useEffect(() => {
+  useFocusEffect(React.useCallback(() => {
     isRedirectedFromSeries && getVideoListingData()
-  }, [subSeriesIdToUse, appLanguage])
+  }, [subSeriesIdToUse, appLanguage]))
 
   useEffect(() => {
     isRedirectedFromSeries && updateUpcomingData()
   }, [id, videoListingData])
 
-  useEffect(() => () => {
-    isRedirectedFromSeries && postUserActivity(id)
+  useEffect(() => {
+    store.AudioPlayerStore.setPlayHomeLaunchSound(false)
+    stopAppLaunchSound()
+    return () => {
+      isRedirectedFromSeries && postUserActivity(id)
+    }
   }, [])
 
   // this effect is needed to setSelected tabs for deeplink case. or mixed data will get populated in continue watching section.
@@ -376,6 +423,8 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
                       section: selectedTabSection || selectedTab,
                       seriesId: sectionIdToUse,
                       subSeriesId: subSeriesIdToUse,
+                      groupId: groupIdToUse,
+                      groupType: groupTypeToUse,
                       videoDurationWatched: 0,
                       videoId: id,
                       subseriesName: '',
@@ -414,37 +463,37 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
           </CustomView>
           {/* tags */}
           <CustomView>
-            <TagsRow tagsData={tags} />
+            <TagsRow tagsData={tags} sectionTitleToUse={sectionTitleToUse} subSeriesIdToUse = {subSeriesIdToUse} title = {title}/>
           </CustomView>
           {/* share and translate */}
           <CustomView style={styles.ShareAndTranslateContainer}>
             <CustomTouchableOpacity style={styles.ShareContainer} onPress={onSharePress}>
               {/* share image */}
-              <CustomImage source={images.share_icon} style={styles.ShareIcon} />
+              <Icon size={16} name='line-share' color={palette.white}/>
             </CustomTouchableOpacity>
           </CustomView>
           {/* upcoming section */}
           <CustomView style={styles.Line} />
           {isRedirectedFromSeries
-            ? (
-              <PokerTvHorizontalContentList
-                titleType={TITLE_TYPE.mainTitle}
-                title={'Upcoming'}
-                item={{
-                  shorts: [],
-                  videos: upcomingData?.videos || [],
-                  id: upcomingData?.id || 0,
-                  title: upcomingData?.title || '',
-                  description: upcomingData?.description || ''
-                }}
-                listType={POKER_TV_SERIES_CONTENT_TYPE.VIDEOS}
-                sectionId={sectionIdToUse}
-                sectionTitle={sectionTitleToUse}
-                tab={''}
-                navigateTo={POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES}
-                isFromNps={isFromNps}
-              />
-            )
+            ? loading
+              ? <Loader.ListLoaderHorizontal/>
+              : (
+                <PokerTvMoreVideos
+                  title='More Videos'
+                  onPressItem={(item) => {
+                    navigation.navigate('PokerTvVideoDetails', {
+                      sectionId: sectionIdToUse,
+                      subSeriesId: subSeriesIdToUse,
+                      video: item,
+                      sectionTitle: item?.name || '',
+                      from: POKER_VIDEO_DETAILS_FROM_TYPE.series,
+                      groupType,
+                      groupId
+                    })
+                  }}
+                  videos={upcomingData?.videos || []}
+                />
+              )
             : (
               <></>
             )}

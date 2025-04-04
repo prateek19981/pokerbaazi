@@ -11,13 +11,18 @@ export interface PokerTvVideoDetailsProps {
       sectionTitle: string
       selectedTabSection?: 'poker_tv' | 'section' // Note: only use this prop in case of deep link,
       isFromNps?: boolean
+      groupType?: 'player'|'category'|'tag'
+      groupId?: number
     }
   }
 }
 
 export interface TagsRowProps {
-  tagsData: string[]
+  tagsData: { id: number; name: string }[]
   onTagPress?: (tagItem: string) => void
+  sectionTitleToUse: number
+  subSeriesIdToUse: number
+  title: string
 }
 
 export interface Video {
@@ -36,4 +41,6 @@ export interface Video {
   videoDuration?: string
   videoDurationWatched: any
   youtubeId: string
+  groupId: number
+  groupType: string
 }

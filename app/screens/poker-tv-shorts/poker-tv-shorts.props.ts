@@ -5,6 +5,8 @@ import { FlatList } from 'react-native'
 export interface PokerTvShortsProps {
   route: {
     params: {
+      groupType: 'category'|'player'|'tag'
+      groupId: number
       shortsItem: Shorts
       subSeriesId: number
       subSeriesName: string
@@ -23,6 +25,7 @@ export interface Shorts {
   thumbnailUrl: string
   id: number
   hosting: string
+  name: string
 }
 
 export interface ShortsPlayerProps {
@@ -39,5 +42,3 @@ export interface ShortsPlayerProps {
   seriesName: string
   isFromNps?: boolean
 }
-
-export interface NetworkErrorProps {}

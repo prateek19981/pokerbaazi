@@ -1,8 +1,9 @@
 import React from 'react'
-import { CustomImageBackground, CustomImage, CustomText, CustomTouchableOpacity, CustomLinearGradient, CustomView, Text, CustomFastText } from '@components'
+import { CustomImageBackground, CustomImage, CustomText, CustomTouchableOpacity, CustomLinearGradient, CustomView, CustomFastText, CustomLottieView } from '@components'
 import { styles } from './nps-stories-list-thumbnail-styles'
 import { images } from '@utils'
 import { colors } from '@theme'
+import { Lotties } from '@assets'
 
 type shortsItem = {
   videoDuration: string
@@ -23,8 +24,9 @@ export const NpsStoriesListThumbnail = (props: NpsStoriesListThumbnailProps) => 
 
   return (
     <CustomTouchableOpacity style={isFromNpsHome ? styles.HomeScreenContainer : styles.Container} onPress={onPress} testID={testID}>
+      {shortsData?.isNew ? <CustomLottieView resizeMode={'contain'} autoPlay={true} loop={false} style={styles.Lottie} source={Lotties.PokerTvNewTag} /> : null}
       <CustomImageBackground
-        source={{ uri: shortsData?.thumbnailUrl}}
+        source={{ uri: shortsData?.thumbnailUrl }}
         style={styles.ImageCover}
         imageStyle={styles.BannerImageStyle}
       >

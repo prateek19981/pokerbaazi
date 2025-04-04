@@ -178,6 +178,7 @@ import PlayerCareerRank1 from './player-career-rank-1.svg'
 import PlayerCareerRank2 from './player-career-rank-2.svg'
 import PlayerCareerRank3 from './player-career-rank-3.svg'
 import FilterSearchIcon from './lobby-filter-search-icon.svg'
+import SearchThin from './search-thin.svg'
 import Shine from './shine.svg'
 import TransparentPlay from './transparent-play.svg'
 
@@ -197,6 +198,12 @@ import ThingMind from './thing-in-mind.svg.tsx'
 
 import AmountIncrease from './amount-increase.svg.tsx'
 import AmountDecrease from './amount-decrease.svg.tsx'
+
+import Mute from './mute.svg'
+import UnMute from './unmute.svg'
+import TvPause from './tv-pause.svg'
+import TvPlay from './tv-play.svg'
+import NetworkError from './network-error-red.svg'
 
 export const SVGS = {
   AMEX,
@@ -298,6 +305,8 @@ export const SVGS = {
   MobileFilledWhite,
   Money,
   MyTransactionsIcon,
+  Mute,
+  UnMute,
   NewTagIcon,
   NoDataIcon,
   OfferIcon,
@@ -356,6 +365,8 @@ export const SVGS = {
   TicketIconDark,
   TournamentTicketIcon,
   Trophy,
+  TvPause,
+  TvPlay,
   TwoFAIcon,
   UcoBankIcon,
   UnionBankIcon,
@@ -384,5 +395,7 @@ export const SVGS = {
   TransparentPlay,
   ThingMind,
   AmountIncrease,
-  AmountDecrease
+  AmountDecrease,
+  SearchThin,
+  NetworkError
 }

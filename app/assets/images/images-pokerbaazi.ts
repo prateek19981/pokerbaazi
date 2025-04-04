@@ -3,6 +3,12 @@ import { CustomImageSource } from '@components'
 import { STATIC_IMAGE_CONFIG_BASE_URL } from '@assets'
 
 export const AllImages = [
+  'poker_tv_tab_icon',
+  'poker_tv_tab_icon_focused',
+  'learn_tab_icon',
+  'learn_tab_icon_focused',
+  'ptv_no_content',
+  'learn_widget_image',
   'image_cash_games_buyIn_icon',
   'image_chip',
   'image_info',
@@ -1873,6 +1879,15 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'image_npc_winner_state': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-winner-state.webp`)
     case 'image_refund_ticket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/refund-ticket.webp`)
     case 'image_success_tick': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/success-tick.webp`)
+
+    //pokertv
+    case 'ptv_no_content': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/ptv-no-content.webp`)
+    case 'poker_tv_tab_icon':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/poker-tv-tab-icon.webp`)
+    case 'poker_tv_tab_icon_focused':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/poker-tv-tab-icon-focused.webp`)
+    case 'learn_tab_icon':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/learn-tab-icon.webp`)
+    case 'learn_tab_icon_focused':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/learn-tab-icon-focused.webp`)
+    case 'learn_widget_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/learn-widget-image.webp`)
+
     default: return null
   }
 }

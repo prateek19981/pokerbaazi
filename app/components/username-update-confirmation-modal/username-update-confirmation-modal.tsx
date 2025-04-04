@@ -55,7 +55,7 @@ export const UsernameUpdateConfirmationModal = observer(() => {
 
   useEffect(() => {
     (async () => {
-      if (store.PokerTables.isVibrationSelected) {
+      if (store.PokerTables.isVibrationSelected && isUsernameUpdateConfirmationVisible) {
         await AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
       } })()
   }, [])
