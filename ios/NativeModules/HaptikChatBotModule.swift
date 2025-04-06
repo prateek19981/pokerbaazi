@@ -56,15 +56,41 @@ class HaptikChatBotModule : NSObject {
     HPKit.sharedSDK.setCustomSettings(settings: customSetting)
 
     DispatchQueue.main.async {
-      do{
-        let appDelegate = UIApplication.shared.delegate as? AppDelegate
-        let launchController = appDelegate?.reactNativeViewController
-        try HPKit.sharedSDK.loadConversation(launchController: launchController!, attributes: authAttributes, customData: customData)
-         if let launchMessage = options["launchMessage"] as? String, !launchMessage.isEmpty {
-           HPKit.sharedSDK.setLaunchMessage(message: launchMessage, hidden: true)
-         }
-      } catch {
-        print("Haptik Error : \(error)")
+      // Reset the auto-dismiss flag before launching the chat
+      HaptikLauncherViewController.shouldAutoDismiss = false
+
+      // Step 1: Create the launcher view controller which will act as the bridge to launch Haptik chat
+      let haptikLauncherVC = HaptikLauncherViewController()
+
+      // Step 2: Embed the launcher VC in a navigation controller with full-screen, no nav bar, and smooth transition
+      let navController = UINavigationController(rootViewController: haptikLauncherVC)
+      navController.setNavigationBarHidden(true, animated: false)
+      navController.modalPresentationStyle = .pageSheet
+      navController.modalTransitionStyle = .crossDissolve
+
+      // Step 3: Get the root view controller to present our launcher VC
+      if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+        let root = windowScene.windows.first(where: { $0.isKeyWindow })?.rootViewController {
+        // Step 4: Present the launcher VC
+        root.present(navController, animated: false) {
+          // Step 5: Launch the Haptik conversation from within the launcher VC
+          do {
+            try HPKit.sharedSDK.loadConversation(
+              launchController: haptikLauncherVC,
+              attributes: authAttributes,
+              customData: customData
+            )
+
+            // Optional: Set launch message if provided
+            if let message = options["launchMessage"] as? String, !message.isEmpty {
+              HPKit.sharedSDK.setLaunchMessage(message: message, hidden: true)
+            }
+
+          } catch {
+            print("❌ Failed to load chat: \(error)")
+            navController.dismiss(animated: true, completion: nil)
+          }
+        }
       }
     }
   }

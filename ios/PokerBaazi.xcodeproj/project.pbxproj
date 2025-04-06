@@ -275,6 +275,7 @@
 		B75093F52A3247BE0020800E /* h1d26_hi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B75093A32A3247BD0020800E /* h1d26_hi.mp3 */; };
 		B75093F62A3247BE0020800E /* h1d7_hi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B75093A42A3247BE0020800E /* h1d7_hi.mp3 */; };
 		B75093F82A33A4060020800E /* h1d29_hi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B75093F72A33A4060020800E /* h1d29_hi.mp3 */; };
+		B751977D2DA3111D00147B3E /* HaptikLauncherViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B751977C2DA3111D00147B3E /* HaptikLauncherViewController.swift */; };
 		B7738C722BC53619005BFA3D /* fantasy_lottie.lottie in Resources */ = {isa = PBXBuildFile; fileRef = B7738C712BC53619005BFA3D /* fantasy_lottie.lottie */; };
 		B776EA522C510444006A61B9 /* prize_pool.lottie in Resources */ = {isa = PBXBuildFile; fileRef = B776EA512C510444006A61B9 /* prize_pool.lottie */; };
 		B7976A8B2D4420120084C62E /* KfpMobileKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B7976A8A2D4420110084C62E /* KfpMobileKit.xcframework */; };
@@ -638,6 +639,7 @@
 		B75093A32A3247BD0020800E /* h1d26_hi.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d26_hi.mp3; sourceTree = "<group>"; };
 		B75093A42A3247BE0020800E /* h1d7_hi.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d7_hi.mp3; sourceTree = "<group>"; };
 		B75093F72A33A4060020800E /* h1d29_hi.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d29_hi.mp3; sourceTree = "<group>"; };
+		B751977C2DA3111D00147B3E /* HaptikLauncherViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaptikLauncherViewController.swift; sourceTree = "<group>"; };
 		B7738C712BC53619005BFA3D /* fantasy_lottie.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = fantasy_lottie.lottie; sourceTree = "<group>"; };
 		B776EA512C510444006A61B9 /* prize_pool.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = prize_pool.lottie; sourceTree = "<group>"; };
 		B7976A8A2D4420110084C62E /* KfpMobileKit.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = KfpMobileKit.xcframework; sourceTree = "<group>"; };
@@ -1052,6 +1054,7 @@
 				24B9546B2AD50B88001A6F86 /* TrueCallerAuthModule.swift */,
 				84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */,
 				84DE3FB025C3FC5E00CA6546 /* BuildConfig.m */,
+				B751977C2DA3111D00147B3E /* HaptikLauncherViewController.swift */,
 				5426A1A0285B866D00645145 /* HaptikChatBotModule.m */,
 				54B06A76285F487C00A71EE9 /* HaptikChatBotModule.swift */,
 				B8E78FE628A3754B007FF107 /* AppUtil.m */,
@@ -1980,6 +1983,7 @@
 				54B06A77285F487C00A71EE9 /* HaptikChatBotModule.swift in Sources */,
 				5494BAFA26B19D5A00A262D5 /* NotificationService.swift in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
+				B751977D2DA3111D00147B3E /* HaptikLauncherViewController.swift in Sources */,
 				24B9546C2AD50B88001A6F86 /* TrueCallerAuthModule.swift in Sources */,
 				546903F0E6C0687BAD092545 /* ExpoModulesProvider.swift in Sources */,
 				B74BCF5F2CBDB3530013C7FD /* KasperskyModule.m in Sources */,
