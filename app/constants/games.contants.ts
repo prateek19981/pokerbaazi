@@ -1,6 +1,6 @@
 import { colors } from '@theme'
 import { getImage } from '@assets'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, Device } from '@utils'
 
 export const MAX_OPEN_TABLES = 3
 
@@ -303,3 +303,25 @@ export enum TOURNAMENT_RANKS{
   SECOND =  2,
   THIRD = 3
 }
+
+export const BET_OPTIONS_CONFIG: BetOptionsConfigType[] = [
+  { label: '1/5Pot', value: { numerator: 1, denominator: 5 } },
+  { label: '1/4Pot', value: { numerator: 1, denominator: 4 } },
+  { label: '1/3Pot', value: { numerator: 1, denominator: 3 } },
+  { label: '2/5Pot', value: { numerator: 2, denominator: 5 } },
+  { label: '1/2Pot', value: { numerator: 1, denominator: 2 } },
+  { label: '3/5Pot', value: { numerator: 3, denominator: 5 } },
+  { label: '2/3Pot', value: { numerator: 2, denominator: 3 } },
+  { label: '3/4Pot', value: { numerator: 3, denominator: 4 } },
+  { label: '4/5Pot', value: { numerator: 4, denominator: 5 } },
+  { label: 'Pot', value: { numerator: 1, denominator: 1 } },
+  { label: '1.5Pot', value: { numerator: 3, denominator: 2 } },
+  { label: '2Pot', value: { numerator: 2, denominator: 1 } }
+]
+
+export const getBetOption = (numerator: number, denominator: number): BetOptionsConfigType| void => BET_OPTIONS_CONFIG.find((items) => (Number(items.value.numerator) === Number(numerator) && Number(items.value.denominator) === Number(denominator)))
+
+export const getBetOptionIndex = (numerator: number, denominator: number): number => BET_OPTIONS_CONFIG.findIndex((items) => (Number(items.value.numerator) === Number(numerator) && Number(items.value.denominator) === Number(denominator)))
+
+const TABLE_SETTINGS_SLIDER_OFFSET = 74
+export const TABLE_SETTINGS_SLIDER_WIDTH = Device.screenWidth - TABLE_SETTINGS_SLIDER_OFFSET

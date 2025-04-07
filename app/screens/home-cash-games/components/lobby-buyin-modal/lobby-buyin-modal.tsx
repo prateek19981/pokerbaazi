@@ -15,10 +15,9 @@ import {
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { COIN_TYPE, GAME_LIST_TYPE, GAME_TYPE, GameVariants, LOBBY_ID } from '@constants'
-import { useStores } from '@models'
+import { BUY_IN_SETTINGS_OPTIONS, useStores } from '@models'
 import { LobbyBuyInModalComponentProps } from './lobby-buyin-modal.props'
 import { makeStyles } from './lobby-buyin-modal.styles'
-import { BUY_IN_OPTIONS } from '../../../../models/poker-tables'
 import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
 import { observer } from 'mobx-react-lite'
 import EditIcon from '../../../poker-tables/poker-modals/poker-modal-buy-in/assets/edit-icon.svg'
@@ -522,9 +521,9 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
       roundedMidBuyIn = Math.round(roundedMaxBuyIn / 2)
     }
 
-    const buyInPreference = store.PokerTables.pokerTableSettings.currentSettings.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]
-    const isDefaultBuyInEnabled = store.AppStaticConfigStore.gameSettingsConfig?.defaultBuyinEnabled
-    if (buyInPreference?.isSelected && isDefaultBuyInEnabled) roundedBuyIn = Math.floor((buyInPreference?.defaultBuyInPct / 100) * maxBuyIn)
+    const tableBuyInSettings = store.PokerTables.pokerTableSettings.tableBuyInSettings
+    const isDefaultBuyInEnabled = store.AppStaticConfigStore.gameSettingsConfig?.defaultBuyinEnabled && tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN]
+    if (isDefaultBuyInEnabled) roundedBuyIn = Math.floor((tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN_PERCENT] / 100) * maxBuyIn)
     if (roundedBuyIn < roundedMinBuyIn) roundedBuyIn = roundedMinBuyIn
     if (roundedBuyIn > roundedMaxBuyIn) roundedBuyIn = roundedMaxBuyIn
 

@@ -27,6 +27,7 @@ export const ErrorHandler: ErrorHandlerType = {
       crashlytics().setUserId(String(userInfo.id))
       crashlytics().setAttributes(convertValuesToString(userInfo))
       const deviceParams = await getCommonParams()
+      deviceParams.ip_address = await Device.getIP()
       crashlytics().setAttributes(convertValuesToString(deviceParams))
     }
   },

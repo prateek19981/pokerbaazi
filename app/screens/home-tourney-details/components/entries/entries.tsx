@@ -151,10 +151,10 @@ export const Entries: FC<EntriesScreenProps> = observer((props) => {
         isBusted={isBusted}
         isFadeOut={isFadeOut}
         bigBlind={bigBlind}
-        showInBB={store.PokerTables.isStackInBBTourney}
+        showInBB={store.PokerTables.isBBTourneySelected}
       />
     )
-  }, [currentUser, showPrize, status, prizeList, bigBlind, store.PokerTables.isStackInBBTourney])
+  }, [currentUser, showPrize, status, prizeList, bigBlind, store.PokerTables.isBBTourneySelected])
 
   const RenderFooter = useCallback(() => renderItem({ item: { ...currentUser, isFooter: true } }), [currentUser])
 
@@ -194,12 +194,12 @@ export const Entries: FC<EntriesScreenProps> = observer((props) => {
           : (
             <CustomTouchableOpacity style={styles.HeaderThirdItemOfRow} onPress={onBBToggle}>
               <CustomFastText style={styles.TextCaption}>Stack in BB</CustomFastText>
-              <Switch disabled={true} value={store.PokerTables.isStackInBBTourney} style={styles.SwitchStyle} />
+              <Switch disabled={true} value={store.PokerTables.isBBTourneySelected} style={styles.SwitchStyle} />
             </CustomTouchableOpacity>
           )}
       </View>
     </>
-  ), [contents, store.PokerTables.isStackInBBTourney, status])
+  ), [contents, store.PokerTables.isBBTourneySelected, status])
 
   return (
     <View style={styles.Container}>

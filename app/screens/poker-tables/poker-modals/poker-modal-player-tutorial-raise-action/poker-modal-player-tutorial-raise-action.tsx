@@ -5,10 +5,10 @@ import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-n
 import { AnimationType, CustomLottieView, CustomPressable, CustomText, RangeSlider, CustomTextInput } from '@components'
 import { AudioPlayer, SoundType, animateTiming } from '@utils'
 import { colors } from '@theme'
-import { useStores } from '@models'
+import { BETTING_SETTINGS_OPTIONS, useStores } from '@models'
 import { config } from '@config'
 import { Logger } from '@services'
-import { GAME_ID } from '@constants'
+import { GAME_ID, getBetOption } from '@constants'
 
 import { PresetButton, SliderButton } from './components'
 import pointerLottie from './assets/finger-gesture.json'
@@ -46,6 +46,18 @@ const MovingPointer = forwardRef((props: any, ref) => {
     </Animated.View>
   )
 })
+
+const preFlopMenu = [
+  { key: BETTING_SETTINGS_OPTIONS.PRE_FLOP_FIRST },
+  { key: BETTING_SETTINGS_OPTIONS.PRE_FLOP_SECOND },
+  { key: BETTING_SETTINGS_OPTIONS.PRE_FLOP_THIRD, isLast: true }
+]
+
+const betMenu = [
+  { key: BETTING_SETTINGS_OPTIONS.BETTING_FIRST, numeratorKey: BETTING_SETTINGS_OPTIONS.BETTING_FIRST_NUMERATOR, denominatorKey: BETTING_SETTINGS_OPTIONS.BETTING_FIRST_DENOMINATOR },
+  { key: BETTING_SETTINGS_OPTIONS.BETTING_SECOND, numeratorKey: BETTING_SETTINGS_OPTIONS.BETTING_SECOND_NUMERATOR, denominatorKey: BETTING_SETTINGS_OPTIONS.BETTING_SECOND_DENOMINATOR },
+  { key: BETTING_SETTINGS_OPTIONS.BETTING_THIRD, numeratorKey: BETTING_SETTINGS_OPTIONS.BETTING_THIRD_NUMERATOR, denominatorKey: BETTING_SETTINGS_OPTIONS.BETTING_THIRD_DENOMINATOR,  isLast: true }
+]
 
 export const PokerModalPlayerTutorialRaiseAction: React.FunctionComponent<PokerModalPlayerTutorialRaiseActionProps> = memo(
   forwardRef((props, ref) => {
@@ -139,7 +151,7 @@ export const PokerModalPlayerTutorialRaiseAction: React.FunctionComponent<PokerM
       async (sound: SoundType) => {
         try {
           if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
-            await AudioPlayer.playSound(sound, true)
+            AudioPlayer.playSound(sound, true)
           }
         } catch (err) {
           Logger.error(`Cannot play sound: ${sound}`, err)
@@ -220,34 +232,33 @@ export const PokerModalPlayerTutorialRaiseAction: React.FunctionComponent<PokerM
 
     const getRaisePresetLabels = () => {
       Logger.info('raise values', values)
-      let presetLabels
-      if (isPotOpen(callAmount)) {
-        presetLabels = store.PokerTables.pokerTableSettings.currentSettings.preFlop
-          .map((raiseOption, index) => {
-            const raiseOptionValue = Number(raiseOption.value)
-            const raiseOptionLabel = `${raiseOption.value}X`
-            const isLastPresetPLO = store.PokerTables.pokerTableSettings.currentSettings.preFlop.length === (index + 1) && isPLO
-            const value = isLastPresetPLO ? values.max : raiseOptionValue * values.roundMaxBet
-            const disabled = isLastPresetPLO ? false : value > values.max || value > userBalance
-            const label = isLastPresetPLO
-              ? (value >= userBalance ? ALL_IN_LABEL : POT_LABEL)
-              : raiseOptionLabel
-            return ({ label, value, disabled })
-          })
-      } else {
-        presetLabels = store.PokerTables.pokerTableSettings.currentSettings.betOptions
-          .map((betOption, index) => {
-            const betOptionLabel = betOption.label
-            const { numerator, denominator } = betOption.value
-            const isLastPresetPLO = store.PokerTables.pokerTableSettings.currentSettings.betOptions.length === (index + 1) && isPLO
-            const value = isLastPresetPLO ? values.max : (numerator * values.totalPotAmount) / denominator
-            const disabled = isLastPresetPLO ? false : value > values.max || value > userBalance
-            const label = isLastPresetPLO
-              ? (value >= userBalance ? ALL_IN_LABEL : POT_LABEL)
-              : betOptionLabel
-            return ({ label, value, disabled })
-          })
-      }
+      const { tableBettingSettings } = store.PokerTables.pokerTableSettings
+
+      const presetLabels = isPotOpen(callAmount)
+        ? preFlopMenu.map((item) => {
+          const isLastPresetPLO = item.isLast && table.isPLO
+          const value = isLastPresetPLO ? values.max : Number(tableBettingSettings[item.key]) * values.roundMaxBet
+          return {
+            value,
+            label: isLastPresetPLO ? (value >= userBalance ? ALL_IN_LABEL : POT_LABEL) : `${tableBettingSettings[item.key]}X`,
+            disabled: isLastPresetPLO ? false : value > values.max
+          }
+        })
+        : betMenu.map((item) => {
+          const numerator = tableBettingSettings[item.numeratorKey]
+          const denominator = tableBettingSettings[item.denominatorKey]
+          const isLastPresetPLO = item.isLast && table.isPLO
+          const value = isLastPresetPLO ? values.max : (numerator * values.roundMaxBet) / denominator
+
+          const label = getBetOption(numerator, denominator)?.label || ''
+
+          return {
+            value,
+            label: isLastPresetPLO ? (value >= userBalance ? ALL_IN_LABEL : POT_LABEL) : label,
+            disabled: isLastPresetPLO ? false : value > values.max
+          }
+        })
+
       Logger.info('presetLabels', presetLabels)
       return presetLabels
     }

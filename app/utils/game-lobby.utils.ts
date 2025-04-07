@@ -1,3 +1,4 @@
+import { Logger } from '@baazi-games/rn-services-logger'
 import { Device } from '@baazi-games/rn-utils-device'
 
 import {
@@ -15,7 +16,6 @@ import { StoreRef } from '@models'
 import { CommonActions, StackActions } from '@react-navigation/native'
 import { translate } from '@translate'
 import { Alert, InteractionManager } from 'react-native'
-import { OpenTableType } from '../types/table'
 import { RootNavigation } from './navigation'
 import { RequestTrace, TRACE_TYPE } from './request-trace'
 
@@ -73,7 +73,7 @@ export const GameLobbyUtils = {
 
     if (StoreRef?.store?.AppStateStore?.shouldShowRGModal() && item.coinTypeId !== COIN_TYPE.PRACTICE) {
       const { smallBlind, bigBlind, gameId } = item
-      StoreRef?.store?.AppStateStore?.showRGModal(false, undefined, smallBlind, bigBlind, gameId)
+      StoreRef?.store?.AppStateStore?.showRGModal(false, undefined, String(smallBlind), String(bigBlind), String(gameId))
       return
     }
     if (item.lobbyId === LOBBY_ID.ZOOM_GAME) {
@@ -281,17 +281,16 @@ export const GameLobbyUtils = {
       } else {
         await StoreRef.store?.HomeCashGamesGroupsStore.fetch(gameListType)
       }
-    } catch (err) {
-      console.log('fetchCashListing', err, isRefreshing)
+    } catch (error) {
+      Logger.log(`GameLobbyUtils::fetchCashListing - error: ${error}, isRefreshing: ${isRefreshing}`)
     }
   },
 
   fetchPrivateTableV2Listing: async (): Promise<void> => {
     try {
-      // !isRefreshing && store.HomeCashGamesGroupsStore.clearList()
       await StoreRef.store?.HomePrivateGamesV2Store.fetch()
-    } catch (err) {
-      console.log('fetchCashListing', err)
+    } catch (error) {
+      Logger.error('GameLobbyUtils::fetchPrivateTableV2Listing - error:', error)
     }
   },
 
@@ -301,8 +300,8 @@ export const GameLobbyUtils = {
       const data = await StoreRef.store?.PokerTables.joinPrivateTable(inviteCode)
       StoreRef.store?.setIsTableOpening(false)
       return data
-    } catch (err) {
-      console.log('fetchCashListing', err)
+    } catch (error) {
+      Logger.error('GameLobbyUtils::joinPrivateTable - error: ', error)
       StoreRef.store?.setIsTableOpening(false)
     }
   },
@@ -311,7 +310,7 @@ export const GameLobbyUtils = {
     try {
       await StoreRef.store?.HomeOpenFaceGroupsStore.fetch(listType)
     } catch (err) {
-      console.log('fetchOFCGroupListing', err)
+      Logger.error('GameLobbyUtils::fetchOFCGroupListing - error: ', error)
     }
   },
 
@@ -319,7 +318,7 @@ export const GameLobbyUtils = {
     try {
       await StoreRef.store?.HomeOpenFaceTables.fetch(pointValue, fantasyGroupId, coinType)
     } catch (err) {
-      console.log('fetchOFCTableListing', err)
+      Logger.error('GameLobbyUtils::fetchOFCTableListing - error: ', error)
     }
   },
 
@@ -347,7 +346,7 @@ export const GameLobbyUtils = {
   handlePracticeGamesNavigation: (): void => {
     const isAutoJoinEnabled = StoreRef.store?.AppStaticConfigStore.cashGameConfig?.ngeListingConfig?.isAutoJoinEnabled
 
-    if (isAutoJoinEnabled) {
+    if (isAutoJoinEnabled && StoreRef.store) {
       const SHOW_PRACTICE_CHIPS_CLAIM_DIALOG = false
       const { appSessionCount } = StoreRef.store.AppStateStore
       const { isPracticeChipsClaimed, practiceChips } = StoreRef.store.CashierStore
@@ -373,28 +372,30 @@ export const GameLobbyUtils = {
   },
 
   showRGModal: ({ errorCode, animate = true }: { errorCode?: number; animate?: boolean }): void => {
-    let isDark = true
-    let smallBlind, bigBlind, gameId
-    if (StoreRef.store?.BuyinModalStore.buyInModalData !== null) {
-      smallBlind = StoreRef.store?.BuyinModalStore.buyInModalData.smallBlind
-      bigBlind = StoreRef.store?.BuyinModalStore.buyInModalData.bigBlind
-      gameId = StoreRef.store?.BuyinModalStore.buyInModalData.gameId
-      isDark = false
-    } else if (StoreRef.store?.BuyinModalStore.aofModalData) {
-      const { smallBlind: SB, bigBlind: BB, miniGameTypeId } = StoreRef.store?.BuyinModalStore?.aofModalData ?? {}
-      smallBlind = SB
-      bigBlind = BB
-      gameId = miniGameTypeId
-      isDark = false
-    } else if (StoreRef.store?.PokerTables?.activeTable?.c?.gameState) {
-      const { gameSmallBlind, gameBigBlind } = StoreRef.store.PokerTables.activeTable.c.gameState
-      smallBlind = gameSmallBlind
-      bigBlind = gameBigBlind
-      gameId = StoreRef.store.PokerTables.activeTable.c.gameState.gameId
+    if (StoreRef.store) {
+      let isDark = true
+      let smallBlind: string = '', bigBlind: string = '', gameId: string = ''
+      if (StoreRef.store?.BuyinModalStore.buyInModalData !== null) {
+        smallBlind = StoreRef.store?.BuyinModalStore.buyInModalData.smallBlind
+        bigBlind = StoreRef.store?.BuyinModalStore.buyInModalData.bigBlind
+        gameId = StoreRef.store?.BuyinModalStore.buyInModalData.gameId
+        isDark = false
+      } else if (StoreRef.store?.BuyinModalStore.aofModalData) {
+        const { smallBlind: SB, bigBlind: BB, miniGameTypeId } = StoreRef.store?.BuyinModalStore?.aofModalData ?? {}
+        smallBlind = SB
+        bigBlind = BB
+        gameId = miniGameTypeId
+        isDark = false
+      } else if (StoreRef.store?.PokerTables?.activeTable?.c?.gameState) {
+        const { gameSmallBlind, gameBigBlind } = StoreRef.store.PokerTables.activeTable.c.gameState
+        smallBlind = gameSmallBlind
+        bigBlind = gameBigBlind
+        gameId = StoreRef.store.PokerTables.activeTable.c.gameState.gameId
+      }
+      StoreRef.store?.AppStateStore?.showRGModal(isDark, errorCode, smallBlind, bigBlind, gameId, animate)
+      StoreRef.store?.BuyinModalStore.setBuyInModalData(null)
+      StoreRef.store?.BuyinModalStore.setAofModalData(null)
     }
-    StoreRef.store?.AppStateStore?.showRGModal(isDark, errorCode, smallBlind, bigBlind, gameId, animate)
-    StoreRef.store?.BuyinModalStore.setBuyInModalData(null)
-    StoreRef.store?.BuyinModalStore.setAofModalData(null)
   },
 
   showStateBannedError: (message?: string): void => {

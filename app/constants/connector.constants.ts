@@ -6,8 +6,3 @@ export enum CONNECT_STATUS {
   CONNECTED = 3,
   ERROR = 4,
 }
-
-export const ENV = {
-  PROD: 'prod',
-  QA: 'qa',
-}

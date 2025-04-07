@@ -35,7 +35,6 @@ import { translate } from '@translate'
 import { AsyncQueueV2, GameLobbyUtils } from '@utils'
 import { flow, Instance, types } from 'mobx-state-tree'
 import { Alert } from 'react-native'
-import { OpenTableType } from '../../types/table'
 
 import { withRootStore } from '../extensions'
 import { SnackbarData } from '../toaster'

@@ -177,7 +177,7 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
         isBusted={isBusted}
         isFadeOut={isFadeOut}
         bigBlind={currentBigBlind}
-        showInBB={store.PokerTables.isStackInBBTourney}
+        showInBB={store.PokerTables.isBBTourneySelected}
       />
     )
   }, [
@@ -187,7 +187,7 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
     openTableWithUserId,
     openCareerProfile,
     currentBigBlind,
-    store.PokerTables.isStackInBBTourney,
+    store.PokerTables.isBBTourneySelected,
     winnerListData,
     prizeListData,
     startingStack
@@ -236,12 +236,12 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
           : (
             <CustomTouchableOpacity style={styles.HeaderThirdItemOfRow} onPress={onBBToggle}>
               <CustomFastText style={styles.TextCaption}>Stack in BB</CustomFastText>
-              <Switch disabled={true} value={store.PokerTables.isStackInBBTourney} style={styles.SwitchStyle} />
+              <Switch disabled={true} value={store.PokerTables.isBBTourneySelected} style={styles.SwitchStyle} />
             </CustomTouchableOpacity>
           )}
       </View>
     </View>
-  ), [contents, onBBToggle, store.PokerTables.isStackInBBTourney, tournamentStatus])
+  ), [contents, onBBToggle, store.PokerTables.isBBTourneySelected, tournamentStatus])
 
   const getData = useRef(async () => {
     if (tourneyDetails) {

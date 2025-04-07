@@ -1,5 +1,5 @@
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
-index 841b805..46e5896 100644
+index 841b805..e49f57b 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
 @@ -1003,6 +1003,8 @@ export class SfsConnector extends SfSBaseConnector {
@@ -93,29 +93,64 @@ index 841b805..46e5896 100644
      }
    }
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/set-table-settings.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/set-table-settings.ts
-index 55bc3b8..1b02d73 100644
+index 55bc3b8..5fb5b1d 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/set-table-settings.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/set-table-settings.ts
-@@ -5,6 +5,8 @@ export type SettingOptions = {
+@@ -5,6 +5,17 @@ export type SettingOptions = {
    autoMuck: boolean
    showHandStrength: boolean
    interactiveRit: boolean
 +  sortBySuit: boolean
 +  sortByRank: boolean
++  avatarId: number
++  activeAvatar: 'internal' | 'external'
++  avatarExternalImage: string
++  isDefaultBuyinAllowed: number
++  defaultBuyInPercentage: number
++  isAutoTopUpAllowed: number
++  autoTopUpStakeThreshold: number
++  autoTopUpValue: number
++  userId: number
  }
  
  /**
-@@ -34,6 +36,8 @@ async function setTableSettings(this: SfsConnector, settingOptions: SettingOptio
+@@ -17,13 +28,13 @@ export type SettingOptions = {
+  * @param avatarExternalImage string (optional)
+  */
+ 
+-async function setTableSettings(this: SfsConnector, settingOptions: SettingOptions, requiredBuyInPreferences: any, userId: number, avatarId?: number, activeAvatar?: 'internal'|'external', avatarExternalImage?: string) {
++async function setTableSettings(this: SfsConnector, settingOptions: SettingOptions) {
+   const params = {
+     themeEngineObject: {
+       seatPreference: null,
+-      avatarImage: avatarId || 1,
+-      activeAvatar: activeAvatar || 'internal',
+-      avatarExternalImage: avatarExternalImage || '',
++      avatarImage: settingOptions.avatarId || 1,
++      activeAvatar: settingOptions.activeAvatar || 'internal',
++      avatarExternalImage: settingOptions.avatarExternalImage || '',
+       showTableSwitching: 1,
+       tableType: 1,
+       backCardType: 1,
+@@ -34,8 +45,14 @@ async function setTableSettings(this: SfsConnector, settingOptions: SettingOptio
        showHandStrength: settingOptions.showHandStrength ? 1 : 0,
        autoMuck: settingOptions.autoMuck ? 1 : 0,
        interactiveRit: settingOptions.interactiveRit,
+-      ...requiredBuyInPreferences,
+-      userId,
 +      sortBySuit: settingOptions.sortBySuit,
 +      sortByRank: settingOptions.sortByRank,
-       ...requiredBuyInPreferences,
-       userId,
++      isDefaultBuyinAllowed: settingOptions.isDefaultBuyinAllowed,
++      defaultBuyInPercentage: settingOptions.defaultBuyInPercentage,
++      isAutoTopUpAllowed: settingOptions.isAutoTopUpAllowed,
++      autoTopUpStakeThreshold: settingOptions.autoTopUpStakeThreshold,
++      autoTopUpValue: settingOptions.autoTopUpValue,
++      userId: settingOptions.userId,
      },
+   }
+   this.sendExtensionRequest(LOBBY_EVENT.THEME_ENGINE, params)
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
-index d6ec630..aa8af71 100644
+index d6ec630..5414670 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
 @@ -122,7 +122,7 @@ function getGameNumberOfCards(this: RoomHandler) {
@@ -236,3 +271,60 @@ index d6ec630..aa8af71 100644
      }
  
      checkUserTakeSeatInfo.call(this)
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/lobby/lobby-set-table-settings.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/lobby/lobby-set-table-settings.ts
+index f2cd6f1..19c108e 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/lobby/lobby-set-table-settings.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/lobby/lobby-set-table-settings.ts
+@@ -1,16 +1,19 @@
+ import { LobbyConnector } from '../../connector'
+ 
++type TableSettingsPayloadType = {
++  avatarId: number,
++  activeAvatar: 'internal' | 'external'
++  avatarExternalImage: string
++  showHandStrength: boolean
++  autoMuck: boolean
++  usernameUpdated: boolean
++}
+ /**
+  * emits an event to update the table settings of a user to the server
+  * @param this LobbyConnector
+- * @param autoMuck boolean
+- * @param showHandStrength boolean
+- * @param avatarId number (optional)
+- * @param activeAvatar string (optional)
+- * @param avatarExternalImage string (optional)
+- * @param usernameUpdated boolean (optional)
++ * @param payload TableSettingsPayloadType
+  */
+-async function setTableSettings(this: LobbyConnector, autoMuck: boolean, showHandStrength: boolean, avatarId?: number, usernameUpdated?:boolean, activeAvatar?: 'internal'|'external', avatarExternalImage?: string) {
++async function setTableSettings(this: LobbyConnector, payload: TableSettingsPayloadType) {
+   const session = this.getSession()
+ 
+   await this.emitAsync(
+@@ -20,9 +23,9 @@ async function setTableSettings(this: LobbyConnector, autoMuck: boolean, showHan
+       gameType: 1,
+       themeEngineObject: {
+         seatPreferenceDetails: null,
+-        avatarImage: avatarId || 1,
+-        activeAvatar: activeAvatar || 'internal',
+-        externalImageAvatar: avatarExternalImage || '',
++        avatarImage: payload.avatarId || 1,
++        activeAvatar: payload.activeAvatar || 'internal',
++        externalImageAvatar: payload.avatarExternalImage || '',
+         showAutoTableSwitching: 1,
+         tableType: 1,
+         backCardType: 1,
+@@ -30,9 +33,9 @@ async function setTableSettings(this: LobbyConnector, autoMuck: boolean, showHan
+         frontCardType: 1,
+         showBBDetails: 0,
+         soundType: 1,
+-        showHandStrength: showHandStrength ? 1 : 0,
+-        autoMuck: autoMuck ? 1 : 0,
+-        usernameUpdated: usernameUpdated ? 1 : 0
++        showHandStrength: payload.showHandStrength ? 1 : 0,
++        autoMuck: payload.autoMuck ? 1 : 0,
++        usernameUpdated: payload.usernameUpdated ? 1 : 0
+       }
+     }
+   )

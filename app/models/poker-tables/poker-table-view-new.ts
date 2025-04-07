@@ -39,8 +39,7 @@ import { Environment } from '../environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { ICreateTourneyNGE } from '../home-tourney-v2'
 import { EventQueueManager } from './event-queue-manager'
-import { StatsUsersInterface } from './index'
-import { BUY_IN_OPTIONS } from './poker-table-main'
+import { BUY_IN_SETTINGS_OPTIONS, StatsUsersInterface } from './index'
 
 const STATE_RESTRICTION_TOASTER_OPTIONS: SnackbarOptions = {
   priority: ToasterPriority.HIGH,
@@ -1152,13 +1151,13 @@ const pokerTableEventActions = (self) => ({
       } else {
         await self.rootStore.AuthStore.joinMainLobby()
         const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-        const defaultBuyInPreference =
-          self.rootStore.PokerTables.pokerTableSettings.currentSettings.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]
+        const tableBuyInSettings = self.rootStore.PokerTables.pokerTableSettings.tableBuyInSettings
         const isDefaultBuyInEnabled = self.rootStore.AppStaticConfigStore.gameSettingsConfig.defaultBuyinEnabled
 
         let buyInAmount = zoomLobbyProperties.minBuyIn
-        if (defaultBuyInPreference?.isSelected && isDefaultBuyInEnabled)
-          buyInAmount = zoomLobbyProperties.maxBuyIn * (defaultBuyInPreference?.defaultBuyInPct / 100)
+        if (tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN] && isDefaultBuyInEnabled) {
+          buyInAmount = zoomLobbyProperties.maxBuyIn * (tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN_PERCENT] / 100)
+        }
         if (buyInAmount < zoomLobbyProperties.minBuyIn) buyInAmount = zoomLobbyProperties.minBuyIn
         if (buyInAmount > zoomLobbyProperties.maxBuyIn) buyInAmount = zoomLobbyProperties.maxBuyIn
 

@@ -13,32 +13,6 @@ import { SnackbarData } from '../toaster'
 import { PokerTableModelOFC, PokerTableViewOFC } from './poker-table-view-ofc'
 import { AllDecks } from '@assets'
 
-export interface BetOptionValue {numerator: number; denominator: number}
-export interface SettingsOption {title: string; isSelected?: boolean; desc?: string; values?: string[]; isDisabled?: boolean ;onStateDesc?: string;offStateDesc?: string}
-export interface BetSettingsOptions { label: string; value: number | BetOptionValue; isSelected: boolean }
-export interface BuyInPreferencesOption {
-  title: string
-  info: string
-  isSelected: boolean
-  checkMessage?: string
-  isChecked?: boolean
-  defaultBuyInPct?: number
-  autoTopUpStakeThreshold?: number
-  autoTopUpValue?: number
-  desc?: string
-}
-export interface BuyInPreferences {
-  title: string
-  options: Array<BuyInPreferencesOption>
-}
-
-export interface PokerTableSettingOptions {
-  buyInPreferences: BuyInPreferences
-  settingOptions: Array<SettingsOption>
-  preFlop: Array<BetSettingsOptions>
-  betOptions: Array<BetSettingsOptions>
-}
-
 interface PokerTableThemes {
   backgroundType: 'classic'|'modern'|'futuristic'|'retro'|'theme5'|'theme6'
   backCardType: 'classic'|'fullColor'|'fourColor'|'bigFoot'
@@ -58,59 +32,75 @@ export interface CashierBalanceResponse {
 
 export type PokerTableType = PokerTableViewNew | PokerTableView
 
-export enum SETTINGS_OPTIONS {
-  showHandStrength,
-  showStackInBB,
-  muckHand,
-  sounds,
-  dealerVoice,
-  vibration,
-  runItMultipleTimes,
-  sortBySuit,
-  sortByRank
+export enum BASIC_SETTINGS_OPTIONS {
+  SHOW_HAND_STRENGTH = 'showHandStrength',
+  SHOW_STACK_IN_BB_CASH = 'showStackInBBCash',
+  SHOW_STACK_IN_BB_TOURNEY = 'showStackInBBTourney',
+  AUTO_MUCK = 'autoMuck',
+  SOUNDS = 'sounds',
+  DEALER_VOICE = 'dealerVoice',
+  VIBRATION = 'vibration',
+  RUN_IT_MULTIPLE_TIMES = 'runItMultipleTimes',
+  SORT_BY_SUIT = 'sortBySuit',
+  SORT_BY_RANK = 'sortByRank'
 }
 
-export enum BUY_IN_OPTIONS {
-  defaultBuyIn,
-  autoTopUp,
+export const tableBasicSettings = {
+  [BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH]: true,
+  [BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_CASH]: false,
+  [BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_TOURNEY]: false,
+  [BASIC_SETTINGS_OPTIONS.AUTO_MUCK]: false,
+  [BASIC_SETTINGS_OPTIONS.SOUNDS]: true,
+  [BASIC_SETTINGS_OPTIONS.DEALER_VOICE]: true,
+  [BASIC_SETTINGS_OPTIONS.VIBRATION]: true,
+  [BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES]: true,
+  [BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT]: false,
+  [BASIC_SETTINGS_OPTIONS.SORT_BY_RANK]: false
 }
 
-export enum BB_OPTIONS {
-  TOURNEY = 'Tourney',
-  CASH_GAME ='CashGame'
+export enum BUY_IN_SETTINGS_OPTIONS {
+  DEFAULT_BUY_IN = 'defaultBuyInEnabled',
+  DEFAULT_BUY_IN_PERCENT = 'defaultBuyInPct',
+  AUTO_TOP_UP = 'autoTopUpEnabled',
+  AUTO_TOP_UP_PERCENTAGE = 'autoTopUpValue',
+  AUTO_TOP_UP_THRESHOLD_PERCENTAGE = 'autoTopUpStakeThreshold'
 }
 
-export const initialBuyInPreferences = {
-  title: 'Buy-in Preferences',
-  options: [
-    { title: 'Default Buy-in', desc: 'If your buy-in setting is lower than the table\'s minimum, you will be seated with minimum buy-in', info: 'infoMessage', isSelected: false, checkMessage: 'Seat me directly on the game table as per my default buy-in preference', isChecked: false, defaultBuyInPct: 100 },
-    { title: 'Auto Top-up', desc: 'You can only top-up if your total balance meets the table minimum buy-in criteria', info: 'infoMessage', isSelected: false, autoTopUpStakeThreshold: 100, autoTopUpValue: 100 }
-  ]
+export const tableBuyInSettings = {
+  [BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN]: false,
+  [BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN_PERCENT]: 100,
+  [BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP]: false,
+  [BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_PERCENTAGE]: 100,
+  [BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_THRESHOLD_PERCENTAGE]: 100
 }
 
-export const initialListSwitchItems = [
-  { title: 'Show Hand Strength', isSelected: true },
-  { title: 'Show Stack in BB', desc: 'Hint: You can turn your stack in BB by clicking on the pot amount on the table or by long pressing your stack.', values: [] },
-  { title: 'Muck Hand', isSelected: false },
-  { title: 'Sounds', isSelected: true },
-  { title: 'Dealer Voice', isSelected: true },
-  { title: 'Vibration', isSelected: true },
-  { title: 'Run It Multiple Times', isSelected: true, onStateDesc: 'Turning this off will run the board once', offStateDesc: 'Turning this on will give you option to run the board once, twice or twice⁺¹ if you are ahead' },
-  { title: 'Sort By Suit', isSelected: false },
-  { title: 'Sort By Rank', isSelected: false }
-]
+export enum BETTING_SETTINGS_OPTIONS {
+  PRE_FLOP_FIRST = 'preFlopFirst',
+  PRE_FLOP_SECOND = 'preFlopSecond',
+  PRE_FLOP_THIRD = 'preFlopThird',
+  BETTING_FIRST = 'bettingFirst',
+  BETTING_FIRST_NUMERATOR = 'bettingFirstNumerator',
+  BETTING_FIRST_DENOMINATOR = 'bettingFirstDenominator',
+  BETTING_SECOND = 'bettingSecond',
+  BETTING_SECOND_NUMERATOR = 'bettingSecondNumerator',
+  BETTING_SECOND_DENOMINATOR = 'bettingSecondDenominator',
+  BETTING_THIRD = 'bettingThird',
+  BETTING_THIRD_NUMERATOR = 'bettingThirdNumerator',
+  BETTING_THIRD_DENOMINATOR = 'bettingThirdDenominator'
+}
 
-export const initialPreFlops = [
-  { label: '2X', value: 2, isSelected: true },
-  { label: '3X', value: 3, isSelected: false },
-  { label: '4X', value: 4, isSelected: false }
-]
+export const tableBettingSettings = {
+  [BETTING_SETTINGS_OPTIONS.PRE_FLOP_FIRST]: 2,
+  [BETTING_SETTINGS_OPTIONS.PRE_FLOP_SECOND]: 3,
+  [BETTING_SETTINGS_OPTIONS.PRE_FLOP_THIRD]: 4,
 
-export const initialBetOptions = [
-  { label: '1/2Pot', value: { numerator: 1, denominator: 2 }, isSelected: true },
-  { label: '3/4Pot', value: { numerator: 3, denominator: 4 }, isSelected: false },
-  { label: 'Pot', value: { numerator: 1, denominator: 1 }, isSelected: false }
-]
+  [BETTING_SETTINGS_OPTIONS.BETTING_FIRST_NUMERATOR]: 1,
+  [BETTING_SETTINGS_OPTIONS.BETTING_FIRST_DENOMINATOR]: 2,
+  [BETTING_SETTINGS_OPTIONS.BETTING_SECOND_NUMERATOR]: 3,
+  [BETTING_SETTINGS_OPTIONS.BETTING_SECOND_DENOMINATOR]: 4,
+  [BETTING_SETTINGS_OPTIONS.BETTING_THIRD_NUMERATOR]: 1,
+  [BETTING_SETTINGS_OPTIONS.BETTING_THIRD_DENOMINATOR]: 1
+}
 
 const RecentlyPlayedCashGamesModel = types.model({
   gameType: types.number,
@@ -127,14 +117,10 @@ const CurrentThemeModel = types.model({
 })
 
 const PokerTableSettingsModel = types.model({
-  preFlopLabels: types.optional(types.array(types.number), [2, 3, 6]),
-  betOptionsLabels: types.optional(types.array(types.string), ['1/4Pot', '1/2Pot', '3/4Pot']),
-  currentSettings: types.frozen<PokerTableSettingOptions>({
-    buyInPreferences: initialBuyInPreferences,
-    settingOptions: initialListSwitchItems,
-    preFlop: initialPreFlops,
-    betOptions: initialBetOptions
-  }),
+  tableBasicSettings: types.frozen(tableBasicSettings),
+  tableBuyInSettings: types.frozen(tableBuyInSettings),
+  tableBettingSettings: types.frozen(tableBettingSettings),
+
   currentTheme: types.optional(CurrentThemeModel, { backgroundType: 'classic', backCardType: 'classic', frontCardType: 'classic' }),
   chatSettings: types.frozen<PokerTableChatOptions>({
     muteSpectator: false,
@@ -161,8 +147,7 @@ const FORMAT_BALANCE_TOASTER_OPTIONS: SnackbarOptions = {
 const MAX_RETRIES = 5
 const RETRY_DURATION = 5000
 
-const pokerTableMainActions = (self: ObjectType) => ({
-
+const pokerTableMainActions = (self) => ({
   fetchAutoOpenTables: flow(function *() {
     try {
       ErrorHandler.addBreadcrumb('PokerTableMain::fetchAutoOpenTables')
@@ -203,7 +188,6 @@ const pokerTableMainActions = (self: ObjectType) => ({
       ErrorHandler.addBreadcrumb(`PokerTableMain::getUserJoinedRooms - userJoinedLobbies: ${reconnectSwitchTables}, retryCount:${retryCount}`)
       const response = yield Api.getUserJoinedRooms()
       const { uniqueLobbyNames, userJoinedLobbies, userJoinedTables } = response.msg
-      // console.log('getUserJoinedRooms', response.msg)
       roomManager.getAllRooms().forEach((room) => {
         if (!uniqueLobbyNames.has(room.lobbyName) && room.gameType === GAME_TYPE.ZOOM_GAME) {
           room.roomHandler.fireAnimationEvent('table-closed', {})
@@ -220,7 +204,9 @@ const pokerTableMainActions = (self: ObjectType) => ({
       }
     } catch (error) {
       if (retryCount < MAX_RETRIES) {
-        ErrorHandler.addBreadcrumb(`PokerTableMain::getUserJoinedRooms - retryCount: ${retryCount}, reconnectSwitchTables: ${reconnectSwitchTables}, error: ${error}`)
+        ErrorHandler.addBreadcrumb(
+          `PokerTableMain::getUserJoinedRooms - retryCount: ${retryCount}, reconnectSwitchTables: ${reconnectSwitchTables}, error: ${error}`
+        )
         setTimeout(() => self.getUserJoinedRooms(reconnectSwitchTables, ++retryCount), RETRY_DURATION)
       } else {
         Logger.error(`PokerTableMain::getUserJoinedRooms - error: ${error}`, error)
@@ -233,7 +219,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
     try {
       if (tableInfo.lobbyId && tableInfo.numberOfSeats >= 2 && tableInfo.numberOfSeats <= 8 && tableInfo.gameId) {
         tableInfo.id = String(tableInfo.id)
-        const sameTable = self.openTables.find((table: PokerTableType) => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
+        const sameTable = self.openTables.find((table: PokerTableType) => table.roomId === tableInfo.roomId || table.id === tableInfo.id)
         if (sameTable) return sameTable
 
         // Check if new table instance can be created
@@ -243,11 +229,9 @@ const pokerTableMainActions = (self: ObjectType) => ({
         let table: PokerTableType
         if (tableInfo.showTutorial) {
           table = PokerTableViewTutorialModel.create(tableInfo)
-        }
-        else if (tableInfo.lobbyId === LOBBY_ID.OPEN_FACE) {
+        } else if (tableInfo.lobbyId === LOBBY_ID.OPEN_FACE) {
           table = PokerTableModelOFC.create(tableInfo)
-        }
-        else {
+        } else {
           table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
         }
         self.openTables.push(table)
@@ -255,7 +239,6 @@ const pokerTableMainActions = (self: ObjectType) => ({
       } else {
         Logger.error(`PokerTableMain::openTable - INVALID tableInfo: ${JSON.stringify(tableInfo)}`, 'INVALID tableInfo')
       }
-
     } catch (error) {
       Logger.error(`PokerTableMain::openTable - error: ${error}, tableInfo:${JSON.stringify(tableInfo)}`, error)
     }
@@ -267,7 +250,9 @@ const pokerTableMainActions = (self: ObjectType) => ({
     const lobbyConnector = self.activeTable.isOFC ? Environment.lobbyConnectorOFC : Environment.lobbyConnector
     const tableInfo = yield lobbyConnector?.getSimilarTable(self.activeTable)
     if (tableInfo?.success && !tableInfo?.data) return null // Sometimes getSimilarTable returns null
-    const sameTable = self.openTables.find((table: PokerTableType) => ((table.roomId === tableInfo.data.roomId) || (table.id === tableInfo.data.id)))
+    const sameTable = self.openTables.find(
+      (table: PokerTableType) => table.roomId === tableInfo.data.roomId || table.id === tableInfo.data.id
+    )
     if (sameTable) return null
 
     if (tableInfo?.success && tableInfo?.data) {
@@ -275,8 +260,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
 
       if (tableInfo.data.lobbyId === LOBBY_ID.OPEN_FACE) {
         table = PokerTableModelOFC.create(tableInfo.data)
-      }
-      else {
+      } else {
         table = PokerTableViewModel.create(tableInfo.data)
       }
 
@@ -287,7 +271,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
     return null
   }),
 
-  exitTable: (openTable: any = null, quitTable = true) => {
+  exitTable: (openTable?: PokerTableType, quitTable = true) => {
     if (!openTable) openTable = self.activeTable
     self.setActiveTable(self.getNextActiveTable(openTable))
     if (openTable) {
@@ -306,7 +290,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
     }
   },
 
-  clearNotReadyTables: function(): void {
+  clearNotReadyTables: function (): void {
     self.openTables.forEach((table: PokerTableType) => {
       if (!table.isReady) self.removeTable(table)
     })
@@ -324,7 +308,7 @@ const pokerTableMainActions = (self: ObjectType) => ({
     return null
   },
 
-  getNextActiveTable: (currentlyActiveTable: PokerTableType) => {
+  getNextActiveTable: (currentlyActiveTable: PokerTableType): PokerTableType| null => {
     if (self.openTables.length === 1) {
       return null
     }
@@ -334,56 +318,55 @@ const pokerTableMainActions = (self: ObjectType) => ({
     if (self.openTables[oldActiveTableIndex] !== self.activeTable) {
       return self.activeTable
     }
-    const newActiveTableIndex = (oldActiveTableIndex + 1) === self.openTables.length ? oldActiveTableIndex - 1 : oldActiveTableIndex + 1
+    const newActiveTableIndex = oldActiveTableIndex + 1 === self.openTables.length ? oldActiveTableIndex - 1 : oldActiveTableIndex + 1
     return self.openTables[newActiveTableIndex] ?? null
   },
 
-  setActiveTable: (table: PokerTableType) => {
+  setActiveTable: (table: PokerTableType): void => {
     if (self.activeTable !== table) {
       self.activeTable = table || undefined
       self.openTables.forEach((table: PokerTableType) => table.setForceActive(false))
     }
   },
 
-  setFocused: (value: boolean) => {
+  setFocused: (value: boolean): void => {
     if (self.isFocused !== value) self.isFocused = value
   },
 
-  setJoinSimilarInProgress: (value: boolean) => {
+  setJoinSimilarInProgress: (value: boolean): void => {
     if (self.isJoinSimilarInProgress !== value) self.isJoinSimilarInProgress = value
   },
 
-  setOpenTablesInProgress: (value: boolean) => {
+  setOpenTablesInProgress: (value: boolean): void => {
     if (self.openTablesInProgress !== value) self.openTablesInProgress = value
   },
 
-  setShowTutorialErrorMessage: (value: boolean) => {
+  setShowTutorialErrorMessage: (value: boolean): void => {
     if (self.showTutorialErrorMessage !== value) self.showTutorialErrorMessage = value
   },
 
-  reconnectTables: () => {
+  reconnectTables: (): void => {
     self.openTables.forEach((table: PokerTableType) => !table.newGameEngine && !table.isOFC && table.reconnectTable())
   },
 
-  reconnectTablesOFC: () => {
+  reconnectTablesOFC: (): void => {
     self.openTables.forEach((table: PokerTableType) => !table.newGameEngine && table.isOFC && table.reconnectTable())
   },
 
-  disconnectTables: () => {
+  disconnectTables: (): void => {
     self.openTables.forEach((table: PokerTableType) => !table.newGameEngine && !table.isOFC && table.setConnectStatus(-1))
   },
 
-  disconnectTablesOFC: () => {
+  disconnectTablesOFC: (): void => {
     self.openTables.forEach((table: PokerTableType) => !table.newGameEngine && table.isOFC && table.setConnectStatus(-1))
   },
 
-  setScreenBlockerVisible: (value: boolean) => {
+  setScreenBlockerVisible: (value: boolean): void => {
     if (self.screenBlockerVisible !== value) self.screenBlockerVisible = value
   }
-
 })
 
-const pokerTableMainViews = (self: ObjectType) => ({
+const pokerTableMainViews = (self) => ({
   // IMPORTANT: Reactive updates DOESN'T COUNT VALUES!
   // This means that under the hood MobX will invalidate reactive state
   // everytime hideBlocker of any table changes. Even though resulting
@@ -393,30 +376,28 @@ const pokerTableMainViews = (self: ObjectType) => ({
   // - true, true, false => false (invalidate state)
   // - true, true, true => false (invalidate state + reactive update isReady)
   //
-  get openTablesRoomIds() {
+  get openTablesRoomIds(): string[] {
     return self.openTables.map((table: PokerTableType) => table.roomId)
   },
 
-  get openTablesConfigIds() {
+  get openTablesConfigIds(): PokerTableType[] {
     return self.openTables?.filter((table: PokerTableType) => table.blocksReady).map((table: PokerTableType) => table?.configId || table?.roomId || -1) || []
   },
 
-  get isReady() {
-
+  get isReady(): boolean {
     if (!self.openTables.length) return false
-
     return !self.openTables.find((table: PokerTableType) => !table.isReady)
   },
 
-  get blocksReady() {
+  get blocksReady(): boolean {
     let result = !!self.openTables.length
-    self.openTables.forEach((table: any) => {
+    self.openTables.forEach((table: PokerTableType) => {
       result = result && table.blocksReady
     })
     return result
   },
 
-  get isReconnecting() {
+  get isReconnecting(): boolean {
     let result = false
     self.openTables.forEach((table: any) => {
       result = result || table.isReconnecting
@@ -424,7 +405,7 @@ const pokerTableMainViews = (self: ObjectType) => ({
     return result
   },
 
-  get isSwitchTableReconnecting() {
+  get isSwitchTableReconnecting(): boolean {
     let result = false
     self.openTables.filter((table: PokerTableViewNew) => table.lobbyId === LOBBY_ID.ZOOM_GAME).forEach((table: PokerTableViewNew) => {
       result = result || table.isReconnecting
@@ -432,87 +413,83 @@ const pokerTableMainViews = (self: ObjectType) => ({
     return result
   },
 
-  get isCannotConnect() {
+  get isCannotConnect(): boolean {
     let result = false
-    self.openTables.forEach((table: any) => {
+    self.openTables.forEach((table: PokerTableType) => {
       result = result || table.isCannotConnect
     })
     return result
   },
 
-  get isReplacingTable() {
+  get isReplacingTable(): boolean {
     let result = false
-    self.openTables.forEach((table: any) => {
+    self.openTables.forEach((table: PokerTableType) => {
       result = result || table.isReplacingTable
     })
     return result
   },
 
-  get isJoiningSimilarTable() {
+  get isJoiningSimilarTable(): boolean {
     let result = false
-    self.openTables.forEach((table: any) => {
+    self.openTables.forEach((table: PokerTableType) => {
       result = result || table.isJoiningSimilarTable
     })
     return result
   },
 
-  get canJoinTables() {
+  get canJoinTables(): boolean {
     return self.openTables.length < MAX_OPEN_TABLES
   },
 
-  get isBBTourneySelected() {
-    return self.pokerTableSettings.currentSettings?.settingOptions[SETTINGS_OPTIONS.showStackInBB].values?.includes(BB_OPTIONS.TOURNEY)
+  get isBBTourneySelected(): boolean {
+    return self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_TOURNEY]
   },
 
-  get isBBCashGameSelected() {
-    return self.pokerTableSettings.currentSettings?.settingOptions[SETTINGS_OPTIONS.showStackInBB].values?.includes(BB_OPTIONS.CASH_GAME)
+  get isBBCashGameSelected(): boolean {
+    return self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_CASH]
   },
 
-  get isSoundSelected() {
-    return self.pokerTableSettings.currentSettings?.settingOptions[SETTINGS_OPTIONS.sounds].isSelected
+  get isSoundSelected(): boolean {
+    return self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SOUNDS]
   },
 
-  get isDealerVoiceSelected() {
-    return self.pokerTableSettings.currentSettings?.settingOptions[SETTINGS_OPTIONS.dealerVoice].isSelected
+  get isDealerVoiceSelected(): boolean {
+    return self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.DEALER_VOICE]
   },
 
-  get isShowHandStrengthSelected() {
-    return self.pokerTableSettings.currentSettings?.settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected
+  get isShowHandStrengthSelected(): boolean {
+    return self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH]
   },
 
-  get isVibrationSelected() {
-    return self.pokerTableSettings.currentSettings?.settingOptions[SETTINGS_OPTIONS.vibration].isSelected
+  get isVibrationSelected(): boolean {
+    return self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.VIBRATION]
   },
 
-  get isSpectatorChatMuted() {
+  get isSpectatorChatMuted(): boolean {
     return self.pokerTableSettings.chatSettings?.muteSpectator
   },
 
-  get isChatBubbleHidden() {
+  get isChatBubbleHidden(): boolean {
     return self.pokerTableSettings.chatSettings?.hideChatBubble
   },
 
-  get isChatMuteAll() {
+  get isChatMuteAll(): boolean {
     return self.pokerTableSettings.chatSettings?.muteAll
   },
 
-  get isTutorialActive() {
+  get isTutorialActive(): boolean {
     return !!self.openTables.find((table: PokerTableView) => table.isTutorial)
   },
 
-  get isLeaderboardTableOpen() {
+  get isLeaderboardTableOpen(): boolean {
     return !!self.openTables.find((table: PokerTableView) => table.isLeaderboardEnabled)
   },
 
-  get isOFCTableOpen() {
+  get isOFCTableOpen(): boolean {
     return !!self.openTables.find((table: PokerTableView) => table.lobbyId === LOBBY_ID.OPEN_FACE)
   },
 
-  get isStackInBBTourney() {
-    return self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values.includes(BB_OPTIONS.TOURNEY)
-  },
-
-  get isScreenBlockerVisible() {
+  get isScreenBlockerVisible(): boolean {
     return self.screenBlockerVisible
   }
 })
@@ -548,73 +525,52 @@ const pokerTableModalProps = {
   splashThePotInfoSheetCount: types.optional(types.number, 0)
 }
 
-const pokerTableSettingsActions = (self: ObjectType) => ({
+const pokerTableSettingsActions = (self) => ({
 
-  setTableSettings: flow(function *(settingOptions, buyInPreferences) {
-    const requiredBuyInPreferences = {
-      isDefaultBuyinAllowed: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.isSelected ? 1 : 0,
-      defaultBuyInPercentage: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.defaultBuyInPct,
-      isAutoTopUpAllowed: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.isSelected ? 1 : 0,
-      autoTopUpStakeThreshold: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpStakeThreshold,
-      autoTopUpValue: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpValue
+  postUserSettings: flow(function *(params) {
+
+    const settingsPayload = {
+      userId: self.rootStore.AuthStore.userId,
+
+      usernameUpdated: params.usernameUpdated ?? false,
+      autoMuck: params[BASIC_SETTINGS_OPTIONS.AUTO_MUCK] ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.AUTO_MUCK],
+      showHandStrength: params[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH] ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH],
+      sortBySuit: params[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT] ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT],
+      sortByRank: params[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK] ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK],
+      interactiveRit: params.runItMultipleTimes ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES],
+
+      avatarId: Number(self.rootStore.UserStore.personalInformation.avatarImg),
+      activeAvatar: self.rootStore.UserStore.personalInformation.activeAvatar,
+      avatarExternalImage: self.rootStore.UserStore.personalInformation.avatarExternalImage,
+
+      isDefaultBuyinAllowed: (params[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN] ?? self.pokerTableSettings.tableBasicSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN]) ? 1 : 0,
+      defaultBuyInPercentage: params[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN_PERCENT] ?? self.pokerTableSettings.tableBasicSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN_PERCENT],
+      isAutoTopUpAllowed: (params[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP] ?? self.pokerTableSettings.tableBasicSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP]) ? 1 : 0,
+      autoTopUpStakeThreshold: params[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_THRESHOLD_PERCENTAGE] ?? self.pokerTableSettings.tableBasicSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_THRESHOLD_PERCENTAGE],
+      autoTopUpValue: params[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_PERCENTAGE] ?? self.pokerTableSettings.tableBasicSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_PERCENTAGE]
     }
 
-    const avatarId = Number(self.rootStore.UserStore.personalInformation.avatarImg)
-    const activeAvatar = String(self.rootStore.UserStore.personalInformation.activeAvatar)
-    const avatarExternalImage = String(self.rootStore.UserStore.personalInformation.avatarExternalImage)
-
-    yield Environment.lobbyConnector?.setTableSettings(
-      settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
-      settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
-      avatarId,
-      false,
-      activeAvatar as ACTIVE_AVATAR,
-      avatarExternalImage
-    )
-
-    yield Environment.lobbyConnectorOFC?.setTableSettings(
-      settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
-      settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
-      avatarId,
-      false,
-      activeAvatar as ACTIVE_AVATAR,
-      avatarExternalImage
-    )
-
+    Environment.lobbyConnector?.setTableSettings(settingsPayload)
+    Environment.lobbyConnectorOFC?.setTableSettings(settingsPayload)
     yield self.rootStore.AuthStore.joinMainLobby()
-    const ngeSettingOptions = {
-      autoMuck: settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
-      showHandStrength: settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
-      interactiveRit: settingOptions[SETTINGS_OPTIONS.runItMultipleTimes]?.isSelected,
-      sortBySuit: settingOptions[SETTINGS_OPTIONS.sortBySuit]?.isSelected,
-      sortByRank: settingOptions[SETTINGS_OPTIONS.sortByRank]?.isSelected
-    }
-    Environment.ngeMainLobbyConnector?.setTableSettings(
-      ngeSettingOptions,
-      requiredBuyInPreferences,
-      self.rootStore.AuthStore.userId,
-      avatarId,
-      activeAvatar as ACTIVE_AVATAR,
-      avatarExternalImage
-    )
+    Environment.ngeMainLobbyConnector?.setTableSettings(settingsPayload)
+
   }),
 
-  saveTableSettings: flow(function *(tableSettings: any) {
-    const { buyInPreferences, settingOptions } = tableSettings
-    self.pokerTableSettings.currentSettings = tableSettings
-    yield self.setTableSettings(settingOptions, buyInPreferences)
-    if (!settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected) {
-      self.openTables.forEach((table: PokerTableType) => table.c?.fireAnimationEvent('table-player-hand-strength-meter-hide', null))
-    } else {
+  saveTableSettings: (tableSettings: TableSettingsType): void => {
+    const { tableBasicSettings, tableBuyInSettings, tableBettingSettings } = tableSettings
+    self.pokerTableSettings.tableBasicSettings = tableBasicSettings
+    self.pokerTableSettings.tableBuyInSettings = tableBuyInSettings
+    self.pokerTableSettings.tableBettingSettings = tableBettingSettings
+
+    self.postUserSettings({ ...tableBasicSettings, ...tableBuyInSettings })
+
+    if (tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH]) {
       self.openTables.forEach((table: PokerTableType) => table.c?.gameState?.handStrength && table.c?.fireAnimationEvent('table-player-hand-strength-meter-show', table.c?.gameState?.handStrength))
+    } else {
+      self.openTables.forEach((table: PokerTableType) => table.c?.fireAnimationEvent('table-player-hand-strength-meter-hide', null))
     }
-  }),
-
-  saveTableSwitchSettings: flow(function *(settingOptions: any, buyInPreferences: any): void {
-    self.pokerTableSettings.currentSettings.settingOptions = settingOptions
-    self.pokerTableSettings.currentSettings.buyInPreferences = buyInPreferences
-    yield self.setTableSettings(settingOptions, buyInPreferences)
-  }),
+  },
 
   setThemeSettings: (backgroundType: string, frontCardType: string, backCardType: string): void => {
     self.pokerTableSettings.currentTheme = { backCardType, backgroundType, frontCardType }
@@ -631,24 +587,26 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
   },
 
   setSettingsData: (data: any): void => {
-    const oldSettings = self.pokerTableSettings.currentSettings
-    const settingOptions = [...oldSettings.settingOptions]
-    const buyInPreferences: { title: string; options: Array<any> } = oldSettings.buyInPreferences ? { ...oldSettings.buyInPreferences } : initialBuyInPreferences
+
+    const tableBasicSettings = { ...self.pokerTableSettings.tableBasicSettings }
+    const tableBuyInSettings = { ...self.pokerTableSettings.tableBuyInSettings }
 
     if (data) {
-      settingOptions[SETTINGS_OPTIONS.muckHand].isSelected = !!(data.autoMuck ?? settingOptions[SETTINGS_OPTIONS.muckHand].isSelected)
-      settingOptions[SETTINGS_OPTIONS.runItMultipleTimes].isSelected = !!(data.interactiveRit ?? settingOptions[SETTINGS_OPTIONS.runItMultipleTimes].isSelected)
-      settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected = !!(data.showHandStrength ?? settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected)
-      settingOptions[SETTINGS_OPTIONS.sortByRank].isSelected = !!(data.sortByRank ?? settingOptions[SETTINGS_OPTIONS.sortByRank].isSelected)
-      settingOptions[SETTINGS_OPTIONS.sortBySuit].isSelected = !!(data.sortBySuit ?? settingOptions[SETTINGS_OPTIONS.sortBySuit].isSelected)
-      buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected = !!(data.isDefaultBuyinAllowed ?? buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected)
-      buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].defaultBuyInPct = data.defaultBuyInPercentage ?? buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].defaultBuyInPct
-      buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].isSelected = !!(data.isAutoTopUpAllowed ?? buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].isSelected)
-      buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpStakeThreshold = data.autoTopUpStakeThreshold ?? buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpStakeThreshold
-      buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpValue = data.autoTopUpValue ?? buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpValue
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.AUTO_MUCK] = !!(data[BASIC_SETTINGS_OPTIONS.AUTO_MUCK] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.AUTO_MUCK])
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH] = !!(data[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH])
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK] = !!(data[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK])
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT] = !!(data[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT])
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES] = !!(data.interactiveRit ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES])
+
+      tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN] = !!(data.isDefaultBuyinAllowed ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN])
+      tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN_PERCENT] = data.defaultBuyInPercentage ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN_PERCENT]
+      tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP] = !!(data.isAutoTopUpAllowed ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP])
+      tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_THRESHOLD_PERCENTAGE] = data.autoTopUpStakeThreshold ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_THRESHOLD_PERCENTAGE]
+      tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_PERCENTAGE] = data.autoTopUpValue ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_PERCENTAGE]
     }
 
-    self.pokerTableSettings.currentSettings = { ...oldSettings, settingOptions: [...settingOptions], buyInPreferences: { ...buyInPreferences, options: [...buyInPreferences.options] } }
+    self.pokerTableSettings.tableBasicSettings = tableBasicSettings
+    self.pokerTableSettings.tableBuyInSettings = tableBuyInSettings
   },
 
   setUserAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string): void => {
@@ -741,52 +699,28 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
 
   formatBalance: (): void => {
     self.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
-    const { settingOptions } = self.pokerTableSettings.currentSettings
-    if (settingOptions) {
-      const isBBSelected = self.activeTable?.isStackBB
-      if (!isBBSelected) {
-        self.rootStore.ToasterStore.showSnackbar(FORMAT_BALANCE_TOASTER_DATA, FORMAT_BALANCE_TOASTER_OPTIONS)
-      }
-
-      const SETTINGS = SETTINGS_OPTIONS.showStackInBB
-      const VALUE = self.activeTable?.isTourney ? BB_OPTIONS.TOURNEY : BB_OPTIONS.CASH_GAME
-
-      let settingValue = [...settingOptions[SETTINGS].values]
-      if (!settingValue.includes(VALUE)) {
-        settingValue.push(VALUE)
-      } else {
-        settingValue = [...settingValue].filter((value: string) => value !== VALUE)
-      }
-      settingOptions[SETTINGS].values = settingValue
-
-      self.pokerTableSettings.currentSettings = { ...self.pokerTableSettings.currentSettings, ...settingOptions }
+    if (!self.activeTable?.isStackBB) {
+      self.rootStore.ToasterStore.showSnackbar(FORMAT_BALANCE_TOASTER_DATA, FORMAT_BALANCE_TOASTER_OPTIONS)
     }
+    self.toggleStackInBB(self.activeTable?.isTourney)
   },
 
-  toggleStackInBB: (tournament: boolean): void => {
+  toggleStackInBB: (isTourney: boolean): void => {
     try {
-      const { settingOptions } = self.pokerTableSettings.currentSettings
-      if (settingOptions) {
-        const SETTINGS = SETTINGS_OPTIONS.showStackInBB
-        const VALUE = tournament ? BB_OPTIONS.TOURNEY : BB_OPTIONS.CASH_GAME
-
-        let settingValue = [...settingOptions[SETTINGS].values]
-        if (!settingValue.includes(VALUE)) {
-          settingValue.push(VALUE)
-        } else {
-          settingValue = [...settingValue].filter((value: string) => value !== VALUE)
-        }
-
-        settingOptions[SETTINGS].values = settingValue
-        self.pokerTableSettings.currentSettings = { ...self.pokerTableSettings.currentSettings, ...settingOptions }
+      const tableBasicSettings = { ...self.pokerTableSettings.tableBasicSettings }
+      if (isTourney) {
+        tableBasicSettings.showStackInBBTourney = !tableBasicSettings.showStackInBBTourney
+      } else {
+        tableBasicSettings.showStackInBBCash = !tableBasicSettings.showStackInBBCash
       }
-    } catch (e) {
-      console.log('error', e)
+      self.pokerTableSettings.tableBasicSettings = tableBasicSettings
+    } catch (error) {
+      Logger.log(`PokerTableMain::toggleStackInBB - isTourney: ${isTourney}, error: ${error}`)
     }
   }
 })
 
-const newServerTableMainActions = (self: ObjectType) => ({
+const newServerTableMainActions = (self) => ({
   setZoomLobby: function (name: string, address: string): void {
     self.zoomLobbyAddress = address
     self.zoomLobbyName = name

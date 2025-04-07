@@ -139,7 +139,7 @@ export const Tables: FC<TabScreenProps> = observer((props) => {
               max={item.maxStake}
               min={item.minStake}
               bigBlind={currentBigBlind}
-              showInBB={store.PokerTables.isStackInBBTourney}
+              showInBB={store.PokerTables.isBBTourneySelected}
             />
           </View>
           <IconHeader
@@ -151,7 +151,7 @@ export const Tables: FC<TabScreenProps> = observer((props) => {
         </CustomShadowedView>
       </CustomTouchableOpacity>
     )
-  }, [store.PokerTables.openTablesRoomIds, store.PokerTables.isStackInBBTourney, currentBigBlind, openTableWithRoomId])
+  }, [store.PokerTables.openTablesRoomIds, store.PokerTables.isBBTourneySelected, currentBigBlind, openTableWithRoomId])
 
   const onBBToggle = useRef(() => {
     store.PokerTables.toggleStackInBB(true)
@@ -171,11 +171,11 @@ export const Tables: FC<TabScreenProps> = observer((props) => {
 
         <CustomTouchableOpacity style={styles.HeaderThirdItemOfRow} onPress={onBBToggle}>
           <CustomFastText style={styles.TextCaption}>Min/Max (Stack in BB)</CustomFastText>
-          <Switch disabled={true} value={store.PokerTables.isStackInBBTourney} style={styles.SwitchStyle} />
+          <Switch disabled={true} value={store.PokerTables.isBBTourneySelected} style={styles.SwitchStyle} />
         </CustomTouchableOpacity>
       </View>
     </View>
-  ), [contents, onBBToggle, store.PokerTables.isStackInBBTourney])
+  ), [contents, onBBToggle, store.PokerTables.isBBTourneySelected])
 
   const getData = useRef(async () => {
     if (tourneyDetails) {

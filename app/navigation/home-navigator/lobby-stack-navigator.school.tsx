@@ -120,7 +120,6 @@ export const LobbyStackNavigatorSchool = !Device.isSchool ? null : observer((pro
         <LobbySchoolStack.Screen name="TourneySatelliteListing" getComponent={() => Screens.TourneySatelliteListing} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name="HomeTourneyRegistered" getComponent={() => Screens.HomeTourneyRegistered} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name="AppSettingsTheme" getComponent={() => Screens.AppSettingsTheme} options={styles.baseModalConfig} />
-        {/* <LobbySchoolStack.Screen name='AppSettingsGame' getComponent={() => Screens.AppSettingsGame} options={styles.baseModalConfig}/> */}
         <LobbySchoolStack.Screen name="AppSettingsUpdates" getComponent={() => Screens.AppSettingsUpdates} options={styles.baseModalConfig} />
         <LobbySchoolStack.Screen name="Cashier" getComponent={() => Screens.CashierMain} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name="DrawerKycWrapper" getComponent={() => Screens.DrawerHyperKyc} options={styles.mainScreenConfig} />

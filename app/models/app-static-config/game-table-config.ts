@@ -96,5 +96,10 @@ export const gameTableConfig = {
   splashThePotConfigs: {
     isSplashEnabled: true,
     splashThePotMaxInfoSheetCount: 0
-  }
+  },
+  returnChipsAnimationConfig: {
+    isEnabled: false,
+    animationDuration: 700
+  },
+  isCardSortingEnabled: true
 }

@@ -33,26 +33,25 @@ import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
 import { Environment } from '../environment'
 import { withRootStore } from '../extensions'
 
-import { BUY_IN_OPTIONS, SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { defaultFilterValues, userInitialData } from './user-data'
 import { userProps } from './user-props'
 
 const fbProfileActions = (self) => ({
-  updateFbAccessToken: (accesstoken: string) => {
-    self.fbAccessToken = accesstoken
+  updateFbAccessToken: (accessToken: string): void => {
+    self.fbAccessToken = accessToken
   }
 })
 const userActions = (self) => ({
-  setUpdateProfileDetailsLoading: (state: boolean) => {
+  setUpdateProfileDetailsLoading: (state: boolean): void => {
     self.isUpdatingProfileDetails = state
   },
-  updateAccount: (data) => {
+  updateAccount: (data): void => {
     self.account = data
   },
-  updateKycStatus: (status) => {
+  updateKycStatus: (status): void => {
     self.kycStatus = status
   },
-  updateUserDetail: (data) => {
+  updateUserDetail: (data): void => {
     const {
       personalInformation,
       account,
@@ -304,27 +303,12 @@ const userActions = (self) => ({
       const profileDetails = yield self.getProfileDetails('auto', fetchData || ['personal_info', 'username_status'])
       const { avatarImg: avatarId, activeAvatar, avatarExternalImage } = self.personalInformation
 
-      const settings = self.rootStore.PokerTables.pokerTableSettings.currentSettings.settingOptions
-
-      const usernameUpdated = !!payload.username
-
-      yield Environment.lobbyConnector?.setTableSettings(
-        settings[SETTINGS_OPTIONS.muckHand].isSelected,
-        settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
+      yield self.rootStore.PokerTables.postUserSettings({
         avatarId,
-        usernameUpdated,
         activeAvatar,
-        avatarExternalImage
-      ) // Need to send avatar as well as table setting request to set avatar at backend
-
-      yield Environment.lobbyConnectorOFC?.setTableSettings(
-        settings[SETTINGS_OPTIONS.muckHand].isSelected,
-        settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
-        avatarId,
-        usernameUpdated,
-        activeAvatar,
-        avatarExternalImage
-      )
+        avatarExternalImage,
+        usernameUpdated: !!payload.username
+      })
 
       self.isUpdatingProfileDetails = false
       self.rootStore.ToasterStore.showSnackbar({
@@ -348,7 +332,7 @@ const userActions = (self) => ({
   updateProfileImageDetails: flow(function *(payload: { avatar_img: number; active_avatar: ACTIVE_AVATAR; avatar_external_image: string }) {
     try {
       self.isUpdatingProfileDetails = true
-      let isAvatarUpdateSuccessful
+      let isAvatarUpdateSuccessful: boolean
 
       const { avatar_img: avatarId, active_avatar: activeAvatar, avatar_external_image: avatarExternalImage } = payload
 
@@ -369,52 +353,10 @@ const userActions = (self) => ({
         self.rootStore.AuthStore.setActiveAvatar(activeAvatar)
         self.rootStore.AuthStore.setAvatarExternalImage(avatarExternalImage)
 
-        const settings = self.rootStore.PokerTables.pokerTableSettings.currentSettings.settingOptions
-        const buyInPreferences = self.rootStore.PokerTables.pokerTableSettings.currentSettings.buyInPreferences
-
-        const requiredBuyInPreferences = {
-          isDefaultBuyinAllowed: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.isSelected ? 1 : 0,
-          defaultBuyInPercentage: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.defaultBuyInPct,
-          isAutoTopUpAllowed: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.isSelected ? 1 : 0,
-          autoTopUpStakeThreshold: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpStakeThreshold,
-          autoTopUpValue: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpValue
-        }
-
-        Environment.lobbyConnector?.setTableSettings(
-          settings[SETTINGS_OPTIONS.muckHand].isSelected,
-          settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
-          avatarId,
-          false,
-          activeAvatar,
-          avatarExternalImage
-        ) // Need to send avatar as well as table setting request to set avatar at backend
-        Environment.lobbyConnectorOFC?.setTableSettings(
-          settings[SETTINGS_OPTIONS.muckHand].isSelected,
-          settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
-          avatarId,
-          false,
-          activeAvatar,
-          avatarExternalImage
-        )
-
         Environment.lobbyConnector?.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
         Environment.lobbyConnectorOFC?.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
 
-        const ngeMainLobbyConnector = yield self.rootStore.AuthStore.joinMainLobby()
-        ngeMainLobbyConnector?.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
-        const ngeSettingOptions = {
-          autoMuck: settings[SETTINGS_OPTIONS.muckHand].isSelected,
-          showHandStrength: settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
-          interactiveRit: settings[SETTINGS_OPTIONS.runItMultipleTimes]?.isSelected
-        }
-        ngeMainLobbyConnector?.setTableSettings(
-          ngeSettingOptions,
-          requiredBuyInPreferences,
-          self.rootStore.AuthStore.userId,
-          avatarId,
-          activeAvatar,
-          avatarExternalImage
-        ) // Need to send table setting request to set avatar at zoom server
+        yield self.rootStore.PokerTables.postUserSettings({ avatarId, activeAvatar, avatarExternalImage })
 
         self.isUpdatingProfileDetails = false
 
@@ -422,17 +364,11 @@ const userActions = (self) => ({
 
         self.rootStore.PokerTables.setUserAvatar(avatarId, activeAvatar, avatarExternalImage) // Updating avatar across all open tables
 
-        self.rootStore.ToasterStore.showSnackbar({
-          status: SNACKBAR_STATUS.SUCCESS,
-          error: 'accountApi.updateProfilePicSuccess'
-        })
+        self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.SUCCESS, error: 'accountApi.updateProfilePicSuccess' })
 
         return true
       } else {
-        self.rootStore.ToasterStore.showSnackbar({
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.updateProfileDetailsFailed'
-        })
+        self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'accountApi.updateProfileDetailsFailed' })
         return false
       }
     } catch (error) {
@@ -941,7 +877,6 @@ const newKycActions = (self) => ({
       yield self.getProfileDetails(screenId, ['personal_info'])
       return { error: false }
     } catch (error) {
-      console.log('postKycVerifyEmailCommon error', error)
       const errorMapping = {
         [ERROR_CODES.OTP_INCORRECT_V1]: 'Please enter the correct OTP sent to your device.',
         [ERROR_CODES.OTP_EXPIRED_V1]: 'This OTP has expired. Please request a new OTP.',
@@ -951,7 +886,6 @@ const newKycActions = (self) => ({
         return { error: true, errorMessage: errorMapping[error.code] }
       } else {
         self.rootStore.onApiError({ error, defaultError: 'emailVerificationFailed', sentryLogText: 'postKycVerifyEmailOtp' })
-        console.log('apiErrorConfig msg', self.rootStore.AppStaticConfigStore.apiErrorConfig[error?.code])
         return { error: true }
       }
     }
@@ -968,7 +902,6 @@ const newKycActions = (self) => ({
       console.log('playServicesRes', playServicesRes)
       yield GoogleSignin.signOut()
       const userInfo = yield GoogleSignin.signIn()
-      console.log('userInfo', userInfo)
       return yield self.postKycVerifyEmailCommon(screenId, {
         email: userInfo?.user?.email,
         otp: '',
@@ -976,7 +909,6 @@ const newKycActions = (self) => ({
         token: userInfo.idToken
       })
     } catch (error) {
-      console.log('handleGetEmail error', error)
       return { error: true }
     } finally {
       self.isHyperKycFlowVisible = false
@@ -1029,7 +961,6 @@ const newKycActions = (self) => ({
         ...result.details
       })
     } catch (error) {
-      console.log('error launch digilocker', error)
     } finally {
       self.isKycApiLoading = false
       self.updateIsHyperKycFlowVisible(false)
@@ -1070,7 +1001,6 @@ const newKycActions = (self) => ({
       })
       return result
     } catch (error) {
-      console.log('error launchPanFlow', error)
       return error
     } finally {
       self.isKycApiLoading = false
@@ -1101,7 +1031,6 @@ const newKycActions = (self) => ({
         ...result.details
       })
     } catch (error) {
-      console.log('error launchCaptureSelfie', error)
     } finally {
       self.isKycApiLoading = false
       self.updateIsHyperKycFlowVisible(false)
@@ -1135,7 +1064,6 @@ const newKycActions = (self) => ({
         documentId: details?.documentId || workflowParams.documentId
       })
     } catch (error) {
-      console.log('error launchManualFlow', error)
     } finally {
       self.isKycApiLoading = false
       self.updateIsHyperKycFlowVisible(false)

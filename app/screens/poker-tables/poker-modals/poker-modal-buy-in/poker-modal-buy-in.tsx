@@ -1,4 +1,4 @@
-import React, { FC, JSX, forwardRef, memo, useCallback, useEffect, useImperativeHandle, useMemo, useReducer, useRef, useState } from 'react'
+import React, { FC, JSX, forwardRef, memo, useCallback, useEffect, useImperativeHandle, useReducer, useRef, useState } from 'react'
 import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
 
 import {
@@ -29,7 +29,7 @@ import {
   trackEventCleverTap,
   trackPlotlineEvent
 } from '@utils'
-import { useStores } from '@models'
+import { BUY_IN_SETTINGS_OPTIONS, useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 
@@ -53,7 +53,6 @@ import {
 import { styles } from './poker-modal-buy-in.styles'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { getGameListType } from '../../../../utils/game'
-import { BUY_IN_OPTIONS } from '../../../../models/poker-tables'
 import { TAB_ITEMS } from '../poker-modal-settings/poker-modal-settings'
 import { getImage } from '@assets'
 
@@ -800,9 +799,9 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         roundedMidBuyIn = Math.round(roundedMaxBuyIn / 2)
       }
 
-      const buyInPreference = store.PokerTables.pokerTableSettings.currentSettings.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]
-      if (buyInPreference?.isSelected && table.newGameEngine && isDefaultBuyInEnabled)
-        roundedBuyIn = Math.floor((buyInPreference?.defaultBuyInPct ?? 0 / 100) * gameMaxBuyIn)
+      const tableBuyInSettings = store.PokerTables.pokerTableSettings.tableBuyInSettings
+      if (tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN] && table.newGameEngine && isDefaultBuyInEnabled)
+        roundedBuyIn = Math.floor((tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN_PERCENT] ?? 0 / 100) * gameMaxBuyIn)
       if (roundedBuyIn < roundedMinBuyIn) roundedBuyIn = roundedMinBuyIn
       if (roundedBuyIn > roundedMaxBuyIn) roundedBuyIn = roundedMaxBuyIn
 

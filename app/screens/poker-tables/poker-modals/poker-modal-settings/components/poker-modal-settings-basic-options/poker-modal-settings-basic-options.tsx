@@ -1,78 +1,58 @@
-import React, { useRef, JSX, useState } from 'react'
+import React, { JSX, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomText, CustomTouchableOpacity, CustomView, Switch, SwitchRef } from '@components'
-import { PokerTableType, useStores } from '@models'
+import { CustomText, CustomTouchableOpacity, CustomView, Switch } from '@components'
+import { BASIC_SETTINGS_OPTIONS, PokerTableType, useStores } from '@models'
 import { getGameListType, ScrollView, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { colors } from '@theme'
 
-import { SETTINGS_OPTIONS, SettingsOption } from '../../../../../../models/poker-tables'
 import { styles } from './poker-modal-settings-basic-options.styles'
-import { TABLE_SPECIFICATIONS } from '../../../poker-modal-stats/components'
 
-interface PokerModalSettingsBasicOptionsProps {
+type SettingsMenuItemType  = {
+  key: BASIC_SETTINGS_OPTIONS
+  title: string
+  desc?: string
+  values?: string[]
+  isDisabled?: boolean
+  onStateDesc?: string
+  offStateDesc?: string
+}
+
+type BasicSettingItemProps = {
+  key: BASIC_SETTINGS_OPTIONS
+  item: SettingsMenuItemType
+  isSelected: boolean
+  onToggle: (item: SettingsMenuItemType, isSelected: boolean) => void
+}
+
+type PokerModalSettingsBasicOptionsProps = {
   activeTable: PokerTableType | null
-  settingOptions: SettingsOption[]
+  settingOptions: TableBasicSettingType
   isInteractiveRitEnabled?: boolean
 }
 
-interface BasicSettingItemProps {
-  index: number
-  item: SettingsOption
-  settingOptions: SettingsOption[]
-  isDisabled?: boolean
-}
-
 const BasicSettingItem = observer((props: BasicSettingItemProps) => {
-  const store = useStores()
-  const table = store.PokerTables.activeTable as PokerTableType
+  const { item, onToggle } = props
+  const [isSelected, setSelected] = useState<boolean>(props.isSelected)
 
-  const { item, index, settingOptions, isDisabled = false } = props
-  const desc = item.desc ?? (item.onStateDesc && item.isSelected ? item.onStateDesc : item.offStateDesc)
-  const [itemDesc, setItemDesc] = useState<string | undefined>(desc)
+  const description = item.desc ?? (item.onStateDesc && isSelected ? item.onStateDesc : item.offStateDesc)
 
-  const switchRefs = useRef<SwitchRef | null[]>([]).current
-
-  const isSelected = index === SETTINGS_OPTIONS.showStackInBB ? table?.isStackBB : item.isSelected
-  const isItemDisabled = item.isDisabled || isDisabled
-
-  const toggleValue = (): void => {
-    if (index === SETTINGS_OPTIONS.showStackInBB) {
-      store.PokerTables.formatBalance()
-      switchRefs[index].setValue(!isSelected)
-    } else {
-      settingOptions[index].isSelected = !settingOptions[index].isSelected
-      switchRefs[index].setValue(settingOptions[index].isSelected)
-
-      if (index === SETTINGS_OPTIONS.runItMultipleTimes) {
-        setItemDesc(item.isSelected ? item.onStateDesc : item.offStateDesc)
-        const gameState = table?.c?.gameState
-        trackEventCleverTap(TRACK_EVENTS.IRIT_SWITCH_ACTION, store.AuthStore, {
-          table_id: table.id,
-          game_type: gameState?.gameType,
-          list_type: getGameListType(gameState),
-          big_blind: gameState?.gameBigBlind,
-          max_players: gameState?.gameNumberOfSeats,
-          active_players: gameState?.userSeats?.length || 0,
-          switch: item.isSelected ? 'On' : 'Off'
-        })
-      }
-    }
+  const onItemPress = (): void => {
+    const newValue = !isSelected
+    onToggle(item, newValue)
+    setSelected(newValue)
   }
 
   return (
-    <CustomTouchableOpacity style={styles.ItemContainer} activeOpacity={1} disabled={isItemDisabled} onPress={toggleValue}>
+    <CustomTouchableOpacity style={styles.ItemContainer} activeOpacity={1} disabled={item.isDisabled} onPress={onItemPress}>
       <CustomView style={styles.ItemTextContainer}>
-        <CustomText style={[styles.ItemText, isItemDisabled && { color: colors.palette.white86 }]}>{item.title}</CustomText>
-        {!!itemDesc && <CustomText style={styles.ItemDesc}>{itemDesc}</CustomText>}
+        <CustomText style={[styles.ItemText, item.isDisabled && { color: colors.palette.white86 }]}>{item.title}</CustomText>
+        {description ? <CustomText style={styles.ItemDesc}>{description}</CustomText> : null}
       </CustomView>
       <Switch
         disabled={true}
-        ref={(ref) => {
-          switchRefs[index] = ref
-        }}
-        style={[styles.SwitchStyle, isItemDisabled && styles.DisabledSwitchStyle]}
+        style={[styles.SwitchStyle, item.isDisabled && styles.DisabledSwitchStyle]}
         value={isSelected}
       />
     </CustomTouchableOpacity>
@@ -80,33 +60,61 @@ const BasicSettingItem = observer((props: BasicSettingItemProps) => {
 })
 
 export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOptionsProps): JSX.Element => {
-  const { settingOptions, activeTable, isInteractiveRitEnabled } = props
+  const { settingOptions, activeTable } = props
 
-  if (activeTable?.isOFC) {
-    return (
-      <ScrollView>
-        <View style={styles.ContentContainer}>
-          {settingOptions?.map((setting, index: number) => {
-            if (setting.title === 'Sounds' || setting.title === 'Vibration')
-              return <BasicSettingItem key={setting.title} item={setting} index={index} settingOptions={settingOptions} />
-            else return <></>
-          })}
-        </View>
-      </ScrollView>
-    )
-  }
+  const store = useStores()
+  const { interactiveRitConfig, gameTableConfig } = store.AppStaticConfigStore
+  const isInteractiveRitEnabled = interactiveRitConfig?.isInteractiveRitEnabled
+  const isCardSortingEnabled = gameTableConfig.isCardSortingEnabled
 
   const state = activeTable?.c?.gameState
-  const isRimtDisabled = activeTable?.isTourney || state?.ngeGameConfig?.isRit || state?.ngeGameConfig?.isRit2 || state?.ngeGameConfig?.isRunItOnce || state?.ngeGameConfig?.isDoubleBoard || (state?.ngeGameConfig.handsInBombpot === 1 && state?.ngeGameConfig.isFixedHandBombpot && state?.ngeGameConfig.bombpotInducesDoubleBoard)
+  const isRitmMDisabled = activeTable?.isTourney || state?.ngeGameConfig?.isRit || state?.ngeGameConfig?.isRit2 || state?.ngeGameConfig?.isRunItOnce || state?.ngeGameConfig?.isDoubleBoard || (state?.ngeGameConfig?.handsInBombpot === 1 && state?.ngeGameConfig.isFixedHandBombpot && state?.ngeGameConfig.bombpotInducesDoubleBoard)
+
+  const basicSettingsMenu = activeTable?.isOFC
+    ? [
+      { key: BASIC_SETTINGS_OPTIONS.SOUNDS, title: 'Sounds', isVisible: true },
+      { key: BASIC_SETTINGS_OPTIONS.VIBRATION, title: 'Vibration', isVisible: true }
+    ]
+    : [
+      { key: BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH, title: 'Show Hand Strength', isVisible: true },
+      activeTable?.isTourney
+        ? { key: BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_TOURNEY, title: 'Show Stack in BB', isVisible: true, desc: 'Hint: You can turn your stack in BB by clicking on the pot amount on the table or by long pressing your stack' }
+        : { key: BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_CASH, title: 'Show Stack in BB', isVisible: true, desc: 'Hint: You can turn your stack in BB by clicking on the pot amount on the table or by long pressing your stack' },
+      { key: BASIC_SETTINGS_OPTIONS.AUTO_MUCK, title: 'Muck Hand', isVisible: true },
+      { key: BASIC_SETTINGS_OPTIONS.SOUNDS, title: 'Sounds', isVisible: true },
+      { key: BASIC_SETTINGS_OPTIONS.DEALER_VOICE, title: 'Dealer Voice', isVisible: true },
+      { key: BASIC_SETTINGS_OPTIONS.VIBRATION, title: 'Vibration', isVisible: true },
+      { key: BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES, title: 'Run It Multiple Times', onStateDesc: 'Turning this off will run the board once', offStateDesc: 'Turning this on will give you option to run the board once, twice or twice⁺¹ if you are ahead', isDisabled: isRitmMDisabled, isVisible: isInteractiveRitEnabled },
+      { key: BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT, title: 'Sort By Suit', isVisible: isCardSortingEnabled },
+      { key: BASIC_SETTINGS_OPTIONS.SORT_BY_RANK, title: 'Sort By Rank', isVisible: isCardSortingEnabled }
+    ]
+
+  const onToggle = (settingItem: SettingsMenuItemType, isSelected: boolean): void => {
+    settingOptions[settingItem.key] = isSelected
+    if ([BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_CASH, BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_TOURNEY].includes(settingItem.key)) {
+      store.PokerTables.formatBalance()
+    } else {
+      if (activeTable && settingItem.key === BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES) {
+        const gameState = activeTable?.c?.gameState
+        trackEventCleverTap(TRACK_EVENTS.IRIT_SWITCH_ACTION, store.AuthStore, {
+          table_id: activeTable.id,
+          game_type: gameState?.gameType,
+          list_type: getGameListType(gameState),
+          big_blind: gameState?.gameBigBlind,
+          max_players: gameState?.gameNumberOfSeats,
+          active_players: gameState?.userSeats?.length || 0,
+          switch: isSelected ? 'On' : 'Off'
+        })
+      }
+    }
+  }
+
   return (
     <ScrollView>
       <View style={styles.ContentContainer}>
-        {settingOptions?.map((setting, index: number) => {
-          if (!isInteractiveRitEnabled && setting.title === TABLE_SPECIFICATIONS.RUN_IN_TWICE.value) {
-            return null
-          }
-          return <BasicSettingItem key={setting.title} item={setting} isDisabled={isRimtDisabled && setting.title === TABLE_SPECIFICATIONS.RUN_IN_TWICE.value} index={index} settingOptions={settingOptions} />
-        })}
+        {basicSettingsMenu.map((setting) =>
+          setting.isVisible ? <BasicSettingItem key={setting.key} item={setting} onToggle={onToggle} isSelected={settingOptions[setting.key]} /> : null
+        )}
       </View>
     </ScrollView>
   )

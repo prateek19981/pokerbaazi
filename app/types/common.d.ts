@@ -51,6 +51,7 @@ type CommonDeviceParamsInterface = {
   build_version: string
   device_token?: string
   user_id_game?: string
+  ip_address?: string
 }
 
 type SignUpParamsType = CommonDeviceParamsInterface & {

@@ -1,86 +1,88 @@
-import React, { ForwardedRef, forwardRef, useImperativeHandle, useState } from 'react'
+import React, { FC } from 'react'
 import { View } from 'react-native'
+import { BUY_IN_SETTINGS_OPTIONS, PokerTableType, useStores } from '@models'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { PokerTableType, useStores } from '@models'
 
-import { BUY_IN_OPTIONS, BuyInPreferences, BuyInPreferencesOption } from '../../../../../../models/poker-tables'
 import { PokerModalSettingsBuyInItem } from '../poker-modal-settings-buy-in-item'
 import { styles } from './poker-modal-settings-buy-in-preference.styles'
 
 interface PokerModalSettingsBuyInPreferenceProps {
   activeTable: PokerTableType | null
-  sliderWidth: number
-  onSettingsUpdated: (data: BuyInPreferences) => void
+  settingOptions: TableBuyInSettingType
 }
 
-export interface PokerModalSettingsBuyInPreferenceRef {
-  loadSettings: () => void
-}
-
-export const PokerModalSettingsBuyInPreference = forwardRef((props: PokerModalSettingsBuyInPreferenceProps, ref: ForwardedRef<PokerModalSettingsBuyInPreferenceRef>) => {
-
-  const { sliderWidth, onSettingsUpdated } = props
+export const PokerModalSettingsBuyInPreference: FC<PokerModalSettingsBuyInPreferenceProps> = (props) => {
+  const { settingOptions } = props
   const store = useStores()
-  const currentSettings = store.PokerTables.pokerTableSettings.currentSettings
+  const { autoTopUpEnabled, defaultBuyinEnabled } = store.AppStaticConfigStore.gameSettingsConfig
 
-  const [buyInPreferences, setBuyInPreferences] = useState<BuyInPreferences>(currentSettings.buyInPreferences)
+  const buyInSettingsMenu: TableBuyInSettingMenuType[] = []
 
-  const setPreferenceValue = (index: number, value: boolean, isDefaultBuyIn: boolean): void => {
-    if (buyInPreferences?.options?.[index]) {
-      if (index === BUY_IN_OPTIONS.defaultBuyIn)
-        buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected = value
-
-      if (index === BUY_IN_OPTIONS.autoTopUp)
-        buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].isSelected = value
-
-      trackEventCleverTap(isDefaultBuyIn ? TRACK_EVENTS.DEFAULT_BUYIN_TOGGLE : TRACK_EVENTS.AUTO_TOPUP_TOGGLE, store.AuthStore, {
-        action: value ? 'enable' : 'disable',
-        clicked_item_section: 'game_menu'
-      })
-    }
-    onSettingsUpdated({ ...buyInPreferences })
+  if (defaultBuyinEnabled) {
+    buyInSettingsMenu.push({
+      key: BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN,
+      sliderKey: BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN_PERCENT,
+      title: 'Default Buy-in',
+      desc: 'If your buy-in setting is lower than the table\'s minimum, you will be seated with minimum buy-in',
+      info: 'infoMessage',
+      checkMessage: 'Seat me directly on the game table as per my default buy-in preference',
+      defaultBuyInPct: settingOptions[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN_PERCENT],
+      infoText: 'Configure your buy-in rules for every cash game table',
+      testID: 'table-settings-default-buy-in',
+      minIntValue: 10,
+      rangeValue: settingOptions[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN_PERCENT],
+      sliderId: 'default-buy-in',
+      toggleEvent: TRACK_EVENTS.DEFAULT_BUYIN_TOGGLE,
+      tooltipEvent: TRACK_EVENTS.DEFAULT_BUYIN_INFO,
+      singleSlider: true
+    })
+  }
+  if (autoTopUpEnabled) {
+    buyInSettingsMenu.push({
+      key: BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP,
+      sliderKey: BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_PERCENTAGE,
+      sliderMinKey: BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_THRESHOLD_PERCENTAGE,
+      title: 'Auto Top-up',
+      desc: 'You can only top-up if your total balance meets the table minimum buy-in criteria',
+      info: 'infoMessage',
+      autoTopUpStakeThreshold: settingOptions[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_THRESHOLD_PERCENTAGE],
+      autoTopUpValue: settingOptions[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_PERCENTAGE],
+      infoText: 'Configure your top up requirements to reload your stack based on your needs',
+      testID: 'table-settings-auto-topup',
+      minIntValue: settingOptions[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_THRESHOLD_PERCENTAGE],
+      maxIntValue: settingOptions[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_PERCENTAGE],
+      sliderId: 'auto-top-up',
+      toggleEvent: TRACK_EVENTS.AUTO_TOPUP_TOGGLE,
+      tooltipEvent: TRACK_EVENTS.AUTO_TOPUP_INFO,
+      singleSlider: false
+    })
   }
 
-  const handleSliderValueChange = (index: number, value: number | string, isMinimum?: boolean): void => {
-    if (buyInPreferences?.options?.[index]) {
-      if (index === BUY_IN_OPTIONS.defaultBuyIn) buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].defaultBuyInPct = value as number
-      else if (isMinimum) buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpStakeThreshold = value as number
-      else buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpValue = value as number
-
-      onSettingsUpdated({ ...buyInPreferences })
-    }
+  const onToggle = (settingItem: TableBuyInSettingMenuType, isSelected: boolean): void => {
+    settingOptions[settingItem.key] = isSelected
+    trackEventCleverTap(settingItem.toggleEvent, store.AuthStore, {
+      action: isSelected ? 'enable' : 'disable',
+      clicked_item_section: 'game_menu'
+    })
   }
 
-  const loadSettings = (): void => {
-    const tableSettings = store.PokerTables.pokerTableSettings.currentSettings
-    if (tableSettings.buyInPreferences) {
-      buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected = tableSettings.buyInPreferences?.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected
-      buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].defaultBuyInPct = tableSettings.buyInPreferences?.options[BUY_IN_OPTIONS.defaultBuyIn].defaultBuyInPct
-      buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].isSelected = tableSettings.buyInPreferences?.options[BUY_IN_OPTIONS.autoTopUp].isSelected
-      buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpStakeThreshold = tableSettings.buyInPreferences?.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpStakeThreshold
-      buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpValue = tableSettings.buyInPreferences?.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpValue
-
-      const newSettings = { ...buyInPreferences }
-      setBuyInPreferences(newSettings)
-    }
+  const onSliderValueChange = (key: string, value: number): void => {
+    settingOptions[key] = value
   }
-
-  useImperativeHandle(ref, () => ({ loadSettings }))
 
   return (
-    <View testID="table-settings-buy-in-preferences">
+    <View testID={'table-settings-buy-in-preferences'}>
       <View style={styles.BuyInContainer}>
-        {buyInPreferences?.options?.map((option: BuyInPreferencesOption, index: number) => (
+        {buyInSettingsMenu.map((option: TableBuyInSettingMenuType) => (
           <PokerModalSettingsBuyInItem
-            key={option.title}
+            key={option.key}
             item={option}
-            index={index}
-            setPreferenceValue={setPreferenceValue}
-            handleSliderValueChange={handleSliderValueChange}
-            sliderWidth={sliderWidth}
+            onToggle={onToggle}
+            onSliderValueChange={onSliderValueChange}
+            isSelected={settingOptions[option.key]}
           />
         ))}
       </View>
     </View>
   )
-})
+}

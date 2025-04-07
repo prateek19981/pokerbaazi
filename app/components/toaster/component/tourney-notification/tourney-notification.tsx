@@ -8,7 +8,6 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { getImage } from '@assets'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
-import { OpenTableType } from 'app/types/table'
 
 const tableScreens = ['PokerTableMain']
 

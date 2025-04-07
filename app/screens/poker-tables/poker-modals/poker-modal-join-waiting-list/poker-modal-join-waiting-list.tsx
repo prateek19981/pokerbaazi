@@ -6,8 +6,7 @@ import { GameLobbyUtils, toPosition, TRACK_EVENTS, trackEventCleverTap } from '@
 
 import { PokerModalJoinWaitingListData, PokerModalJoinWaitingListProps, PokerModalJoinWaitingListRef, UserBalanceInfo } from './poker-modal-join-waiting-list.props'
 import { styles } from './poker-modal-join-waiting-list.styles'
-import { useStores } from '@models'
-import { BUY_IN_OPTIONS } from '../../../../models/poker-tables'
+import { BUY_IN_SETTINGS_OPTIONS, useStores } from '@models'
 import { colors } from '@theme'
 import { observer } from 'mobx-react-lite'
 
@@ -17,7 +16,7 @@ const FIND_ME_A_SEAT_TEXT = 'Find me a seat'
 export const PokerModalJoinWaitingList = observer(forwardRef((props: PokerModalJoinWaitingListProps, ref: Ref<PokerModalJoinWaitingListRef>) => {
   const { table, buyInRef, handleJoinSimilarTable } = props
   const store = useStores()
-  const defaultBuyInPreference = store.PokerTables.pokerTableSettings.currentSettings.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]
+  const isUserDefaultBuyInEnabled = store.PokerTables.pokerTableSettings.tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN]
   const isDefaultBuyInEnabled = store.AppStaticConfigStore.gameSettingsConfig?.defaultBuyinEnabled
 
   const { isJoinSimilarInProgress } = store.PokerTables
@@ -79,7 +78,7 @@ export const PokerModalJoinWaitingList = observer(forwardRef((props: PokerModalJ
       return
     }
 
-    if (!defaultBuyInPreference?.isSelected && !isChecked && table.newGameEngine && !table.isTableAllInFold && isDefaultBuyInEnabled) {
+    if (!isUserDefaultBuyInEnabled && !isChecked && table.newGameEngine && !table.isTableAllInFold && isDefaultBuyInEnabled) {
       const result: UserBalanceInfo = await table.c?.getUserBalanceInfo()
       if (result.success) {
         gameState.gameMaxBuyIn = result.maxBuyIn
@@ -90,7 +89,7 @@ export const PokerModalJoinWaitingList = observer(forwardRef((props: PokerModalJ
     } else {
       onJoinWaitList()
     }
-  }, [isChecked, table.newGameEngine, table.isTableAllInFold, isDefaultBuyInEnabled, defaultBuyInPreference?.isSelected])
+  }, [isChecked, table.newGameEngine, table.isTableAllInFold, isDefaultBuyInEnabled, isUserDefaultBuyInEnabled])
 
   const onJoinSimilarPress = useRef(() => {
     const gameState = table?.c?.gameState

@@ -47,6 +47,16 @@ const CustomTypes = {
   /* open table types */
   OpenTableType: 'readonly',
 
+  /* table settings types */
+  TableSettingsType: 'readonly',
+  TableBasicSettingType: 'readonly',
+  TableBuyInSettingType: 'readonly',
+  TableBettingSettingType: 'readonly',
+  TableBuyInSettingMenuType: 'readonly',
+  TableBettingPreFlopSettingMenuType: 'readonly',
+  TableBettingBetSettingMenuType: 'readonly',
+  BetOptionsConfigType: 'readonly',
+
   /* ofc types */
   OpenFaceItemType: 'readonly',
   OFCGameGroupType: 'readonly',
