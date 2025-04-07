@@ -136,7 +136,7 @@ const enquireUser = async () => {
   const packageJson = JSON.parse(fs.readFileSync(packageFile))
   const historyJson = JSON.parse(fs.readFileSync(historyFile))
 
-  const isRelease = currentBranch.includes('master')
+  const isRelease = currentBranch.includes('master') || currentBranch.includes('release-rc')
 
   config.type = await inquirer.select({
     message: 'Who is this deployment intended for?',
@@ -152,7 +152,7 @@ const enquireUser = async () => {
   config.version = await inquirer.input({
     message: 'What will be the deployed app version?',
     required: true,
-    default: semver.inc(packageJson.version, currentBranch.includes('master') ? 'minor' : 'patch'),
+    default: semver.inc(packageJson.version, isRelease ? 'minor' : 'patch'),
     validate: (value) => {
       const versionExists = historyJson.findIndex((item) => item.version.replace(/\+.+$/, '') === value) >= 0
       return versionExists ? `Version ${value} has already been deployed!` : true
