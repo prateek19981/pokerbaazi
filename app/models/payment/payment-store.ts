@@ -302,7 +302,7 @@ const paymentActions = (self) => ({
       if (isValidDepositAmount && self.gstApplicableOnDeposit && !self.shouldShowGstFreePopup) {
         const shouldNotShowGstFreePopup = yield Storage.load('SHOULD_NOT_SHOW_GST_POPUP')
         if (!shouldNotShowGstFreePopup) {
-          self.shouldShowGstFreePopup = true
+          self.shouldShowGstFreePopup = false
           yield Storage.save('SHOULD_NOT_SHOW_GST_POPUP', true)
         }
       } else {
