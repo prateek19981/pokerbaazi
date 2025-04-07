@@ -292,7 +292,7 @@ export const AppLaunchMain: FC = () => {
         Logger.log('Calling appLaunchTasks from setTimeout')
         appLaunchTasks()
       }
-    }, 0)
+    }, 500)
 
     return (): void => {
       clearTimeout(appLaunchTimerRef.current)
