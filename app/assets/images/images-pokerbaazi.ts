@@ -816,7 +816,8 @@ export const AllImages = [
   'tds_promotion_pop_up_bg',
   'tds_progress_bg',
   'tds_promotion_icon_glow',
-  'tds_promotion_banner'
+  'tds_promotion_banner',
+  'upi_logo'
 
 ] as const
 export type ImageType = (typeof AllImages)[number]
@@ -1602,6 +1603,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'tds_progress_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-progress-bg.webp`)
     case 'tds_promotion_icon_glow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-promotion-icon-glow.webp`)
     case 'tds_promotion_banner': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-promo-banner.webp`)
+    case 'upi_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/upi-logo.webp`)
 
     default: return null
   }

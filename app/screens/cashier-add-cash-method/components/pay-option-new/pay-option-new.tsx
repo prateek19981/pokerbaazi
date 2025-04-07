@@ -22,6 +22,7 @@ interface PayOptionProps {
   onInfoIconPress?: () => void
   recommendedPaymentType?: '' | PaymentMethodModes.WALLET | PaymentMethodModes.UPI | PaymentMethodModes.NETBANKING
   fluctuateOption?: string[]
+  iconName: string
 }
 
 const getBlockedOptionText = (newOption) => {
@@ -72,7 +73,8 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
     onInfoIconPress,
     showProcessingFees,
     recommendedPaymentType,
-    fluctuateOption = []
+    fluctuateOption = [],
+    iconName
   } = props
 
   const singularCheckFluctuate = [...fluctuateOption]?.length > 1 ? 'are' : 'is'
@@ -261,8 +263,10 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
 
   return (
     <>
-      <CustomText style={styles.SectionTitle}>{title}</CustomText>
-
+      <CustomView style={styles.SectionTitleWrapper}>
+        {iconName && <CustomImage source={getImage('upi_logo')} style={styles.TitleLogo} />}
+        <CustomText style={styles.SectionTitle}>{title}</CustomText>
+      </CustomView>
       <View style={styles.Container}>
         <View style={getContainerStyle(type)}>{options}</View>
         {

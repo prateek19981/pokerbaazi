@@ -6,12 +6,23 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
   FlexGap: {
     flex: 1
   },
+  SectionTitleWrapper: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 21,
+    marginBottom: 8
+  } as ViewStyle,
+
+  TitleLogo: {
+    width: 44,
+    height: 15
+  } as ImageStyle,
+
   SectionTitle: {
     fontFamily: fonts.medium,
     color: colors.inverseBlackWhiteColor,
-    fontSize: 14,
-    marginTop: 21,
-    marginBottom: 8
+    fontSize: 14
   } as TextStyle,
   StripContainer: { backgroundColor: isDark ? colors.palette.black : colors.palette.whiteF8F, paddingHorizontal: 16, paddingVertical: 4 },
 

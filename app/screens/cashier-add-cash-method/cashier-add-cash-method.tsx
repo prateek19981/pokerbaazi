@@ -475,7 +475,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       ? (
         <PayOption
           key={PaymentMethodSections.UPI}
-          title={'UPI'}
+          title={'Pay By Any UPI App'}
+          iconName='upi_logo'
           onMorePress={onMorePress}
           optionList={recommendedUpiList}
           onOptionPress={onAvailableAppUpiPress}
