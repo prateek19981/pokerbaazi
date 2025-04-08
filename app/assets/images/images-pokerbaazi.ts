@@ -165,6 +165,9 @@ export const AllImages = [
   'modal_error_add_cash',
   'modal_error_try_again',
   'modal_error_already_seated',
+  'modal_error_insufficient_fund',
+  'modal_error_something_went_wrong',
+  'modal_error_maximum_balance',
   'blinds_up_container',
   'chips_offload_icon',
   'deal_flag',
@@ -885,9 +888,12 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'range_slider_thumb_disabled': return getSource(require('./poker-table/range-slider-thumb-disabled.webp'))
     case 'hand_rankings_chart': return getSource(require('./poker-table/hand-rankings-chart.webp'))
     case 'modal_error_try_again': return getSource(require('./poker-table/modal-error/modal-error-try-again.webp'))
-    case 'modal_error_add_cash': return getSource(require('./poker-table/modal-error/modal-error-add-cash.webp'))
-    case 'modal_error_override_topup': return getSource(require('./poker-table/modal-error/modal-error-override-topup.webp'))
-    case 'modal_error_already_seated': return getSource(require('./poker-table/modal-error/modal-error-already-seated.webp'))
+    case 'modal_error_override_topup':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/modal-error/modal-error-override-topup.webp`)
+    case 'modal_error_already_seated':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/modal-error/modal-error-already-seated.webp`)
+    case 'modal_error_insufficient_fund':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/modal-error/modal-error-insufficient-fund.webp`)
+    case 'modal_error_maximum_balance':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/modal-error/modal-error-maximum-balance.webp`)
+    case 'modal_error_something_went_wrong': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/modal-error/modal-error-something-went-wrong.webp`)
+
     case 'blinds_up_container': return getSource(require('./poker-table/blinds-up-container.webp'))
 
     case 'image_thumb_slider_gameplay': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/thumb-slilder-gameplay.png`)

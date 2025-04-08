@@ -45,12 +45,12 @@ export enum STATUS_CODE {
 
 export const ErrorComponentConfig = {
   [STATUS_CODE.INSUFFICIENT_FUNDS]: {
-    errorType: 'modal_error_add_cash',
+    errorType: 'modal_error_insufficient_fund',
     errorTitle: 'Insufficient Funds!',
     errorSubTitle: 'Current Balance : __USER_BALANCE__'
   },
   [STATUS_CODE.MAXIMUM_BALANCE]: {
-    errorType: 'modal_error_try_again',
+    errorType: 'modal_error_maximum_balance',
     errorTitle: 'Top-up can not be used',
     errorSubTitle: 'As your total chips on the table equals or exceeds the maximum buy-in limit'
   },
@@ -60,7 +60,7 @@ export const ErrorComponentConfig = {
     errorSubTitle: 'Your previous top-up request will be cancelled'
   },
   [STATUS_CODE.SOMETHING_WENT_WRONG]: {
-    errorType: 'modal_error_try_again',
+    errorType: 'modal_error_something_went_wrong',
     errorTitle: 'Something went wrong!',
     errorSubTitle: 'Try again after sometime'
   }

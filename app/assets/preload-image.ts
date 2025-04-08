@@ -78,6 +78,11 @@ export const APP_LAUNCH_PRELOAD_REMOTE_IMAGES: { [s: string]: ImageType[] } = {
     'icon_bomb_pot_random',
     'icon_bomb_pot_disabled',
     'icon_anonymous',
-    'icon_anonymous_disabled'
+    'icon_anonymous_disabled',
+    'modal_error_override_topup',
+    'modal_error_already_seated',
+    'modal_error_insufficient_fund',
+    'modal_error_maximum_balance',
+    'modal_error_something_went_wrong',
   ]
 }

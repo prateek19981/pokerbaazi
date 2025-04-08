@@ -95,7 +95,7 @@ export interface BuyInModalErrorComponentProps {
 
 export const ErrorComponentConfig = {
   [MODAL_STATUS.INSUFFICIENT_BALANCE]: {
-    errorType: 'modal_error_add_cash',
+    errorType: 'modal_error_insufficient_fund',
     errorTitle: 'Insufficient Funds!',
     errorSubTitle: 'Current Balance : __USER_BALANCE__'
   },
@@ -105,7 +105,7 @@ export const ErrorComponentConfig = {
     errorSubTitle: 'Try again on a different seat or a new table'
   },
   [MODAL_STATUS.SOMETHING_WENT_WRONG]: {
-    errorType: 'modal_error_try_again',
+    errorType: 'modal_error_something_went_wrong',
     errorTitle: 'Something went wrong!',
     errorSubTitle: 'Try again after sometime'
   }
