@@ -723,6 +723,35 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           blocks.dealer?.current?.getByIndex()?.hide(false)?.catch(onCatch)
         }
 
+      } else if (event === 'table-stopped') {
+        gameState?.setState({ userInGame: false, userSeated: false })
+        setPlayerSeatEmpty(true)
+        points.seats.forEach((_, seatId) => {
+          const player = blocks.player?.current?.getByIndex(seatId)
+          if (!player) {
+            return
+          }
+          player.setVisibility(false)
+          setDealStatus(seatId, false)
+        })
+        blocks.hidePlaceholder()
+        modals.winnerPopup?.current?.hide()
+        modals.tourneyBreak?.current?.hide()
+        modals.tourneyBreakNew?.current?.hide()
+        modals.dealAction?.current?.hide()
+        modals.deal?.current?.hide()
+        modals.dealActionNew?.current?.hide()
+        modals.dealNew?.current?.hide(true)
+        modals.dealMessageNew?.current?.hide()
+        clearAllDealStatus()
+        sharedComponents.tableTabs?.current?.hideTabCards(table.tableIndex)
+        sharedComponents.tableTabs?.current?.hideTabTimer(table.tableIndex)
+        modals.handStrength.current?.hide()
+        modals.reJoin?.current?.hide()
+        store.BuyinModalStore.setBuyInModalData(null)
+        blocks.timeExtra?.current?.hideExtraTimeClock()
+        blocks.timeExtra?.current?.hidePreflopTimer()
+        blocks.dealer?.current?.getByIndex()?.hide(false)?.catch(onCatch)
       } else if (event === 'table-spinner-timing-show') {
         if (params.spinnerInfo.timerTime === 0) return
 
