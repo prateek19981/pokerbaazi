@@ -15,7 +15,7 @@ import { colors } from '@theme'
 import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useNavigation } from '@react-navigation/core'
 import { cloneDeep } from 'lodash'
-import { HandDetail, HandSummary } from './components'
+import { HandDetail, HandSummary, HandTagging } from './components'
 import { styles } from './poker-modal-hand-history.styles'
 import {
   InitialHandHistoryData,
@@ -149,6 +149,7 @@ export const PokerModalHandHistory = memo(
     const table = store.PokerTables.activeTable as PokerTableType
     const gameState = table?.c?.gameState
     const { handReplayerConfig } = store.AppStaticConfigStore
+    const { enabledV2 } = store?.AppStaticConfigStore?.pokershotConfig || {}
 
     const handReplayerEnabled = table?.newGameEngine
       ? (table?.isTourney ? handReplayerConfig?.enabledForNGETourney : handReplayerConfig?.enabledForNGE)
@@ -159,7 +160,9 @@ export const PokerModalHandHistory = memo(
     const showLeftArrow = data.handHistory?.length && handIndex < data.handHistory.length - 1
     const showRightArrow = data.handHistory?.length && handIndex !== 0
 
-    const selectedHandHistory = data.handHistory[handIndex]
+    const selectedHandHistory = data?.handHistory?.[handIndex]
+    const isUserPartOfHand = selectedHandHistory?.playerDetails?.some((player) => player?.username === store?.AuthStore?.userNickname) || false
+    const disableHandTagging = !enabledV2 || table?.isOFC || table?.isTableAllInFold || table?.isSuperHoldem || table?.isPrivateTable
 
     const gameInfo = {
       isCashGame: gameState?.isCashGame || false,
@@ -268,6 +271,11 @@ export const PokerModalHandHistory = memo(
                     <CustomFastText style={styles.HeaderText}>{'Hand History'}</CustomFastText>
                   </View>
                   <RaiseABugIngressButton handInfo={handInfo} variant={RAISE_A_BUG_NAVIGATION_FROM.TABLE} playerDetails={playerDetails} />
+                  {!disableHandTagging && data?.handHistory?.length
+                    ? (
+                      <HandTagging handHistory={data?.handHistory} currentHandIndex={handIndex} isTourney={table?.isTourney} isUserPartOfHand={isUserPartOfHand} />
+                    )
+                    : null}
                 </View>
                 <View style={styles.HeaderContainer}>
                   <View style={styles.StakeContainer}>

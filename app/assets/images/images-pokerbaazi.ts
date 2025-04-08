@@ -190,6 +190,8 @@ export const AllImages = [
   'blinds_up_container',
   'chips_offload_icon',
   'deal_flag',
+  'hand_tag_uncheck',
+  'hand_tag_check',
 
   // OFC Images
   'background_ofc_1',
@@ -923,6 +925,8 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'winner_info_win_type_bg': return getSource(require('./poker-table/winner-info-win-type-bg.webp'))
     case 'chips_offload_icon': return getSource(require('./poker-table/chips-offload-icon.webp'))
     case 'deal_flag': return getSource(require('./poker-table/deal-flag.webp'))
+    case 'hand_tag_uncheck': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/hand-tag-uncheck.webp`)
+    case 'hand_tag_check': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/hand-tag-check.webp`)
 
     // Bomb Pot
     case 'bomb_pot_table_icon': return getSource(require('./bomb-pot/bomb-pot-table-icon.webp'))

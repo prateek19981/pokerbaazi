@@ -102,6 +102,7 @@ type AppStatePropsType = ModelProperties & {
   selectedNGECashEnvironment: string
   selectedNGETourneyEnvironment: string
   debugNewTourneyDetailsDesign: boolean
+  gameTableHandTaggingInfoTooltipCount: number
 
   // App configs
   configVersion: number
@@ -265,6 +266,7 @@ type AppStateActionsType = ModelActions & {
   setCurrentlyActiveListenerTutorial: (value: string) => void
   setTutorialMiniJourneyEvent: (value: string) => void
   incrementBadBeatPageVisitCount: () => void
+  incrementGameTableHandTaggingInfoTooltipCount: () => void
   setBadBeatPageVisitCount: (value: number) => void
   setShowAllGamesModal: (value: boolean) => void
   setNudgeModalData: (value: ObjectType[]) => void
@@ -827,6 +829,10 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.badBeatPageVisitCount += 1
   },
 
+  incrementGameTableHandTaggingInfoTooltipCount: (): void => {
+    self.gameTableHandTaggingInfoTooltipCount += 1
+  },
+
   setBadBeatPageVisitCount: (value: number): void => {
     self.badBeatPageVisitCount = value
   },
@@ -1022,6 +1028,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.nudgeModalData = []
     self.outageDismissedScreens = []
     self.completedTxnNudgeModalData = []
+    self.gameTableHandTaggingInfoTooltipCount = 0
   }
 })
 
@@ -1285,7 +1292,8 @@ export const AppStateModel = types
     selectedNGECashEnvironment: Device.isProd ? 'prod' : 'qa',
     selectedNGETourneyEnvironment: Device.isProd ? 'prod' : 'multi-cluster',
     selfLastFireLikes: types.map(types.number),
-    debugNewTourneyDetailsDesign: false
+    debugNewTourneyDetailsDesign: false,
+    gameTableHandTaggingInfoTooltipCount: 0
   })
   .volatile(() => ({
     fsUserData: null,

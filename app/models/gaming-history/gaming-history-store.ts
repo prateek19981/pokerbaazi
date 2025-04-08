@@ -282,7 +282,6 @@ export const GamingHistoryModel = types
         self.rootStore.onApiError({ error, defaultError: 'getOFPHandSessionFailed', sentryLogText: 'getOFPHandSession' })
       }
     }),
-
     getOFPHandHistoryDetail: flow(function *(handId: string) {
       try {
         if (!self.handsData[handId]) {
@@ -293,5 +292,17 @@ export const GamingHistoryModel = types
       } catch (error) {
         self.rootStore.onApiError({ error, defaultError: 'getOFPHandHistoryDetailFailed', sentryLogText: 'getOFPHandHistoryDetail' })
       }
+    })
+  }))
+  .actions((self) => ({
+    getTaggedHands: flow(function *(handIdList: Array<string>, handType: string) {
+      try {
+        const payload: { hand_ids: Array<string>; hand_type: string } = { hand_ids: handIdList, hand_type: handType }
+        const data = yield Api.getTaggedHands(payload)
+        return data?.msg || {}
+      } catch (error) {
+        Logger.error(`GamingHistoryModel::getTaggedHands error: ${error}`, error)
+      }
+      return {}
     })
   }))

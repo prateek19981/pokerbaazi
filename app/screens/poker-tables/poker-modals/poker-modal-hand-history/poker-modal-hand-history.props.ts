@@ -25,7 +25,7 @@ export const InitialHandHistoryData: PokerModalHandHistoryDataRef = {
   gameSmallBlind: 1,
   gameBigBlind: 2,
   gameId: 1,
-  roomId: 0,
+  roomId: 0
 }
 
 export enum TAB_ITEMS {
