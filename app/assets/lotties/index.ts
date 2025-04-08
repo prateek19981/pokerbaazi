@@ -41,7 +41,19 @@ export const Emojis = {
   Emoji44: { uri: 'emoji_lottie_44.lottie' },
   Emoji45: { uri: 'emoji_lottie_45.lottie' },
   Emoji46: { uri: 'emoji_lottie_46.lottie' },
-  Emoji47: { uri: 'emoji_lottie_47.lottie' }
+  Emoji47: { uri: 'emoji_lottie_47.lottie' },
+  Emoji48: { uri: 'emoji_lottie_48.lottie' },
+  Emoji49: { uri: 'emoji_lottie_49.lottie' },
+  Emoji50: { uri: 'emoji_lottie_50.lottie' },
+  Emoji51: { uri: 'emoji_lottie_51.lottie' },
+  Emoji52: { uri: 'emoji_lottie_52.lottie' },
+  Emoji53: { uri: 'emoji_lottie_53.lottie' },
+  Emoji54: { uri: 'emoji_lottie_54.lottie' },
+  Emoji55: { uri: 'emoji_lottie_55.lottie' },
+  Emoji56: { uri: 'emoji_lottie_56.lottie' },
+  Emoji57: { uri: 'emoji_lottie_57.lottie' },
+  Emoji58: { uri: 'emoji_lottie_58.lottie' },
+  Emoji59: { uri: 'emoji_lottie_59.lottie' }
 }
 
 export const Throwables = {
@@ -62,6 +74,18 @@ export const Throwables = {
   Emoji114: { uri: 'emoji_lottie_114.lottie' },
   Emoji115: { uri: 'emoji_lottie_115.lottie' },
   Emoji116: { uri: 'emoji_lottie_116.lottie' },
+  Emoji1001: { uri: 'emoji_lottie_1001.lottie' },
+  Emoji1002: { uri: 'emoji_lottie_1002.lottie' },
+  Emoji1003: { uri: 'emoji_lottie_1003.lottie' },
+  Emoji1004: { uri: 'emoji_lottie_1004.lottie' },
+  Emoji1005: { uri: 'emoji_lottie_1005.lottie' },
+  Emoji1006: { uri: 'emoji_lottie_1006.lottie' },
+  Emoji2001: { uri: 'emoji_lottie_2001.lottie' },
+  Emoji2002: { uri: 'emoji_lottie_2002.lottie' },
+  Emoji2003: { uri: 'emoji_lottie_2003.lottie' },
+  Emoji2004: { uri: 'emoji_lottie_2004.lottie' },
+  Emoji2005: { uri: 'emoji_lottie_2005.lottie' },
+  Emoji2006: { uri: 'emoji_lottie_2006.lottie' },
 
   Emoji200: { uri: 'emoji_lottie_200.lottie' },
   Emoji201: { uri: 'emoji_lottie_201.lottie' }
@@ -245,7 +269,14 @@ export const Lotties = {
   FireHero: require('./json/fire_state_hero.json'),
   NPSBottom: require('./json/nps_bottom.json'),
   NPSBottomTap: require('./json/nps_bottom_aftertap.json'),
-  NPSPostChampion: require('./json/nps_post_champion.json')
+  NPSPostChampion: require('./json/nps_post_champion.json'),
+
+  /** All-In Club */
+  AicSelfPowerUp: { uri: 'aic_self_power_up.lottie' },
+  AicOpponentPowerUp: { uri: 'aic_opponent_power_up.lottie' },
+  AicPowerUpParticles: { uri: 'aic_power_up_particles.lottie' },
+  AicSelfPowerUpDrop: { uri: 'aic_self_power_up_drop.lottie' },
+  ButtonRocket: { uri: 'button_rocket.lottie' }
 }
 
 export const getEmojiSource = (lottieId: number, required = false): { uri: string } =>
