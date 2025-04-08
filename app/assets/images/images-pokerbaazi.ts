@@ -1730,7 +1730,7 @@ export const remoteImageMap: Record<string, { uri: string } | null>  = {
 
   'header_wallet': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/lobby-home/header-wallet.webp`),
 
-  'image_app_launch_splash_placeholder': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-launch/app-launch-main/splash-image.webp`),
+  'image_app_launch_splash_placeholder': getSource(require('../../screens/app-launch/app-launch-main/assets/splash-image.webp')),
   'image_door': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-debug/door.webp`),
   'image_mode_prod': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-debug/mode-prod.webp`),
   'image_mode_stage': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/app-debug/mode-stage.webp`),

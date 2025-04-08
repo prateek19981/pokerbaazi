@@ -352,6 +352,9 @@
 		BC247ABC2C3D4F4E007BF487 /* uploading.lottie in Resources */ = {isa = PBXBuildFile; fileRef = BC247ABB2C3D4F4E007BF487 /* uploading.lottie */; };
 		BC3CC8132CEB5B0500DAE7E8 /* splash_shuffle.lottie in Resources */ = {isa = PBXBuildFile; fileRef = BC3CC8122CEB5B0500DAE7E8 /* splash_shuffle.lottie */; };
 		BC3CC8142CEB5B0500DAE7E8 /* mega_splash_shuffle.lottie in Resources */ = {isa = PBXBuildFile; fileRef = BC3CC8112CEB5B0500DAE7E8 /* mega_splash_shuffle.lottie */; };
+		D92811482DA583A400C1444D /* circle_icon_alert.lottie in Resources */ = {isa = PBXBuildFile; fileRef = D92811452DA583A400C1444D /* circle_icon_alert.lottie */; };
+		D92811492DA583A400C1444D /* loader.lottie in Resources */ = {isa = PBXBuildFile; fileRef = D92811462DA583A400C1444D /* loader.lottie */; };
+		D928114A2DA583A400C1444D /* new_tag.lottie in Resources */ = {isa = PBXBuildFile; fileRef = D92811472DA583A400C1444D /* new_tag.lottie */; };
 		D93799DF2D6473F800B906F4 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = D93799DD2D6473F800B906F4 /* Expo.plist */; };
 /* End PBXBuildFile section */
 
@@ -755,6 +758,9 @@
 		BC3CC8122CEB5B0500DAE7E8 /* splash_shuffle.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = splash_shuffle.lottie; sourceTree = "<group>"; };
 		C3DD04CF16C4572A8D6CBA01 /* Pods-PokerBaazi-CleverTapNotification.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.release.xcconfig"; path = "Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.release.xcconfig"; sourceTree = "<group>"; };
 		CD24C39333EC0BE0275A2B7C /* Pods-PokerBaazi.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.release.xcconfig"; path = "Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.release.xcconfig"; sourceTree = "<group>"; };
+		D92811452DA583A400C1444D /* circle_icon_alert.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = circle_icon_alert.lottie; sourceTree = "<group>"; };
+		D92811462DA583A400C1444D /* loader.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = loader.lottie; sourceTree = "<group>"; };
+		D92811472DA583A400C1444D /* new_tag.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = new_tag.lottie; sourceTree = "<group>"; };
 		D93799DD2D6473F800B906F4 /* Expo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
 		E6239CEE179866307037140E /* Pods-PokerBaazi.debugprod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.debugprod.xcconfig"; path = "Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.debugprod.xcconfig"; sourceTree = "<group>"; };
 		EA2B70C07616113654C51584 /* Pods-PokerBaazi.stagingtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.stagingtest.xcconfig"; path = "Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.stagingtest.xcconfig"; sourceTree = "<group>"; };
@@ -952,6 +958,9 @@
 		2480DCCF2BA02C6C00E4E1EE /* Lotties */ = {
 			isa = PBXGroup;
 			children = (
+				D92811452DA583A400C1444D /* circle_icon_alert.lottie */,
+				D92811462DA583A400C1444D /* loader.lottie */,
+				D92811472DA583A400C1444D /* new_tag.lottie */,
 				240356002DA53F6D003C0DE5 /* aic_opponent_power_up.lottie */,
 				240356012DA53F6D003C0DE5 /* aic_power_up_particles.lottie */,
 				240356022DA53F6D003C0DE5 /* aic_self_power_up.lottie */,
@@ -1539,6 +1548,9 @@
 				2480DD1C2BA02C6C00E4E1EE /* leaderboard_live_game.lottie in Resources */,
 				2459E9BC29A24F81009CFC5E /* player_action_all_in_voice.mp3 in Resources */,
 				2385F2052D493DDC008C9BF1 /* nps_active.lottie in Resources */,
+				D92811482DA583A400C1444D /* circle_icon_alert.lottie in Resources */,
+				D92811492DA583A400C1444D /* loader.lottie in Resources */,
+				D928114A2DA583A400C1444D /* new_tag.lottie in Resources */,
 				2480DD2F2BA02C6C00E4E1EE /* winner_popup_chip.lottie in Resources */,
 				B75093C12A3247BE0020800E /* h1d20_hi.mp3 in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,

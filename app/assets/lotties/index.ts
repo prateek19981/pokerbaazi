@@ -210,8 +210,8 @@ export const Lotties = {
   PokerTvLiveSignal: require('./json/poker-tv-live.json'),
   MoneyMakerBracelet: require('./json/money-maker-bracelet.json'),
   NotificationBell: require('./json/notification-bell.json'),
-  NewTag: require('./dot-lottie/new-tag.lottie'),
-  Loader: require('./dot-lottie/loader.lottie'),
+  NewTag: { uri: 'new_tag.lottie' },
+  Loader: { uri: 'loader.lottie' },
   Uploading: { uri: 'uploading.lottie' },
   AlarmClock: require('./json/alarm-clock.json'),
   Bulb: require('./json/bulb-lottie.json'),
@@ -252,7 +252,7 @@ export const Lotties = {
   HandPointerRipple: require('./json/hand-pointer-ripple.json'),
   RotationFlip: require('./json/rotation-flip.json'),
 
-  CircleIconAlert: require('./dot-lottie/circle-icon-alert.lottie'),
+  CircleIconAlert: { uri: 'circle_icon_alert.lottie' },
 
   NPSDuring: { uri: 'nps_during.lottie' },
 
