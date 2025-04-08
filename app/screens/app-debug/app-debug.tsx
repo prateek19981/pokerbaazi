@@ -4,6 +4,7 @@ import { observer } from 'mobx-react-lite'
 import React, { FC, JSX, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, ScrollView, View } from 'react-native'
 import Share from 'react-native-share'
+import * as FileSystem from 'expo-file-system'
 
 import { CustomFastText, CustomImage, CustomPressable, CustomTextInput, CustomTouchableOpacity, Icon, Switch, TABS_TYPE } from '@components'
 import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE, Device, debugNotificationPermissionGranted, PACK_VERSION, BUILD_VERSION } from '@utils'
@@ -173,20 +174,46 @@ export const AppDebug = observer(() => {
 
   const onShareLogsPress = async (): Promise<void> => {
     const logFiles = await Logger.getLogFiles()
+
     if (logFiles?.length) {
       try {
+        // Prepare all files: copy if iOS
+        const sharedFilePaths: string[] = await Promise.all(
+          logFiles.map(async (filePath: string) => {
+            if (Device.isIOS) {
+              const fileName = filePath.split('/').pop()
+              const targetPath = `${FileSystem.cacheDirectory}${fileName}`
+              await FileSystem.copyAsync({ from: filePath, to: targetPath })
+              return targetPath
+            } else {
+              return 'file://' + filePath
+            }
+          })
+        )
+
         const result = await Share.open({
           title: 'Error Logs',
-          urls: logFiles.map((file: { path: string }) => (Device.isAndroid ? 'file://' : '') + file.path)
+          urls: sharedFilePaths
         })
+
         if (result?.success) {
-          store.ToasterStore.showSnackbar({ status: SnackbarStatus.SUCCESS, error: 'Logs shared successfully!' }, { translate: false })
+          store.ToasterStore.showSnackbar(
+            { status: SnackbarStatus.SUCCESS, error: 'Logs shared successfully!' },
+            { translate: false }
+          )
         }
       } catch (error) {
-        store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: String(error) }, { translate: false })
+        Logger.error('❌ Share failed:', error)
+        store.ToasterStore.showSnackbar(
+          { status: SnackbarStatus.ERROR, error: String(error) },
+          { translate: false }
+        )
       }
     } else {
-      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'No logs to share' }, { translate: false })
+      store.ToasterStore.showSnackbar(
+        { status: SnackbarStatus.ERROR, error: 'No logs to share' },
+        { translate: false }
+      )
     }
   }
 
