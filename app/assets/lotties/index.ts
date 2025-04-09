@@ -42,18 +42,22 @@ export const Emojis = {
   Emoji45: { uri: 'emoji_lottie_45.lottie' },
   Emoji46: { uri: 'emoji_lottie_46.lottie' },
   Emoji47: { uri: 'emoji_lottie_47.lottie' },
+
+  // Coin Emojis
   Emoji48: { uri: 'emoji_lottie_48.lottie' },
   Emoji49: { uri: 'emoji_lottie_49.lottie' },
   Emoji50: { uri: 'emoji_lottie_50.lottie' },
   Emoji51: { uri: 'emoji_lottie_51.lottie' },
   Emoji52: { uri: 'emoji_lottie_52.lottie' },
   Emoji53: { uri: 'emoji_lottie_53.lottie' },
-  Emoji54: { uri: 'emoji_lottie_54.lottie' },
-  Emoji55: { uri: 'emoji_lottie_55.lottie' },
-  Emoji56: { uri: 'emoji_lottie_56.lottie' },
-  Emoji57: { uri: 'emoji_lottie_57.lottie' },
-  Emoji58: { uri: 'emoji_lottie_58.lottie' },
-  Emoji59: { uri: 'emoji_lottie_59.lottie' }
+
+  // AIC Emojis
+  Emoji1001: { uri: 'emoji_lottie_1001.lottie' },
+  Emoji1002: { uri: 'emoji_lottie_1002.lottie' },
+  Emoji1003: { uri: 'emoji_lottie_1003.lottie' },
+  Emoji1004: { uri: 'emoji_lottie_1004.lottie' },
+  Emoji1005: { uri: 'emoji_lottie_1005.lottie' },
+  Emoji1006: { uri: 'emoji_lottie_1006.lottie' }
 }
 
 export const Throwables = {
@@ -74,12 +78,8 @@ export const Throwables = {
   Emoji114: { uri: 'emoji_lottie_114.lottie' },
   Emoji115: { uri: 'emoji_lottie_115.lottie' },
   Emoji116: { uri: 'emoji_lottie_116.lottie' },
-  Emoji1001: { uri: 'emoji_lottie_1001.lottie' },
-  Emoji1002: { uri: 'emoji_lottie_1002.lottie' },
-  Emoji1003: { uri: 'emoji_lottie_1003.lottie' },
-  Emoji1004: { uri: 'emoji_lottie_1004.lottie' },
-  Emoji1005: { uri: 'emoji_lottie_1005.lottie' },
-  Emoji1006: { uri: 'emoji_lottie_1006.lottie' },
+
+  // AIC Throwables
   Emoji2001: { uri: 'emoji_lottie_2001.lottie' },
   Emoji2002: { uri: 'emoji_lottie_2002.lottie' },
   Emoji2003: { uri: 'emoji_lottie_2003.lottie' },
@@ -87,6 +87,7 @@ export const Throwables = {
   Emoji2005: { uri: 'emoji_lottie_2005.lottie' },
   Emoji2006: { uri: 'emoji_lottie_2006.lottie' },
 
+  // Testing
   Emoji200: { uri: 'emoji_lottie_200.lottie' },
   Emoji201: { uri: 'emoji_lottie_201.lottie' }
 }

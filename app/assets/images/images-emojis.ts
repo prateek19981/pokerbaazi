@@ -45,6 +45,23 @@ export const AllEmojiImages = [
   'emoji_image_45',
   'emoji_image_46',
   'emoji_image_47',
+
+  // Coin Emojis
+  'emoji_image_48',
+  'emoji_image_49',
+  'emoji_image_50',
+  'emoji_image_51',
+  'emoji_image_52',
+  'emoji_image_53',
+
+  // AIC Emojis
+  'emoji_image_1001',
+  'emoji_image_1002',
+  'emoji_image_1003',
+  'emoji_image_1004',
+  'emoji_image_1005',
+  'emoji_image_1006',
+
   'emoji_image_100',
   'emoji_image_101',
   'emoji_image_102',
@@ -63,6 +80,15 @@ export const AllEmojiImages = [
   'emoji_image_115',
   'emoji_image_116',
   'emoji_image_200',
+
+  // AIC Throwables
+  'emoji_image_2001',
+  'emoji_image_2002',
+  'emoji_image_2003',
+  'emoji_image_2004',
+  'emoji_image_2005',
+  'emoji_image_2006',
+
   'emoji_image_new_tag'
 ] as const
 
@@ -113,6 +139,22 @@ const getEmojiResource = (key: EmojiImageType): CustomImageSource => {
     case 'emoji_image_46': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-46.webp`)
     case 'emoji_image_47': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-47.webp`)
 
+    // Coin Emojis
+    case 'emoji_image_48': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-48.webp`)
+    case 'emoji_image_49': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-49.webp`)
+    case 'emoji_image_50': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-50.webp`)
+    case 'emoji_image_51': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-51.webp`)
+    case 'emoji_image_52': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-52.webp`)
+    case 'emoji_image_53': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-53.webp`)
+
+    // AIC Emojis
+    case 'emoji_image_1001': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-1001.webp`)
+    case 'emoji_image_1002': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-1002.webp`)
+    case 'emoji_image_1003': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-1003.webp`)
+    case 'emoji_image_1004': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-1004.webp`)
+    case 'emoji_image_1005': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-1005.webp`)
+    case 'emoji_image_1006': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-1006.webp`)
+
     case 'emoji_image_100': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-100.webp`)
     case 'emoji_image_101': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-101.webp`)
     case 'emoji_image_102': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-102.webp`)
@@ -132,6 +174,14 @@ const getEmojiResource = (key: EmojiImageType): CustomImageSource => {
     case 'emoji_image_116': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-116.webp`)
 
     case 'emoji_image_200': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-200.webp`)
+
+    // AIC Throwables
+    case 'emoji_image_2001': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-2001.webp`)
+    case 'emoji_image_2002': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-2002.webp`)
+    case 'emoji_image_2003': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-2003.webp`)
+    case 'emoji_image_2004': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-2004.webp`)
+    case 'emoji_image_2005': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-2005.webp`)
+    case 'emoji_image_2006': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-2006.webp`)
 
     case 'emoji_image_new_tag': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-new-tag.webp`)
   }
@@ -201,7 +251,23 @@ export const EmojiPreset: IUserInfoEmojiPreset = {
     { image: 'emoji_image_44', id: 44, count: 0 } as IEmojiPreset,
     { image: 'emoji_image_45', id: 45, count: 0 } as IEmojiPreset,
     { image: 'emoji_image_46', id: 46, count: 0 } as IEmojiPreset,
-    { image: 'emoji_image_47', id: 47 } as IEmojiPreset
+    { image: 'emoji_image_47', id: 47, count: 0 } as IEmojiPreset,
+
+    // Coin Emojis
+    { image: 'emoji_image_48', id: 48, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_49', id: 49, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_50', id: 50, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_51', id: 51, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_52', id: 52, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_53', id: 53, count: 0 } as IEmojiPreset,
+
+    // AIC Emojis
+    { image: 'emoji_image_1001', id: 1001, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_1002', id: 1002, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_1003', id: 1003, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_1004', id: 1004, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_1005', id: 1005, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_1006', id: 1006, count: 0 } as IEmojiPreset
   ],
   throwingObjects: [
     { image: 'emoji_image_113', id: 113, count: 0 } as IEmojiPreset,
@@ -221,7 +287,15 @@ export const EmojiPreset: IUserInfoEmojiPreset = {
     { image: 'emoji_image_112', id: 112, count: 0 } as IEmojiPreset,
     { image: 'emoji_image_115', id: 115, count: 0 } as IEmojiPreset,
     { image: 'emoji_image_116', id: 116, count: 0 } as IEmojiPreset,
-    { image: 'emoji_image_200', id: 200, count: 0 } as IEmojiPreset
+    { image: 'emoji_image_200', id: 200, count: 0 } as IEmojiPreset,
+
+    // AIC Throwables
+    { image: 'emoji_image_2001', id: 2001, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_2002', id: 2002, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_2003', id: 2003, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_2004', id: 2004, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_2005', id: 2005, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_2006', id: 2006, count: 0 } as IEmojiPreset
   ],
   tutorialThrowObjects: [
     { image: 'emoji_image_103', id: 103, count: 0 } as IEmojiPreset,

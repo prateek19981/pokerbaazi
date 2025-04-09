@@ -656,8 +656,10 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
   },
 
   setEmojiFrequency: (id: number) => {
-    self.emojiUsed.counter = ++self.emojiUsed.counter
-    self.emojiUsed[`emojiId-${id}`] = (self.emojiUsed[`emojiId-${id}`] || 0) + 1
+    const emojiUsed = { ...self.emojiUsed }
+    emojiUsed.counter = (emojiUsed.counter || 0) + 1
+    emojiUsed[`emojiId-${id}`] = (emojiUsed[`emojiId-${id}`] || 0) + 1
+    self.emojiUsed = emojiUsed
   },
 
   hideRabbitTapEmoji: () => {
@@ -703,8 +705,10 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
   },
 
   setThrowableFrequency: (id: number) => {
-    self.throwableUsed.counter = ++self.throwableUsed.counter
-    self.throwableUsed[`emojiId-${id}`] = (self.throwableUsed[`emojiId-${id}`] || 0) + 1
+    const throwableUsed = { ...self.throwableUsed }
+    throwableUsed.counter = (throwableUsed.counter || 0) + 1
+    throwableUsed[`emojiId-${id}`] = (throwableUsed[`emojiId-${id}`] || 0) + 1
+    self.throwableUsed = throwableUsed
   },
 
   setCashGamesRecentlyPlayedFrequency: (gameType: string, smallBlind: number, bigBlind: number, isCashGame = true, isPracticeGame = false, lobbyId = LOBBY_ID.RING_GAME) => {

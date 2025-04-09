@@ -30,25 +30,19 @@
 		240356222DA53F6D003C0DE5 /* emoji_lottie_1003.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356122DA53F6D003C0DE5 /* emoji_lottie_1003.lottie */; };
 		240356232DA53F6D003C0DE5 /* emoji_lottie_49.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356052DA53F6D003C0DE5 /* emoji_lottie_49.lottie */; };
 		240356242DA53F6D003C0DE5 /* emoji_lottie_51.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356072DA53F6D003C0DE5 /* emoji_lottie_51.lottie */; };
-		240356252DA53F6D003C0DE5 /* emoji_lottie_56.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 2403560C2DA53F6D003C0DE5 /* emoji_lottie_56.lottie */; };
 		240356262DA53F6D003C0DE5 /* emoji_lottie_1005.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356142DA53F6D003C0DE5 /* emoji_lottie_1005.lottie */; };
 		240356272DA53F6D003C0DE5 /* emoji_lottie_2002.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356172DA53F6D003C0DE5 /* emoji_lottie_2002.lottie */; };
 		240356282DA53F6D003C0DE5 /* emoji_lottie_50.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356062DA53F6D003C0DE5 /* emoji_lottie_50.lottie */; };
-		240356292DA53F6D003C0DE5 /* emoji_lottie_57.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 2403560D2DA53F6D003C0DE5 /* emoji_lottie_57.lottie */; };
 		2403562A2DA53F6D003C0DE5 /* emoji_lottie_2001.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356162DA53F6D003C0DE5 /* emoji_lottie_2001.lottie */; };
 		2403562B2DA53F6D003C0DE5 /* emoji_lottie_2004.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356192DA53F6D003C0DE5 /* emoji_lottie_2004.lottie */; };
 		2403562C2DA53F6D003C0DE5 /* emoji_lottie_2006.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 2403561B2DA53F6D003C0DE5 /* emoji_lottie_2006.lottie */; };
 		2403562D2DA53F6D003C0DE5 /* emoji_lottie_53.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356092DA53F6D003C0DE5 /* emoji_lottie_53.lottie */; };
-		2403562E2DA53F6D003C0DE5 /* emoji_lottie_54.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 2403560A2DA53F6D003C0DE5 /* emoji_lottie_54.lottie */; };
 		2403562F2DA53F6D003C0DE5 /* aic_self_power_up_drop.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356032DA53F6D003C0DE5 /* aic_self_power_up_drop.lottie */; };
 		240356302DA53F6D003C0DE5 /* emoji_lottie_52.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356082DA53F6D003C0DE5 /* emoji_lottie_52.lottie */; };
 		240356312DA53F6D003C0DE5 /* aic_self_power_up.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356022DA53F6D003C0DE5 /* aic_self_power_up.lottie */; };
-		240356322DA53F6D003C0DE5 /* emoji_lottie_58.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 2403560E2DA53F6D003C0DE5 /* emoji_lottie_58.lottie */; };
 		240356332DA53F6D003C0DE5 /* aic_power_up_particles.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356012DA53F6D003C0DE5 /* aic_power_up_particles.lottie */; };
-		240356342DA53F6D003C0DE5 /* emoji_lottie_59.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 2403560F2DA53F6D003C0DE5 /* emoji_lottie_59.lottie */; };
 		240356352DA53F6D003C0DE5 /* emoji_lottie_1006.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356152DA53F6D003C0DE5 /* emoji_lottie_1006.lottie */; };
 		240356362DA53F6D003C0DE5 /* emoji_lottie_1004.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356132DA53F6D003C0DE5 /* emoji_lottie_1004.lottie */; };
-		240356372DA53F6D003C0DE5 /* emoji_lottie_55.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 2403560B2DA53F6D003C0DE5 /* emoji_lottie_55.lottie */; };
 		240356412DA53F84003C0DE5 /* blast.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2403563A2DA53F84003C0DE5 /* blast.mp3 */; };
 		240356422DA53F84003C0DE5 /* laugh_2.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2403563C2DA53F84003C0DE5 /* laugh_2.mp3 */; };
 		240356432DA53F84003C0DE5 /* money.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2403563D2DA53F84003C0DE5 /* money.mp3 */; };
@@ -423,12 +417,6 @@
 		240356072DA53F6D003C0DE5 /* emoji_lottie_51.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_51.lottie; sourceTree = "<group>"; };
 		240356082DA53F6D003C0DE5 /* emoji_lottie_52.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_52.lottie; sourceTree = "<group>"; };
 		240356092DA53F6D003C0DE5 /* emoji_lottie_53.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_53.lottie; sourceTree = "<group>"; };
-		2403560A2DA53F6D003C0DE5 /* emoji_lottie_54.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_54.lottie; sourceTree = "<group>"; };
-		2403560B2DA53F6D003C0DE5 /* emoji_lottie_55.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_55.lottie; sourceTree = "<group>"; };
-		2403560C2DA53F6D003C0DE5 /* emoji_lottie_56.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_56.lottie; sourceTree = "<group>"; };
-		2403560D2DA53F6D003C0DE5 /* emoji_lottie_57.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_57.lottie; sourceTree = "<group>"; };
-		2403560E2DA53F6D003C0DE5 /* emoji_lottie_58.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_58.lottie; sourceTree = "<group>"; };
-		2403560F2DA53F6D003C0DE5 /* emoji_lottie_59.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_59.lottie; sourceTree = "<group>"; };
 		240356102DA53F6D003C0DE5 /* emoji_lottie_1001.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_1001.lottie; sourceTree = "<group>"; };
 		240356112DA53F6D003C0DE5 /* emoji_lottie_1002.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_1002.lottie; sourceTree = "<group>"; };
 		240356122DA53F6D003C0DE5 /* emoji_lottie_1003.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_1003.lottie; sourceTree = "<group>"; };
@@ -1051,12 +1039,6 @@
 				240356072DA53F6D003C0DE5 /* emoji_lottie_51.lottie */,
 				240356082DA53F6D003C0DE5 /* emoji_lottie_52.lottie */,
 				240356092DA53F6D003C0DE5 /* emoji_lottie_53.lottie */,
-				2403560A2DA53F6D003C0DE5 /* emoji_lottie_54.lottie */,
-				2403560B2DA53F6D003C0DE5 /* emoji_lottie_55.lottie */,
-				2403560C2DA53F6D003C0DE5 /* emoji_lottie_56.lottie */,
-				2403560D2DA53F6D003C0DE5 /* emoji_lottie_57.lottie */,
-				2403560E2DA53F6D003C0DE5 /* emoji_lottie_58.lottie */,
-				2403560F2DA53F6D003C0DE5 /* emoji_lottie_59.lottie */,
 				2480DC992BA02C6C00E4E1EE /* emoji_lottie_100.lottie */,
 				2480DC9A2BA02C6C00E4E1EE /* emoji_lottie_101.lottie */,
 				2480DC9B2BA02C6C00E4E1EE /* emoji_lottie_102.lottie */,
@@ -1670,25 +1652,19 @@
 				240356222DA53F6D003C0DE5 /* emoji_lottie_1003.lottie in Resources */,
 				240356232DA53F6D003C0DE5 /* emoji_lottie_49.lottie in Resources */,
 				240356242DA53F6D003C0DE5 /* emoji_lottie_51.lottie in Resources */,
-				240356252DA53F6D003C0DE5 /* emoji_lottie_56.lottie in Resources */,
 				240356262DA53F6D003C0DE5 /* emoji_lottie_1005.lottie in Resources */,
 				240356272DA53F6D003C0DE5 /* emoji_lottie_2002.lottie in Resources */,
 				240356282DA53F6D003C0DE5 /* emoji_lottie_50.lottie in Resources */,
-				240356292DA53F6D003C0DE5 /* emoji_lottie_57.lottie in Resources */,
 				2403562A2DA53F6D003C0DE5 /* emoji_lottie_2001.lottie in Resources */,
 				2403562B2DA53F6D003C0DE5 /* emoji_lottie_2004.lottie in Resources */,
 				2403562C2DA53F6D003C0DE5 /* emoji_lottie_2006.lottie in Resources */,
 				2403562D2DA53F6D003C0DE5 /* emoji_lottie_53.lottie in Resources */,
-				2403562E2DA53F6D003C0DE5 /* emoji_lottie_54.lottie in Resources */,
 				2403562F2DA53F6D003C0DE5 /* aic_self_power_up_drop.lottie in Resources */,
 				240356302DA53F6D003C0DE5 /* emoji_lottie_52.lottie in Resources */,
 				240356312DA53F6D003C0DE5 /* aic_self_power_up.lottie in Resources */,
-				240356322DA53F6D003C0DE5 /* emoji_lottie_58.lottie in Resources */,
 				240356332DA53F6D003C0DE5 /* aic_power_up_particles.lottie in Resources */,
-				240356342DA53F6D003C0DE5 /* emoji_lottie_59.lottie in Resources */,
 				240356352DA53F6D003C0DE5 /* emoji_lottie_1006.lottie in Resources */,
 				240356362DA53F6D003C0DE5 /* emoji_lottie_1004.lottie in Resources */,
-				240356372DA53F6D003C0DE5 /* emoji_lottie_55.lottie in Resources */,
 				24ED33042C2999F900860D2B /* emoji_lottie_42.lottie in Resources */,
 				B75093E82A3247BE0020800E /* h1d18_hi.mp3 in Resources */,
 				2480DCDB2BA02C6C00E4E1EE /* coin_rupee.lottie in Resources */,
