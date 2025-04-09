@@ -26,6 +26,13 @@ export const styles = StyleSheet.create({
     height: 20
   },
 
+  ClockImage: {
+    width: 10,
+    height: 10,
+    marginRight: 4,
+    tintColor: colors.palette.white,
+  },
+
   TourneyNameText: {
     flex: 1,
     marginLeft: 6,
@@ -111,9 +118,10 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   LateRegEndsInContainer: {
+    flexDirection: 'row',
     backgroundColor: colors.palette.red342,
     height: 20,
-    paddingHorizontal: 8,
+    paddingHorizontal: 4,
     borderRadius: 4,
     alignItems: 'center',
     justifyContent: 'center'

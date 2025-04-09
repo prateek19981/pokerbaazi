@@ -5,8 +5,8 @@ import { TOURNEY_MODAL_WIDTH } from '../../../constants'
 export const ITEM_HEIGHT = 40
 const BADGE_HEIGHT = ITEM_HEIGHT - 6
 
-export const RANK_WIDTH = 44
-export const CHIP_STACK_WIDTH = 64
+export const RANK_WIDTH = 54
+export const CHIP_STACK_WIDTH = 74
 export const TABLE_WIDTH = 54
 export const ELIMINATED_PRIZE_WIDTH = CHIP_STACK_WIDTH + TABLE_WIDTH
 
@@ -14,9 +14,10 @@ export const styles = StyleSheet.create({
   RankLabel: {
     width: RANK_WIDTH,
     fontSize: 12,
+    paddingLeft: 16,
     fontFamily: fonts.medium,
     color: colors.palette.white,
-    textAlign: 'center'
+    textAlign: 'left'
   } as TextStyle,
 
   TableLabel: {
@@ -106,8 +107,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   AmountBB: {
-    fontSize: 9,
-    color: colors.palette.yellow6D6
+    fontSize: 9
   } as TextStyle,
 
   BustedLabel: {

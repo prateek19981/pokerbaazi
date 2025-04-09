@@ -13,7 +13,6 @@ export const styles = StyleSheet.create({
     height: ITEM_HEIGHT,
     backgroundColor: colors.sideDrawerContentBackgroundColorV2,
     alignItems: 'center',
-    marginLeft: (TOURNEY_MODAL_WIDTH - RANK_WIDTH - PRIZE_WIDTH) / 2
   } as ViewStyle,
 
   HeaderContainer: {
@@ -21,7 +20,6 @@ export const styles = StyleSheet.create({
     height: ITEM_HEIGHT,
     backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
     alignItems: 'center',
-    paddingLeft: (TOURNEY_MODAL_WIDTH - RANK_WIDTH - PRIZE_WIDTH) / 2
   } as ViewStyle,
 
   MoneyIconStyle: {

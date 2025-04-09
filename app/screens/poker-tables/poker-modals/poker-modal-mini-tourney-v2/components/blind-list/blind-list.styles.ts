@@ -5,7 +5,7 @@ import { TOURNEY_MODAL_WIDTH } from '../../../constants'
 export const ITEM_HEIGHT = 40
 export const ITEM_HEIGHT_SPECIAL = ITEM_HEIGHT + 30
 const ARROW_WIDTH = 6
-
+const LEVEL_LEFT_PADDING = 20
 const LEVEL_WIDTH = 66
 const ANTE_WIDTH = 66
 const TIME_WIDTH = 66
@@ -28,22 +28,23 @@ export const styles = StyleSheet.create({
 
   LevelHeader: {
     width: LEVEL_WIDTH,
-    textAlign: 'center'
+    paddingLeft: LEVEL_LEFT_PADDING,
+    textAlign: 'left'
   } as TextStyle,
 
   BlindsHeader: {
     flex: 1,
-    textAlign: 'right'
+    textAlign: 'left'
   } as ViewStyle,
 
   AnteHeader: {
     width: ANTE_WIDTH,
-    textAlign: 'right'
+    textAlign: 'left'
   } as TextStyle,
 
   MinsHeader: {
     width: TIME_WIDTH,
-    textAlign: 'center'
+    textAlign: 'left'
   } as ViewStyle,
 
   ListContainer: {
@@ -63,7 +64,7 @@ export const styles = StyleSheet.create({
 
   AnteLabel: {
     width: ANTE_WIDTH,
-    textAlign: 'right',
+    textAlign: 'left',
     fontSize: 12,
     fontFamily: fonts.medium,
     color: colors.palette.white
@@ -71,7 +72,7 @@ export const styles = StyleSheet.create({
 
   PeriodLabel: {
     width: TIME_WIDTH,
-    textAlign: 'center',
+    textAlign: 'left',
     fontSize: 12,
     fontFamily: fonts.medium,
     color: colors.palette.white
@@ -79,7 +80,7 @@ export const styles = StyleSheet.create({
 
   SmallBlindLabel: {
     flex: 1,
-    textAlign: 'right',
+    textAlign: 'left',
     fontSize: 12,
     fontFamily: fonts.medium,
     color: colors.palette.white
@@ -87,7 +88,8 @@ export const styles = StyleSheet.create({
 
   LevelLabel: {
     width: LEVEL_WIDTH,
-    textAlign: 'center',
+    paddingLeft: LEVEL_LEFT_PADDING,
+    textAlign: 'left',
     fontSize: 12,
     fontFamily: fonts.medium,
     color: colors.palette.white

@@ -1,8 +1,9 @@
-import { CustomFastText } from '@components'
+import { CustomFastText, CustomImage } from '@components'
 import { getTourneyLateRegBlindsTimeFormatted } from '@utils'
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { styles } from './tourney-header.styles'
+import { getImage } from '@assets'
 
 interface ILateRegComponentProps {
   lateRegAvailable: boolean
@@ -51,6 +52,7 @@ export const LateRegComponentNGE = memo((props: ILateRegComponentProps) => {
 
   return (
     <View style={styles.LateRegEndsInContainer}>
+      <CustomImage source={getImage('image_clock_icon')} style={styles.ClockImage} />
       <CustomFastText style={styles.LateRegEndsInText}>
         {'Ends in '}
         <CustomFastText style={[styles.LateRegEndsInText, styles.LateRegEndsInValueText]}>{getTourneyLateRegBlindsTimeFormatted(lateRegDisplayValue)}</CustomFastText>

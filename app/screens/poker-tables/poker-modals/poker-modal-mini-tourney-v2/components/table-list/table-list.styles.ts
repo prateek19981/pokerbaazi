@@ -8,6 +8,7 @@ const TABLE_PADDING_LEFT = 20
 const TABLE_WIDTH = TABLE_ICON_WIDTH + TABLE_PADDING_LEFT
 
 const PLAYERS_WIDTH = 65
+const PLAYER_PADDING_LEFT = 20
 const ARROW_WIDTH = 36
 
 export const styles = StyleSheet.create({
@@ -26,7 +27,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fonts.medium,
     color: colors.palette.greyb3,
-    textAlign: 'center'
+    textAlign: 'left'
   } as TextStyle,
 
   TableHeaderTextTable: {
@@ -35,7 +36,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TableHeaderTextPlayers: {
-    width: PLAYERS_WIDTH
+    width: PLAYERS_WIDTH,
+    marginLeft: PLAYER_PADDING_LEFT
   } as TextStyle,
 
   TableHeaderTextMinMax: {
@@ -107,7 +109,7 @@ export const styles = StyleSheet.create({
 
   TableDetailsContainerPlayers: {
     alignItems: 'center',
-    justifyContent: 'center',
+    marginLeft: PLAYER_PADDING_LEFT,
     width: PLAYERS_WIDTH,
     height: ITEM_HEIGHT,
     flexDirection: 'row'
