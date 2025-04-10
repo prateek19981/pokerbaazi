@@ -508,6 +508,11 @@ export const AllImages = [
 
   'image_reanimated_thumb_slider',
 
+  // tournament bubble
+  'bubble_icon',
+  'bubble_icon_protection',
+  'bubble_icon_protection_offer',
+
   // tournament card icons
   'tournament_icon_all',
   'tournament_icon_default',
@@ -1431,6 +1436,12 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
 
     case 'tournament_money': return getSource(require('./tournament-icons/money.webp'))
     case 'tournament_ticket': return getSource(require('./tournament-icons/ticket.webp'))
+
+    // tournament bubble
+    case 'bubble_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-bubble/bubble-icon.webp`)
+    case 'bubble_icon_protection': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-bubble/bubble-icon-protection.webp`)
+    case 'bubble_icon_protection_offer': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-bubble/bubble-icon-protection-offer.webp`)
+
     case 'game_career_winners_banner': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/game-career-winners-banner.webp`)
     case 'poy_leaderboard_header_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/header-bg.webp`)
     case 'poy_leaderboard_start_in_badge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/starts-in-badge.webp`)

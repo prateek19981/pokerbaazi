@@ -59,7 +59,9 @@ import {
   PokerModalInteractiveMessageRef,
   InteractiveActionRef,
   RitAnimationRef,
-  PokerModalDealMessageNew
+  PokerModalDealMessageNew,
+  PokerModalTourneyBubbleRef,
+  PokerModalTourneyBubble
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { PokerTableType, useStores } from '@models'
@@ -105,6 +107,7 @@ export interface Modals {
   aicPowerUp: RefObject<PokerModalAicPowerUpRef>
   gameMessage: RefObject<PokerModalGameMessageRef>
   tourneyMessage: RefObject<PokerModalTourneyMessageRef>
+  tourneyBubble: RefObject<PokerModalTourneyBubbleRef>
   findingOpponents: RefObject<PokerModalFindingOpponentsRef>
   bombPot: RefObject<PokerModalBombPotRef>
   trophyInfo: RefObject<PokerModalTrophyInfoRef>
@@ -156,6 +159,7 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
     aicPowerUp: useRef<PokerModalAicPowerUpRef>(null),
     gameMessage: useRef<PokerModalGameMessageRef>(null),
     tourneyMessage: useRef<PokerModalTourneyMessageRef>(null),
+    tourneyBubble: useRef<PokerModalTourneyBubbleRef>(null),
     findingOpponents: useRef<PokerModalFindingOpponentsRef>(null),
     bombPot: useRef<PokerModalBombPotRef>(null),
     trophyInfo: useRef<PokerModalTrophyInfoRef>(null),
@@ -198,6 +202,9 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
     <>
       {/** Debug/Staging builds modals */}
       {(!Device.isRelease && showDebugInfo && gameTableComponentsConfig.modalGameInfo) && <PokerModalGameInfo ref={modals.gameInfo} table={table} />}
+
+      {/** Modals on top */}
+      {(Device.isRelease || gameTableComponentsConfig.modalTourneyBubbleModal) && table?.isTourney && <PokerModalTourneyBubble ref={modals.tourneyBubble} />}
 
       {/** Buttons around self player */}
       {(Device.isRelease || gameTableComponentsConfig.modalMeter) && (

@@ -7,6 +7,7 @@ let poyPointsMSite = null
 let trophyCabinetMsite = null
 let interactiveRitHtp = null
 let evCashoutNewUserMSite = null
+let bubbleProtectionMSite = null
 
 export const getMSitePage = (fileName: string) => {
   switch (fileName) {
@@ -64,6 +65,14 @@ export const getMSitePage = (fileName: string) => {
       }
       if (evCashoutNewUserMSite) {
         return evCashoutNewUserMSite
+      }
+      break
+    case MSITE_PAGES.BUBBLE_PROTECTION:
+      if (bubbleProtectionMSite === null) {
+        bubbleProtectionMSite = require('../resources/bubble-protection.json')
+      }
+      if (bubbleProtectionMSite) {
+        return bubbleProtectionMSite
       }
       break
     default:

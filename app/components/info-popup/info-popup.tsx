@@ -2,8 +2,8 @@ import { BottomSheetScrollView } from '@gorhom/bottom-sheet'
 import { StoreRef } from '@models'
 import { colors, darkColors, pokerTableLightColors } from '@theme'
 import React, { FC, memo } from 'react'
-import { View } from 'react-native'
-import { CustomFastText } from '../custom-native-components'
+import { StyleProp, TextStyle, View, ViewStyle } from 'react-native'
+import { CustomFastText, CustomTouchableOpacity } from '../custom-native-components'
 import { BottomSheetDialogProps } from '../toaster/component/bottom-sheet/bottom-sheet'
 import { makeStyles } from './info-popup.styles'
 
@@ -40,28 +40,47 @@ const StatsHeaderComponent: FC<IStatsHeader> = (props) => {
   )
 }
 
+export interface IInfoPopupButton {
+  title: string
+  titleStyle?: StyleProp<TextStyle>
+  buttonStyle?: StyleProp<ViewStyle>
+  onPress?: () => void
+}
+
 interface IInfoPopupProps {
   isDark?: boolean
   headerText?: string
   Content: FC
+  buttons?: IInfoPopupButton[]
 }
 
 const InfoPopup = memo((props: IInfoPopupProps) => {
-  const { isDark = true, headerText = '', Content } = props
+  const { isDark = true, headerText = '', Content, buttons = [] } = props
 
   const styleColors = isDark ? darkColors : { ...colors, ...pokerTableLightColors }
   const styles = makeStyles(styleColors, isDark)
 
   return (
-    <BottomSheetScrollView style={styles.ParentContainer}>
+    <BottomSheetScrollView style={styles.ParentContainer} contentContainerStyle={styles.ParentContentContainer}>
       {headerText ? <StatsHeaderComponent headerText={headerText} isDark={isDark} /> : null}
       <View style={styles.Container}>{Content ? <Content /> : null}</View>
+      {buttons?.length
+        ? (
+          <View style={styles.ButtonsContainer}>
+            {buttons.map((button: IInfoPopupButton, index) => (
+              <CustomTouchableOpacity style={[styles.InfoButton, button?.buttonStyle]} disabled={!button.onPress} key={`info-popup-button-${button?.title}-${index}`} onPress={button?.onPress}>
+                <CustomFastText style={[styles.ButtonText, button?.titleStyle]}>{button?.title}</CustomFastText>
+              </CustomTouchableOpacity>
+            ))}
+          </View>
+        )
+        : null}
     </BottomSheetScrollView>
   )
 })
 
-export const onPressInfo = (Content: FC, isDark: boolean = true, headerText: string = '', id?: string): void => {
-  const children = <InfoPopup isDark={isDark} headerText={headerText} Content={Content} />
+export const onPressInfo = (Content: FC, isDark: boolean = true, headerText: string = '', id?: string, buttons?: IInfoPopupButton[]): void => {
+  const children = <InfoPopup isDark={isDark} headerText={headerText} Content={Content} buttons={buttons || []} />
   const data: BottomSheetDialogProps = { children }
   const bottomSheetData = getBottomSheetData(isDark)
   StoreRef.store?.ToasterStore.showBottomSheetDialog({ ...bottomSheetData, id, ...data })

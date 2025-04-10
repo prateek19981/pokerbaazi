@@ -153,10 +153,11 @@ interface ITournamentNameContainerProps {
   tourney: TourneyType
   tourneyDetails: TTourneyDetailsV2Type
   scrollY: SharedValue<number>
+  showBubbleProtectionModal: () => void
 }
 
 export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observer((props) => {
-  const { scrollY, tourney, tourneyDetails } = props
+  const { scrollY, tourney, tourneyDetails, showBubbleProtectionModal } = props
   const { tourneyName = '', tourneyShortName = '' } = props?.tourney || {}
   const store = useStores()
 
@@ -181,7 +182,8 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
     dealMakingContinue = false,
     dealDone = false,
     rebuyFinishLevel = 0,
-    isTournamentPrizePoolOverlay = false
+    isTournamentPrizePoolOverlay = false,
+    isBubbleProtectionAllowed = false
   } = dynamicLobbyData
 
   const isTourneyFinished = tournamentStatus === TOURNEY_LIST_STATUS.FINISHED
@@ -223,6 +225,7 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
         >
           {isDealVisible ? <TournamentTag label={dealDone ? 'Deal Agreed' : 'Deal'} onPress={onDealPress} /> : null}
           <TrophyTag tourney={tourney} />
+          {isBubbleProtectionAllowed ? <TournamentTag label={'Bubble Protection'} onPress={showBubbleProtectionModal} /> : null}
           {isTournamentPrizePoolOverlay ? <TournamentTag label={'Overlay'} /> : null}
           {seatsLabel ? <TournamentTag label={seatsLabel} /> : null}
           <TournamentTag label={GameVariants[gameId || 1]} />

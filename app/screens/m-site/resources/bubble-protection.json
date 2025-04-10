@@ -1,0 +1,427 @@
+{
+  "theme": {
+    "sectionMargin": 16,
+    "containerStyle": {
+      "backgroundColor": "#FFFAFA"
+    },
+    "scrollableHeaderBackgroundStyle": {
+      "backgroundColor": "red"
+    },
+    "backButtonColor": "#FFFAFA",
+    "fadeTitleOnScroll": true,
+    "headerTitle": "Bubble Protection"
+  },
+  "sections": [
+    {
+      "key": "HEADER_BANNER",
+      "isCarousel": false,
+      "headerBannerContainerStyle": {
+        "borderBottomLeftRadius": 20,
+        "borderBottomRightRadius": 20,
+        "marginTop": -1
+      },
+      "imageResizeMode": "cover",
+      "activeOpacity": 1,
+      "headerBannerUri": "https://mobile.pokerbaazi.com/config/assets/tournament-bubble/bubble-protection-header-banner.webp",
+      "headerBannerRatio": 0.744,
+      "sectionRedirection": null
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "body": {
+        "bodyText": "If you've ever busted one place short of the money, we feel you. That's why we’re bringing Bubble Protection to your rescue — an automatic refund of your buy-in when you bust during the bubble, if you've shown up early.",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {},
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": {
+        "headerContainer": {
+          "paddingTop": 25
+        },
+        "headerText": "What is Bubble Protection",
+        "headerTextContainerStyle": {
+          "paddingHorizontal": 15,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "headerTextStyle": {
+          "flex": 1,
+          "fontSize": 16,
+          "fontFamily": "Inter-SemiBold",
+          "color": "#212427"
+        },
+        "headerRightComponent": null,
+        "headerLeftComponent": null,
+        "sectionRedirection": null
+      },
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "body": {
+        "bodyText": "Bubble Protection is a built-in safety net for tournament players who: \n\n• Register before the tournament starts (Early Pass) \n\n• Use cash or satellite-earned tickets to buy in \n\nIf you meet the above criteria and fall short of a payout, we refund your buy-in (including fees). No forms. No strings. No waiting. ",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {
+          "paddingTop": 0
+        },
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "INFO_TABS",
+      "header": {
+        "headerContainer": {
+          "paddingTop": 25
+        },
+        "headerText": "How It Works",
+        "headerTextContainerStyle": {
+          "paddingHorizontal": 15,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "headerTextStyle": {
+          "flex": 1,
+          "fontSize": 16,
+          "fontFamily": "Inter-SemiBold",
+          "color": "#212427"
+        },
+        "headerRightComponent": null,
+        "headerLeftComponent": null,
+        "sectionRedirection": null
+      },
+      "containerStyle": {
+        "backgroundColor": "#F4F6FF",
+        "marginTop": 16
+      },
+      "body": {
+        "bodyImage": null,
+        "bodyText": "",
+        "bodyListContainerStyle": {
+          "backgroundColor": "#FFFFFF",
+          "marginHorizontal": 16,
+          "flex": 1,
+          "alignItems": "center",
+          "borderRadius": 16,
+          "marginBottom": 24
+        },
+        "bodyListItemStyle": {
+          "flexDirection": "row",
+          "alignItems": "center",
+          "paddingVertical": 12,
+          "opacity": 1,
+          "borderRadius": 20,
+          "paddingRight": 8,
+          "borderBottomWidth": 1,
+          "borderColor": "#F4F6FF"
+        },
+        "bodyTextContainerStyle": {
+          "width": 280,
+          "height": 56,
+          "alignItem": "center",
+          "justifyContent": "center",
+          "padding": 3
+        },
+        "bodyTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "500"
+        }
+      },
+      "itemsKey": "mSiteInfoTab",
+      "itemHeaderContainerStyle": {},
+      "itemTextHeaderContainerStyle": {
+        "fontSize": 14
+      },
+      "itemTextHeaderRightContainerStyle": {
+        "color": "#027D4E"
+      },
+      "itemTextContainerStyle": {
+        "fontSize": 12,
+        "color": "#7A7C7D"
+      },
+      "items": [
+        {
+          "key": "INFO_TAB_1",
+          "itemTextHeader": "Look for the Bubble Protection icon in the tournament lobby",
+          "itemTextHeaderContainerStyle": {
+            "fontFamily": "Inter-Medium"
+          },
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.pokerbaazi.com/config/assets/tournament-bubble/bubble-info-icon-1.webp",
+              "imageStyle": {
+                "height": 56,
+                "width": 56
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_2",
+          "itemTextHeader": "Register with cash or tickets before the tournament starts",
+          "itemTextHeaderContainerStyle": {
+            "fontFamily": "Inter-Medium"
+          },
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.pokerbaazi.com/config/assets/tournament-bubble/bubble-info-icon-2.webp",
+              "imageStyle": {
+                "height": 56,
+                "width": 56
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_3",
+          "itemTextHeader": "If you bubble, your full buy-in is refunded ",
+          "itemTextHeaderContainerStyle": {
+            "fontFamily": "Inter-Medium"
+          },
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.pokerbaazi.com/config/assets/tournament-bubble/bubble-info-icon-3.webp",
+              "imageStyle": {
+                "height": 56,
+                "width": 56
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        }
+      ]
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": {
+        "headerContainer": {
+          "paddingTop": 25
+        },
+        "headerText": "Who’s Protected?",
+        "headerTextContainerStyle": {
+          "paddingHorizontal": 15,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "headerTextStyle": {
+          "flex": 1,
+          "fontSize": 16,
+          "fontFamily": "Inter-SemiBold",
+          "color": "#212427"
+        },
+        "headerRightComponent": null,
+        "headerLeftComponent": null,
+        "sectionRedirection": null
+      },
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "body": {
+        "bodyText": "Players who have made buy-ins using below methods: \n\n• Buy-in using Cash \n\n• Satellite-winning ticket",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {
+          "paddingTop": 0
+        },
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": {
+        "headerContainer": {
+          "paddingTop": 25,
+          "marginTop": 16
+        },
+        "headerText": "Bubble Zone Logic",
+        "headerTextContainerStyle": {
+          "paddingHorizontal": 15,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "headerTextStyle": {
+          "flex": 1,
+          "fontSize": 16,
+          "fontFamily": "Inter-SemiBold",
+          "color": "#212427"
+        },
+        "headerRightComponent": null,
+        "headerLeftComponent": null,
+        "sectionRedirection": null
+      },
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "body": {
+        "bodyText": "We calculate the bubble period using tournament entries at late registration close. Here’s how many players are covered:",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {
+          "paddingTop": 0
+        },
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "INFO_TABLE",
+      "header": {
+        "headerContainer": {
+          "paddingTop": 40
+        },
+        "headerText": "",
+        "headerTextContainerStyle": {
+          "paddingHorizontal": 15,
+          "paddingTop": 35,
+          "paddingBottom": 20
+        },
+        "headerTextStyle": {
+          "flex": 1,
+          "fontSize": 16,
+          "fontFamily": "Inter-SemiBold",
+          "color": "#212427"
+        },
+        "headerRightComponent": null,
+        "headerLeftComponent": null,
+        "sectionRedirection": null
+      },
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "body": {
+        "bodyText": "We calculate the bubble period using tournament entries at late registration close. Here’s how many players are covered:",
+        "bodyImage": null,
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null,
+        "bodyTable": {
+          "title": "Open Face Poker Top Hands Score Sheet",
+          "columnCount": 3,
+          "tableHeader": ["Entries Start", "Entries End", "Bubble Places"],
+          "tableContent": [
+            ["1", "11", "0"],
+            ["12", "50", "2"],
+            ["51", "100", "3"],
+            ["101", "200", "4"],
+            ["201", "99999", "5"]
+          ],
+          "tableStyle": {
+            "containerStyle": {},
+            "tableHeaderRowContainerStyle": {
+              "backgroundColor": "rgba(0, 0, 0, 0.05)"
+            },
+            "tableHeaderRowTextStyle": {
+              "color": "#000000"
+            },
+            "tableRowContainerStyle": {
+              "borderTopColor": "#ECECEC"
+            },
+            "tableRowTextStyle": {
+              "color": "#212427"
+            }
+          }
+        }
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "FAQ",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "faqConfig": {
+        "faq": [
+          {
+            "id": 1,
+            "title": "What is a skill score and how is it calculated?",
+            "content": "Skill Score is a relative measure of how well you do in tournaments with respect to other players. It’s based on six key Poker stats and considers only your last 100 tournaments, with a possible score between 0 and 1000. Refer the section 'How is Skill score calculated' on this page above."
+          },
+          {
+            "id": 2,
+            "title": "How should I interpret someone else’s skill score?",
+            "content": "By looking someone’s skill score, you can make an idea on how his/her’s tournament playing skill looks like. By further looking at 6 factors you can get a detailed outlook on how he stands when it comes to those individual factors."
+          },
+          {
+            "id": 3,
+            "title": "Where can I see skill scores of other users?",
+            "content": "You can check other user’s skill score from primarily on tournament tables by tapping on their profile icon, where you can see a comparison of the same by going to Career tab and then tapping on View and Compare. Additionally, you can see this other user’s skill score on their career page."
+          },
+          {
+            "id": 4,
+            "title": "Will I get any rewards if I have good skill score?",
+            "content": "No, there are no incentives associated with skill score. You will not gain or lose anything for having any kind of skill score. It is only an indication of how skilled a user is, when it comes to tournament playing skills."
+          },
+          {
+            "id": 5,
+            "title": "What is the maximum skill score one can get?",
+            "content": "A user can get a maximum of 1000 skill score, although, which is very difficult as user has to be top performing user, when compared to all PokerBaazi users, on all 6 factors."
+          }
+        ]
+      },
+      "body": {
+        "headerText": "FAQs",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {},
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    }
+  ]
+}

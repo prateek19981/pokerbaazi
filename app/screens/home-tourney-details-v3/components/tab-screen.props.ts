@@ -9,4 +9,5 @@ export interface TabScreenProps {
   tourneyDetails: TTourneyDetailsV2Type
   onScrollListener: (e: NativeSyntheticEvent<NativeScrollEvent>) => void
   getTourneyDetails: (requests?: TOURNEY_REQUESTS[], forceFetch?: boolean) => Promise<void>
+  showBubbleProtectionModal: () => void
 }

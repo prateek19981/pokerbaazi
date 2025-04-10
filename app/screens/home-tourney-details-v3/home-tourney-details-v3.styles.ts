@@ -1,5 +1,6 @@
 import { HEADER_HEIGHT } from '@components'
-import { StyleSheet, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
@@ -18,5 +19,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ErrorStyle: {
     marginTop: HEADER_HEIGHT
-  } as ViewStyle
+  } as ViewStyle,
+
+  BubbleProtectionContainer: {
+    width: '100%'
+  } as ViewStyle,
+
+  BubbleProtectionText: {
+    flex: 1,
+    color: colors.palette.grey4D5,
+    fontSize: 14,
+    fontFamily: fonts.medium
+  } as TextStyle
 })

@@ -87,6 +87,7 @@ export interface HomeTourneyDetailsTopNavigatorV3Props extends HomeTourneyDetail
   tourneyDetails: TTourneyDetailsV2Type
   onTabPress: (tabName: TourneyDetailsTabName) => void
   getTourneyDetails: (requests?: TOURNEY_REQUESTS[], forceFetch?: boolean) => Promise<void>
+  showBubbleProtectionModal: () => void
   headerLeftComponent: JSX.Element
   tabs: ITourneyDetailsV3Tabs[]
   initialTab: TourneyDetailsTabName
@@ -94,7 +95,7 @@ export interface HomeTourneyDetailsTopNavigatorV3Props extends HomeTourneyDetail
 
 export const HomeTourneyDetailsTopNavigatorV3: FC<HomeTourneyDetailsTopNavigatorV3Props> = observer((props) => {
   const { tourney } = props.route?.params || {}
-  const { openTableWithRoomId, openTableWithUserId, tourneyDetails, onTabPress, getTourneyDetails, headerLeftComponent, initialTab, tabs } = props
+  const { openTableWithRoomId, openTableWithUserId, tourneyDetails, onTabPress, getTourneyDetails, headerLeftComponent, initialTab, tabs, showBubbleProtectionModal } = props
 
   const store = useStores()
   const scrollY = useSharedValue<number>(0)
@@ -145,6 +146,7 @@ export const HomeTourneyDetailsTopNavigatorV3: FC<HomeTourneyDetailsTopNavigator
               {(screenProps) => (
                 <Screen
                   {...screenProps}
+                  showBubbleProtectionModal={showBubbleProtectionModal}
                   tourneyDetails={tourneyDetails}
                   tourney={tourney}
                   openTableWithRoomId={openTableWithRoomId}
@@ -163,6 +165,7 @@ export const HomeTourneyDetailsTopNavigatorV3: FC<HomeTourneyDetailsTopNavigator
         ref={tabBarRef}
         tourney={tourney}
         tourneyDetails={tourneyDetails}
+        showBubbleProtectionModal={showBubbleProtectionModal}
         tourneyTabs={tabs}
         scrollY={scrollY}
         headerLeftComponent={headerLeftComponent}

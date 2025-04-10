@@ -8,9 +8,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
+  ParentContentContainer: {
+    paddingBottom: Device.insetBottom || 16
+  } as ViewStyle,
+
   Container: {
     marginHorizontal: 16,
-    marginBottom: Device.insetBottom || 16,
+    marginBottom: 16,
     paddingVertical: 16,
     paddingHorizontal: 16,
     borderRadius: 16,
@@ -47,5 +51,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BottomSheetContainerStyle: {
     width: POPUP_WIDTH,
     marginHorizontal: POPUP_MARGIN_HORIZONTAL
-  } as ViewStyle
+  } as ViewStyle,
+
+  ButtonsContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginHorizontal: 16,
+    gap: 10
+  } as ViewStyle,
+
+  InfoButton: {
+    flex: 1,
+    backgroundColor: colors.palette.green04,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 10,
+    height: 44
+  } as ViewStyle,
+
+  ButtonText: {
+    color: colors.palette.white,
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    textAlign: 'center'
+  } as TextStyle
 })

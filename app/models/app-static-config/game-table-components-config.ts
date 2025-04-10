@@ -44,6 +44,7 @@ export const gameTableComponentsConfig = {
   modalReBuyModal: true,
   modalTourneyAddOnAction: true,
   modalTourneyMessageModal: true,
+  modalTourneyBubbleModal: true,
   modalMeter: true,
   modalGameInfo: true,
   modalStraddleTable: true,

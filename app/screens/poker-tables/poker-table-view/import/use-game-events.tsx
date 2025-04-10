@@ -2135,6 +2135,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-update-tournament-dynamic-data') {
         if (table?.isTourney && table?.newGameEngine) {
           blocks.detailsNew?.current?.setTournamentDynamicData(params as IDynamicLobbyData)
+          modals.tourneyBubble?.current?.setTournamentDynamicData(params as IDynamicLobbyData)
         }
       } else if (event === 'table-player-current-rank-update') {
         const player = blocks.player?.current?.getByIndex(params.seatId)

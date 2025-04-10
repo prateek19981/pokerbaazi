@@ -22,13 +22,14 @@ const RUN_TIME_MODAL_ID = 'RUN_TIME_MODAL'
 
 interface IDetailsBottomContainerProps {
   tourneyDetails: TTourneyDetailsV2Type
+  showBubbleProtectionModal: () => void
 }
 
 export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { tourneyDetails } = props
+  const { tourneyDetails, showBubbleProtectionModal } = props
 
   const stakeDetails: IBlindStructureData[] = useMemo(
     () => (tourneyDetails?.stakeDetails || []) as IBlindStructureData[],
@@ -52,7 +53,8 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     firstPrizeCoinTypeId = 1,
     isTournamentPrizePoolOverlay = false,
     prizePoolAdjustmentAmount = 0,
-    metaData = DEFAULT_META_DATA
+    metaData = DEFAULT_META_DATA,
+    isBubbleProtectionAllowed = false
   } = dynamicLobbyData
 
   const clubbedPrizeList: IClubbedPrizeListData[] = tourneyDetails?.clubbedPrizeList?.length
@@ -94,6 +96,15 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
       label: 'Blind Level'
     }
   ]
+
+  if (isBubbleProtectionAllowed) {
+    rowContents.push({
+      value: 'Available For Early Birds',
+      label: 'Bubble Protection',
+      showInfoIcon: true,
+      onInfoIconPress: showBubbleProtectionModal
+    })
+  }
 
   if (isTournamentPrizePoolOverlay && prizePoolAdjustmentAmount && prizePoolAdjustmentAmount > 0) {
     rowContents.push({

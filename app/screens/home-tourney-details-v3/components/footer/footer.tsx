@@ -1,13 +1,34 @@
-import { Lotties } from '@assets'
+import { getImage, Lotties } from '@assets'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
-import { CustomFastText, CustomLinearGradient, CustomLottieView, CustomText, CustomTouchableOpacity, Icon } from '@components'
-import { TourneyDetailsPresets, TTourneyDetailsPreset } from '@constants'
+import { CustomFastText, CustomImage, CustomLinearGradient, CustomLottieView, CustomText, CustomTouchableOpacity, Icon } from '@components'
+import { TOURNEY_LIST_STATUS, TourneyDetailsPresets, TTourneyDetailsPreset } from '@constants'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import React from 'react'
+import React, { FC } from 'react'
 import { View } from 'react-native'
 import { makeStyles } from './footer.styles'
+
+interface IBubbleProtectionComponentProps {
+  tournamentStatus: number
+  showBubbleProtectionModal: () => void
+  isBubbleProtectionAllowed: boolean
+}
+
+const BubbleProtectionComponent: FC<IBubbleProtectionComponentProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const { tournamentStatus = -1, showBubbleProtectionModal, isBubbleProtectionAllowed = false } = props
+
+  if (tournamentStatus === TOURNEY_LIST_STATUS.REGISTERING && isBubbleProtectionAllowed) {
+    return (
+      <CustomTouchableOpacity style={styles.BubbleProtectionContainer} onPress={showBubbleProtectionModal}>
+        <CustomImage source={getImage('bubble_icon_protection_offer')} style={styles.BubbleProtectionImage} />
+      </CustomTouchableOpacity>
+    )
+  }
+  return null
+}
 
 interface FooterProps {
   shouldShowTicketAvailability: boolean
@@ -20,6 +41,9 @@ interface FooterProps {
   buyIn?: number
   isUserError?: boolean
   isTicketOnly?: boolean
+  showBubbleProtectionModal: () => void
+  isBubbleProtectionAllowed: boolean
+  tournamentStatus: number
 }
 
 export const Footer: React.FunctionComponent<FooterProps> = (props) => {
@@ -27,6 +51,9 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
   const styles = makeStyles(colors, isDark)
 
   const {
+    showBubbleProtectionModal,
+    tournamentStatus = -1,
+    isBubbleProtectionAllowed = false,
     shouldShowTicketAvailability,
     buttonDetails,
     onButtonPress,
@@ -66,29 +93,36 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
       <View style={styles.Footer}>
         {buttonDetails
           ? (
-            <CustomTouchableOpacity
-              testID='games-lobby-tournaments-detail-footer-right-button'
-              style={[styles.ButtonTriggerTableContainer, { backgroundColor: isUserError ? colors.palette.greyE9E : buttonDetails.backgroundColor }]}
-              onPress={onButtonPress}
-              disabled={buttonDisabled || isUserError}
-            >
-              <CustomText style={styles.ButtonTriggerTableText}>
-                {buttonLabel}
-                {canUserRegister && !isTicketOnly
-                  ? (
-                    <CustomText style={[styles.ButtonTriggerBuyin, shouldShowTicketAvailability && styles.ButtonTriggerBuyinStrike]}>
-                      ₹{totalBuyIn}
-                    </CustomText>
-                  )
-                  : null}
-                {shouldShowTicketAvailability && canUserRegister && !isTicketOnly
-                  ? (
-                    <CustomFastText style={[styles.ButtonTriggerBuyin, styles.ButtonTriggerBuyinFreeTicket]}> Free</CustomFastText>
-                  )
-                  : null}
-              </CustomText>
-              {!buttonDisabled ? <Icon name={'ios-arrow-forward'} style={styles.ArrowIcon} size={16} color={colors.palette.white} /> : null}
-            </CustomTouchableOpacity>
+            <>
+              <BubbleProtectionComponent
+                isBubbleProtectionAllowed={isBubbleProtectionAllowed}
+                showBubbleProtectionModal={showBubbleProtectionModal}
+                tournamentStatus={tournamentStatus}
+              />
+              <CustomTouchableOpacity
+                testID='games-lobby-tournaments-detail-footer-right-button'
+                style={[styles.ButtonTriggerTableContainer, { backgroundColor: isUserError ? colors.palette.greyE9E : buttonDetails.backgroundColor }]}
+                onPress={onButtonPress}
+                disabled={buttonDisabled || isUserError}
+              >
+                <CustomText style={styles.ButtonTriggerTableText}>
+                  {buttonLabel}
+                  {canUserRegister && !isTicketOnly
+                    ? (
+                      <CustomText style={[styles.ButtonTriggerBuyin, shouldShowTicketAvailability && styles.ButtonTriggerBuyinStrike]}>
+                        ₹{totalBuyIn}
+                      </CustomText>
+                    )
+                    : null}
+                  {shouldShowTicketAvailability && canUserRegister && !isTicketOnly
+                    ? (
+                      <CustomText style={[styles.ButtonTriggerBuyin, styles.ButtonTriggerBuyinFreeTicket]}> Free</CustomText>
+                    )
+                    : null}
+                </CustomText>
+                {!buttonDisabled ? <Icon name={'ios-arrow-forward'} style={styles.ArrowIcon} size={16} color={colors.palette.white} /> : null}
+              </CustomTouchableOpacity>
+            </>
           )
           : null}
         {(canUserRegister && !isBonusChipsAllowed && !isTicketOnly)

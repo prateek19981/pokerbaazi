@@ -41,7 +41,8 @@ const getPaidPlacesTexts = (
   paidPlaces: number,
   nextPayJumpAmount: number,
   nextPayJumpRank: number,
-  nextPayJumpCoinTypeId: number
+  nextPayJumpCoinTypeId: number,
+  bubbleProtectedPlaces: number
 ): { headerText: string; valueText: string; subText: string } => {
   if ([TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage)) {
     if (nextPayJumpCoinTypeId === COIN_TYPE.CASH && nextPayJumpAmount) {
@@ -56,6 +57,12 @@ const getPaidPlacesTexts = (
         valueText: 'Ticket',
         subText: nextPayJumpRank >= 1 ? `(Rank ${nextPayJumpRank})` : ''
       }
+    }
+  } else if ([TOURNAMENT_STAGE.TOUR_START, TOURNAMENT_STAGE.LATE_REG_FINISHED].includes(currentStage)) {
+    return {
+      headerText: HEADER_LABELS.paidPlaces,
+      valueText: paidPlaces > 0 ? `${paidPlaces}` : '-',
+      subText: bubbleProtectedPlaces > 0 ? `(${bubbleProtectedPlaces} Bubble Place${bubbleProtectedPlaces > 1 ? 's' : ''})` : ''
     }
   }
 
@@ -108,7 +115,8 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
     nextPayJumpRank,
     isTourneyOnBreak = false,
     tournamentStatus,
-    nextBreakInSeconds = 0
+    nextBreakInSeconds = 0,
+    bubbleProtectedPlaces = 0
   } = dynamicLobbyData || {}
 
   const nextBreakInValue = useMemo(() => {
@@ -201,7 +209,8 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
     paidPlaces,
     nextPayJumpAmount,
     nextPayJumpRank,
-    nextPayJumpCoinTypeId
+    nextPayJumpCoinTypeId,
+    bubbleProtectedPlaces
   )
 
   return (

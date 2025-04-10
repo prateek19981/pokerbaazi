@@ -60,10 +60,11 @@ interface ITabBarProps {
   scrollY: SharedValue<number>
   headerLeftComponent: JSX.Element
   initialTab: TourneyDetailsTabName
+  showBubbleProtectionModal: () => void
 }
 
 export const TabBar = forwardRef((props: ITabBarProps, ref: Ref<ITabBarRef>) => {
-  const { tourney, tourneyDetails, tourneyTabs, onPress, scrollY, headerLeftComponent, initialTab } = props
+  const { tourney, tourneyDetails, tourneyTabs, onPress, scrollY, headerLeftComponent, initialTab, showBubbleProtectionModal } = props
 
   const tabBarTabsRef = useRef<ITabBarTabsRef | null>(null)
 
@@ -79,7 +80,7 @@ export const TabBar = forwardRef((props: ITabBarProps, ref: Ref<ITabBarRef>) => 
         scrollY={scrollY}
         headerLeftComponent={headerLeftComponent}
       />
-      <TournamentNameContainer tourney={tourney} tourneyDetails={tourneyDetails} scrollY={scrollY} />
+      <TournamentNameContainer tourney={tourney} tourneyDetails={tourneyDetails} scrollY={scrollY} showBubbleProtectionModal={showBubbleProtectionModal} />
       <TabBarTabs ref={tabBarTabsRef} tourneyTabs={tourneyTabs} initialTab={initialTab} onPress={onPress} scrollY={scrollY} />
     </View>
   )

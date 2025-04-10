@@ -7,6 +7,8 @@ const FOOTER_PADDING_TOP = 10
 const FOOTER_HEIGHT = 50
 const BREAK_HEIGHT = 36
 
+const EARLY_BIRD_IMAGE_SIZE = 44
+
 export const TOTAL_FOOTER_HEIGHT = FOOTER_HEIGHT + FOOTER_PADDING_BOTTOM + FOOTER_PADDING_TOP
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -26,7 +28,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ButtonTriggerTableContainer: {
     backgroundColor: colors.palette.redD5,
-    height: 46,
+    height: FOOTER_HEIGHT,
     flex: 1,
     borderRadius: 12,
     justifyContent: 'center',
@@ -88,5 +90,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'left',
     color: colors.palette.white,
     fontFamily: fonts.medium
-  } as TextStyle
+  } as TextStyle,
+
+  BubbleProtectionContainer: {
+    width: FOOTER_HEIGHT,
+    height: FOOTER_HEIGHT,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 6
+    // backgroundColor: colors.palette.blue3B
+  } as ViewStyle,
+
+  BubbleProtectionImage: {
+    width: EARLY_BIRD_IMAGE_SIZE,
+    height: EARLY_BIRD_IMAGE_SIZE
+  } as ImageStyle
 })

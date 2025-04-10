@@ -6,7 +6,7 @@ import {
   IUserTourneyStatus
 } from '@baazi-games/connector-services'
 import { Logger } from '@baazi-games/rn-services-logger'
-import { CustomTouchableOpacity, GenericErrorLottie, IconHeader, ScreenHeader } from '@components'
+import { CustomFastText, CustomTouchableOpacity, GenericErrorLottie, IconHeader, onPressInfo, ScreenHeader } from '@components'
 import {
   COIN_TYPE,
   GameVariants,
@@ -23,7 +23,7 @@ import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { observer } from 'mobx-react-lite'
-import React, { FC, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { FC, JSX, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { InteractionManager, View } from 'react-native'
 import { ICreateTourneyNGE, TTourneyDetailsV2Type } from '../../models/home-tourney-v2'
 import { TOURNEY_REQUESTS, TTourneyRequestsReturnType } from '../../models/home-tourney-v2/tourney-details'
@@ -34,11 +34,14 @@ import {
 } from '../../navigation/home-tourney-details-navigator-v3'
 import { HomeTourneyDetailsWrapperProps } from '../home-tourney-details/home-tourney-details-wrapper.props'
 import { useParentSattyListGraphQL } from '../home-tourney/use-tourney-list'
+import { MSITE_PAGES } from '../m-site/m-site-pages'
 
 import { PokerModalCommon, PokerModalCommonRef } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
 import { Footer, Loader, TourneyRegistrationModal, TourneyRegistrationModalRef } from './components'
 import { PokerBreakContainer } from './components/poker-break-container/poker-break-container'
 import { makeStyles } from './home-tourney-details-v3.styles'
+
+const BUBBLE_PROTECTION_ID = 'BUBBLE_PROTECTION_INFO_POPUP'
 
 export interface IRegFeedback {
   buttons: Array<{ label: string; handler: () => void }>
@@ -62,6 +65,17 @@ const HeaderLeftComponent: FC<HeaderLeftComponentProps> = memo((props) => {
     </CustomTouchableOpacity>
   )
 })
+
+const BubbleProtectionModal = (): JSX.Element => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  return (
+    <View style={styles.BubbleProtectionContainer}>
+      <CustomFastText style={styles.BubbleProtectionText}>{'• Register early to activate Bubble Insurance before the tournament begins'}</CustomFastText>
+      <CustomFastText style={styles.BubbleProtectionText}>{'\n• If you bust during the bubble period, your buy-in (including fee) will be automatically refunded'}</CustomFastText>
+    </View>
+  )
+}
 
 export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer((props) => {
   const { colors, isDark } = useTheme()
@@ -119,7 +133,8 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     isPromoBalanceAllowed = false,
     isTourneyOnBreak = false,
     registerCoinTypes = [],
-    totalBuyin = 0
+    totalBuyin = 0,
+    isBubbleProtectionAllowed = false
   } = dynamicLobbyData
 
   const discountData: ITourneySubscriptionData = tourneyDetails?.discountData
@@ -153,6 +168,18 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
   const isAICMember = store.AICStore.aicMemberData.aicActiveMember
   const isDiscounted = isAICFeatureEnabled && isAICMember && isSubscriptionEnabled
   const finalBuyin = isDiscounted ? subscribedMemberBuyin : totalBuyin
+
+  const onBubbleViewMore = useRef((): void => {
+    store.ToasterStore?.removeBottomSheetDialog(BUBBLE_PROTECTION_ID)
+    navigation.navigate('MSite', {
+      screen: 'Bubble Protection',
+      mSiteFileName: MSITE_PAGES.BUBBLE_PROTECTION
+    })
+  }).current
+
+  const showBubbleProtectionModal = useRef((): void => {
+    onPressInfo(BubbleProtectionModal, false, 'Bubble Protection', BUBBLE_PROTECTION_ID, [{ title: 'View Details', onPress: onBubbleViewMore }])
+  }).current
 
   const sendFirebaseEvent = (eventName: string): void => {
     trackCustomEventFirebase(eventName, store.AuthStore.userTypeInfo, {
@@ -341,10 +368,14 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
                   initialTab={initialTab}
                   getTourneyDetails={getTourneyDetails}
                   headerLeftComponent={<HeaderLeftComponent onBackButtonPress={onBackButtonPress} />}
+                  showBubbleProtectionModal={showBubbleProtectionModal}
                   {...props}
                 />
                 <PokerBreakContainer />
                 <Footer
+                  tournamentStatus={tournamentStatus}
+                  showBubbleProtectionModal={showBubbleProtectionModal}
+                  isBubbleProtectionAllowed={isBubbleProtectionAllowed}
                   shouldShowTicketAvailability={shouldShowTicketAvailability}
                   buttonDetails={buttonDetails}
                   onButtonPress={onButtonPress}
