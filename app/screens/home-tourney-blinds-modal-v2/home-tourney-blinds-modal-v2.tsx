@@ -15,7 +15,7 @@ export interface MainTourneyBlindsModalProps {
     params?: {
       stakeDetails: IBlindStructureData[]
       currentLevel: IDynamicLobbyBlindLevel
-      rebuyEndLevel: number
+      rebuyFinishLevel: number
     }
   }
 }
@@ -44,7 +44,7 @@ const TableHeader = (): JSX.Element => {
 
 export const HomeTourneyBlindsModalV2: FC<MainTourneyBlindsModalProps> = (props) => {
   const currentLevel: IDynamicLobbyBlindLevel = props.route?.params?.currentLevel || DEFAULT_BLIND_LEVEL
-  const rebuyEndLevel: number = props.route?.params?.rebuyEndLevel || 0
+  const rebuyFinishLevel: number = props.route?.params?.rebuyFinishLevel || 0
   const stakeDetails: IBlindStructureData[] = (props.route?.params?.stakeDetails || [] as IBlindStructureData[]) || [] as IBlindStructureData[]
 
   const currentLevelDetailsIndex: number = stakeDetails?.findIndex((levelDetails: IBlindStructureData) => levelDetails.level === currentLevel.tournamentLevel)
@@ -54,7 +54,7 @@ export const HomeTourneyBlindsModalV2: FC<MainTourneyBlindsModalProps> = (props)
   const scrollRef = useRef<FlashList<IBlindStructure>>(null)
 
   const renderItem = useCallback(({ item, index }) => {
-    const isRebuyLevel = rebuyEndLevel > 0 && item.level === rebuyEndLevel
+    const isRebuyLevel = rebuyFinishLevel > 0 && item.level === rebuyFinishLevel
     const isCurrentLevel = currentLevelDetailsIndex === index
     return (
       <CustomLinearGradient
@@ -85,7 +85,7 @@ export const HomeTourneyBlindsModalV2: FC<MainTourneyBlindsModalProps> = (props)
         <View style={styles.ItemSeparator} />
       </CustomLinearGradient>
     )
-  }, [currentLevelDetailsIndex, rebuyEndLevel])
+  }, [currentLevelDetailsIndex, rebuyFinishLevel])
 
   const scrollList = useCallback(() => {
     if (currentLevelDetailsIndex > 2 && scrollRef.current) {
