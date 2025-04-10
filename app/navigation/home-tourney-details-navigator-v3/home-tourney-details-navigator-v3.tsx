@@ -149,7 +149,7 @@ export const HomeTourneyDetailsTopNavigatorV3: FC<HomeTourneyDetailsTopNavigator
             if (name) {
               onTabPress(name)
             }
-            trackCustomEventFirebase(TRACK_EVENTS.TOUR_TAB_CHANGED, store.AuthStore, {
+            trackCustomEventFirebase(TRACK_EVENTS.TOUR_TAB_CHANGED, store.AuthStore.userTypeInfo, {
               screenName: store.NavigationState.currentRouteName || '',
               tabName: name
             })

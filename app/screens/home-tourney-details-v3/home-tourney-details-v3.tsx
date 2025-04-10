@@ -122,7 +122,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
   const buttonDetails = TourneyDetailsPresets[userTournamentStatus]
 
   const sendFirebaseEvent = (eventName: string): void => {
-    trackCustomEventFirebase(eventName, store.AuthStore, {
+    trackCustomEventFirebase(eventName, store.AuthStore.userTypeInfo, {
       screenName: store.NavigationState.currentRouteName || '',
       gameType: GameVariants[tourney.gameId] || GameVariants[tourney.gameType],
       listType: LOBBY_TYPE[tourney.lobbyId] || tourney?.listType || '',

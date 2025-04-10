@@ -122,7 +122,7 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
   const onSearchTapped = useCallback((): boolean => {
     if (!isSearchTappedOnce.current) {
       isSearchTappedOnce.current = true
-      trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_PLAYER_SEARCH, store.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_PLAYER_SEARCH, store.AuthStore.userTypeInfo, {
         tournamentId: tourney?.tourneyId || '',
         tournamentName: tourney?.tourneyName || ''
       })

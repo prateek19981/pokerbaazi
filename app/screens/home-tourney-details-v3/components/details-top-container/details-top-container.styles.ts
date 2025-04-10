@@ -147,13 +147,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   PrizeImage: {
-    width: 24,
-    height: 24
+    width: 20,
+    height: 20
   } as ImageStyle,
 
   PrizeValue: {
     color: colors.palette.orange805,
-    fontSize: 22,
+    fontSize: 16,
     textAlign: 'center',
     fontFamily: fonts.semibold
   } as TextStyle,

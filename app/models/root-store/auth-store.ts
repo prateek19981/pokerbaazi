@@ -121,6 +121,13 @@ const authViews = (self: any) => ({
   },
   get checkGameSessionOGEOFC() {
     return !self.isGameLoggedInOGEOFC && self.rootStore.BiometricsStore.isBiometricVerified
+  },
+  get userTypeInfo(): UserType {
+    return {
+      userId: self.userId,
+      username: self.userNickname,
+      isLoggedIn: self.isLoggedIn
+    } as UserType
   }
 })
 

@@ -1,11 +1,18 @@
 import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData } from '@baazi-games/connector-services'
-import { BottomSheetDialogProps, CustomFastText, CustomImage, CustomTouchableOpacity, getTourneyIcon, HEADER_HEIGHT } from '@components'
+import {
+  CustomFastText,
+  CustomImage,
+  CustomTouchableOpacity,
+  getTourneyIcon,
+  HEADER_HEIGHT,
+  onPressInfo
+} from '@components'
 import { GameVariants, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT, TOURNEY_LIST_STATUS } from '@constants'
 import { useStores } from '@models'
 import { colors, fonts } from '@theme'
 import { translate } from '@translate'
 import { observer } from 'mobx-react-lite'
-import React, { FC, JSX, useCallback, useEffect, useState } from 'react'
+import React, { FC, JSX, useEffect, useRef, useState } from 'react'
 import { ImageStyle, ScrollView, StyleSheet, TextStyle, View, ViewStyle } from 'react-native'
 import Reanimated, { Extrapolation, interpolate, SharedValue, useAnimatedStyle } from 'react-native-reanimated'
 import { TTourneyDetailsV2Type } from '../../../models/home-tourney-v2'
@@ -76,7 +83,19 @@ const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 12,
     color: colors.palette.white
+  } as TextStyle,
+
+  DealMakingContainer: {
+    width: '100%'
+  } as ViewStyle,
+
+  DealMakingText: {
+    flex: 1,
+    color: colors.palette.grey4D5,
+    fontSize: 12,
+    fontFamily: fonts.medium
   } as TextStyle
+
 })
 
 interface ITournamentTagProps {
@@ -159,27 +178,30 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
     numberOfSeats = 8,
     dealMakingEnabled = false,
     dealMakingContinue = false,
-    dealDone = false
+    dealDone = false,
+    rebuyFinishLevel = 0
   } = dynamicLobbyData
 
   const isTourneyFinished = tournamentStatus === TOURNEY_LIST_STATUS.FINISHED
 
   const isDealVisible = dealMakingEnabled && (!isTourneyFinished || dealDone)
 
-  const onDealPress = useCallback(() => {
-    const data: BottomSheetDialogProps = {
-      header: 'Deal Making',
-      message: translate(dealMakingContinue ? 'tourney.dealHigherRank' : 'tourney.dealAwardedRank'),
-      children: null,
-      enableDynamicSizing: true
-    }
-    store.ToasterStore.showBottomSheetDialog(data, { translate: false })
-  }, [dealMakingContinue])
+  const DealModal = (): JSX.Element | null => (
+    <View style={styles.DealMakingContainer}>
+      <CustomFastText style={styles.DealMakingText}>{translate(dealMakingContinue ? 'tourney.dealHigherRank' : 'tourney.dealAwardedRank')}</CustomFastText>
+    </View>
+  )
+
+  const onDealPress = useRef((): void => {
+    onPressInfo(DealModal, false, 'Deal Making')
+  }).current
 
   const seatsLabel = getSeatsLabel(numberOfSeats)
 
+  const satelliteTagLabel: string = tourneyDetails?.parentTourney ? 'Satellite' : ''
+
   return (
-    <Reanimated.View style={[styles.TournamentNameOuter, opacityStyle]} pointerEvents={'none'}>
+    <Reanimated.View style={[styles.TournamentNameOuter, opacityStyle]}>
       <View style={styles.TournamentImageContainer}>
         <CustomImage
           source={getTourneyIcon(tourney, specialTourneyData, isTrophyCabinetEnabled)}
@@ -197,10 +219,12 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
           style={styles.TagScrollContainer}
           contentContainerStyle={styles.TagScrollContentContainer}
         >
-          {isDealVisible ? <TournamentTag label={dealDone ? 'Deal Done' : 'Deal'} onPress={onDealPress} /> : null}
+          {isDealVisible ? <TournamentTag label={dealDone ? 'Deal Agreed' : 'Deal'} onPress={onDealPress} /> : null}
           <TrophyTag tourney={tourney} />
           <TournamentTag label={GameVariants[gameId || 1]} />
           {seatsLabel ? <TournamentTag label={seatsLabel} /> : null}
+          <TournamentTag label={rebuyFinishLevel ? 'Re-Entry' : 'Freeze-Out'} />
+          {satelliteTagLabel ? <TournamentTag label={satelliteTagLabel} /> : null}
         </ScrollView>
       </View>
     </Reanimated.View>

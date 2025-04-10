@@ -147,7 +147,7 @@ const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Elem
     setRegisterReqPending(true)
     trackCustomEventFirebase(
       action === REGISTER_ACTION.UNREGISTER ? TRACK_EVENTS.TOURNAMENT_UNREGISTER : TRACK_EVENTS.TOURNAMENT_REGISTER,
-      store.AuthStore,
+      store.AuthStore.userTypeInfo,
       {
         tournamentId,
         tournamentName,
@@ -160,7 +160,7 @@ const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Elem
     )
     const result = await tourneyDetails?.setTourneyRegistration(action, selectedTicket)
     if (!isUserRegistered && result?.success) {
-      trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore)
+      trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS)
     }
     hide()
     setRegisterReqPending(false)
