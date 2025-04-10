@@ -66,7 +66,8 @@ const styles = StyleSheet.create({
   } as ViewStyle,
 
   TagScrollContentContainer: {
-    marginLeft: 12
+    marginLeft: 12,
+    paddingRight: 16
   } as ViewStyle,
 
   TagContainer: {
