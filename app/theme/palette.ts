@@ -1415,7 +1415,7 @@ export const palette = {
   yellow9C7: '#FEE9C7',
   yellowB68E: '#B68E4A',
   yellowF712: 'rgba(247, 217, 85, 0.12)',
-  yellow7B: '#7B5835',
+  yellow7B: '#211208',
   yellowF1: '#F1D663',
   yellowE1C: '#E1C469',
   yellowB6: '#B68E4A',

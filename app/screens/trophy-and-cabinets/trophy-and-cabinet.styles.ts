@@ -1,7 +1,7 @@
 import { HEADER_HEIGHT } from '@components'
 import { fonts, palette } from '@theme'
 import { Device } from '@utils'
-import { ImageStyle, StyleSheet, TextStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 const ASPECT_RATIO_BG = 360 / 800
 const ASPECT_RATIOS = 360 / 536
@@ -220,5 +220,11 @@ export const styles = StyleSheet.create({
 
   VideoContainer: { height: Device.screenHeight, width: Device.screenWidth, backgroundColor: palette.yellow7B },
 
-  Container: {flex: 1, backgroundColor: palette.yellow7B}
+  Container: { flex: 1, backgroundColor: palette.yellow7B },
+
+  LoaderContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+
+  ActivityIndicator: { marginBottom: 25 },
+
+  LoaderText: { fontSize: 16, fontFamily: fonts.medium, opacity: 0.32, color: palette.white }
 })
