@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/native'
 import React, { forwardRef, memo, MutableRefObject, useImperativeHandle, useRef, useState } from 'react'
-import { ScrollView, View } from 'react-native'
+import { View } from 'react-native'
+
 import { Logger } from '@services'
 import {
   CustomFastText,
@@ -8,6 +9,7 @@ import {
   CustomImageRef,
   CustomTouchableOpacity,
   Divider,
+  GestureScrollView,
   HeaderAddCashButton,
   Icon,
   IconAvatar,
@@ -236,7 +238,7 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
 
       <Divider style={styles.Divider} />
 
-      <ScrollView>
+      <GestureScrollView>
         <CustomTouchableOpacity onPress={onGoBackToLobby} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
           <Icon name={'table-drawer-back-to-lobby'} color={colors.palette.white} size={20} />
           <CustomFastText style={styles.MenuItemText}>Back to Lobby</CustomFastText>
@@ -352,7 +354,7 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
           )
           : null}
         <Divider style={styles.Divider} />
-      </ScrollView>
+      </GestureScrollView>
       <Divider style={styles.Divider} />
       <Divider style={styles.Divider} />
       {Device.isFull && (
