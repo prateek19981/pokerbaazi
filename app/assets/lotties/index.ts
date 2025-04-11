@@ -250,6 +250,7 @@ export const Lotties = {
   TrophyTutorialArrow: { uri: 'arrow_lottie.lottie' },
 
   LoaderV2Blue: require('./json/loader-v2-blue.json'),
+  LoaderV3Chip: { uri: 'loader_chip_rotation.lottie' },
   HandPointerRipple: require('./json/hand-pointer-ripple.json'),
   RotationFlip: require('./json/rotation-flip.json'),
 
