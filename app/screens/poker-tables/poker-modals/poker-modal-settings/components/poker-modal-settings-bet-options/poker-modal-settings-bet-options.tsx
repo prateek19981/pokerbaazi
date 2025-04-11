@@ -48,7 +48,7 @@ export const PokerModalSettingsBetOptions = (props: PokerModalSettingsBetOptions
   const [selectedBetOption, setSelectedBetOption] = useState(betOptions[0])
   const [selectedPreFlop, setSelectedPreFlop] = useState(preFlop[0])
 
-  const { isTableAllInFold, isPLO } = activeTable as PokerTableType
+  const { isTableAllInFold, isPLO } = activeTable || {} as PokerTableType
 
   const showPloMessage = useRef(() => {
     store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'pokerTable.ploGameMessage' }, { priority: ToasterPriority.HIGH })
