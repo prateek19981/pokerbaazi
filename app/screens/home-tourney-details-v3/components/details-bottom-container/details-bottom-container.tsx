@@ -1,29 +1,24 @@
+import { getImage } from '@assets'
 import {
   DEFAULT_BLIND_LEVEL,
   DEFAULT_DYNAMIC_DATA,
+  DEFAULT_META_DATA,
   IBlindStructureData,
   IClubbedPrizeListData,
   IDynamicLobbyData
 } from '@baazi-games/connector-services'
-import { CustomFastText, CustomShadowedView } from '@components'
+import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, onPressInfo } from '@components'
 import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
 import { observer } from 'mobx-react-lite'
-import React, { FC, JSX, useMemo } from 'react'
+import React, { FC, JSX, useCallback, useMemo } from 'react'
 import { View } from 'react-native'
 import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
-import { getBreakDetails, getRebuyLevel } from '../../utils/helper'
+import { getBreakDetails, getRebuyLevel, getRunTimeValues, IDetailsBottomRowObject } from '../../utils/helper'
 import { makeStyles } from './details-bottom-container.styles'
 
-interface RowObject {
-  label: string
-  value: string
-  valueSecondary?: string
-  valueSecondaryBB?: boolean
-  showInfoIcon?: boolean
-  onInfoIconPress?: () => void
-}
+const RUN_TIME_MODAL_ID = 'RUN_TIME_MODAL'
 
 interface IDetailsBottomContainerProps {
   tourneyDetails: TTourneyDetailsV2Type
@@ -54,7 +49,10 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     numberOfSeats = 0,
     tournamentMinPlayers = 0,
     firstPrizeAmount = 0,
-    firstPrizeCoinTypeId = 1
+    firstPrizeCoinTypeId = 1,
+    isTournamentPrizePoolOverlay = false,
+    prizePoolAdjustmentAmount = 0,
+    metaData = DEFAULT_META_DATA
   } = dynamicLobbyData
 
   const clubbedPrizeList: IClubbedPrizeListData[] = tourneyDetails?.clubbedPrizeList?.length
@@ -76,7 +74,7 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     [startingStack]
   )
 
-  const rowContents: RowObject[] = [
+  const rowContents: IDetailsBottomRowObject[] = [
     {
       value: `${startingStackFormatted}`,
       valueSecondary:
@@ -96,27 +94,81 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
       label: 'Blind Level'
     }
   ]
-  if (tournamentStatus !== TOURNEY_LIST_STATUS.FINISHED) {
-    const { breakHeading, breakValue } = getBreakDetails(nextBreakInSeconds, tournamentStatus)
+
+  if (isTournamentPrizePoolOverlay && prizePoolAdjustmentAmount && prizePoolAdjustmentAmount > 0) {
     rowContents.push({
-      value: `${breakValue}`,
-      label: breakHeading
+      value: `₹${convertNumberToCommasKLC(prizePoolAdjustmentAmount, true, true, true)}`,
+      label: 'Overlay'
     })
   }
 
-  const { sb: lateRegLevelSB, bb: lateRegLevelBB } = getRebuyLevel(lateRegisterFinishLevel, stakeDetails)
-  rowContents.push({
-    value: lateRegisterFinishLevel ? `End of Level ${lateRegisterFinishLevel}` : 'Not Available',
-    valueSecondary: lateRegisterFinishLevel ? `${lateRegLevelSB}/${lateRegLevelBB}` : '',
-    label: 'Late Registration'
-  })
+  if (lateRegisterFinishLevel === rebuyFinishLevel) {
+    const { sb: lateRegLevelSB, bb: lateRegLevelBB } = getRebuyLevel(lateRegisterFinishLevel, stakeDetails)
+    rowContents.push({
+      value: lateRegisterFinishLevel ? `End of Level ${lateRegisterFinishLevel}` : 'Not Available',
+      valueSecondary: lateRegisterFinishLevel ? `${lateRegLevelSB}/${lateRegLevelBB}` : '',
+      label: 'Late Reg/Re-Entries'
+    })
+  } else {
+    const { sb: lateRegLevelSB, bb: lateRegLevelBB } = getRebuyLevel(lateRegisterFinishLevel, stakeDetails)
+    rowContents.push({
+      value: lateRegisterFinishLevel ? `End of Level ${lateRegisterFinishLevel}` : 'Not Available',
+      valueSecondary: lateRegisterFinishLevel ? `${lateRegLevelSB}/${lateRegLevelBB}` : '',
+      label: 'Late Registration'
+    })
 
-  const { sb: rebuyLevelSB, bb: rebuyLevelBB } = getRebuyLevel(rebuyFinishLevel, stakeDetails)
-  rowContents.push({
-    value: rebuyFinishLevel ? `End of Level ${rebuyFinishLevel}` : 'Not Available',
-    valueSecondary: rebuyFinishLevel ? `${rebuyLevelSB}/${rebuyLevelBB}` : '',
-    label: 'Re-Entries'
-  })
+    const { sb: rebuyLevelSB, bb: rebuyLevelBB } = getRebuyLevel(rebuyFinishLevel, stakeDetails)
+    rowContents.push({
+      value: rebuyFinishLevel ? `End of Level ${rebuyFinishLevel}` : 'Not Available',
+      valueSecondary: rebuyFinishLevel ? `${rebuyLevelSB}/${rebuyLevelBB}` : '',
+      label: 'Re-Entries'
+    })
+  }
+
+  if ((firstPrizeCoinTypeId === COIN_TYPE.TICKET || firstPrizeAmount)) {
+    rowContents.push({
+      value: firstPrizeCoinTypeId === COIN_TYPE.TICKET ? 'Ticket' : `₹${convertNumberToCommasKLC(firstPrizeAmount, true, true, true)}`,
+      label: 'First Prize'
+    })
+  }
+
+  const runTimeValues: IDetailsBottomRowObject[] = getRunTimeValues(metaData)
+
+  const RunTimeModal = useCallback((): JSX.Element | null => {
+    if (runTimeValues?.length > 1) {
+      return (
+        <View style={styles.RunTimeModalContainer}>
+          {runTimeValues?.map((runTimeValue) => (
+            <View style={styles.RunTimeModalRowContainer}>
+              <View style={styles.LabelContainer}>
+                <CustomFastText style={styles.Label}>{runTimeValue.label}</CustomFastText>
+              </View>
+              <View style={styles.ValueContainer}>
+                <CustomFastText style={styles.Value}>{runTimeValue.value}
+                </CustomFastText>
+              </View>
+            </View>
+          ))}
+        </View>
+      )
+    }
+    return null
+  }, [runTimeValues])
+
+  const showRunTimeModal = useCallback((): void => {
+    if (runTimeValues?.length > 1) {
+      onPressInfo(RunTimeModal, false, 'Tournament Run Time', RUN_TIME_MODAL_ID)
+    }
+  }, [RunTimeModal, runTimeValues?.length])
+
+  if (runTimeValues?.length && runTimeValues[0]?.label) {
+    rowContents.push({
+      onInfoIconPress: runTimeValues.length > 1 ? showRunTimeModal : undefined,
+      showInfoIcon: runTimeValues.length > 1,
+      value: runTimeValues[0].value,
+      label: runTimeValues[0].label
+    })
+  }
 
   if (
     clubbedPrizeList?.length &&
@@ -129,12 +181,7 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
       label: 'Minimum Cash'
     })
   }
-  if ((firstPrizeCoinTypeId === COIN_TYPE.TICKET || firstPrizeAmount)) {
-    rowContents.push({
-      value: firstPrizeCoinTypeId === COIN_TYPE.TICKET ? 'Ticket' : `₹${convertNumberToCommasKLC(firstPrizeAmount, true, true, true)}`,
-      label: 'First Prize'
-    })
-  }
+
   if (tournamentMinPlayers) {
     rowContents.push({
       value: `${tournamentMinPlayers}`,
@@ -149,12 +196,20 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     })
   }
 
-  const SingleContent = ({ content, index }: { content: RowObject; index: number }): JSX.Element => (
+  if (tournamentStatus !== TOURNEY_LIST_STATUS.FINISHED) {
+    const { breakHeading, breakValue } = getBreakDetails(nextBreakInSeconds, tournamentStatus)
+    rowContents.push({
+      value: `${breakValue}`,
+      label: breakHeading
+    })
+  }
+
+  const SingleContent = ({ content, index }: { content: IDetailsBottomRowObject; index: number }): JSX.Element => (
     <View style={styles.ContentContainer}>
       <View style={styles.LabelContainer}>
         <CustomFastText style={styles.Label}>{content.label}</CustomFastText>
       </View>
-      <View style={styles.ValueContainer}>
+      <CustomTouchableOpacity style={styles.ValueContainer} onPress={content.onInfoIconPress}>
         <CustomFastText style={styles.Value}>
           {content.value}
           {content.valueSecondary
@@ -176,7 +231,8 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
               ''
             )}
         </CustomFastText>
-      </View>
+        {content.showInfoIcon ? <CustomImage style={styles.InfoIcon} source={getImage('image_info')} /> : null}
+      </CustomTouchableOpacity>
       {index !== (rowContents?.length || 1) - 1 ? <View style={styles.ItemSeparator} /> : null}
     </View>
   )

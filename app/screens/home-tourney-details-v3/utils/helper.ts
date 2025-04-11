@@ -3,8 +3,9 @@ import {
   EBuyinBreakupTypes,
   IBlindStructureData,
   IBuyinBreakupData,
-  IDynamicLobbyBlindLevel
+  IDynamicLobbyBlindLevel, IDynamicLobbyMetaData
 } from '@baazi-games/connector-services'
+import { getTourneyLateRegBlindsTimeFormatted } from '@baazi-games/js-common-utils/src/date.ts'
 import { CustomImageSource } from '@components'
 import { TOURNEY_LIST_STATUS } from '@constants'
 import { colors } from '@theme'
@@ -178,6 +179,42 @@ export type TGetTimeContainerTagValues = {
   imageSource: CustomImageSource
   color: string
   backgroundColor: string
+}
+
+export interface IDetailsBottomRowObject {
+  label: string
+  value: string
+  valueSecondary?: string
+  valueSecondaryBB?: boolean
+  showInfoIcon?: boolean
+  onInfoIconPress?: () => void
+}
+
+export const getRunTimeValues = (metaData: IDynamicLobbyMetaData): IDetailsBottomRowObject[] => {
+  const rowContents: IDetailsBottomRowObject[] = []
+  if (metaData.expectedITMTime || metaData.expectedRunTime || metaData.expectedFTTime) {
+    if (metaData.expectedITMTime) {
+      rowContents.push({
+        value: `${getTourneyLateRegBlindsTimeFormatted(metaData.expectedITMTime * 60)}`,
+        label: 'Estimated ITM Time'
+      })
+    }
+
+    if (metaData.expectedRunTime) {
+      rowContents.push({
+        value: `${getTourneyLateRegBlindsTimeFormatted(metaData.expectedRunTime * 60)}`,
+        label: 'Estimated Run Time'
+      })
+    }
+
+    if (metaData.expectedFTTime) {
+      rowContents.push({
+        value: `${getTourneyLateRegBlindsTimeFormatted(metaData.expectedFTTime * 60)}`,
+        label: 'Estimated Final Table Time'
+      })
+    }
+  }
+  return rowContents
 }
 
 export const getTimeContainerTagValues = (tournamentStatus: TOURNEY_LIST_STATUS): TGetTimeContainerTagValues => {

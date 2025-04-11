@@ -60,9 +60,9 @@ const InfoPopup = memo((props: IInfoPopupProps) => {
   )
 })
 
-export const onPressInfo = (Content: FC, isDark: boolean = true, headerText: string = ''): void => {
+export const onPressInfo = (Content: FC, isDark: boolean = true, headerText: string = '', id?: string): void => {
   const children = <InfoPopup isDark={isDark} headerText={headerText} Content={Content} />
   const data: BottomSheetDialogProps = { children }
   const bottomSheetData = getBottomSheetData(isDark)
-  StoreRef.store?.ToasterStore.showBottomSheetDialog({ ...bottomSheetData, ...data })
+  StoreRef.store?.ToasterStore.showBottomSheetDialog({ ...bottomSheetData, id, ...data })
 }

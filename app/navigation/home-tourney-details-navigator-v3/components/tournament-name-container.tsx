@@ -180,7 +180,8 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
     dealMakingEnabled = false,
     dealMakingContinue = false,
     dealDone = false,
-    rebuyFinishLevel = 0
+    rebuyFinishLevel = 0,
+    isTournamentPrizePoolOverlay = false
   } = dynamicLobbyData
 
   const isTourneyFinished = tournamentStatus === TOURNEY_LIST_STATUS.FINISHED
@@ -222,8 +223,9 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
         >
           {isDealVisible ? <TournamentTag label={dealDone ? 'Deal Agreed' : 'Deal'} onPress={onDealPress} /> : null}
           <TrophyTag tourney={tourney} />
-          <TournamentTag label={GameVariants[gameId || 1]} />
+          {isTournamentPrizePoolOverlay ? <TournamentTag label={'Overlay'} /> : null}
           {seatsLabel ? <TournamentTag label={seatsLabel} /> : null}
+          <TournamentTag label={GameVariants[gameId || 1]} />
           <TournamentTag label={rebuyFinishLevel ? 'Re-Entry' : 'Freeze-Out'} />
           {satelliteTagLabel ? <TournamentTag label={satelliteTagLabel} /> : null}
         </ScrollView>

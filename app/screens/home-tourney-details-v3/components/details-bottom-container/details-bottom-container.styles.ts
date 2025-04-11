@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 const BORDER_RADIUS = 16
@@ -39,9 +39,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ValueContainer: {
     flex: 1,
+    flexDirection: 'row',
     height: '100%',
-    justifyContent: 'center',
-    alignItems: 'flex-end'
+    alignItems: 'center',
+    justifyContent: 'flex-end'
   } as ViewStyle,
 
   Label: {
@@ -62,5 +63,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ValueSecondaryBB: {
     fontSize: 10
-  } as TextStyle
+  } as TextStyle,
+
+  InfoIcon: {
+    width: 10,
+    height: 10,
+    marginLeft: 4
+  } as ImageStyle,
+
+  RunTimeModalContainer: {
+    width: '100%'
+  } as ViewStyle,
+
+  RunTimeModalRowContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 30
+  } as ViewStyle
 })
