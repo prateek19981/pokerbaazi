@@ -264,3 +264,4 @@ export * from './aic-buyin-modal'
 export * from './aic-join-button'
 
 export * from './aic-buying-modal'
+export * from './lazy-loaded-swipe-modal-wrapper'

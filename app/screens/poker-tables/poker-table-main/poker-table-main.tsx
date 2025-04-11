@@ -58,6 +58,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const blockerRef = useRef<ScreenBlockerRef>(null)
   const tableTabViewRef = useRef<TabViewRef>(null)
+  const activeTableIndex = useRef(0)
   const sharedComponents = useGameSharedComponents()
 
   const handleOpenMenu = useCallback(() => {
@@ -72,7 +73,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (gameState?.isOFC) {
       sharedComponents.componentsRef.ofcMenu.current?.show()
     } else {
-      sharedComponents.componentsRef.menu.current?.show()
+      sharedComponents.componentsRef.menu.current?.show(store.PokerTables.openTables[activeTableIndex.current] as PokerTableType)
     }
 
     trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_CLICKED, store.AuthStore, {
@@ -171,6 +172,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }).current
 
   const onActiveIndexChange = (index: string): void => {
+    activeTableIndex.current = Number(index)
     store.PokerTables.setActiveTable(store.PokerTables.openTables[index])
   }
 
@@ -201,6 +203,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       }
       if (openTableIds.length) {
         const tables = openTableIds.map((tableId) => store.PokerTables.openTable(tableId)).filter((table) => !!table)
+        activeTableIndex.current = tables.length - 1
         store.PokerTables.setActiveTable(tables[tables.length - 1])
         handleOpenTable(tables[tables.length - 1])
       }

@@ -5,12 +5,13 @@ import { Logger } from '@services'
 import { convertValuesToString, parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
 import { getCommonParams } from '../oauth-params'
+import type { AuthStore } from '../../models/root-store/auth-store'
 
 export const getAppInstanceId = async (): Promise<string | null> => await analytics().getAppInstanceId()
 
 export const setFireBaseUserProperty = (key: string, value: string): Promise<void> => analytics().setUserProperty(key, String(value))
 
-export const trackCustomEventFirebase = async (eventName: string, authDetails: UserType, eventData: ObjectType = {}): Promise<void> => {
+export const trackCustomEventFirebase = async (eventName: string, authDetails: UserType | AuthStore, eventData: ObjectType = {}): Promise<void> => {
   Logger.log(`FirebaseEvents::trackCustomEventFirebase - eventName: ${eventName}`)
   const deviceParams = await getCommonParams()
   try {

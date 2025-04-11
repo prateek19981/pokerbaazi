@@ -27,7 +27,7 @@ type BasicSettingItemProps = {
 }
 
 type PokerModalSettingsBasicOptionsProps = {
-  activeTable: PokerTableType | null
+  table: PokerTableType | null
   settingOptions: TableBasicSettingType
 }
 
@@ -59,7 +59,7 @@ const BasicSettingItem = observer((props: BasicSettingItemProps) => {
 })
 
 export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOptionsProps): JSX.Element => {
-  const { settingOptions, activeTable } = props
+  const { settingOptions, table } = props
 
   const store = useStores()
   const { interactiveRitConfig, gameTableConfig, evCashoutConfig } = store.AppStaticConfigStore
@@ -67,18 +67,18 @@ export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOpt
   const isEvCashoutEnabled = evCashoutConfig?.isEvCashoutEnabled
   const isCardSortingEnabled = gameTableConfig.isCardSortingEnabled
 
-  const state = activeTable?.c?.gameState
+  const state = table?.c?.gameState
   const isEvDisabledForTable = !state?.ngeGameConfig?.isEvChop
-  const isRitmMDisabledForTable = activeTable?.isTourney || state?.ngeGameConfig?.isRit || state?.ngeGameConfig?.isRit2 || state?.ngeGameConfig?.isRunItOnce || state?.ngeGameConfig?.isDoubleBoard || (state?.ngeGameConfig?.handsInBombpot === 1 && state?.ngeGameConfig.isFixedHandBombpot && state?.ngeGameConfig.bombpotInducesDoubleBoard)
+  const isRitmMDisabledForTable = table?.isTourney || state?.ngeGameConfig?.isRit || state?.ngeGameConfig?.isRit2 || state?.ngeGameConfig?.isRunItOnce || state?.ngeGameConfig?.isDoubleBoard || (state?.ngeGameConfig?.handsInBombpot === 1 && state?.ngeGameConfig.isFixedHandBombpot && state?.ngeGameConfig.bombpotInducesDoubleBoard)
 
-  const basicSettingsMenu = activeTable?.isOFC
+  const basicSettingsMenu = table?.isOFC
     ? [
       { key: BASIC_SETTINGS_OPTIONS.SOUNDS, title: 'Sounds', isVisible: true },
       { key: BASIC_SETTINGS_OPTIONS.VIBRATION, title: 'Vibration', isVisible: true }
     ]
     : [
       { key: BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH, title: 'Show Hand Strength', isVisible: true },
-      activeTable?.isTourney
+      table?.isTourney
         ? { key: BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_TOURNEY, title: 'Show Stack in BB', isVisible: true, desc: 'Hint: You can turn your stack in BB by clicking on the pot amount on the table or by long pressing your stack' }
         : { key: BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_CASH, title: 'Show Stack in BB', isVisible: true, desc: 'Hint: You can turn your stack in BB by clicking on the pot amount on the table or by long pressing your stack' },
       { key: BASIC_SETTINGS_OPTIONS.AUTO_MUCK, title: 'Muck Hand', isVisible: true },
@@ -96,10 +96,10 @@ export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOpt
     if ([BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_CASH, BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_TOURNEY].includes(settingItem.key)) {
       store.PokerTables.formatBalance()
     } else {
-      const gameState = activeTable?.c?.gameState
+      const gameState = table?.c?.gameState
       if (gameState && settingItem.key === BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES) {
         trackEventCleverTap(TRACK_EVENTS.IRIT_SWITCH_ACTION, store.AuthStore, {
-          table_id: activeTable.id,
+          table_id: table.id,
           game_type: gameState?.gameType,
           list_type: getGameListType(gameState),
           big_blind: gameState?.gameBigBlind,
@@ -108,9 +108,9 @@ export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOpt
           switch: isSelected ? 'On' : 'Off'
         })
       } else if (gameState && settingItem.key === BASIC_SETTINGS_OPTIONS.EV_CHOP) {
-        const gameState = activeTable?.c?.gameState
+        const gameState = table?.c?.gameState
         trackEventCleverTap(TRACK_EVENTS.EV_CASHOUT_TOGGLE_CLICKED, store.AuthStore, {
-          table_id: activeTable.id,
+          table_id: table.id,
           game_type: gameState?.gameType,
           list_type: getGameListType(gameState),
           big_blind: gameState?.gameBigBlind,

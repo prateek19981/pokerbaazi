@@ -19,14 +19,14 @@ const betMenu = [
 ]
 
 interface PokerModalSettingsBetOptionsProps {
-  activeTable: PokerTableType | null
+  table: PokerTableType | null
   settingOptions: TableBettingSettingType
   sliderWidth?: number
 }
 
 export const PokerModalSettingsBetOptions = (props: PokerModalSettingsBetOptionsProps): JSX.Element => {
 
-  const { activeTable, settingOptions, sliderWidth = TABLE_SETTINGS_SLIDER_WIDTH } = props
+  const { table, settingOptions, sliderWidth = TABLE_SETTINGS_SLIDER_WIDTH } = props
   const store = useStores()
 
   const betOptionsSliderRef = useRef<RangeSliderReanimatedRef>(null)
@@ -49,7 +49,7 @@ export const PokerModalSettingsBetOptions = (props: PokerModalSettingsBetOptions
   const [selectedPreFlop, setSelectedPreFlop] = useState(preFlopOptions[0])
   const [selectedBetOption, setSelectedBetOption] = useState(betOptions[0])
 
-  const { isTableAllInFold, isPLO } = activeTable || {} as PokerTableType
+  const { isTableAllInFold, isPLO } = table || {} as PokerTableType
 
   const showPloMessage = useRef(() => {
     store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'pokerTable.ploGameMessage' }, { priority: ToasterPriority.HIGH })
@@ -75,7 +75,7 @@ export const PokerModalSettingsBetOptions = (props: PokerModalSettingsBetOptions
       setSelectedBetOption(betOptions[betOptions.length - 2])
     }
 
-  }, [activeTable])
+  }, [table])
 
   const PreFlopComponent = useMemo(() => {
     const onPreFlopButtonPress = (item: TableBettingPreFlopSettingMenuType): void => {

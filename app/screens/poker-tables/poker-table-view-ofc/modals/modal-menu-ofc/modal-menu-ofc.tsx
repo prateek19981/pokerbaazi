@@ -15,13 +15,13 @@ import {
   ModalType,
   SwipeModal
 } from '@components'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { AppHaptics, delay, Device, EVENT_INITIATIONS, getGameListType, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
-import { ActivatePowerUpPopUp, PowerUpActivationContainer, ThemeConfigData } from '../../../poker-modals'
+import { ActivatePowerUpPopUp, PowerUpActivationContainer, SettingsRef, ThemeConfigData } from '../../../poker-modals'
 import { PokerGameUtils } from '../../../poker-table-main/utils'
 import { styles } from './modal-menu-ofc.styles'
 import { getImage } from '@assets'
@@ -32,7 +32,7 @@ const MODAL_CLOSING_DURATION = 200
 interface ModalMenuOFCComponentProps {
   activeTable: any
   hide: () => void
-  settingsRef: MutableRefObject<{ show: () => void }>
+  settingsRef: MutableRefObject<SettingsRef>
   themeRef: MutableRefObject<{ show: (themeConfig: any) => void }>
   commonModalRef: MutableRefObject<{ show: (arg?: any) => void; hide: () => void }>
   ofcHandHistoryRef: any
@@ -115,7 +115,7 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
     })
     await delay(MODAL_CLOSING_DURATION)
     if (settingsRef?.current) {
-      settingsRef.current.show()
+      settingsRef.current.show(store.PokerTables?.activeTable as PokerTableType)
     }
   }
 

@@ -1,4 +1,4 @@
-import React, { FC, forwardRef, memo, useCallback, useImperativeHandle, useRef, useState, useMemo } from 'react'
+import React, { FC, forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
 
 import {
@@ -15,7 +15,7 @@ import {
   SwipeModal,
   SwipeModalRef
 } from '@components'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { convertNumberToCommasKLC, Device, EVENT_INITIATIONS } from '@utils'
 import { translate } from '@translate'
 import { colors } from '@theme'
@@ -554,7 +554,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
   }
 
   const onBuyinPreferencesClick = useRef(() => {
-    componentsRef.settings.current?.show(TAB_ITEMS.BUY_IN)
+    componentsRef.settings.current?.show(store.PokerTables.activeTable as PokerTableType, TAB_ITEMS.BUY_IN)
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))

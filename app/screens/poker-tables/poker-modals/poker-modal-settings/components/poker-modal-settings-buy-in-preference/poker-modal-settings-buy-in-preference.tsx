@@ -7,7 +7,7 @@ import { PokerModalSettingsBuyInItem } from '../poker-modal-settings-buy-in-item
 import { styles } from './poker-modal-settings-buy-in-preference.styles'
 
 interface PokerModalSettingsBuyInPreferenceProps {
-  activeTable: PokerTableType | null
+  table: PokerTableType | null
   settingOptions: TableBuyInSettingType
 }
 

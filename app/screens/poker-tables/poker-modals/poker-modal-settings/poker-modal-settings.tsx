@@ -2,7 +2,7 @@ import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, u
 import { View } from 'react-native'
 import { ModalAnimation, ModalType, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 
-import { CustomPressable, CustomText, SwipeModal } from '@components'
+import { CustomPressable, CustomText, SwipeModal, createLazyLoadedModal, ILazyLoadedModalChildProps, ILazyLoadedModalWrapperRef } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { BUY_IN_SETTINGS_OPTIONS, tableBasicSettings, tableBettingSettings, tableBuyInSettings, useStores } from '@models'
 import { colors } from '@theme'
@@ -21,22 +21,22 @@ export enum TAB_ITEMS {
   BETTING_OPTIONS = 'Betting Options'
 }
 
-interface PokerModalSettingsProps {
+interface PokerModalSettingsProps extends ILazyLoadedModalChildProps {
   componentsRef: SharedComponentsRef
 }
 
 interface SettingsData {
   selectedTab: TAB_ITEMS
-  activeTable: PokerTableType | null
+  table: PokerTableType | null
 }
 export interface SettingsRef {
-  show: (tab?: TAB_ITEMS) => void
+  show: (table: PokerTableType, tab?: TAB_ITEMS) => void
   hide: () => void
 }
 
 const InitialSettingsData: SettingsData = {
   selectedTab: TAB_ITEMS.NONE,
-  activeTable: null
+  table: null
 }
 
 const initialSettingsOptions: TableSettingsType = {
@@ -46,14 +46,15 @@ const initialSettingsOptions: TableSettingsType = {
 
 }
 
-export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, ref) => {
+const PokerModalSettingsComp = forwardRef((props: PokerModalSettingsProps, ref) => {
   const store = useStores()
 
+  const { onModalUnmount } = props
   const { autoTopUpEnabled, defaultBuyinEnabled } = store.AppStaticConfigStore.gameSettingsConfig
 
   const [settingsData, setSettingsData] = useState(InitialSettingsData)
 
-  const { isTourney, newGameEngine, isTableAllInFold } = settingsData?.activeTable || {}
+  const { isTourney, newGameEngine, isTableAllInFold } = settingsData?.table || {}
 
   const settingsRef = useRef<SwipeModalRef>(null)
   const tableSettingsRef = useRef<TableSettingsType>(initialSettingsOptions).current
@@ -87,9 +88,11 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
 
     store.PokerTables.saveTableSettings(tableSettingsRef)
     setSettingsData(InitialSettingsData)
+    onModalUnmount()
   }
 
-  const show = useCallback((tab: TAB_ITEMS = TAB_ITEMS.BASIC) => {
+  const show = useCallback((table: PokerTableType, tab: TAB_ITEMS = TAB_ITEMS.BASIC) => {
+    if (!table) return
     const { tableBasicSettings, tableBuyInSettings, tableBettingSettings } = store.PokerTables.pokerTableSettings
     tableSettingsRef.tableBasicSettings = { ...tableBasicSettings }
     tableSettingsRef.tableBuyInSettings = { ...tableBuyInSettings }
@@ -99,13 +102,13 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
 
     setSettingsData({
       selectedTab: tab === TAB_ITEMS.BUY_IN && !showPreferences ? TAB_ITEMS.BASIC : tab,
-      activeTable: store.PokerTables.activeTable as PokerTableType
+      table
     })
 
     if (tab !== TAB_ITEMS.NONE) {
       settingsRef.current?.show()
     }
-  }, [autoTopUpEnabled, defaultBuyinEnabled, isTableAllInFold, isTourney, newGameEngine, store.PokerTables.activeTable, tableSettingsRef])
+  }, [autoTopUpEnabled, defaultBuyinEnabled, isTableAllInFold, isTourney, newGameEngine, tableSettingsRef])
 
   const hide = useRef(() => {
     settingsRef.current?.hide()
@@ -114,11 +117,11 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
   useImperativeHandle(ref, () => ({ show, hide }))
 
   const setSelectedTab = useCallback((selectedTab: TAB_ITEMS) => {
-    setSettingsData({ activeTable: settingsData.activeTable, selectedTab })
+    setSettingsData({ table: settingsData.table, selectedTab })
   }, [settingsData])
 
   const SettingsTabs = useMemo(() => {
-    const { isOFC } = settingsData?.activeTable || {}
+    const { isOFC } = settingsData?.table || {}
     const tabs = [TAB_ITEMS.BASIC]
     if (showBuyInPreferences) tabs.push(TAB_ITEMS.BUY_IN)
     if (!isOFC) tabs.push(TAB_ITEMS.BETTING_OPTIONS)
@@ -134,25 +137,25 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
         })}
       </View>
     )
-  }, [setSelectedTab, settingsData.activeTable, settingsData.selectedTab, showBuyInPreferences])
+  }, [setSelectedTab, settingsData.table, settingsData.selectedTab, showBuyInPreferences])
 
   const TabContent = useMemo(() => {
     switch (settingsData.selectedTab) {
       case TAB_ITEMS.BASIC:
-        return <PokerModalSettingsBasicOptions activeTable={settingsData.activeTable} settingOptions={tableSettingsRef.tableBasicSettings} />
+        return <PokerModalSettingsBasicOptions table={settingsData.table} settingOptions={tableSettingsRef.tableBasicSettings} />
 
       case TAB_ITEMS.BUY_IN:
-        return <PokerModalSettingsBuyInPreference activeTable={settingsData.activeTable} settingOptions={tableSettingsRef.tableBuyInSettings}/>
+        return <PokerModalSettingsBuyInPreference table={settingsData.table} settingOptions={tableSettingsRef.tableBuyInSettings}/>
 
       case TAB_ITEMS.BETTING_OPTIONS:
-        return <PokerModalSettingsBetOptions activeTable={settingsData.activeTable} settingOptions={tableSettingsRef.tableBettingSettings}/>
+        return <PokerModalSettingsBetOptions table={settingsData.table} settingOptions={tableSettingsRef.tableBettingSettings}/>
 
       default:
         return null
     }
   }, [isTourney, settingsData])
 
-  if (settingsData.selectedTab === TAB_ITEMS.NONE) {
+  if (!settingsData.table || settingsData.selectedTab === TAB_ITEMS.NONE) {
     return null
   }
 
@@ -183,4 +186,5 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
   )
 })
 
+export const PokerModalSettings = createLazyLoadedModal<PokerModalSettingsProps, ILazyLoadedModalWrapperRef>(PokerModalSettingsComp, true)
 PokerModalSettings.displayName = 'PokerModalSettings'

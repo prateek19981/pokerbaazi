@@ -19,7 +19,9 @@ import {
   Icon,
   ModalAnimation,
   ModalType, onPressInfo,
-  SwipeModal
+  SwipeModal,
+  createLazyLoadedModal,
+  ILazyLoadedModalChildProps
 } from '@components'
 import { COIN_TYPE, GAME_ID, GameVariants, REGISTER_ACTION, TOURNEY_DETAILS_STATUS, TOURNEY_LIST_STATUS } from '@constants'
 import { useStores } from '@models'
@@ -28,7 +30,7 @@ import { colors, pokerTableLightColors } from '@theme'
 import { translate } from '@translate'
 import { convertNumberToCommasKLC, Device, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase } from '@utils'
 import { observer } from 'mobx-react-lite'
-import React, { forwardRef, JSX, PropsWithChildren, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { forwardRef, JSX, PropsWithChildren, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { styles } from './registration-modal.styles'
@@ -39,7 +41,7 @@ export interface TourneyRegistrationModalRef {
   hide: () => void
 }
 
-export interface TourneyRegistrationModalProps {
+export interface TourneyRegistrationModalProps extends ILazyLoadedModalChildProps {
   tourneyDetails: TTourneyDetailsV2Type
 }
 
@@ -66,10 +68,8 @@ const ContainerComponent = (props: PropsWithChildren<{ isDiscounted: boolean }>)
   }
 }
 
-const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Element => {
-  const { tourneyDetails, hide, visible } = props
-
-  const tourneyRegistrationModalRef = useRef<SwipeModalRef>(null)
+const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrationProps>((props, ref): JSX.Element => {
+  const { tourneyDetails, hide, onModalUnmount } = props
   const [regInlineError, setRegInlineError] = useState({
     show: false,
     message: ''
@@ -217,22 +217,21 @@ const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Elem
   }
 
   useEffect(() => {
-    if (visible) {
-      tourneyDetails?.getTourneyTickets?.()
-    }
-  }, [visible])
+    tourneyDetails?.getTourneyTickets?.()
+  }, [])
 
   useEffect(() => {
-    if (visible && !!tourneyTickets?.length) {
+    if (tourneyTickets?.length) {
       setSelectedMethod(CHIP_NAME.TICKET)
       setSelectedTicket(tourneyTickets[0].id)
     }
-  }, [visible, tourneyTickets])
+  }, [tourneyTickets])
 
   return (
     <SwipeModal
-      isVisible={visible}
-      ref={tourneyRegistrationModalRef}
+      isVisible
+      ref={ref}
+      onModalHide={onModalUnmount}
       tag={'TourneyRegistrationModalV2'}
       onBackdropPress={onModalHide}
       showHeader={false}
@@ -369,20 +368,6 @@ const TourneyRegistration = observer((props: TourneyRegistrationProps): JSX.Elem
       </CustomView>
     </SwipeModal>
   )
-})
+}))
 
-export const TourneyRegistrationModal = forwardRef((props: TourneyRegistrationModalProps, ref: Ref<TourneyRegistrationModalRef>) => {
-  const [visible, setVisible] = useState(false)
-
-  const hide = useRef((): void => {
-    setVisible(false)
-  }).current
-
-  const show = useRef((): void => {
-    setVisible(true)
-  }).current
-
-  useImperativeHandle(ref, () => ({ show, hide }))
-
-  return <TourneyRegistration {...props} visible={visible} hide={hide} />
-})
+export const TourneyRegistrationModal = createLazyLoadedModal<TourneyRegistrationModalProps, TourneyRegistrationModalRef>(TourneyRegistration)

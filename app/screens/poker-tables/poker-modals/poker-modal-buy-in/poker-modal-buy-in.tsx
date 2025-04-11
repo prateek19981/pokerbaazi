@@ -53,6 +53,7 @@ import {
 import { styles } from './poker-modal-buy-in.styles'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { getGameListType } from '../../../../utils/game'
+import { PokerTableType } from '../../../../models/poker-tables'
 import { TAB_ITEMS } from '../poker-modal-settings/poker-modal-settings'
 import { getImage } from '@assets'
 
@@ -716,6 +717,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     listType: null,
     isPracticeGame: null,
     isWaitingListModal: false,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     onJoinWaitList: (...args) => {}
   })
 
@@ -982,7 +984,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   }).current
 
   const onBuyinPreferencesClick = useRef((): void => {
-    sharedComponents.settings.current?.show(TAB_ITEMS.BUY_IN)
+    sharedComponents.settings.current?.show(store.PokerTables?.activeTable as PokerTableType, TAB_ITEMS.BUY_IN)
   }).current
 
   useEffect(() => () => resetTimer(), [])

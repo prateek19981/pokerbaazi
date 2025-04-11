@@ -477,7 +477,7 @@ export const PokerGameUtils = {
               if (popupInfoType === InfoType.AOF) {
                 modals?.removeChips?.current?.show()
               } else if (popupInfoType === InfoType.RUN_IT_MULTIPLE_TIMES) {
-                sharedComponents?.settings?.current?.show()
+                sharedComponents?.settings?.current?.show(store?.PokerTables?.activeTable as PokerTableType)
               }
             },
             customStyle: button.customStyle || {}
