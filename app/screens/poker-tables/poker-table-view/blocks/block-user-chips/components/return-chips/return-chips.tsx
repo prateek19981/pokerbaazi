@@ -1,7 +1,6 @@
 import { ReanimatedCustomImage } from '@components'
-import { useStores } from '@models'
 import { images } from '@utils'
-import React, { FC, forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { FC, forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 import {
   cancelAnimation,
   Extrapolation,
@@ -24,7 +23,7 @@ export interface ReturnChipsRef {
 }
 
 interface ReturnChipsProps {
-  ref: Ref<ReturnChipsRef>
+  ref?: Ref<ReturnChipsRef>
   points: PlayerPoints
 }
 
@@ -73,17 +72,13 @@ const ReturnChip: FC<ReturnChipProps> = memo((props) => {
 
 const ReturnChipsComponent = forwardRef((props: ReturnChipsProps, ref: Ref<ReturnChipsRef>) => {
   const { points } = props
-  const store = useStores()
-
   const [returnChipsSeatId, setReturnChipsSeatId] = useState<number>(-1)
   const returnAnimate = useSharedValue<number>(0, true)
-
-  const returnChipsDuration: number = useMemo((): number => store.AppStaticConfigStore.returnChipsAnimationDuration ||  DURATION_BLOCKS.USER_CHIPS_RETURN, [])
 
   const returnChips = useRef((seatId: number) => {
     returnAnimate.value = 0
     setReturnChipsSeatId(seatId)
-    returnAnimate.value = withTiming(1, { duration: returnChipsDuration }, (finished) => {
+    returnAnimate.value = withTiming(1, { duration: DURATION_BLOCKS.USER_CHIPS_RETURN }, (finished) => {
       if (finished) {
         runOnJS(setReturnChipsSeatId)(-1)
       }

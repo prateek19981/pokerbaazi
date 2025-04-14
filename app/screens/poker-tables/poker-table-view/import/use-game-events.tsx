@@ -1086,11 +1086,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         blocks.userChips?.current?.collectChips()
         chipsRef.current = []
       } else if (event === 'table-move-chips-return-chips') {
-        if (store.AppStaticConfigStore.isReturnChipsAnimationEnabled) {
-          const { returnChipsSeatId } = params
-          if (returnChipsSeatId >= 0) {
-            blocks.userChips?.current?.returnChips(returnChipsSeatId, shouldAnimate)
-          }
+        const { returnChipsSeatId } = params
+        if (returnChipsSeatId >= 0) {
+          blocks.userChips?.current?.returnChips(returnChipsSeatId, shouldAnimate)
         }
       } else if (event === 'table-move-chips-update-pot-amounts') {
         if ((params as GamePots).roundName === RoundName.Ante) {
