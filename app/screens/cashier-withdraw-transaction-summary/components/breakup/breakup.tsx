@@ -117,7 +117,7 @@ export const Breakup = ({
           : null}
       </CustomView>
 
-      { tdsBonusWithdrawCheck.isApplied &&  <TdsBonus containerStyle={modeType === WithdrawalType.NORMAL ? {} : styles.TdsBonusInstantStyle} isStandardWithdraw={modeType === WithdrawalType.NORMAL} bonusAmount={tdsBonusWithdrawCheck.amount} isSuccess={isWithdrawSuccess} primaryTextStyle={styles.TdsPrimaryTextStyle}/>}
+      { tdsBonusWithdrawCheck?.isApplied && !(modeType === WithdrawalType.INSTANT && tdsBonusWithdrawCheck?.amount <= 0) &&  <TdsBonus containerStyle={modeType === WithdrawalType.NORMAL ? {} : styles.TdsBonusInstantStyle} isStandardWithdraw={modeType === WithdrawalType.NORMAL} bonusAmount={tdsBonusWithdrawCheck?.amount} isSuccess={isWithdrawSuccess} primaryTextStyle={styles.TdsPrimaryTextStyle}/>}
 
       {modeType === WithdrawalType.NORMAL ?
         <CustomView style={styles.TdsApplicable}>

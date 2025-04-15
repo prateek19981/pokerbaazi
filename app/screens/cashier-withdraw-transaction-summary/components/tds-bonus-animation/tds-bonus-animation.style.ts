@@ -2,6 +2,11 @@ import { TextStyle, ViewStyle } from 'react-native'
 import { createStyleSheet, fonts } from '@theme'
 
 export const makeStyles = createStyleSheet((colors) => ({
+  TdsBonusWrapper: {
+    alignSelf: 'flex-start',
+    justifyContent: 'center',
+    overflow: 'visible'
+  } as ViewStyle,
   TdsBonusContainer: {
     borderColor: colors.palette.yellow9E9,
     borderWidth: 0.4,
@@ -21,8 +26,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 35,
-    marginBottom: -10
+    marginTop: 15
   } as ViewStyle,
   Lottie1: {
     width: 80,
@@ -30,7 +34,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     position: 'absolute',
     transform: [{ rotate: '90deg' }],
     zIndex: -4,
-    right: '15%'
+    right: -60
   },
   Lottie2: {
     width: 80,
@@ -38,6 +42,6 @@ export const makeStyles = createStyleSheet((colors) => ({
     position: 'absolute',
     transform: [{ rotate: '270deg' }],
     zIndex: -4,
-    left: '15%'
+    left: -60
   }
 }))

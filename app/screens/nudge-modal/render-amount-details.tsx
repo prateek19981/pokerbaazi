@@ -95,9 +95,11 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
     }
     return viaText
   }
-  const tdsExemptionLimit = transaction?.tdsWasDeductedAfterFee
-    ? +(+transaction.amount - +(transaction.tdsAmount / 0.3).toFixed(2) - +transaction?.discountAppliedOnFeeAmount).toFixed(2)
-    : +(+transaction.amount - +(transaction.tdsAmount / 0.3).toFixed(2)).toFixed(2)
+  const tdsExemptionLimit = transaction?.tdsExemptionLimit !== undefined
+    ? transaction?.tdsExemptionLimit
+    : transaction?.tdsWasDeductedAfterFee
+      ? +(+transaction.amount - +(transaction.tdsAmount / 0.3).toFixed(2) - +transaction?.discountAppliedOnFeeAmount).toFixed(2)
+      : +(+transaction.amount - +(transaction.tdsAmount / 0.3).toFixed(2)).toFixed(2)
   const getAmountText = () => {
     let amountText = 'Requested amount'
     if (transaction?.transactionType === TransactionType.DEPOSIT) {

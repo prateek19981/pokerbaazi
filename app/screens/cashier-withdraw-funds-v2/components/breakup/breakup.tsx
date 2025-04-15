@@ -103,8 +103,7 @@ export const Breakup = ({ withdrawalAmount, mode, taxes, onPressTaxes, isTaxColl
           </>
           )
           : null}
-
-        {tdsBonusWithdrawCheck?.isApplied && <TdsBonus containerStyle={mode === WithdrawalType.NORMAL ? styles.TdsBonusNormalStyle : styles.TdsBonusInstantStyle} isStandardWithdraw={mode === WithdrawalType.NORMAL} bonusAmount={tdsBonusWithdrawCheck?.amount} primaryTextStyle={styles.TdsPrimaryTextStyle}/>}
+        {tdsBonusWithdrawCheck?.isApplied && !(mode === WithdrawalType.INSTANT && tdsBonusWithdrawCheck?.amount <= 0) && <TdsBonus containerStyle={mode === WithdrawalType.NORMAL ? styles.TdsBonusNormalStyle : styles.TdsBonusInstantStyle} isStandardWithdraw={mode === WithdrawalType.NORMAL} bonusAmount={tdsBonusWithdrawCheck?.amount} primaryTextStyle={styles.TdsPrimaryTextStyle}/>}
         {mode === WithdrawalType.NORMAL
           ? (
             <CustomView style={styles.TdsApplicable}>

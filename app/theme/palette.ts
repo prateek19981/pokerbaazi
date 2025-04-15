@@ -203,6 +203,7 @@ export const palette = {
   grey09: 'rgba(233, 233, 233, 0.09)',
   grey040: 'rgba(233, 233, 233, 0.40)',
 
+  whiteF2F: '#F2F6FF',
   whiteF6F: '#F6F6EF',
   white3E1: '#F8F3E1',
   whiteDF3: '#FFFDF3',

@@ -26,7 +26,7 @@ import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { SVGS } from '@assets'
 import { Breakup } from '../breakup'
-import { BonusTextAnimation } from '../tds-bonus-animation'
+import { TdsBonusAnimation } from '../tds-bonus-animation'
 
 interface TransactionSummaryProps {
   statusTitle: string
@@ -225,7 +225,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
           </CustomView>
         </CustomView>
       </CustomView>
-      {tdsBonusWithdrawCheck.isApplied && <TdsBonus containerStyle={styles.TdsBonusStyle} isStandardWithdraw={modeType === WithdrawalType.NORMAL} bonusAmount={tdsBonusWithdrawCheck.amount} isSuccess={statusType === WithdrawPaymentStatus.SUCCESS} primaryTextStyle={styles.TdsPrimaryTextStyle}/>}
+      {tdsBonusWithdrawCheck?.isApplied && !(modeType === WithdrawalType.INSTANT && tdsBonusWithdrawCheck?.amount <= 0) && <TdsBonus containerStyle={styles.TdsBonusStyle} isStandardWithdraw={modeType === WithdrawalType.NORMAL} bonusAmount={tdsBonusWithdrawCheck.amount} isSuccess={statusType === WithdrawPaymentStatus.SUCCESS} primaryTextStyle={styles.TdsPrimaryTextStyle}/>}
     </CustomView>
   )
 
@@ -312,7 +312,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
             )}
           </CustomView>
           <CustomText style={styles.Description}>{statusSubTitle}</CustomText>
-          {modeType !== WithdrawalType.NORMAL && tdsBonusWithdrawCheck.isApplied && statusType === WithdrawPaymentStatus.SUCCESS && <BonusTextAnimation bonusAmount={tdsBonusWithdrawCheck.amount}/>}
+          {modeType !== WithdrawalType.NORMAL && tdsBonusWithdrawCheck.isApplied && statusType === WithdrawPaymentStatus.SUCCESS && tdsBonusWithdrawCheck.amount > 0 && <TdsBonusAnimation bonusAmount={tdsBonusWithdrawCheck.amount}/>}
           {RenderAmountDetails()}
 
           <CustomTouchableOpacity onPress={onClickViewDetails} style={styles.ViewDetailsContainer}>

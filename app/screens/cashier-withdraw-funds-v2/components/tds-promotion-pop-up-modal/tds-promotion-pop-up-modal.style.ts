@@ -44,13 +44,12 @@ export const makeStyles = createStyleSheet((colors) => ({
     paddingHorizontal: 16,
     paddingVertical: 24,
     borderRadius: 14,
-    // marginHorizontal: 16,
     shadowColor: colors.palette.black025,
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 1,
     shadowRadius: 16,
     elevation: 4,
-    marginBottom: 120
+    marginBottom: 140
   } as ViewStyle,
   InfoItemContainer: {
     flexDirection: 'row',
@@ -114,14 +113,15 @@ export const makeStyles = createStyleSheet((colors) => ({
     color: colors.palette.grey373
   },
   BottomContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.whiteF2F,
     width: '100%',
     alignItems: 'center',
     paddingBottom: 34,
     paddingHorizontal: 16,
     zIndex: 4,
     position: 'absolute',
-    bottom: 0
+    bottom: 0,
+    paddingTop: 16
   } as ViewStyle,
   ButtonContainerStyle: {
     width: '100%',

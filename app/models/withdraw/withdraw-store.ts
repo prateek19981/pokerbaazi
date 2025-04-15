@@ -269,7 +269,7 @@ const withdrawActions = (self) => ({
         self.updateTdsDetails(msg)
         self.amount = ''
         self.isPostWithdrawAmountLoading = false
-        self.tdsBonusWithdrawCheck = {isApplied: msg.tdsBonus.isApplied, amount: msg.tdsBonus.amount}
+        self.tdsBonusWithdrawCheck = { isApplied: msg.tdsBonus.isApplied, amount: msg.tdsBonus.amount }
       } catch (error) {
         self.isPostWithdrawAmountLoading = false
         self.rootStore.onApiError({ error, defaultError: 'postWithdrawAmountFailed', sentryLogText: 'postWithdrawAmount' })
