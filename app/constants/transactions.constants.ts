@@ -469,7 +469,8 @@ export enum TransactionType {
   CASHBACK = 'cashback',
   LEADERBOARD = 'leaderboard',
   GAMEPLAY = 'game_play',
-  PERSONALISED_TARGET = 'personal'
+  PERSONALISED_TARGET = 'personal',
+  AIC = 'aic'
 }
 export enum TransactionSubType {
   DEPOSIT = 'Deposit',
@@ -580,7 +581,15 @@ export const TransactionsConfig = {
     requestSubType: 'all',
     amountType: '+',
     ...DefaultConfig
-  }
+  },
+  [TransactionType.AIC]: {
+    title: 'AIC',
+    // requestType: 'real',
+    requestType: 'aic',
+    // requestSubType: 'membership',
+    amountType: '-',
+    ...DefaultConfig
+  },
 }
 
 export const getTransactionStatusConfig = (type: TransactionType, status: string, transType: string) => {

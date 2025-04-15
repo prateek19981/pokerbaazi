@@ -215,7 +215,9 @@ const AIC_EVENTS = {
   GAME_TABLE_POWERUP_MODAL_CLICKED: 'game_table_powerup_modal_clicked',
   GAME_TABLE_AIC_BENEFITS_MODAL_VIEWED: 'game_table_aic_benefits_modal_viewed',
   TOURNAMENT_LOBBY_AIC_INFO_CLICKED: 'tournament_lobby_aic_info_clicked',
-  TOURNAMENT_LOBBY_AIC_MODAL_JOIN_CLICKED: 'tournament_lobby_aic_modal_join_clicked'
+  TOURNAMENT_LOBBY_AIC_MODAL_JOIN_CLICKED: 'tournament_lobby_aic_modal_join_clicked',
+  AIC_PLAN_BS_JOIN_CLICKED: 'aic_plan_bs_join_clicked',
+  AIC_MEMBERSHIP_PAGE_JOIN_CLICKED: 'aic_membership_page_join_clicked'
 }
 
 export const TRACK_EVENTS = {

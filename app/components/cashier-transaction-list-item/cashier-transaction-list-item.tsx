@@ -1,4 +1,4 @@
-import { getImage } from '@assets'
+import { getImage, ImageType } from '@assets'
 import { CustomImage, CustomLinearGradient, CustomText, CustomView, GameTypeBadge } from '@components'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -18,17 +18,18 @@ interface CashierTransactionListItemProps {
   leaderboardDetails?: ObjectType
   subTypeKey?: string
   amountBeforeDiscount?: number
+  customImage?: ImageType
 }
 
 export const CashierTransactionListItem = React.memo((props: CashierTransactionListItemProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { title, transactionTime, amountText, amountSubText, CustomIcon, containerStyle, isReward, amountType, leaderboardDetails, subTypeKey = '', amountBeforeDiscount = 0 } = props
+  const { title, transactionTime, amountText, amountSubText, CustomIcon, containerStyle, isReward, amountType, leaderboardDetails, subTypeKey = '', amountBeforeDiscount = 0, customImage } = props
 
   const isAicRakeback = subTypeKey === BONUS_REWARD_SUB_TYPES.AIC_RAKEBACK
 
-  const GradientColors = ['rgba(181, 137, 46, 0.20)', 'rgba(251, 236, 184, 0.20)']
+  const GradientColors = [colors.palette.brown462, colors.palette.brown1842]
   const AicCashComponent: React.FC = () => (
     <CustomLinearGradient
       style={styles.AicGradient}
@@ -51,7 +52,7 @@ export const CashierTransactionListItem = React.memo((props: CashierTransactionL
   return (
     <CustomView style={containerStyle}>
       <CustomView style={styles.DetailsContainer}>
-        {!!CustomIcon && <CustomIcon style={styles.CustomIcon} />}
+        {customImage ? <CustomImage source={getImage(customImage)} resizeMode="contain" style={styles.AicIconLarge} /> : (!!CustomIcon && <CustomIcon style={styles.CustomIcon} />) }
         <CustomView style={styles.Flex1}>
           <CustomView style={styles.Heading}>
             <CustomText style={styles.HeadingText}>{title}</CustomText>

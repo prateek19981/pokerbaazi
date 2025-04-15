@@ -348,5 +348,71 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
     color: colors.palette.orange,
     fontSize: 12,
     fontFamily: fonts.medium
-  } as TextStyle
+  } as TextStyle,
+  TileContainer: {
+    backgroundColor: colors.cardViewBackgroundColor,
+    borderRadius: 8,
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    paddingHorizontal: 16,
+    paddingVertical: 12
+  },
+  LeftContainer: {
+    gap: 12
+  },
+  InfoContent: {
+    gap: 4
+  },
+  AicContent: {
+    flexDirection: 'row'
+  },
+  AllInText: {
+    color: colors.palette.brownAE,
+    fontFamily: fonts.bold,
+    fontSize: 20,
+    lineHeight: 20,
+    letterSpacing: -0.8
+
+  },
+  ClubText: {
+    color: colors.palette.brownAE,
+    fontFamily: fonts.medium,
+    fontSize: 20,
+    lineHeight: 20,
+    letterSpacing: -0.8
+  },
+  UserName: {
+    color: colors.palette.black212,
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    lineHeight: 12,
+    letterSpacing: -0.48
+  },
+  PlanValidity: {
+    color: colors.palette.grey909,
+    fontSize: 10,
+    lineHeight: 10
+  },
+  AicLogoStyle: {
+    height: 48,
+    width: 42.6,
+    flexShrink: 0,
+    zIndex: 10,
+    marginRight: 3
+  },
+  AicLinesBgStyle: {
+    position: 'absolute',
+    width: 150,
+    height: 54,
+    bottom: 0,
+    right: -35,
+    zIndex: -10
+  },
+  HeaderContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  }
+
 }))

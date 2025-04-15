@@ -67,7 +67,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const prevSixDigit = useRef('')
   const memoisedCard = useRef({})
   const enableErrorHandle = useRef(false) // needed this ref for resolving glitch in error message.
-  const { amount, selectedPaymentMode, appliedDepositCode, getCardInfo, gstApplicableOnDeposit } = store.PaymentStore
+  const { amount = 0, selectedPaymentMode, appliedDepositCode, getCardInfo, gstApplicableOnDeposit, aicMembershipDepositAmount, isAicMembershipAdded, selectedAicPackage } = store.PaymentStore
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
   const isRazorPay = selectedPaymentMode === PaymentModes.RAZORPAY
@@ -148,7 +148,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
       store.PaymentStore.updateSelectedPaymentMethod('card')
       trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
         clicked_item_text: 'PROCEED',
-        selected_amount: amount,
+        selected_amount: amount + (isAicMembershipAdded ? selectedAicPackage?.discountedPrice : 0),
         payment_method: PaymentMethods.CARD,
         deposit_code: appliedDepositCode || ''
       })
@@ -291,7 +291,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
         <View style={styles.HeaderContainer}>
           <CustomText style={styles.HeaderText}>Amount to be added</CustomText>
           <View style={styles.FlexGap} />
-          <CustomText style={styles.HeaderPaymentText}>₹{ addCommasToNumber(amount)}</CustomText>
+          <CustomText style={styles.HeaderPaymentText}>₹{ addCommasToNumber(amount + aicMembershipDepositAmount)}</CustomText>
         </View>
         <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps='handled'>
           <CardView style={styles.Form}>

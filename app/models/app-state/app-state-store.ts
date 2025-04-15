@@ -196,6 +196,7 @@ type AppStateViewsType = {
   isUserPartiallyBanned: boolean
   userPartiallyBannedStateId: number | null
   tdsPromotionPopupViewCount: number
+  isAicScreenSeen: boolean
 }
 
 type AppStateActionsType = ModelActions & {
@@ -996,6 +997,14 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     }
   },
 
+  updateAicSeenData: (): void => {
+    try {
+      self.updateUserFireStoreData({ isAicScreenSeen: true })
+    } catch (error) {
+      Logger.error(`AppStateStore::updateAicSeenData - error: ${error}`, error)
+    }
+  },
+
   setIsHomeAudioPlayed: (value: boolean): void => {
     self.isHomeAudioPlayed = value
   },
@@ -1278,6 +1287,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get tdsPromotionPopupViewCount(): number {
     return self.fsUserData?.tdsPromotionPopupViewCount || 0
+  },
+
+  get isAicScreenSeen(): boolean {
+    return self.fsUserData ? self.fsUserData.isAicScreenSeen : true
   }
 
 })

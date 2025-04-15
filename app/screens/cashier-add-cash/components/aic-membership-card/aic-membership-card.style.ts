@@ -5,22 +5,27 @@ export const makeStyles = createStyleSheet((colors) => ({
   Container: {
     backgroundColor: colors.palette.whiteF3,
     borderRadius: 12,
-    padding: 16,
-    marginTop: 24
+    padding: 12,
+    marginTop: 15,
+    marginHorizontal: 15
   } as ImageStyle,
   TopContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between'
   } as ViewStyle,
   TextContainer: {} as ViewStyle,
-  ImageContainer: {} as ViewStyle,
   ImageIcon: {
-    width: 28,
-    height: 32
+    width: 12,
+    height: 14
+  } as ImageStyle,
+  ImageIconSmall: {
+    width: 9,
+    height: 10
   } as ImageStyle,
   BottomContainer: {
     marginTop: 12,
-    flexDirection: 'row'
+    flexDirection: 'row',
+    gap: 16
   } as ViewStyle,
   MembershipContainer: {
     borderColor: colors.palette.greyE9E,
@@ -28,7 +33,12 @@ export const makeStyles = createStyleSheet((colors) => ({
     borderRadius: 8,
     backgroundColor: colors.palette.white,
     flex: 1
-  } as ImageStyle,
+  },
+  MembershipCardSelected: {
+    borderWidth: 1,
+    borderColor: colors.palette.transparent,
+    backgroundColor: colors.palette.transparent
+  },
   MembershipTouchableContainer: {
     paddingVertical: 12,
     paddingLeft: 12,
@@ -41,30 +51,32 @@ export const makeStyles = createStyleSheet((colors) => ({
     color: colors.palette.grey373
   } as TextStyle,
   SecondaryText: {
-    fontSize: 11,
-    lineHeight: 13,
-    fontFamily: fonts.medium,
+    fontSize: 10,
+    lineHeight: 12,
     color: colors.palette.grey373
   },
   TickContainer: {
-    marginTop: 16
-  },
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4
+  } as ViewStyle,
   MonthText: {
-    fontSize: 12,
-    lineHeight: 15,
+    fontSize: 10,
+    lineHeight: 12,
     fontFamily: fonts.semibold,
     color: colors.palette.grey373,
-    marginBottom: 4
+    marginBottom: 2
   } as TextStyle,
   PriceText: {
-    fontSize: 11,
-    lineHeight: 15,
+    fontSize: 10,
+    lineHeight: 12,
     color: colors.palette.grey373
   } as TextStyle,
   MarginLeft: {
     marginLeft: 12
   } as ImageStyle,
   PriceContainer: {
+    alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between'
   },
@@ -73,5 +85,26 @@ export const makeStyles = createStyleSheet((colors) => ({
   } as TextStyle,
   StrikeValue: {
     textDecorationLine: 'line-through'
-  } as TextStyle
+  } as TextStyle,
+
+  CheckBox: {
+    width: 16,
+    height: 16
+  },
+  RecommededContainer: {
+    paddingVertical: 2.25,
+    paddingHorizontal: 4,
+    borderBottomLeftRadius: 4,
+    borderTopRightRadius: 8,
+    position: 'absolute',
+    right: 0,
+    top: 0
+  } as ViewStyle,
+
+  RecommendText: {
+    fontSize: 7,
+    lineHeight: 9,
+    fontFamily: fonts.semibold,
+    color: colors.palette.white
+  }
 }))

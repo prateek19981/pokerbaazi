@@ -4,6 +4,7 @@ import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
 export const makeStyles = createStyleSheet((colors) => ({
   Container: {
     flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'space-between',
     paddingVertical: 8,
     paddingHorizontal: 12,
@@ -20,9 +21,8 @@ export const makeStyles = createStyleSheet((colors) => ({
   } as ViewStyle,
   PrimaryText: {
     fontSize: 10,
-    lineHeight: 12,
     color: colors.palette.white,
-    fontFamily: fonts.semibold
+    fontFamily: fonts.semibold,
   } as TextStyle,
   Icon: { width: 21, height: 24, marginRight: 2 } as ImageStyle,
   GoldText: {
@@ -61,5 +61,6 @@ export const makeStyles = createStyleSheet((colors) => ({
   },
   MoreIcon: {
     paddingLeft: 5
-  }
+  },
+  RenewButtonContainer: { backgroundColor: colors.palette.transparent, borderWidth: 0, minWidth: 50 }
 }))

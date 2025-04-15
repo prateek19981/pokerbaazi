@@ -19,29 +19,25 @@ export const CashierUpiList: React.FunctionComponent<CashierUPIsListProps> = obs
   const { onDeposit = () => {} } = props.route?.params || {}
   const navigation = useNavigation()
   const store = useStores()
-  const { amount, filteredUpiList, searchedUpiText } = store.PaymentStore
+  const { amount = 0, filteredUpiList, searchedUpiText, aicMembershipDepositAmount } = store.PaymentStore
 
   const onItemPress = () => { navigation.navigate('CashierAddUpi', { onDeposit }) }
 
-  const renderItem = useRef(({ item }) => {
-    return (
-      <CustomTouchableOpacity style={styles.BankNameContainer} onPress={onItemPress}>
-        <CustomText>{item.name}</CustomText>
-        <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
-      </CustomTouchableOpacity>
-    )
-  }).current
+  const renderItem = useRef(({ item }) => (
+    <CustomTouchableOpacity style={styles.BankNameContainer} onPress={onItemPress}>
+      <CustomText>{item.name}</CustomText>
+      <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
+    </CustomTouchableOpacity>
+  )).current
 
-  const getItemLayout = useCallback((data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }, [ITEM_HEIGHT])
+  const getItemLayout = useCallback((data, index) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }), [ITEM_HEIGHT])
 
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'UPIs'} />
       <View style={styles.AddAmountContainer}>
         <CustomText style={styles.AddAmountText}>Amount to be added</CustomText>
-        <CustomText style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
+        <CustomText style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount + aicMembershipDepositAmount, false, true)}</CustomText>
       </View>
       <View style={styles.SearchBoxContainer}>
         <CustomTextInput value={searchedUpiText} style={styles.SearchInput} placeholder={'Search for UPI'} onChangeText={store.PaymentStore.searchUpi} />

@@ -51,7 +51,7 @@ export const WithdrawLimitTable = observer((props: WithdrawLimitTableProps) => {
           <CustomImage source={getImage('image_aic_logo')} style={styles.AicIcon} />
           <CustomText style={styles.LimitTypeText}>ALL-IN CLUB Withdrawals</CustomText>
         </CustomView>
-        <CustomView style={styles.FeeRowStyle}>
+        <CustomView style={styles.AicFeeRowStyle}>
           <CustomText style={styles.LimitFeeText}>
             {aicAvailableCount > 0
               ? 'Valid untill'

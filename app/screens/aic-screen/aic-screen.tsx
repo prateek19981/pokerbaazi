@@ -1,5 +1,5 @@
 import { getImage } from '@assets'
-import { AicBanners, AICBenefitsInfoModal, AICInfoCards, AicRenewComponent, CardView, CustomImage, CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView, GradientText, Icon, ReanimatedScrollView, ScreenHeader } from '@components'
+import { AicBanners, AICBenefitsInfoModal, AICInfoCards, AicRenewComponent, CardView, CustomButton, CustomImage, CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView, GradientText, Icon, LoadProgress, ReanimatedScrollView, ScreenHeader } from '@components'
 import { config } from '@config'
 import { AicBenefitsModalType, HEADER_HEIGHT } from '@constants'
 import { StoreRef, useStores } from '@models'
@@ -40,14 +40,18 @@ export const AICScreen: React.FC = observer(() => {
   const styles = makeStyles(colors)
 
   const store = useStores()
+  const [isButtonLoading, setIsButtonLoading] = useState(false)
 
-  const { getAicBenefits, openAicBenefitsModal, aicBenefitsModalType, closeAicBenefitsModal } = store.AICStore
+  const { getAicBenefits, openAicBenefitsModal, aicBenefitsModalType, closeAicBenefitsModal, showAicBuyingModal, aicMemberData } = store.AICStore
+
+  const { updateAicSeenData, isAicScreenSeen } = store.AppStateStore
 
   const [benefitsData, setBenefitsData] = useState<AicBenefitsResponse>({})
   const [isLoading, setIsLoading] = useState(true)
 
   const videoRef = useRef(null)
-  const [showVideo, setShowVideo] = useState(true)
+  const [showVideo, setShowVideo] = useState(isAicScreenSeen ? false : true)
+  const [videoCompleted, setVideoCompleted] = useState(isAicScreenSeen ? true : false)
 
   const scrollY = useSharedValue(0, true)
   const benefitsCardsOpacity = useSharedValue(0, true)
@@ -74,6 +78,7 @@ export const AICScreen: React.FC = observer(() => {
 
   const onVideoEnd = () => {
     setIsLoading(false)
+    setVideoCompleted(true)
     'worklet'
     benefitsCardsOpacity.value = withTiming(1, { duration: 1000 })
   }
@@ -83,9 +88,12 @@ export const AICScreen: React.FC = observer(() => {
       setIsLoading(true)
       const result = await getAicBenefits()
       result && setBenefitsData(result)
-      // setIsLoading(false)
+      setIsLoading(false)
       // onVideoEnd()
     })()
+    if (!isAicScreenSeen) {
+      updateAicSeenData()
+    }
   }, [])
 
   useEffect(() => {
@@ -113,6 +121,19 @@ export const AICScreen: React.FC = observer(() => {
       <CustomView style={styles.ThirdLine} />
     </CustomView>
   )
+
+  const onJoinNow = async (): Promise<void> => {
+    trackEventCleverTap(
+      TRACK_EVENTS.AIC_MEMBERSHIP_PAGE_JOIN_CLICKED,
+      store.AuthStore,
+      {
+        cta: aicMemberData?.aicMember ? 'renew' : 'join'
+      }
+    )
+    setIsButtonLoading(true)
+    await showAicBuyingModal()
+    setIsButtonLoading(false)
+  }
 
   const handleTermPress = useRef(() => {
     deeplinkNavigate({
@@ -144,137 +165,140 @@ export const AICScreen: React.FC = observer(() => {
 
   return (
     <CustomView style={styles.MainContainer}>
-      <ReanimatedScrollView onScroll={onScrollListener} showsVerticalScrollIndicator={false} bounces={false} overScrollMode="never" contentContainerStyle={styles.ScrollView}>
-        <CustomView style={{ height: (Device.screenHeight / 700 ) * (360) }} />
-        <CustomView style={styles.AICCardContainer}>
-          <CustomImage source={getImage('image_aic_card_bg')} style={styles.AICCardBg} />
-          <CustomImage source={getImage('image_aic_card_non_member')} style={styles.AICCard} resizeMode={'contain'} />
-        </CustomView>
-        {showVideo && <RNVideo
-          ref={videoRef}
-          shutterColor={colors.palette.transparent}
-          source={{ uri: `${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-card-animation.mp4` }}
-          style={styles.VideoContainer}
-          paused={false}
-          playInBackground={true}
-          muted={false}
-          resizeMode={'cover'}
-          repeat={false}
-          onEnd={onVideoEnd}
-          // onLoad={onLoadVideo}
-          onError={(error) => {
-            setShowVideo(false)
-            Logger.log(JSON.stringify(error), error?.message)
-          }}
-          disableFocus={true}
-        />}
-        {!isLoading && <Animated.View style={benefitsCardsAnimatedStyle}>
-          {benefitsData.totalLifetimeBenefitsAmount > 0 && <AicRenewComponent isAicMember={true} expiryDate={''} amountSaved={benefitsData.totalLifetimeBenefitsAmount} containerStyle={styles.RenewContainer} />}
-          <AicCurrentWeekRakebackSummary currentWeekRakeback={benefitsData.currentWeekRakeback} containerStyle={styles.RenewContainer} />
-          {!!Object.keys(benefitsData).length && <CustomView style={styles.BenefitsContainer}>
-            {HeaderRow('PRIVILEGES')}
-            <AICInfoCards
-              type={AicBenefitsModalType.POWER_UP}
-              benefitsData={benefitsData}
-              containerStyle={styles.PowerUpCard}
-              onInfoIconPress={() => openBenefitsModal(AicBenefitsModalType.POWER_UP)}
-            />
-            <CustomView style={styles.CardsContainer}>
-              {benefitsData.discountedTicketActive && <AICInfoCards
-                type={AicBenefitsModalType.DISCOUNTED_TICKETS}
-                benefitsData={benefitsData}
-                onInfoIconPress={() => openBenefitsModal(AicBenefitsModalType.DISCOUNTED_TICKETS)}
-              />}
+      {isLoading && videoCompleted ?
+        (<LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
+        ) :
+        <ReanimatedScrollView onScroll={onScrollListener} showsVerticalScrollIndicator={false} bounces={false} overScrollMode="never" contentContainerStyle={styles.ScrollView}>
+          <CustomView style={{ height: (Device.screenHeight / 680 ) * (360) }} />
+          <CustomImage source={getImage('image_aic_video_bg')} style = {styles.AICCardContainer}/>
+          {showVideo && !videoCompleted && <RNVideo
+            ref={videoRef}
+            shutterColor={colors.palette.transparent}
+            source={{ uri: `${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-card-animation.mp4` }}
+            style={styles.VideoContainer}
+            paused={false}
+            playInBackground={true}
+            muted={false}
+            resizeMode={'cover'}
+            repeat={false}
+            onEnd={onVideoEnd}
+            // onLoad={onLoadVideo}
+            onError={(error) => {
+              setShowVideo(false)
+              Logger.log(JSON.stringify(error), error?.message)
+            }}
+            disableFocus={true}
+          />}
+          {!isLoading && videoCompleted && <Animated.View style={benefitsCardsAnimatedStyle}>
+            {benefitsData.totalLifetimeBenefitsAmount > 0 && <AicRenewComponent isAicMember={true} expiryDate={''} amountSaved={benefitsData.totalLifetimeBenefitsAmount} containerStyle={styles.RenewContainer} />}
+            <AicCurrentWeekRakebackSummary currentWeekRakeback={benefitsData.currentWeekRakeback} containerStyle={styles.RenewContainer} />
+            {!!Object.keys(benefitsData).length && <CustomView style={styles.BenefitsContainer}>
+              {HeaderRow('PRIVILEGES')}
               <AICInfoCards
-                type={AicBenefitsModalType.WITHDRAWALS}
+                type={AicBenefitsModalType.POWER_UP}
                 benefitsData={benefitsData}
-                onInfoIconPress={() => openBenefitsModal(AicBenefitsModalType.WITHDRAWALS)}
+                containerStyle={styles.PowerUpCard}
+                onInfoIconPress={() => openBenefitsModal(AicBenefitsModalType.POWER_UP)}
               />
-            </CustomView>
-            <CustomView style={styles.CardsContainer}>
-              <AICInfoCards
-                type={AicBenefitsModalType.RAKEBACK}
-                benefitsData={benefitsData}
-                onInfoIconPress={() => openBenefitsModal(AicBenefitsModalType.RAKEBACK)}
-              />
-              <AICInfoCards
-                type={AicBenefitsModalType.SUPPORT}
-                benefitsData={benefitsData}
-                onInfoIconPress={() => openBenefitsModal(AicBenefitsModalType.SUPPORT)}
-              />
-            </CustomView>
-          </CustomView>}
-          <AicBanners />
-          <CustomView style={styles.HowToJoinContainer}>
-            <CustomView style={styles.HowToJoinHeader}>
-              <CustomLinearGradient start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} colors={[colors.palette.white00, colors.palette.black15]} style={styles.HeaderGradient} />
-              <CustomView style={styles.HowToJoinTextContainer}>
-                <CustomText style={styles.HowToJoinText}>{'Join The'}</CustomText>
-                <CustomView style={styles.RowCenter}>
-                  <CustomImage source={getImage('image_aic_logo')} style={styles.AicLogoIcon} />
-                  <GradientText style={styles.AllInClubText} gradientColors={textGradientColor} useAngle={true} angle={180}>
-                    <CustomText style={styles.BoldText}>{'ALL-IN'}</CustomText>
-                    <CustomText style={styles.MediumText}>{' CLUB'}</CustomText>
-                  </GradientText>
+              <CustomView style={styles.CardsContainer}>
+                {benefitsData.discountedTicketActive && <AICInfoCards
+                  type={AicBenefitsModalType.DISCOUNTED_TICKETS}
+                  benefitsData={benefitsData}
+                  onInfoIconPress={() => openBenefitsModal(AicBenefitsModalType.DISCOUNTED_TICKETS)}
+                />}
+                <AICInfoCards
+                  type={AicBenefitsModalType.WITHDRAWALS}
+                  benefitsData={benefitsData}
+                  onInfoIconPress={() => openBenefitsModal(AicBenefitsModalType.WITHDRAWALS)}
+                />
+              </CustomView>
+              <CustomView style={styles.CardsContainer}>
+                <AICInfoCards
+                  type={AicBenefitsModalType.RAKEBACK}
+                  benefitsData={benefitsData}
+                  onInfoIconPress={() => openBenefitsModal(AicBenefitsModalType.RAKEBACK)}
+                />
+                <AICInfoCards
+                  type={AicBenefitsModalType.SUPPORT}
+                  benefitsData={benefitsData}
+                  onInfoIconPress={() => openBenefitsModal(AicBenefitsModalType.SUPPORT)}
+                />
+              </CustomView>
+            </CustomView>}
+            <AicBanners />
+            {<CustomView style={styles.HowToJoinContainer}>
+              <CustomView style={styles.HowToJoinHeader}>
+                <CustomLinearGradient start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} colors={[colors.palette.white00, colors.palette.black15]} style={styles.HeaderGradient} />
+                <CustomView style={styles.HowToJoinTextContainer}>
+                  <CustomText style={styles.HowToJoinText}>{'Join The'}</CustomText>
+                  <CustomView style={styles.RowCenter}>
+                    <CustomImage source={getImage('image_aic_logo')} style={styles.AicLogoIcon} />
+                    <GradientText style={styles.AllInClubText} gradientColors={textGradientColor} useAngle={true} angle={180}>
+                      <CustomText style={styles.BoldText}>{'ALL-IN'}</CustomText>
+                      <CustomText style={styles.MediumText}>{' CLUB'}</CustomText>
+                    </GradientText>
+                  </CustomView>
+                </CustomView>
+                <CustomLinearGradient start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} colors={[colors.palette.black15, colors.palette.white00]} style={styles.HeaderGradient} />
+              </CustomView>
+              <CustomView style={styles.RowCenter}>
+                <CustomView style={styles.IconContainer}>
+                  <CustomImage source={getImage('image_aic_logo_glow')} style={styles.InviteIcon} />
+                </CustomView>
+                <CustomView style={styles.Flex1}>
+                  <CustomText style={styles.HowToJoinTitle}>{'Buy a Subscription'}</CustomText>
+                  <CustomText style={styles.HowToJoinSubTitle}>{'Available to all players – purchase to become a member.'}</CustomText>
                 </CustomView>
               </CustomView>
-              <CustomLinearGradient start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} colors={[colors.palette.black15, colors.palette.white00]} style={styles.HeaderGradient} />
-            </CustomView>
-            <CustomView style={styles.RowCenter}>
-              <CustomView style={styles.IconContainer}>
-                <CustomImage source={getImage('image_aic_invite_icon')} style={styles.InviteIcon} />
+              <CustomView style={[styles.IconContainer, styles.HowToJoinLineContainer]}>
+                <CustomView style={styles.HowToJoinLine} />
               </CustomView>
-              <CustomView style={styles.Flex1}>
-                <CustomText style={styles.HowToJoinTitle}>{'Get an Invite'}</CustomText>
-                <CustomText style={styles.HowToJoinSubTitle}>{'Ask any existing ALL-IN CLUB member for an invitation'}</CustomText>
+              <CustomView style={styles.RowCenter}>
+                <CustomView style={styles.IconContainer}>
+                  <CustomImage source={getImage('image_aic_pb_icon')} style={styles.AicPbIcon} />
+                </CustomView>
+                <CustomView style={styles.Flex1}>
+                  <CustomText style={styles.HowToJoinTitle}>{'Access via PokerBaazi App'}</CustomText>
+                  <CustomText style={styles.HowToJoinSubTitle}>{'Your membership activates instantly in the app.'}</CustomText>
+                </CustomView>
               </CustomView>
-            </CustomView>
-            <CustomView style={[styles.IconContainer, styles.HowToJoinLineContainer]}>
-              <CustomView style={styles.HowToJoinLine} />
-            </CustomView>
-            <CustomView style={styles.RowCenter}>
-              <CustomView style={styles.IconContainer}>
-                <CustomImage source={getImage('image_aic_pb_icon')} style={styles.AicPbIcon} />
+              <CustomView style={[styles.IconContainer, styles.HowToJoinLineContainer]}>
+                <CustomView style={styles.HowToJoinLine} />
               </CustomView>
-              <CustomView style={styles.Flex1}>
-                <CustomText style={styles.HowToJoinTitle}>{'Access via PokerBaazi App'}</CustomText>
-                <CustomText style={styles.HowToJoinSubTitle}>{'Once invited, your exclusive membership will appear in the app'}</CustomText>
+              <CustomView style={styles.RowCenter}>
+                <CustomView style={styles.IconContainer}>
+                  <CustomImage source={getImage('image_aic_rocket_glow')} style={styles.AICIcon} />
+                </CustomView>
+                <CustomView style={styles.Flex1}>
+                  <CustomText style={styles.HowToJoinTitle}>{'Enjoy Exclusive Benefits'}</CustomText>
+                  <CustomText style={styles.HowToJoinSubTitle}>{'Unlock premium perks instantly with your subscription.'}</CustomText>
+                </CustomView>
               </CustomView>
-            </CustomView>
-            <CustomView style={[styles.IconContainer, styles.HowToJoinLineContainer]}>
-              <CustomView style={styles.HowToJoinLine} />
-            </CustomView>
-            <CustomView style={styles.RowCenter}>
-              <CustomView style={styles.IconContainer}>
-                <CustomImage source={getImage('image_aic_logo')} style={styles.AICIcon} />
+            </CustomView>}
+            {HeaderRow('FAQ’S')}
+            <FaqSection />
+            <CustomTouchableOpacity
+              style={styles.TermsConditionsContainer}
+              onPress={handleTermPress}>
+              <CustomView style={styles.TermsConditionsIconContainer}>
+                <CustomImage source={getImage('image_aic_terms_conditions_icon')} style={styles.TermsConditionsIcon} />
               </CustomView>
-              <CustomView style={styles.Flex1}>
-                <CustomText style={styles.HowToJoinTitle}>{'Enjoy ALL-IN CLUB Benefits'}</CustomText>
-                <CustomText style={styles.HowToJoinSubTitle}>{'Unlock premium perks instantly for a month, absolutely FREE'}</CustomText>
-              </CustomView>
-            </CustomView>
-          </CustomView>
-          {HeaderRow('FAQ’S')}
-          <FaqSection />
-          <CustomTouchableOpacity
-            style={styles.TermsConditionsContainer}
-            onPress={handleTermPress}>
-            <CustomView style={styles.TermsConditionsIconContainer}>
-              <CustomImage source={getImage('image_aic_terms_conditions_icon')} style={styles.TermsConditionsIcon} />
-            </CustomView>
-            <CustomText style={styles.TermsConditionsText}>{'View all Terms and Conditions'}</CustomText>
-            <Icon name={'ios-arrow-forward'} color={colors.palette.greyA6A} size={20} />
-          </CustomTouchableOpacity>
-        </Animated.View>}
-      </ReanimatedScrollView>
-      {!isLoading && <CardView style={styles.BottomCTAContainer}>
-        {
-          <CustomView style={styles.RepeatButton}>
-            <CustomImage source={getImage('image_aic_lock_icon')} style={styles.AICLockIcon} />
-            <CustomText style={styles.RepeatText}>{'This is an invite only membership'}</CustomText>
-          </CustomView>
-        }
-      </CardView>}
+              <CustomText style={styles.TermsConditionsText}>{'View all Terms and Conditions'}</CustomText>
+              <Icon name={'ios-arrow-forward'} color={colors.palette.greyA6A} size={20} />
+            </CustomTouchableOpacity>
+          </Animated.View>}
+        </ReanimatedScrollView>
+      }
+      {!isLoading && videoCompleted && (
+        <CardView style={styles.BottomCTAContainer}>
+          {
+            <CustomButton title={'Join Now'} type="solid" style={styles.ButtonStyle} titleStyle={styles.ButtonTextStyle} isLoading={isButtonLoading}
+              onPress={onJoinNow}
+            />
+          }
+        </CardView>
+      )
+      }
       <AICBenefitsInfoModal aicBenefitsModalType={aicBenefitsModalType} onModalHide={closeAicBenefitsModal} benefitsData={benefitsData} />
       <ScreenHeader backButtonColor={colors.palette.gre7A7} containerStyle={[styles.HeaderStyle, styles.ScreenHeaderContainer]} />
       <Reanimated.View style={[styles.ScreenHeaderContainer, headerAnimatedStyle]}>

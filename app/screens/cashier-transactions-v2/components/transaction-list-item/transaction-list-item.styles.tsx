@@ -1,5 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { StyleSheet } from 'react-native'
 
 export const makeStyles = (colors: any) =>
   StyleSheet.create({
@@ -18,7 +17,6 @@ export const makeStyles = (colors: any) =>
       shadowOpacity: 0.1,
       shadowRadius: 4,
       elevation: 5
-      // overflow: 'visible'
     },
     PaddingGap: {
       paddingTop: 7
@@ -43,6 +41,14 @@ export const makeStyles = (colors: any) =>
       bottom: 0,
       right: 0,
       zIndex: -10
+    },
+    AicLinesBgDeposit: {
+      position: 'absolute',
+      width: 100,
+      height: 40,
+      bottom: 30,
+      right: -20,
+      zIndex: 10
     },
     AicRakebackBg: {
       width: 40,

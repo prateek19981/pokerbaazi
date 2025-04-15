@@ -22,7 +22,7 @@ export const CashierWalletList: React.FunctionComponent = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { amount, filteredWalletList, selectedPaymentMode, appliedDepositCode, gstApplicableOnDeposit } = store.PaymentStore
+  const { amount, filteredWalletList, selectedPaymentMode, appliedDepositCode, gstApplicableOnDeposit, aicMembershipDepositAmount } = store.PaymentStore
   const { paymentModesLowSuccessRate } = store.AppStaticConfigStore.cashierConfig
   const { depositInProcess, onDeposit } = useDeposit()
 
@@ -48,7 +48,7 @@ export const CashierWalletList: React.FunctionComponent = observer(() => {
     trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: selectedWallet?.name || PaymentMethods.WALLET,
-        selected_amount: amount,
+        selected_amount: amount + aicMembershipDepositAmount,
         payment_method: PaymentMethods.WALLET,
         deposit_code: appliedDepositCode || ''
       }

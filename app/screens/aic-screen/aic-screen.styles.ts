@@ -1,8 +1,7 @@
-import { StyleSheet } from 'react-native'
-import { fonts } from '@theme'
+import { createStyleSheet, fonts } from '@theme'
 import { Device } from '@utils'
 
-export const makeStyles = (colors) => StyleSheet.create({
+export const makeStyles = createStyleSheet((colors) => ({
   MainContainer: {
     backgroundColor: colors.palette.white,
     flex: 1
@@ -107,13 +106,14 @@ export const makeStyles = (colors) => StyleSheet.create({
   },
 
   AICCardContainer: {
+    height: Device.screenHeight,
+    width: Device.screenWidth,
     alignItems: 'center',
-    marginBottom: 8,
     position: 'absolute',
     top: 0,
     left: 0,
-    right: 0,
-    justifyContent: 'center'
+    justifyContent: 'center',
+    zIndex: 0
   },
   PowerUpCard: {
     height: 167,
@@ -150,6 +150,7 @@ export const makeStyles = (colors) => StyleSheet.create({
     borderRadius: 20,
     backgroundColor: colors.palette.whiteF3,
     padding: 24,
+    paddingHorizontal: 16,
     marginTop: 32
   },
   HowToJoinHeader: {
@@ -179,7 +180,7 @@ export const makeStyles = (colors) => StyleSheet.create({
     marginVertical: 12,
     overflow: 'hidden',
     width: 1,
-    marginLeft: 16
+    marginLeft: 24
   },
   HowToJoinLine: {
     borderStyle: 'dashed',
@@ -189,28 +190,28 @@ export const makeStyles = (colors) => StyleSheet.create({
     width: 24
   },
   IconContainer: {
-    width: 32,
-    height: 32,
+    width: 50,
+    height: 40,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 16
+    marginRight: 6
   },
   InviteIcon: {
-    width: 32,
-    height: 32
+    width: 50,
+    height: 50
   },
   AicPbIcon: {
     width: 24,
     height: 34
   },
   AICIcon: {
-    width: 28,
-    height: 32
+    width: 50,
+    height: 50
   },
   BottomCTAContainer: {
     paddingHorizontal: 8,
     paddingTop: 16,
-    paddingBottom: 50,
+    paddingBottom: 34,
     flexDirection: 'row',
     borderWidth: 1,
     borderColor: colors.palette.greyE9E,
@@ -301,11 +302,38 @@ export const makeStyles = (colors) => StyleSheet.create({
     flex: 1
   },
   VideoContainer: {
-    height: Device.screenHeight,
     width: Device.screenWidth,
+    height: Device.screenHeight,
     backgroundColor: colors.palette.white,
     position: 'absolute',
     top: 0,
-    left: 0
+    left: 0,
+    right: 0
+  },
+  ButtonStyle: {
+    padding: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 8,
+    backgroundColor: colors.palette.yellowB5,
+    height: 48,
+    flex: 1
+  },
+  ButtonTextStyle: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 16
+  },
+  BottomJoinNow: {
+    paddingVertical: 16,
+    paddingHorizontal: 16,
+    flexDirection: 'row',
+    borderWidth: 4,
+    borderColor: colors.palette.greyE9E,
+    borderRadius: 0
+  },
+  BenefitCardsContainer: {
+    backgroundColor: colors.palette.white,
+    zIndex: 1
   }
-})
+}))

@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 
 import { useTheme } from '@theme'
 
-import { addCommasToNumber, convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
+import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { CircularProgress, CustomHorizontalList, CustomImage, CustomScrollView, CustomText, CustomTouchableOpacity, CustomView, Icon, TinyCarouselReanimated } from '@components'
 import { config } from '@config'
 import {
@@ -30,7 +30,6 @@ import { BreakupInfoModal } from '../../../cashier-add-cash-method/components'
 import { translate } from '@translate'
 import { ReKycStrip } from '../re-kyc-strip/re-kyc-strip'
 import { round } from 'lodash'
-import { AicMembershipCard } from '../aic-membership-card/aic-membership-card'
 
 export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDepositLoading, setIsDepositLoading, onDeposit, transactionPaymentModeDetails, isPokerBreakActive, pokerBreakEndTime, setRgStatus, isAccountBlocked }: any) => {
   const store = useStores()
@@ -56,12 +55,10 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
   const { isKycDone, reKycStatus } = store.UserStore
   const { reKycDate } = store.AppStateStore
 
-  const { appliedDepositCode, minDepositForAppliedCode, depositLimits, gstRate, gatewayFee, kycStatus, upiList, bankList, walletsList, savedCardsList, selectedPaymentMode, gatewayFees, deductGstInTwoParts, userGstCollectionRate } = store.PaymentStore
+  const { appliedDepositCode, minDepositForAppliedCode, depositLimits, gstRate, gatewayFee, kycStatus, upiList, bankList, walletsList, savedCardsList, selectedPaymentMode, gatewayFees, deductGstInTwoParts, userGstCollectionRate, selectedAicPackage, aicMembershipDepositAmount, isAicMembershipAdded } = store.PaymentStore
   const { lastPaymentMode, lastPaymentModeDetails } = gatewayFee
 
   const { available, consumed, availableCount, consumedCount, typeCount, typeAmount, perTxnLimit } = depositLimits
-
-  const { paymentMethodForBottomSheet } = store.CashierStore
 
   const featuredPromoCards = allPromoCards.filter(item => item.code && (['MY OFFER', 'FEATURED'].includes(item.couponTag)))
 
@@ -209,22 +206,23 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
   }, [available, consumed, availableCount, consumedCount, perTxnLimit])
 
   const validateDepositAmount = useCallback(debounce((val) => {
-    const valueInNum = parseInt(String(val)) || 0
+    const addedAmount = parseInt(String(val)) || 0
+    const valueInNum = addedAmount
     if (valueInNum + consumed > available || valueInNum > perTxnLimit) {
       setIsLimitExceeded(true)
     } else {
       setIsLimitExceeded(false)
     }
-    if (availableCount - consumedCount > 0 && valueInNum + consumed <= available && valueInNum >= minimumDeposit && valueInNum <= perTxnLimit) {
+    if (availableCount - consumedCount > 0 && valueInNum + consumed <= available && (addedAmount >= minimumDeposit || (addedAmount === 0 && isAicMembershipAdded)) && valueInNum <= perTxnLimit) {
       setIsValidDepositAmount(true)
     } else {
       setIsValidDepositAmount(false)
     }
-  }, 300), [available, consumed, availableCount, consumedCount, perTxnLimit])
+  }, 300), [available, consumed, availableCount, consumedCount, perTxnLimit, isAicMembershipAdded])
 
   useEffect(() => {
     validateDepositAmount(value)
-  }, [value, available, consumed, availableCount, consumedCount, perTxnLimit])
+  }, [value, available, consumed, availableCount, consumedCount, perTxnLimit, isAicMembershipAdded])
 
   const onClickGstDeposit = (): void => {
     trackEventCleverTap(TRACK_EVENTS.GST_ON_DEPOSIT_CLICKED, store.AuthStore, { source: store.NavigationState.currentRouteName || '' })
@@ -241,7 +239,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
         store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.UPI)
         trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
           clicked_item_text: paymentMode?.name || PaymentMethods.UPI,
-          selected_amount: amount,
+          selected_amount: amount + (isAicMembershipAdded ? selectedAicPackage?.discountedPrice : 0),
           payment_method: PaymentMethods.UPI,
           deposit_code: appliedDepositCode || ''
         })
@@ -252,7 +250,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
         store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
         trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
           clicked_item_text: paymentMode?.name || PaymentMethods.NETBANKING,
-          selected_amount: amount,
+          selected_amount: amount + (isAicMembershipAdded ? selectedAicPackage?.discountedPrice : 0),
           payment_method: PaymentMethods.NETBANKING,
           deposit_code: appliedDepositCode || ''
         })
@@ -263,7 +261,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
         store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.WALLET)
         trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
           clicked_item_text: paymentMode?.name || PaymentMethods.WALLET,
-          selected_amount: amount,
+          selected_amount: amount + (isAicMembershipAdded ? selectedAicPackage?.discountedPrice : 0),
           payment_method: PaymentMethods.WALLET,
           deposit_code: appliedDepositCode || ''
         })
@@ -274,7 +272,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
           store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.CARD)
           trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
             clicked_item_text: paymentMode?.name || PaymentMethods.CARD,
-            selected_amount: amount,
+            selected_amount: amount + (isAicMembershipAdded ? selectedAicPackage?.discountedPrice : 0),
             payment_method: PaymentMethods.CARD,
             deposit_code: appliedDepositCode || ''
           })
@@ -296,9 +294,19 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
     if (!changeMethod) {
       setIsDepositLoading(true)
     }
-    store.PaymentStore.updateDepositAmount(parseInt(value))
+    store.PaymentStore.updateDepositAmount(parseInt(value || 0))
 
-    trackEventCleverTap(TRACK_EVENTS.DEPOSIT_ATTEMPT, store.AuthStore, { amount: store.PaymentStore.amount }, true)
+    trackEventCleverTap(
+      TRACK_EVENTS.DEPOSIT_ATTEMPT,
+      store.AuthStore,
+      {
+        amount: store.PaymentStore.amount + (isAicMembershipAdded ? selectedAicPackage?.discountedPrice : 0),
+        deposit_aic_membership_checked: isAicMembershipAdded,
+        aic_plan_type: isAicMembershipAdded ? selectedAicPackage?.packageName : '',
+        plan_value: isAicMembershipAdded ? selectedAicPackage?.discountedPrice : 0
+      },
+      true
+    )
     if (changeMethod) {
       navigation.navigate('CashierAddCashMethod', { goBackRoute, goBackRouteParams })
       return
@@ -351,7 +359,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
   const banners = store?.AppConfigStore?.cashierAddCashBanners
   const { count = 3, limitPercentage = 75 } = store.AppStaticConfigStore.cashierConfig?.depositLimitNudge || {}
 
-  const valueInNum = parseInt(value) || 0
+  const valueInNum = (parseInt(value) || 0) + aicMembershipDepositAmount
 
   let gstToBePaid = +((valueInNum * gstRate) / (100 + gstRate))
   if (deductGstInTwoParts) {
@@ -370,6 +378,8 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
   const isCountLimitAboutToReach = availableCount - consumedCount < count && availableCount > consumedCount
   const isAmountLimitAboutToReach = available && available > consumed && (consumed / available) * 100 > limitPercentage
   const isDepositLimitAboutToReach = isAmountLimitAboutToReach || isCountLimitAboutToReach
+
+  const placeHolderText = `${available - consumed > minimumDeposit ? `Amount (${'\u20B9'}${minimumDeposit} - ${'\u20B9'}${convertNumberToCommasKLC(Math.min(perTxnLimit, available - consumed), false, true)})` : 'Enter Amount'}`
 
   return (
     <>
@@ -417,8 +427,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
               </CustomText>
             </CustomView>
           </CustomView>
-          <AddCashCardView gatewayFeeComponent={gatewayFeeComponent} setShowDepositBreakupModal={setShowDepositBreakupModal} isDepositLoading={isDepositLoading} setIsDepositLoading={setIsDepositLoading} paymentMode={paymentMode} appliedCodeError={appliedCodeError} isKycVerified={!(!kycStatus || !isKycDone)} isValidDepositAmount={isValidDepositAmount} isLimitExceeded={isLimitExceeded} isLimitExceededInitiallly={isLimitExceededInitiallly} value={value} onChangeText={onChangeText} amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} amountPlaceholder={`${available - consumed > minimumDeposit ? `Amount (${'\u20B9'}${minimumDeposit} - ${'\u20B9'}${convertNumberToCommasKLC(Math.min(perTxnLimit, available - consumed), false, true)})` : 'Enter Amount'}`} isPokerBreakActive={isPokerBreakActive} pokerBreakEndTime={pokerBreakEndTime} setRgStatus={setRgStatus} isAccountBlocked={isAccountBlocked}/>
-          {/* <AicMembershipCard/> */}
+          <AddCashCardView gatewayFeeComponent={gatewayFeeComponent} setShowDepositBreakupModal={setShowDepositBreakupModal} isDepositLoading={isDepositLoading} setIsDepositLoading={setIsDepositLoading} paymentMode={paymentMode} appliedCodeError={appliedCodeError} isKycVerified={!(!kycStatus || !isKycDone)} isValidDepositAmount={isValidDepositAmount} isLimitExceeded={isLimitExceeded} isLimitExceededInitiallly={isLimitExceededInitiallly} value={value} onChangeText={onChangeText} amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} amountPlaceholder={placeHolderText} isPokerBreakActive={isPokerBreakActive} pokerBreakEndTime={pokerBreakEndTime} setRgStatus={setRgStatus} isAccountBlocked={isAccountBlocked}/>
           {banners ? <TinyCarouselReanimated items={banners} from={'CashierAddCash'} showHowToPlay={false} showLb={false} paginationStyle={styles.PaginationStyle} /> : null}
           {
             promoCards?.length
@@ -477,13 +486,14 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
           cvvLessSupport={paymentMode?.cvvLessSupport}
           showCvv={paymentModeKey === PaymentMethodSections.CARD && !paymentMode?.cvvLessSupport} setCvv={setCvv}
           onPayUsingPress={() => onAddCash(true)}
-          netPayAmount={addCommasToNumber(netPayAmount)}
+          netPayAmount={netPayAmount}
           gstBonus={gstRefundedByUs}
-          paymentMethod = {paymentMethodForBottomSheet}
-          show={isValidDepositAmount && paymentMode && !appliedCodeError}
+          show={(isValidDepositAmount) && paymentMode && !appliedCodeError}
           isPaymentEnabled = {!(paymentModeKey === PaymentMethodSections.CARD && (paymentMode?.cvvLessSupport ? false : !cvv))}
           isValidDepositAmount = {isValidDepositAmount}
           isDepositLoading={isDepositLoading}
+          selectedAicPackage={isAicMembershipAdded ? selectedAicPackage : null}
+          addToWalletAmount={parseInt(value) || 0}
         />
       }
       {gatewayFees?.feeGstRate && <BreakupInfoModal isVisible={showDepositBreakupModal} onHide={onBreakupModalHide} />}

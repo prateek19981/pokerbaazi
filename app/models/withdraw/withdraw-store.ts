@@ -372,7 +372,8 @@ export const WithdrawModel = types
       usedWithdrawCount: 0,
       validThrough: '',
       withdrawalFeeSaved: 0,
-      monthlyRenewDate: ''
+      monthlyRenewDate: '',
+      membershipStartDate: ''
     }
   }))
   .props({

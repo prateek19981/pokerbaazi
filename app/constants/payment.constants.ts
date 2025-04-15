@@ -29,6 +29,7 @@ export enum PaymentMethods {
 }
 
 export enum PaymentMethodSections {
+  AIC = 'AIC',
   RECOMMENDED = 'RECOMMENDED',
   CARD = 'CARD',
   WALLET = 'WALLET',

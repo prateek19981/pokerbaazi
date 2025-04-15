@@ -110,6 +110,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       flex: 1,
       flexWrap: 'wrap'
     },
+    AicFeeRowStyle: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingRight: 4,
+      flexWrap: 'wrap'
+    },
     LimitStarText: {
       fontSize: 9,
       fontFamily: fonts.semibold,

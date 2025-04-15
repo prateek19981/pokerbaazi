@@ -211,14 +211,15 @@ export const CashierTransactionDetails: React.FunctionComponent<CashierTransacti
   }
 
   const navigateToTournament = () => {
-    const { tourneyId, serverId, serverUrl, tournament: tourneyName, isNGE = false } = transactionDetails
+    const { tourneyId, serverId, serverUrl, tournament: tourneyName, isNGE = false, lobbyName } = transactionDetails
     navigation.navigate('HomeTourneyDetails', {
       tourney: {
         tourneyId,
         serverId,
         serverUrl,
         tourneyName,
-        isNGE
+        isNGE,
+        lobbyName
       }
     })
   }

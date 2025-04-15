@@ -72,8 +72,8 @@ export const makeStyles = (colors) =>
       flex: 1
     },
     PowerUpInfoRow: {
-      marginTop: 9,
-      marginBottom: 5,
+      marginTop: 8,
+      marginBottom: 8,
       marginHorizontal: 16,
       flexDirection: 'row',
       alignItems: 'center'

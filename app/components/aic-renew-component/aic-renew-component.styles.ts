@@ -9,7 +9,6 @@ export const makeStyles = createStyleSheet((colors) => ({
     backgroundColor: colors.palette.whiteF3,
     padding: 16,
     justifyContent: 'space-between',
-    // alignItems: 'center',
     marginBottom: 24,
     overflow: 'hidden'
   } as ImageStyle,
@@ -61,7 +60,11 @@ export const makeStyles = createStyleSheet((colors) => ({
     borderRadius: 8,
     paddingHorizontal: 22.5,
     paddingVertical: 8,
-    marginTop: 16
+    marginTop: 16,
+    borderWidth: 0,
+    minWidth: 90,
+    height: 30,
+    flex: 1
   } as ViewStyle,
   RenewText: {
     fontSize: 12,

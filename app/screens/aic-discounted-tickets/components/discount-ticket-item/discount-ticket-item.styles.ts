@@ -1,7 +1,7 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { StyleSheet } from 'react-native'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: any) => StyleSheet.create({
   TicketContainer: {
     borderRadius: 16,
     padding: 32
@@ -18,13 +18,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   BuyinText: {
-    textDecorationLine: 'line-through'
+    textDecorationLine: 'line-through',
+    fontSize: 10,
+    color: colors.palette.gre7A7
   },
 
   TicketDate: {
     color: colors.palette.grey909,
     fontSize: 11,
-    marginTop: 8
+    marginTop: 4
   },
 
   RowCenter: {

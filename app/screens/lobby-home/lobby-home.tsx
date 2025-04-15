@@ -58,6 +58,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const homeConfigTheme = fullHomeConfig?.homeConfig?.theme?.lightTheme || {}
   const { isBiometricVerified } = store.BiometricsStore
   const { isTournamentsDataAvailable } = store.TrophyCabinetStore
+  const isAicScreenSeen = store.AppStateStore.isAicScreenSeen
+  const { aicMemberData, isAicDataFetched } = store.AICStore
 
   const subscriptions = useRef<(FunctionType | null)[]>([])
   const hardwareBackListener = useRef<NativeEventSubscription | null>(null)
@@ -136,6 +138,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
     else setIsHomeAudioPlayed(true)
   }, [homeMusicConfig])
+
+  const navigateToAic = useRef((): void => {
+    navigation.navigate('AICScreen')
+  }).current
 
   const onBackPress = useRef(() => {
     if (isExitingApp.current) {
@@ -235,6 +241,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       hardwareBackListener.current?.remove()
     }
   }, [isFocused])
+
+  useEffect(() => {
+    if (isAicDataFetched && !isAicScreenSeen && !aicMemberData?.aicMember) {
+      navigateToAic()
+    }
+  }, [isAicScreenSeen, aicMemberData, isAicDataFetched])
 
   useEffect(() => {
     (async (): Promise<void> => {

@@ -1,11 +1,10 @@
 import { getImage, Lotties } from '@assets'
 import { AicTimer, CustomImage, CustomImageBackground, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { useTheme } from '@theme'
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { makeStyles } from './aic-power-up-card.styles'
 import { DATE_FORMAT, getFormattedDate } from '@services'
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated'
-import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
 interface IAICPowerUpCard {
@@ -22,16 +21,14 @@ interface IAICPowerUpCard {
   monthlyRenewDate?: string
   runPowerUpAnimation: boolean
   setRunPowerUpAnimation: FunctionType
+  testId?: string
 }
 
 export const AICPowerUpCard: React.FC<IAICPowerUpCard> = observer((props) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
-  const store = useStores()
-  const isAppMinimized = store.isAppMinimized
-
-  const { powerUp, onInfoIconPress, onActivate, refreshPage, monthlyRenewDate, runPowerUpAnimation, setRunPowerUpAnimation } = props || {}
+  const { powerUp, onInfoIconPress, onActivate, refreshPage, monthlyRenewDate, runPowerUpAnimation, setRunPowerUpAnimation, testId } = props || {}
   const { totalPowerUpCount, powerUpUsedCount, isPowerActive, powerUpEndTime, rakebackPowerupRatio } = powerUp || {}
 
   const powerUpRemainingCount = totalPowerUpCount - powerUpUsedCount
@@ -75,8 +72,8 @@ export const AICPowerUpCard: React.FC<IAICPowerUpCard> = observer((props) => {
   const startAnimation = (): void => {
     'worklet'
     activateButtonScale.value = withSequence(
-      withTiming(1.2, { duration: 500, easing: Easing.inOut(Easing.cubic)}),
-      withTiming(1, { duration: 500, easing: Easing.inOut(Easing.cubic)}, startTextAnimation)
+      withTiming(1.2, { duration: 500, easing: Easing.inOut(Easing.cubic) }),
+      withTiming(1, { duration: 500, easing: Easing.inOut(Easing.cubic) }, startTextAnimation)
     )
   }
 
@@ -100,7 +97,7 @@ export const AICPowerUpCard: React.FC<IAICPowerUpCard> = observer((props) => {
   }
 
   return (
-    <CustomView style={styles.PowerUpCardContainer}>
+    <CustomView style={styles.PowerUpCardContainer} testID={testId}>
       <CustomImageBackground source={getImage('image_aic_card_bottom_star_bg')} style={styles.NoEarningsCard} resizeMode="stretch">
         <CustomView style={styles.Flex1}>
           <CustomView style={styles.RowCenter}>

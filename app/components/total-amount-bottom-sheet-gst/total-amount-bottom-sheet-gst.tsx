@@ -4,23 +4,26 @@ import { CustomLinearGradient, CustomImage, CustomLottieView, CustomText, Custom
 import { useTheme } from '@theme'
 import { makeStyles } from './total-amount-bottom-sheet-gst.styles'
 import Animated, { SlideInDown } from 'react-native-reanimated'
-import { BottomSpace, PaymentMethodModes } from '@constants'
+import { AicPackageType, BottomSpace, PaymentMethodModes } from '@constants'
 import { useStores } from '@models'
 import Collapsible from 'react-native-collapsible'
 import { TRACK_EVENTS, convertNumberToCommasKLC, trackEventCleverTap } from '@utils'
 import { SVGS, getImage, Lotties } from '@assets'
+import { observer } from 'mobx-react-lite'
 const emptyHeart = (isDark) => isDark ? getImage('heart_empty_dark') : getImage('heart_empty')
 
-export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) => {
+export const TotalAmountBottomSheetGst = observer((props: TotalAmountBottomSheetProps) => {
   const { onDepositPress, paymentMethod, isExpandable = true, show, setBottomSpace, isPaymentEnabled = true } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const { gatewayFees, gst, amountToBeCredited = 0, gstApplicableOnDeposit = false }: PaymentStoreForBottomSheet = store.PaymentStore
+  const { gatewayFees, gst, amountToBeCredited = 0, gstApplicableOnDeposit = false, aicMembershipDepositAmount, useWalletBalanceForAic, selectedAicPackage, amount }: PaymentStoreForBottomSheet = store.PaymentStore
   const { rate = 0, amountToBeRefunded = 0, amount: gstAmount = 0 } = gst || {}
   const gstPaid = +(gstAmount - amountToBeRefunded).toFixed(2)
   const isGstBorneByUser = gstAmount !== amountToBeRefunded
   const paymentButtonsDebounce = store.AppStaticConfigStore.cashierConfig?.paymentButtonsDebounce || 1000
+
+  const walletBalance = store.CashierStore.getWalletBalance
 
   const getDepositDataFrom = (gatewayFees: GatewayFees) => {
     let gatewayFee: {
@@ -124,6 +127,9 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
   const [showProcessingSummary, setShowProcessingSummary] = useState<boolean>(false)
   const [heartSelected, setHeartSelected] = useState<boolean>(false)
   const lottieRef = useRef(null)
+  const boughtAicMembership = aicMembershipDepositAmount > 0
+
+  const gradientAicColors = [colors.palette.whitebrown54, colors.palette.white54]
 
   const toggleShowSummary = () => {
     Keyboard.dismiss()
@@ -160,14 +166,31 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
               ? <CustomLinearGradient colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']} angle={180} style={styles.GstPaidContainer}>
                 <CustomView>
                   <SVGS.CelebrationIcon />
-                  <CustomLottieView source={Lotties.Hurray} style={styles.HurrayLottie} resizeMode='contain' autoPlay/>
+                  <CustomLottieView source={Lotties.Hurray} style={styles.HurrayLottie} resizeMode='contain' autoPlay />
                 </CustomView>
                 <CustomText style={styles.GstPaidText}>{`₹${amountToBeRefunded} GST paid by PokerBaazi on your behalf`}</CustomText>
               </CustomLinearGradient>
               : null
           }
+          {useWalletBalanceForAic && walletBalance > 0 && (
+            <CustomView style={styles.FullAmountBox}>
+              <CustomView style={styles.TopContent}>
+                <CustomView style={styles.LeftContent}>
+                  <CustomView>
+                    <CustomView style={styles.PBWalletBalance}>
+                      <CustomText style={styles.TextStyle1}>Use my </CustomText>
+                      <CustomImage source={getImage('image_cashier_wallet')} style={styles.IconStyles} resizeMode={'stretch'} />
+                      <CustomText style={styles.TextStyle1}> PB Wallet balance </CustomText>
+                    </CustomView>
+                    <CustomText style={styles.TextStyle2}>{`Current Balance - ₹${walletBalance}`}</CustomText>
+                  </CustomView>
+                </CustomView>
+                <CustomText style={styles.TextStyle3}>{`-₹${Math.min(walletBalance, selectedAicPackage.discountedPrice)}`}</CustomText>
+              </CustomView>
+            </CustomView>
+          )}
 
-          <Collapsible collapsed={ !showTotalSummary}>
+          <Collapsible collapsed={!showTotalSummary}>
             <View style={styles.DepositSummaryContianer}>
               <View style={styles.DefaultSummaryContainer}>
                 <CustomText numberOfLines={1} style={styles.DefaultSummaryHeading}>
@@ -256,42 +279,85 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
                       lottieRef.current?.reset()
                     }
                   }} hitSlop={hitSlop}>
-                    <CustomImage source={heartSelected ? getImage('heart_selected') : emptyHeart(isDark)} height={12} width={25} resizeMode='contain'/>
-                    <CustomLottieView ref={lottieRef} source={Lotties.Heart} style={styles.HeartLottie} resizeMode='contain'/>
+                    <CustomImage source={heartSelected ? getImage('heart_selected') : emptyHeart(isDark)} height={12} width={25} resizeMode='contain' />
+                    <CustomLottieView ref={lottieRef} source={Lotties.Heart} style={styles.HeartLottie} resizeMode='contain' />
                   </CustomTouchableOpacity>
                 </CustomView>
                 <CustomText style={styles.SubText}>{'credited to your Deposit Balance'}</CustomText>
               </View>}
 
-              <CustomLinearGradient colors={[isDark ? 'rgba(0, 169, 75, 0.15)' : colors.palette.green00A, isDark ? 'rgba(32, 142, 247, 0.00)' : colors.palette.green2080]} angle={isDark ? 180 : 0} style={styles.LimitedOfferGradientContainer}>
-                <View style={styles.DefaultSummaryContainer}>
-                  <CustomText numberOfLines={1} style={styles.DefaultSummaryHeading}>
-                    You Will Get
+              {boughtAicMembership && <View style={styles.DefaultSummaryContainerWithoutRow}>
+                <CustomView style={styles.RowSpaceBetween}>
+                  <CustomText style={styles.DefaultSummaryHeading}>ALL-IN CLUB Membership Amount</CustomText>
+                  <CustomView style={styles.TaxComputationIndex}>
+                    <CustomText style={styles.TaxComputationIndexText}>D</CustomText>
+                  </CustomView>
+                  <View style={styles.FlexGap} />
+                  <CustomText numberOfLines={1} style={styles.DefaultSummaryValue}>
+                    {currencySymbol}
+                    {selectedAicPackage.discountedPrice}
                   </CustomText>
-                  <CustomView style={styles.TaxComputationIndex}>
-                    <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
-                  </CustomView>
-                  <CustomText style={styles.DefaultSummaryHeading}>-</CustomText>
-                  <CustomView style={styles.TaxComputationIndex}>
-                    <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
-                  </CustomView>
-                  {!!amountToBeRefunded && <>
-                    <CustomText style={styles.DefaultSummaryHeading}>+</CustomText>
-                    <CustomView style={styles.TaxComputationIndex}>
-                      <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+                </CustomView>
+                <CustomText style={styles.SubText}>{`${selectedAicPackage.packageName} membership`}</CustomText>
+              </View>}
+
+              <CustomLinearGradient colors={isDark ? ['rgba(0, 169, 75, 0.15)', 'rgba(32, 142, 247, 0.00)'] : boughtAicMembership ? gradientAicColors : [colors.palette.green00A, colors.palette.green2080]} angle={boughtAicMembership ? 94 : isDark ? 180 : 0} style={styles.LimitedOfferGradientContainer} useAngle={true}>
+                <View style={styles.DefaultSummaryContainer}>
+                  <CustomView style={!boughtAicMembership ? styles.Row : styles.BreakUpContainer}>
+                    <CustomText numberOfLines={1} style={styles.DefaultSummaryHeading}>
+                      You Will Get
+                    </CustomText>
+                    <CustomView style={styles.Row}>
+                      <CustomView style={styles.TaxComputationIndex}>
+                        <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
+                      </CustomView>
+                      <CustomText style={[styles.DefaultSummaryHeading, styles.MarginNone]}>{' - '}</CustomText>
+                      <CustomView style={styles.TaxComputationIndex}>
+                        <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
+                      </CustomView>
+                      {!!amountToBeRefunded && <>
+                        <CustomText style={[styles.DefaultSummaryHeading, styles.MarginNone]}>{' + '}</CustomText>
+                        <CustomView style={styles.TaxComputationIndex}>
+                          <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+                        </CustomView>
+                      </>}
+                      {!!boughtAicMembership && <>
+                        <CustomText style={[styles.DefaultSummaryHeading, styles.MarginNone]}>{' - '}</CustomText>
+                        <CustomView style={styles.TaxComputationIndex}>
+                          <CustomText style={styles.TaxComputationIndexText}>D</CustomText>
+                        </CustomView>
+                      </>}
                     </CustomView>
-                  </>}
+                  </CustomView>
                   <View style={styles.FlexGap} />
 
-                  {amountYouShouldGet < amountYouWillGet && <CustomText numberOfLines={1} style={styles.DefaultSummaryValueNoDiscount}>
-                    {currencySymbol}
-                    {amountYouShouldGet}
-                  </CustomText>}
-
-                  <CustomText numberOfLines={1} style={styles.DefaultSummaryValueBold}>
-                    {currencySymbol}
-                    {amountYouWillGet}
-                  </CustomText>
+                  {boughtAicMembership
+                    ? (
+                      <CustomView style={styles.AicLogoContainer}>
+                        {!!amount && (
+                          <CustomText style={styles.WalletAmountText}>
+                            {currencySymbol}
+                            {amountYouWillGet - selectedAicPackage.discountedPrice}
+                            {' + '}
+                          </CustomText>
+                        )}
+                        <CustomImage source={getImage('image_aic_logo')} style={styles.AicIcon} />
+                        <CustomText style={styles.AicText}>
+                          ALL-IN <CustomText>CLUB</CustomText>
+                        </CustomText>
+                      </CustomView>
+                    )
+                    : (
+                      <>
+                        {amountYouShouldGet < amountYouWillGet && !boughtAicMembership && <CustomText numberOfLines={1} style={styles.DefaultSummaryValueNoDiscount}>
+                          {currencySymbol}
+                          {amountYouShouldGet}
+                        </CustomText>}
+                        <CustomText numberOfLines={1} style={styles.DefaultSummaryValueBold}>
+                          {currencySymbol}
+                          {amountYouWillGet}
+                        </CustomText>
+                      </>)}
                 </View>
               </CustomLinearGradient>
 
@@ -305,7 +371,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
                   <SVGS.Info />
                 </CustomTouchableOpacity>
                 <View style={styles.FlexGap} />
-                { depositData.processingFeesTotal && depositData.processingFeesTotal > depositData.processingFeesTotalDisc
+                {depositData.processingFeesTotal && depositData.processingFeesTotal > depositData.processingFeesTotalDisc
                   ? <CustomText numberOfLines={1} style={styles.DefaultSummaryValueNoDiscount}>
                     {currencySymbol}
                     {depositData.processingFeesTotal}
@@ -345,7 +411,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
           </Collapsible>
           {showTotalSummary ? <View style={styles.GreyLine} /> : null}
 
-          <CustomTouchableOpacity disabled= {!isPaymentEnabled} hitSlop={hitSlop} onPress={toggleShowSummary} activeOpacity={1} style={ styles.TotalAmountContainer}>
+          <CustomTouchableOpacity disabled={!isPaymentEnabled} hitSlop={hitSlop} onPress={toggleShowSummary} activeOpacity={1} style={styles.TotalAmountContainer}>
             <CustomText numberOfLines={1} style={styles.TotalHeading}>
               Total Payable
             </CustomText>
@@ -372,7 +438,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
           </CustomTouchableOpacity>
 
           <View style={styles.ButtonContainer}>
-            <CustomTouchableOpacity disabled = {!isPaymentEnabled} style={ isPaymentEnabled ? styles.ButtonStyle : styles.ButtonStyleDisabled } onPress={onDepositPress} debounceDelay={paymentButtonsDebounce}>
+            <CustomTouchableOpacity disabled={!isPaymentEnabled} style={isPaymentEnabled ? styles.ButtonStyle : styles.ButtonStyleDisabled} onPress={onDepositPress} debounceDelay={paymentButtonsDebounce}>
               <CustomText numberOfLines={1} style={styles.ButtonTextStyle}>
                 PAY {currencySymbol}
                 {userAmountForInvalidPaymentMethod} SECURELY
@@ -383,7 +449,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
       </Animated.View>
     )
     : null
-}
+})
 interface TotalAmountBottomSheetProps {
   show: boolean
   paymentMethod: PaymentMethodModes | 'unknown'
@@ -454,16 +520,20 @@ interface GatewayFees {
   feeGstRate: number
   requestedAmount: number
 }
-interface Gst{
+interface Gst {
   rate: number
   refundRate: number
   amount: number
   amountToBeRefunded: number
   refundBalanceType: number
 }
-interface PaymentStoreForBottomSheet{
+interface PaymentStoreForBottomSheet {
   gatewayFees: GatewayFees
   gstApplicableOnDeposit: boolean
   amountToBeCredited: number
   gst: Gst
+  aicMembershipDepositAmount: number
+  selectedAicPackage: AicPackageType
+  useWalletBalanceForAic: boolean
+  amount: number
 }

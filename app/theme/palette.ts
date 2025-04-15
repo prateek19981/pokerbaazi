@@ -1546,6 +1546,7 @@ export const palette = {
   gold33: '#332815',
   goldD8: '#D8D1C5',
   goldD8B: '#D8BB73',
+  gold49: 'rgba(193, 154, 74, 0.49)',
 
   primaryColor: '#0076E3',
   almostTransparent: 'rgba(0,0,0,0.01)',
@@ -1675,5 +1676,10 @@ export const palette = {
   errorDark: '#D13821',
   whitedull: '#ffffff52',
   brown1d: '#61471D',
-  orangeB01: '#FF6B01'
+  orangeB01: '#FF6B01',
+  brown46: 'rgba(181, 137, 46, 0.10)',
+  brown184: 'rgba(251, 236, 184, 0.10)',
+  brown462: 'rgba(181, 137, 46, 0.20)',
+  brown1842: 'rgba(251, 236, 184, 0.20)',
+  whitebrown54: 'rgba(255, 255, 255, 0.54)'
 }

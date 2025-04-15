@@ -12,6 +12,7 @@ import { PersonalisedTargetDetails } from '../personalised-target-details'
 import { TourneyDetails } from '../tourney-details'
 import { WithdrawDetails } from '../withdraw-details'
 import { AicRakebackDetail } from '../aic-rakeback-detail/aic-rakeback-detail'
+import { AicDetails } from '../aic-details'
 
 export const TransactionDetails = (props) => {
 
@@ -114,7 +115,11 @@ export const TransactionDetails = (props) => {
     return <PersonalisedTargetDetails {...commonProps} navigateToPersonalisedTarget={navigateToPersonalisedTarget} />
   } else if (isTypeGameplay) {
     return <GameplayDetails {...commonProps} navigateToHandHistory={navigateToHandHistory} />
-  } else {
+  }
+  else if (transactionType === TransactionType.AIC){
+    return <AicDetails {...commonProps} />
+  }
+  else {
     return <DefaultTransactionDetails {...commonProps} />
   }
 }

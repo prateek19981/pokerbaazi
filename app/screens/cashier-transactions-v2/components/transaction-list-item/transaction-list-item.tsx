@@ -77,13 +77,14 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
 
   const amount = isTourneyRefundWithGst ? transaction.winningAmount : (transaction.netCashBack || transaction.amount)
   const availableBalance = addIndianLocaleToNumber(transaction.balance)
+  const hasBoughtAicMembership = transactionType === TransactionType.AIC
 
   const cashierTransactionListItemData = useMemo(() => {
     const title = transaction.subType
     const time = getFormattedDate(transaction.date, DATE_FORMAT.DD_MMM_H_MM_A)
     const amountText = addIndianLocaleToNumber(amount)
     const amountType = transaction.amountType === 'debit' ? '-' : transaction.amountType === 'credit' ? '+' : Number(amount) > 0 ? (isTransactionFailed(status) ? '' : ((isTournamentBuyIn) ? '-' : isSubTypeWithdrawFeeRefund ? '+' : TransactionsConfig[transactionType].amountType)) : ''
-    const amountSubText = isDeposit ? (transaction.gatewayFeeRate ? `${transaction.gatewayFeeRate}% Processing fee` : '') : (isTransactionSuccess(status) || status === TransactionStatus.REVERTED ? `${isReward ? 'Total Reward' : 'Closing Bal.'} ₹${availableBalance}` : '')
+    const amountSubText = isDeposit ? (transaction.gatewayFeeRate ? `${transaction.gatewayFeeRate}% Processing fee` : '') : (isTransactionSuccess(status) || status === TransactionStatus.REVERTED ? hasBoughtAicMembership ? '' : `${isReward ? 'Total Reward' : 'Closing Bal.'} ₹${availableBalance}` : '')
     return { title, time, amountText, amountSubText, amountType, isReward }
   }, [transaction, transactionType])
 
@@ -158,8 +159,8 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
   }
 
   const renderListItem = () => {
-    if (transactionType === TransactionType.DEPOSIT) {
-      return <DepositListItem {...commonProps} />
+    if (transactionType === TransactionType.DEPOSIT || hasBoughtAicMembership) {
+      return <DepositListItem {...commonProps} hasBoughtAicMembership={hasBoughtAicMembership} />
     } else if (transactionType === TransactionType.WITHDRAWALS) {
       return <WithdrawListItem {...commonProps} onRevertPress={onRevertPress} showWithdrawRevertedAnimation={showWithdrawRevertedAnimation} setShowWithdrawRevertedAnimationId={setShowWithdrawRevertedAnimationId} instantWithdrawMessages={instantWithdrawMessages} />
     } else if (isTypeOfc) {
@@ -178,8 +179,9 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
   const depositCode = isSubTypeDeposit && !isTransactionFailed(status) && transaction.depositCode
   const isInstantWithdraw = transaction.withdrawType === WithdrawalType.INSTANT
 
-  const WrapperComponent = isAicWIthdrawOrTournyCard ? CustomLinearGradient : CustomView
-  const GradientColors = ['rgba(181, 137, 46, 0.10)', 'rgba(251, 236, 184, 0.10)']
+  const WrapperComponent = isAicWIthdrawOrTournyCard ? CustomLinearGradient : hasBoughtAicMembership ? CustomLinearGradient : CustomView
+
+  const GradientColors = hasBoughtAicMembership ? [colors.palette.whiteCF9, colors.palette.whiteCF9] : [colors.palette.brown46, colors.palette.brown184]
   return (
 
     <CustomTouchableOpacity
@@ -193,6 +195,7 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
         angle={101}
       >
         {renderListItem()}
+        {hasBoughtAicMembership && (<CustomImage source={getImage('image_aic_lines_down')} resizeMode='contain' style={styles.AicLinesBgDeposit}/>)}
 
         {(statusConfig.showDropDown || isTourneyRefund)
           ? (

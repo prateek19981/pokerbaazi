@@ -1,16 +1,16 @@
 import React, { useState } from 'react'
 import Collapsible from 'react-native-collapsible'
 
-import { CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { CustomImage, CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { round } from 'lodash'
 
 import { makeStyles } from './deposit-dynamic-breakup.styles'
-import { SVGS } from '@assets'
+import { getImage, SVGS } from '@assets'
 
-export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayFee = {}, paymentMode, userGstCollectionRate, onInfoIconPress, deductGstInTwoParts }: any) => {
+export const DepositDynamicBreakup = ({ amount: walletAmount, gstRate, gstRefundRate, gatewayFee = {}, paymentMode, userGstCollectionRate, onInfoIconPress, deductGstInTwoParts, selectedAicPackage, isAicMembershipAdded }: any) => {
 
   const { feeRate, discFeeRate, maxCap } = gatewayFee || {}
 
@@ -19,6 +19,8 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
   const styles = makeStyles(colors, isDark)
   const [collapsed, setCollapsed] = useState(true)
   const store = useStores()
+
+  const amount = (+walletAmount + (isAicMembershipAdded ? selectedAicPackage?.discountedPrice : 0))
 
   const hitSlop = { top: 10, bottom: 10, right: 10, left: 10 }
 
@@ -38,6 +40,7 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
   const processingFeeActuallyPaid = round(+((amount * discFeeRate) / 100), 2)
   const totalProcessingFee = processingFeeActuallyPaid
   const totalProcessingFeeToBePaid = processingFeeToBePaid
+  const gradientAicColors = [colors.palette.whitebrown54, colors.palette.white54]
 
   const gstNoteColors = !userGstCollectionRate
     ? (isDark ? ['rgba(0, 186, 242, 0.16)', 'rgba(32, 142, 247, 0.00)'] : ['rgba(0, 186, 242, 0.06)', 'rgba(32, 142, 247, 0.00)'])
@@ -73,7 +76,7 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
             trackEventCleverTap(TRACK_EVENTS.DEPOSIT_REQUEST_CLICK, store.AuthStore)
             setCollapsed(!collapsed)
           }}>
-            <Icon name={'play'} size={6} color={isDark ? colors.palette.white : colors.palette.black00} style={collapsed ? styles.ChevronUpIcon : styles.ChevronDownIcon}/>
+            <Icon name={'play'} size={6} color={isDark ? colors.palette.white : colors.palette.black00} style={collapsed ? styles.ChevronUpIcon : styles.ChevronDownIcon} />
           </CustomTouchableOpacity>
         </CustomView>
         <CustomText style={styles.Amount}>{currencySymbol}{userGstCollectionRate && collapsed ? amountYouWillGet : amount}</CustomText>
@@ -84,10 +87,10 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
             setCollapsed(!collapsed)
           }
         }}>
-          <CustomLinearGradient colors={ gstNoteColors } angle={180} style={styles.Gst100PercentContainer}>
+          <CustomLinearGradient colors={gstNoteColors} angle={180} style={styles.Gst100PercentContainer}>
             {userGstCollectionRate
               ? <SVGS.CoinIcon width={14} height={14} />
-              : <SVGS.CelebrationIcon width={22} height={21} style={styles.ConfettiIcon}/>}
+              : <SVGS.CelebrationIcon width={22} height={21} />}
             <CustomText style={styles.Gst100PercentText}>{userGstCollectionRate ? `${userGstCollectionRate}% of GST levied. Tap to see break down.` : 'Get 100% of requested amount as Deposit Balance'}</CustomText>
           </CustomLinearGradient>
         </CustomTouchableOpacity>
@@ -129,7 +132,7 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
             <CustomView style={styles.DepositRequestedContainer}>
               <CustomView style={styles.Row}>
                 <SVGS.CaretRight style={styles.CaretRight} />
-                <CustomText style={styles.GstApplicableHeading}>
+                <CustomText style={styles.GstApplicaoleHeading}>
                   GST paid by PokerBaazi
                 </CustomText>
                 <CustomView style={styles.TaxComputationIndex}>
@@ -162,7 +165,24 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
             <CustomText style={styles.SubText}>{'credited to your Deposit Balance'}</CustomText>
           </CustomView>}
 
-          <CustomLinearGradient colors={[isDark ? 'rgba(0, 169, 75, 0.15)' : colors.palette.green00A, isDark ? 'rgba(32, 142, 247, 0.00)' : colors.palette.green2080]} style={styles.GreenGradientContainer}>
+          {isAicMembershipAdded && <CustomView style={styles.DepositRequestedContainer}>
+            <CustomView style={styles.Row}>
+              <CustomText style={styles.GstApplicableHeading}>
+                ALL-IN CLUB Membership Amount
+              </CustomText>
+              <CustomView style={styles.TaxComputationIndex}>
+                <CustomText style={styles.TaxComputationIndexText}>D</CustomText>
+              </CustomView>
+              <CustomView style={styles.FlexGap} />
+              <CustomText numberOfLines={1} style={styles.GstApplicable}>
+                {currencySymbol}
+                {selectedAicPackage?.discountedPrice}
+              </CustomText>
+            </CustomView>
+            <CustomText style={styles.SubText}>{`${selectedAicPackage.packageName} membership`}</CustomText>
+          </CustomView>}
+
+          <CustomLinearGradient colors={isDark ? ['rgba(0, 169, 75, 0.15)', 'rgba(32, 142, 247, 0.00)'] : isAicMembershipAdded ? gradientAicColors : [colors.palette.green00A, colors.palette.green2080]} angle={isAicMembershipAdded ? 94 : isDark ? 180 : 0} style={styles.GreenGradientContainer} useAngle={true}>
             <CustomView style={styles.LimitedOfferContainer}>
               <CustomView>
                 <CustomText style={styles.GstApplicableHeading}>You Will Get</CustomText>
@@ -180,19 +200,46 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
                       <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
                     </CustomView>
                   </>)}
+                  {(isAicMembershipAdded) && (<>
+                    <CustomText style={styles.GstApplicableHeading}>-</CustomText>
+                    <CustomView style={styles.TaxComputationIndex}>
+                      <CustomText style={styles.TaxComputationIndexText}>D</CustomText>
+                    </CustomView>
+                  </>)}
                 </CustomView>
               </CustomView>
               <CustomView style={styles.FlexGap} />
-
-              {amountYouShouldGet < amountYouWillGet && <CustomText numberOfLines={1} style={styles.GstApplicableActual}>
-                {currencySymbol}
-                {amountYouShouldGet}
-              </CustomText>}
-
-              <CustomText style={styles.AmountYouWillGet}>
-                {' '}{currencySymbol}
-                {amountYouWillGet}
-              </CustomText>
+              {isAicMembershipAdded
+                ? (
+                  <CustomView style={styles.AicLogoContainer}>
+                    {!!walletAmount && (
+                      <CustomText>
+                        {currencySymbol}
+                        {walletAmount}
+                        {' + '}
+                      </CustomText>
+                    )}
+                    <CustomImage source={getImage('image_aic_logo')} style={styles.AicIcon} />
+                    <CustomText style={styles.AicText}>
+                      ALL-IN <CustomText>CLUB</CustomText>
+                    </CustomText>
+                  </CustomView>
+                )
+                : (
+                  <>
+                    {amountYouShouldGet < amountYouWillGet && (
+                      <CustomText numberOfLines={1} style={styles.GstApplicableActual}>
+                        {currencySymbol}
+                        {amountYouShouldGet}
+                      </CustomText>
+                    )}
+                    <CustomText style={styles.AmountYouWillGet}>
+                      {' '}
+                      {currencySymbol}
+                      {amountYouWillGet}
+                    </CustomText>
+                  </>
+                )}
             </CustomView>
           </CustomLinearGradient>
 

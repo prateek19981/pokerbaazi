@@ -30,8 +30,8 @@ interface TicketProps {
 }
 
 export const DiscountTicketItem: React.FunctionComponent<TicketProps> = (props) => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
   const { data, containerStyle = {} } = props
   const { tournamentName, tournamentStartTimestamp, gtdAmount, firstRankPrizeAmount, totalBuyin, totalDiscountedBuyin, serverId, serverUrl, tourneyId, isPrizeTicket, prizeTicketCount, lobbyName, isNGE } = data
   const navigation = useNavigation()

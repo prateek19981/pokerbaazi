@@ -34,7 +34,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
 
   const store = useStores()
   const { depositInProcess, onDeposit } = useDeposit()
-  const { amount, upiList, appliedDepositCode, gstApplicableOnDeposit } = store.PaymentStore
+  const { amount, upiList, appliedDepositCode, gstApplicableOnDeposit, aicMembershipDepositAmount } = store.PaymentStore
   const [bottomSpace, setBottomSpace] = useState<BottomSpace>(BottomSpace.SheetClosed)
   const [showDepositBreakupModal, setShowDepositBreakupModal] = useState(false)
   const { paymentModesLowSuccessRate, disableDownMethods } = store.AppStaticConfigStore.cashierConfig
@@ -67,7 +67,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
     store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.UPI)
     trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
       clicked_item_text: selectedUpi?.name || PaymentMethods.UPI,
-      selected_amount: amount,
+      selected_amount: amount + aicMembershipDepositAmount,
       payment_method: PaymentMethods.UPI,
       deposit_code: appliedDepositCode || ''
     })

@@ -10,13 +10,14 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { addCommasToNumber, convertNumberToCommasKLC, formatNumber } from '@baazi-games/js-common-utils'
 import { LimitType, SNACKBAR_STATUS } from '@constants'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { getDifferenceInDays, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { DepositDynamicBreakup } from '../deposit-dynamic-breakup'
 import { PaymentTextInput } from '../payment-text-input'
 import { ZoomIn } from 'react-native-reanimated'
 import { config } from '@config'
 import { PokerBreakNudge } from '@components'
 import { getImage } from '@assets'
+import { AicMembershipCard } from '../aic-membership-card'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -71,8 +72,14 @@ export const AddCashCardView = observer(
       gstRate,
       gstRefundRate,
       userGstCollectionRate,
-      deductGstInTwoParts
+      deductGstInTwoParts,
+      isAicMembershipAdded,
+      selectedAicPackage
     } = store.PaymentStore
+
+    const { startShowRenewDays = 7 } = store.AppStaticConfigStore.aicConfig || {}
+
+    const { aicMemberData, aicPackageList } = store.AICStore
 
     const { available, consumed, availableCount, consumedCount, typeAmount, typeCount, perTxnLimit } = depositLimits
     const { suggestedAddCashAmounts } = store.AppStaticConfigStore
@@ -83,6 +90,8 @@ export const AddCashCardView = observer(
     const currencySymbol = '₹'
 
     const isDepositBlocked = isAccountBlocked || isPokerBreakActive
+
+    const showAicComponent = (aicPackageList?.length > 0 && aicMemberData?.aicMember && getDifferenceInDays(aicMemberData?.membershipExpiryDate) < startShowRenewDays)
 
     const updateDepositAmount = (text: string): void => {
       let transformedString = text.split(',').join('')
@@ -103,8 +112,8 @@ export const AddCashCardView = observer(
     const onAddCash = (): void => {
       Keyboard.dismiss()
       setIsDepositLoading(true)
-      store.PaymentStore.updateDepositAmount(parseInt(value))
-      if (+value < minimumDeposit || +value < minDepositForAppliedCode) {
+      store.PaymentStore.updateDepositAmount(parseInt(value) || 0)
+      if ((+value < minimumDeposit || +value < minDepositForAppliedCode) && !(isAicMembershipAdded && +value === 0)) {
         store.ToasterStore.showSnackbar({
           id: ScreenId,
           status: SNACKBAR_STATUS.ERROR,
@@ -112,7 +121,17 @@ export const AddCashCardView = observer(
           dynamicValues: { AMOUNT: Math.max(minDepositForAppliedCode, minimumDeposit) }
         })
       } else {
-        trackEventCleverTap(TRACK_EVENTS.DEPOSIT_ATTEMPT, store.AuthStore, { amount: store.PaymentStore.amount }, true)
+        trackEventCleverTap(
+          TRACK_EVENTS.DEPOSIT_ATTEMPT,
+          store.AuthStore,
+          {
+            amount: store.PaymentStore.amount + (isAicMembershipAdded ? selectedAicPackage?.discountedPrice : 0),
+            deposit_aic_membership_checked: isAicMembershipAdded,
+            aic_plan_type: isAicMembershipAdded ? selectedAicPackage?.packageName : '',
+            plan_value: isAicMembershipAdded ? selectedAicPackage?.discountedPrice : 0
+          },
+          true
+        )
         navigation.navigate('CashierAddCashMethod', { goBackRoute, goBackRouteParams })
       }
       setIsDepositLoading(false)
@@ -170,6 +189,7 @@ export const AddCashCardView = observer(
           }
         }
       }
+
       if (!isValidDepositAmount && !isError) {
         return null
       }
@@ -180,10 +200,12 @@ export const AddCashCardView = observer(
             isLimitExceeded ? styles.ErrorBackground : isLimitExceededInitiallly && styles.ErrorBorderColor
           ]}
         >
-          <CustomView style={styles.TriangleContainer}>
-            <CustomView style={[styles.Triangle, isError && styles.TriangleError]} />
-            <CustomView style={[styles.TriangleInside, isError && styles.TriangleInsideError]} />
-          </CustomView>
+          {!showAicComponent && (
+            <CustomView style={styles.TriangleContainer}>
+              <CustomView style={[styles.Triangle, isError && styles.TriangleError]} />
+              <CustomView style={[styles.TriangleInside, isError && styles.TriangleInsideError]} />
+            </CustomView>
+          )}
           {isValidDepositAmount && (
             <CustomView>
               <CustomView style={styles.DepositBreakupContainer}>
@@ -197,6 +219,8 @@ export const AddCashCardView = observer(
                     paymentMode={!!paymentMode}
                     onInfoIconPress={onInfoIconPress}
                     deductGstInTwoParts={deductGstInTwoParts}
+                    isAicMembershipAdded={isAicMembershipAdded}
+                    selectedAicPackage={selectedAicPackage}
                   />
                 }
               </CustomView>
@@ -289,7 +313,7 @@ export const AddCashCardView = observer(
               )
             )}
 
-          {renderAmountValidations()}
+          {!showAicComponent && renderAmountValidations()}
 
           <CustomView style={[styles.AddDefaultMoneyContainer, isDepositBlocked && styles.PokerBreakOpacity]}>
             {(amountSuggestions || suggestedAddCashAmounts).map((item, index) => (
@@ -309,6 +333,12 @@ export const AddCashCardView = observer(
               </CustomTouchableOpacity>
             ))}
           </CustomView>
+          {showAicComponent && (
+            <>
+              <AicMembershipCard />
+              {renderAmountValidations()}
+            </>
+          )}
           {isDepositBlocked &&
           <CustomView>{
             isAccountBlocked ?

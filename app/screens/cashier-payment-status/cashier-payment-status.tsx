@@ -35,6 +35,8 @@ import Collapsible from 'react-native-collapsible'
 import { getImage, Lotties, SVGS } from '@assets'
 import { BrowserView } from '../browser-view'
 import { config } from '@config'
+import { AicCard } from './components/aic-card'
+import { AicCongratulationsScreen } from '@screens'
 
 const SUCCESS_BUTTONS = {
   HomeCashGames: 'PLAY CASH GAMES',
@@ -146,8 +148,12 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
   const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
 
   const isAppMinimized = store.isAppMinimized
-  const { amount, paymentStatusInfo } = store.PaymentStore
+  const { amount, paymentStatusInfo, aicMembershipDepositAmount } = store.PaymentStore
+  const { aicPackageList } = store.AICStore
   const { totalBalance, pendingDeposits } = store.CashierStore
+
+  const isMembershipAdded = paymentStatusInfo?.membershipDetails?.status === 'Success'
+  const selectedAicPackage = isMembershipAdded ? (aicPackageList.find((item) => item.packageId === paymentStatusInfo?.membershipDetails?.membershipId) || null) : null
 
   const { depositCode, rcb, tickets, depositCodeDesc, fppBonus } = paymentStatusInfo || {}
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
@@ -261,6 +267,12 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
     </CustomView>)
   }
 
+  if ((!amount || +amount <= 0) && isMembershipAdded ) {
+    return (
+      <AicCongratulationsScreen route={{ params: { expiryDate: paymentStatusInfo?.membershipDetails?.membershipValidTill, isRenew: paymentStatusInfo?.membershipDetails?.type === 'renew' } }} />
+    )
+  }
+
   return (
     <CustomView style={styles.SuccessScreenContainer}>
       <CustomView style={styles.PixelEventContainer}>
@@ -283,7 +295,7 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
       <CustomView style={styles.AmountDetailsContainer}>
         <CustomView style={styles.AmountLottieViewContainer}>
           <CustomView>
-            <CustomText style={styles.AmountText}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
+            <CustomText style={styles.AmountText}>₹{convertNumberToCommasKLC(amount + (isMembershipAdded ? 0 : aicMembershipDepositAmount), false, true)}</CustomText>
             <CustomText style={styles.AmountSubText}>{'Money Added Successfully'}</CustomText>
             <CustomText style={styles.TotalBalance}>
               {'Updated PokerBaazi Balance '}
@@ -330,12 +342,12 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
         <CustomView>
           <Collapsible collapsed={!showTotalSummary}>
             <CustomView style={styles.DepositContainerMargin}>
-              <DepositBreakupGst data={currentPaymentInfo} />
+              <DepositBreakupGst data={currentPaymentInfo} selectedAicPackage={selectedAicPackage}/>
             </CustomView>
           </Collapsible>
         </CustomView>
       </CustomView>
-
+      {isMembershipAdded && selectedAicPackage && <AicCard validTillDate={paymentStatusInfo?.membershipDetails?.membershipValidTill}/> }
       {renderBirthdayOffer()}
 
       {!!depositCode && !isBirthdayOfferAvailable && (
@@ -401,7 +413,7 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
   const lottieRef = useRef<any>(null)
 
   const isAppMinimized = store.isAppMinimized
-  const { amount, paymentStatusInfo, selectedPaymentMethod } = store.PaymentStore
+  const { amount, paymentStatusInfo, selectedPaymentMethod, aicMembershipDepositAmount } = store.PaymentStore
   const { depositCode, minDepositForAppliedCode, txnid, updatedDate } = paymentStatusInfo || {}
   const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.DD_MMM_YYYY)
   const transactionTime = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.hh_mm_A)
@@ -434,7 +446,8 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
       couponApplied: depositCode,
       couponMinDeposit: minDepositForAppliedCode,
       goBackRoute,
-      goBackRouteParams
+      goBackRouteParams,
+      shouldFetchAicPackageData: false
     })
   }
 
@@ -450,7 +463,7 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
           <CustomText style={styles.PaymentDescription}>
             If money was deducted from your bank account, kindly contact your bank with the Transaction ID.
           </CustomText>
-          <CustomText style={styles.Amount}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
+          <CustomText style={styles.Amount}>₹{convertNumberToCommasKLC(amount + aicMembershipDepositAmount, false, true)}</CustomText>
         </View>
         <View style={styles.ButtonContainer}>
           <CustomTouchableOpacity style={[styles.Button, styles.FailedButton]} onPress={onTryAgainPress}>
@@ -504,6 +517,8 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   const { rcb, bonusStatus, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo || {}
   releaseDocument = 'KYC'
   const { goBackRoute, goBackRouteParams } = route?.params || {}
+
+  const isMembershipAdded = paymentStatusInfo?.membershipDetails?.status === 'Success'
 
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
   const [isLoading, setLoading] = useState(true)
@@ -605,7 +620,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   } else {
     return (
       <View style={styles.Container}>
-        {paymentStatus !== PaymentStatus.PENDING ? <ScreenHeader title={'Payment Status'} leftComponent={<View />} /> : null}
+        {(paymentStatus !== PaymentStatus.PENDING && !((!amount || +amount <= 0) && isMembershipAdded && paymentStatus === PaymentStatus.SUCCESS )) ? <ScreenHeader title={'Payment Status'} leftComponent={<View />} /> : null}
 
         <ScrollView contentContainerStyle={styles.ScrollView}>
           {[PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(paymentStatus)

@@ -7,7 +7,7 @@ import { CustomText, CustomTouchableOpacity, CustomView, LoadProgress, ScreenHea
 import { DIALOG_STATE, PaymentStatus, UserActions } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { getDifferenceInDays, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 import { makeStyles } from './cashier-add-cash.styles'
 import { Loader } from './components/loader/loader'
@@ -35,7 +35,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const [fetchingDepositLimits, setFetchingDepositLimits] = useState(false)
   const [isDepositLoading, setIsDepositLoading] = useState(false)
 
-  const { paymentStatusInfo, selectedPaymentMode, kycStatus, depositLimits, getAddCashAmountSuggestions } = store.PaymentStore
+  const { paymentStatusInfo, selectedPaymentMode, kycStatus, depositLimits, getAddCashAmountSuggestions, updatedAicMembershipData, setUseWalletBalanceForAic } = store.PaymentStore
   const { personalInformation, isUpdatingProfileDetails, isKycDone, getCashierRelatedData, userPartialBanned } = store.UserStore
   const { pokerBreakStatus, pokerBreakEndTime, setRgStatus } = store.ResponsibleGamingStore.PokerBreakStore
   const { limitPerDay, limitPerWeek, limitPerMonth } = store.ResponsibleGamingStore.DepositLimitStore
@@ -43,6 +43,10 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const {getCashierData} = store.CashierStore
   const { isAccountBlocked } =  store.AppStateStore
   const userFirestoreData = store.AppStateStore.fsUserData
+  const { aicMemberData, getAicPackageList } = store.AICStore
+  const { startShowRenewDays } = store.AppStaticConfigStore.aicConfig || {}
+
+  const isAicRenewEnabled = getDifferenceInDays(aicMemberData?.membershipExpiryDate) < startShowRenewDays
 
   const isDepositBlocked = isAccountBlocked || pokerBreakStatus
 
@@ -57,7 +61,8 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     couponMinDeposit = isLastDepositFailed ? paymentStatusInfo.minDepositForAppliedCode : '',
     goBackRoute,
     goBackRouteParams,
-    transactionPaymentModeDetails
+    transactionPaymentModeDetails,
+    shouldFetchAicPackageData = true
   } = route.params || {}
 
   const { depositInProcess, onDeposit } = useDeposit()
@@ -109,12 +114,16 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   }, [userFirestoreData])
 
   useEffect(() => {
-    (async (): void => {
+    (async (): Promise<void> => {
       setLoadingStatus(true)
+      shouldFetchAicPackageData && updatedAicMembershipData({})
+      setUseWalletBalanceForAic(false)
       if (!personalInformation.firstName || personalInformation.firstName === 'none') {
         await store.UserStore.getProfileDetails(ScreenId, ['personal_info'])
       }
       const promise = [ getCashierRelatedData(), getCashierData(), getAddCashAmountSuggestions(), getPromoCodes(ScreenId, 'all', true)]
+      if (aicMemberData?.aicMember && isAicRenewEnabled && shouldFetchAicPackageData) promise.push(getAicPackageList())
+
       await Promise.all(promise)
       setLoadingStatus(false)
     })()

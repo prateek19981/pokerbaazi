@@ -3,7 +3,6 @@ import React, { useState } from 'react'
 import { makeStyles } from './aic-current-week-summary.styles'
 import { CustomImage, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import Collapsible from 'react-native-collapsible'
-import { DATE_FORMAT, getFormattedDate } from '@services'
 import { getImage } from '@assets'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { StoreRef } from '@models'
@@ -12,14 +11,14 @@ export const AicCurrentWeekRakebackSummary = (props) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
-  const { currentWeekRakeback, containerStyle } = props
+  const { currentWeekRakeback, containerStyle, testId } = props
 
   const [weeklySummaryCollapsed, setWeeklySummaryCollapsed] = useState(false)
 
   return (
     <>
       {currentWeekRakeback?.totalRakeback > 0 && (
-        <CustomView style={[styles.WeeklySummaryContainer, containerStyle]}>
+        <CustomView style={[styles.WeeklySummaryContainer, containerStyle]} testID={testId}>
           <CustomView style={styles.Row}>
             <CustomView style={styles.TotalSavingsContainer}>
               <CustomText style={styles.WeeklySummaryTitle}>{'Cashback Breakdown - Current Week'}</CustomText>
@@ -27,7 +26,7 @@ export const AicCurrentWeekRakebackSummary = (props) => {
           </CustomView>
           <CustomView>
             <CustomView style={styles.WeeklyDetailRow}>
-              <CustomText style={styles.EarningDetailTitle}>{'Cashback Accrued'}</CustomText>
+              <CustomText style={styles.EarningDetailTitle}>{'Cashback Accumulated'}</CustomText>
               <CustomTouchableOpacity
                 style={styles.ChevronIconContainer}
                 onPress={() => {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
-import { CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView } from '@components'
+import { CustomImage, CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView } from '@components'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './deposit-breakup-gst.styles'
@@ -9,8 +9,8 @@ import { TransactionStatus } from '@constants'
 import { fixedToDecimal } from '@baazi-games/js-common-utils'
 import { addCommasToNumber, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
-import { SVGS } from '@assets'
-export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downloadInvoice = () => {}, containerStyle }: any) => {
+import { getImage, SVGS } from '@assets'
+export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downloadInvoice = () => { }, containerStyle, selectedAicPackage = {} }: any) => {
   const getDepositDataFrom = (data: any) => {
     const gatewayFee: {
       feeRate: number
@@ -37,7 +37,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
       totalAmountWithFeeGst: data?.gatewayFees?.totalAmountWithFeeGst,
       totalAmountWithDiscFeeGst: data?.gatewayFees?.totalAmountWithDiscFeeGst,
       maxCap: Number(data?.gatewayFees?.maxCap),
-      feeGstRate: Number(data?.gatewayFees?.feeGstRate),
+      feeGstRate: Number(data?.gatewayFees?.feeGstRate)
     }
 
     return {
@@ -55,7 +55,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
       },
       limitedOffer: Number((gatewayFee.totalAmountWithFeeGst - gatewayFee.totalAmountWithDiscFeeGst)?.toFixed(2)),
       totalActual: gatewayFee.totalAmountWithFeeGst, // strikethrough
-      total: gatewayFee.totalAmountWithDiscFeeGst,
+      total: gatewayFee.totalAmountWithDiscFeeGst
     }
   }
 
@@ -68,6 +68,10 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
   const ifLimitedOffer = depositData?.limitedOffer > 0
   const showLimitedOfferStrip = !gstApplicableOnDeposit && ifLimitedOffer
 
+  const membershipData = data?.membershipDetails
+
+  const boughtAicMembership = membershipData?.status === 'Success' && selectedAicPackage
+
   const amountYouWillGet = Number((Number(amountToBeCredited) + Number(amountToBeRefunded))?.toFixed(2))
   const amountYouShouldGet = Number(amountToBeCredited)
 
@@ -79,14 +83,22 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
   const store = useStores()
   const hitSlop = { top: 10, bottom: 10, right: 10, left: 10 }
 
+  const gradientAicColors = [colors.palette.whitebrown54, colors.palette.white54]
+
   const progressCallback = (res) => {
-    const downloadPrecentage = res.bytesWritten * 100 / res.contentLength
+    const downloadPrecentage = (res.bytesWritten * 100) / res.contentLength
     setDownloadPrecentage(fixedToDecimal(downloadPrecentage, 0, false, false))
   }
 
   const downloadFile = () => {
-    (async () => {
-      trackEventCleverTap(TRACK_EVENTS.DOWNLOAD_INVOICE, store.AuthStore, { screenName: store.NavigationState.currentRouteName || "" }, true, true)
+    ; (async () => {
+      trackEventCleverTap(
+        TRACK_EVENTS.DOWNLOAD_INVOICE,
+        store.AuthStore,
+        { screenName: store.NavigationState.currentRouteName || '' },
+        true,
+        true
+      )
       setDownloadPrecentage(0)
       setDownloading(true)
       await downloadInvoice(data?.transId, progressCallback)
@@ -102,11 +114,8 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
   if (isDownloadInvoice) {
     return (
       <View style={styles.DepositContainer}>
-
         <View style={styles.DepositRequestedContainer}>
-          <CustomText style={styles.GstApplicableHeading}>
-            GST Applicable @{rate}%
-          </CustomText>
+          <CustomText style={styles.GstApplicableHeading}>GST Applicable @{rate}%</CustomText>
           <View style={styles.FlexGap} />
           <CustomText style={styles.GstApplicable}>
             -{currencySymbol}
@@ -114,22 +123,30 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
           </CustomText>
         </View>
 
-        {!!amountToBeRefunded && <View style={styles.DepositRequestedContainer}>
-          <CustomText style={styles.LimitedOfferHeading}>Discount</CustomText>
-          <View style={styles.FlexGap} />
-          <CustomText style={styles.LimitedOffer}>
-            +{currencySymbol}
-            {addCommasToNumber(amountToBeRefunded)}
-          </CustomText>
-        </View>}
+        {!!amountToBeRefunded && (
+          <View style={styles.DepositRequestedContainer}>
+            <CustomText style={styles.LimitedOfferHeading}>Discount</CustomText>
+            <View style={styles.FlexGap} />
+            <CustomText style={styles.LimitedOffer}>
+              +{currencySymbol}
+              {addCommasToNumber(amountToBeRefunded)}
+            </CustomText>
+          </View>
+        )}
 
         <View style={styles.ProcessingFeeContiainer}>
           <CustomText style={styles.ProcessingFeesHeading}>Processing Fee (Incl. of GST)</CustomText>
           <View style={styles.FlexGap} />
-          {depositData.processingFeesTotalDisc ? <CustomText style={styles.ProcessingFees}>
-            +{currencySymbol}
-            {addCommasToNumber(depositData.processingFeesTotalDisc)}
-          </CustomText> : <CustomText style={styles.FreeText}>FREE</CustomText> }
+          {depositData.processingFeesTotalDisc
+            ? (
+              <CustomText style={styles.ProcessingFees}>
+                +{currencySymbol}
+                {addCommasToNumber(depositData.processingFeesTotalDisc)}
+              </CustomText>
+            )
+            : (
+              <CustomText style={styles.FreeText}>FREE</CustomText>
+            )}
         </View>
 
         <View style={styles.TotalAmountPaid}>
@@ -141,15 +158,19 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
           </CustomText>
         </View>
 
-          <View style={styles.GreyLine} />
+        <View style={styles.GreyLine} />
 
-        {showDownloadInvoiceButton() && <CustomView style={styles.DownloadInvoiceContainer}>
-          <CustomTouchableOpacity disabled={downloading} onPress={downloadFile} style={styles.DownloadInvoiceButton} hitSlop={hitSlop}>
-            {downloading && <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />}
-            <CustomText style={styles.DownloadInvoiceText}>{downloading ? (downloadPrecentage > 0 && (downloadPrecentage + '%')) : 'Download Invoice'}</CustomText>
-            { !downloading && (isDark ? <SVGS.DownloadIconDark /> : <SVGS.DownloadIcon />)}
-          </CustomTouchableOpacity>
-        </CustomView>}
+        {showDownloadInvoiceButton() && (
+          <CustomView style={styles.DownloadInvoiceContainer}>
+            <CustomTouchableOpacity disabled={downloading} onPress={downloadFile} style={styles.DownloadInvoiceButton} hitSlop={hitSlop}>
+              {downloading && <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />}
+              <CustomText style={styles.DownloadInvoiceText}>
+                {downloading ? downloadPrecentage > 0 && downloadPrecentage + '%' : 'Download Invoice'}
+              </CustomText>
+              {!downloading && (isDark ? <SVGS.DownloadIconDark /> : <SVGS.DownloadIcon />)}
+            </CustomTouchableOpacity>
+          </CustomView>
+        )}
       </View>
     )
   }
@@ -170,9 +191,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
 
       <View style={styles.GstApplicableContainer}>
         <CustomView style={styles.Row}>
-          <CustomText style={styles.GstApplicableHeading}>
-            GST Applicable
-          </CustomText>
+          <CustomText style={styles.GstApplicableHeading}>GST Applicable</CustomText>
           <CustomView style={styles.TaxComputationIndex}>
             <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
           </CustomView>
@@ -185,128 +204,189 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
         <CustomText style={styles.SubText}>{`@${rate}% on all Deposits`}</CustomText>
       </View>
 
-      {isGstBorneByUser && !!amountToBeRefunded && <>
+      {isGstBorneByUser && !!amountToBeRefunded && (
+        <>
+          <View style={styles.GstApplicableContainer}>
+            <CustomView style={styles.Row}>
+              <SVGS.CaretRight style={styles.CaretRight} />
+              <CustomText style={styles.GstApplicableHeading}>GST paid by you</CustomText>
+              <View style={styles.FlexGap} />
+              <CustomText style={styles.GstApplicable}>
+                {currencySymbol}
+                {addCommasToNumber(gstPaid)}
+              </CustomText>
+            </CustomView>
+          </View>
+          <View style={styles.GstApplicableContainer}>
+            <CustomView style={styles.Row}>
+              <SVGS.CaretRight style={styles.CaretRight} />
+              <CustomText style={styles.GstApplicableHeading}>GST paid by PokerBaazi</CustomText>
+              <CustomView style={styles.TaxComputationIndex}>
+                <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+              </CustomView>
+              <View style={styles.FlexGap} />
+              <CustomText style={styles.LimitedOffer}>
+                {currencySymbol}
+                {addCommasToNumber(amountToBeRefunded)}
+              </CustomText>
+            </CustomView>
+            <CustomText style={[styles.SubText, styles.CaretRightDiff]}>{'Credited to your Deposit balance'}</CustomText>
+          </View>
+        </>
+      )}
+
+      {!isGstBorneByUser && (
         <View style={styles.GstApplicableContainer}>
           <CustomView style={styles.Row}>
-            <SVGS.CaretRight style={styles.CaretRight} />
-            <CustomText style={styles.GstApplicableHeading}>
-              GST paid by you
-            </CustomText>
-            <View style={styles.FlexGap} />
-            <CustomText style={styles.GstApplicable}>
-              {currencySymbol}
-              {addCommasToNumber(gstPaid)}
-            </CustomText>
-          </CustomView>
-        </View>
-        <View style={styles.GstApplicableContainer}>
-          <CustomView style={styles.Row}>
-            <SVGS.CaretRight style={styles.CaretRight} />
-            <CustomText style={styles.GstApplicableHeading}>
-              GST paid by PokerBaazi
-            </CustomText>
+            <CustomText style={styles.GstApplicableHeading}>Discount</CustomText>
             <CustomView style={styles.TaxComputationIndex}>
               <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
             </CustomView>
             <View style={styles.FlexGap} />
-            <CustomText style={styles.LimitedOffer}>
+            <CustomText numberOfLines={1} style={styles.LimitedOffer}>
               {currencySymbol}
               {addCommasToNumber(amountToBeRefunded)}
             </CustomText>
           </CustomView>
-          <CustomText style={[styles.SubText, styles.CaretRightDiff]}>{`Credited to your Deposit balance`}</CustomText>
+          <CustomText style={styles.SubText}>{'credited to your Deposit Balance'}</CustomText>
         </View>
-      </>}
+      )}
 
-      {!isGstBorneByUser && <View style={styles.GstApplicableContainer}>
-        <CustomView style={styles.Row}>
-          <CustomText style={styles.GstApplicableHeading}>
-            Discount
-          </CustomText>
-          <CustomView style={styles.TaxComputationIndex}>
-            <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+      {boughtAicMembership && (
+        <View style={styles.GstApplicableContainer}>
+          <CustomView style={styles.Row}>
+            <CustomText style={styles.GstApplicableHeading}>ALL-IN CLUB Membership Amount</CustomText>
+            <CustomView style={styles.TaxComputationIndex}>
+              <CustomText style={styles.TaxComputationIndexText}>D</CustomText>
+            </CustomView>
+            <View style={styles.FlexGap} />
+            <CustomText numberOfLines={1} style={styles.GstApplicable}>
+              {currencySymbol}
+              {addCommasToNumber(selectedAicPackage?.discountedPrice)}
+            </CustomText>
           </CustomView>
-          <View style={styles.FlexGap} />
-          <CustomText numberOfLines={1} style={styles.LimitedOffer}>
-            {currencySymbol}
-            {addCommasToNumber(amountToBeRefunded)}
-          </CustomText>
-        </CustomView>
-        <CustomText style={styles.SubText}>{'credited to your Deposit Balance'}</CustomText>
-      </View>}
-
-      <CustomLinearGradient colors={[isDark ? 'rgba(0, 169, 75, 0.15)' : colors.palette.green00A, isDark ? 'rgba(32, 142, 247, 0.00)' : colors.palette.green2080]} style={styles.GreenGradientContainer}>
+          <CustomText style={styles.SubText}>{`${selectedAicPackage?.packageName} membership`}</CustomText>
+        </View>
+      )}
+      <CustomLinearGradient colors={isDark ? ['rgba(0, 169, 75, 0.15)', 'rgba(32, 142, 247, 0.00)'] : boughtAicMembership ? gradientAicColors : [colors.palette.green00A, colors.palette.green2080]} angle={boughtAicMembership ? 94 : isDark ? 180 : 0} style={styles.GreenGradientContainer} useAngle={true}>
         <View style={styles.LimitedOfferContainer}>
-          <CustomText style={styles.GstApplicableHeading}>You Will Get</CustomText>
-          <CustomView style={styles.TaxComputationIndex}>
-            <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
+          <CustomView style={boughtAicMembership ? styles.CalculationContainer : styles.Row}>
+            <CustomText style={styles.GstApplicableHeading}>You Will Get</CustomText>
+            <CustomView style={styles.Row}>
+              <CustomView style={styles.TaxComputationIndex}>
+                <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
+              </CustomView>
+              <CustomText style={styles.GstApplicableHeading}>-</CustomText>
+              <CustomView style={styles.TaxComputationIndex}>
+                <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
+              </CustomView>
+              {!!amountToBeRefunded && (
+                <>
+                  <CustomText style={styles.GstApplicableHeading}>+</CustomText>
+                  <CustomView style={styles.TaxComputationIndex}>
+                    <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+                  </CustomView>
+                </>
+              )}
+              {boughtAicMembership && (
+                <>
+                  <CustomText style={styles.GstApplicableHeading}>-</CustomText>
+                  <CustomView style={styles.TaxComputationIndex}>
+                    <CustomText style={styles.TaxComputationIndexText}>D</CustomText>
+                  </CustomView>
+                </>
+              )}
+            </CustomView>
           </CustomView>
-          <CustomText style={styles.GstApplicableHeading}>-</CustomText>
-            <CustomView style={styles.TaxComputationIndex}>
-              <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
-            </CustomView>
-          { !!amountToBeRefunded && <>
-            <CustomText style={styles.GstApplicableHeading}>+</CustomText>
-            <CustomView style={styles.TaxComputationIndex}>
-              <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
-            </CustomView>
-          </>}
           <View style={styles.FlexGap} />
+          {boughtAicMembership
+            ? (
+              <CustomView style={styles.AicLogoContainer}>
+                <CustomText style={styles.AmountYouWillGet}>
+                  {currencySymbol}
+                  {amountYouWillGet - selectedAicPackage.discountedPrice}
+                  {' + '}
+                </CustomText>
+                <CustomImage source={getImage('image_aic_logo')} style={styles.AicIcon} />
+                <CustomText style={styles.AicText}>
+                  ALL-IN <CustomText>CLUB</CustomText>
+                </CustomText>
+              </CustomView>
+            )
+            : (
+              <>
+                {amountYouShouldGet < amountYouWillGet && !boughtAicMembership && (
+                  <CustomText numberOfLines={1} style={styles.GstApplicableActual}>
+                    {currencySymbol}
+                    {amountYouShouldGet}
+                  </CustomText>
+                )}
 
-          {amountYouShouldGet < amountYouWillGet && <CustomText numberOfLines={1} style={styles.GstApplicableActual}>
-            {currencySymbol}
-            {amountYouShouldGet}
-          </CustomText>}
-
-          <CustomText style={styles.AmountYouWillGet}>
-            {' '}{currencySymbol}
-            {addCommasToNumber(amountYouWillGet)}
-          </CustomText>
+                <CustomText style={styles.AmountYouWillGet}>
+                  {' '}
+                  {currencySymbol}
+                  {addCommasToNumber(amountYouWillGet)}
+                </CustomText>
+              </>
+            )}
         </View>
       </CustomLinearGradient>
 
-        <View style={styles.GreyLine} />
+      <View style={styles.GreyLine} />
 
       <View style={styles.ProcessingFeeContiainer}>
         <CustomText style={styles.ProcessingFeesHeading}>Processing Fee (Incl. of GST)</CustomText>
         <View style={styles.FlexGap} />
-        {depositData.processingFeesTotal && depositData.processingFeesTotal > depositData.processingFeesTotalDisc ? <CustomText style={styles.ProcessingFeesActual}>
-          +{currencySymbol}
-          {depositData.processingFeesTotal}{' '}
-        </CustomText> : null}
-        {
-        depositData.processingFeesTotalDisc ? <CustomText style={styles.ProcessingFees}>
-          +{currencySymbol}
-          {addCommasToNumber(depositData.processingFeesTotalDisc)}
-        </CustomText> : <CustomText style={styles.FreeText}>FREE</CustomText> }
+        {depositData.processingFeesTotal && depositData.processingFeesTotal > depositData.processingFeesTotalDisc
+          ? (
+            <CustomText style={styles.ProcessingFeesActual}>
+              +{currencySymbol}
+              {depositData.processingFeesTotal}{' '}
+            </CustomText>
+          )
+          : null}
+        {depositData.processingFeesTotalDisc
+          ? (
+            <CustomText style={styles.ProcessingFees}>
+              +{currencySymbol}
+              {addCommasToNumber(depositData.processingFeesTotalDisc)}
+            </CustomText>
+          )
+          : (
+            <CustomText style={styles.FreeText}>FREE</CustomText>
+          )}
       </View>
 
-      {showLimitedOfferStrip ? (
-        <CustomLinearGradient colors={[colors.palette.green00A, colors.palette.green2080]} style={styles.GreenGradientContainer}>
-          <View style={styles.LimitedOfferContainer}>
-            <CustomText numberOfLines={1} style={styles.LimitedOfferHeading}>
-              Limited period offer for select users
-            </CustomText>
-            <View style={styles.FlexGap} />
-            <CustomText numberOfLines={1} style={styles.LimitedOffer}>
-              -{currencySymbol}
-              {addCommasToNumber(depositData.limitedOffer)}
-            </CustomText>
-          </View>
-        </CustomLinearGradient>
-      ) : null}
+      {showLimitedOfferStrip
+        ? (
+          <CustomLinearGradient colors={[colors.palette.green00A, colors.palette.green2080]} style={styles.GreenGradientContainer}>
+            <View style={styles.LimitedOfferContainer}>
+              <CustomText numberOfLines={1} style={styles.LimitedOfferHeading}>
+                Limited period offer for select users
+              </CustomText>
+              <View style={styles.FlexGap} />
+              <CustomText numberOfLines={1} style={styles.LimitedOffer}>
+                -{currencySymbol}
+                {addCommasToNumber(depositData.limitedOffer)}
+              </CustomText>
+            </View>
+          </CustomLinearGradient>
+        )
+        : null}
 
-        <View style={styles.GreyLine} />
+      <View style={styles.GreyLine} />
 
       <View style={styles.TotalDebitedContainer}>
         <CustomText style={styles.TotalDebitedHeading}>Total Amount Paid</CustomText>
         <View style={styles.FlexGap} />
-        {ifLimitedOffer ? (
-          <CustomText style={styles.TotalDebitedActual}>
-            {currencySymbol}
-            {depositData.totalActual}{' '}
-          </CustomText>
-        ) : null}
+        {ifLimitedOffer
+          ? (
+            <CustomText style={styles.TotalDebitedActual}>
+              {currencySymbol}
+              {depositData.totalActual}{' '}
+            </CustomText>
+          )
+          : null}
         <CustomText style={styles.TotalDebited}>
           {currencySymbol}
           {addCommasToNumber(depositData.total)}

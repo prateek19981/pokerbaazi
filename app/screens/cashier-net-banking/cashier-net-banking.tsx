@@ -37,7 +37,7 @@ export const CashierNetBanking: React.FunctionComponent = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { amount, filteredBankList, selectedPaymentMode, appliedDepositCode, recommendedNetBankingList, gstApplicableOnDeposit } = store.PaymentStore
+  const { amount, filteredBankList, selectedPaymentMode, appliedDepositCode, recommendedNetBankingList, gstApplicableOnDeposit, aicMembershipDepositAmount } = store.PaymentStore
   const { paymentModesLowSuccessRate, disableDownMethods } = store.AppStaticConfigStore.cashierConfig
   const { depositInProcess, onDeposit } = useDeposit()
   const [selectedBank, setSelectedBank] = useState(null)
@@ -67,7 +67,7 @@ export const CashierNetBanking: React.FunctionComponent = observer(() => {
     store.PaymentStore.updateSelectedPaymentMethod('netbanking')
     trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
       clicked_item_text: bank.label,
-      selected_amount: amount,
+      selected_amount: amount + aicMembershipDepositAmount,
       payment_method: PaymentMethods.NETBANKING,
       deposit_code: appliedDepositCode || ''
     })

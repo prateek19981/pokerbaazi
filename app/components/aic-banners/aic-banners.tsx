@@ -1,16 +1,21 @@
-import { getEmojiSource, getImage } from '@assets'
+import { EmojiPreset, getEmojiImage, getEmojiSource, getImage } from '@assets'
 import { Device } from '@baazi-games/rn-utils-device'
 import { CustomImage, CustomImageBackground, CustomLinearGradient, CustomLottieView, CustomText, CustomView, ReanimatedCarousel } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
-import React, { useEffect, useRef, useState } from 'react'
-import Animated, { interpolate, runOnJS, useAnimatedReaction, useAnimatedStyle } from 'react-native-reanimated'
-import { makeStyles } from './aic-banners.styles.ts'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import Animated, { interpolate, useAnimatedStyle } from 'react-native-reanimated'
 import { aicConfig } from '../../models/app-static-config/aic-config.ts'
+import { makeStyles } from './aic-banners.styles.ts'
 
 const bannerWidth = Device.screenWidth - 100
 
+const enum AicBannerType {
+  EMOJI= 'aicEmoji',
+  THEME = 'aicTheme',
+  AVATAR = 'aicAvatar'
+}
 interface IAICBanners {
   type: string
   title: string
@@ -29,36 +34,22 @@ interface ItemProps {
   imageStyle: ObjectType
   isImage: boolean
   lottieId: number
+  type: AicBannerType
+  activeIndex: number
+  isActive: boolean
 }
 
-const CustomItem: React.FC<ItemProps> = ({ item, index, animationValue, imageStyle, isImage, lottieId }) => {
+const CustomItem: React.FC<ItemProps> = React.memo(({ item, index, animationValue, imageStyle, isImage, lottieId, type, activeIndex, isActive }) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
   const lottieRef = useRef<any>(null)
 
-  // Define play and pause on the JS thread
-  const playLottie = () => {
-    lottieRef.current?.play?.()
-  }
+  const emoji = type === AicBannerType.EMOJI && EmojiPreset?.emojis?.find(emoji => Number(emoji.id) === lottieId)
+  const throwables = type === AicBannerType.THEME && EmojiPreset?.throwingObjects?.find(throwables => Number(throwables.id) === lottieId)
 
-  const pauseLottie = () => {
-    lottieRef.current?.pause?.()
-  }
-
-  useAnimatedReaction(
-    () => animationValue.value,
-    (value, prev) => {
-      if (value === 0 && prev !== 0) {
-        // Now centered — play
-        runOnJS(playLottie)()
-      } else if (prev === 0 && value !== 0) {
-        // Moved away — pause/stop
-        runOnJS(pauseLottie)()
-      }
-    },
-    [animationValue]
-  )
+  const staticImage = emoji || throwables
+  const isCentered = (activeIndex === index) && isActive
 
   const maskStyle = useAnimatedStyle(() => {
     const opacity = interpolate(animationValue.value, [-1, 0, 1], [0.4, 1, 0.4])
@@ -69,37 +60,42 @@ const CustomItem: React.FC<ItemProps> = ({ item, index, animationValue, imageSty
   }, [animationValue])
 
   return (
-    <Animated.View style={[styles.BannerImageContainer, maskStyle]} key={index}>
+    <Animated.View style={[styles.BannerImageContainer, maskStyle]}>
       <CustomView style={styles.BannerImageView}>
         {isImage
-          ? <CustomImage resizeMode={'contain'} style={[styles.BannerImageStyle, imageStyle]} source={{ uri: item?.imageUri }} />
-          : <CustomLottieView ref={lottieRef} source={getEmojiSource(lottieId)} style={[styles.BannerImageStyle, imageStyle]} autoPlay={false} loop={true} />
+          ? <CustomImage resizeMode={'contain'} style={[styles.BannerLottieStyle, imageStyle]} source={{ uri: item?.imageUri }} />
+          : (!isCentered && staticImage?.image) ? <CustomImage style={[styles.BannerImageStyle, imageStyle]} source={getEmojiImage(staticImage?.image)} resizeMode={'stretch'} />
+            : <CustomLottieView ref={lottieRef} source={getEmojiSource(lottieId)} style={[styles.BannerLottieStyle, imageStyle]} autoPlay={true} loop={true} />
         }
       </CustomView>
     </Animated.View>
   )
-}
+})
 
-const AicBannerAnimation = (props) => {
+const AicBannerAnimation = React.memo((props) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
-  const { images, imageStyle, lotties } = props
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  const { images, imageStyle, lotties, type, isActive } = props
 
   const carouselData = images?.length ? images : lotties
   const isImage = images?.length > 0
 
-  const renderItem = ({ item, index, animationValue }): React.JSX.Element => (
-    <CustomItem
-      key={index}
+  const renderItem = useCallback(({ item, index, animationValue }): React.JSX.Element =>
+    (<CustomItem
+      key={`${type}${index}`}
       index={index}
       animationValue={animationValue}
       item={isImage ? item : {}}
       isImage={isImage}
       imageStyle={imageStyle}
       lottieId={!isImage ? item : null}
-    />
-  )
+      type={type}
+      activeIndex={activeIndex}
+      isActive={isActive}
+    />), [images, activeIndex, isActive])
 
   const carousalConfig = {
     parallaxScrollingOffset: 50,
@@ -115,17 +111,18 @@ const AicBannerAnimation = (props) => {
         loop={true}
         autoPlayInterval={2000}
         width={bannerWidth / 2}
-        autoPlay={true}
+        autoPlay={isActive}
         enabled={false}
         data={carouselData}
         renderItem={renderItem}
         vertical={false}
         mode={'parallax'}
         modeConfig={carousalConfig}
+        onSnapToItem={(i) => setActiveIndex(i)}
       />
     </CustomView>
   )
-}
+})
 
 export const AicBanners: React.FC = observer(() => {
   const { colors } = useTheme()
@@ -141,20 +138,21 @@ export const AicBanners: React.FC = observer(() => {
   } = store.AppStaticConfigStore.aicConfig || aicConfig
 
   const [bannerList, setBannerList] = useState<IAICBanners[]>([])
+  const [activeIndex, setActiveIndex] = useState(0)
 
   useEffect(() => {
     const list: Array<{type: string; images?: []; lotties?: number[]; title: string; imageStyle: ObjectType}> = []
     if (aicEmojiLotties.length) {
       const bannerConfig = aicBannersConfig.aicEmoji
-      bannerConfig?.show && list.push({ type: 'aicEmoji', title: bannerConfig.title, imageStyle: bannerConfig.imageStyle, lotties: aicEmojiLotties })
+      bannerConfig?.show && list.push({ type: AicBannerType.EMOJI, title: bannerConfig.title, imageStyle: bannerConfig.imageStyle, lotties: aicEmojiLotties })
     }
     if (aicThrowablesLotties.length) {
       const bannerConfig = aicBannersConfig.aicTheme
-      bannerConfig?.show && list.push({ type: 'aicTheme', title: bannerConfig.title, imageStyle: bannerConfig.imageStyle, lotties: aicThrowablesLotties })
+      bannerConfig?.show && list.push({ type: AicBannerType.THEME, title: bannerConfig.title, imageStyle: bannerConfig.imageStyle, lotties: aicThrowablesLotties })
     }
     if (aicAvatar.length) {
       const bannerConfig = aicBannersConfig.aicAvatar
-      bannerConfig?.show && list.push({ type: 'aicAvatar', title: bannerConfig.title, imageStyle: bannerConfig.imageStyle, images: aicAvatar })
+      bannerConfig?.show && list.push({ type: AicBannerType.AVATAR, title: bannerConfig.title, imageStyle: bannerConfig.imageStyle, images: aicAvatar })
     }
     setBannerList(list)
   }, [aicEmojiLotties, aicThrowablesLotties, aicAvatar])
@@ -187,14 +185,17 @@ export const AicBanners: React.FC = observer(() => {
     </CustomView>
   )
 
-  const renderItem = ({ item, index }: { item: IAICBanners; index: number }): React.JSX.Element => (
+  const renderItem = useCallback(({ item, index }: { item: IAICBanners; index: number }): React.JSX.Element => (
     <CustomView style={styles.BannerContainer} key={index}>
       <CustomImageBackground source={getImage('image_aic_banner_bg')} style={styles.BannerView} resizeMode={'contain'}>
         <CustomText style={styles.BannerText}>{item.title}</CustomText>
-        <AicBannerAnimation images={item.images} imageStyle={item.imageStyle} lotties={item.lotties} />
+        {
+          <AicBannerAnimation isActive={index === activeIndex} images={item.images} imageStyle={item.imageStyle} lotties={item.lotties} type={item.type} />
+        }
       </CustomImageBackground>
     </CustomView>
-  )
+  ), [bannerList, activeIndex])
+
   const carousalConfig = {
     parallaxScrollingOffset: 100,
     parallaxScrollingScale: 1,
@@ -206,9 +207,9 @@ export const AicBanners: React.FC = observer(() => {
     <CustomView style={styles.AicBanners}>
       {HeaderRow('PRIVILEGES')}
       <ReanimatedCarousel
+        onSnapToItem={(i) => setActiveIndex(i)}
         height={(342 / 296) * (Device.screenWidth - 100)}
         loop={true}
-        autoPlayInterval={2000}
         width={Device.screenWidth}
         autoPlay={false}
         enabled

@@ -1,4 +1,4 @@
-import { ACTION_HISTORY_FILTERS_DEFAULT_STATE, AICActionHistoryConfig, AicBenefitsModalType, APP_ICONS, AppIconType, SNACKBAR_STATUS } from '@constants'
+import { ACTION_HISTORY_FILTERS_DEFAULT_STATE, AICActionHistoryConfig, AicBenefitsModalType, AicPackageType, APP_ICONS, AppIconType, SNACKBAR_STATUS } from '@constants'
 import { Api, DATE_FORMAT, formatDate, Logger, RNChangeIconService } from '@services'
 import { Device } from '@utils'
 import { flow, types } from 'mobx-state-tree'
@@ -79,6 +79,18 @@ const aicActions = (self) => ({
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'postAicPowerUpFailed', sentryLogText: 'postAicPowerUp' })
       Logger.log(`AICModel::postAicPowerUp - ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+    }
+  }),
+
+  postAicSubscribe: flow(function* (packageId: number, settingId: number) {
+    try {
+      const params = { package_id: packageId, setting_id: settingId }
+      const { msg } = yield Api.postAicSubscribe(params)
+      return msg
+    } catch (error)  {
+      self.rootStore.onApiError({ error, defaultError: 'postAicInviteData', sentryLogText: 'postAicInviteData' })
+      Logger.log(`Post aic subscribe: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      return ''
     }
   }),
 
@@ -180,7 +192,39 @@ const aicActions = (self) => ({
         powerUpEndTime: powerUpExpiryTime ?? self.otherAicMemberData?.[userId]?.powerUpEndTime
       }
     }
-  }
+  },
+
+  getAicPackageList: flow(function *(isAicMembershipAdded = false) {
+    try {
+      const data = yield Api.getAicPackageList()
+      const result = data.msg
+      const aicPackageList = result?.packages
+      const membershipExpiryDate = result?.membershipExpiryDate
+      if (aicPackageList) {
+        self.aicPackageList = aicPackageList
+        const selectedPackage = self.aicPackageList.find((ele) => ele.isRecommended) || self.aicPackageList[0]
+        self.rootStore.PaymentStore.updatedAicMembershipData(selectedPackage, isAicMembershipAdded)
+        self.rootStore.PaymentStore.setUseWalletBalanceForAic(false)
+        self.membershipExpiryDate = membershipExpiryDate
+      }
+    } catch (error) {
+      self.rootStore.onApiError({ error, defaultError: 'getAicPackageList', sentryLogText: 'getAicPackageList' })
+    }
+  }),
+
+  showAicBuyingModal: flow(function *() {
+    try {
+      yield self.getAicPackageList(true)
+      if (self.aicPackageList.length){
+        yield self.rootStore.CashierStore.getCashierData(false, false)
+        yield self.rootStore.PaymentStore.getAddCashAmountSuggestions(true)
+        self.setAicBuyingModalVisible(true)
+      }
+      return true
+    } catch {
+      return false
+    }
+  })
 })
 
 export const AICModel = types
@@ -213,7 +257,11 @@ export const AICModel = types
     aicBenefitsModalType: '' as AicBenefitsModalType | '',
     aicBenefitsModalData: {},
     showAppIconChangeCard: false,
-    appIconName: ''
+    appIconName: '',
+    aicPackageList: [] as Array<AicPackageType>,
+    aicBuyingModalVisible: false,
+    membershipExpiryDate: '',
+    isAicDataFetched: false
   }))
   .actions((self) => ({
     setShowAppIconChangeCard: (value: boolean): void => {
@@ -267,8 +315,31 @@ export const AICModel = types
       self.totalPages = { ...self.totalPages, [transactionType]: totalPages }
     },
 
-    updateAicMemberData: (aicMemberData: IAICMemberData): void => {
+    updateAicMemberData: (aicMemberData: IAICMemberData, isAicDataFetched = false): void => {
       self.aicMemberData = { ...self.aicMemberData, ...aicMemberData }
+      if (!self.isAicDataFetched) self.isAicDataFetched = isAicDataFetched
+    },
+
+    setAicBuyingModalVisible: (value: boolean): void => {
+      self.aicBuyingModalVisible = value
+    },
+
+    resetAICStoreData: () => {
+      self.aicBuyingModalVisible = false
+      self.aicMemberData = {
+        aicMember: false,
+        aicActiveMember: false,
+        membershipExpiryDate: '',
+        powerUpUsedCount: 0,
+        totalPowerUpCount: 0,
+        isPowerActive: false,
+        powerUpStartTime: '',
+        powerUpEndTime: '',
+        totalBenefits: 0,
+        lastMonthBenefits: 0
+      }
+      self.isAicDataFetched = false
+      self.aicPackageList = []
     }
 
   }))

@@ -55,7 +55,8 @@ export const CashierModel = types
     withdrawTransactionData: {},
     fyTdsSettlementSummary: null,
     tdsDeductionDetailsFetched: false,
-    txnNudgesFetched: false
+    txnNudgesFetched: false,
+    isPromoAllowedInAic: false
 
   }))
   .actions((self) => ({
@@ -115,7 +116,7 @@ export const CashierModel = types
       if (txnId && !self.closedTransactionIds.includes(txnId)) {
         self.closedTransactionIds = cast([...self.closedTransactionIds, txnId])
       }
-    },
+    }
   }))
   .actions((self) => ({
 
@@ -163,6 +164,7 @@ export const CashierModel = types
 
       }
 
+      self.isPromoAllowedInAic = balances.isPromoAllowedInAic
       self.rootStore.WithDrawStore.toggleTransferSuccessModal(false)
 
     },
@@ -269,7 +271,7 @@ export const CashierModel = types
         self.isLoading = true
         self.isBalanceInitiallyFetched = self.isBalanceInitiallyFetched || false
 
-        const ledgerResetNudgesEndDate = self.rootStore.AppStaticConfigStore?.cashierConfig?.ledgerResetNudgesEndDate || "2024-04-10 00:00:00"
+        const ledgerResetNudgesEndDate = self.rootStore.AppStaticConfigStore?.cashierConfig?.ledgerResetNudgesEndDate || '2024-04-10 00:00:00'
         const fetchTaxLedgerResetDetails = getDateDiffInMilliseconds(Date.now(), ledgerResetNudgesEndDate) > 0
         if (!fetchTaxLedgerResetDetails) {
           self.tdsDeductionDetailsFetched = true
@@ -464,4 +466,9 @@ export const CashierModel = types
       }
     }),
 
+  }))
+  .views((self) => ({
+    get getWalletBalance(): number {
+      return Math.floor(self.isPromoAllowedInAic ? self.totalBalance : +(self.winAmount + self.depositAmount))
+    }
   }))

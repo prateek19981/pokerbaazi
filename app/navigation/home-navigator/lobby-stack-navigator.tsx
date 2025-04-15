@@ -36,7 +36,8 @@ import {
   NpcFreeRollModal,
   NpcGlorificationModal,
   AllInClubInvitation,
-  PokerBreakModal
+  PokerBreakModal,
+  AicBuyingModal
 } from '@components'
 import { colors } from '@theme'
 import { getScreen } from '@screens'
@@ -254,6 +255,7 @@ const AppModals = observer(() => {
             <PersonalisedTargetsBottomModalV2 />
             <NpcFreeRollModal/>
             <NpcGlorificationModal/>
+            <AicBuyingModal/>
             <AllInClubInvitation/>
           </>
         : null
@@ -523,7 +525,8 @@ export const LobbyStackNavigator = !Device.isFull
           {/* NPC */}
           <LobbyStack.Screen name="NpcAllStateLeaderboard" getComponent={() => Screens.AllStateLeaderboard} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="NpcLeaderboard" getComponent={() => Screens.NpcScreen} options={styles.mainScreenConfig} />
-
+          {/* AIC */}
+          <LobbyStack.Screen name="AicCongratulationsScreen" getComponent={() => Screens.AicCongratulationsScreen} options={styles.mainScreenConfig} />
           {/** Storybook for non-release modes */}
           {StoryBook}
 

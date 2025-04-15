@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { DIALOG_STATE, PaymentMethods, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, ToasterPriority, TransactionSuccessRate, UserActions } from '@constants'
+import { AicPackageType, DIALOG_STATE, PaymentMethods, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, ToasterPriority, TransactionSuccessRate, UserActions } from '@constants'
 import { Api, ERROR_CODES, ValidateDepositAmountResponse, Logger } from '@services'
 import { trackEventCleverTap, TRACK_EVENTS, Storage } from '@utils'
 import { translate } from '@translate'
@@ -25,7 +25,14 @@ const defaultPaymentStatusInfo = {
   userSelectedState: '',
   digiLockerUrlError: '',
   fppBonus: 0,
-  error: false
+  error: false,
+  membershipDetails: {
+    membershipId: 0,
+    membershipName: '',
+    membershipValidTill: '',
+    status: '',
+    type: ''
+  }
 }
 
 const cardActions = (self: ObjectType): ObjectType => ({
@@ -141,6 +148,27 @@ const updateDataActions = (self) => ({
   clearPaymentData: () => {
     self.paymentStatusInfo = defaultPaymentStatusInfo
     self.paymentParameters = { surl: '', furl: '', txnId: '' }
+  },
+
+  setSelectedAicPackage: (value: AicPackageType) => {
+    self.selectedAicPackage = value
+  },
+
+  setIsAicMembershipAdded: (value: boolean) => {
+    self.isAicMembershipAdded = value
+  },
+
+  setMembershipAmount: (value: number) => {
+    self.aicMembershipAmount = value
+  },
+
+  setUseWalletBalanceForAic: (value: boolean) => {
+    self.useWalletBalanceForAic = value
+  },
+
+  updatedAicMembershipData: (selectedPackage, isAicMembershipAdded = false) => {
+    self.selectedAicPackage = selectedPackage
+    self.isAicMembershipAdded = isAicMembershipAdded
   }
 
 })
@@ -188,6 +216,10 @@ const paymentActions = (self) => ({
         if (self.selectedPaymentMethod === PaymentMethods.UPI) {
           payload.vpa = self.newUPI
         }
+      }
+      if (self.aicMembershipDepositAmount) {
+        payload.amount = payload.amount + self.aicMembershipDepositAmount
+        payload.membership_id = self.selectedAicPackage?.packageId
       }
       payload.payment_mode = paymentMode
       const { msg } = yield Api.postAddCashV2(payload)
@@ -253,11 +285,15 @@ const paymentActions = (self) => ({
   }),
 
   validateDepositAmount: flow(function *() {
-    const payload = { amount: self.amount, deposit_code: self.appliedDepositCode }
+    const payloadForAic = {
+      membership_id: self.selectedAicPackage?.packageId
+    }
+    const payload = { amount: (self.amount || 0) + (self.aicMembershipDepositAmount || 0), deposit_code: self.appliedDepositCode, ...(self.isAicMembershipAdded && payloadForAic) }
+
     self.isValidateDepositAmountLoading = true
     let isValidDepositAmount = false
     try {
-      const { msg }: {msg: ValidateDepositAmountResponse} = yield Api.validateDepositAmount(payload)
+      const { msg }: { msg: ValidateDepositAmountResponse } = yield Api.validateDepositAmount(payload)
       self.gatewayFees = msg.gatewayFees
       self.customerId = msg.customerId
 
@@ -325,6 +361,7 @@ const paymentActions = (self) => ({
       const limitParams = self.rootStore.UserStore.userPartialBanned ? { with_deposit_limits: true } : {}
       const payload = { txn_id: txnId, ...limitParams }
       const result = yield Api.getPaymentStatus(payload)
+      console.log(result)
       self.paymentStatusInfo = { ...result.msg[0], txnId, error: false }
       if (juspayResponse && juspayResponse?.errorMessage === UserActions.USER_ABORTED) {
         self.paymentStatusInfo = { ...result.msg[0], txnId, error: false, paymentStatus: PaymentStatus.FAILED, status: PaymentStatus.FAILED }
@@ -353,7 +390,7 @@ const paymentActions = (self) => ({
       const result = yield Api.getGstInvoiceUrl(payload)
       const { url } = result?.msg || {}
       return url
-    } catch (error) {
+    } catch {
       Logger.log(`Get gst invoice error: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
     }
   }),
@@ -385,11 +422,12 @@ const paymentActions = (self) => ({
     self.deductGstInTwoParts = data.deductGstInTwoParts
   },
 
-  getAddCashAmountSuggestions: flow(function *() {
+  getAddCashAmountSuggestions: flow(function *(aic = false) {
     try {
-      const result = yield Api.getAddCashAmountSuggestionsV2()
+      const payload = aic ? { aic: true } : {}
+      const result = yield Api.getAddCashAmountSuggestionsV2(payload)
       result?.msg && self.updateDepositLimits(result?.msg)
-    } catch (error) {
+    } catch {
       Logger.log(`Get payment status error: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
       // no need to show error as we are getting default value form static config
     }
@@ -408,6 +446,10 @@ const paymentActions = (self) => ({
 })
 
 const views = self => ({
+  get aicMembershipDepositAmount() {
+    const walletBalance = self.rootStore.CashierStore.getWalletBalance
+    return self.isAicMembershipAdded ? Math.max(0, (self.selectedAicPackage?.discountedPrice || 0) - (self.useWalletBalanceForAic ? walletBalance : 0)) : 0
+  },
   get filteredUpiList() {
     const searchText = self.searchedUpiText?.trim().toLowerCase()
     if (searchText) {
@@ -694,5 +736,9 @@ export const PaymentModel = types
       perTxnLimit: 0
     },
     kycStatus: false,
-    userGstCollectionRate: 0
+    userGstCollectionRate: 0,
+    selectedAicPackage: {} as AicPackageType,
+    aicMembershipAmount: 0,
+    useWalletBalanceForAic: false,
+    isAicMembershipAdded: false
   }))

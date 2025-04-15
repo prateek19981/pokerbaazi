@@ -273,7 +273,7 @@ const userActions = (self) => ({
       const data = yield Api.getActivePromotions(payload)
       if (data.msg?.personalisedTargetData) self.rootStore.PersonalisedTargetStoreV2.setActiveTargetsList(data.msg?.personalisedTargetData || {})
       if (data.msg?.aicMemberData) {
-        self.rootStore.AICStore.updateAicMemberData(data.msg?.aicMemberData || {})
+        self.rootStore.AICStore.updateAicMemberData(data.msg?.aicMemberData || {}, true)
         self.rootStore.AICStore.checkAppIcon()
       }
 
@@ -913,7 +913,7 @@ const newKycActions = (self) => ({
         type: 'token',
         token: userInfo.idToken
       })
-    } catch (error) {
+    } catch {
       return { error: true }
     } finally {
       self.isHyperKycFlowVisible = false
@@ -965,7 +965,6 @@ const newKycActions = (self) => ({
         workflow_id: workflow,
         ...result.details
       })
-    } catch (error) {
     } finally {
       self.isKycApiLoading = false
       self.updateIsHyperKycFlowVisible(false)
@@ -1035,7 +1034,6 @@ const newKycActions = (self) => ({
         input_image_url: imageUrl,
         ...result.details
       })
-    } catch (error) {
     } finally {
       self.isKycApiLoading = false
       self.updateIsHyperKycFlowVisible(false)
@@ -1068,7 +1066,6 @@ const newKycActions = (self) => ({
         ...details,
         documentId: details?.documentId || workflowParams.documentId
       })
-    } catch (error) {
     } finally {
       self.isKycApiLoading = false
       self.updateIsHyperKycFlowVisible(false)

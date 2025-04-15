@@ -134,6 +134,7 @@ export * from './nps-new-updates'
 export * from './trophy-and-cabinets/trophy-and-cabinet.styles.ts'
 
 export * from './trophy-events'
+export * from './aic-congratulations'
 
 export const AllScreens = [
   // App Launch Screens
@@ -247,7 +248,9 @@ export const AllScreens = [
   'TrophyAndCabinet',
 
   'TrophyEvents',
-  'TrophyCabinetMsite'
+  'TrophyCabinetMsite',
+  //AIC
+  'AicCongratulations'
 ] as const
 export type ScreenType = (typeof AllScreens)[number]
 
@@ -450,6 +453,8 @@ const getScreenResource = (key: ScreenType): JSX.Element | null => {
       return require('./trophy-and-cabinets/trophy-and-cabinet').TrophyAndCabinet
     case 'TrophyEvents':
       return require('./trophy-events/trophy-events').TrophyEvents
+    case 'AicCongratulations':
+      return require('./aic-congratulations/aic-congratulations-screen').AicCongratulations
     default:
       return null
   }

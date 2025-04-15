@@ -8,19 +8,24 @@ interface AicWithdrawCount {
   totalWithdrawCount: number
   availableWithdrawCount: number
   onInfoPress: FunctionType
+  isLessThanMonthPackage: boolean
+  containerStyle?: ObjectType
+  testId?: string
 }
 
 export const AicWithdrawCount: React.FC<AicWithdrawCount> = (props: AicWithdrawCount) => {
   const styles = makeStyles(colors)
-  const { totalWithdrawCount, availableWithdrawCount, onInfoPress } = props
+  const { totalWithdrawCount, availableWithdrawCount, onInfoPress, isLessThanMonthPackage, containerStyle = {}, testId } = props
 
   const primaryText = availableWithdrawCount ? 'Avail FREE Withdrawals' : 'FREE Withdrawals Exhausted'
-  const secondaryText = availableWithdrawCount
-    ? 'Free withdrawals available for the month'
-    : `You’ve availed all ${totalWithdrawCount} free withdrawals for the month`
+  const secondaryText = isLessThanMonthPackage
+    ? 'Tap info icon above to see the breakdown'
+    : availableWithdrawCount
+      ? 'Free withdrawals available for the month'
+      : `You’ve availed all ${totalWithdrawCount} free withdrawals for the month`
 
   return (
-    <CustomImageBackground style={styles.Container} source={getImage('image_aic_card_bottom_star_bg')} resizeMode={'stretch'}>
+    <CustomImageBackground style={[styles.Container, containerStyle]} source={getImage('image_aic_card_bottom_star_bg')} resizeMode={'stretch'} testID={testId}>
       <CustomView style={styles.LeftContainer}>
         <CustomView style={styles.Row}>
           <CustomText style={styles.PrimaryText}>{primaryText}</CustomText>

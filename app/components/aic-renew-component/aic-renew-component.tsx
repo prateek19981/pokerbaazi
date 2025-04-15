@@ -1,9 +1,9 @@
-import React from 'react'
-import { CustomImage, CustomImageBackground, CustomImageStyle, CustomText, CustomTouchable, CustomTouchableOpacity, CustomView } from '@components'
+import React, { useState } from 'react'
+import { CustomButton, CustomImage, CustomImageBackground, CustomImageStyle, CustomText, CustomTouchable, CustomTouchableOpacity, CustomView } from '@components'
 import { makeStyles } from './aic-renew-component.styles'
 import { colors } from '@theme'
 import { getImage } from '@assets'
-import { getDifferenceInDays } from '@utils'
+import { getDifferenceInDays, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -22,9 +22,11 @@ export const AicRenewComponent: React.FC<AicRenewComponentProps> = observer((pro
 
   const navigation = useNavigation()
   const store = useStores()
+  const [isButtonLoading, setIsButtonLoading] = useState(false)
 
   const { isAicEnabled } = store.AppStaticConfigStore.aicConfig
   const { startShowRenewDays } = store.AppStaticConfigStore.aicConfig || {}
+  const { showAicBuyingModal } = store.AICStore
 
   const isAicRenewEnabled = !expiryDate || getDifferenceInDays(expiryDate) < startShowRenewDays
 
@@ -36,14 +38,23 @@ export const AicRenewComponent: React.FC<AicRenewComponentProps> = observer((pro
       : (amountSaved > 0 ? `₹${+(+amountSaved)?.toFixed(2)} saved with ALL-IN CLUB\n` : '') + 'Renew to continue enjoying the privilege'
     : 'Join ALL-IN CLUB and save big on withdrawal processing fees.'
 
+  const onRenewPress = async (): Promise<void> => {
+    trackEventCleverTap(TRACK_EVENTS.AIC_WIDGET_CLICKED, store.AuthStore, {
+      source: store.NavigationState.currentRouteName,
+      widget_type: daysLeft > 0 ? 'membership_near_expiry' : 'membership_expired',
+      aicMember: true
+    })
+    setIsButtonLoading(true)
+    await showAicBuyingModal()
+    setIsButtonLoading(false)
+  }
+
   const RenewRightComponent: React.FC = () => (
     <CustomView style={styles.RightRenewContainer}>
       <CustomView style={styles.LogoContainer}>
         <CustomImage source={getImage('image_aic_logo')} style={styles.LogoIcon} />
       </CustomView>
-      <CustomTouchable style={styles.RenewButton}>
-        <CustomText style={styles.RenewText}>Renew</CustomText>
-      </CustomTouchable>
+      <CustomButton containerStyle={styles.RenewButton} title='Renew' titleStyle={styles.RenewText} onPress={onRenewPress} isLoading={isButtonLoading}/>
     </CustomView>
   )
   const NonMemberRightComponent: React.FC = () => (

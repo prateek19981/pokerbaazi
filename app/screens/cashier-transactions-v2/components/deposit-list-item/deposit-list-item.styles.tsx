@@ -16,7 +16,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   ConfettiLottie: {
     width: '100%',
     height: '100%',
-    transform: [{ scale: 1.7 }, { translateY: -30 }],
+    transform: [{ scale: 1.7 }, { translateY: -30 }]
   },
 
   TournamentRankBadge: {
@@ -54,7 +54,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
   TextAlignCenter: {
     textAlign: 'center',
-    marginVertical: 8,
+    marginVertical: 8
   },
   BankDetailSeparator: {
     width: 1,
@@ -115,5 +115,24 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   PaddingGap: {
     paddingTop: 7
   },
+  BottomContainer: {
+    gap: 16
+  },
+  SuccessContainer: {
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    flexShrink: 0,
+    borderRadius: 46,
+    backgroundColor: colors.palette.white174,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: 16
+  },
+  SuccessTextContainer: {
+    color: colors.palette.black212,
+    textAlign: 'center',
+    fontSize: 10,
+    lineHeight: 15
+  }
 
 })

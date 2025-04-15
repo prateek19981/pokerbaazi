@@ -367,7 +367,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     backgroundColor: colors.palette.whiteF3,
     marginHorizontal: 16,
     paddingHorizontal: 24,
-    paddingBottom: 34,
+    paddingBottom: 24,
     paddingTop: 24
   },
   TotalSavingsValue: {
@@ -478,7 +478,11 @@ export const makeStyles = createStyleSheet((colors) => ({
     borderRadius: 12,
     backgroundColor: colors.palette.whiteF3,
     padding: 16,
-    marginHorizontal: 16
+    marginHorizontal: 16,
+    marginTop: 24
+  },
+  AICWithdrawCount: {
+    marginBottom: 0
   },
   InviteTitleText: {
     color: colors.palette.grey373,
@@ -649,7 +653,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     marginTop: 4
   },
   AicArrowContainer: {
-    marginRight: 32
+    marginRight: 24
   },
   AICArrowIcon: {
     height: 12,

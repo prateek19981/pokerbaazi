@@ -70,9 +70,9 @@ export const TourneyDetails = (props) => {
 
         {isTourneyRefund && transaction.transType !== 'bounty_win' && (
           <CustomView style={styles.TourneyDetailsContainer}>
-            {(!!tournamentTotalBuyIn || isTournamentBuyIn || (tournamentTicketSource !== 'BuyIn' && isTourneyWin)) && (
+            {(!!tournamentTotalBuyIn || isTournamentBuyIn || (!!tournamentTicketSource && tournamentTicketSource !== 'BuyIn' && isTourneyWin)) && (
               <CustomView style={styles.BuyInDetailsContainer}>
-                {tournamentTicketSource !== 'BuyIn' && isTourneyWin && (
+                { !!tournamentTicketSource && tournamentTicketSource !== 'BuyIn' && isTourneyWin && (
                   <>
                     <CustomView style={styles.TourneyTickets}>
                       <SVGS.TicketIcon />

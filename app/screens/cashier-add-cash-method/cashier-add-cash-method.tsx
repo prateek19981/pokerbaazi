@@ -3,7 +3,7 @@ import { Keyboard, ScrollView, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader, TotalAmountBottomSheetGst, ProcessingFeeStrip, TotalAmountBottomSheet } from '@components'
+import { CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader, TotalAmountBottomSheetGst, ProcessingFeeStrip, TotalAmountBottomSheet, CustomView, CustomImage } from '@components'
 import { addCommasToNumber, AppHaptics, convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import {
   BottomSpace,
@@ -19,13 +19,14 @@ import {
 } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
-import { PaymentService } from '@services'
+import { DATE_FORMAT, getFormattedDate, PaymentService } from '@services'
 import { useTheme } from '@theme'
 
 import { AddedCardList, AddNewButton, BreakupInfoModal, Loader, PayOption, GstFreePopup } from './components'
 
 import { makeStyles } from './cashier-add-cash-method.styles'
 import { useDeposit } from './deposit-hook'
+import { getImage } from '@assets'
 
 const ScreenId = 'Cashier.AddCashMethod'
 
@@ -40,7 +41,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const navigation = useNavigation()
   const store = useStores()
   const { showSnackbar } = store.ToasterStore
-  const { goBackRoute, goBackRouteParams } = route?.params || {}
+  const { goBackRoute, goBackRouteParams, goBackCallback } = route?.params || {}
 
   const { gstApplicableOnDeposit } = store.PaymentStore
 
@@ -54,7 +55,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const [deletedCard, setDeletedCard] = useState('0')
   const showTotalPaybleAmount = !!selectedCashMethod && !showDepositBreakupModal
   const {
-    amount,
+    amount: baseAmount,
     paymentUrl,
     pendingPaymentsData,
     selectedPaymentMode,
@@ -70,8 +71,20 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     recommendedPaymentMethodList,
     shouldShowGstFreePopup,
     gst,
-    amountToBeCredited = 0
+    amountToBeCredited = 0,
+    aicMembershipDepositAmount,
+    selectedAicPackage,
+    isAicMembershipAdded
   } = store.PaymentStore
+
+  const { membershipExpiryDate } = store.AICStore
+
+  const { userNickname } = store.AuthStore
+  const { personalInformation } = store.UserStore
+  const { firstName, lastName } = personalInformation
+  const fullName = firstName ? firstName + ' ' + lastName : userNickname
+
+  const amount = baseAmount + aicMembershipDepositAmount
 
   const { rate = 0, refundRate = 0, amountToBeRefunded = 0 } = gst || {}
 
@@ -142,7 +155,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const paymentMethodSections = useMemo(() => {
     const sections = []
-
+    isAicMembershipAdded && sections.push({type: PaymentMethodSections.AIC})
     sections.push({ type: PaymentMethodSections.RECOMMENDED })
     savedCardsList?.length && sections.push({ type: PaymentMethodSections.CARD })
     sections.push({ type: PaymentMethodSections.UPI })
@@ -564,8 +577,38 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     </Fragment>
   ), [savedCardsList, isDark, selectedCashMethod, deletedCard])
 
+  const membershipExpiryTime = membershipExpiryDate ? Math.max(new Date(membershipExpiryDate).getTime(), Date.now()) : Date.now()
+
+  const VIPMembershipAmount = useMemo(() => (
+    <Fragment key={'VIPMembershipAmount'}>
+      <CustomView style={styles.HeaderContainer}>
+        <CustomText style={styles.CommonTitle}>{'ALL-IN CLUB Membership'}</CustomText>
+        <CustomText style={styles.CommonTitle}>₹{ addCommasToNumber(selectedAicPackage.discountedPrice)}</CustomText>
+      </CustomView>
+      <CustomView style={styles.TileContainer}>
+        <CustomView style={styles.LeftContainer}>
+          <CustomView style={styles.InfoContent}>
+            <CustomView style={styles.AicContent}>
+              <CustomText style={styles.AllInText}>ALL-IN </CustomText>
+              <CustomText style={styles.ClubText}>CLUB</CustomText>
+            </CustomView>
+            <CustomText style={styles.UserName}>{fullName}</CustomText>
+          </CustomView>
+
+          <CustomText style={styles.PlanValidity}>{`${selectedAicPackage.packageName} Plan - ${getFormattedDate(membershipExpiryTime, DATE_FORMAT.Do_MMM)} - ${getFormattedDate(selectedAicPackage.validUpto, DATE_FORMAT.Do_MMM)}`}</CustomText>
+        </CustomView>
+
+        <CustomImage source={getImage('image_aic_logo')} style={styles.AicLogoStyle} />
+        <CustomImage source={getImage('image_aic_lines_down')} resizeMode='stretch' style={styles.AicLinesBgStyle} />
+      </CustomView>
+    </Fragment>
+  ), [])
+
   const renderPaymentMethodSections = (section) => {
     switch (section.type) {
+      case PaymentMethodSections.AIC:
+        return VIPMembershipAmount
+
       case PaymentMethodSections.RECOMMENDED:
         return RecommendedSection
 
@@ -605,42 +648,55 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={isDepositInitiated ? 'Payment Status' : 'Payment Method'} showBackButton={!isDepositInitiated} />
-      {isLoading
-        ? (
-          <Loader />
-        )
-        : (
-          <>
-            {depositInProcess || isDepositInitiated
-              ? (
-                <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
-              )
-              : (
-                <>
-                  <View style={styles.headerContainer}>
-                    <CustomText style={styles.HeaderText}>Amount to be added</CustomText>
-                    <View style={styles.FlexGap}/>
-                    <CustomText style={styles.HeaderPaymentText}>₹{ addCommasToNumber(amount)}</CustomText>
-                  </View>
+      <ScreenHeader
+        title={isDepositInitiated ? 'Payment Status' : 'Payment Method'}
+        showBackButton={!isDepositInitiated}
+        onBackButtonPress={() => {
+          navigation.goBack()
+          goBackCallback?.()
+        }}
+      />
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <>
+          {depositInProcess || isDepositInitiated ? (
+            <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
+          ) : (
+            <>
+              <View style={styles.headerContainer}>
+                <CustomText style={styles.HeaderText}>Amount to be added</CustomText>
+                <View style={styles.FlexGap} />
+                <CustomText style={styles.HeaderPaymentText}>₹{addCommasToNumber(amount)}</CustomText>
+              </View>
 
-                  <ScrollView style={styles.InnerContainer} keyboardShouldPersistTaps='handled'>
-                    <View style={styles.PageContainer}>
-                      {paymentMethodSections.map((item) => renderPaymentMethodSections(item))}
-                    </View>
-                    {showTotalPaybleAmount && <View style={evaluateBottomSpace} /> }
-                  </ScrollView>
-                  {
-                    gstApplicableOnDeposit
-                      ? <TotalAmountBottomSheetGst paymentMethod = {paymentMethodForBottomSheet} show={showTotalPaybleAmount} onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
-                      : <TotalAmountBottomSheet paymentMethod = {paymentMethodForBottomSheet} show={showTotalPaybleAmount} onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
-                  }
-                  {renderGstFreeDetails()}
-                  <BreakupInfoModal isVisible={showDepositBreakupModal} onHide={onBreakupModalHide} />
-                </>
+              <ScrollView style={styles.InnerContainer} keyboardShouldPersistTaps="handled">
+                <View style={styles.PageContainer}>{paymentMethodSections.map((item) => renderPaymentMethodSections(item))}</View>
+                {showTotalPaybleAmount && <View style={evaluateBottomSpace} />}
+              </ScrollView>
+              {gstApplicableOnDeposit ? (
+                <TotalAmountBottomSheetGst
+                  paymentMethod={paymentMethodForBottomSheet}
+                  show={showTotalPaybleAmount}
+                  onDepositPress={handleDeposit}
+                  setBottomSpace={setBottomSpace}
+                  onInfoIconPress={onInfoIconPress}
+                />
+              ) : (
+                <TotalAmountBottomSheet
+                  paymentMethod={paymentMethodForBottomSheet}
+                  show={showTotalPaybleAmount}
+                  onDepositPress={handleDeposit}
+                  setBottomSpace={setBottomSpace}
+                  onInfoIconPress={onInfoIconPress}
+                />
               )}
-          </>
-        )}
+              {renderGstFreeDetails()}
+              <BreakupInfoModal isVisible={showDepositBreakupModal} onHide={onBreakupModalHide} />
+            </>
+          )}
+        </>
+      )}
     </View>
   )
 })

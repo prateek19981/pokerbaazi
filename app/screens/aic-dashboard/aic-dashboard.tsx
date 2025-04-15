@@ -19,7 +19,7 @@ import { StoreRef, useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { HEADER_HEIGHT } from '@constants'
-import { deeplinkNavigate, Device, formatDate, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { deeplinkNavigate, Device, formatDate, getDifferenceInDays, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import React, { useEffect, useRef, useState } from 'react'
 import Collapsible from 'react-native-collapsible'
 import Reanimated, { useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
@@ -40,6 +40,7 @@ import { AicIconChangeSuccessModal } from './components/aic-icon-change-success-
 interface AicCardDetailsResponse {
   fullName: string
   membershipExpiryDate: string
+  membershipPlanStartDate: string
   earnings: {
     currentWeekRakeback: {
       totalRakeback: number
@@ -95,6 +96,7 @@ interface AicCardDetailsResponse {
 const AicCardDetailsInitialData = {
   fullName: '',
   membershipExpiryDate: '',
+  membershipPlanStartDate: '',
   earnings: {
     currentWeekRakeback: {
       totalRakeback: 0,
@@ -166,6 +168,7 @@ export const AICDashboard: React.FC = observer(() => {
   const availableFreeWithdrawalCount = totalFreeWithdrawalCount - dashboardData?.normalFreeWithdrawal?.normalUsedCount - dashboardData?.freeWithdrawal?.usedCount
 
   // const isNextMonthMembershipAvailable = getDateDiffInMilliseconds(dashboardData?.monthlyRenewDate, dashboardData?.membershipExpiryDate) > 0
+  const isLessThanMonthPackage = getDifferenceInDays(dashboardData?.membershipExpiryDate, dashboardData?.membershipPlanStartDate) < 30
 
   const scrollY = useSharedValue(0, true)
 
@@ -321,7 +324,7 @@ export const AICDashboard: React.FC = observer(() => {
                   <CustomText>{' CLUB'}</CustomText>
                 </GradientText>
               </CustomView>
-              <CustomView style={styles.AICCard}>
+              <CustomView style={styles.AICCard} testID={'aic-card'}>
                 <CustomImage source={getImage('image_aic_card_member')} style={styles.AICCardIcon} resizeMode={'stretch'} />
                 <CustomView style={styles.AicLogoContainer}>
                   <CustomImage source={getImage('image_aic_logo')} style={styles.AicLogoIcon} />
@@ -347,6 +350,7 @@ export const AICDashboard: React.FC = observer(() => {
                   source={getImage('image_aic_card_bottom_star_bg')}
                   style={[styles.NoEarningsCard, styles.NoEarningsContainer]}
                   resizeMode="stretch"
+                  testID={'aic-track-your-savings'}
                 >
                   <CustomView style={styles.NoEarningsTextContainer}>
                     <CustomText style={styles.NoEarningsTitle}>{'Track Your Savings!'}</CustomText>
@@ -360,9 +364,9 @@ export const AICDashboard: React.FC = observer(() => {
               : (
                 <>
                   {HeaderRow('SAVINGS TILL NOW')}
-                  <AicCurrentWeekRakebackSummary currentWeekRakeback={dashboardData?.earnings?.currentWeekRakeback} containerStyle={styles.WeeklySummaryContainer} />
+                  <AicCurrentWeekRakebackSummary currentWeekRakeback={dashboardData?.earnings?.currentWeekRakeback} containerStyle={styles.WeeklySummaryContainer} testId={'aic-current-week-rakeback-summary'}/>
                   {(
-                    <CustomImageBackground source={getImage('image_aic_savings_bg')} resizeMode={'stretch'} style={styles.EarningsViewContainer}>
+                    <CustomImageBackground source={getImage('image_aic_savings_bg')} resizeMode={'stretch'} style={styles.EarningsViewContainer} testID={'aic-savings'}>
                       <CustomView style={styles.Row}>
                         <CustomView style={styles.TotalSavingsContainer}>
                           <CustomText style={styles.TotalSavingsValue}>
@@ -471,14 +475,17 @@ export const AICDashboard: React.FC = observer(() => {
               monthlyRenewDate={dashboardData?.monthlyRenewDate}
               runPowerUpAnimation={runPowerUpAnimation}
               setRunPowerUpAnimation={setRunPowerUpAnimation}
+              testId={'aic-power-up'}
             />
-            {aicSections.discountedTickets && dashboardData.discountedTournaments?.length > 0 && <CustomView style={styles.DiscountedTicketsContainer}>
+            {aicSections.discountedTickets && dashboardData.discountedTournaments?.length > 0 && <CustomView style={styles.DiscountedTicketsContainer} testID={'aic-discounted-tournaments'}>
               <CustomImage source={getImage('image_discounted_tickets_bottom_bg')} style={styles.DiscountedTicketsBottomBg} />
               <CustomImage source={getImage('image_discounted_tickets_top_bg')} style={styles.DiscountedTicketsTopBg} />
               {HeaderRow('DISCOUNTED TOURNAMENTS')}
-              {dashboardData.discountedTournaments?.slice(0, 2).map((item) => (
-                <DiscountTicketItem data={item} key={item.tourneyId} containerStyle={styles.TicketContainer} />
-              ))}
+              <CustomView style={styles.TicketContainer} >
+                {dashboardData.discountedTournaments?.slice(0, 2).map((item) => (
+                  <DiscountTicketItem data={item} key={item.tourneyId} />
+                ))}
+              </CustomView>
               <CustomTouchableOpacity style={styles.ViewAllTickets} onPress={() => {
                 navigation.navigate('AICDiscountedTickets')
                 trackEventCleverTap(TRACK_EVENTS.AIC_DB_TOURNAMENT_CLICKED, StoreRef.store.AuthStore, {
@@ -490,14 +497,17 @@ export const AICDashboard: React.FC = observer(() => {
             </CustomView>}
             {HeaderRow('FEEL THE PRIVILEGE')}
 
-            {aicSections.freeWithdrawal && <AicWithdrawCount
-              totalWithdrawCount={totalFreeWithdrawalCount}
-              availableWithdrawCount={availableFreeWithdrawalCount}
-              expiryDate={dashboardData?.membershipExpiryDate}
-              validThrough={dashboardData?.monthlyRenewDate}
-              onInfoPress={ () => setIsCountModalVisible(true)}
-            />}
-            <CustomImageBackground source={getImage('image_aic_card_bottom_star_bg')} style={styles.InviteCard} resizeMode="stretch">
+            {aicSections.freeWithdrawal && (
+              <AicWithdrawCount
+                totalWithdrawCount={totalFreeWithdrawalCount}
+                availableWithdrawCount={availableFreeWithdrawalCount}
+                onInfoPress={() => setIsCountModalVisible(true)}
+                containerStyle={styles.AICWithdrawCount}
+                isLessThanMonthPackage={isLessThanMonthPackage}
+                testId={'aic-avail-withdraw-count'}
+              />
+            )}
+            {aicSections.inviteFriends && <CustomImageBackground source={getImage('image_aic_card_bottom_star_bg')} style={styles.InviteCard} resizeMode="stretch" testID={'aic-extend-privilege'}>
               <CustomView style={styles.InviteCardRow}>
                 <CustomView style={styles.InviteCardCell1}>
                   <CustomText style={styles.InviteTitleText} numberOfLines={1}>
@@ -536,8 +546,8 @@ export const AICDashboard: React.FC = observer(() => {
                   <CustomText style={styles.InviteText}>{'Invite'}</CustomText>
                 </CustomTouchableOpacity>
               </CustomView>
-            </CustomImageBackground>
-            {aicSections.changeAppIcon && showAppIconChangeCard && <CustomTouchableOpacity onPress={() => setAicIconChangeModalVisible(true)}>
+            </CustomImageBackground>}
+            {aicSections.changeAppIcon && showAppIconChangeCard && <CustomTouchableOpacity onPress={() => setAicIconChangeModalVisible(true)} testID={'aic-change-app-icon'}>
               <CustomImageBackground
                 source={getImage('image_aic_card_top_star_bg')}
                 style={styles.FeelPrivelegesContainer}

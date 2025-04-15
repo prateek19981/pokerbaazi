@@ -17,7 +17,8 @@ export const aicConfig = {
   aicSections: {
     discountedTickets: true,
     changeAppIcon: true,
-    freeWithdrawal: true
+    freeWithdrawal: true,
+    inviteFriends: true
   },
   aicBannersConfig: {
     aicEmoji: {
@@ -70,6 +71,40 @@ export const aicConfig = {
     {
       icon: 'aic_power_up_icon',
       text: 'Enjoy 3 power-ups to boost cashback'
+    }
+  ],
+  aicFaqs: [
+    {
+      id: 0,
+      title: 'How do I join the ALL-IN CLUB and what’s the subscription fee?',
+      content:
+        'You can join the ALL-IN CLUB by subscribing to one of the available plans:\n ·  Monthly Plan (Introductory Offer): ₹1,999 (valid for 30 days)\n ·  Quarterly Plan: ₹4,999 (valid for 90 days)\nOnce your plan is nearing expiry or gets expired, you can renew by selecting a new plan. The renewed plan becomes active immediately after the current one expires.'
+    },
+    {
+      id: 1,
+      title: 'What are the benefits of joining the ALL-IN CLUB?',
+      content:
+        'The benefits of ALL-IN CLUB include:\n ·  Up to 10% rakeback on cash games (credited weekly)\n ·  3 Power-Ups per 30 days to boost cashback up to 2X for 12 hours\n ·  3 Free standard withdrawals per 30 days\n ·  Discounted tournament tickets\n ·  Exclusive avatars, emojis, throwables, and app icon'
+    },
+    {
+      id: 2,
+      title: 'How do Power-Ups work, and what happens after they expire?',
+      content: 'Power-Ups double your cashback (up to 10%) for 12 hours. You get 3 Power-Ups every 30 days that can be activated anytime from the side drawer. Once activated, they cannot be paused or reused. After they expire, your cashback returns to the standard ALL-IN CLUB rate.'
+    },
+    {
+      id: 3,
+      title: 'Can I share my ALL-IN CLUB membership with friends?',
+      content: 'No, the ALL-IN CLUB membership is non-transferable and meant for individual use only. Each player needs to subscribe separately to enjoy the exclusive benefits.'
+    },
+    {
+      id: 4,
+      title: 'What happens if I don’t use all my free withdrawals in a cycle?',
+      content: 'Unused free withdrawals are not carried forward. Your quota resets at the start of your next membership cycle (every 30 days).'
+    },
+    {
+      id: 5,
+      title: 'What happens if I don’t use all my Power-Ups in a cycle?',
+      content: 'Unused Power-Ups are not carried forward. Your quota of 3 Power-Ups resets every 30 days, regardless of whether you\'re on a monthly or quarterly plan.'
     }
   ]
 }

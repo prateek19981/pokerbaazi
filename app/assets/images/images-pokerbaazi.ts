@@ -927,6 +927,10 @@ export const AllImages = [
   'image_aic_more_bg',
   'image_aic_transparent',
   'image_aic_savings_bg',
+  'image_aic_radio_checked',
+  'image_aic_radio_unchecked',
+  'image_aic_video_bg',
+  'image_aic_rocket_glow',
 
   'aic_membership_pattern',
   'aic_membership_chip_pattern',
@@ -939,6 +943,7 @@ export const AllImages = [
   'lock_icon',
   'aic_discount_chip_bg_with_pattern',
   'aic_warning_sign',
+  'image_aic_left_lines',
 
   //The Moneymaker 2025
 
@@ -1842,6 +1847,11 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'image_aic_more_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-more-bg.webp`)
     case 'image_aic_transparent': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-transparent.webp`)
     case 'image_aic_savings_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-savings-bg.webp`)
+    case 'image_aic_left_lines': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-left-lines.webp`)
+    case 'image_aic_radio_checked': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-radio-checked.webp`)
+    case 'image_aic_radio_unchecked': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-radio-unchecked.webp`)
+    case 'image_aic_video_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-video-bg.webp`)
+    case 'image_aic_rocket_glow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-rocket-glow.webp`)
 
     case 'tds_promotion_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-promo-icon.webp`)
     case 'tds_promotion_withdraw': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-withdraw.webp`)

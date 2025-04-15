@@ -108,6 +108,11 @@ export const makeStyles = createStyleSheet((colors) => ({
   } as ImageStyle,
 
   BannerImageStyle: {
+    height: 60,
+    width: 60
+  } as ImageStyle,
+
+  BannerLottieStyle: {
     flex: 1,
     height: 70,
     width: 70

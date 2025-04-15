@@ -89,6 +89,7 @@ export type FirestoreUserDataType = {
     power_up_used_count: number
     total_power_up_count: number
   }
+  isAicScreenSeen?: boolean
 }
 
 export type FirestoreUserDataTypeKeys = keyof FirestoreUserDataType

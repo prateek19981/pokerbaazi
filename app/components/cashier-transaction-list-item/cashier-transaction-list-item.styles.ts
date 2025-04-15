@@ -21,6 +21,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CustomIcon: {
     marginRight: 8
   },
+  AicIconLarge: {
+    height: 32,
+    width: 28.417,
+    marginRight: 8
+  },
   Heading: {
     flex: 1,
     flexDirection: 'row',
