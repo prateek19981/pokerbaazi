@@ -25,14 +25,16 @@ interface IListItem {
 }
 interface PaginationProps {
   items: IListItem[]
+  isFromAllStatesLeaderboard?: boolean
 }
 interface HomeCarouselProps {
   items: IListItem[]
   updateVideoUrl?: FunctionType
+  isFromAllStatesLeaderboard?: boolean
 }
 
 const Pagination = forwardRef((props: PaginationProps, ref) => {
-  const { items } = props
+  const { items, isFromAllStatesLeaderboard } = props
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
@@ -43,7 +45,7 @@ const Pagination = forwardRef((props: PaginationProps, ref) => {
   useImperativeHandle(ref, () => ({ setActiveIndex }))
 
   return (
-    <View style={styles.PaginationContainer}>
+    <View style={[styles.PaginationContainer, isFromAllStatesLeaderboard ? styles.paginationBottomOffset : {}]}>
       {data.map((_: IListItem, index: number) => (
         <View key={index} style={activeIndex === index ? styles.PaginationActiveDot : styles.PaginationInActiveDot} />
       ))}
@@ -56,13 +58,13 @@ export const HeaderCarousel: React.FC<HomeCarouselProps> = (props: HomeCarouselP
   const styles = makeStyles(colors)
   const store = useStores()
   const { updatePlayBannerVideoUrl } = store.NPCStore
-  const { items, updateVideoUrl = updatePlayBannerVideoUrl } = props
+  const { items, updateVideoUrl = updatePlayBannerVideoUrl, isFromAllStatesLeaderboard } = props
 
   const paginationRef = useRef<IPaginationRef>(null)
   const currentActiveIndex = useRef(0)
 
   const isPagination = items?.length > 1
-  const showVideoHeader = (items?.length === 1 && items[0]?.videoUri)
+  const showVideoHeader = items?.length === 1 && items[0]?.videoUri
 
   const onProgressChange = useRef((_: number, absoluteProgress: number) => {
     const newActiveIndex = Math.round(absoluteProgress) % items.length
@@ -100,10 +102,9 @@ export const HeaderCarousel: React.FC<HomeCarouselProps> = (props: HomeCarouselP
               panGestureHandlerProps={{ activeOffsetX: [-10, 10], activeOffsetY: [-1000000, 1000000] }}
               onProgressChange={onProgressChange}
             />
-            {isPagination ? <Pagination ref={paginationRef} items={items} /> : null}
+            {isPagination ? <Pagination ref={paginationRef} items={items} isFromAllStatesLeaderboard={isFromAllStatesLeaderboard} /> : null}
           </>
         )}
-
     </CustomView>
   )
 }

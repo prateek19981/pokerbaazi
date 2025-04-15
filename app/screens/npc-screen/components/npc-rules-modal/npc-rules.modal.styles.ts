@@ -29,7 +29,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     borderRadius: 16
   } as ViewStyle,
   MainContainer: {
-    backgroundColor: colors.palette.black00,
+    backgroundColor: colors.palette.black1A,
     paddingHorizontal: 16,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,

@@ -1,14 +1,24 @@
 import { Device } from '@baazi-games/rn-utils-device'
 import { HEADER_HEIGHT } from '@components'
 import { createStyleSheet, fonts } from '@theme'
-import { ImageStyle, ViewStyle } from 'react-native'
+import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
 
-const bannerHeight = (260 / 360) * Device.screenWidth
-const carouselHeight = Math.min(bannerHeight, 194 + HEADER_HEIGHT)
+const bannerIndiaHeight = (260 / 360) * Device.screenWidth
+const bannerStateHeight = (298 / 360) * Device.screenWidth
+const bannerWinnerStateHeight = (330 / 360) * Device.screenWidth
 export const makeStyles = createStyleSheet((colors) => ({
   Container: {
-    justifyContent: 'space-between',
-    height: carouselHeight,
+    height: bannerIndiaHeight,
+    width: Device.screenWidth,
+    backgroundColor: colors.palette.black00
+  },
+  StateContainer: {
+    height: bannerStateHeight,
+    width: Device.screenWidth,
+    backgroundColor: colors.palette.black00
+  },
+  WinnerStateContainer: {
+    height: bannerWinnerStateHeight,
     width: Device.screenWidth,
     backgroundColor: colors.palette.black00
   },
@@ -18,24 +28,26 @@ export const makeStyles = createStyleSheet((colors) => ({
     backgroundColor: colors.palette.transparent
   } as ViewStyle,
 
+  HeaderTitle: {
+    color: colors.palette.gold8E,
+    fontSize: 12,
+    fontWeight: fonts.regular
+  } as TextStyle,
+
   SearchContainer: {
     padding: 8
   },
 
   BodyStyle: {
     marginTop: HEADER_HEIGHT,
-    paddingTop: 20,
-    paddingBottom: 11,
-    paddingHorizontal: 28,
+    paddingTop: 12,
     alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'row'
+    justifyContent: 'center'
   },
 
   WinnerState: {
-    borderColor: colors.palette.gold4A,
-    borderTopWidth: 0.5,
-    borderBottomWidth: 0.5
+    marginTop: 4,
+    alignItems: 'center',
   },
   HeaderLineContainer: {
     paddingVertical: 6,
@@ -44,8 +56,8 @@ export const makeStyles = createStyleSheet((colors) => ({
     alignItems: 'center'
   },
   WinnerStateIcon: {
-    width: 16,
-    height: 13
+    width: 180,
+    height: 28
   },
   WinnerStateText: {
     marginHorizontal: 10,
@@ -54,19 +66,13 @@ export const makeStyles = createStyleSheet((colors) => ({
   },
 
   BodyInfo: {
-    flex: 1,
     alignItems: 'center'
   },
 
   TouchableRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    marginTop: 14,
-    borderRadius: 4,
-    borderWidth: 0.5,
-    borderColor: colors.palette.gold4A
+    marginTop: 4
   },
 
   ArrowIcon: {
@@ -76,26 +82,29 @@ export const makeStyles = createStyleSheet((colors) => ({
   } as ImageStyle,
 
   HeaderIconStyle: {
-    height: 124,
-    width: 124
+    height: Device.horizontalScale(124),
+    width: Device.horizontalScale(124)
   },
 
   HeaderImageContainer: {
-    flex: 1,
     justifyContent: 'center',
     alignItems: 'center'
   },
 
   MedalsEarnedStyle: {
     color: colors.palette.greyD3D,
-    fontSize: 12,
+    fontSize: 10,
     lineHeight: 16
   },
 
   MedalRow: {
-    marginTop: 2,
     alignItems: 'center',
-    flexDirection: 'row'
+    flexDirection: 'row',
+    marginTop: 12
+  },
+
+  MedalRowMT: {
+    marginTop: 12
   },
 
   MedalIcon: {
@@ -112,6 +121,7 @@ export const makeStyles = createStyleSheet((colors) => ({
   MedalText: {
     color: colors.palette.goldenFF,
     fontSize: 12,
-    fontFamily: fonts.bold
+    fontFamily: fonts.bold,
+    lineHeight: 18
   }
 }))

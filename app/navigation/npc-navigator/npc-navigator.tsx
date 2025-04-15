@@ -1,108 +1,70 @@
-import { CustomText } from '@components'
-import { TABS_MIN_WIDTH } from '@constants'
 import { useStores } from '@models'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { IndiaLeaderboard } from '@screens'
 
-import { colors, fonts, useTheme } from '@theme'
-import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import React, { useEffect } from 'react'
-import { TextStyle } from 'react-native'
-import { makeTopTabBarScreenOptions, TAB_BAR_DEFAULT_HEIGHT } from '../navigator-styles/navigator-styles'
-
-const Tab = createMaterialTopTabNavigator()
-const tabsVisibleInFirstView = 2
+import React, { useRef } from 'react'
+import { Animated, useWindowDimensions, ViewStyle } from 'react-native'
+import CustomNpcTabs from './custom-npc-tabs'
 
 export enum PT_HOME_TAB_TYPES {
   ACTIVE = 'Active',
   COMPLETED = 'Completed'
 }
-const IndiaLb = (): React.JSX.Element => <IndiaLeaderboard />
-const StateLb = (): React.JSX.Element => <IndiaLeaderboard isStateLb />
-export const tabs: { name: string; component: React.FC }[] = [
+const IndiaLb = ({ sliderHeight }: { sliderHeight: number }): React.JSX.Element => <IndiaLeaderboard sliderHeight={sliderHeight} />
+
+const StateLb = ({ sliderHeight }: { sliderHeight: number }): React.JSX.Element => (
+  <IndiaLeaderboard isStateLb sliderHeight={sliderHeight} />
+)
+
+export const tabs = (): { name: string; component: React.ComponentType<{ sliderHeight: number }> }[] => [
   { name: 'India Leaderboard', component: IndiaLb },
   { name: 'State Leaderboard', component: StateLb }
 ]
 
-const tabBarLabelStyle = {
-  color: colors.palette.gold7F,
-  fontSize: 14,
-  fontFamily: fonts.semibold,
+const stickyTabContainer: ViewStyle = {
+  height: 48,
+  backgroundColor: 'white',
   justifyContent: 'center',
-  alignItems: 'center',
-  textTransform: 'none',
-  width: Math.max(Device.screenWidth / tabsVisibleInFirstView, TABS_MIN_WIDTH),
-  position: 'relative',
-  textAlign: 'center'
-} as TextStyle
-
-const inactiveTabBarLabelStyle = {
-  color: colors.palette.greyD3D,
-  fontFamily: fonts.regular
-} as TextStyle
-
-const tabBarItemStyle = {
-  backgroundColor: colors.palette.black00,
-  width: Device.screenWidth / tabsVisibleInFirstView
+  zIndex: 10
 }
 
-const tabBarIndicatorStyle = {
-  backgroundColor: colors.palette.yellowF1,
-  width: Device.screenWidth / tabsVisibleInFirstView,
-  height: 2,
-  bottom: -2,
-  borderTopLeftRadius: 4,
-  borderTopRightRadius: 4
-}
+export const NpcNavigator = ({ sliderHeight = 0 }) => {
+  const { NPCStore } = useStores()
+  const { updateActiveTab } = NPCStore
+  const scrollRef = useRef<any>(null)
+  const { width } = useWindowDimensions()
 
-export const NpcNavigator: React.FC = () => {
-  const { isDark } = useTheme()
-  const store = useStores()
-  const { updateActiveTab } = store.NPCStore
+  const tabList = tabs()
 
-  const updateTab = (tabName: string): void => {
-    updateActiveTab(tabName)
-    trackEventCleverTap(TRACK_EVENTS.NPC_TABS_CLICKED, store?.AuthStore, { screenName: tabName })
+  const handleScrollEnd = (e) => {
+    const index = Math.round(e.nativeEvent.contentOffset.x / width)
+    const selectedTab = tabList[index]?.name
+    if (selectedTab) updateActiveTab(selectedTab)
   }
 
-  useEffect(() => {
-    updateTab(tabs[0].name)
-  }, [])
-
-  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, tabsVisibleInFirstView, TAB_BAR_DEFAULT_HEIGHT)
+  const scrollToIndex = (index: number) => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTo({ x: width * index, animated: true })
+    }
+  }
 
   return (
-    <Tab.Navigator
-      screenOptions={topTabBarScreenOptions}
-      initialLayout={{ width: Device.screenWidth, height: 100 }}
-      screenListeners={({ route }) => ({
-        tabPress: (): void => {
-          updateTab(route.name)
-        },
-        swipeEnd: (): void => {
-          updateTab(route.name)
-        }
-      })}
-      sceneContainerStyle={{ backgroundColor: colors.palette.black00 }}
-    >
-      {tabs.map((tab) => (
-        <Tab.Screen
-          key={tab.name}
-          {...tab}
-          options={{
-            tabBarLabel: ({ focused }) => (
-              <CustomText
-                testID={tab.name === tabs[0].name ? 'npc-india-leaderboard' : 'npc-state-leaderboard'}
-                style={[tabBarLabelStyle, !focused && inactiveTabBarLabelStyle]}
-              >
-                {tab.name}
-              </CustomText>
-            ),
-            tabBarItemStyle: tabBarItemStyle,
-            tabBarIndicatorStyle: tabBarIndicatorStyle
-          }}
-        />
-      ))}
-    </Tab.Navigator>
+    <>
+      <Animated.View style={stickyTabContainer}>
+        <CustomNpcTabs onTabPress={scrollToIndex} />
+      </Animated.View>
+
+      <Animated.ScrollView
+        ref={scrollRef}
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        onMomentumScrollEnd={handleScrollEnd}
+        scrollEventThrottle={16}
+      >
+        {tabList.map(({ component: Component, name }) => (
+          <Component key={name} sliderHeight={sliderHeight} />
+        ))}
+      </Animated.ScrollView>
+    </>
   )
 }

@@ -19,7 +19,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 16,
-    backgroundColor: colors.palette.black00,
+    backgroundColor: colors.palette.black1A,
     width: '100%',
     paddingBottom: 34
   },

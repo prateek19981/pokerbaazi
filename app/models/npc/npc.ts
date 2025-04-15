@@ -57,7 +57,7 @@ export const NPCModel = types
         bronze: 0
       }
     },
-    activeTab: tabs[0].name,
+    activeTab: tabs()[0].name,
     scoreCalculationModalVisible: false,
     npcRulesModalVisible: false,
     stateSelectModalVisible: false,

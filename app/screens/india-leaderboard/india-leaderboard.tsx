@@ -19,14 +19,17 @@ import { useTheme } from '@theme'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { useEffect, useRef, useState } from 'react'
-import { makeStyles } from './india-leaderboard.styles'
+import { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 import { tabs } from '../../navigation/npc-navigator'
+import { StateSearchFilters } from '../npc-screen'
+import { makeStyles } from './india-leaderboard.styles'
 
 interface IIndiaLeaderboard {
   isStateLb?: boolean
+  sliderHeight: number
 }
 export const IndiaLeaderboard: React.FC<IIndiaLeaderboard> = observer((props) => {
-  const { isStateLb = false } = props
+  const { isStateLb = false, sliderHeight = 0 } = props
   const store = useStores()
   const isFocused = useIsFocused()
 
@@ -38,18 +41,15 @@ export const IndiaLeaderboard: React.FC<IIndiaLeaderboard> = observer((props) =>
       updatedCount()
     }
   }, [isFocused])
-
-  const { updateScoreCalculationModal, fetchUserMedalsData, updateNpcRulesModal, stateLeaderboards, updateSelectedStateId } = store.NPCStore
+  const { updateScoreCalculationModal, fetchUserMedalsData, updateNpcRulesModal, stateLeaderboards = [], updateSelectedStateId } = store.NPCStore
   const { indiaLbUserList, selectedNpcState, stateWiseLbUserList, updateActiveTab, isLeaderboardEnded } = store.NPCStore
 
-  const { currentUserState, currentUserIndia } = store.NPCStore
+  const { currentUserState, currentUserIndia, updateStateSelectModal } = store.NPCStore
   const currentUser: IUserData = isStateLb ? currentUserState : currentUserIndia
-  const isCurrentUserStateSelected = currentUser?.location?.toLowerCase() === selectedNpcState?.name?.toLowerCase()
 
   const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const [sliderHeight, setSliderHeight] = useState(0)
 
   const data = isStateLb ? stateWiseLbUserList : indiaLbUserList
 
@@ -62,10 +62,10 @@ export const IndiaLeaderboard: React.FC<IIndiaLeaderboard> = observer((props) =>
   }).current
 
   useEffect(() => {
-    if (isStateLb && selectedNpcState.leaderboardId) {
+    if (isStateLb && selectedNpcState?.leaderboardId) {
       refreshUserList(selectedNpcState.leaderboardId)
     }
-  }, [selectedNpcState.leaderboardId, isStateLb])
+  }, [selectedNpcState?.leaderboardId, isStateLb])
 
   const ListBottomPadding = {
     height: Math.max(sliderHeight - 15, 44)
@@ -74,6 +74,12 @@ export const IndiaLeaderboard: React.FC<IIndiaLeaderboard> = observer((props) =>
   const NoDataBottomPadding = {
     paddingBottom: sliderHeight + 40
   }
+
+  const scrollY = useSharedValue(0)
+  const onScrollListener = useAnimatedScrollHandler(({ contentOffset: { y } }) => {
+    scrollY.value = y
+  })
+
   const EmptyComponent = (): React.JSX.Element => (
     <CustomImageBackground source={getImage('image_npc_no_data_bg')} style={styles.EmptyViewContainer}>
       <CustomScrollView
@@ -160,7 +166,7 @@ export const IndiaLeaderboard: React.FC<IIndiaLeaderboard> = observer((props) =>
   const onStatePress = (userData: IUserData): void => {
     updateSelectedStateId(stateLeaderboards.find((item: { name: string }) => item?.name.toLowerCase() === userData.location.toLowerCase()))
     navigation.navigate('State Leaderboard')
-    updateActiveTab(tabs[1].name)
+    updateActiveTab(tabs()[1].name)
     onPressCardEventTrack(userData, 'state')
   }
   const renderItem = ({ item }): React.JSX.Element => (
@@ -219,67 +225,29 @@ export const IndiaLeaderboard: React.FC<IIndiaLeaderboard> = observer((props) =>
     </CustomTouchableOpacity>
   )
 
-  const renderCompleteKyc = (
-    <CustomTouchableOpacity
-      style={styles.KycHeaderLineContainerBorder}
-      onPress={() => {
-        navigation.navigate('DrawerKycWrapper')
-        trackEventCleverTap(TRACK_EVENTS.NPC_KYC_BUTTON_CLICKED, store?.AuthStore, { state: currentUser?.location })
-      }}
-    >
-      <CustomView style={styles.StateHeaderLineTextBox}>
-        <CustomImage source={getImage('image_npc_gold_info')} style={styles.KycInfoIcon} />
-        <CustomText style={styles.KycHeaderText}>{'Complete your KYC to get ranked'}</CustomText>
-      </CustomView>
-      <CustomLinearGradient
-        colors={['#B68E4A', '#FFD599', '#B68E4A']}
-        start={{ x: 0.1, y: 0.1 }} // Corresponds to 286 degrees
-        end={{ x: 0.1, y: 0.9 }}
-        style={styles.KycStateHeaderLineArrowBox}
-      >
-        <CustomImage
-          source={getImage('image_npc_arrow_down')}
-          style={styles.KycArrowIcon}
-          resizeMode={'contain'}
-          tintColor={colors.palette.black212}
-        />
-      </CustomLinearGradient>
-    </CustomTouchableOpacity>
-  )
-
-  const isKycVerified = currentUser?.isKycDone
-  const showGoldenCardShadow = isStateLb || !isKycVerified || currentUser.isQualified
-  const showWinAtLeast = isStateLb && isKycVerified && !currentUser.rank
-
-  const showBottomCurrentUser = !isKycVerified || (isStateLb ? isCurrentUserStateSelected : !!data?.length && currentUser.rank)
-  const renderCurrentUserTile = (
-    <NpcItem
-      isStateLb={isStateLb}
-      onMedalPress={(userData: IUserData) => {
-        fetchUserMedalsData(userData.userId)
-        onPressCardEventTrack(userData, 'points')
-      }}
-      onUsernamePress={onUsernamePress}
-      onStatePress={onStatePress}
-      item={currentUser}
-      isCurrentUser
-      isRenderFromBottom
-      isLeaderboardEnded={isLeaderboardEnded}
+  const renderStateSearchFilters = (
+    <StateSearchFilters
+      filters={stateLeaderboards}
+      showStateModal={updateStateSelectModal}
+      selectedState={selectedNpcState}
+      setSelectedState={updateSelectedStateId}
     />
   )
 
   return (
     <CustomView style={styles.Container}>
+      {isStateLb ? renderStateSearchFilters : null}
       {isStateLb ? renderStateTopStrip : renderIndiaTopStrip}
       {data?.length
         ? (
-          <>
+          <CustomScrollView>
             <ListHeader />
             <CustomFlashList
               key={reRenderCount}
+              onScroll={onScrollListener}
               drawDistance={3 * Device.screenHeight}
               ListEmptyComponent={EmptyComponent()}
-              containerStyle={styles.containerStyle}
+              containerStyle={[styles.containerStyle]}
               data={data}
               getItemType={(item) => item.section}
               renderItem={renderItem}
@@ -287,28 +255,11 @@ export const IndiaLeaderboard: React.FC<IIndiaLeaderboard> = observer((props) =>
               estimatedItemSize={120}
               ListFooterComponent={() => <CustomView style={ListBottomPadding} />}
             />
-          </>
+          </CustomScrollView>
         )
         : (
           <EmptyComponent />
         )}
-      {showBottomCurrentUser && (
-        <CustomLinearGradient
-          colors={['rgba(0, 0, 0, 0)', showGoldenCardShadow ? '#2C2212' : '#4E4E4E']} // Colors in the gradient
-          locations={[0, 0.3137]} // Corresponding locations for the colors
-          start={{ x: 0.5, y: showGoldenCardShadow ? -0.1471 : -0.0171 }} // Start point (180deg is equivalent to bottom to top)
-          end={{ x: 0.5, y: 1 }} // End point
-          style={[styles.BottomRowGradient, showWinAtLeast && styles.BottomRowGradientWithWinText]}
-          onLayout={({ nativeEvent }) => setSliderHeight(nativeEvent.layout.height)}
-        >
-          {showWinAtLeast && (
-            <CustomView style={styles.WinAtLeastView}>
-              <CustomText style={styles.WinAtLeastText}>Win at least 1 medal to get ranked.</CustomText>
-            </CustomView>
-          )}
-          {isKycVerified ? renderCurrentUserTile : renderCompleteKyc}
-        </CustomLinearGradient>
-      )}
       {isLoading && <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />}
     </CustomView>
   )

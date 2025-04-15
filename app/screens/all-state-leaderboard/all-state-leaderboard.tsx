@@ -7,7 +7,9 @@ import {
   CustomTouchableOpacity,
   CustomView,
   Icon,
-  ScreenHeader
+  ReanimatedScrollView,
+  ScreenHeaderScrollable,
+  ScreenHeaderScrollableOverflow
 } from '@components'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
@@ -15,11 +17,13 @@ import { useTheme } from '@theme'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { ReactElement, useState } from 'react'
-import { ScoreCalculationModal } from '../npc-screen/components/score-calculation-modal/score-calculation-modal'
-import { makeStyles } from './all-state-leaderboard.styles'
+import { View } from 'react-native'
+import Reanimated, { useAnimatedRef, useScrollViewOffset, useSharedValue } from 'react-native-reanimated'
+import NpcHeader from '../npc-screen/components/npc-header/npc-header'
 import { NpcRulesModal } from '../npc-screen/components/npc-rules-modal/npc-rules-modal'
-import { HeaderCarousel } from '../npc-screen/components/header-carousel/header-carousel'
+import { ScoreCalculationModal } from '../npc-screen/components/score-calculation-modal/score-calculation-modal'
 import { VideoModal } from '../npc-screen/components/video-banner/video-modal'
+import { makeStyles } from './all-state-leaderboard.styles'
 
 interface IStateLB {
   name: string
@@ -82,6 +86,9 @@ export const AllStateLeaderboard = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
+  const scrollRef = useAnimatedRef<Reanimated.ScrollView>()
+  const scrollOffset = useScrollViewOffset(scrollRef)
+  const translateX = useSharedValue(0)
 
   const { stateLeaderboards, updateSelectedStateId } = store.NPCStore
   const [videoUrl, updateVideoUrl] = useState('')
@@ -95,9 +102,6 @@ export const AllStateLeaderboard = observer(() => {
     navigation.goBack()
     updateSelectedStateId(stateId)
   }
-  const { npcBanner = [] } = store.AppConfigStore
-
-  const carouselItem = npcBanner
 
   const ListHeader = (): React.JSX.Element => (
     <CustomLinearGradient
@@ -162,50 +166,50 @@ export const AllStateLeaderboard = observer(() => {
       </CustomTouchableOpacity>
     </CustomView>
   )
-  const renderHeader = (
-    <ScreenHeader
-      title={''}
-      containerStyle={styles.HeaderContainerStyle}
-      rightComponent={rightComponent()}
-      onBackButtonPress={onBackButtonPress}
-    />
-  )
 
   return (
-    <>
+    <View style={styles.Container}>
       <CustomView style={styles.Container}>
-        <CustomView style={styles.HeaderContainer}>
-          <HeaderCarousel items={carouselItem} updateVideoUrl={updateVideoUrl}/>
-          {renderHeader}
-        </CustomView>
-        <CustomView style={styles.Container}>
-          {stateLeaderboards?.length
-            ? (
-              <>
-                <ListHeader />
-                <CustomFlashList
-                  drawDistance={3 * Device.screenHeight}
-                  data={stateLeaderboards}
-                  getItemType={(item) => item.section}
-                  renderItem={renderItem}
-                  keyExtractor={(item, index) => `${item.username}-${index}`}
-                  initialScrollIndex={0}
-                  estimatedItemSize={120}
-                />
-              </>
-            )
-            : (
-              <EmptyComponent />
-            )}
-        </CustomView>
+        <ScreenHeaderScrollableOverflow scrollY={scrollOffset} />
+        <ReanimatedScrollView ref={scrollRef} scrollEventThrottle={16}>
+          <NpcHeader scrollOffset={scrollOffset} updateVideoUrl={updateVideoUrl} isFromAllStatesLeaderboard />
+          <Reanimated.View style={{ transform: [{ translateX }], backgroundColor: colors.palette.black00 }}>
+            {stateLeaderboards?.length
+              ? (
+                <>
+                  <ListHeader />
+                  <CustomFlashList
+                    drawDistance={3 * Device.screenHeight}
+                    data={stateLeaderboards}
+                    getItemType={(item) => item.section}
+                    renderItem={renderItem}
+                    keyExtractor={(item, index) => `${item.username}-${index}`}
+                    initialScrollIndex={0}
+                    estimatedItemSize={120}
+                  />
+                </>
+              )
+              : (
+                <EmptyComponent />
+              )}
+          </Reanimated.View>
+        </ReanimatedScrollView>
+        <ScoreCalculationModal
+          scoreCalculationModalVisible={scoreCalculationModalVisible}
+          updateScoreCalculationModal={updateScoreCalculationModal}
+          isFromAllStateLeaderbaord={true}
+        />
+        <NpcRulesModal npcRulesModalVisible={npcRulesModalVisible} updateNpcRulesModal={updateNpcRulesModal} />
+        <VideoModal playBannerVideoUrl={videoUrl} updatePlayBannerVideoUrl={updateVideoUrl} />
+        <ScreenHeaderScrollable
+          scrollY={scrollOffset}
+          titleStyle={styles.HeaderTitle}
+          title={''}
+          dividerOffset={50}
+          rightComponent={rightComponent()}
+          onBackButtonPress={onBackButtonPress}
+        />
       </CustomView>
-      <ScoreCalculationModal
-        scoreCalculationModalVisible={scoreCalculationModalVisible}
-        updateScoreCalculationModal={updateScoreCalculationModal}
-        isFromAllStateLeaderbaord = {true}
-      />
-      <NpcRulesModal npcRulesModalVisible={npcRulesModalVisible} updateNpcRulesModal={updateNpcRulesModal} />
-      <VideoModal playBannerVideoUrl={videoUrl} updatePlayBannerVideoUrl={updateVideoUrl} />
-    </>
+    </View>
   )
 })

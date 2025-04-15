@@ -817,7 +817,8 @@ export const AllImages = [
   'tds_progress_bg',
   'tds_promotion_icon_glow',
   'tds_promotion_banner',
-  'upi_logo'
+  'upi_logo',
+  'image_npc_winner_state'
 
 ] as const
 export type ImageType = (typeof AllImages)[number]
@@ -1472,7 +1473,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'image_npc_cash_silver':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/cash-silver.webp`)
     case 'image_npc_medals_golden':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medals-golden.webp`)
     case 'image_npc_medals_silver':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medals-silver.webp`)
-    case 'image_npc_header_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/header-bg.webp`)
+    case 'image_npc_header_bg':    return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/image-npc-state-leaderboard-bg.webp`)
     case 'image_npc_all_state_lb_header':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-all-state-lb-header.webp`)
     case 'image_npc_gold_info':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/gold-info.webp`)
     case 'image_npc_golden_star':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/golden-star.webp`)
@@ -1605,6 +1606,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'tds_promotion_banner': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tds-promotion/tds-promo-banner.webp`)
     case 'upi_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/upi-logo.webp`)
 
+    case 'image_npc_winner_state': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-winner-state.webp`)
     default: return null
   }
 }

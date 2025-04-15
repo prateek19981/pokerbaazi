@@ -1510,6 +1510,7 @@ export const palette = {
   gold8F: '#F6CC8F',
   gold40: 'rgba(182,142,74,0.4)',
   goldAE: '#AE7F1E',
+  gold33: '#332815',
 
   primaryColor: '#0076E3',
   almostTransparent: 'rgba(0,0,0,0.01)',

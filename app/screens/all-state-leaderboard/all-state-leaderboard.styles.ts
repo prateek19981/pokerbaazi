@@ -1,7 +1,7 @@
 import { HEADER_HEIGHT } from '@components'
 import { createStyleSheet, fonts } from '@theme'
 import { Device } from '@utils'
-import { ViewStyle } from 'react-native'
+import { TextStyle, ViewStyle } from 'react-native'
 
 const bannerHeight = (260 / 360) * Device.screenWidth
 const carouselHeight = Math.min(bannerHeight, 194 + HEADER_HEIGHT)
@@ -13,6 +13,12 @@ export const makeStyles = createStyleSheet((colors) => ({
     width: Device.screenWidth,
     backgroundColor: colors.palette.black00
   },
+  HeaderTitle: {
+    color: colors.palette.gold8E,
+    fontSize: 16,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
   Container: {
     flex: 1,
     backgroundColor: colors.palette.black00

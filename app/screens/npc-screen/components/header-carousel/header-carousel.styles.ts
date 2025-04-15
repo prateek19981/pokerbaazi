@@ -18,6 +18,10 @@ export const makeStyles = createStyleSheet((colors) => ({
     right: 0
   } as ViewStyle,
 
+  paginationBottomOffset: {
+    bottom: 50
+  } as ViewStyle,
+
   PaginationActiveDot: {
     backgroundColor: colors.palette.white,
     height: 8,
