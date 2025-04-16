@@ -12,6 +12,10 @@ const historyFile = path.resolve(__dirname, '../app/config/history.json')
 const deployFile = path.resolve(__dirname, '../app/config/deploy.json')
 const deployScript = path.resolve(__dirname, '../bin/deploy.mjs')
 const buildGradleFile = path.resolve(__dirname, '../android/app/build.gradle')
+// Expo updates related paths
+const appJsonPath = path.resolve(__dirname, '../app.json')
+const stringsXmlPath = path.resolve(__dirname, '../android/app/src/main/res/values/strings.xml')
+const expoPlistPath = path.resolve(__dirname, '../ios/Supporting/Expo.plist')
 
 const COMMIT_MSG = 'BUILD: $VERSION$'
 const APK_STAGING_URL = 'https://mobile.alphabetabox.com/sources/$TYPE$/PokerBaazi-$TYPE$-$VERSION$.apk'
@@ -80,6 +84,43 @@ const updateAndroidBuildVersionCode = async (newVersion) => {
   const versionNameString = await execCommand(`grep -n "project.hasProperty('versionName') ? versionName"  ${buildGradleFile}`)
   const currentVersionName = versionNameString.split(':').reverse()[0].trim()
   await execCommand(`sed -i '' -e 's/${currentVersionName}/"${newVersion}"/g' ${buildGradleFile}`)
+}
+
+const updateBuildRuntimeVersion = (newVersion) => {
+  // === Update app.json ===
+  try {
+    const appJson = JSON.parse(fs.readFileSync(appJsonPath, 'utf8'))
+    if (appJson.expo?.android) appJson.expo.android.runtimeVersion = newVersion
+    if (appJson.expo?.ios) appJson.expo.ios.runtimeVersion = newVersion
+
+    fs.writeFileSync(appJsonPath, JSON.stringify(appJson, null, 2))
+  } catch (err) {
+    console.error('❌ Failed to update app.json:', err)
+  }
+
+  // === Update strings.xml ===
+  try {
+    const xml = fs.readFileSync(stringsXmlPath, 'utf8')
+    const updatedXml = xml.replace(
+      /<string name="expo_runtime_version">.*<\/string>/,
+      `<string name="expo_runtime_version">${newVersion}</string>`
+    )
+    fs.writeFileSync(stringsXmlPath, updatedXml)
+  } catch (err) {
+    console.error('❌ Failed to update strings.xml:', err)
+  }
+
+  // === Update Expo.plist ===
+  try {
+    let plist = fs.readFileSync(expoPlistPath, 'utf8')
+    plist = plist.replace(
+      /<key>EXUpdatesRuntimeVersion<\/key>\s*<string>[^<]*<\/string>/,
+      `<key>EXUpdatesRuntimeVersion</key>\n\t<string>${newVersion}</string>`
+    )
+    fs.writeFileSync(expoPlistPath, plist)
+  } catch (err) {
+    console.error('❌ Failed to update Expo.plist:', err)
+  }
 }
 
 const welcomeUser = () => {
@@ -259,6 +300,7 @@ const  saveChanges =  async () => {
     update.apk_url = APK_URL.replaceAll('$TYPE$', config.type).replaceAll('$VERSION$', config.version)
 
     if (isRelease) await updateAndroidBuildVersionCode(config.version)
+    if (isHard) await updateBuildRuntimeVersion(config.version)
 
     const updatedHistoryJson = historyFileJson.filter((historyItem) => historyItem.version.includes('release'))
     updatedHistoryJson.unshift(update)
@@ -271,7 +313,7 @@ const  saveChanges =  async () => {
     const progressFeedback = setInterval(() => process.stdout.write('.'), 1000)
 
     process.stdout.write(chalk.bold('  Working, please wait '))
-    await execCommand(`git add '${historyFile}' '${packageFile}' '${packageLock}' '${deployFile}' '${deployScript}' '${buildGradleFile}'`)
+    await execCommand(`git add '${historyFile}' '${packageFile}' '${packageLock}' '${deployFile}' '${deployScript}' '${buildGradleFile}' '${appJsonPath}' '${stringsXmlPath}' '${expoPlistPath}'`)
     await execCommand(`git commit --no-verify -m '${COMMIT_MSG.replace('$VERSION$', deployedVersion)}'`)
     if (isRelease) {
       await execCommand(`git tag -f -a ${deployedVersion} -m ${config.changes.reduce((res, change) => `${res}' * ${change}\n'`, '')}`)
@@ -291,12 +333,12 @@ welcomeUser()
 
 const checkBranchUpToDate = async () => {
   try {
-    const branchName = (await execCommand('git rev-parse --abbrev-ref HEAD')).stdout.trim()
+    const branchName = (await execCommand('git rev-parse --abbrev-ref HEAD'))?.stdout?.trim()
     if (['master', 'master-bak'].includes(branchName)) {
       return
     }
-    await execCommand('git fetch origin master --prune --force')
-  } catch (e) {}
+    await new Promise((_, resolve) => exec('git fetch origin master --prune --force', resolve))
+  } catch (e) {e && console.warn(e)}
   const output = await execCommand('git rev-list --left-right --count origin/master...HEAD')
 
   const [behind] = output.trim().split('\t').map(Number)

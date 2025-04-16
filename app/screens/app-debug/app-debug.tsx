@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import Clipboard from '@react-native-clipboard/clipboard'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -7,7 +8,7 @@ import Share from 'react-native-share'
 import * as FileSystem from 'expo-file-system'
 
 import { CustomFastText, CustomImage, CustomPressable, CustomTextInput, CustomTouchableOpacity, Icon, Switch, TABS_TYPE } from '@components'
-import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE, Device, debugNotificationPermissionGranted, PACK_VERSION, BUILD_VERSION } from '@utils'
+import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE, Device, debugNotificationPermissionGranted, PACK_VERSION, BUILD_VERSION, EXPO_RUNTIME } from '@utils'
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import { CleverTap, Logger, UpdateAppIcon } from '@services'
@@ -173,7 +174,7 @@ export const AppDebug = observer(() => {
   }
 
   const onShareLogsPress = async (): Promise<void> => {
-    const logFiles = await Logger.getLogFiles()
+    const logFiles: any = await Logger.getLogFiles()
 
     if (logFiles?.length) {
       try {
@@ -223,7 +224,7 @@ export const AppDebug = observer(() => {
   }
 
   const onChangeIconPress = async (): Promise<void> => {
-    const res: {[key: string]: string} | null = imageChanged ? await setDefaultIcon() : await setNewIcon()
+    const res: { [key: string]: string } | null = imageChanged ? await setDefaultIcon() : await setNewIcon()
     if (res?.error && !res?.data) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: res?.error }, { translate: false })
     } else {
@@ -265,6 +266,12 @@ export const AppDebug = observer(() => {
       type: DebugMenuItem.TEXT,
       title: 'App Version',
       value: `${PACK_VERSION} (${BUILD_VERSION})`
+    },
+    {
+      key: 'expo-runtime',
+      type: DebugMenuItem.TEXT,
+      title: 'Runtime Version',
+      value: `${EXPO_RUNTIME}`
     },
     {
       key: 'storybook',

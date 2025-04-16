@@ -2048,7 +2048,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\nif [ \"$EXPO_CHANNEL_NAME\" ]; then\n  CHANNEL_NAME=\"$EXPO_CHANNEL_NAME\"\nelse\n  # Hardcoded fallback value\n  CHANNEL_NAME=\"release\"\n  echo \"EXPO_CHANNEL_NAME is not set, using default: $CHANNEL_NAME\"\nfi\n\n/usr/libexec/PlistBuddy -c \"Set :EXUpdatesRequestHeaders:expo-channel-name $CHANNEL_NAME\" \"${PROJECT_DIR}/Supporting/Expo.plist\"\n";
+			shellScript = "if [ \"$EXPO_CHANNEL_NAME\" ]; then\n  if [[ \"$EXPO_CHANNEL_NAME\" == *\"debug\"* ]]; then\n    echo \"EXPO_CHANNEL_NAME contains 'debug', skipping channel name update.\"\n    exit 0\n  else\n    CHANNEL_NAME=\"$EXPO_CHANNEL_NAME\"\n  fi\nelse\n  # Hardcoded fallback value\n  CHANNEL_NAME=\"release\"\n  echo \"EXPO_CHANNEL_NAME is not set, using default: $CHANNEL_NAME\"\nfi\n\n/usr/libexec/PlistBuddy -c \"Set :EXUpdatesRequestHeaders:expo-channel-name $CHANNEL_NAME\" \"${PROJECT_DIR}/Supporting/Expo.plist\"\n";
 		};
 		E54D9AACC39970465DC847A0 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
