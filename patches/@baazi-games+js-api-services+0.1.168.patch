@@ -1,0 +1,129 @@
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-moneymaker-marquee-winners.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-moneymaker-marquee-winners.ts
+new file mode 100644
+index 0000000..73103e5
+--- /dev/null
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-moneymaker-marquee-winners.ts
+@@ -0,0 +1,58 @@
++import ApiService from '../network/api-service'
++import { API_PATH, API_OK } from '../network/api-constants'
++import { config } from '../config'
++import { getQueryString } from '../utils'
++
++export class GetMoneymakerMarqueeWinners implements BaseApiHandler {
++  /**
++   * Function to invoke GET API to fetch marquee winners for tournament
++   */
++  async invoke(payload: TournamentTypePayload, transformResponse?: TransformResponseType): Promise<APIResult> {
++    const queryString = getQueryString(payload)
++    const result = await ApiService.getInstance().get(
++      `${API_PATH.MONEYMAKER_WINNERS}?${queryString}`,
++      {
++        baseURL: config.API_BASE_URL,
++        transformResponse: transformResponse ? transformResponse : this.transformResponse,
++      },
++    )
++    const { data = {}, kind = '' } = result
++    if (kind === API_OK) {
++      return { kind, msg: data }
++    } else {
++      throw new Error(result)
++    }
++  }
++
++  /** func to transform account-api-invokes response */
++  transformResponse = ({ response }) => {
++    let resultantObject = {}
++    console.log(response)
++    const { list } = response?.data
++    resultantObject = {
++      totalrecords: response?.data?.total_records,
++      winners: list.map((listItem) => {
++        return {
++          tournamentId: listItem?.tournament_id,
++          tournamentName: listItem?.tournament_name,
++          date: listItem?.date,
++          prize: listItem?.prize,
++          winners: listItem?.winners?.map((winnerItem) => {
++            return {
++              userId: winnerItem?.winner_id,
++              username: winnerItem?.username,
++              rank: winnerItem?.rank,
++              amount: winnerItem?.amount,
++              image: winnerItem?.image,
++              state: winnerItem?.state,
++              activeAvatar: winnerItem?.active_avatar,
++              avatarExternalImage: winnerItem?.avatar_external_image,
++              dealDone: winnerItem?.deal_making_accepted
++            }
++          })
++        }
++      })
++    }
++    return resultantObject
++  }
++}
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-tournament-winners.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-tournament-winners.ts
+index 4d43a36..df76370 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-tournament-winners.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-tournament-winners.ts
+@@ -40,6 +40,7 @@ export class GetTournamentWinners implements BaseApiHandler {
+               userId: winnerItem?.winner_id,
+               username: winnerItem?.username,
+               fullName: winnerItem?.full_name,
++              state: winnerItem?.state,
+               rank: winnerItem?.rank,
+               amount: winnerItem?.amount,
+               image: winnerItem?.image,
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+index a1f0633..4da2ce6 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+@@ -314,6 +314,9 @@ export const API_PATH = {
+   TOURNAMENT_MARQUEE_WINNERS: '/raise-a-bug/v1/tournament/ipm/marquee-winners',
+   TOURNAMENT_ALL_EVENTS: '/raise-a-bug/v1/tournament/ipm/list',
+ 
++  // MoneyMaker Winners
++  MONEYMAKER_WINNERS: '/raise-a-bug/v1/tournament/moneymaker/winners',
++
+   // GOAT Winners
+   GOAT_TOURNAMENT_MARQUEE_WINNERS: '/raise-a-bug/v1/tournament/goat/marquee-winners',
+ 
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api.ts b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+index 758faa5..147f33d 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+@@ -254,7 +254,7 @@ import { GetWeeklyRewardSlabTarget } from '../api-invokes/get-weekly-reward-slab
+ import { GetTournamentWinners } from '../api-invokes/get-tournament-winners'
+ import { GetTournamentMarqueeWinners } from '../api-invokes/get-tournament-marquee-winners'
+ import { GetTournamentAllEvents } from '../api-invokes/get-tournament-all-events'
+-
++import { GetMoneymakerMarqueeWinners } from '../api-invokes/get-moneymaker-marquee-winners'
+ import { GetGoatTournamentMarqueeWinners } from '../api-invokes/get-goat-tournament-marquee-winners'
+ import { PostResponsibleGamingData } from '../api-invokes/post-responsible-gaming-data'
+ import { PostRaiseRequest } from '../api-invokes/post-raise-request'
+@@ -2041,6 +2041,13 @@ export class Api {
+     return new GetTournamentMarqueeWinners().invoke(payload, transformResponse)
+   }
+ 
++  /**
++   * Get Tournament Marquee Winners
++   */
++  static async getMoneymakerMarqueeWinners(payload: TournamentTypePayload, transformResponse?: TransformResponseType): Promise<APIResult> {
++    return new GetMoneymakerMarqueeWinners().invoke(payload, transformResponse)
++  }
++
+   /**
+    * Get Goat Tournament Marquee Winners
+    */
+diff --git a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+index 1eab4ee..1eb7037 100644
+--- a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
++++ b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+@@ -2713,6 +2713,7 @@ interface TournamentWinnerItem {
+   username: string
+   rank: number
+   amount: number
++  state?: string
+   image: string
+   active_avatar: string
+   avatar_external_image: string

@@ -667,6 +667,13 @@ export const TRACK_EVENTS = {
   WPT_FT_CLICKED: 'wpt_ft_clicked',
   WPT_SHARE_CLICKED: 'wpt_share_clicked',
 
+  // Money Maker
+  MONEYMAKER_BANNER_CLICKED: 'moneymaker_banner_clicked',
+  MONEYMAKER_TOURNAMENT_REGISTER_CLICKED: 'moneymaker_tournament_register_clicked',
+  MONEYMAKER_FT_CLICKED: 'moneymaker_ft_clicked',
+  MONEYMAKER_USER_CLICKED: 'moneymaker_user_clicked',
+  MONEYMAKER_TOURNAMENT_LOBBY_CLICKED: 'moneymaker_tournament_lobby_clicked',
+
   // Birthday Task
   BIRTHDAY_NUDGE_EXPLORE_BUTTON_CLICKED: 'birthday_nudge_explore_button_clicked',
   BIRTHDAY_VIEW_EARNING_BUTTON_CLICKED: 'birthday_view_earning_button_clicked',

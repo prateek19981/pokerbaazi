@@ -63,6 +63,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const { isSplashEnabled = false } = store.AppStaticConfigStore?.gameTableConfig?.splashThePotConfigs || {}
   const { isEvCashoutEnabled } = store?.AppStaticConfigStore.evCashoutConfig || {}
   const ptp = store.AppStaticConfigStore?.pokerTeamProConfig || {}
+  const isMoneymakerEnabled = store?.AppStaticConfigStore.moneyMakerConfig.enabled
   const { currentUser } = store.PoyLeaderboardStore
   const { aicMemberData } = store.AICStore
   const { isAicEnabled } = store.AppStaticConfigStore.aicConfig
@@ -114,6 +115,11 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
   const onEvCashoutPress = useRef(() => {
     closeDrawer()
     onPressNavigateToScreen('MSite', { mSiteFileName: MSITE_PAGES.EV_CASHOUT_NEW_USER })
+  }).current
+
+  const onMoneyMakerPress = useRef(() => {
+    trackCustomEventFirebase(TRACK_EVENTS.MONEY_MAKER_DRAWER_CLICKED, store.AuthStore)
+    onPressNavigateToScreen('MoneyMaker')
   }).current
 
   const onPressHowToPlay = useRef(() => navigation.navigate('TutorialStartScreen')).current
@@ -218,6 +224,14 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
               )
               : null
           }
+
+          {Device.isFull && isMoneymakerEnabled && (
+            <CustomTouchableOpacity testID="lobby-drawer-money-maker" style={styles.Button} onPress={onMoneyMakerPress}>
+              <Icon name={'money-maker'} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.MenuItemText}>The MoneyMaker</CustomText>
+            </CustomTouchableOpacity>
+          )}
+
           {Device.isFull && (
             <CustomTouchableOpacity
               testID={'lobby-drawer-bad-beat-counter'}

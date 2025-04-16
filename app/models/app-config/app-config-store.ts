@@ -102,6 +102,9 @@ const appStaticActions = (self: any) => ({
         if (data.npsBannerSpace) self.npsBannerSpace = getActiveBanners(data.npsBannerSpace)
         if (data.npsVideoBanner) self.npsVideoBanner = getActiveBanners(data.npsVideoBanner)
 
+        if (data.moneyMakerIntroBanner) self.moneyMakerIntroBanner = getActiveBanners(data.moneyMakerIntroBanner)
+        if (data.moneyMakerVideoBanner) self.moneyMakerVideoBanner = getActiveBanners(data.moneyMakerVideoBanner)
+
         const homeBanners: { [key: string]: DeeplinkNavigationDataType[] } = {}
 
         homeBanners.homeLobbyBanners = getActiveBanners(data.homeLobbyBanners || self.homeBanners.homeLobbyBanners || [])

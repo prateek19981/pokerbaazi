@@ -115,7 +115,9 @@ const NormalScreens = [
   'AICDashboard',
   'AICDiscountedTickets',
   'AICActionHistory',
-  'AICBenefitsScreen'
+  'AICBenefitsScreen',
+  'MoneyMaker',
+  'MoneyMakerWinnersFinalTable'
 ]
 
 const MinimisedScreens = [

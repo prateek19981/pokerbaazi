@@ -40,8 +40,6 @@ export const NPSCarousel: React.FunctionComponent<NPSCarouselProps> = (props) =>
   const navigation = useNavigation()
   const { containerStyle = {}, paginationContainer = {}, list = [], showPagination = false, showImage = false, height = 0, width = Device.screenWidth, showShadow = false, isEnabled = true, testID = '', bannerType = '', order = 0, sectionGridType = '' } = props
 
-  if (!list.length) return null
-
   const isPagination =  list.length > 1
   const isAutoPlay = list.length > 1
 
@@ -54,7 +52,7 @@ export const NPSCarousel: React.FunctionComponent<NPSCarouselProps> = (props) =>
   , [width])
 
   const Pagination = (): React.ReactElement => (
-    <CustomView style={{...styles.PaginationContainer, ...paginationContainer}}>
+    <CustomView style={{ ...styles.PaginationContainer, ...paginationContainer }}>
       {list.map((_, index) => (
         <CustomView key={index} style={activeIndex === index ? styles.PaginationActiveDot : styles.PaginationInActiveDot} />
       ))}
@@ -91,6 +89,8 @@ export const NPSCarousel: React.FunctionComponent<NPSCarouselProps> = (props) =>
       </CustomTouchable>
     )
   }
+
+  if (!list.length) return null
 
   return (
     <CustomView style={[styles.CarouselContainer, containerStyle]} testID={testID}>

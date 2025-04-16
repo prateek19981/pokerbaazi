@@ -1,76 +1,217 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
-
-import { CustomFlatList, CustomImage, CustomLottieView, CustomFastText, CustomTouchableOpacity, CustomView, LoadProgress, ScreenHeader } from '@components'
+import { getImage } from '@assets'
+import { Logger } from '@baazi-games/rn-services-logger'
+import {
+  CustomImage,
+  CustomText,
+  CustomView,
+  ReanimatedFlatList,
+  ScreenHeaderScrollable,
+  ScreenHeaderScrollableOverflow,
+  ShimmerLoader
+} from '@components'
+import { TOURNEY_LISTING_STATUS } from '@constants'
 import { useStores } from '@models'
-import { images } from '@utils'
-import { Lotties } from '@assets'
-import { translate } from '@translate'
-
+import { useFocusEffect } from '@react-navigation/native'
+import { Api } from '@services'
+import { colors } from '@theme'
+import { observer } from 'mobx-react-lite'
+import React, { ReactElement, useCallback, useEffect, useRef, useState } from 'react'
+import { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
+import { getActiveBanners } from '../../models/app-config'
+import { LobbyType, useFeaturedTourneyListGraphQL } from '../home-tourney/use-tourney-list'
+import { IpmErrorScreen } from '../tournament-winners/components/ipm-error-screen/ipm-error-screen.tsx'
 import { MoneyMakerListingCard } from './components'
-
+import MoneyMakerBraceletsBanner from './components/money-maker-bracelet-banner/money-maker-bracelet-banner'
+import { MoneymakerCarousel } from './components/money-maker-carousel'
+import { MoneyMakerFeaturedTournament } from './components/money-maker-featured-tournament/money-maker-featured-tournament'
+import { MoneyMakerVideoCarousel } from './components/money-maker-video-carousel'
 import { styles } from './money-maker.styles'
 
-const keyExtractor = (item : { tournamentName: string }) => `${item.tournamentName}`
+type MoneyMakerProps = object
 
-export const MoneyMaker = observer(() => {
-
+export const MoneyMaker: React.FunctionComponent<MoneyMakerProps> = observer(() => {
   const store = useStores()
+  const { isLobbyConnected } = useStores()
+  const { moneyMakerConfig } = store.AppStaticConfigStore
+  const scrollY = useSharedValue(0, true)
+  const [isLoading, setIsLoading] = useState(true)
+  const homeSectionsBanners = useRef(null)
+  const scrollViewRef = useRef(null)
   const [dataList, setDataList] = useState([])
-  const [isLoading, setLoading] = useState(true)
-  const navigation = useNavigation()
+  const [braceletCount, setBraceletCount] = useState(0)
+  const onError = () => {console.log('error in fetch tourneys')}
+  const { data, fetchTourneys } = useFeaturedTourneyListGraphQL(LobbyType.TOURNAMENT, onError)
+  const [featuredTournament, setFeaturedTournament] = useState<any[]>([])
 
-  const fetchData = useRef(async () => {
+  const onScrollListener = useAnimatedScrollHandler(({ contentOffset: { y } }) => {
+    scrollY.value = y
+  })
+
+  const getMmHomeSectionsData = async () => {
     try {
-      const response = await store.WinnersStore.fetchMoneyMakersList()
-      setDataList(response.winnersListData)
-      setLoading(false)
-    } catch (error) {}
-  }).current
+      const configResponse = await Api.getAppConfig('base')
+      return configResponse.msg
+    } catch (error) {
+      store.onApiError({ error, defaultError: '', sentryLogText: 'getMoneyMakerHomeSectionsData' })
+    }
+  }
+
+  const fetchData = async (): Promise<void> => {
+    try {
+      setIsLoading(true)
+      homeSectionsBanners.current = await getMmHomeSectionsData()
+      const response = await store.TournamentWinnersStore.fetchMoneymakertMarqueeWinners('moneymaker')
+      setDataList(response.winners || [])
+      setBraceletCount(response.totalrecords || 0)
+      setIsLoading(false)
+    } catch (error) {
+      Logger.log(error, 'error in fetch data')
+      setIsLoading(false)
+    }
+  }
 
   useEffect(() => {
     fetchData()
   }, [])
 
-  const renderItem = useRef(({ item }) => {
-    return <MoneyMakerListingCard date={item.date} winnersList={item.winners} tournamentName={item.tournamentName} />
-  }).current
+  useEffect(() => {
+    const categories = ['ANNOUNCED', 'FINISHED', 'LATE_REG', 'STARTED', 'STARTING_LATER', 'STARTING_NEXT']
+    const response = data?.listTournamentsV2?.tournamentList
+    if (response && categories.some((category) => response?.[category])) {
+      const featuredList = categories
+        .flatMap((category) => response[category] || [])
+        .filter((item: any) => item.featured === true)
 
-  const renderHeader = useMemo(() => {
+      const currentTime = Date.now()
+      let filteredTournaments = featuredList.filter(
+        (tourney) =>
+          tourney.status === TOURNEY_LISTING_STATUS.LATE_REG ||
+          ((tourney.startTime > currentTime ) &&
+            (tourney.status === TOURNEY_LISTING_STATUS.REGISTERING ||
+              tourney.status === TOURNEY_LISTING_STATUS.REGISTERED))
+      )
+      const registeredTournaments = response.REGISTERED || []
+      filteredTournaments = filteredTournaments.map((tourney) => {
+        const registeredMatch = registeredTournaments.find(
+          (regTourney: any) => regTourney.tourneyId === tourney.tourneyId
+        )
+        return registeredMatch || tourney
+      })
+      filteredTournaments
+        .sort((a, b) => a.startTime - b.startTime)
+        .filter((tourney) => tourney.tabs?.includes(moneyMakerConfig.tab))
+      const finalList = filteredTournaments.filter((tourney) => tourney.tabs?.includes(moneyMakerConfig.tab))
+      finalList.length > 0 ? setFeaturedTournament([finalList[0]]) : setFeaturedTournament([])
+    }
+  }, [data])
+
+  useFocusEffect(
+    useCallback(() => {
+      fetchTourneys()
+    }, [])
+  )
+
+  const fetchSectionData = (sectionName: string): DeeplinkNavigationDataType[] =>
+    getActiveBanners(homeSectionsBanners.current?.[sectionName] || [])
+
+  const onPressRetryButton = (): void => {
+    fetchData()
+  }
+
+  const noDataScreen = homeSectionsBanners.current
+
+  const NoWinnerComponent = (): ReactElement => (
+    <CustomView style={styles.EmptyCard}>
+      <CustomImage source={getImage('image_the_moneymaker_winners_empty_list')} resizeMode={'cover'} style={styles.EmptyCardImage} />
+      <CustomText style={styles.NoWinnerText}>Winners will be featured once the tournament ends</CustomText>
+    </CustomView>
+  )
+
+  const MoneyMakerListSection = ({ item, index, dataList }) => {
+    if (!dataList?.length && index === 0) {
+      return <NoWinnerComponent />
+    }
+
     return (
-      <CustomView>
-        <CustomTouchableOpacity onPress={() => navigation.navigate('HomeTourney', { screen: 'TAB3' })}>
-          <CustomImage source={images.money_maker_banner} style={styles.BannerImage} />
-        </CustomTouchableOpacity>
-        {!isLoading && (
-          <CustomView style={styles.CountDownContainer}>
-            <CustomLottieView
-              style={styles.BraceletLottie}
-              source={Lotties.MoneyMakerBracelet}
-              resizeMode={'contain'}
-              loop={true}
-              autoPlay={true}
-            />
-            <CustomFastText style={styles.CountDownNumber}>{`${30 - dataList.length}`}</CustomFastText>
-            <CustomFastText style={styles.CountDownText}>{translate(`moneyMaker.moreBracelets`)}</CustomFastText>
-          </CustomView>
-        )}
+      <CustomView style={dataList?.length && index === 0 ? styles.MarginZero : styles.MarginTop}>
+        <MoneyMakerListingCard
+          date={item.date}
+          winnersList={item.winners}
+          tournamentName={item.tournamentName}
+          tournamentId={item.tournamentId}
+          listType={index === 0 ? 'LIST' : 'CAROUSEL'}
+        />
       </CustomView>
     )
-  }, [isLoading])
+  }
+
+  const renderItem = useCallback(({ item, index }) => {
+    const isFirstItem = index === 0
+    return (
+      <>
+        {isFirstItem && (
+          <>
+            {moneyMakerConfig.bannerType === 'image'
+              ? (
+                <MoneymakerCarousel
+                  list={fetchSectionData('moneyMakerIntroBanner')}
+                  showImage={true}
+                  height={328}
+                  showPagination={true}
+                  showShadow={true}
+                />
+              )
+              : (
+                <MoneyMakerVideoCarousel
+                  list={fetchSectionData('moneyMakerVideoBanner')}
+                  showPagination={true}
+                  autoPlay={true}
+                  showShadow={true}
+                />
+              )}
+            {braceletCount > 0 ? <MoneyMakerBraceletsBanner QuantityLeft={braceletCount}/> : null}
+            {featuredTournament?.length > 0 ? (<MoneyMakerFeaturedTournament tournamentData={featuredTournament} sectionTitle={'Upcoming MoneyMaker'} />) : null }
+
+            <CustomImage source={getImage('image_the_moneymaker_daily_tournament_winners')} style={styles.ListHeaderBanner} resizeMode="cover" />
+          </>
+
+        )}
+        <CustomView style={styles.PaddingTop}>
+          <MoneyMakerListSection item={item} index={index} dataList={dataList} />
+        </CustomView>
+
+      </>
+    )
+  }, [dataList, featuredTournament, braceletCount, homeSectionsBanners])
 
   return (
-    <>
-      <ScreenHeader title="The MoneyMaker" />
-      <CustomFlatList
-        data={dataList}
-        contentContainerStyle={styles.FlatListContainer}
-        ListHeaderComponent={renderHeader}
-        renderItem={renderItem}
-        keyExtractor={keyExtractor}
+    <CustomView style={styles.Container}>
+      <ScreenHeaderScrollableOverflow scrollY={scrollY} />
+      {isLoading
+        ? (
+          <ShimmerLoader isShimmer={false} color={colors.palette.white008} />
+        )
+        : (!noDataScreen && !isLobbyConnected)
+          ? (
+            <IpmErrorScreen onPressRetry={onPressRetryButton} />
+          )
+          : (
+            <ReanimatedFlatList
+              ref={scrollViewRef}
+              data={dataList.length > 0 ? dataList : [{}]}
+              onScroll={onScrollListener}
+              renderItem={renderItem}
+              keyExtractor={(item, index) => item.id?.toString() || index.toString()}
+              contentContainerStyle={styles.MoneymakerHomeContainer}
+            />
+          )}
+      <ScreenHeaderScrollable
+        scrollY={scrollY}
+        dividerOffset={120}
+        title={''}
+        scrollableHeaderBackgroundStyle={styles.ScrollableHeaderStyle}
+        titleStyle={styles.HeaderTitle}
       />
-      {isLoading && <LoadProgress visible={true} absoluteCenter={true} />}
-    </>
+    </CustomView>
   )
 })

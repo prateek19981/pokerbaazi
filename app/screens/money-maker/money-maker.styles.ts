@@ -1,12 +1,35 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { colors, fonts, palette } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 
 export const styles = StyleSheet.create({
+  Container: {
+    flex: 1,
+    backgroundColor: colors.palette.black00
+  } as ViewStyle,
+
+  MoneyMakerBanner: {
+    height: Device.screenWidth / 1.29
+  } as ViewStyle,
+
   BannerImage: {
     width: Device.windowWidth,
-    height: Device.windowWidth * 0.555,
+    height: Device.windowWidth * 0.555
   } as ImageStyle,
+
+  HeaderContainerStyle: {
+    position: 'absolute',
+    top: 0,
+    backgroundColor: colors.palette.transparent
+  } as ViewStyle,
+
+  ScrollableHeaderStyle: {
+    backgroundColor: colors.palette.black00
+  } as ViewStyle,
+
+  HeaderTitle: {
+    fontSize: 16
+  } as TextStyle,
 
   CountDownContainer: {
     width: Device.windowWidth - 32,
@@ -17,12 +40,12 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     marginTop: 16,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   BraceletLottie: {
     height: 30,
-    width: 62,
+    width: 62
   } as ImageStyle,
 
   CountDownNumber: {
@@ -30,7 +53,7 @@ export const styles = StyleSheet.create({
     fontSize: 20,
     lineHeight: 24,
     fontFamily: fonts.bold,
-    marginLeft: 4,
+    marginLeft: 4
   } as TextStyle,
 
   CountDownText: {
@@ -38,11 +61,39 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 16,
     fontFamily: fonts.semibold,
-    marginLeft: 4,
+    marginLeft: 4
   } as TextStyle,
 
   FlatListContainer: {
-    paddingBottom: 32,
+    paddingBottom: 32
   } as ViewStyle,
 
+  EmptyCard: {
+    width: Device.screenWidth - 32,
+    flexGrow: 1,
+    borderRadius: 16,
+    borderWidth: 1,
+    padding: 16,
+    borderColor: colors.palette.yellow016,
+    backgroundColor: colors.palette.black016,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center'
+  } as ViewStyle,
+
+  EmptyCardImage: { height: Device.horizontalScale(162), width: '100%' } as ImageStyle,
+
+  MoneymakerHomeContainer: {
+    flexGrow: 1,
+    paddingBottom: 60
+  } as ViewStyle,
+
+  ListHeaderBanner: { width: Device.screenWidth, height: 96 },
+
+  NoWinnerText: { color: palette.white, bottom: 15, fontSize: 10 } as TextStyle,
+
+  MarginZero: { marginTop: 0 } as ViewStyle,
+  MarginTop: { marginTop: 16 } as ViewStyle,
+
+  PaddingTop: { paddingTop: -16 } as ViewStyle
 })

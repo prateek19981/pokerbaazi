@@ -934,7 +934,22 @@ export const AllImages = [
   'aic_join_now_pattern',
   'aic_join_now_logo',
   'aic_arrow',
-  'lock_icon'
+  'lock_icon',
+
+  //The Moneymaker 2025
+
+  'image_the_moneymaker_bracelet_banner_bg',
+  'image_the_moneymaker_final_table_star',
+  'image_the_moneymaker_daily_tournament_winners',
+  'image_the_moneymaker_rank_one',
+  'image_the_moneymaker_rank_three',
+  'image_the_moneymaker_final_table',
+  'image_the_moneymaker_rank_two',
+  'image_the_moneymaker_bracelet',
+  'image_the_moneymaker_rupee_icon',
+  'image_the_moneymaker_cash_icon',
+  'image_the_moneymaker_winners_empty_list',
+  'image_the_moneymaker_deal'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -2468,7 +2483,22 @@ export const remoteImageMap: Record<string, { uri: string } | null>  = {
   'image_goat_rank_six': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-rank-six.webp`),
   'image_goat_rank_seven': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-rank-seven.webp`),
   'image_goat_rank_eight': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-rank-eight.webp`),
-  'image_goat_rank_summary': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-summary.webp`)
+  'image_goat_rank_summary': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/goat-winners/goat-summary.webp`),
+
+  // The Money Maker 2025
+
+  'image_the_moneymaker_bracelet_banner_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/bracelet-banner-bg.webp`),
+  'image_the_moneymaker_final_table_star': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-final-table-star.webp`),
+  'image_the_moneymaker_daily_tournament_winners': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/daily-tournament-winners.webp`),
+  'image_the_moneymaker_rank_one': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-rank-one.webp`),
+  'image_the_moneymaker_rank_three': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-rank-three.webp`),
+  'image_the_moneymaker_final_table': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/final-table.webp`),
+  'image_the_moneymaker_rank_two': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-rank-two.webp`),
+  'image_the_moneymaker_bracelet': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-bracelet.webp`),
+  'image_the_moneymaker_rupee_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-rupee-icon.webp`),
+  'image_the_moneymaker_cash_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-cash-icon.webp`),
+  'image_the_moneymaker_winners_empty_list': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/winners-empty-list.webp`),
+  'image_the_moneymaker_deal': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-deal.webp`)
 }
 
 export type RemoteImageType = (keyof typeof remoteImageMap)

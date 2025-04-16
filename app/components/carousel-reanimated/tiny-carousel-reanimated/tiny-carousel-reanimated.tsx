@@ -42,6 +42,8 @@ export interface TinyCarouselReanimatedComponentProps {
   carouselRef?: any
   activeIndex?: number
   carouselStyle?: ViewStyle
+  carousalConfig?: object
+  configMode?: any
 }
 
 const LEADERBOARD_TYPE = [
@@ -100,7 +102,9 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
     panGestureHandlerProps,
     carouselRef,
     activeIndex,
-    carouselStyle
+    carouselStyle,
+    carousalConfig,
+    configMode
   } = props
 
   const itemHeight = height || (width / 5)
@@ -152,6 +156,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
       return (
         <>
           <ReanimatedCarousel
+            modeConfig={carousalConfig}
             ref={carouselRef}
             panGestureHandlerProps={panGestureHandlerProps}
             loop={loop}
@@ -164,6 +169,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
             renderItem={renderItem || renderTinyItem}
             onProgressChange={(_, absoluteProgress) => (progressValue.value = absoluteProgress)}
             style={carouselStyle}
+            mode={configMode}
           />
           {(showPaginationDots && banners.length && progressValue) ?
             (<View style={paginationStyle}>

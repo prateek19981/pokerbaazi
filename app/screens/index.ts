@@ -1,4 +1,5 @@
 import { JSX } from 'react'
+import { TournamentWinnersFinalTable } from './tournament-winners-final-table'
 
 export * from './drawer-my-info/drawer-my-info'
 export * from './drawer-my-info-modal/drawer-my-info-modal'
@@ -176,6 +177,7 @@ export const AllScreens = [
   'BrowserView',
   'PostSignupBonus',
   'MoneyMaker',
+  'MoneyMakerWinnersFinalTable',
   'GameCareer',
   'GameCareerSkillLeaderboard',
   'GameCareerPlayerRank',
@@ -306,6 +308,8 @@ const getScreenResource = (key: ScreenType): JSX.Element | null => {
       return require('./browser-view/browser-view').BrowserView
     case 'MoneyMaker':
       return require('./money-maker/money-maker').MoneyMaker
+    case 'MoneyMakerWinnersFinalTable':
+      return require('./money-maker/components/money-maker-winners-final-table/money-maker-winners-final-table').MoneyMakerWinnersFinalTable
     case 'GameCareer':
       return require('./game-career/game-career').GameCareer
     case 'GameCareerPlayerRank':

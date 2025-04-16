@@ -1,3 +1,4 @@
+import { getImage } from '@assets'
 import { GenericErrorLottie } from '@components'
 import { images } from '@utils'
 import React from 'react'
@@ -16,7 +17,7 @@ export const IpmErrorScreen = (props: IpmErrorScreenProps): React.JSX.Element =>
       errorDetailStyle={styles.ErrorDetailStyle}
       info={'Please try again after some time'}
       errorInfoStyle={styles.ErrorInfoStyle}
-      lottieSource={images.image_ipm_no_internet}
+      lottieSource={getImage('image_ipm_no_internet')}
       isLottie={false}
       isImage={true}
       actionText={'Try Again'}

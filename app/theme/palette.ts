@@ -39,6 +39,8 @@ export const palette = {
   brown040: '#040206',
   goldC7: '#FEE9C7',
   brownAE: '#AE7F1E',
+  brown2D: '#2D1E06',
+  brown5A: '#5A3C0C',
   goldFB: '#FB7A19',
   goldF5: '#F5EECD',
   goldFF: '#FFD700',
@@ -405,6 +407,7 @@ export const palette = {
   black1515: '#151515',
   black025: 'rgba(200, 207, 237, 0.25)',
   black281: '#281E00',
+  black016: 'rgba(0, 0, 0, 0.16)',
 
   whiteFBF: '#FBFAF8',
   whiteF3: '#FBF8F3',
@@ -1523,6 +1526,8 @@ export const palette = {
 
   royalBlue: '#003775',
   silver: '#5D5D5D',
+  silver1B: '#1B1B26',
+  silver36: '#363657',
   golden: '#766300',
   gold6F: '#DEAA6F',
   gold3DA: '#FFF3DA',
@@ -1629,6 +1634,8 @@ export const palette = {
   red012: 'rgba(213, 54, 73, 0.12)',
   red251: 'rgba(251, 40, 116, 0.08)',
   redFAD: '#FADFE2',
+  red35: '#351803',
+  red6A3: '#6A3106',
   balck723: '#272723',
 
   grey001: 'rgba(255, 255, 255, 0.01)',
@@ -1666,5 +1673,5 @@ export const palette = {
   errorDark: '#D13821',
   whitedull: '#ffffff52',
   brown1d: '#61471D',
-  orangeB01: '#FF6B01',
+  orangeB01: '#FF6B01'
 }

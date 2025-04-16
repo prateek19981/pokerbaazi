@@ -1,48 +1,60 @@
+import { colors, fonts, palette } from '@theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
-import { Device } from '@baazi-games/rn-utils-device'
 
 export const styles = StyleSheet.create({
   Container: {
-    width: Device.windowWidth - 32,
-    borderRadius: 8,
-    paddingBottom: 16,
+    borderRadius: 16,
+    padding: 16,
     borderWidth: 1,
-    borderColor: colors.palette.greyE9E,
-    marginLeft: 16,
-    marginTop: 16,
-    backgroundColor: colors.palette.white,
+    borderColor: colors.palette.yellow016,
+    marginHorizontal: 16,
+    backgroundColor: colors.palette.black016,
+    justifyContent: 'center'
   } as ViewStyle,
+
   TitleContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderTopLeftRadius: 8,
-    borderTopRightRadius: 8,
-    backgroundColor: colors.palette.grayF9,
+    marginBottom: 15
   } as ViewStyle,
-  WinnersContainer: {
+
+  TitleContainerCarousel: {
     flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 4,
-    marginTop: 8,
-    paddingTop: 20,
+    justifyContent: 'space-between',
+    marginBottom: 10
   } as ViewStyle,
+
+  WinnersContainer: {
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.palette.yellow016,
+    backgroundColor: colors.palette.black016,
+    paddingHorizontal: 4,
+    borderRadius: 16,
+    marginTop: 8
+  } as ViewStyle,
+
   TournamentName: {
-    color: colors.palette.black80,
+    flex: 1,
+    marginRight: 16,
+    color: colors.palette.greyD3D,
     fontSize: 14,
-    lineHeight: 16,
-    fontFamily: fonts.bold,
-    width: '70%',
-    paddingRight: 5,
+    fontFamily: fonts.medium
   } as TextStyle,
+
   Date: {
-    color: colors.palette.grey646,
-    fontSize: 12,
-    lineHeight: 14,
-    fontFamily: fonts.semibold,
-    maxWidth: '30%',
+    color: colors.palette.orange,
+    fontSize: 12
   } as TextStyle,
+
+  Carousel: {
+    alignSelf: 'center'
+
+  } as ViewStyle,
+
+  FinalTableButton: { height: 40, borderColor: palette.white, borderRadius: 8, marginTop: 16 } as ViewStyle,
+
+  ButtonTitle: { fontSize: 14, color: palette.white } as TextStyle,
+
+  PaginationDot: { marginHorizontal: 2 } as ViewStyle
 })

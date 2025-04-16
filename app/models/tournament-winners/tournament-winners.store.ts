@@ -29,6 +29,18 @@ const tournamentWinnersActions = (self: any) => ({
     }
   }),
 
+  fetchMoneymakertMarqueeWinners: flow(function *(tournamentType: string) {
+    try {
+      const payload = {
+        tournament_type: tournamentType
+      }
+      const apiResp = yield Api.getMoneymakerMarqueeWinners(payload)
+      return apiResp.msg
+    } catch (error) {
+      Logger.log(error)
+    }
+  }),
+
   fetchGoatTournamentMarqueeWinners: flow(function *() {
     try {
       const apiResp = yield Api.getGoatTournamentMarqueeWinners()

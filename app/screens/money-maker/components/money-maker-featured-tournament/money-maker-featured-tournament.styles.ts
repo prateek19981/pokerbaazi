@@ -1,0 +1,325 @@
+import { colors, fonts } from '@theme'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
+export const styles = StyleSheet.create({
+  FeaturedContainer: {
+    overflow: 'hidden',
+    backgroundColor: colors.palette.whiteT04,
+    padding: 16,
+    marginBottom: 24
+  } as ViewStyle,
+
+  FeaturedCard: {
+    backgroundColor: colors.palette.whiteT08,
+    alignSelf: 'center',
+    width: '100%',
+    borderRadius: 16,
+    paddingTop: 20,
+    overflow: 'hidden'
+  } as ViewStyle,
+
+  CarouselContainer: {
+    alignItems: 'center',
+    marginBottom: 24
+  } as ViewStyle,
+
+  PaginationActiveDot: {
+    backgroundColor: colors.palette.white,
+    height: 6,
+    width: 6,
+    borderRadius: 6,
+    marginHorizontal: 2
+  } as ViewStyle,
+
+  PaginationInActiveDot: {
+    backgroundColor: colors.palette.grey16,
+    height: 6,
+    width: 6,
+    borderRadius: 6,
+    marginHorizontal: 2
+  } as ViewStyle,
+
+  PaginationContainer: {
+    position: 'absolute',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    bottom: 60,
+    left: 0,
+    right: 0,
+    marginBottom: 15
+  } as ViewStyle,
+
+  FeaturedCardLeftContainer: {
+    flexDirection: 'row',
+    marginLeft: 8
+  },
+  FeaturedMedal: {
+    width: 54,
+    aspectRatio: 1,
+    marginRight: 6
+  } as ImageStyle,
+
+  CardTopRightContainer: {
+    flex: 1,
+    paddingLeft: 10,
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  TournamentNameContainer: {
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  TournamentNameText: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.greyD3D,
+    marginRight: 16,
+    marginBottom: 8
+  } as TextStyle,
+
+  TournamentInfoContainer: {
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    width: '100%'
+  } as ViewStyle,
+
+  TournamentPrizeContainer: {
+    flexDirection: 'row',
+    width: '35%',
+    justifyContent: 'flex-start',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TournamentInfoText: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
+    marginLeft: 4
+  } as TextStyle,
+
+  TournamentPrizeText: {
+    color: colors.palette.greyE3B
+  } as TextStyle,
+
+  TournamentPrizeIcon: {
+    width: 16,
+    height: 16
+  } as ImageStyle,
+
+  PrizeTicketIcon: {
+    width: 16,
+    height: 16,
+    marginLeft: 4,
+    marginBottom: 1
+  } as ImageStyle,
+
+  TournamentPlayersContainer: {
+    flexDirection: 'row',
+    width: '30%',
+    justifyContent: 'flex-start',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TournamentPlayersIcon: {
+    width: 16,
+    height: 16
+  } as ImageStyle,
+
+  TournamentPlayersText: {
+    color: colors.palette.white,
+    marginLeft: 4
+  } as TextStyle,
+
+  TournamentEntryContainer: {
+    flexDirection: 'row',
+    width: '35%',
+    paddingRight: 16,
+    justifyContent: 'flex-end',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TournamentEntryIcon: {
+    width: 16,
+    height: 16
+  } as ImageStyle,
+
+  TournamentEntryText: {
+    color: colors.palette.white,
+    lineHeight: 24,
+    marginLeft: 4
+  } as TextStyle,
+
+  TournamentEntryTicketText: {
+    fontSize: 14
+  } as TextStyle,
+
+  TournamentTimeStatusView: {
+    height: 32,
+    borderRadius: 4,
+    borderWidth: 1,
+    flexDirection: 'row',
+    marginRight: 12,
+    borderColor: colors.palette.grey373,
+    marginTop: 8
+  } as ViewStyle,
+
+  TournamentTimeView: {
+    flex: 1,
+    justifyContent: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingLeft: 8
+  } as ViewStyle,
+
+  TournamentDateText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.greyA6A,
+    fontSize: 12,
+    flex: 1,
+    alignSelf: 'center',
+    paddingLeft: 8
+  } as TextStyle,
+
+  TournamentTimeText: {
+    color: colors.palette.white,
+    fontSize: 12,
+    lineHeight: 16,
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  TournamentStatusView: {
+    paddingHorizontal: 12,
+    backgroundColor: colors.palette.blue04,
+    borderTopRightRadius: 2.5,
+    borderBottomRightRadius: 2.5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  TournamentStatusText: {
+    fontSize: 12,
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    marginRight: 4
+  } as TextStyle,
+
+  TournamentStatusArrow: {
+    borderColor: colors.palette.white,
+    borderRightWidth: 2,
+    borderBottomWidth: 2,
+    borderTopWidth: 0,
+    borderLeftWidth: 0,
+    transform: [{ rotate: '-45deg' }],
+    height: 8,
+    width: 8,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  CardBottomContainer: {
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexDirection: 'row',
+    paddingHorizontal: 12,
+    paddingVertical: 4
+  } as ViewStyle,
+
+  CardBottomRightContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: '100%'
+  } as ViewStyle,
+
+  CardBottomFirstPrize: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  FirstPrizeIcon: {
+    width: 16,
+    height: 16,
+    marginRight: 4
+  } as ImageStyle,
+
+  FirstPrizeTicketIcon: {
+    width: 16,
+    height: 16
+  } as ImageStyle,
+
+  FirstPrizeText: {
+    fontSize: 12,
+    fontFamily: fonts.semibold,
+    color: colors.palette.greyE9E,
+    lineHeight: 16
+  } as TextStyle,
+
+  TimeHelperText: {
+    fontSize: 12,
+    fontFamily: fonts.semibold,
+    color: colors.palette.greyE9E,
+    lineHeight: 16
+  } as TextStyle,
+
+  RowBetween: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  },
+
+  LeftContent: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+
+  FirstPrizeContainer: {
+    flexDirection: 'row',
+    backgroundColor: colors.palette.white02,
+    paddingVertical: 8,
+    marginTop: 16,
+    paddingHorizontal: 16
+  } as ViewStyle,
+
+  FirstPrizeContainerWithZeroValue: {
+    flexDirection: 'row',
+    paddingVertical: 8,
+    marginTop: 16,
+    paddingHorizontal: 16
+  } as ViewStyle,
+
+  MoreContainer: {
+    marginTop: 20,
+    borderWidth: 1,
+    borderColor: colors.palette.white,
+    height: 40,
+    borderRadius: 8,
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  MoreText: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.greyE9E,
+    lineHeight: 20,
+    textAlign: 'center'
+  } as TextStyle,
+
+  Header: {
+    marginBottom: 16
+  } as ViewStyle,
+
+  Title: {
+    fontSize: 18,
+    lineHeight: 24,
+    fontFamily: fonts.semibold,
+    color: colors.palette.greyF2
+  } as TextStyle,
+
+  SubTitle: {
+    fontSize: 12,
+    lineHeight: 18,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey909
+  } as TextStyle
+})

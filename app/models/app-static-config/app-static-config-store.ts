@@ -106,6 +106,8 @@ import { pokershotConfig } from './poker-shot-config'
 import { pokerTableSpecifications } from './table-specifications-config'
 import { lobbyFeatureSpecifications } from './lobby-feature-specifications-config'
 import { ticketRefundConfig } from './ticket-refund-config.ts'
+import { moneyMakerConfig } from './money-maker-config'
+
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
   achievementsConfig,
@@ -190,6 +192,7 @@ export const AppStaticConfigData = {
   tournamentWinnersConfig,
   goatTournamentWinnersConfig,
   wptTournamentWinnersConfig,
+  moneyMakerConfig,
   winnersModuleConfig,
   pokerTeamProConfig,
   pubSubEventsConfig,
@@ -437,6 +440,7 @@ export const AppStaticConfigModel = types
     tournamentWinnersConfig: types.frozen(AppStaticConfigData.tournamentWinnersConfig),
     goatTournamentWinnersConfig: types.frozen(AppStaticConfigData.goatTournamentWinnersConfig),
     wptTournamentWinnersConfig: types.frozen(AppStaticConfigData.wptTournamentWinnersConfig),
+    moneyMakerConfig: types.frozen(AppStaticConfigData.moneyMakerConfig),
     winnersModuleConfig: types.frozen(AppStaticConfigData.winnersModuleConfig),
     pubSubEventsConfig: types.frozen(AppStaticConfigData.pubSubEventsConfig),
     personalisedTargetConfig: types.frozen(AppStaticConfigData.personalisedTargetConfig),

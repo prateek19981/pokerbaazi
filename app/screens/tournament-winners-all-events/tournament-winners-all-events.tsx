@@ -124,18 +124,20 @@ export const TournamentWinnersAllEvents = observer(() => {
     <>
       <CustomImageBackground source={images.image_final_table_screen_bg} style={styles.BackgroundImage}>
         <ScreenHeader title={'IPM 2024'} containerStyle={styles.Header} />
-        {isLoading ? (
-          <LoadProgress absoluteCenter={true} />
-        ) : (
-          <CustomFlatList
-            data={data}
-            keyExtractor={keyExtractor}
-            renderItem={renderSection}
-            contentContainerStyle={styles.ListContentContainer}
-            showsVerticalScrollIndicator={false}
-            ListEmptyComponent={<IpmErrorScreen onPressRetry={onPressRetryButton} />}
-          />
-        )}
+        {isLoading
+          ? (
+            <LoadProgress absoluteCenter={true} />
+          )
+          : (
+            <CustomFlatList
+              data={data}
+              keyExtractor={keyExtractor}
+              renderItem={renderSection}
+              contentContainerStyle={styles.ListContentContainer}
+              showsVerticalScrollIndicator={false}
+              ListEmptyComponent={<IpmErrorScreen onPressRetry={onPressRetryButton} />}
+            />
+          )}
       </CustomImageBackground>
     </>
   )
