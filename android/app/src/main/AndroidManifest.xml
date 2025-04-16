@@ -8,7 +8,7 @@
   <uses-permission android:name="android.permission.READ_PHONE_STATE" />
   <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-  
+
   <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
   <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
   <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
@@ -81,10 +81,38 @@
     <activity android:name="in.juspay.hypersdk.core.CustomtabResult" android:exported="true" tools:node="merge"/>
     <activity android:name="com.zoontek.rnbootsplash.RNBootSplashActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait" android:theme="@style/BootTheme" android:windowSoftInputMode="adjustResize" tools:ignore="LockedOrientationActivity">
       <intent-filter>
-        <action android:name="android.intent.action.MAIN"/>
-        <category android:name="android.intent.category.LAUNCHER"/>
+        <category android:name="android.intent.category.DEFAULT" />
+<!--        <action android:name="android.intent.action.MAIN" />-->
+<!--        <category android:name="android.intent.category.LAUNCHER" />-->
       </intent-filter>
     </activity>
+
+    <!-- Default Icon -->
+    <activity-alias
+      android:name="${applicationId}.MainActivityDefault"
+      android:enabled="true"
+      android:exported="true"
+      android:icon="@mipmap/ic_launcher"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+
+    <!-- AIC Icon -->
+    <activity-alias
+      android:name="${applicationId}.MainActivityAIC"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/ic_launcher_aic"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+
     <activity android:name="so.plotline.insights.Activities.PlotlineActivity" android:exported="true">
       <intent-filter>
         <action android:name="android.intent.action.VIEW"/>

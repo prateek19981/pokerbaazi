@@ -8,7 +8,7 @@
         tools:replace="android:usesCleartextTraffic"
         tools:ignore="GoogleAppIndexingWarning">
 
-      <activity
+      <!-- <activity
         android:name="com.zoontek.rnbootsplash.RNBootSplashActivity"
         android:exported="true"
         android:launchMode="singleTask"
@@ -20,7 +20,7 @@
           <action android:name="android.intent.action.MAIN" />
           <category android:name="android.intent.category.LAUNCHER" />
         </intent-filter>
-      </activity>
+      </activity> -->
 
     </application>
 

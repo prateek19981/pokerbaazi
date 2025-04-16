@@ -10,6 +10,7 @@ import com.baazigames.pokerbaazi.nativemodules.appUtil.AppUtilPackage
 import com.baazigames.pokerbaazi.nativemodules.config.BuildConfigPackage
 import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTNotificationPackage
 import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTSaveNotification
+import com.baazigames.pokerbaazi.nativemodules.dynamicIcon.RNChangeIconPackage
 import com.baazigames.pokerbaazi.nativemodules.haptikChatbot.HaptikChatBotPackage
 import com.baazigames.pokerbaazi.nativemodules.truecaller.TrueCallerAuthPackage
 import com.baazigames.pokerbaazi.nativemodules.kaspersky.KasperskyPackage
@@ -50,6 +51,7 @@ class MainApplication : MultiDexApplication(), ReactApplication, CTPushNotificat
         packages.add(AppUtilPackage())
         packages.add(AppPerformancePackage())
         packages.add(KasperskyPackage())
+        packages.add(RNChangeIconPackage(packageName))
 
         return packages
       }
