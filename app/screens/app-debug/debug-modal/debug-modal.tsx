@@ -87,7 +87,7 @@ export const DebugModal = observer(() => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const  previousTourneyEnvServerUrls = useRef(null)
+  const  previousTourneyEnvServerUrls = useRef<string[]>([])
 
   const { showDebugModal, showDebugButton } = store.DebuggerStore
   const { ngeEnvironmentCash, ngeEnvironmentTourney } = store.AppStateStore
@@ -97,14 +97,17 @@ export const DebugModal = observer(() => {
   }).current
 
   useEffect(() => {
-    if (ngeEnvironmentCash && !Device.isProd) apiConfig.POKER_NEW_GAME_BASE_URL = ngeEnvironmentCash.apiUrl
+    if (ngeEnvironmentCash && !Device.isProd) {
+      apiConfig.POKER_NEW_GAME_BASE_URL = ngeEnvironmentCash.apiUrl
+      apiConfig.PRIVATE_TABLE_API = ngeEnvironmentCash.privateTableApiUrl
+    }
   }, [ngeEnvironmentCash])
 
   useEffect(() => {
-    // Diconnect with the current tourney servers and make fresh connection with new server
+    // Disconnect with the current tourney servers and make fresh connection with new server
     // Done to ensure on changing QA envs autoJoin table can be triggered
     if (ngeEnvironmentTourney && !Device.isProd) {
-      const { serverUrls } = ngeEnvironmentTourney ?? {}
+      const serverUrls: string[] = ngeEnvironmentTourney.serverUrls as string[] || []
       const sfsConnectorKeys = Object.keys(Environment.sfsConnectors)
       previousTourneyEnvServerUrls.current?.forEach((serverUrl: string) => {
         sfsConnectorKeys.find((address: string) => {
