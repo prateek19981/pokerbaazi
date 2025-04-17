@@ -167,7 +167,6 @@ export const HomePrivateGamesCreateTable: React.FunctionComponent<CreateTablePro
   const { isCreateTableLoading } = store.HomePrivateGamesV2Store
 
   const handleCreatePrivateTable = useRef(async () => {
-    tableConfig.isEvChopAllowed = true
     const res = await store.HomePrivateGamesV2Store.createPrivateTable(tableConfig)
     if (res) {
       const item = { ...res, miniGameTypeId: PRIVATE_GAME_TYPE_ID[res.miniGameTypeId] }
