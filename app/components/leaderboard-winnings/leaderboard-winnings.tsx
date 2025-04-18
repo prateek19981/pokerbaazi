@@ -41,47 +41,52 @@ export const LeaderboardWinnings = ({ username, currentLBWinnings }: Leaderboard
 
   return (
     <CustomTouchableOpacity style={styles.Container} onPress={onCardPress}>
-      <CustomView style={styles.TitleContainer}>
-        <CustomFastText style={styles.Title}>{promotionName}</CustomFastText>
-        <CustomView style={styles.ArrowContainer}>
-          <Icon name="ios-arrow-forward" color={colors.palette.white} />
+      <CustomView style={styles.TopInnerContainer}>
+        <CustomView style={styles.TitleContainer}>
+          <CustomFastText style={styles.Title}>{promotionName}</CustomFastText>
+          <CustomView style={styles.ArrowContainer}>
+            <Icon name="ios-arrow-forward" color={colors.palette.grey845} />
+          </CustomView>
+        </CustomView>
+        <CustomView style={styles.InnerContainer}>
+          <CustomView style={styles.TopContainer}>
+            <CustomView style={styles.FlexRow}>
+              <SVGS.CoinPlain />
+              <CustomFastText style={styles.StakesText} numberOfLines={1}>{stakeGroup} {bigBlinds ? `(${formatBlinds(bigBlinds)})` : ''}</CustomFastText>
+            </CustomView>
+            <CustomView style={styles.EndsInContainer}>
+              <Icon name="edit-time" size={8} color={colors.palette.grey845} />
+              <CustomFastText style={styles.EndsInText}>{translate('homeLeaderboard.endsIn')}</CustomFastText>
+              <CustomFastText style={styles.EndInTimeText}>{getLeaderboardEndsIn(lbEndTime)}</CustomFastText>
+            </CustomView>
+          </CustomView>
+          <CustomView style={styles.MiddleContainer}>
+            <CustomView style={styles.PrizeContainer1}>
+              <CustomView style={styles.PrizeContainer}>
+                <CustomView style={styles.IconContainer}>
+                  <CustomImage source={images.image_trophy_lb} style={styles.Icon} />
+                </CustomView>
+                <CustomView>
+                  <CustomFastText style={styles.PrizeText}>{translate('homeLeaderboard.prize')}</CustomFastText>
+                  <CustomFastText style={styles.PrizeValue}>₹{formatPrizePool(prizePool)}</CustomFastText>
+                </CustomView>
+              </CustomView>
+              <CustomView style={styles.PaidContainer}>
+                <CustomView style={styles.IconContainer}>
+                  <CustomImage source={images.image_coins_lb} style={styles.Icon} />
+                </CustomView>
+                <CustomView>
+                  <CustomFastText style={styles.PrizeText}>Paid Places</CustomFastText>
+                  <CustomFastText style={styles.PrizeValue}>{paidPlaces}</CustomFastText>
+                </CustomView>
+              </CustomView>
+            </CustomView>
+          </CustomView>
         </CustomView>
       </CustomView>
-      <CustomView style={styles.InnerContainer}>
-        <CustomView style={styles.TopContainer}>
-          <CustomView style={styles.FlexRow}>
-            <SVGS.CoinPlain />
-            <CustomFastText style={styles.StakesText} numberOfLines={1}>{stakeGroup} {bigBlinds ? `(${formatBlinds(bigBlinds)})` : ''}</CustomFastText>
-          </CustomView>
-          <CustomView style={styles.EndsInContainer}>
-            <Icon name="edit-time" size={8} color={colors.palette.white} />
-            <CustomFastText style={styles.EndsInText}>{translate('homeLeaderboard.endsIn')}</CustomFastText>
-            <CustomFastText style={styles.EndInTimeText}>{getLeaderboardEndsIn(lbEndTime)}</CustomFastText>
-          </CustomView>
-        </CustomView>
-
-        <CustomView style={styles.MiddleContainer}>
-          <CustomView style={styles.PrizeContainer1}>
-            <CustomView style={styles.PrizeContainer}>
-              <CustomView style={styles.IconContainer}>
-                <CustomImage source={images['image_trophy_lb']} style={styles.Icon} />
-              </CustomView>
-              <CustomView>
-                <CustomFastText style={styles.PrizeText}>{translate('homeLeaderboard.prize')}</CustomFastText>
-                <CustomFastText style={styles.PrizeValue}>₹{formatPrizePool(prizePool)}</CustomFastText>
-              </CustomView>
-            </CustomView>
-            <CustomView style={styles.PaidContainer}>
-              <CustomView style={styles.IconContainer}>
-                <CustomImage source={images['image_coins_lb']} style={styles.Icon} />
-              </CustomView>
-              <CustomView>
-                <CustomFastText style={styles.PrizeText}>Paid Places</CustomFastText>
-                <CustomFastText style={styles.PrizeValue}>{paidPlaces}</CustomFastText>
-              </CustomView>
-            </CustomView>
-          </CustomView>
-          {rank > 0 && (
+      <CustomView style={styles.BottomInnerContainer}>
+        {(rank > 0)
+          ? (
             <CustomView style={styles.RankContainer}>
               <CustomView style={styles.RankTextContainer}>
                 <CustomFastText style={styles.RankText} numberOfLines={1}>{rank}</CustomFastText>
@@ -96,8 +101,10 @@ export const LeaderboardWinnings = ({ username, currentLBWinnings }: Leaderboard
                 <CustomFastText style={styles.WinText} numberOfLines={1}>₹{formatDecimal(winning || 0)}</CustomFastText>
               </CustomView>
             </CustomView>
+          )
+          : (
+            <CustomFastText style={styles.NoRankText} numberOfLines={1}>{'Play cash games to reveal your rank'}</CustomFastText>
           )}
-        </CustomView>
       </CustomView>
     </CustomTouchableOpacity>
   )

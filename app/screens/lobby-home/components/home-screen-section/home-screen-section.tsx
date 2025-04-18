@@ -121,15 +121,17 @@ const HomeScreenSectionComponent: FC<HomeScreenSectionProps> = (props) => {
           />
         )
       case HOME_SECTIONS.POY_LEADERBOARD:
-        return (
-          <HomeScreenPoyLeaderboard
-            key={itemKey}
-            HeaderComponent={HeaderComponent}
-            containerStyle={[styles.SectionContainer, section.sectionStyle]}
-            PlotlineWidgetTop={PlotlineWidgetTop}
-            PlotlineWidgetBottom={PlotlineWidgetBottom}
-          />
-        )
+        return null
+        // Commenting below as we are already rendering POY in LEADERBOARD SECTION
+        // return (
+        //   <HomeScreenPoyLeaderboard
+        //     key={itemKey}
+        //     HeaderComponent={HeaderComponent}
+        //     containerStyle={[styles.SectionContainer, section.sectionStyle]}
+        //     PlotlineWidgetTop={PlotlineWidgetTop}
+        //     PlotlineWidgetBottom={PlotlineWidgetBottom}
+        //   />
+        // )
       case HOME_SECTIONS.MISSIONS:
         return (
           <MissionsHomeProgressCard

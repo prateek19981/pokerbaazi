@@ -1,38 +1,60 @@
-import { colors, fonts } from '@theme'
+import { colors, fonts, pokerTableLightColors } from '@theme'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
   Container: {
+    marginHorizontal: 16,
     overflow: 'hidden',
-    marginLeft: 8
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: colors.palette.greyE9E,
+    backgroundColor: colors.palette.blueF4
+  } as ViewStyle,
+
+  TopInnerContainer: {
+    backgroundColor: colors.palette.white,
+    paddingHorizontal: 12,
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16
+  } as ViewStyle,
+
+  BottomInnerContainer: {
+    paddingHorizontal: 12,
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%'
   } as ViewStyle,
 
   TitleContainer: {
+    height: 40,
+    alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between'
   } as ViewStyle,
 
   Title: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: colors.palette.white
+    fontSize: 14,
+    fontFamily: fonts.semibold,
+    color: colors.palette.grey845
   } as TextStyle,
 
   ArrowContainer: {
     height: 16,
     width: 16,
     borderRadius: 8,
-    backgroundColor: colors.palette.black252,
+    backgroundColor: colors.palette.transparent,
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
 
   InnerContainer: {
-    marginTop: 8,
+    marginTop: 7,
     borderRadius: 12,
-    borderWidth: 0.5,
-    borderColor: colors.palette.blue02F,
-    backgroundColor: colors.sideDrawerContentBackgroundColorV2
+    marginBottom: 12,
+    borderColor: colors.palette.grayF6,
+    borderWidth: 1,
+    backgroundColor: colors.palette.grayF6
   } as ViewStyle,
 
   TopContainer: {
@@ -46,8 +68,8 @@ export const styles = StyleSheet.create({
 
   StakesText: {
     fontSize: 11,
-    fontFamily: fonts.medium,
-    color: colors.palette.white,
+    fontFamily: fonts.semibold,
+    color: colors.palette.grey845,
     marginLeft: 4,
     flex: 1,
     textTransform: 'uppercase'
@@ -71,7 +93,7 @@ export const styles = StyleSheet.create({
   EndsInText: {
     fontSize: 9,
     fontFamily: fonts.medium,
-    color: colors.palette.white,
+    color: colors.palette.grey845,
     marginLeft: 5
   } as TextStyle,
 
@@ -82,7 +104,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   MiddleContainer: {
-    backgroundColor: colors.palette.black252,
+    backgroundColor: colors.palette.white,
     borderRadius: 12
   } as ViewStyle,
 
@@ -91,8 +113,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 12,
-    paddingTop: 12,
-    paddingBottom: 19
+    paddingTop: 16,
+    paddingBottom: 16
   } as ViewStyle,
 
   IconContainer: {
@@ -118,7 +140,7 @@ export const styles = StyleSheet.create({
   PrizeValue: {
     fontSize: 14,
     fontFamily: fonts.semibold,
-    color: colors.palette.yellow366
+    color: colors.palette.black00
   } as TextStyle,
 
   PrizeContainer: {
@@ -135,13 +157,10 @@ export const styles = StyleSheet.create({
 
   RankContainer: {
     flexDirection: 'row',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.palette.blueAEFF,
-    backgroundColor: colors.palette.blue322,
-    paddingHorizontal: 8,
-    paddingVertical: 16,
-    marginTop: -8
+    width: '100%',
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginTop: 0
   } as ViewStyle,
 
   RankTextContainer: {
@@ -161,14 +180,21 @@ export const styles = StyleSheet.create({
 
   RankText: {
     fontSize: 12,
-    fontWeight: '400',
-    color: colors.palette.greyF2,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey845,
     flex: 1
   } as TextStyle,
 
+  NoRankText: {
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey845,
+    textAlign: 'center'
+  } as ViewStyle,
+
   WinText: {
     fontSize: 12,
-    fontWeight: '400',
+    fontFamily: fonts.semibold,
     color: colors.palette.green2CB
   } as TextStyle
 

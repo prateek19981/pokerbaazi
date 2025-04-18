@@ -1,5 +1,6 @@
 import { Device } from '@baazi-games/rn-utils-device'
 import { createStyleSheet, fonts } from '@theme'
+import { TextStyle, ViewStyle } from 'react-native'
 
 export const makeStyles = createStyleSheet((colors) => ({
   Avatar: {
@@ -12,13 +13,12 @@ export const makeStyles = createStyleSheet((colors) => ({
     alignItems: 'center'
   },
   PlayerOfYearView: {
-    paddingBottom: 12,
+    paddingBottom: 12
   },
   PlayerOfYearText: {
-    color: colors.palette.white,
+    color: colors.palette.grey845,
     fontSize: 14,
-    lineHeight: 20,
-    fontFamily: fonts.medium
+    fontFamily: fonts.semibold
   },
   PlayerOfYearIcon: {
     height: 24,
@@ -49,7 +49,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     justifyContent: 'space-between'
   },
   UserNameText: {
-    color: colors.palette.greyD3D,
+    color: colors.palette.black00,
     fontSize: 14,
     lineHeight: 21,
     fontFamily: fonts.semibold
@@ -69,6 +69,7 @@ export const makeStyles = createStyleSheet((colors) => ({
   },
   RankBackground: {
     padding: 4,
+    backgroundColor: colors.palette.blueF4,
     borderRadius: 8,
     overflow: 'visible',
     justifyContent: 'center',
@@ -81,48 +82,53 @@ export const makeStyles = createStyleSheet((colors) => ({
   },
   RankChangeSubText: {
     fontSize: 12,
-    lineHeight: 16,
     fontFamily: fonts.medium,
-    color: colors.palette.greyA6A
+    color: colors.palette.grey909
   },
   Container: {
     marginHorizontal: 16,
     marginBottom: 16,
     borderRadius: 16,
-    backgroundColor: colors.palette.black212
-  },
+    backgroundColor: colors.palette.blueF4,
+    borderWidth: 1,
+    borderColor: colors.palette.greyE9E
+  } as ViewStyle,
+
   TopSubContainer: {
     padding: 16,
     borderRadius: 16,
-    overflow: 'hidden'
-  },
+    overflow: 'hidden',
+    backgroundColor: colors.cardViewBackgroundColor
+  } as ViewStyle,
+
   MsgContainer: {
     borderRadius: 8,
     flexDirection: 'row',
     padding: 8,
     marginTop: 16,
     justifyContent: 'space-between',
-    overflow: 'hidden'
+    overflow: 'hidden',
+    backgroundColor: colors.palette.grayF6
   },
   TopText: {
     fontSize: 12,
-    lineHeight: 16,
-    color: colors.palette.greyA6A,
-    fontFamily: fonts.medium
+    color: colors.palette.grey845,
+    fontFamily: fonts.semibold
   },
   BottomText: {
+    marginTop: 4,
     fontSize: 10,
-    lineHeight: 16,
-    color: colors.palette.greyA6A
+    fontFamily: fonts.medium,
+    color: colors.palette.grey909
   },
   PrizeAmount: {
     fontSize: 12,
     lineHeight: 16,
-    color: colors.palette.yellowF7,
+    color: colors.palette.black00,
     fontFamily: fonts.bold
   },
   PrizeText: {
-    color: colors.palette.grayBE,
+    color: colors.palette.grey909,
     fontSize: 10,
     lineHeight: 16,
     fontFamily: fonts.medium
@@ -138,21 +144,19 @@ export const makeStyles = createStyleSheet((colors) => ({
     justifyContent: 'space-between'
   },
   PointsText: {
-    color: colors.palette.greyD3D,
+    color: colors.palette.blue04,
     fontSize: 14,
-    lineHeight: 20
-  },
-  PointsValue: {
-    color: colors.palette.white,
-    fontSize: 14,
-    lineHeight: 20,
     fontFamily: fonts.medium
+  } as TextStyle,
+  PointsValue: {
+    color: colors.palette.grey845,
+    fontSize: 14,
+    fontFamily: fonts.bold
   },
   RankValue: {
     textAlign: 'center',
-    color: colors.palette.white,
+    color: colors.palette.grey845,
     fontSize: 20,
-    lineHeight: 24,
     fontFamily: fonts.semibold
   },
   MoneyIcon: {

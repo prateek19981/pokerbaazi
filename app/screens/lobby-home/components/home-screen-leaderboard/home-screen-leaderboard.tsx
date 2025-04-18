@@ -1,62 +1,134 @@
-import React, { ReactElement, useCallback } from 'react'
+import { LeaderboardWinnings, PoyLeaderboardHomeTile, ReanimatedCarousel } from '@components'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import React, { ForwardedRef, forwardRef, ReactElement, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { View, ViewStyle } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { Carousel, LeaderboardWinnings, Pagination } from '@components'
 import { useStores } from '@models'
-import { colors } from '@theme'
 
 import { HomeScreenSectionHeader } from '../home-screen-section-header'
-import { CAROUSEL_ITEM_WIDTH, CAROUSEL_WIDTH, styles } from './home-screen-leaderboard.styles'
+import { CAROUSEL_WIDTH, styles } from './home-screen-leaderboard.styles'
+
+interface PaginationRef {
+  setActiveIndex: (index: number) => void
+}
+
+interface PaginationProps {
+  noOfItems: number
+  section: HomeSectionType
+}
+
+const Pagination = forwardRef((props: PaginationProps, ref: ForwardedRef<PaginationRef>) => {
+  const { noOfItems, section } = props
+
+  const data = new Array(noOfItems).fill(null)
+
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  useImperativeHandle(ref, () => ({ setActiveIndex }))
+
+  return (
+    <View style={[styles.PaginationContainer, section.paginationContainerStyle]}>
+      {data.map((_: ObjectType, index: number) => (
+        <View key={index} style={ activeIndex === index ? [styles.PaginationActiveDot, section.paginationActiveDotStyle] : [styles.PaginationInActiveDot, section.paginationInActiveDotStyle]} />
+      ))}
+    </View>
+  )
+})
 
 interface HomeScreenLeaderboardProps {
   containerStyle: ViewStyle | ViewStyle[]
   HeaderComponent: ReactElement
   PlotlineWidgetTop: ReactElement | null
   PlotlineWidgetBottom: ReactElement | null
-  homeConfigTheme: any
-  section: any
-  navigateTo: any
+  homeConfigTheme: ObjectType
+  section: HomeSectionType
+  navigateTo: FunctionType
 }
 
 export const HomeScreenLeaderboard = observer((props: HomeScreenLeaderboardProps) => {
   const { homeConfigTheme, section, navigateTo, containerStyle, PlotlineWidgetTop, PlotlineWidgetBottom } = props
   const store = useStores()
-  const { currentLBWinnings } = store.UserStore
+  const { currentLBWinnings = [] } = store.UserStore
   const { appSessionCount } = store.AppStateStore
   const username = store.AuthStore.userNickname
 
-  const renderPagination = useCallback(({ data, animatedIndex }) => {
-    return data?.length > 1 ? (
-      <View style={styles.PaginationContainer}>
-        <Pagination paginationDotsColor={colors.palette.white} animatedIndex={animatedIndex} total={data.length} />
-      </View>
-    ) : null
-  }, [])
+  const paginationRef = useRef<PaginationRef>(null)
+  const currentActiveIndex = useRef<number>(0)
 
-  if (!currentLBWinnings?.length || appSessionCount <= 10) return null
+  const poyCurrentUser = store.PoyLeaderboardStore.currentUser
 
-  let sectionSubTitle = ''
-
-  if (currentLBWinnings[0]) {
-    const { rank = 0, paidPlaces = 0 } = currentLBWinnings[0]
-    if (rank) {
-      if (rank <= paidPlaces) {
-        sectionSubTitle = 'You are in paid positions!'
-      } else {
-        sectionSubTitle = 'Play more to rank in paid position!'
-      }
-    } else {
-      sectionSubTitle = 'Start Playing, Get Ranked & Win Big! '
+  const newData: ObjectType[] = useMemo(() => {
+    const finalData: ObjectType[] = []
+    if (poyCurrentUser?.rank) {
+      finalData.push({ type: 'POY' })
     }
-  }
+
+    if (currentLBWinnings?.length && appSessionCount > 10) {
+      currentLBWinnings.forEach((lbWinning: ObjectType) => {
+        finalData.push({ type: 'LEADERBOARD', ...lbWinning })
+      })
+    }
+    return finalData
+  }, [appSessionCount, currentLBWinnings, poyCurrentUser?.rank])
+
+  const height: number = useMemo(() => {
+    let paginationHeight = 0
+    const carousalHeight = 205
+    if (newData.length) {
+      paginationHeight = 20
+    }
+    return carousalHeight + paginationHeight
+  }, [newData])
+
+  const poyEventFunction = useCallback((): void => {
+    const isInItm = poyCurrentUser?.prize != '' && poyCurrentUser?.prize != '0'
+    let state = 'constant_rank'
+    if (isInItm) state = 'in_the_money'
+    else if (poyCurrentUser?.rankJump > 0) state = 'up_rank'
+    else if (poyCurrentUser?.rankJump < 0) state = 'down_rank'
+    trackEventCleverTap(TRACK_EVENTS.POY_HOMEPAGE_BANNER_CLICKED, store?.AuthStore, { state: state })
+  }, [poyCurrentUser?.prize, poyCurrentUser?.rankJump])
+
+  const renderItem = useCallback(({ item }) => {
+    if (item.type === 'POY') {
+      return (
+        <PoyLeaderboardHomeTile
+          isCalledFromHome
+          userName={poyCurrentUser?.username}
+          state={poyCurrentUser?.location}
+          points={poyCurrentUser?.points}
+          rank={poyCurrentUser?.rank}
+          scoreJump={poyCurrentUser?.scoreJump}
+          rankJump={poyCurrentUser?.rankJump}
+          avatarImage={poyCurrentUser?.img}
+          winning={poyCurrentUser?.prize}
+          eventFunction={poyEventFunction}
+        />
+      )
+    } else {
+      return (
+        <LeaderboardWinnings currentLBWinnings={item} username={username} />
+      )
+    }
+  }, [poyCurrentUser, poyEventFunction, username])
+
+  const onProgressChange = useRef((_: number, absoluteProgress: number) => {
+    const newActiveIndex = Math.round(absoluteProgress) % (newData?.length || 1)
+    if (newActiveIndex !== currentActiveIndex.current) {
+      currentActiveIndex.current = newActiveIndex
+      paginationRef.current?.setActiveIndex(newActiveIndex)
+    }
+  }).current
+
+  if (!newData?.length) return null
 
   return (
     <>
       {PlotlineWidgetTop}
       <View style={containerStyle}>
         <HomeScreenSectionHeader
-          section={sectionSubTitle ? { ...section, subTitle: sectionSubTitle } : section}
+          section={section}
           customMainTitleStyle={homeConfigTheme.mainTitleStyle}
           customSubTitleStyle={homeConfigTheme.subTitleStyle}
           customRedirectionContainerStyle={homeConfigTheme.redirectionContainerStyle}
@@ -64,16 +136,18 @@ export const HomeScreenLeaderboard = observer((props: HomeScreenLeaderboardProps
           customRedirectionIconStyle={homeConfigTheme.redirectionIconStyle}
           navigateTo={navigateTo}
         />
-        <Carousel
+        <ReanimatedCarousel
           style={styles.BannerContainer}
-          contentContainerStyle={styles.BannerContainerContent}
+          vertical={false}
+          autoPlay={false}
+          autoPlayInterval={5000}
           width={CAROUSEL_WIDTH}
-          itemWidth={CAROUSEL_ITEM_WIDTH}
-          data={currentLBWinnings}
-          renderPagination={renderPagination}
-          disableScroll={currentLBWinnings.length === 1}
-          renderItem={({ item }) => <LeaderboardWinnings currentLBWinnings={item} username={username} />}
+          height={height}
+          data={newData}
+          renderItem={renderItem}
+          onProgressChange={onProgressChange}
         />
+        {newData?.length > 1 ? <Pagination ref={paginationRef} noOfItems={newData.length} section={section} /> : null}
       </View>
       {PlotlineWidgetBottom}
     </>

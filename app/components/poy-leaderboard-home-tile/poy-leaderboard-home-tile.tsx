@@ -1,6 +1,15 @@
-import { getAvatarIcon, getImage, ImageType } from '@assets'
+import { getAvatarIcon, getImage } from '@assets'
 
-import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, CustomView, Icon, IconAvatar } from '@components'
+import {
+  CustomFastText,
+  CustomImage,
+  CustomImageSource,
+  CustomLinearGradient,
+  CustomTouchableOpacity,
+  CustomView,
+  Icon,
+  IconAvatar
+} from '@components'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { convertNumberToCommasKLC } from '@services'
@@ -9,6 +18,19 @@ import { translate } from '@translate'
 import React from 'react'
 import { ViewStyle } from 'react-native'
 import { makeStyles } from './poy-leaderboard-home-tile.styles'
+
+const getRankIcon = (rank: number): CustomImageSource => {
+  switch (rank) {
+    case 1:
+      return getImage('image_first_rank_icon')
+    case 2:
+      return getImage('image_second_rank_icon')
+    case 3:
+      return getImage('image_third_rank_icon')
+    default:
+      return getImage('image_first_rank_icon')
+  }
+}
 
 interface PoyLeaderboardHomeTileProps {
   userName: string
@@ -19,10 +41,11 @@ interface PoyLeaderboardHomeTileProps {
   scoreJump: number
   avatarImage: number
   winning: string
-  eventFunction?: FunctionType
+  eventFunction?: () => void
   isCalledFromHome?: boolean
   containerStyle?: ViewStyle
 }
+
 export const PoyLeaderboardHomeTile: React.FC<PoyLeaderboardHomeTileProps> = (props: PoyLeaderboardHomeTileProps) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
@@ -31,19 +54,7 @@ export const PoyLeaderboardHomeTile: React.FC<PoyLeaderboardHomeTileProps> = (pr
   const { poyLeaderboardConfig } = store.AppStaticConfigStore
   const { homeTileMessage, entryPoints } = poyLeaderboardConfig
 
-  const { userName, state, points, rank, avatarImage, winning, eventFunction = (): void => {}, isCalledFromHome, containerStyle } = props
-  const getRankIcon = (): ImageType => {
-    switch (rank) {
-      case 1:
-        return 'image_first_rank_icon'
-      case 2:
-        return 'image_second_rank_icon'
-      case 3:
-        return 'image_third_rank_icon'
-      default:
-        return 'image_first_rank_icon'
-    }
-  }
+  const { userName, state, points, rank, avatarImage, winning, eventFunction, isCalledFromHome, containerStyle } = props
   const isInItm = winning != '' && winning != '0'
   const getMotivationalMessage = (): { top: string; bottom: string } => {
     switch (rank) {
@@ -60,83 +71,85 @@ export const PoyLeaderboardHomeTile: React.FC<PoyLeaderboardHomeTileProps> = (pr
   }
   const motivationalMsg = getMotivationalMessage()
 
-  const handleNavigation = () => {
-    eventFunction()
+  const handleNavigation = (): void => {
+    eventFunction?.()
     navigation.navigate('PoyLeaderboard')
   }
 
   return (
     <CustomView style={[styles.Container, containerStyle]}>
-      <CustomImageBackground
-        source={getImage(isCalledFromHome ? 'image_poy_home_tile_bg' : 'poy_leaderboard_career_tile')}
-        style={styles.TopSubContainer}
-      >
+      <CustomView style={styles.TopSubContainer}>
         {!isCalledFromHome && (
           <>
             <CustomView style={[styles.FlexRow, styles.JustifyInBetween, styles.PlayerOfYearView]}>
-              <CustomText style={styles.PlayerOfYearText}>Player of the Year Leaderboard</CustomText>
+              <CustomFastText style={styles.PlayerOfYearText}>Player of the Year Leaderboard</CustomFastText>
               <CustomTouchableOpacity
                 style={styles.PlayerOfYearIcon}
                 onPress={handleNavigation}
                 hitSlop={{ top: 20, bottom: 20, left: 20, right: 20 }}
               >
-                <Icon name={'more-arrow'} size={10} color={colors.palette.greyD3D} />
+                <Icon name={'more-arrow'} size={10} color={colors.palette.grey845} />
               </CustomTouchableOpacity>
             </CustomView>
-            <CustomImage style={styles.LineImageStyle} source={getImage('poy_leaderboard_card_line')} />
+            <CustomLinearGradient
+              style={styles.LineImageStyle}
+              colors={[colors.palette.transparent, colors.palette.orange805, colors.palette.transparent]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+            />
           </>
         )}
         <CustomView style={[styles.FlexRow, styles.JustifyInBetween]}>
           <CustomView style={styles.FlexRow}>
             <IconAvatar icon={getAvatarIcon(avatarImage)} style={styles.Avatar} showRing={true} />
             <CustomView>
-              <CustomText style={styles.UserNameText} numberOfLines={1} ellipsizeMode={'tail'}>
+              <CustomFastText style={styles.UserNameText} numberOfLines={1} ellipsizeMode={'tail'}>
                 {userName}
-              </CustomText>
-              <CustomText style={styles.StateText} numberOfLines={1} ellipsizeMode={'tail'}>
+              </CustomFastText>
+              <CustomFastText style={styles.StateText} numberOfLines={1} ellipsizeMode={'tail'}>
                 {state}
-              </CustomText>
+              </CustomFastText>
             </CustomView>
           </CustomView>
-          <CustomImageBackground source={getImage('image_rank_bg')} style={styles.RankBackground}>
-            {rank <= 3 && <CustomImage style={styles.RankIcon} source={getImage(getRankIcon())} />}
-            {rank > 3 && <CustomText style={styles.RankValue}>{rank}</CustomText>}
+          <CustomView style={styles.RankBackground}>
+            {rank <= 3 && <CustomImage style={styles.RankIcon} source={getRankIcon(rank)} />}
+            {rank > 3 && <CustomFastText style={styles.RankValue}>{rank}</CustomFastText>}
             <CustomView style={[styles.FlexRow, styles.RankSubContainer]}>
-              <CustomText style={styles.RankChangeSubText}>{entryPoints.rankTitle}</CustomText>
+              <CustomFastText style={styles.RankChangeSubText}>{entryPoints.rankTitle}</CustomFastText>
               {/*<UpDownArrow jumpValue={rankJump} />*/}
             </CustomView>
-          </CustomImageBackground>
+          </CustomView>
         </CustomView>
-        <CustomImageBackground source={getImage('image_message_bg')} style={styles.MsgContainer} resizeMode="stretch">
+        <CustomView style={styles.MsgContainer}>
           <CustomView>
-            <CustomText style={styles.TopText}>{motivationalMsg?.top}</CustomText>
-            <CustomText style={styles.BottomText}>{motivationalMsg?.bottom}</CustomText>
+            <CustomFastText style={styles.TopText}>{motivationalMsg?.top}</CustomFastText>
+            <CustomFastText style={styles.BottomText}>{motivationalMsg?.bottom}</CustomFastText>
           </CustomView>
           <CustomView>
             <CustomView style={[styles.FlexRow, styles.PrizeContainer]}>
-              <CustomText style={styles.PrizeAmount}>
+              <CustomFastText style={styles.PrizeAmount}>
                 {isInItm
                   ? `${translate('common.rupee')}${convertNumberToCommasKLC(String(winning || '0')?.split(' ')[0], true, false)}`
                   : 'NA'}
-              </CustomText>
+              </CustomFastText>
             </CustomView>
             <CustomView style={styles.FlexRow}>
               <CustomImage source={getImage('image_poy_money')} style={styles.MoneyIcon} />
-              <CustomText style={styles.PrizeText}>Prize</CustomText>
+              <CustomFastText style={styles.PrizeText}>Prize</CustomFastText>
             </CustomView>
           </CustomView>
-        </CustomImageBackground>
-      </CustomImageBackground>
+        </CustomView>
+      </CustomView>
       {isCalledFromHome && (
         <CustomView style={styles.BottomContainer}>
           <CustomView style={styles.FlexRow}>
-            <CustomText style={styles.PointsText}>{entryPoints.pointTitle}</CustomText>
-            <CustomText style={styles.PointsValue}>{points}</CustomText>
+            <CustomFastText style={styles.PointsText}>{entryPoints.pointTitle}</CustomFastText>
+            <CustomFastText style={styles.PointsValue}>{points}</CustomFastText>
             {/*<UpDownArrow jumpValue={scoreJump} />*/}
           </CustomView>
           <CustomTouchableOpacity style={styles.FlexRow} onPress={handleNavigation}>
-            <CustomText style={styles.PointsText}>{entryPoints.viewCta}</CustomText>
-            <Icon name={'more-arrow'} size={10} color={colors.palette.greyD3D} />
+            <CustomFastText style={styles.PointsText}>{entryPoints.viewCta}</CustomFastText>
+            <Icon name={'more-arrow'} size={10} color={colors.palette.blue04} />
           </CustomTouchableOpacity>
         </CustomView>
       )}

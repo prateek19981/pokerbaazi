@@ -217,5 +217,8 @@ interface HomeSectionType {
   itemsKey?: string
   itemsContainerStyle?: ObjectType
   sectionStyle?: ObjectType
+  paginationContainerStyle?: ObjectType
+  paginationActiveDotStyle?: ObjectType
+  paginationInActiveDotStyle?: ObjectType
   items?: HomeSectionType[]
 }
