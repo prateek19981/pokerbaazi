@@ -101,6 +101,7 @@ export interface BlockDealCardProps {
   isUserCurrent: SharedValue<number>
   showCardDetails: any
   enableCardFan: boolean
+  fanCardOpen: SharedValue<number>
   blocksNotInitialized: SharedValue<boolean>
   onPress: (seatId: number, showCardDetails: any) => Promise<boolean>
 }
@@ -121,6 +122,7 @@ export const BlockDealCard = forwardRef((props: BlockDealCardProps, ref: Forward
     seatBlackout,
     isUserCurrent,
     enableCardFan,
+    fanCardOpen,
     blocksNotInitialized,
     position = { x: 0, y: 0 },
     onPress
@@ -169,7 +171,7 @@ export const BlockDealCard = forwardRef((props: BlockDealCardProps, ref: Forward
     const scale = open ? (isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN) : DEAL_CARD_SCALE
 
     const rotate = open <= 0.5 ? dealAngle : 0
-    const opacity = interpolate(move, [0.5, 0.51, 1], [0, 0.1, 1], Extrapolation.CLAMP) // * interpolate(open, [0, 0.25, 1], [1, 0, 1], Extrapolation.CLAMP)
+    const opacity = fanCardOpen.value ? 0 : interpolate(move, [0.5, 0.51, 1], [0, 0.1, 1], Extrapolation.CLAMP) // * interpolate(open, [0, 0.25, 1], [1, 0, 1], Extrapolation.CLAMP)
 
     const offset = cardIndex * (isUserCurrent.value ? DEAL_CARD_OFFSET_HORIZONTAL_SELF : DEAL_CARD_OFFSET_HORIZONTAL)
 
@@ -880,6 +882,7 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
           isUserCurrent={seat.isUserCurrent}
           blocksNotInitialized={blocksNotInitialized}
           enableCardFan={enableCardFan}
+          fanCardOpen={seat.fanCardOpen}
           ref={(ref) => { cardRefs.current[cardId] = ref }}
         />
       )
