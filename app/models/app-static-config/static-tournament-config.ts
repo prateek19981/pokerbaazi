@@ -9,6 +9,7 @@ export const tournamentConfig = {
   freerollGraphQLEnabled: false,
   ngeFreerollEnabled: false,
   newTourneyDetailsDesign: false,
+  ngeTourneyFeatures: false,
   specialTourneyData: {
     specialTourneyIdentifier: '',
     matchStartsWith: false,

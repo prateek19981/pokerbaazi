@@ -2,7 +2,7 @@ import { IDynamicLobbyData, IUserDynamicLobbyData, TOURNAMENT_STAGE } from '@baa
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { CustomFastText, CustomImage } from '@components'
 import { COIN_TYPE } from '@constants'
-import { PokerTableType } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { images } from '@utils'
 import React, { forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
@@ -21,6 +21,9 @@ export interface TableTournamentDynamicInfoRef {
 
 export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDynamicInfoProps, ref: Ref<TableTournamentDynamicInfoRef>) => {
   const { table } = props
+
+  const store = useStores()
+  const { ngeTourneyFeatures = false } = store.AppStaticConfigStore?.tournamentConfig || {}
 
   const [currentStage, setCurrentStage] = useState<string>('')
   const [isLateRegistrationActive, setIsLateRegistrationActive] = useState<boolean>(false)
@@ -134,11 +137,11 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   }, [ante, bigBlind, nextLevelInSec, smallBlind])
 
   const LateRegText = useMemo(() => {
-    if (lateRegistrationInMinutes >= 0 && isLateRegistrationActive && currentStage === TOURNAMENT_STAGE.TOUR_START) {
+    if (ngeTourneyFeatures && lateRegistrationInMinutes >= 0 && isLateRegistrationActive && currentStage === TOURNAMENT_STAGE.TOUR_START) {
       return <CustomFastText style={styles.TableName}>{`Late Reg: ${lateRegistrationInMinutes}m`}</CustomFastText>
     }
     return null
-  }, [isLateRegistrationActive, lateRegistrationInMinutes, currentStage])
+  }, [ngeTourneyFeatures, isLateRegistrationActive, lateRegistrationInMinutes, currentStage])
 
   // const FirstPrizeText = useMemo(() => {
   //   if (firstPrizeAmount > 0 && [TOURNAMENT_STAGE.TOUR_START, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage as TOURNAMENT_STAGE)) {
@@ -148,25 +151,25 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   // }, [firstPrizeAmount, currentStage])
 
   const NextPrizeText = useMemo(() => {
-    if (nextPrizeAmount > 0 && [TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage as TOURNAMENT_STAGE)) {
+    if (ngeTourneyFeatures && nextPrizeAmount > 0 && [TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage as TOURNAMENT_STAGE)) {
       return <CustomFastText style={styles.TableName}>{`Next Prize: ₹${convertNumberToCommasKLC(nextPrizeAmount, true, false, true)}`}</CustomFastText>
     }
     return null
-  }, [nextPrizeAmount, currentStage])
+  }, [ngeTourneyFeatures, nextPrizeAmount, currentStage])
 
   const NextPayJumpText = useMemo(() => {
-    if (nextPayJumpAmount > 0 && nextPayJumpRank > 0 && [TOURNAMENT_STAGE.IN_THE_MONEY].includes(currentStage as TOURNAMENT_STAGE)) {
+    if (ngeTourneyFeatures && nextPayJumpAmount > 0 && nextPayJumpRank > 0 && [TOURNAMENT_STAGE.IN_THE_MONEY].includes(currentStage as TOURNAMENT_STAGE)) {
       return <CustomFastText style={styles.TableName}>{`Pay Jump: ₹${convertNumberToCommasKLC(nextPayJumpAmount, true, false, true)} (Rank ${nextPayJumpRank})`}</CustomFastText>
     }
     return null
-  }, [nextPayJumpAmount, nextPayJumpRank, currentStage])
+  }, [ngeTourneyFeatures, nextPayJumpAmount, nextPayJumpRank, currentStage])
 
   const AverageStackText = useMemo(() => {
-    if (averageStack && [TOURNAMENT_STAGE.LATE_REG_FINISHED].includes(currentStage as TOURNAMENT_STAGE)) {
+    if (ngeTourneyFeatures && averageStack && [TOURNAMENT_STAGE.LATE_REG_FINISHED].includes(currentStage as TOURNAMENT_STAGE)) {
       return <CustomFastText style={styles.TableName}>{`Avg. Stack: ${averageStack}`}</CustomFastText>
     }
     return null
-  }, [averageStack, currentStage])
+  }, [ngeTourneyFeatures, averageStack, currentStage])
 
   const rankText: string = useMemo((): string => {
     let text: string = ''
@@ -200,7 +203,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   }, [currentStage, paidPlaces])
 
   const RankPlayersText = useMemo(() => {
-    if (rankText) {
+    if (ngeTourneyFeatures && rankText) {
       return (
         <View style={styles.RankContainer}>
           <CustomImage style={styles.RankIcon} source={images.leaderboard_rank} contentFit={'contain'} />
@@ -210,7 +213,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
       )
     }
     return null
-  }, [rankText, secondaryText])
+  }, [ngeTourneyFeatures, rankText, secondaryText])
 
   return (
     <>
