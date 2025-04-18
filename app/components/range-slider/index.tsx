@@ -19,3 +19,5 @@ export const RangeSlider = memo(
     }
   })
 )
+
+export type { RangeSliderReanimatedRef }

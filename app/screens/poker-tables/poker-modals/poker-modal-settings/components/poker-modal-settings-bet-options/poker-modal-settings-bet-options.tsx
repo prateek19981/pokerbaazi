@@ -1,11 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState, JSX } from 'react'
 
-import { CustomText, CustomTouchableOpacity, CustomView, RangeSlider, SliderType } from '@components'
-import { BET_OPTIONS_CONFIG, getBetOptionIndex, SnackbarStatus, TABLE_SETTINGS_SLIDER_WIDTH, ToasterPriority } from '@constants'
+import { CustomText, CustomTouchableOpacity, CustomView, RangeSlider, SliderType, RangeSliderReanimatedRef } from '@components'
+import { BET_OPTIONS_CONFIG, getBetOption, getBetOptionIndex, SnackbarStatus, TABLE_SETTINGS_SLIDER_WIDTH, ToasterPriority } from '@constants'
 import { PokerTableType, useStores, BETTING_SETTINGS_OPTIONS } from '@models'
 
 import { styles } from './poker-modal-settings-bet-options.styles'
-import { RangeSliderReanimatedRef } from 'app/components/range-slider/range-slider.reanimated/range-slider.reanimated'
 
 const preFlopMenu = [
   { key: BETTING_SETTINGS_OPTIONS.PRE_FLOP_FIRST },
@@ -42,12 +41,9 @@ export const PokerModalSettingsBetOptions = (props: PokerModalSettingsBetOptions
   const [betOptions, setBetOptions] = useState<TableBettingBetSettingMenuType[]>(betMenu.map((item) => {
     const numerator = settingOptions[item.numeratorKey]
     const denominator = settingOptions[item.denominatorKey]
-    return {
-      ...item,
-      numerator,
-      denominator,
-      label: numerator === denominator ? 'Pot' : `${numerator}/${denominator} Pot`
-    }
+    const option = getBetOption(numerator, denominator)
+    const label = option?.label || `${numerator}/${denominator} Pot`
+    return { ...item, numerator, denominator, label }
   }))
 
   const [selectedPreFlop, setSelectedPreFlop] = useState(preFlopOptions[0])

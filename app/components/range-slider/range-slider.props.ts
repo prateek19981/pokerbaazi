@@ -1,4 +1,4 @@
-import { ViewStyle } from 'react-native'
+import { StyleProp, ViewStyle } from 'react-native'
 
 export interface RangeSliderAnimatedProps {
   /**
@@ -19,7 +19,7 @@ export interface RangeSliderAnimatedProps {
   /**
    * Whether to transfer control to another handle whenever previous handle crosses next handle position.
    */
-  transferControl?: boolean,
+  transferControl?: boolean
 
   /**
    * Step size for the snapping mode.
@@ -89,7 +89,7 @@ export interface RangeSliderAnimatedProps {
   /**
    * Style properties of slider container.
    */
-  containerStyle?: ViewStyle
+  containerStyle?: StyleProp<ViewStyle>
 
   /**
    * Style properties of active bar.
@@ -104,22 +104,22 @@ export interface RangeSliderAnimatedProps {
   /**
    * Slider handle image source.
    */
-  handleImage?: CustomImageSourceType,
+  handleImage?: CustomImageSourceType
 
   /**
    * Slider handle image source for minimum range.
    */
-  handleImageRangeMin?: CustomImageSourceType,
+  handleImageRangeMin?: CustomImageSourceType
 
   /**
    * Slider handle image source for maximum range.
    */
-  handleImageRangeMax?: CustomImageSourceType,
+  handleImageRangeMax?: CustomImageSourceType
 
   /**
    * Precise calculations.
    */
-  precise?: boolean,
+  precise?: boolean
 
   /**
    * Called on slider value changes.
@@ -129,22 +129,25 @@ export interface RangeSliderAnimatedProps {
   /**
    * Called on slider range changes.
    */
-  onSelectedRangeChange?: (rangeSelected: { maximum: number, minimum: number }) => void
+  onSelectedRangeChange?: (rangeSelected: { maximum: number; minimum: number }) => void
 
   /**
    * Debounce delay.
    */
-  debounceDelay?: number,
+  debounceDelay?: number
 
-  isDebounce?: boolean,
+  /**
+   * Enable debounce.
+   */
+  isDebounce?: boolean
 
   /**
    * To disable the slider
    */
-  disabled?: boolean,
+  disabled?: boolean
 
   /**
    * type of the slider i.e. reanimated or animated (old)
    */
-  sliderType?: string,
+  sliderType?: string
 }
