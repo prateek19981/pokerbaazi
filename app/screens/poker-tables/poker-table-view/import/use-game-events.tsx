@@ -101,7 +101,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
   const { outsTooltipCount = 2 } =  store.AppStaticConfigStore.gameTableConfig?.equityConfig || {}
   const megaSplashNotificationThresholdBB = store.AppStaticConfigStore.splashThePotConfig?.megaSplashNotificationThresholdBB || 100
 
-  const play = useCallback(async (sound: SoundType, force = false, allowInactiveTable = false) => {
+  const play = useCallback((sound: SoundType, force = false, allowInactiveTable = false) => {
     try {
       if ((table.isAudible || (allowInactiveTable && table.isSoundAllowed)) && !store.isAppMinimized) {
         AudioPlayer.playSound(sound, force)
@@ -717,6 +717,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           blocks.hidePlaceholder()
           modals.tourneyMessage?.current?.hide(true)
           modals.winnerPopup?.current?.hide()
+          modals.winnerPopupNew?.current?.hide()
           modals.gameMessage?.current?.show({ id: TOURNEY_MESSAGES.TABLE_CLOSED, message: translate('tableTourneyMessages.tableClosed'), showLoader: false })
           sharedComponents.tableTabs?.current?.hideTabCards(table.tableIndex)
           sharedComponents.tableTabs?.current?.hideTabTimer(table.tableIndex)
@@ -742,6 +743,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         })
         blocks.hidePlaceholder()
         modals.winnerPopup?.current?.hide()
+        modals.winnerPopupNew?.current?.hide()
         modals.tourneyBreak?.current?.hide()
         modals.tourneyBreakNew?.current?.hide()
         modals.dealAction?.current?.hide()
@@ -1192,13 +1194,13 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         if (showWinnerPopups && !gameState?.isTourney) {
           if (winInfo.isMegaSplash) {
             response.winnerPopupType = WinnerPopupType.MEGA_SPLASH
-            modals.winnerPopup?.current?.show(response)
+            modals.winnerPopupNew?.current?.show(response)
             return
           }
 
           if (!table.isTableAllInFold && !table.isPracticeTable && noOfWinners === 1 && minWinInBBByGameId && winningInBB >= minWinInBBByGameId) {
             response.winnerPopupType = WinnerPopupType.BIG_POT
-            modals.winnerPopup?.current?.show(response)
+            modals.winnerPopupNew?.current?.show(response)
             return
           }
 
@@ -1228,23 +1230,31 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             if (formattedHandStrength && handDetails[formattedHandStrength]?.rank <= winningBestHandRankByGameId) {
               response.message = handDetails[formattedHandStrength]?.message
               response.winnerPopupType = WinnerPopupType.BIG_HAND_STRENGTH
-              modals.winnerPopup?.current?.show(response)
+              modals.winnerPopupNew?.current?.show(response)
             }
           }
         }
       } else if (event === 'table-winner-popup-hide') {
         modals.winnerPopup?.current?.hide()
+        modals.winnerPopupNew?.current?.hide()
       } else if (event === 'table-tournament-winner-popup-show') {
-        const { winnerPopupType, rank, prize, bounty = 0, participants, isChildTournament, ticketTournamentName, ticketTournamentStartTime, tournamentId, serverId, serverUrl, isNGE, lobbyName } = params
+        const { winnerPopupType, rank, prize, bounty = 0, participants, isChildTournament, ticketTournamentName, ticketTournamentStartTime, tournamentId, serverId, serverUrl, isNGE, lobbyName, isPlayerBubbleProtected = false } = params
         const { showTournamentWinnerPopups } = store.AppStaticConfigStore.gameTableConfig
+
+        const tournamentName = table?.newGameEngine
+          ? (gameState.ngeGameConfig as INGEGameConfig).gameName
+          : gameState.gameName
 
         const response: WinnerDataInterface = {
           gameId: gameState.gameId,
-          tournamentName: gameState.gameName,
-          winAmount: prize + bounty,
+          tournamentName,
+          winAmount: prize,
           rank,
           bounty,
-          winnerPopupType,
+          isPlayerBubbleProtected,
+          winnerPopupType: (table?.newGameEngine && winnerPopupType === WinnerPopupType.TOURNAMENT_BUST_OUT)
+            ? WinnerPopupType.TOURNAMENT_WINNER
+            : winnerPopupType,
           participants: gameState.isSng ? 0 : participants,
           isChildTournament,
           ticket: ticketTournamentName
@@ -1261,7 +1271,11 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
 
         if (showTournamentWinnerPopups) {
-          modals.winnerPopup?.current?.show(response)
+          if (table?.newGameEngine) {
+            modals.winnerPopupNew?.current?.show(response)
+          } else {
+            modals.winnerPopup?.current?.show(response)
+          }
         }
       } else if (event === 'table-winner-show') {
         if (params.hideSplash) {
@@ -1348,7 +1362,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-deal-cards-open-cards') {
         if (flipCardResp.length !== params.userCards.length) {
           flipCardResp = [...params.userCards]
-          play('flipCard').then(() => {})
+          play('flipCard')
         }
 
         let userCards = params.userCards.map(({ seatId, cards }) => ({ seatId, cards }))
@@ -1371,7 +1385,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           const showLbWinnerAnimation =  ((table.lbWinnerData.timestamp || 0) + (store.AppStaticConfigStore.leaderboardConfig.resetWinnerDataTime || 300000)) > Date.now()
           showLbWinnerAnimation && blocks.leaderboard.current?.showWinnerAnimation(table.lbWinnerData || {})
         }
-        play('cardsDeal').then(() => {})
+        play('cardsDeal')
         const setTableTabCards = () => {
           if (params.userCards.length) {
             sharedComponents.tableTabs?.current?.showTabCards(table.tableIndex, params.userCards)
@@ -2047,7 +2061,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.gameInfo?.current?.updateServerLatency(params.serverLatency)
       } else if (event === 'table-player-zoom-fold') {
         // TODO: [AVNEET] Remove when tested (moved this logic to play when showing finding opponents modal)
-        // play('zoomFastFold').then(() => {})
+        // play('zoomFastFold')
       } else if (event === 'table-common-message-modal-hide') {
         modals.commonMessage?.current?.hide()
       } else if (event === 'table-details-show-leaderboard-data') {
@@ -2088,7 +2102,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
         gameState.isSelfPowerUpInProgress = true
         modals.aicPowerUp?.current?.show()
-        play('aicSelfPowerUp').then(() => {})
+        play('aicSelfPowerUp')
       } else if (event === 'table-aic-self-power-up-ended') {
         if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) return
         gameState.isSelfPowerUpInProgress = false

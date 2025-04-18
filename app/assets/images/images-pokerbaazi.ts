@@ -194,6 +194,30 @@ export const AllImages = [
   'hand_tag_uncheck',
   'hand_tag_check',
 
+  // Winner Popups New
+  'winner_congrats_won_blue',
+  'winner_congrats_won_bronze',
+  'winner_congrats_won_gold_big',
+  'winner_congrats_won_gold',
+  'winner_congrats_won_grey',
+  'winner_congrats_won_silver',
+  'winner_money_bag',
+  'winner_trophy_bronze',
+  'winner_trophy_gold',
+  'winner_trophy_silver',
+  'winner_ticket_bronze',
+  'winner_ticket_gold',
+  'winner_ticket_others',
+  'winner_ticket_silver',
+  'winner_ticket_bg',
+  'winner_trophy_big_pot',
+  'winner_trophy_big_rank',
+  'winner_trophy_mega_splash',
+  'winner_bubble',
+  'star_gold',
+  'star_line_silver',
+  'winner_bubble_refunded',
+
   // OFC Images
   'background_ofc_1',
   'ofc_cell_badge_foul',
@@ -1054,6 +1078,30 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'deal_flag': return getSource(require('./poker-table/deal-flag.webp'))
     case 'hand_tag_uncheck': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/hand-tag-uncheck.webp`)
     case 'hand_tag_check': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/hand-tag-check.webp`)
+
+    // Winner Popups
+    case 'winner_congrats_won_blue': return getSource(require('./winner-popups/winner-congrats-won-blue.webp'))
+    case 'winner_congrats_won_bronze': return getSource(require('./winner-popups/winner-congrats-won-bronze.webp'))
+    case 'winner_congrats_won_gold_big': return getSource(require('./winner-popups/winner-congrats-won-gold-big.webp'))
+    case 'winner_congrats_won_gold': return getSource(require('./winner-popups/winner-congrats-won-gold.webp'))
+    case 'winner_congrats_won_grey': return getSource(require('./winner-popups/winner-congrats-won-grey.webp'))
+    case 'winner_congrats_won_silver': return getSource(require('./winner-popups/winner-congrats-won-silver.webp'))
+    case 'winner_bubble_refunded': return getSource(require('./winner-popups/winner-bubble-refunded.webp'))
+    case 'winner_money_bag': return getSource(require('./winner-popups/winner-money-bag.webp'))
+    case 'winner_trophy_bronze': return getSource(require('./winner-popups/winner-trophy-bronze.webp'))
+    case 'winner_trophy_gold': return getSource(require('./winner-popups/winner-trophy-gold.webp'))
+    case 'winner_trophy_silver': return getSource(require('./winner-popups/winner-trophy-silver.webp'))
+    case 'winner_ticket_bronze': return getSource(require('./winner-popups/winner-ticket-bronze.webp'))
+    case 'winner_ticket_gold': return getSource(require('./winner-popups/winner-ticket-gold.webp'))
+    case 'winner_ticket_others': return getSource(require('./winner-popups/winner-ticket-others.webp'))
+    case 'winner_ticket_silver': return getSource(require('./winner-popups/winner-ticket-silver.webp'))
+    case 'winner_ticket_bg': return getSource(require('./winner-popups/winner-ticket-bg.webp'))
+    case 'winner_trophy_big_pot': return getSource(require('./winner-popups/winner-trophy-big-pot.webp'))
+    case 'winner_trophy_big_rank': return getSource(require('./winner-popups/winner-trophy-big-rank.webp'))
+    case 'winner_trophy_mega_splash': return getSource(require('./winner-popups/winner-trophy-mega-splash.webp'))
+    case 'winner_bubble': return getSource(require('./winner-popups/winner-bubble.webp'))
+    case 'star_gold': return getSource(require('./winner-popups/star-gold.webp'))
+    case 'star_line_silver': return getSource(require('./winner-popups/star-line-silver.webp'))
 
     // Bomb Pot
     case 'bomb_pot_table_icon': return getSource(require('./bomb-pot/bomb-pot-table-icon.webp'))

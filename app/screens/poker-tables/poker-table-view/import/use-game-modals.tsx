@@ -61,7 +61,9 @@ import {
   RitAnimationRef,
   PokerModalDealMessageNew,
   PokerModalTourneyBubbleRef,
-  PokerModalTourneyBubble
+  PokerModalTourneyBubble,
+  PokerModalWinnerPopupNew,
+  PokerModalWinnerPopupNewRef
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { PokerTableType, useStores } from '@models'
@@ -102,6 +104,7 @@ export interface Modals {
   straddle: RefObject<PokerModalStraddleRef>
   rabbit: RefObject<PokerModalRabbitRef>
   winnerPopup: RefObject<PokerModalWinnerPopupRef>
+  winnerPopupNew: RefObject<PokerModalWinnerPopupNewRef>
   removeChips: RefObject<PokerModalRemoveChipsRef>
   festivities: RefObject<PokerModalFestivitiesRef>
   aicPowerUp: RefObject<PokerModalAicPowerUpRef>
@@ -154,6 +157,7 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
     straddle: useRef<PokerModalStraddleRef>(null),
     rabbit: useRef<PokerModalRabbitRef>(null),
     winnerPopup: useRef<PokerModalWinnerPopupRef>(null),
+    winnerPopupNew: useRef<PokerModalWinnerPopupNewRef>(null),
     removeChips: useRef<PokerModalRemoveChipsRef>(null),
     festivities: useRef<PokerModalFestivitiesRef>(null),
     aicPowerUp: useRef<PokerModalAicPowerUpRef>(null),
@@ -252,7 +256,8 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
       {(Device.isRelease || gameTableComponentsConfig.modalReBuyModal) && table.newGameEngine && table.isTourney && <PokerModalRebuyNew ref={modals.rebuyNew} table={table}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalAddOnModal) && table.isTourney && <PokerModalAddon ref={modals.addOn} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalCommon ref={modals.commonMessage} table={table} />}
-      {(Device.isRelease || gameTableComponentsConfig.modalWinnerPopup) && (table.newGameEngine || table.isTourney) && <PokerModalWinnerPopup ref={modals.winnerPopup} table={table} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalWinnerPopup) && !table.newGameEngine && <PokerModalWinnerPopup ref={modals.winnerPopup} table={table} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalWinnerPopup) && table.newGameEngine && <PokerModalWinnerPopupNew ref={modals.winnerPopupNew} table={table} />}
 
       {/* Modal for offloading chips */}
       {(Device.isRelease || gameTableComponentsConfig.modalRemoveChips) && <PokerModalRemoveChips ref={modals.removeChips} table={table} />}

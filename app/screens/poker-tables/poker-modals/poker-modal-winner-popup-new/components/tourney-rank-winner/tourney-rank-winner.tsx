@@ -1,0 +1,86 @@
+import { CustomFastText, CustomImageBackground, CustomTouchableOpacity, IconHeader } from '@components'
+import { colors } from '@theme'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate } from '@utils'
+import React, { FC, JSX, memo } from 'react'
+import { View } from 'react-native'
+import { WinnerDataInterface, WinnerPopupType } from '../../../poker-modal-winner-popup/poker-modal-winner-popup.types'
+import { styles as ParentStyles } from '../../poker-modal-winner-popup-new.styles'
+import { styles } from './tourney-rank-winner.styles'
+import { getImage } from '@assets'
+
+export interface TourneyRankWinnerProps {
+  winnerData: WinnerDataInterface
+}
+
+const TourneyRankWinnerComponent: FC<TourneyRankWinnerProps> = (props) => {
+  const { winnerData } = props
+
+  const Content = (): JSX.Element | null => {
+    if (winnerData.winnerPopupType === WinnerPopupType.TOURNAMENT_WINNER) {
+      if (winnerData.ticket?.name) {
+        return (
+          <CustomTouchableOpacity>
+            <CustomImageBackground source={getImage('winner_ticket_bg')} style={styles.TicketImage}>
+              <View style={styles.TicketInfoContainer}>
+                <CustomFastText style={styles.TournamentNameText} numberOfLines={1}>{winnerData.ticket?.name}</CustomFastText>
+                <CustomFastText style={styles.TournamentDateText}>{formatDate(winnerData.ticket?.date || Date.now(), DATE_FORMAT.Do_MMMM_HH_mm)}</CustomFastText>
+              </View>
+              <IconHeader
+                onPress={undefined}
+                icon={'header-back'}
+                size={18}
+                color={colors.palette.white}
+                style={styles.Arrow}
+              />
+            </CustomImageBackground>
+          </CustomTouchableOpacity>
+        )
+      } else if (winnerData.winAmount || winnerData.bounty) {
+        return (
+          <View style={styles.AmountOuterContainer}>
+            {winnerData.winAmount
+              ? (
+                <View style={styles.AmountContainer}>
+                  <CustomFastText
+                    style={styles.AmountText}
+                  >{`₹${convertNumberToCommasKLC(winnerData.winAmount, false, true)}`}</CustomFastText>
+                  <CustomFastText style={styles.AmountLabel}>{'Prize'}</CustomFastText>
+                </View>
+              )
+              : null}
+            {winnerData.winAmount && winnerData.bounty
+              ? (
+                <View style={styles.PlusContainer}>
+                  <CustomFastText style={styles.PlusText}>{'+'}</CustomFastText>
+                </View>
+              )
+              : null}
+            {winnerData.bounty
+              ? (
+                <View style={styles.AmountContainer}>
+                  <CustomFastText style={styles.AmountText}>{`₹${convertNumberToCommasKLC(winnerData.bounty, false, true)}`}</CustomFastText>
+                  <CustomFastText style={styles.AmountLabel}>{'Bounty Won'}</CustomFastText>
+                </View>
+              )
+              : null}
+          </View>
+        )
+      } else {
+        return (
+          <View style={[styles.AmountOuterContainer, styles.ThankYouTextContainer]}>
+            <CustomFastText style={styles.ThankYouText}>{'Thank you for playing'}</CustomFastText>
+          </View>
+        )
+      }
+    }
+    return null
+  }
+
+  return (
+    <View style={ParentStyles.PopupContainer}>
+      <Content />
+    </View>
+  )
+}
+
+export const TourneyRankWinner = memo(TourneyRankWinnerComponent)

@@ -20,6 +20,7 @@ export interface WinnerDataInterface {
   handStrength?: string
   message?: string
   potAmount?: number
+  isPlayerBubbleProtected?: boolean
   handId?: string | number
   gameId: string | number
   smallBlind?: number
@@ -59,5 +60,5 @@ export const InitialWinnerData: WinnerDataInterface = {
   rank: 0,
   ticket: null,
   bounty: 0,
-  isChildTournament: false,
+  isChildTournament: false
 }

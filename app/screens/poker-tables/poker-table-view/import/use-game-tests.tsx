@@ -1,3 +1,4 @@
+import { WinnerPopupType } from '@baazi-games/connector-services/constants'
 import { SEAT_SHIFT_PROGRESS } from '@constants'
 import React, { useCallback, useMemo, useRef } from 'react'
 import { StyleSheet, View } from 'react-native'
@@ -492,6 +493,53 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     table.c?.fireAnimationEvent('table-user-seated', { userSeated: true })
   }
 
+  const showWinner = (rank: number, bounty = 0, isTicket = false, isBubble = false) => {
+    const winnerDetails: any = {
+      rank,
+      prize: isTicket ? 0 : (rank <= 50 ? 12500 : 0),
+      isBounty: bounty > 0,
+      bounty,
+      participants: 242,
+      isChildTournament: isTicket,
+      ticketTournamentName: isTicket ? 'WPT#50 Mini Main Event 5Cr GTD (Q1)' : '',
+      ticketTournamentStartTime: Date.now(),
+      isSattyTicketRefund: false,
+      winnerPopupType: WinnerPopupType.TOURNAMENT_WINNER,
+      isPlayerBubbleProtected: isBubble
+    }
+    table.c?.fireAnimationEvent('table-tournament-winner-popup-show', { ...winnerDetails })
+  }
+
+  const showCashPopup = (isMegaSplash = false, isBigPot = true) => {
+    const winnerData = {
+      userWinType: {
+        seatId: 1,
+        winType: 'Four of a kind',
+        winTypeRIT: 'Four of a kind',
+        winTypeRIT2: 'Four of a kind',
+        winTypeDoubleBoard: 'Four of a kind'
+      },
+      noOfWinners: 1,
+      winningInBB: isBigPot ? 500 : 1,
+      winnerInfo: [{
+        userName: 'user664',
+        seatId: 1,
+        balance: 4000,
+        userCards: [],
+        winnerProfit: 2556000,
+        isWinTheButton: false,
+        isSplashPotWinner: true
+      }],
+      winInfo: {
+        isMegaSplash,
+        totalPotAmount: 25000,
+        splashPotAmount: 20000,
+        potWithoutSplash: 5000
+      }
+    }
+    table.c?.fireAnimationEvent('table-winner-popup-show', winnerData)
+  }
+
   const cachedButtons = useMemo(() => {
     if (table?.isTutorial) {
       return <></>
@@ -514,6 +562,35 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={opponentPowerUp} title="Opp Power-Up" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={opponentPowerDown} title="Opp Power-Down" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showAICBenefits} title="AIC Benefits" />
+          <View>
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(1)} title="Winner 1" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(2)} title="Winner 2" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(3)} title="Winner 3" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(12)} title="Winner Prize" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(13, 0, false, true)} title="Winner Prize Bubble" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(123)} title="Winner No Prize" />
+          </View>
+          <View>
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(1, 2350)} title="Bounty 1" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(2, 2350)} title="Bounty 2" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(3, 2350)} title="Bounty 3" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(12, 2350)} title="Bounty Prize" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(50, 2350, false, true)} title="Bounty Prize Bubble" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(123, 0)} title="Bounty No Prize" />
+          </View>
+          <View>
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(1, 0, true)} title="Satty 1" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(2, 0, true)} title="Satty 2" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(3, 0, true)} title="Satty 3" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(12, 0, true)} title="Satty Ticket" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(12, 0, false, true)} title="Satty Bubble" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showWinner(123, 0, false)} title="Satty No Ticket" />
+          </View>
+          <View>
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showCashPopup(true)} title="Mega Splash" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showCashPopup(false)} title="Big Pot" />
+            <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showCashPopup(false, false)} title="Big Hand" />
+          </View>
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />
       <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}
