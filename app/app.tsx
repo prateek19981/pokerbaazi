@@ -21,7 +21,8 @@ import {
   RootNavigation,
   Storage,
   RequestTrace,
-  getUnixTimeStamp
+  getUnixTimeStamp,
+  deepMergeObjects
 } from '@utils'
 import {
   ApiService,
@@ -168,7 +169,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     }
 
     // External packages required for Connector Services
-    ConnectorService.init({ config, Logger, ErrorHandler, FileSystem, Device, getUnixTimeStamp })
+    ConnectorService.init({ config, Logger, ErrorHandler, FileSystem, Device, getUnixTimeStamp, deepMergeObjects })
 
     setCanRenderApp(true)
   }

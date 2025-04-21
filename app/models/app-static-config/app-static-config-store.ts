@@ -6,7 +6,7 @@ import { ModelActions } from 'mobx-state-tree/dist/types/complex-types/model'
 import semverParse from 'semver/functions/parse'
 import satisfies from 'semver/functions/satisfies'
 
-import { Api, CleverTap, Logger } from '@services'
+import { Api, CleverTap, Logger, updateConnectorMessages } from '@services'
 import { Device } from '@utils'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -107,6 +107,7 @@ import { pokerTableSpecifications } from './table-specifications-config'
 import { lobbyFeatureSpecifications } from './lobby-feature-specifications-config'
 import { ticketRefundConfig } from './ticket-refund-config.ts'
 import { moneyMakerConfig } from './money-maker-config'
+import { messageConfig } from './message-config.ts'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -212,7 +213,8 @@ export const AppStaticConfigData = {
   // shuffledConfig,
   pokerTableSpecifications,
   lobbyFeatureSpecifications,
-  ticketRefundConfig
+  ticketRefundConfig,
+  messageConfig
 }
 
 export enum AppTheme {
@@ -281,6 +283,10 @@ const staticConfigActions = (self): ModelActions => ({
       if (!self.isDefaultConfigFetched || force) {
         yield self.fetchDefaultAppStaticConfig()
       }
+      updateConnectorMessages(self.messageConfig)
+      //  TODO - structure BO messages in better manner
+      // mergeRemoteEnMessages updates the local en.json translation object with remote messages, BO messageJson not adequete currently.
+      // mergeRemoteEnMessages(self.messageConfig)
 
       if (Device.isFull && self.rootStore.AuthStore.isLoggedIn) {
         const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
@@ -460,7 +466,8 @@ export const AppStaticConfigModel = types
     // shuffledConfig: types.frozen(AppStaticConfigData.shuffledConfig),
     lobbyFeatureSpecifications: types.frozen(AppStaticConfigData.lobbyFeatureSpecifications),
     pokerTableSpecifications: types.frozen(AppStaticConfigData.pokerTableSpecifications),
-    ticketRefundConfig: types.frozen(AppStaticConfigData.ticketRefundConfig)
+    ticketRefundConfig: types.frozen(AppStaticConfigData.ticketRefundConfig),
+    messageConfig: types.frozen(AppStaticConfigData.messageConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

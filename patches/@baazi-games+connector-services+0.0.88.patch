@@ -1,0 +1,84 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector.ts b/node_modules/@baazi-games/connector-services/connector.ts
+index 4db740a..a5b6d8a 100644
+--- a/node_modules/@baazi-games/connector-services/connector.ts
++++ b/node_modules/@baazi-games/connector-services/connector.ts
+@@ -52,6 +52,8 @@ export interface FileSystem {
+     options?: { encoding?: EncodingType }
+   ) => Promise<void>
+ }
++type PlainObject = Record<string, any>
++type DeepMergeObjectFunType = <Base extends PlainObject, NewOb extends PlainObject>(oldObj: Base, newObj: NewOb) => Base
+ 
+ /**
+  * type of configuration i.e. prod or qa and actual configuration object
+@@ -66,6 +68,7 @@ interface Options {
+   ErrorHandler?: Partial<IErrorHandlerType>
+   RequestTrace?: Partial<IRequestTraceType>
+   getUnixTimeStamp: (...args) => any
++  deepMergeObjects: DeepMergeObjectFunType
+ }
+ 
+ /**
+@@ -78,6 +81,7 @@ interface ConnectorServiceType {
+   ErrorHandler?: IErrorHandlerType
+   RequestTrace?: IRequestTraceType
+   getUnixTimeStamp: (...args) => any,
++  deepMergeObjects: DeepMergeObjectFunType,
+   init: (options: Options) => void,
+   updateConfig: (config: object) => void,
+ }
+@@ -90,6 +94,7 @@ const ConnectorService: ConnectorServiceType = {
+   ErrorHandler: defaultErrorHandler,
+   RequestTrace: defaultRequestTrace,
+   getUnixTimeStamp: () => {},
++  deepMergeObjects: (oldObj, newObj) => oldObj,
+ 
+   /**
+    * initialize the connector services i.e. updating the relevant configuration
+@@ -105,7 +110,7 @@ const ConnectorService: ConnectorServiceType = {
+    * }`
+    */
+   init: function (options: Options) {
+-    const { config = {}, Logger = {}, FileSystem = {}, ErrorHandler = {}, Device = {}, RequestTrace = {}, getUnixTimeStamp = () => {} } = options
++    const { config = {}, Logger = {}, FileSystem = {}, ErrorHandler = {}, Device = {}, RequestTrace = {}, getUnixTimeStamp = () => {}, deepMergeObjects = (oldObj, newObj) => oldObj, } = options
+     this.updateConfig(config)
+     this.Logger = validateLogger(Logger)
+     this.ErrorHandler = validateErrorHandler(ErrorHandler)
+@@ -113,6 +118,7 @@ const ConnectorService: ConnectorServiceType = {
+     this.FileSystem = validateFileSystem(FileSystem)
+     this.Device = Device
+     this.getUnixTimeStamp = getUnixTimeStamp
++    this.deepMergeObjects = deepMergeObjects
+   },
+ 
+   /**
+diff --git a/node_modules/@baazi-games/connector-services/utils/translate.ts b/node_modules/@baazi-games/connector-services/utils/translate.ts
+index 8e98351..94c1047 100644
+--- a/node_modules/@baazi-games/connector-services/utils/translate.ts
++++ b/node_modules/@baazi-games/connector-services/utils/translate.ts
+@@ -1,3 +1,5 @@
++import ConnectorService from "../connector";
++
+ /**
+  * different required messages mapped against unique keys
+  */
+@@ -1056,6 +1058,12 @@ export const Messages = {
+   }
+ }
+ 
++let MergedMessages = { ...Messages };
++
++export const updateConnectorMessages = (remoteMessages: Record<string, any>) => {
++  MergedMessages = ConnectorService.deepMergeObjects(Messages, remoteMessages)
++}
++
+ /**
+  * takes the key as parameter and returns the value mapped to the same
+  * @param keyValue string
+@@ -1063,5 +1071,5 @@ export const Messages = {
+  */
+ export const translate = (keyValue: string) => {
+   const pair = keyValue.split('.')
+-  return Messages[pair[0]][pair[1]]
++  return MergedMessages[pair[0]][pair[1]]
+ }
