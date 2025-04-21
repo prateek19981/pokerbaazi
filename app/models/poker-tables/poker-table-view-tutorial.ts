@@ -481,7 +481,7 @@ const pokerTableModelHooks = (self) => ({
 
   startTutorial: () => {
     try {
-      const { events } = self.rootStore.AppStaticConfigStore.tutorialConfig
+      const { events } = self.rootStore.AppStaticConfigStore?.tutorialConfig || {}
       self.tutorialEvents = events
       self.currentEventIndex = 0
       self.eventsStartTimestamp = Date.now()
@@ -676,7 +676,7 @@ const pokerTableModelHooks = (self) => ({
   },
 
   restartTutorial: async () => {
-    const { userSeats, resetGamePlay } = self.rootStore.AppStaticConfigStore.tutorialConfig
+    const { userSeats, resetGamePlay } = self.rootStore.AppStaticConfigStore?.tutorialConfig || {}
     const { userName } = self.rootStore.AppStaticConfigStore.tutorialUsersData
     const { appLanguage } = self.rootStore.AppStateStore
     const languagePreferred = appLanguage === AppLanguage.HINDI ? 'hindi' : 'english'
@@ -715,7 +715,7 @@ const pokerTableModelHooks = (self) => ({
     const seatId = self.room.previousUserSeatId ?? 0
 
     const { userName } = self.rootStore.AppStaticConfigStore.tutorialUsersData
-    const { userSeats, roomProperties } = self.rootStore.AppStaticConfigStore.tutorialConfig
+    const { userSeats, roomProperties } = self.rootStore.AppStaticConfigStore?.tutorialConfig || {}
     const { numberOfSeats, bigBlind, smallBlind, handId } = roomProperties
 
     self.room.setRoomData(self.room, roomProperties)

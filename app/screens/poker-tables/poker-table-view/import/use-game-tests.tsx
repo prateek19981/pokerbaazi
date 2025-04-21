@@ -481,58 +481,6 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     table?.c.fireAnimationEvent('table-player-action-show', params)
   }
 
-  const showEvCashoutBtn = (): void => {
-    table?.c.fireAnimationEvent('table-ev-cashout-actions-show', {
-      options: [3, 4],
-      timer: 10,
-      evCashoutDetails: {
-        evCashoutPot: 300,
-        evCashoutAmount: 300
-      }
-    })
-  }
-
-  const showEvCashoutAcceptance = (): void => {
-    table?.c?.fireAnimationEvent('table-ev-cashout-acceptance-show', {
-      evCashoutInfo: [
-        { seatId: 0, type: EvCashout.Accepted },
-        { seatId: 1, type: EvCashout.None },
-        { seatId: 2, type: EvCashout.Rejected },
-        { seatId: 3, type: EvCashout.None },
-        { seatId: 4, type: EvCashout.Rejected },
-        { seatId: 5, type: EvCashout.Accepted }
-      ]
-    })
-  }
-
-  const hideEvCashoutAcceptance = (): void => {
-    table?.c?.fireAnimationEvent('table-ev-cashout-acceptance-hide', {})
-  }
-
-  const showRitRequestMessage = (): void => {
-    modals.interactiveMessage.current.show(GAME_MESSAGES.INTERACTIVE_RIT, 'Thunder.. deciding on running multiple times', 10)
-  }
-
-  const showRitProgressMessage = (): void => {
-    modals.interactiveMessage.current.show(GAME_MESSAGES.INTERACTIVE_RIT, 'Thunderbird deciding on running it Twice⁺¹', 8)
-  }
-
-  const showRitResponseMessage = (): void => {
-    modals.interactiveMessage.current.show(GAME_MESSAGES.INTERACTIVE_RIT_DECIDED, 'Thunderbolt wants to run once')
-  }
-
-  const hideRitMessage = (): void => {
-    modals.interactiveMessage.current.hide()
-  }
-
-  const evCashoutMSite = (): void => {
-    navigation.navigate('MSite', { mSiteFileName: MSITE_PAGES.EV_CASHOUT_NEW_USER })
-  }
-
-  const showEVCashoutWaitingMessage = (): void => {
-    modals.interactiveMessage.current.show(GAME_MESSAGES.EV_CASHOUT, 'Awaiting player(s) decision on EV Cashout', 10)
-  }
-
   const cachedButtons = useMemo(() => {
     if (table?.isTutorial) {
       return <></>
@@ -543,21 +491,13 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title="Test Action Buttons" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" /> */}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" />
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" /> */}
-          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={showEvCashoutBtn} title='EV Btn' />
-          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={showEvCashoutAcceptance} title='Acceptance' />
-          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={hideEvCashoutAcceptance} title='Hide Acceptance' />
-          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={showRitRequestMessage} title='Show Rit Request' />
-          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={showRitProgressMessage} title='Show Rit In Progress' />
-          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={showRitResponseMessage} title='Show Rit Response' />
-          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={hideRitMessage} title='Hide Rit Message' />
-          <CustomButton type='solid' style = {styles.TestButton} titleStyle = {styles.TestButtonTitle} onPress={showEVCashoutWaitingMessage} title='Show EV Waiting Message' />
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" /> */}
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />
       <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

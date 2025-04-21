@@ -218,7 +218,7 @@ export const BlockPersonalizedTargets = observer(forwardRef((props: BlockPersona
     )
   } else {
     return (
-      <CustomTouchableOpacity onPress={navigateToPtDetails} activeOpacity={0.8} style={[styles.BlockPersonalizedTargets, table.isTableAllInFold && styles.AOFBlockPersonalizedTargets]}>
+      <CustomTouchableOpacity onPress={navigateToPtDetails} activeOpacity={0.8} style={[styles.BlockPersonalizedTargets, (table.isTableAllInFold || table.isSuperHoldem) && styles.AOFBlockPersonalizedTargets]}>
         <CustomView style={styles.BlockPersonalizedTargetsDetails}>
           <TargetDetails ref={targetDetailsRef} setIsVisible={setIsVisible} />
         </CustomView>

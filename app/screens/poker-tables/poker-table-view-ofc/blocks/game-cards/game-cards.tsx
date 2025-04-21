@@ -405,7 +405,7 @@ const GameCardsComponent = forwardRef((props: GameCardsProps, ref: ForwardedRef<
             .filter((card, index) => index % numberOfSeats === userSeatId && card.status === BoardCardStatus.Disabled)
             .map((card) => card.getCard())
         ],
-        board: [...boards.current[userSeatId].map((card) => (card ? card.getCard() || null : null))]
+        board: [...(boards.current[userSeatId]?.map?.((card) => (card ? card.getCard() || null : null)) || [])]
       }
     },
 
