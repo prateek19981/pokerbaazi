@@ -1,7 +1,7 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
-export const makeStyles = (colors: ColorsType, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     zIndex: 1,
@@ -15,11 +15,9 @@ export const makeStyles = (colors: ColorsType, isDark: boolean) => StyleSheet.cr
     marginLeft: -16
   } as ViewStyle,
 
-  FiltersContainer: {
+  FilterButtonsScroll: {
     paddingRight: 16,
-    paddingLeft: 28,
-    flexDirection: 'row',
-    gap: 8
+    paddingLeft: 28
   } as ViewStyle,
 
   FilterPanelContentContainer: {
@@ -101,14 +99,16 @@ export const makeStyles = (colors: ColorsType, isDark: boolean) => StyleSheet.cr
   } as ViewStyle,
 
   ButtonBorder: {
-    borderRadius: 9,
+    borderRadius: 8,
+    borderCurve: 'continuous',
+    overflow: 'hidden',
     backgroundColor: colors.filtersButtonBackgroundColor,
     borderWidth: 1,
     borderColor: colors.filterInactiveBorderColor,
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 6,
     paddingHorizontal: 10,
+    height: 36,
     justifyContent: 'center'
   } as ViewStyle,
 

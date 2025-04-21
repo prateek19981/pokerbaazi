@@ -261,8 +261,7 @@ export const makeStyles = (colors: ColorsType, isDark: boolean) => StyleSheet.cr
   FilterButtonContainer: {
     paddingVertical: 8,
     paddingHorizontal: 16,
-    flexDirection: 'row',
-    gap: 8
+    flexDirection: 'row'
   } as ViewStyle,
 
   IconStyle: {
