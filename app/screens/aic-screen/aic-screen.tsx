@@ -1,19 +1,18 @@
 import { getImage } from '@assets'
-import { AicBanners, AICBenefitsInfoModal, AICInfoCards, AicRenewComponent, CardView, CustomImage, CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView, GradientText, HEADER_HEIGHT, Icon, LoadProgress, ReanimatedScrollView, ScreenHeader } from '@components'
+import { AicBanners, AICBenefitsInfoModal, AICInfoCards, AicRenewComponent, CardView, CustomImage, CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView, GradientText, HEADER_HEIGHT, Icon, ReanimatedScrollView, ScreenHeader } from '@components'
+import { config } from '@config'
 import { AicBenefitsModalType } from '@constants'
 import { StoreRef, useStores } from '@models'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { useIsFocused } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { deeplinkNavigate, Device, Logger, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { useEffect, useRef, useState } from 'react'
-import Reanimated, { Easing, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { default as Animated, default as Reanimated, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import RNVideo from 'react-native-video'
+import { AicCurrentWeekRakebackSummary } from '../aic-dashboard/components/aic-current-week-summary/aic-current-week-summary'
 import { makeStyles } from './aic-screen.styles'
 import { FaqSection } from './components/faq-section'
-import { config } from '@config'
-import Animated from 'react-native-reanimated'
-import { AicCurrentWeekRakebackSummary } from '../aic-dashboard/components/aic-current-week-summary/aic-current-week-summary'
 
 const STATIC_IMAGE_CONFIG_BASE_URL = `${config.STATIC_IMAGE_CONFIG_BASE_URL}/assets`
 
@@ -40,7 +39,6 @@ export const AICScreen: React.FC = observer(() => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
-  const navigation = useNavigation()
   const store = useStores()
 
   const { getAicBenefits, openAicBenefitsModal, aicBenefitsModalType, closeAicBenefitsModal } = store.AICStore
@@ -50,7 +48,6 @@ export const AICScreen: React.FC = observer(() => {
 
   const videoRef = useRef(null)
   const [showVideo, setShowVideo] = useState(true)
-  // const [isVideoCompleted, setIsVideoCompleted] = useState(false)
 
   const scrollY = useSharedValue(0, true)
   const benefitsCardsOpacity = useSharedValue(0, true)
@@ -171,7 +168,7 @@ export const AICScreen: React.FC = observer(() => {
           }}
           disableFocus={true}
         />}
-        <Animated.View style={benefitsCardsAnimatedStyle}>
+        {!isLoading && <Animated.View style={benefitsCardsAnimatedStyle}>
           {benefitsData.totalLifetimeBenefitsAmount > 0 && <AicRenewComponent isAicMember={true} expiryDate={''} amountSaved={benefitsData.totalLifetimeBenefitsAmount} containerStyle={styles.RenewContainer} />}
           <AicCurrentWeekRakebackSummary currentWeekRakeback={benefitsData.currentWeekRakeback} containerStyle={styles.RenewContainer} />
           {!!Object.keys(benefitsData).length && <CustomView style={styles.BenefitsContainer}>
@@ -268,7 +265,7 @@ export const AICScreen: React.FC = observer(() => {
             <CustomText style={styles.TermsConditionsText}>{'View all Terms and Conditions'}</CustomText>
             <Icon name={'ios-arrow-forward'} color={colors.palette.greyA6A} size={20} />
           </CustomTouchableOpacity>
-        </Animated.View>
+        </Animated.View>}
       </ReanimatedScrollView>
       {!isLoading && <CardView style={styles.BottomCTAContainer}>
         {
