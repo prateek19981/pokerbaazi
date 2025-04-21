@@ -82,13 +82,18 @@ interface ITabBarTabsProps {
   tourneyTabs: ITourneyDetailsV3Tabs[]
   onPress?: (routeName: TourneyDetailsTabName) => void
   scrollY: SharedValue<number>
+  initialTab: TourneyDetailsTabName
 }
 
 export const TabBarTabs = memo(forwardRef((props: ITabBarTabsProps, ref: Ref<ITabBarTabsRef>) => {
-  const { tourneyTabs, onPress, scrollY } = props
+  const { tourneyTabs, onPress, scrollY, initialTab } = props
 
   const tabScrollRef = useRef<FlatList | null>(null)
-  const [selectedIndex, setSelectedIndex] = useState<number>(0)
+  const [selectedIndex, setSelectedIndex] = useState<number>(
+    tourneyTabs?.findIndex((tab) => tab.name === initialTab) > 0
+      ? tourneyTabs.findIndex((tab) => tab.name === initialTab)
+      : 0
+  )
 
   const translateStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: -scrollY.value }]

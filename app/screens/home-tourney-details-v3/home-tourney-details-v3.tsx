@@ -2,7 +2,16 @@ import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData, IUserTourneyStatus } from '@ba
 import { ITicketsData } from '@baazi-games/connector-services/connector-sfs/constants.ts'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { CustomTouchableOpacity, GenericErrorLottie, IconHeader, ScreenHeader } from '@components'
-import { COIN_TYPE, GameVariants, LOBBY_TYPE, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, TourneyDetailsTabName } from '@constants'
+import {
+  COIN_TYPE,
+  GameVariants,
+  ITourneyDetailsV3Tabs,
+  LOBBY_TYPE,
+  TOURNEY_DETAILS_STATUS,
+  TOURNEY_LIST_STATUS,
+  TourneyDetailsPresets,
+  TourneyDetailsTabName
+} from '@constants'
 import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
@@ -13,7 +22,11 @@ import React, { FC, memo, useCallback, useEffect, useMemo, useRef, useState } fr
 import { InteractionManager, View } from 'react-native'
 import { ICreateTourneyNGE, TTourneyDetailsV2Type } from '../../models/home-tourney-v2'
 import { TOURNEY_REQUESTS, TTourneyRequestsReturnType } from '../../models/home-tourney-v2/tourney-details'
-import { HomeTourneyDetailsTopNavigatorV3 } from '../../navigation/home-tourney-details-navigator-v3'
+import {
+  getTourneyTabsInOrder,
+  HomeTourneyDetailsTopNavigatorV3,
+  TourneyDetailsTabs
+} from '../../navigation/home-tourney-details-navigator-v3'
 import { HomeTourneyDetailsWrapperProps } from '../home-tourney-details/home-tourney-details-wrapper.props'
 import { useParentSattyListGraphQL } from '../home-tourney/use-tourney-list'
 
@@ -58,6 +71,9 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
 
   const screenId = useMemo(() => `tourney-details-v2-screen-${Date.now()}`, [])
 
+  const [initialTab, setInitialTab] = useState<TourneyDetailsTabName | null>(null)
+  const [tabs, setTabs] = useState<ITourneyDetailsV3Tabs[]>([...TourneyDetailsTabs])
+
   const tourneyDetails: TTourneyDetailsV2Type = useMemo(
     (): TTourneyDetailsV2Type =>
       store.HomeTourneyDetailsV2.createTourney(screenId, {
@@ -100,6 +116,8 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     registerCoinTypes = [],
     totalBuyin = 0
   } = dynamicLobbyData
+
+  const { isFinalDay = false, tournamentStatus = -1 } = dynamicLobbyData
 
   const [fetching, setFetching] = useState<boolean>(true)
 
@@ -251,6 +269,26 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     []
   )
 
+  const setTabsInOrder = useCallback((status: TOURNEY_LIST_STATUS, satelliteCount: number, finalDay: boolean) => {
+    const newTabs = getTourneyTabsInOrder(status, satelliteCount || 0, finalDay)
+    setTabs([...newTabs])
+
+    if (
+      ([TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.FINISHED].includes(status)) &&
+      initialTab !== TourneyDetailsTabs[1].name
+    ) {
+      setInitialTab(TourneyDetailsTabs[1].name)
+    } else {
+      setInitialTab(props.route.params?.initialTabName || TourneyDetailsTabName.DetailsTab)
+    }
+  }, [initialTab, props.route.params?.initialTabName])
+
+  useEffect(() => {
+    if (tournamentStatus > -1) {
+      setTabsInOrder(tournamentStatus, tourneyDetails?.satelliteList?.length || 0, isFinalDay)
+    }
+  }, [tournamentStatus, tourneyDetails?.satelliteList?.length, isFinalDay])
+
   const onRetryPress = useRef(async () => {
     setFetching(true)
     await getTourneyDetails([TOURNEY_REQUESTS.USER_TOURNEY_STATUS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA], true)
@@ -270,7 +308,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
           ? (
             <Loader />
           )
-          : isSuccess
+          : (isSuccess && initialTab)
             ? (
               <>
                 <HomeTourneyDetailsTopNavigatorV3
@@ -278,6 +316,8 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
                   openTableWithRoomId={openTableWithRoomId}
                   openTableWithUserId={openTableWithUserId}
                   onTabPress={onTabPress}
+                  tabs={tabs}
+                  initialTab={initialTab}
                   getTourneyDetails={getTourneyDetails}
                   headerLeftComponent={<HeaderLeftComponent onBackButtonPress={onBackButtonPress} />}
                   {...props}

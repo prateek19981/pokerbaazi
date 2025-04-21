@@ -1,11 +1,10 @@
-import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData } from '@baazi-games/connector-services'
 import { ITourneyDetailsV3Tabs, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT, TOURNEY_LIST_STATUS, TourneyDetailsTabName } from '@constants'
 import { useStores } from '@models'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '@theme'
 import { Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { observer } from 'mobx-react-lite'
-import React, { JSX, FC, useRef, useState, useEffect } from 'react'
+import React, { JSX, FC, useRef } from 'react'
 import { StyleSheet } from 'react-native'
 import { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 import { TTourneyDetailsV2Type } from '../../models/home-tourney-v2'
@@ -23,7 +22,7 @@ const styles = StyleSheet.create({
 
 const Tab = createMaterialTopTabNavigator()
 
-const TourneyDetailsTabs: ITourneyDetailsV3Tabs[] = [
+export const TourneyDetailsTabs: ITourneyDetailsV3Tabs[] = [
   {
     name: TourneyDetailsTabName.DetailsTab,
     label: TourneyDetailsTabName.DetailsTab,
@@ -66,7 +65,7 @@ const customClampNumber = (value: number, min: number, max: number): number => {
   return Math.min(Math.max(value, min), max)
 }
 
-const getTourneyTabsInOrder = (tournamentStatus: number, satelliteTourneyCount: number, isFinalDay: boolean): ITourneyDetailsV3Tabs[] => {
+export const getTourneyTabsInOrder = (tournamentStatus: number, satelliteTourneyCount: number, isFinalDay: boolean): ITourneyDetailsV3Tabs[] => {
   const newTabs: ITourneyDetailsV3Tabs[] = [...TourneyDetailsTabs]
   if (ShowTablesTabArray.includes(tournamentStatus)) {
     newTabs.splice(3, 0, TablesTab)
@@ -89,11 +88,13 @@ export interface HomeTourneyDetailsTopNavigatorV3Props extends HomeTourneyDetail
   onTabPress: (tabName: TourneyDetailsTabName) => void
   getTourneyDetails: (requests?: TOURNEY_REQUESTS[], forceFetch?: boolean) => Promise<void>
   headerLeftComponent: JSX.Element
+  tabs: ITourneyDetailsV3Tabs[]
+  initialTab: TourneyDetailsTabName
 }
 
 export const HomeTourneyDetailsTopNavigatorV3: FC<HomeTourneyDetailsTopNavigatorV3Props> = observer((props) => {
-  const { tourney, initialTabName = TourneyDetailsTabs[0].name } = props.route?.params || {}
-  const { openTableWithRoomId, openTableWithUserId, tourneyDetails, onTabPress, getTourneyDetails, headerLeftComponent } = props
+  const { tourney } = props.route?.params || {}
+  const { openTableWithRoomId, openTableWithUserId, tourneyDetails, onTabPress, getTourneyDetails, headerLeftComponent, initialTab, tabs } = props
 
   const store = useStores()
   const scrollY = useSharedValue<number>(0)
@@ -102,32 +103,12 @@ export const HomeTourneyDetailsTopNavigatorV3: FC<HomeTourneyDetailsTopNavigator
     scrollY.value = customClampNumber(y, 0, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT)
   })
 
-  const dynamicLobbyData: IDynamicLobbyData = tourneyDetails?.dynamicLobbyData
-    ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
-    : DEFAULT_DYNAMIC_DATA
-  const { isFinalDay = false, tournamentStatus = 0 } = dynamicLobbyData
-
   const tabBarRef = useRef<ITabBarRef | null>(null)
   const tabBarLogicalRef = useRef<ITabBarLogicalRef | null>(null)
-  const [initialTab, setInitialTab] = useState<TourneyDetailsTabName>(initialTabName)
-  const [tabs, setTabs] = useState<ITourneyDetailsV3Tabs[]>([...TourneyDetailsTabs])
 
   const onTabBarPress = useRef((routeName: TourneyDetailsTabName): void => {
     tabBarLogicalRef.current?.onPress(routeName)
   }).current
-
-  useEffect(() => {
-    const newTabs = getTourneyTabsInOrder(tournamentStatus, tourneyDetails?.satelliteList?.length || 0, isFinalDay)
-    setTabs([...newTabs])
-
-    if ([TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.FINISHED].includes(tournamentStatus)) {
-      if (initialTab !== TourneyDetailsTabs[1].name) {
-        onTabPress(TourneyDetailsTabs[1].name)
-        setInitialTab(TourneyDetailsTabs[1].name)
-      }
-    }
-
-  }, [tournamentStatus, tourneyDetails?.satelliteList?.length, isFinalDay, initialTab])
 
   return (
     <>
@@ -177,6 +158,7 @@ export const HomeTourneyDetailsTopNavigatorV3: FC<HomeTourneyDetailsTopNavigator
         })}
       </Tab.Navigator>
       <TabBar
+        initialTab={initialTab}
         onPress={onTabBarPress}
         ref={tabBarRef}
         tourney={tourney}
