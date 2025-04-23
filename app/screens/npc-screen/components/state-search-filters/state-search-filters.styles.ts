@@ -10,7 +10,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     height: 56,
     maxHeight: 56,
-    marginLeft: 16
+    marginLeft: 16,
+    marginRight: 8
   } as ViewStyle,
 
   FilterButton: {

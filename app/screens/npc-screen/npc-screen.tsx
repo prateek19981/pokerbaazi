@@ -268,7 +268,7 @@ export const NpcScreen = observer((props: NPCScreenProps) => {
     flex: 1
   }
 
-  const renderReAnimatedView = () => (
+  const renderReAnimatedView = (): ReactElement => (
     <ReanimatedScrollView ref={scrollRef} scrollEventThrottle={16}>
       <NpcHeader scrollOffset={scrollOffset} />
       {tabsComponent}
@@ -281,19 +281,13 @@ export const NpcScreen = observer((props: NPCScreenProps) => {
 
   const renderTabView = (): ReactElement => {
     if (Device.isAndroid) {
-      return (
-        <View>
-          {renderReAnimatedView()}
-        </View>
-      )
+      return <View>{renderReAnimatedView()}</View>
     } else {
-      return (
-        <GestureDetector gesture={swipeGesture}>
-          {renderReAnimatedView()}
-        </GestureDetector>
-      )
+      return <GestureDetector gesture={swipeGesture}>{renderReAnimatedView()}</GestureDetector>
     }
   }
+
+  const isIndiaLeaderBoard = tabList[0].name === activeTab
 
   return (
     <GestureHandlerRootView style={flex1}>
@@ -307,7 +301,7 @@ export const NpcScreen = observer((props: NPCScreenProps) => {
         <MedalListModal medalList={medalList} setMedalList={setMedalList} />
         <NpcRulesModal npcRulesModalVisible={npcRulesModalVisible} updateNpcRulesModal={updateNpcRulesModal} />
         {activeState && <NpcStateSelectModal />}
-        {(isLoading || isUserMedalsLoading) && <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />}
+        {((isLoading && isIndiaLeaderBoard) || isUserMedalsLoading) && <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />}
         <VideoModal playBannerVideoUrl={playBannerVideoUrl} updatePlayBannerVideoUrl={updatePlayBannerVideoUrl} />
         <ScreenHeaderScrollable
           scrollY={scrollOffset}
