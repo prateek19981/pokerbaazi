@@ -839,7 +839,9 @@ export const AllImages = [
   'tds_promotion_icon_glow',
   'tds_promotion_banner',
   'upi_logo',
-  'image_npc_winner_state'
+  'image_npc_winner_state',
+  'image_refund_ticket',
+  'image_success_tick'
 
 ] as const
 export type ImageType = (typeof AllImages)[number]
@@ -1317,7 +1319,6 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
 
     case 'tournament_money': return getSource(require('./tournament-icons/money.webp'))
     case 'tournament_ticket': return getSource(require('./tournament-icons/ticket.webp'))
-
     case 'game_career_winners_banner': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/game-career-winners-banner.webp`)
     case 'poy_leaderboard_header_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/header-bg.webp`)
     case 'poy_leaderboard_start_in_badge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/starts-in-badge.webp`)
@@ -1649,6 +1650,8 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'upi_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/upi-logo.webp`)
 
     case 'image_npc_winner_state': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-winner-state.webp`)
+    case 'image_refund_ticket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/refund-ticket.webp`)
+    case 'image_success_tick': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/success-tick.webp`)
     default: return null
   }
 }

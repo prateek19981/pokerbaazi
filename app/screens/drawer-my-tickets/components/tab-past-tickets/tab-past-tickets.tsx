@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { View } from 'react-native'
+import {useNavigation } from '@react-navigation/native'
 
 import { LoadProgress } from '@components'
 import { useStores } from '@models'
@@ -10,13 +11,18 @@ import { makeStyles } from './tab-past-tickets.styles'
 import { useTheme } from '@theme'
 
 const screenId = 'TabPastTickets'
-
-export interface TabPastTicketsProps {}
-
-export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = observer(() => {
+interface TabPastTicketsProps {
+  route?: {
+    params?: {
+      isRefundableTab: boolean
+    }
+  }
+}
+export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
+  const  {isRefundableTab = false} = props?.route?.params || {}
+  const navigation = useNavigation()
   const store = useStores()
   const { totalPastRecords, pastTickets, showFilters } = store.UserTicketsStore
 
@@ -33,7 +39,7 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
       await fetchTickets('past', 0, 'pastTickets')
       setIsLoading(false)
     })()
-    return () => {
+    return (): void => {
       store.UserTicketsStore.resetData()
     }
   }, [])
@@ -45,26 +51,37 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
     setIsLoading(false)
   }, [setIsLoading, setFilter])
 
+  useEffect( () => {
+    if (isRefundableTab){
+      (async () => {
+        setIsLoading(true)
+        await fetchTickets('past', 0, 'pastTickets')
+        setIsLoading(false)
+        navigation.setParams({isRefundableTab: false})
+      })()
+    }
+  }, [isRefundableTab])
+
   return (
     <View style={styles.Container}>
       {
         showFilters
           ? (
             <View style={styles.Filters}>
-              <FilterButtons filters={['Used', 'Expired']} toggleData={showFilterData} />
+              <FilterButtons filters={['Used', 'Expired', 'Refunded']} toggleData={showFilterData} />
             </View>
-            )
+          )
           : null
       }
       {
         isLoading
           ? <LoadProgress visible={true} />
           : <List
-              ticketsData={pastTickets}
-              tabName = 'past'
-              fetchData={fetchTickets}
-              totalRecords={totalPastRecords}
-              filterType={filter}
+            ticketsData={pastTickets}
+            tabName = 'past'
+            fetchData={fetchTickets}
+            totalRecords={totalPastRecords}
+            filterType={filter}
           />
       }
     </View>

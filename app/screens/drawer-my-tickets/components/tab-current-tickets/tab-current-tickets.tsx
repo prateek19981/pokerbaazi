@@ -11,9 +11,7 @@ import { useTheme } from '@theme'
 
 const screenId = 'TabCurrentTickets'
 
-export interface TabCurrentTicketsProps {}
-
-export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> = observer(() => {
+export const TabCurrentTickets: React.FunctionComponent = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -48,18 +46,18 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
 
   return (
     <View style={styles.Container}>
-      {
-        isLoading
-          ? <LoadProgress visible={true} />
-          : (
-            <List
-              ticketsData={tournamentsData}
-              tabName = 'upcoming'
-              fetchData={fetchTickets}
-              totalRecords={totalCurrentRecords}
-            />
-            )
-      }
+      {isLoading
+        ? (
+          <LoadProgress visible={true} />
+        )
+        : (
+          <List
+            ticketsData={tournamentsData}
+            tabName="upcoming"
+            fetchData={fetchTickets}
+            totalRecords={totalCurrentRecords}
+          />
+        )}
     </View>
   )
 })

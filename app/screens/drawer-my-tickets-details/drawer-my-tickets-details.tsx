@@ -11,15 +11,15 @@ import { useTheme } from '@theme'
 interface DrawerMyTicketsDetailsProps {
   route?: {
     params?: {
-      tournamentName: string,
-      tournamentStartDate: string,
-      tournamentKey: string,
+      tournamentName: string
+      tournamentStartDate: string
+      tournamentKey: string
       tournamentBuyIn: string
+      isRefundable: boolean
+      refundableAmount: number
     }
   }
 }
-
-const screenId = 'DrawerMyTicketsDetails'
 
 export const DrawerMyTicketsDetails: React.FunctionComponent<DrawerMyTicketsDetailsProps> = observer((props) => {
   // Pull in one of our MST stores
@@ -33,7 +33,8 @@ export const DrawerMyTicketsDetails: React.FunctionComponent<DrawerMyTicketsDeta
   // const navigation = useNavigation()
   const [ticketsData, setTicketsData] = useState([])
   const { getUserTickets, getTicketDataById } = rootStore.UserTicketsStore
-  const { tournamentName, tournamentStartDate, tournamentKey, tournamentBuyIn } = props.route?.params
+  const  {params = {}} = props.route
+  const { tournamentName = '', tournamentStartDate = '', tournamentKey = '', tournamentBuyIn = 0, isRefundable = false, refundableAmount = 0} = params
   const [isLoading, setIsLoading] = useState(true)
 
   const fetch = () => {
@@ -55,7 +56,7 @@ export const DrawerMyTicketsDetails: React.FunctionComponent<DrawerMyTicketsDeta
       <ScreenHeader
         title={tournamentName}
       />
-      {isLoading ? <LoadProgress visible={true}/> : <List ticketsData={ticketsData} tournamentDate={tournamentStartDate} buyIn={tournamentBuyIn}/>}
+      {isLoading ? <LoadProgress visible={true}/> : <List ticketsData={ticketsData} tournamentDate={tournamentStartDate} buyIn={tournamentBuyIn} isRefundable={isRefundable} refundableAmount={refundableAmount}/>}
     </View>
   )
 })

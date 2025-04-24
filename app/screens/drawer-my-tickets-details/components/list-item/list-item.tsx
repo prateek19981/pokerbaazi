@@ -25,7 +25,7 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (prop
       toValue: isExpanded ? 1 : 0,
       duration: 250,
       easing: Easing.linear,
-      useNativeDriver: false,
+      useNativeDriver: false
     }).start()
   }, [isExpanded])
 
@@ -35,10 +35,10 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (prop
         {
           rotate: animatedValue.interpolate({
             inputRange: [0, 1],
-            outputRange: ['0deg', '180deg'],
-          }),
-        },
-      ],
+            outputRange: ['0deg', '180deg']
+          })
+        }
+      ]
     }}>
       <Icon style={styles.Arrow} name={'table-arrow-down'} size={10} />
     </Animated.View>
@@ -48,7 +48,7 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (prop
     <Animated.View style={[
       styles.AnimationContainer,
       { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 97] }) },
-      { opacity: animatedValue },
+      { opacity: animatedValue }
     ]}>
       <View style={styles.AnimatedDetailsBox}>
         <CustomText style={styles.TicketText}>{formatDate(tournamentDate, DATE_FORMAT.MMM_D_YYYY)}</CustomText>
@@ -56,11 +56,13 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (prop
         <CustomText style={styles.ContentText}>Start Date | Time</CustomText>
       </View>
       <View style={styles.AnimatedDetailsBox}>
-        { item.buyIn ? <View style={styles.BuyInContainer}>
-          <CustomImage source={images['image_buy_in_icon']}
-            style={styles.BuyInIconMR} />
-          <CustomText style={styles.TicketText}>{convertNumberToCommasKLC(buyIn, true, false, false)}</CustomText>
-        </View> : <CustomText style={styles.TicketText}>-</CustomText>}
+        { item.buyIn
+          ? <View style={styles.BuyInContainer}>
+            <CustomImage source={images.image_buy_in_icon}
+              style={styles.BuyInIconMR} />
+            <CustomText style={styles.TicketText}>{convertNumberToCommasKLC(buyIn, true, false, false)}</CustomText>
+          </View>
+          : <CustomText style={styles.TicketText}>-</CustomText>}
         <CustomText style={styles.ContentText}>Buy In</CustomText>
       </View>
       <View style={styles.AnimatedDetailsBox}>

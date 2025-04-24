@@ -105,7 +105,7 @@ import { stateRestrictionConfig } from './state-restriction-config'
 import { pokershotConfig } from './poker-shot-config'
 import { pokerTableSpecifications } from './table-specifications-config'
 import { lobbyFeatureSpecifications } from './lobby-feature-specifications-config'
-
+import { ticketRefundConfig } from './ticket-refund-config.ts'
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
   achievementsConfig,
@@ -208,7 +208,8 @@ export const AppStaticConfigData = {
   pokershotConfig,
   // shuffledConfig,
   pokerTableSpecifications,
-  lobbyFeatureSpecifications
+  lobbyFeatureSpecifications,
+  ticketRefundConfig
 }
 
 export enum AppTheme {
@@ -454,7 +455,8 @@ export const AppStaticConfigModel = types
     pokershotConfig: types.frozen(AppStaticConfigData.pokershotConfig),
     // shuffledConfig: types.frozen(AppStaticConfigData.shuffledConfig),
     lobbyFeatureSpecifications: types.frozen(AppStaticConfigData.lobbyFeatureSpecifications),
-    pokerTableSpecifications: types.frozen(AppStaticConfigData.pokerTableSpecifications)
+    pokerTableSpecifications: types.frozen(AppStaticConfigData.pokerTableSpecifications),
+    ticketRefundConfig: types.frozen(AppStaticConfigData.ticketRefundConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,
