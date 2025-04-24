@@ -116,7 +116,8 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
     isTourneyOnBreak = false,
     tournamentStatus,
     nextBreakInSeconds = 0,
-    bubbleProtectedPlaces = 0
+    bubbleProtectedPlaces = 0,
+    isBubbleActive = false
   } = dynamicLobbyData || {}
 
   const nextBreakInValue = useMemo(() => {
@@ -221,31 +222,36 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
           {tournamentName}
         </CustomFastText>
       </View>
-      {!isFinished && (isTourneyOnBreak || nextBreakInValue)
-        ? (
-          <View style={styles.BreakContainer}>
-            <CustomLottieView
-              style={styles.BreakLottie}
-              source={Lotties.AlarmClock}
-              loop={isTourneyOnBreak}
-              autoPlay={isTourneyOnBreak}
-              speed={0.2}
-            />
-            {isTourneyOnBreak
-              ? (
-                <CustomFastText style={styles.BreakText}>{'Tournament is on break'}</CustomFastText>
-              )
-              : nextBreakInValue
+      {!isFinished && isBubbleActive && !isTourneyOnBreak ?
+        <View style={styles.BubbleContainer}>
+          <CustomImage source={getImage('bubble_icon')} style={styles.BubbleImage} />
+          <CustomFastText style={styles.BreakText}>{'Bubble is Active'}</CustomFastText>
+        </View>
+        : (isTourneyOnBreak || nextBreakInValue)
+          ? (
+            <View style={styles.BreakContainer}>
+              <CustomLottieView
+                style={styles.BreakLottie}
+                source={Lotties.AlarmClock}
+                loop={isTourneyOnBreak}
+                autoPlay={isTourneyOnBreak}
+                speed={0.2}
+              />
+              {isTourneyOnBreak
                 ? (
-                  <CustomFastText style={styles.NextBreakText}>
-                    {'Next break starts in '}
-                    <CustomFastText style={styles.BreakTextValue}>{nextBreakInValue}</CustomFastText>
-                  </CustomFastText>
+                  <CustomFastText style={styles.BreakText}>{'Tournament is on break'}</CustomFastText>
                 )
-                : null}
-          </View>
-        )
-        : null}
+                : nextBreakInValue
+                  ? (
+                    <CustomFastText style={styles.NextBreakText}>
+                      {'Next break starts in '}
+                      <CustomFastText style={styles.BreakTextValue}>{nextBreakInValue}</CustomFastText>
+                    </CustomFastText>
+                  )
+                  : null}
+            </View>
+          )
+          : null}
       <View style={styles.Separator} />
       <View style={styles.OuterContainer}>
         <View style={styles.TourneyStatusContainer}>

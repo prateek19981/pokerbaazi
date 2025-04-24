@@ -10,11 +10,12 @@ import {
   CustomShadowedView,
   CustomTouchableOpacity,
   Icon,
-  IconHeader
+  IconHeader,
+  ReanimatedCustomImage
 } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { colors as defaultColors, useTheme } from '@theme'
-import { getLbRankImage } from '@assets'
+import { getImage, getLbRankImage } from '@assets'
 
 import { makeStyles } from './entries-row.styles'
 
@@ -29,6 +30,7 @@ export interface EntriesScreenRowProps {
   isFadeOut: boolean
   bigBlind: number
   showInBB: boolean
+  showBubbleRefundModal: () => void
 }
 
 export const linearGradientPropsCurrentUser = {
@@ -101,8 +103,20 @@ const DealBadge = (): JSX.Element => {
   const styles = makeStyles(colors, isDark)
 
   return (
-    <CustomTouchableOpacity style={styles.DealBadgeContainer}>
+    <View style={styles.DealBadgeContainer}>
       <CustomImage source={images.image_deal_icon_lobby} style={styles.DealBadgeImage} resizeMode={'contain'} />
+    </View>
+  )
+}
+
+const BubbleBadge = (props: { showBubbleRefundModal: () => void }): JSX.Element => {
+  const { colors, isDark } = useTheme()
+  const { showBubbleRefundModal } = props
+  const styles = makeStyles(colors, isDark)
+
+  return (
+    <CustomTouchableOpacity style={styles.BubbleImageContainer} onPress={showBubbleRefundModal} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+      <ReanimatedCustomImage source={getImage('bubble_icon_protection')} style={styles.BubbleBadge} />
     </CustomTouchableOpacity>
   )
 }
@@ -205,7 +219,7 @@ const ThirdItemRowContent = (props: { showTableIcon: boolean; onTablePress: () =
       {showTableIcon
         ? (
           <CustomImageBackground source={images.image_table_link} style={styles.TableImageStyle} contentFit={'contain'}>
-            <IconHeader onPress={undefined} icon={'header-back'} size={20} color={defaultColors.palette.green22} style={styles.IconBack} />
+            <IconHeader icon={'header-back'} size={20} color={defaultColors.palette.green22} style={styles.IconBack} />
           </CustomImageBackground>
         )
         : null}
@@ -220,26 +234,27 @@ interface FourthItemRowContentProps {
   walletAmount: number
   bigBlind: number
   showInBB: boolean
+  showBubbleRefundModal: () => void
 }
 
 const FourthItemRowContent = (props: FourthItemRowContentProps): JSX.Element => {
-  const { userPrize, isBusted, isCurrentUser, walletAmount, bigBlind = 0, showInBB = false } = props
+  const { userPrize, isBusted, isCurrentUser, walletAmount, bigBlind = 0, showInBB = false, showBubbleRefundModal } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   return (
-    <View style={[styles.FourthItemRowContent, !userPrize && isBusted && styles.FourthItemRowContentMoreWidth]}>
+    <View style={styles.FourthItemRowContent}>
       {userPrize
         ? (
-          <PrizeContainer userPrize={userPrize} isCurrentUser={isCurrentUser} />
+          <>
+            <PrizeContainer userPrize={userPrize} isCurrentUser={isCurrentUser} />
+            {(userPrize as IWinnerListData)?.isPlayerBubbleProtected && <BubbleBadge showBubbleRefundModal={showBubbleRefundModal} />}
+          </>
         )
         : isBusted
-          ? (
-            <BustedContainer />
-          )
-          : (
-            <ChipStackContainer isCurrentUser={isCurrentUser} walletAmount={walletAmount} bigBlind={bigBlind} showInBB={showInBB} />
-          )}
+          ? <BustedContainer />
+          : <ChipStackContainer isCurrentUser={isCurrentUser} walletAmount={walletAmount} bigBlind={bigBlind} showInBB={showInBB} />
+      }
     </View>
   )
 }
@@ -258,6 +273,7 @@ interface IRowContentProps {
   bigBlind: number
   showInBB: boolean
   instanceNumber: number
+  showBubbleRefundModal: () => void
 }
 
 const RowContent: FC<IRowContentProps> = (props) => {
@@ -274,7 +290,8 @@ const RowContent: FC<IRowContentProps> = (props) => {
     location = '',
     bigBlind = 0,
     showInBB = false,
-    instanceNumber = 0
+    instanceNumber = 0,
+    showBubbleRefundModal
   } = props
   return (
     <>
@@ -288,6 +305,7 @@ const RowContent: FC<IRowContentProps> = (props) => {
         walletAmount={walletAmount}
         bigBlind={bigBlind}
         showInBB={showInBB}
+        showBubbleRefundModal={showBubbleRefundModal}
       />
     </>
   )
@@ -307,7 +325,8 @@ export const EntriesRow: FC<EntriesScreenRowProps> = (props) => {
     isBusted = false,
     isFadeOut = false,
     bigBlind = 0,
-    showInBB = false
+    showInBB = false,
+    showBubbleRefundModal
   } = props
 
   const onTablePress = useCallback((): void => {
@@ -322,9 +341,7 @@ export const EntriesRow: FC<EntriesScreenRowProps> = (props) => {
 
   return (
     <CustomTouchableOpacity onLongPress={showTableIcon ? onTablePress : onRowPress} onPress={onRowPress}>
-      <CustomShadowedView
-        style={[styles.CardContainer, isFadeOut && styles.CardContainerFadeout]}
-      >
+      <CustomShadowedView style={[styles.CardContainer, isFadeOut && styles.CardContainerFadeout]}>
         {isCurrentUser
           ? (
             <LinearGradient
@@ -335,6 +352,15 @@ export const EntriesRow: FC<EntriesScreenRowProps> = (props) => {
             />
           )
           : null}
+
+        {!showTableIcon
+          ? (
+            <View style={styles.BadgeOuter}>
+              <View style={[styles.Badge, !userPrize && isBusted && styles.BustedBadge]} />
+            </View>
+          )
+          : null}
+
         <RowContent
           isCurrentUser={isCurrentUser}
           showTableIcon={showTableIcon}
@@ -349,14 +375,8 @@ export const EntriesRow: FC<EntriesScreenRowProps> = (props) => {
           location={item?.location || ''}
           bigBlind={bigBlind}
           showInBB={showInBB}
+          showBubbleRefundModal={showBubbleRefundModal}
         />
-        {!showTableIcon
-          ? (
-            <View style={styles.BadgeOuter}>
-              <View style={[styles.Badge, !userPrize && isBusted && styles.BustedBadge]} />
-            </View>
-          )
-          : null}
         {(userPrize as IWinnerListData)?.dealDone && <DealBadge />}
       </CustomShadowedView>
     </CustomTouchableOpacity>

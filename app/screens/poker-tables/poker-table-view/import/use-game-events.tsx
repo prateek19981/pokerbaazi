@@ -2137,6 +2137,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           blocks.detailsNew?.current?.setTournamentDynamicData(params as IDynamicLobbyData)
           modals.tourneyBubble?.current?.setTournamentDynamicData(params as IDynamicLobbyData)
         }
+      } else if (event === 'tournament-table-bubble-hide') {
+        modals.tourneyBubble?.current?.hide()
       } else if (event === 'table-player-current-rank-update') {
         const player = blocks.player?.current?.getByIndex(params.seatId)
         player.setLbRank(table.lbCurrentRank || 0)

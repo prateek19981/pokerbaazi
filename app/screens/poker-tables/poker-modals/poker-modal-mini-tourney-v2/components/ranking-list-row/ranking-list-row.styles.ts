@@ -173,5 +173,10 @@ export const styles = StyleSheet.create({
     height: 1,
     width: TOURNEY_MODAL_WIDTH - 24,
     marginLeft: 12
-  } as ViewStyle
+  } as ViewStyle,
+
+  BubbleBadge: {
+    height: 16,
+    width: 16
+  } as ImageStyle
 })

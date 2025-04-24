@@ -21,29 +21,21 @@ const ChipStackContainer = ({ walletAmount, isHighlight }): JSX.Element => {
 
 const BustedContainer = (): JSX.Element => <CustomFastText style={styles.BustedLabel}>Eliminated</CustomFastText>
 
-const PrizeContainer = ({ userPrize, isHighlight }): JSX.Element => {
-
-  if (userPrize?.isPrizeTicket) {
-    return (
-      <View style={styles.PrizeLabelContainer}>
-        <CustomImage style={styles.MoneyIconStyle} source={getImage('tournament_ticket')} />
-        <CustomFastText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>Ticket</CustomFastText>
-      </View>
-    )
-  } else {
-    return (
-      <View style={styles.PrizeLabelContainer}>
-        <CustomImage style={styles.MoneyIconStyle} source={images.image_games_tournament_entry} />
-        <CustomFastText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>{`${convertNumberToCommasKLC(
-          +userPrize.amount,
-          true,
-          false,
-          true
-        )}`}</CustomFastText>
-      </View>
-    )
+const PrizeContainer = ({ userPrize, isHighlight }): JSX.Element => <View style={styles.PrizeLabelContainer}>
+  {userPrize?.isPrizeTicket ?
+    <><CustomImage style={styles.MoneyIconStyle} source={getImage('tournament_ticket')} />
+      <CustomFastText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>Ticket</CustomFastText></>
+    :
+    <><CustomImage style={styles.MoneyIconStyle} source={images.image_games_tournament_entry} />
+      <CustomFastText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>{`${convertNumberToCommasKLC(
+        +userPrize.amount,
+        true,
+        false,
+        true
+      )}`}</CustomFastText></>
   }
-}
+  {userPrize?.isPlayerBubbleProtected && <CustomImage source={getImage('bubble_icon_protection')} style={styles.BubbleBadge} /> }
+</View>
 
 const ThirdRowContent = ({ userPrize, isBusted, walletAmount, isHighlight }): JSX.Element => {
 

@@ -33,6 +33,7 @@ export interface WinnerDataInterface {
   isChildTournament?: boolean
   winnerInfo?: ObjectType[]
   winInfo?: ObjectType
+  isPlayerBubbleProtected?: boolean
 }
 
 export const screenId = 'WinnerModalPopup'

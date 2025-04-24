@@ -83,7 +83,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-start',
-    width: 90,
+    width: 100,
     paddingLeft: 10
   } as ViewStyle,
 
@@ -219,5 +219,30 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DealBadgeImage: {
     height: 20,
     width: 30
-  } as ImageStyle
+  } as ImageStyle,
+
+  BubbleImageContainer: {
+    alignSelf: 'center',
+    alignItems: 'center',
+    justifySelf: 'flex-end',
+    justifyContent: 'center',
+    marginLeft: 10,
+    zIndex: 10
+  } as ViewStyle,
+
+  BubbleBadge: {
+    height: 24,
+    width: 24
+  } as ImageStyle,
+
+  BubbleProtectionContainer: {
+    width: '100%'
+  } as ViewStyle,
+
+  BubbleProtectionText: {
+    flex: 1,
+    color: colors.palette.grey4D5,
+    fontSize: 14,
+    fontFamily: fonts.medium
+  } as TextStyle
 })

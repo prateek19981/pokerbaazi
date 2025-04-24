@@ -12,7 +12,7 @@ import { colors } from '@theme'
 
 const TourneyBustOutComponent: FunctionComponent<TourneyBustOutProps> = (props) => {
   const { userNickname, avatarImage, winnerData, activeAvatar, avatarExternalImage } = props
-  const { tournamentName, participants = 0, winAmount = 0, rank = 0, ticket = null, bounty = 0, gameId } = winnerData
+  const { tournamentName, participants = 0, winAmount = 0, rank = 0, ticket = null, bounty = 0, gameId, isPlayerBubbleProtected } = winnerData
 
   const subHeaderTextStyle = useMemo(() => ({ fontSize: 20, color: colors.palette.greyE2 }), [])
 
@@ -24,7 +24,7 @@ const TourneyBustOutComponent: FunctionComponent<TourneyBustOutProps> = (props) 
     <>
       <RankContainer winAmount={winAmount} ticket={ticket} rank={rank} />
       <View style={[styles.PopupContainer, winAmount || ticket ? styles.BustOutCongratulationsContainer : styles.BustOutContainer]}>
-        {(winAmount || ticket) && <HeaderContainer headerText={'You won'} isTicket={!!ticket} />}
+        {(winAmount || ticket) && <HeaderContainer headerText={isPlayerBubbleProtected ? 'Bubble Insurance Refunded' : 'You won'} isTicket={!!ticket} />}
         {!!ticket && <TourneyTicket ticket={ticket} gameType={gameId} />}
         <TourneyWinnerInfoDetails
           avatarImage={avatarImage}

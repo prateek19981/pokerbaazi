@@ -76,7 +76,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
   const [selfItem, setSelfItem] = useState<IRankListData | null | undefined>(null)
   const [loading, setLoading] = useState(true)
   const [rankList, setRankList] = useState<IRankListData[]>([])
-  const [prizeList, setPrizeList] = useState<IPrizeListData[]>([])
+  const [prizeList, setPrizeList] = useState<IPrizeListData[] | IWinnerListData[]>([])
   const [scrollTo, setScrollTo] = useState(0)
 
   const onScrollListener = (event: NativeSyntheticEvent<NativeScrollEvent>): void => {
@@ -107,12 +107,12 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
   const renderItem = useCallback(({ item }: { item: IRankListData }): JSX.Element => {
     const isHighlight = getIsSelfUser(store.AuthStore.userNickname || '', item.userName || '')
 
-    let userPrize: IPrizeListData | null | undefined = null
+    let userPrize: IPrizeListData | null | undefined | IWinnerListData = null
     const isBusted = item.status === 0
 
     const showUserPrize = isFinished || (isBusted && !dynamicLobbyData?.isLateRegistrationActive && item.rank <= (prizeList?.length || 0))
     if (showUserPrize) {
-      userPrize = prizeList?.length ? prizeList?.find((prize: IPrizeListData) => item.rank === prize.rank) : null
+      userPrize = prizeList?.length ? prizeList?.find((prize: IPrizeListData | IWinnerListData) => item.rank === prize.rank) : null
     }
 
     const showTableIcon = !userPrize && !isBusted

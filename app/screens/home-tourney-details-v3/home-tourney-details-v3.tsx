@@ -71,8 +71,18 @@ const BubbleProtectionModal = (): JSX.Element => {
   const styles = makeStyles(colors, isDark)
   return (
     <View style={styles.BubbleProtectionContainer}>
-      <CustomFastText style={styles.BubbleProtectionText}>{'• Register early to activate Bubble Insurance before the tournament begins'}</CustomFastText>
+      <CustomFastText style={styles.BubbleProtectionText}>{'• Register early to activate Bubble Protection before the tournament begins'}</CustomFastText>
       <CustomFastText style={styles.BubbleProtectionText}>{'\n• If you bust during the bubble period, your buy-in (including fee) will be automatically refunded'}</CustomFastText>
+    </View>
+  )
+}
+
+const BubbleRefundModal = (): JSX.Element => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  return (
+    <View style={styles.BubbleProtectionContainer}>
+      <CustomFastText style={styles.BubbleProtectionText}>{'This player was covered by Bubble Protection for bubbling out just before the paid places'}</CustomFastText>
     </View>
   )
 }
@@ -179,6 +189,10 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
 
   const showBubbleProtectionModal = useRef((): void => {
     onPressInfo(BubbleProtectionModal, false, 'Bubble Protection', BUBBLE_PROTECTION_ID, [{ title: 'View Details', onPress: onBubbleViewMore }])
+  }).current
+
+  const showBubbleRefundModal = useRef((): void => {
+    onPressInfo(BubbleRefundModal, false, 'Bubble Protection Refund', BUBBLE_PROTECTION_ID, [{ title: 'View Details', onPress: onBubbleViewMore }])
   }).current
 
   const sendFirebaseEvent = (eventName: string): void => {
@@ -369,6 +383,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
                   getTourneyDetails={getTourneyDetails}
                   headerLeftComponent={<HeaderLeftComponent onBackButtonPress={onBackButtonPress} />}
                   showBubbleProtectionModal={showBubbleProtectionModal}
+                  showBubbleRefundModal={showBubbleRefundModal}
                   {...props}
                 />
                 <PokerBreakContainer />

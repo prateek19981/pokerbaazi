@@ -204,7 +204,7 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
       {(!Device.isRelease && showDebugInfo && gameTableComponentsConfig.modalGameInfo) && <PokerModalGameInfo ref={modals.gameInfo} table={table} />}
 
       {/** Modals on top */}
-      {(Device.isRelease || gameTableComponentsConfig.modalTourneyBubbleModal) && table?.isTourney && <PokerModalTourneyBubble ref={modals.tourneyBubble} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalTourneyBubbleModal) && table?.isTourney && <PokerModalTourneyBubble ref={modals.tourneyBubble} sharedComponents={sharedComponents} />}
 
       {/** Buttons around self player */}
       {(Device.isRelease || gameTableComponentsConfig.modalMeter) && (

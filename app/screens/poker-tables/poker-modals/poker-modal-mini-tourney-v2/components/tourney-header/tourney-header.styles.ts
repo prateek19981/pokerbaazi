@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts, pokerTableColors } from '@theme'
 import { Device } from '@utils'
 
@@ -203,5 +203,20 @@ export const styles = StyleSheet.create({
 
   Separator: {
     height: 16
-  } as ViewStyle
+  } as ViewStyle,
+
+  BubbleImage: {
+    width: 16,
+    height: 16,
+    marginRight: 8
+  } as ImageStyle,
+
+  BubbleContainer: {
+    backgroundColor: colors.palette.blue04,
+    height: 24,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    paddingHorizontal: 16
+  }
 })

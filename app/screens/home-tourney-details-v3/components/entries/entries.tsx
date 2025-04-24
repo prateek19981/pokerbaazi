@@ -38,7 +38,7 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { openTableWithUserId, tourney, tourneyDetails } = props
+  const { openTableWithUserId, tourney, tourneyDetails, showBubbleRefundModal } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -178,6 +178,7 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
         isFadeOut={isFadeOut}
         bigBlind={currentBigBlind}
         showInBB={store.PokerTables.isBBTourneySelected}
+        showBubbleRefundModal={showBubbleRefundModal}
       />
     )
   }, [
