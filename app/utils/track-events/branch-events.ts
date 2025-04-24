@@ -113,7 +113,7 @@ export const trackCustomBranchEvent = async (eventName = 'customEvent', extraPar
     }
     event.logEvent().then(() => {})
   } catch (e) {
-    Logger.error(`trackCustomBranchEvent: ${e}, Tried user: ${JSON.stringify({userId: authDetails?.userId, username: authDetails?.username, eventName, extraParams })}`, e)
+    Logger.error(`trackCustomBranchEvent: ${e}, Tried user: ${JSON.stringify({ userId: authDetails?.userId, username: authDetails?.username, eventName, extraParams })}`, e)
   }
 }
 
@@ -206,37 +206,35 @@ export const generateBranchObjectLink = async (
   return { branchUniversalObject, url }
 }
 
-export const initBranch = () => {
-  RNBranch.default.subscribe(({ error, params, /* uri */ }) => {
-    if (error) {
-      Logger.error('Branch --> Error: ' + error, error)
-      return
-    }
-    // params will never be null if error is null
+export const initBranch = () => RNBranch.default.subscribe(({ error, params /* uri */ }) => {
+  if (error) {
+    Logger.error('Branch --> Error: ' + error, error)
+    return
+  }
+  // params will never be null if error is null
 
-    if (params?.['+non_branch_link']) {
-      // const nonBranchUrl = params['+non_branch_link']
-      // Route non-Branch URL if appropriate.
-      return
-    }
+  if (params?.['+non_branch_link']) {
+    // const nonBranchUrl = params['+non_branch_link']
+    // Route non-Branch URL if appropriate.
+    return
+  }
 
-    if (!params?.['+clicked_branch_link']) {
-      // Indicates initialization success and some other conditions.
-      // No link was opened.
-      return
-    }
+  if (!params?.['+clicked_branch_link']) {
+    // Indicates initialization success and some other conditions.
+    // No link was opened.
+    return
+  }
 
-    // A Branch link was opened.
-    // Route link based on data in params, e.g.
+  // A Branch link was opened.
+  // Route link based on data in params, e.g.
 
-    // Get title and url for route
-    // const title = params.$og_title
-    // const url = params.$canonical_url
-    // const image = params.$og_image_url
+  // Get title and url for route
+  // const title = params.$og_title
+  // const url = params.$canonical_url
+  // const image = params.$og_image_url
 
-    // Now push the view for this URL
-    handleBranchDeeplink(params)
-  })
-}
+  // Now push the view for this URL
+  handleBranchDeeplink(params)
+})
 
 export const getBranchInstallParams = async () => await RNBranch.default.getLatestReferringParams()

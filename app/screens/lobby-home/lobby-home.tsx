@@ -161,7 +161,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         trackScreenView('Home')
         subscriptions.current.push(initBranch())
 
-        // To resume clevertap in-app notifications once the app has initialised
+        // To resume clevertap in-app notifications once the app has initialized
         CleverTap.resumeInAppNotification()
         // Get permission for notifications on Android 13 or higher
         pushNotificationPermission()
@@ -205,10 +205,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isBiometricVerified, store.AuthStore?.avatarId, Boolean(store.AppStateStore.fsUserData)])
 
   useEffect(() => {
-    if ((store.AppStateStore.tourneyGraphQLEnabled || store.AppStateStore.freerollGraphQLEnabled) && store.AuthStore.userNickname) {
+    if ((store.AppStateStore.tourneyGraphQLEnabled || store.AppStateStore.freerollGraphQLEnabled) && store.AuthStore.userNickname && !store.isAppMinimized) {
       store.AuthStore.joinAllTourneyCommunicationServers()
     }
-  }, [store.AppStateStore.tourneyGraphQLEnabled && store.AppStateStore.freerollGraphQLEnabled, store.AuthStore.userNickname])
+  }, [store.AppStateStore.tourneyGraphQLEnabled && store.AppStateStore.freerollGraphQLEnabled, store.AuthStore.userNickname, store.isAppMinimized])
 
   useEffect(() => {
     if (isFocused) {
@@ -247,7 +247,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         RequestTrace.stopCustomTrace(TRACE_TYPE.HOME_PAGE_LOAD_TIME)
 
         // subscribe common:pb_app_notifications Centrifuge
-        PubSubService.subscribeEvent('common:pb_app_notifications', ({data}) => store.ToasterStore.showTourneyNotification(data))
+        PubSubService.subscribeEvent('common:pb_app_notifications', ({ data }) => store.ToasterStore.showTourneyNotification(data))
       } catch (error) {
         Logger.error(`LobbyHome::Mount - error: ${error}`, error)
       }
