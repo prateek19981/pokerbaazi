@@ -375,6 +375,7 @@ export const PokerGameUtils = {
           table.newGameEngine &&
           !table.isPrivateTable &&
           !table.isPracticeTable &&
+          !table.isTourney &&
           store?.AppStateStore?.showEvCashoutInfoPopup
         ) {
           return true
@@ -404,7 +405,7 @@ export const PokerGameUtils = {
           !table.isTourney &&
           !(table.isPLO && table.isTableAllInFold) &&
           (store?.PokerTables?.preflopExtraTimerSheetCount ?? 0) <
-            (store?.AppStaticConfigStore?.gameTableConfig?.preflopExtraTimerMaxSheetCount ?? 3)
+          (store?.AppStaticConfigStore?.gameTableConfig?.preflopExtraTimerMaxSheetCount ?? 3)
         ) {
           return true
         } else if (
@@ -425,7 +426,7 @@ export const PokerGameUtils = {
           !table.isTourney &&
           store?.AppStaticConfigStore?.splashThePotConfig?.isSplashEnabled &&
           (store?.PokerTables?.splashThePotInfoSheetCount ?? 0) <
-            (store?.AppStaticConfigStore?.splashThePotConfig?.splashThePotMaxInfoSheetCount ?? 3)
+          (store?.AppStaticConfigStore?.splashThePotConfig?.splashThePotMaxInfoSheetCount ?? 3)
         ) {
           return true
         } else if (
