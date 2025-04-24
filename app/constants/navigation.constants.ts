@@ -226,6 +226,21 @@ export const FooterTabsMain: TabItemsData = {
       width: 20
     }
   },
+  PBUpgardeMsite: {
+    iconActive: 'footer-nps-active',
+    iconInactive: 'footer-nps-inactive',
+    key: 'nps-home',
+    label: 'Upgrade \'25',
+    isDark: true,
+    isLottie: true,
+    lottieLight: Lotties.PBUpgardeMsiteUnSelected,
+    lottieDark: Lotties.PBUpgardeMsiteSelected,
+    lottieSpeed: 1,
+    lottieStyle: {
+      height: 20,
+      width: 20
+    }
+  },
   Winners: {
     iconActive: 'footer-winners-active',
     iconInactive: 'footer-winners-inactive',

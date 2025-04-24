@@ -39,7 +39,8 @@ import {
   AllInClubInvitation,
   PokerBreakModal,
   AicBuyingModal,
-  PokerTvModal
+  PokerTvModal,
+  PbUpgradeMsite
 } from '@components'
 import { colors } from '@theme'
 import { getScreen } from '@screens'
@@ -174,6 +175,28 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore): JSX.Element =
       )
     }
 
+    case 'UpgradeMsite' : {
+      return (
+        <LobbyTabs.Screen
+          key={tabItem.name}
+          name="upgrade25"
+          initialParams={{ uri: store.AppStaticConfigStore.pbUpgradeConfig.msiteUrl, showHeader: false }}
+          getComponent={() => {
+            const BrowserViewComp = getScreen('BrowserView')
+            return function WrappedBrowserView(props) {
+              return (
+                <PbUpgradeMsite>
+                  <BrowserViewComp {...props} />
+                </PbUpgradeMsite>
+              )
+            }
+          }}
+          options={{ ...getTabOptions(FooterTabsMain.PBUpgardeMsite, null), ...(tabItem.options || {}) }}
+          listeners={mainTabBarListeners}
+        />
+      )
+    }
+
     default: {
       return (
         <LobbyTabs.Screen
@@ -193,7 +216,7 @@ const LobbyTabsNavigator = !Device.isFull
   : observer((props) => {
     const store = useStores()
 
-    const homeBottomTabs = store.AppStaticConfigStore.bottomTabsConfigV4?.tabs || DEFAULT_TABS
+    const homeBottomTabs = store.AppStaticConfigStore.bottomTabsConfigV3.tabs || DEFAULT_TABS
 
     return (
       <LobbyTabs.Navigator

@@ -14,6 +14,22 @@ export const bottomTabsConfigV2 = {
   ]
 }
 
+export const bottomTabsConfigV3 = {
+  tabs: [
+    { name: 'Home' },
+    { name: 'PokerTV' },
+    { name: 'UpgradeMsite' },
+    { name: 'Cashier' },
+    { name: 'More' }
+  ],
+  tabsFree: [
+    { name: 'Home' },
+    { name: 'LearnPoker' },
+    { name: 'Cashier' },
+    { name: 'More' }
+  ]
+}
+
 export const bottomTabsConfigV4 = {
   tabs: [
     { name: 'Home' },

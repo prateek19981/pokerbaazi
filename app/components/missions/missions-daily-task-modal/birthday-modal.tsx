@@ -14,6 +14,7 @@ import { styles } from './birthday-modal.styles'
 import { MissionBirthdayAnimation } from '../mission-birthday-animation/mission-birthday-animation'
 import Reanimated, { useSharedValue, useAnimatedStyle, withTiming, withDelay } from 'react-native-reanimated'
 import { StyleSheet } from 'react-native'
+import Plotline from 'plotline-engage'
 
 export const BirthdayModal = observer(() => {
   const store = useStores()
@@ -59,6 +60,14 @@ export const BirthdayModal = observer(() => {
     opacity: modalOpacity.value
   }))
 
+  const onAnimate = (fromIndex, toIndex) => {
+    if (toIndex === -1) {
+      Plotline.setShouldDisablePlotline(false)
+    } else {
+      Plotline.setShouldDisablePlotline(true)
+    }
+  }
+
   const ListHeader = useMemo(() => (
     <CustomReAnimatedView style={[styles.HeaderContainer, animatedStylesModal]}>
       <CustomFastText style={styles.HeaderText}>Exclusive Birthday Offer!</CustomFastText>
@@ -78,6 +87,7 @@ export const BirthdayModal = observer(() => {
           onClose={onClose}
           enablePanDownToClose={true}
           snapPoints={['100%']}
+          onAnimate={onAnimate}
         >
           <CustomTouchableOpacity onPress={onClose} style={styles.AbsoluteBackdrop} />
           <CustomView style={styles.Container}>

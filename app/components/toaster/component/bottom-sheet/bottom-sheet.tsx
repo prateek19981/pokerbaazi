@@ -8,6 +8,7 @@ import { CustomFastText, CustomImage, CustomImageSource, CustomTouchableOpacity 
 import { AppHaptics, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { BottomSheetDefaultBackdropProps } from '@gorhom/bottom-sheet/lib/typescript/components/bottomSheetBackdrop/types'
+import Plotline from 'plotline-engage'
 
 export interface ToasterFooterButtonsInterface {
   text: string
@@ -32,6 +33,7 @@ export interface BottomSheetDialogProps extends BottomSheetProps {
   disappearsOnIndex?: number
   footerButtons?: ToasterFooterButtonsInterface[]
   CustomContent?: React.FC
+  onAnimate?: FunctionType
 }
 
 interface FooterButtonProps extends ToasterFooterButtonsInterface {
@@ -96,7 +98,8 @@ export const BottomSheetDialog = (props: BottomSheetDialogProps) => {
     enableOverDrag = true,
     enablePanDownToClose = true,
     CustomContent = null,
-    footerButtons = DefaultFooterButtons
+    footerButtons = DefaultFooterButtons,
+    onAnimate: userOnAnimate
   } = props
 
   const memoizedSnapPoints = useMemo(() => snapPoints, [])
@@ -109,6 +112,20 @@ export const BottomSheetDialog = (props: BottomSheetDialogProps) => {
   const closeBottomSheet = useRef(() => {
     bottomSheetRef.current?.close()
   }).current
+
+  const handleAnimate = useCallback(
+    (fromIndex: number, toIndex: number) => {
+      if (toIndex === -1) {
+        Plotline.setShouldDisablePlotline(false)
+      } else {
+        Plotline.setShouldDisablePlotline(true)
+      }
+      if (userOnAnimate && typeof userOnAnimate === 'function') {
+        userOnAnimate(fromIndex, toIndex)
+      }
+    },
+    [userOnAnimate]
+  )
 
   useEffect(() => {
     if (store.PokerTables.isVibrationSelected) {
@@ -162,6 +179,7 @@ export const BottomSheetDialog = (props: BottomSheetDialogProps) => {
         enablePanDownToClose={enablePanDownToClose}
         containerStyle={containerStyle}
         style={style}
+        onAnimate={handleAnimate}
       >
         {children || (
           <BottomSheetScrollView contentContainerStyle={contentContainerStyle}>

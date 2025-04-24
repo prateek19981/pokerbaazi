@@ -12,6 +12,7 @@ import {
 import { TRACK_EVENTS, trackEventCleverTap, images } from '@utils'
 import { useStores } from '@models'
 import { styles } from './missions-daily-task-modal.styles'
+import Plotline from 'plotline-engage'
 
 const keyExtractor = (item: { id: any }, index: any) => `missions-active-tab-item-${item.id}-${index}`
 const ListEmpty = React.memo(() => <View style={styles.Loading}><ActivityIndicator size={'large'}/></View>)
@@ -30,6 +31,14 @@ export const MissionsDailyTaskModal = observer(() => {
 
   const onClose = () => {
     store.MissionsStore.setShowDailyTaskModal(false)
+  }
+
+  const onAnimate = (fromIndex, toIndex) => {
+    if (toIndex === -1) {
+      Plotline.setShouldDisablePlotline(false)
+    } else {
+      Plotline.setShouldDisablePlotline(true)
+    }
   }
 
   const ListHeader = useMemo(() => (
@@ -53,6 +62,7 @@ export const MissionsDailyTaskModal = observer(() => {
         onClose={onClose}
         enablePanDownToClose={true}
         snapPoints={['100%']}
+        onAnimate={onAnimate}
       >
         <CustomTouchableOpacity onPress={onClose} style={styles.AbsoluteBackdrop} />
         <CustomView style={styles.Container} >

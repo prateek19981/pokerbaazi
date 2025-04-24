@@ -18,7 +18,7 @@ import { allinOrFoldGameConfig } from './allin-fold-game-config'
 import { appInboxConfig } from './app-inbox-config'
 import { appReviewConfig } from './app-review-config'
 import { badBeatCounterConfig } from './bad-beat-counter-config'
-import { bottomTabsConfigV2, bottomTabsConfigV4 } from './bottom-tabs-config'
+import { bottomTabsConfigV2, bottomTabsConfigV3, bottomTabsConfigV4 } from './bottom-tabs-config'
 import { cashGameConfig } from './cash-game-config'
 import { bombPotConfig } from './bomb-pot-config'
 import { interactiveRitConfig } from './interactive-rit-config'
@@ -108,6 +108,7 @@ import { lobbyFeatureSpecifications } from './lobby-feature-specifications-confi
 import { ticketRefundConfig } from './ticket-refund-config.ts'
 import { moneyMakerConfig } from './money-maker-config'
 import { messageConfig } from './message-config.ts'
+import { pbUpgradeConfig } from './pb-upgrade-config.ts'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -122,6 +123,7 @@ export const AppStaticConfigData = {
   },
   biometricsConfig,
   bottomTabsConfigV2,
+  bottomTabsConfigV3,
   bottomTabsConfigV4,
   cashGameConfig,
   bombPotConfig,
@@ -215,7 +217,8 @@ export const AppStaticConfigData = {
   pokerTableSpecifications,
   lobbyFeatureSpecifications,
   ticketRefundConfig,
-  messageConfig
+  messageConfig,
+  pbUpgradeConfig
 }
 
 export enum AppTheme {
@@ -398,6 +401,7 @@ export const AppStaticConfigModel = types
     baseHomeConfig: types.frozen(AppStaticConfigData.baseHomeConfig),
     biometricsConfig: types.frozen(AppStaticConfigData.biometricsConfig),
     bottomTabsConfigV2: types.frozen(AppStaticConfigData.bottomTabsConfigV2),
+    bottomTabsConfigV3: types.frozen(AppStaticConfigData.bottomTabsConfigV3),
     bottomTabsConfigV4: types.frozen(AppStaticConfigData.bottomTabsConfigV4),
     cashGameConfig: types.frozen(AppStaticConfigData.cashGameConfig),
     bombPotConfig: types.frozen(AppStaticConfigData.bombPotConfig),
@@ -491,7 +495,8 @@ export const AppStaticConfigModel = types
     lobbyFeatureSpecifications: types.frozen(AppStaticConfigData.lobbyFeatureSpecifications),
     pokerTableSpecifications: types.frozen(AppStaticConfigData.pokerTableSpecifications),
     ticketRefundConfig: types.frozen(AppStaticConfigData.ticketRefundConfig),
-    messageConfig: types.frozen(AppStaticConfigData.messageConfig)
+    messageConfig: types.frozen(AppStaticConfigData.messageConfig),
+    pbUpgradeConfig: types.frozen(AppStaticConfigData.pbUpgradeConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

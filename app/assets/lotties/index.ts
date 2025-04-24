@@ -289,7 +289,9 @@ export const Lotties = {
 
   /** Poker Tv */
   PokerTvNewTag: { uri: 'poker_tv_new_tag.lottie' },
-  PokerTvTransition: require('./json/poker-tv-transition.json')
+  PokerTvTransition: require('./json/poker-tv-transition.json'),
+  PBUpgardeMsiteSelected: { uri: 'pb_upgrade_selected.lottie' },
+  PBUpgardeMsiteUnSelected: { uri: 'pb_upgrade_unselected.lottie' }
 }
 
 export const getEmojiSource = (lottieId: number, required = false): { uri: string } =>
