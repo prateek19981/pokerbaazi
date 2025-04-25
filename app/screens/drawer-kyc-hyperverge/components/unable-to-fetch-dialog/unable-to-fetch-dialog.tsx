@@ -71,7 +71,7 @@ export const UnableToFetchDialog: React.FC = observer(() => {
 
   const unableToFetchData = {
     [UNABLE_FETCH_STATES.AADHAAR]: {
-      title: 'Unable to fetch documents \nfrom Digilocker',
+      title: 'Unable to fetch documents from Digilocker',
       subTitle: 'Don\'t worry! You can either retry or upload the documents manually.',
       secondaryAction: handleUpdateManually,
       secondaryText: 'Upload Manually',

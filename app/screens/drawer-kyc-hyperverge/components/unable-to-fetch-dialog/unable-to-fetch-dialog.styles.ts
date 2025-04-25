@@ -35,6 +35,7 @@ export const makeStyles = (colors: any) =>
       fontSize: 20,
       lineHeight: 24,
       paddingRight: 8,
+      flex: 1,
     } as TextStyle,
 
     InfoDetailText: {
