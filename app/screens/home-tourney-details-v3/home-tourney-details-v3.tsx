@@ -372,6 +372,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
 
   const onRetryPress = useRef(async () => {
     setFetching(true)
+    fetchParentSattyData()
     await fetchMetaData()
     await getTourneyDetails(
       [TOURNEY_REQUESTS.USER_TOURNEY_STATUS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA, TOURNEY_REQUESTS.TOURNAMENT_SUBSCRIPTION_DATA],

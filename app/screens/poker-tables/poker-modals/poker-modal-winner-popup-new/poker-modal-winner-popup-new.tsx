@@ -194,7 +194,7 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
     Logger.error('WinnerPopupNew::onGraphQLQueryError', new Error('Error in fetching tourney listing from tourney details'))
   }).current
   const tourneyLobby = (table as PokerTableViewNew).getTourneyLobby()
-  const { fetchParentSattyData } = useParentSattyListGraphQL(table.tourneyId, tourneyLobby, onGraphQLQueryError)
+  const { parentTourney, fetchParentSattyData } = useParentSattyListGraphQL(table.tourneyId, tourneyLobby, onGraphQLQueryError)
   const navigation = useNavigation()
 
   const logoContainerStyle = useAnimatedStyle(() => ({
@@ -272,18 +272,21 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
   const show = useCallback( async (data: WinnerDataInterface) => {
     try {
       if (data?.isChildTournament && data?.ticketId) {
-        const response = await fetchParentSattyData()
-        const parentTourney = getParentTourney(response.data, table.tourneyId)
-        const parentServerUrl = parentTourney && parentTourney.serverUrl ? parentTourney?.serverUrl.split(';')[0] : ''
+        let parentTourneyCustom: TourneyType | undefined = parentTourney
+        if (!parentTourney) {
+          const response = await fetchParentSattyData()
+          parentTourneyCustom = response?.data?.listLinkedTournaments?.parent
+        }
+        const parentServerUrl = parentTourneyCustom && parentTourneyCustom.serverUrl ? parentTourneyCustom?.serverUrl.split(';')[0] : ''
         // Connect parent tournament's comm server in case satty and parent are on diff servers
         if (parentServerUrl && parentServerUrl !== table.tourneyInfo?.serverUrl) {
           const { zone, useSSL } = store.AppStateStore.ngeEnvironmentTourney ?? {}
           store.AuthStore?.joinTourneyCommunicationServer(parentServerUrl, zone, useSSL)
         }
 
-        const ticketWon: WinnerTicket = { ...parentTourney, isNGE: true }
-        ticketWon.name = parentTourney?.tourneyShortName || parentTourney?.tourneyName || 'Parent Tournament'
-        ticketWon.date = parentTourney?.startTime
+        const ticketWon: WinnerTicket = { ...parentTourneyCustom, isNGE: true }
+        ticketWon.name = parentTourneyCustom?.tourneyShortName || parentTourneyCustom?.tourneyName || 'Parent Tournament'
+        ticketWon.date = parentTourneyCustom?.startTime
         ticketWon.serverUrl = parentServerUrl
         data.ticket = ticketWon
       }
@@ -295,7 +298,7 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
       ...data,
       handStrength: getFormattedPokerHandStrengthByString(String(data?.handStrength || '')).handStrength
     })
-  }, [table])
+  }, [table, parentTourney])
 
   useEffect(() => {
     const { winnerPopupType, winAmount, ticket, bounty } = winnerData

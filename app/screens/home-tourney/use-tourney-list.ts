@@ -1,5 +1,5 @@
 import { Logger } from '@baazi-games/rn-services-logger'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ApolloQueryResult } from '@apollo/client'
 
 import { StoreRef, useStores } from '@models'
@@ -227,69 +227,48 @@ export const useFeaturedTourneyListGraphQL = (lobbyType: LobbyType, onError: Fun
   return { data, fetchTourneys }
 }
 
+interface IParentSattyQueryDataResponse {
+  listLinkedTournaments: {
+    satellites: TourneyType[]
+    parent: TourneyType | undefined
+    requestedTournamentId: number
+    initTimeStamp: number
+  }
+}
+
 interface UseParentSattyListGraphQLType {
   satelliteList: TourneyType[]
   parentTourney?: TourneyType
-  fetchParentSattyData: () => Promise<ApolloQueryResult<TournamentListData>>
+  fetchParentSattyData: () => Promise<ApolloQueryResult<IParentSattyQueryDataResponse>>
 }
 
 export const useParentSattyListGraphQL = (tourneyId: number, tourneyDetails: TTourneyDetailsV2Type | null, onError: FunctionType): UseParentSattyListGraphQLType => {
-  const { data, error, refetch } = useQuery(QUERY_MAP[LobbyType.TOURNAMENT], {
-    variables: getQueryVariables(),
+  const { data, error, refetch } = useQuery<IParentSattyQueryDataResponse>(QUERY_MAP.LINKED_TOURNEYS, {
+    variables: { TournamentId: tourneyId },
     errorPolicy: 'ignore',
     fetchPolicy: 'no-cache'
   })
 
-  const [satelliteList, setSatelliteList] = useState<TourneyType[]>([])
-  const [parentTourney, setParentTourney] = useState<TourneyType | undefined>(undefined)
+  const { satelliteList, parentTourney } = useMemo(() => {
+    if (!data?.listLinkedTournaments) return { satelliteList: [], parentTourney: undefined }
 
-  const fetchParentSattyData = useRef(async () => await refetch({ Tab: TourneyTab.ALL_NO_FILTER })).current
-
-  useEffect(() => {
-    const allTourneysLocal: TourneyType[] = []
-    const satelliteListLocal: TourneyType[] = []
-    let parentTourneyLocal: TourneyType | undefined = undefined
-
-    if (data?.listTournamentsV2?.tournamentList) {
-      tourneyStatuses.forEach((tourneyStatus) => {
-        if (data.listTournamentsV2.tournamentList[tourneyStatus]) {
-          allTourneysLocal.push(...data.listTournamentsV2.tournamentList[tourneyStatus])
-        }
-      })
-
-      const selfTourney: TourneyType | undefined = allTourneysLocal?.find((tourney: TourneyType) => tourney.tourneyId === tourneyId)
-
-      allTourneysLocal?.forEach((tourney: TourneyType) => {
-        let foundTournament = false
-        if (tourney.parentTournamentId === tourneyId) {
-          foundTournament = true
-          satelliteListLocal.push(tourney)
-        }
-
-        if (selfTourney?.parentTournamentId === tourney.tourneyId) {
-          foundTournament = true
-          parentTourneyLocal = tourney
-        }
-
-        if (foundTournament) {
-          tourney.playerCount = tourney.playerCount + (tourney.totalRebuyCount || 0) + (tourney.totalReentryCount || 0)
-          tourney.lateRegEndTime = tourney.lateRegistrationEndTimeStamp || 0
-          tourney.isFinalDay = !tourney.parentTournamentId && tourney.isMultiDay
-          tourney.satelliteCount =
-            allTourneysLocal?.filter((findTourney: TourneyType) => findTourney.parentTournamentId === tourney.tourneyId).length || 0
-        }
-
-      })
-      tourneyDetails?.setData({ parentTourney: parentTourneyLocal, satelliteList: satelliteListLocal })
-      setParentTourney(parentTourneyLocal)
-      setSatelliteList(satelliteListLocal)
+    const { satellites, parent } = data.listLinkedTournaments ?? {}
+    if (satellites?.length) {
+      satellites.sort((sat1: TourneyType, sat2: TourneyType) => sat1?.startTime - sat2?.startTime)
     }
-  }, [data, tourneyDetails, tourneyId])
+    tourneyDetails?.setData({ parentTourney: parent, satelliteList: satellites })
+    return {
+      satelliteList: satellites,
+      parentTourney: parent
+    }
+  }, [data?.listLinkedTournaments])
+
+  const fetchParentSattyData = useRef(async () => await refetch({ TournamentId: tourneyId })).current
 
   useEffect(() => {
     if (error) {
       onError?.()
-      Logger.error('UseTourneyList::useParentSattyListGraphQL - Error: ', error)
+      Logger.error(`UseTourneyList::useParentSattyListGraphQL - Error: TourneyId - ${tourneyId}`, error)
     }
   }, [error, onError])
 
