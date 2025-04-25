@@ -1,6 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@constants'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -10,21 +10,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingBottom: Device.screenHeight * 0.16,
     elevation: 5,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.blue04
   } as ViewStyle,
 
   ContentContainer: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   BottomSheetListContentContainerStyle: {
     justifyContent: 'flex-start',
-    paddingBottom: 100,
+    paddingBottom: 100
   } as ViewStyle,
 
   HandleIndicatorStyle: {
@@ -32,7 +32,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: colors.headerColor,
+    backgroundColor: colors.headerColor
   } as ViewStyle,
 
   RightComponent: {
@@ -42,23 +42,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 1,
     borderColor: isDark ? colors.palette.white : colors.palette.white,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   RightComponentText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: isDark ? colors.palette.white : colors.palette.white,
+    color: isDark ? colors.palette.white : colors.palette.white
   },
 
   CardViewContentContainer: {
-    width: '100%',
+    width: '100%'
   },
 
   CardViewContent: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   LeftColumn: {
@@ -73,7 +73,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   PaddingBottom: {
-    height: 100,
+    height: 100
   } as ViewStyle,
 
   SectionHeader: {
@@ -81,14 +81,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 22,
     marginTop: 24,
     marginBottom: 8,
-    marginHorizontal: 15,
+    marginHorizontal: 15
   } as ViewStyle,
 
   FooterImage: {
     width: 222,
     height: 47,
     alignSelf: 'center',
-    marginVertical: 50,
+    marginVertical: 50
   } as ImageStyle,
 
   ImageContainer: {
@@ -110,7 +110,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TotalBalance: {
     fontSize: 28,
     fontFamily: fonts.semibold,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   Flex: {
@@ -139,5 +139,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     textAlign: 'center',
     flex: 0
-  } as TextStyle,
+  } as TextStyle
 })

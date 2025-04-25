@@ -5,12 +5,12 @@ import {
   CustomPlotlineWidget,
   CustomTouchableOpacity,
   CustomView,
-  HEADER_HEIGHT,
-  ScreenHeaderBlurView,
+  ScreenHeaderBlurView
 } from '@components'
 import { PokerTvHeaderCarousal } from '../poker-tv-header-carousal/poker-tv-header-carousal'
 import { styles } from '../../poker-tv-home.styles'
 import { useStores } from '@models'
+import { HEADER_HEIGHT } from '@constants'
 import { observer } from 'mobx-react-lite'
 import { PokerTvSeries } from '../poker-tv-series/poker-tv-series'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -59,7 +59,7 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
   const onPressTranslate = () => {
     trackEventCleverTap(TRACK_EVENTS.LANG_CHANGED_POKER_TV, store.AuthStore, {
       lang: appLanguage,
-      screen_name: POKER_TV_SECTIONS.learn,
+      screen_name: POKER_TV_SECTIONS.learn
     })
     store.AppStateStore.toggleAppLanguage()
   }
@@ -73,11 +73,13 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
           <CustomPlotlineWidget testID={`learn_section_top_1_${item?.id}`} />
           <CustomPlotlineWidget testID={`learn_section_top_2_${item?.id}`} />
           <CustomView style={[styles.SectionContainerStyle, { backgroundColor, ...paddingStyle }]}>
-            {item?.sectionType === POKER_TV_SECTION_TYPES.carousel ? (
-              <PokerTvHeaderCarousal tab={POKER_TV_TABS.learn.name} key={index} items={item?.banners} />
-            ) : (
-              <></>
-            )}
+            {item?.sectionType === POKER_TV_SECTION_TYPES.carousel
+              ? (
+                <PokerTvHeaderCarousal tab={POKER_TV_TABS.learn.name} key={index} items={item?.banners} />
+              )
+              : (
+                <></>
+              )}
             {item?.sectionType === POKER_TV_SECTION_TYPES.series ? <PokerTvSeries tab={POKER_TV_TABS.learn.name} series={item} /> : <></>}
           </CustomView>
           <CustomPlotlineWidget testID={`learn_section_bottom_1_${item?.id}`} />
@@ -85,18 +87,18 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
         </>
       )
     },
-    [learnSectionData],
+    [learnSectionData]
   )
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)
-    getHomeScreenData(POKER_TV_SECTIONS.learn)
+    await getHomeScreenData(POKER_TV_SECTIONS.learn)
     setRefreshing(false)
   }).current
 
   const tabFocusedToLearn = () => {
     trackEventCleverTap(TRACK_EVENTS.TAB_CHANGED, store.AuthStore, {
-      tab_name: POKER_TV_TABS.learn.name,
+      tab_name: POKER_TV_TABS.learn.name
     })
     store.PokerTvStore.setSelectedTab(POKER_TV_TABS.learn.name)
   }
@@ -110,41 +112,43 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
         setLoading(false)
       })()
       tabFocusedToLearn()
-    }, [store.AppStateStore.appLanguage]),
+    }, [store.AppStateStore.appLanguage])
   )
 
   return (
     <>
-      {!isLoading ? (
-        <>
-          <CustomPlotlineWidget testID={`learn_header_bottom_1`} />
-          <CustomPlotlineWidget testID={`learn_header_bottom_2`} />
-          <FlatList
-            refreshControl={
-              <RefreshControl
-                refreshing={isRefreshing}
-                onRefresh={onRefresh}
-                progressViewOffset={HEADER_HEIGHT}
-                tintColor={colors.palette.white}
-              />
-            }
-            data={learnSectionData}
-            renderItem={renderItem}
-            keyExtractor={keyExtractor}
-            style={styles.FlatList}
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={styles.PaddingBottom}
-            ListEmptyComponent={
-              <PokerTvEmptyListComponent
-                errorInfo={translate(`pokerTv.noContentAvailable`)}
-                lottieSource={images['image_poker_tv_no_content']}
-              />
-            }
-          />
-        </>
-      ) : (
-        <Loader />
-      )}
+      {!isLoading
+        ? (
+          <>
+            <CustomPlotlineWidget testID={'learn_header_bottom_1'} />
+            <CustomPlotlineWidget testID={'learn_header_bottom_2'} />
+            <FlatList
+              refreshControl={
+                <RefreshControl
+                  refreshing={isRefreshing}
+                  onRefresh={onRefresh}
+                  progressViewOffset={HEADER_HEIGHT}
+                  tintColor={colors.palette.white}
+                />
+              }
+              data={learnSectionData}
+              renderItem={renderItem}
+              keyExtractor={keyExtractor}
+              style={styles.FlatList}
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={styles.PaddingBottom}
+              ListEmptyComponent={
+                <PokerTvEmptyListComponent
+                  errorInfo={translate('pokerTv.noContentAvailable')}
+                  lottieSource={images.image_poker_tv_no_content}
+                />
+              }
+            />
+          </>
+        )
+        : (
+          <Loader />
+        )}
       {learnSectionData?.length && !isLoading ? <TranslateButton appLanguage={appLanguage} onPress={onPressTranslate} /> : <></>}
       <ScreenHeaderBlurView />
     </>

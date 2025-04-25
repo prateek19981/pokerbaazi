@@ -1,4 +1,4 @@
-import { HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@constants'
 import { colors, fonts } from '@theme'
 import { StyleSheet } from 'react-native'
 export const YESTERDAY_GRADIENT_COLORS = [colors.palette.transparent, colors.palette.black2820, colors.palette.transparent]
@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'center'
   },
-  FilterGroupScrollWrapper: {width: '100%'},
+  FilterGroupScrollWrapper: { width: '100%' },
   ErrorContainerStyle: {
     paddingBottom: 0
   },

@@ -1,4 +1,4 @@
-import { DATE_FORMAT, formatDate, subtractFromDate, TIME_HANDS } from '@services'
+import { DATE_FORMAT, formatDate, subtractFromDate, TIME_HANDS } from '@baazi-games/js-common-utils'
 
 // winner section data.
 export const today = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD)

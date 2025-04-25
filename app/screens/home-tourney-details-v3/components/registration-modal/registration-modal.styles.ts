@@ -258,7 +258,6 @@ export const styles = StyleSheet.create({
 
   buyinRightContainer: {
     flexDirection: 'row',
-    gap: 4,
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,

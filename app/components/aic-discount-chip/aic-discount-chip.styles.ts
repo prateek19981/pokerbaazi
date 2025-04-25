@@ -1,63 +1,86 @@
-import { fonts } from '@theme'
+import { colors, fonts } from '@theme'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-export const makeStyles = (colors: any, isDark: boolean) =>
-  StyleSheet.create({
-    DiscountChipContainer: {
-      justifyContent: 'space-between',
-      flexDirection: 'row',
-      alignItems: 'center',
-      height: 23,
-      position: 'relative',
-      borderRadius: 4,
-      borderWidth: 0.2,
-      borderColor: colors.palette.blackdull,
-      paddingHorizontal: 5
-    } as ImageStyle,
+export const styles = StyleSheet.create({
+  DiscountChipContainer: {
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    height: 31,
+    position: 'relative',
+    borderRadius: 4
+  } as ImageStyle,
 
-    DiscountChipImage: {
-      position: 'absolute',
-      bottom: 0,
-      right: 0,
-      width: 90,
-      height: '100%'
-    } as ImageStyle,
+  NonAicDiscountChipContainer: {
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    borderRadius: 4,
+    height: 26
+  } as ImageStyle,
 
-    DiscountContainerLeft: {
-      flexDirection: 'row',
-      alignItems: 'center'
-    } as ViewStyle,
+  DiscountChipImage: {
+    position: 'absolute',
+    bottom: 0,
+    right: 0,
+    width: 90,
+    height: '100%'
+  } as ImageStyle,
 
-    DiscountChipText: {
-      fontSize: 10,
-      fontFamily: fonts.semibold,
-      color: colors.palette.blackdull2,
-      marginLeft: 4
-    } as TextStyle,
+  DiscountTextContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  } as ViewStyle,
 
-    originalAmount: {
-      fontSize: 10,
-      fontFamily: fonts.regular,
-      color: colors.palette.blackdull2,
-      marginLeft: 4,
-      textDecorationLine: 'line-through'
-    } as TextStyle,
+  DiscountContainerLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between'
+  } as ViewStyle,
 
-    discountAmount: {
-      fontSize: 10,
-      fontFamily: fonts.bold,
-      color: colors.palette.blackdull2,
-      marginLeft: 4
-    } as TextStyle,
+  DiscountContainerRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginHorizontal: 8
+  } as ViewStyle,
 
-    infoIcon: {
-      color: colors.palette.blackd,
-      fontWeight: 'bold'
-    } as TextStyle,
-    MemberIcon: {
-      width: 24,
-      height: 24,
-      alignSelf: 'center',
-      marginRight: 4
-    } as ImageStyle
-  })
+  DiscountChipText: {
+    fontSize: 12,
+    fontFamily: fonts.semibold,
+    color: colors.palette.brown1d
+  } as TextStyle,
+
+  OriginalAmount: {
+    fontSize: 10,
+    fontFamily: fonts.medium,
+    color: colors.palette.gre7A7,
+    marginLeft: 2,
+    textDecorationLine: 'line-through'
+  } as TextStyle,
+
+  DiscountAmount: {
+    fontSize: 12,
+    fontFamily: fonts.bold,
+    color: colors.palette.green0F,
+    marginLeft: 4
+  } as TextStyle,
+
+  SaveText: {
+    fontSize: 12,
+    fontFamily: fonts.semibold,
+    color: colors.palette.black933
+  } as TextStyle,
+
+  InfoIcon: {
+    color: colors.palette.black,
+    fontWeight: 'bold',
+    marginLeft: 4
+  } as TextStyle,
+
+  MemberIcon: {
+    width: 24,
+    height: 24,
+    alignSelf: 'center'
+  } as ImageStyle
+})

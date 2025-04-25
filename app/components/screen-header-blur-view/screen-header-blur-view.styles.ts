@@ -1,4 +1,4 @@
-import { HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@constants'
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
 
@@ -18,6 +18,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   BlurView: {
     width: '100%',
-    height: '100%',
+    height: '100%'
   } as ViewStyle
 })

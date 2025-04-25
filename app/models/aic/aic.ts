@@ -1,14 +1,15 @@
-import { flow, types } from 'mobx-state-tree'
-import { withRootStore } from '../extensions/with-root-store'
-import { ACTION_HISTORY_FILTERS_DEFAULT_STATE, AICActionHistoryConfig, AicBenefitsModalType, APP_ICONS, SNACKBAR_STATUS, AppIconType } from '@constants'
+import { ACTION_HISTORY_FILTERS_DEFAULT_STATE, AICActionHistoryConfig, AicBenefitsModalType, APP_ICONS, AppIconType, SNACKBAR_STATUS } from '@constants'
 import { Api, DATE_FORMAT, formatDate, Logger, RNChangeIconService } from '@services'
 import { Device } from '@utils'
+import { flow, types } from 'mobx-state-tree'
+import { withRootStore } from '../extensions/with-root-store'
 
 export interface IAICMemberData {
   aicActiveMember: boolean
   membershipExpiryDate: string
   isPowerActive: boolean
   powerUpEndTime: string
+  powerUpStartTime?: string
 
   aicMember?: boolean
   powerUpUsedCount?: number
@@ -30,7 +31,6 @@ export interface IAICMultipleMemberData {
 }
 
 const aicActions = (self) => ({
-
   getAppIcon: flow(function *() {
     const appIconName = !self.appIconName ? yield RNChangeIconService.getAppIcon() : self.appIconName
     self.appIconName = appIconName
@@ -78,7 +78,7 @@ const aicActions = (self) => ({
       return data?.msg
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'postAicPowerUpFailed', sentryLogText: 'postAicPowerUp' })
-      Logger.log(`Post aic powerup: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      Logger.log(`AICModel::postAicPowerUp - ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
     }
   }),
 
@@ -127,8 +127,7 @@ const aicActions = (self) => ({
   getAicBenefits: flow(function *() {
     try {
       const data = yield Api.getAicBenefits()
-      const result = data.msg
-      return result
+      return data.msg
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'getAicBenefitsFailed', sentryLogText: 'getAicBenefits' })
     }
@@ -137,29 +136,9 @@ const aicActions = (self) => ({
   getAicCardDetails: flow(function *() {
     try {
       const data = yield Api.getAicCardDetails()
-      const result = data.msg
-      return result
+      return data.msg
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'getAicCardDetailsFailed', sentryLogText: 'getAicCardDetails' })
-    }
-  }),
-
-  fetchOpponentAicMemberData: flow(function *(userId: number) {
-    try {
-      let membershipExpired = true
-      let powerUpEnded = true
-      if (self.otherAicMemberData[userId]) {
-        membershipExpired = new Date(self.otherAicMemberData[userId].membershipExpiryDate).getTime() < new Date().getTime()
-        powerUpEnded = new Date(self.otherAicMemberData[userId].powerUpEndTime).getTime() < new Date().getTime()
-      }
-      if (!self.otherAicMemberData[userId] || membershipExpired || powerUpEnded) {
-        const data = yield Api.getAicMemberDetails(userId)
-        const result = data.msg
-        self.otherAicMemberData[userId] = result
-      }
-      return self.otherAicMemberData[userId]
-    } catch (error) {
-      self.rootStore.onApiError({ error, defaultError: 'fetchOpponentAicMemberDataFailed', sentryLogText: 'fetchOpponentAicMemberData' })
     }
   }),
 
@@ -168,22 +147,9 @@ const aicActions = (self) => ({
       if (!userIds?.length) {
         return undefined
       }
-      // Refactor below when BE starts supporting array of userIds
-      const result: IAICMultipleMemberData = {}
-      for (const userId of userIds) {
-        let membershipExpired = true
-        let powerUpEnded = true
-        if (self.otherAicMemberData[userId]) {
-          membershipExpired = new Date(self.otherAicMemberData[userId].membershipExpiryDate).getTime() < new Date().getTime()
-          powerUpEnded = new Date(self.otherAicMemberData[userId].powerUpEndTime).getTime() < new Date().getTime()
-        }
-        if (!self.otherAicMemberData[userId] || membershipExpired || powerUpEnded) {
-          const data = yield Api.getAicMemberDetails(userId)
-          self.otherAicMemberData[userId] = data?.msg
-        }
-        result[userId] = self.otherAicMemberData[userId] as IAICMemberData
-      }
-      return result
+      const data = yield Api.getAicMemberDetails(userIds)
+      self.otherAicMemberData = data?.msg
+      return data?.msg
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'fetchUserAICData', sentryLogText: 'fetchUserAICData' })
     }
@@ -193,28 +159,26 @@ const aicActions = (self) => ({
   getAicDiscountedTickets: flow(function *() {
     try {
       const data = yield Api.getAicDiscountedTickets()
-      const result = data.msg
-      return result
+      return data.msg
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'userTargetDetailsFailed', sentryLogText: 'fetchTargetDetails' })
     }
   }),
 
-  updateOtherAicMemberData: function (mData: any) {
+  updateOtherAicMemberData: function (mData): void {
     const { userId, aicActiveMember, aicExpiryDate, powerUpActive, powerUpExpiryTime } = mData
 
-    const membershipExpired = new Date(self.otherAicMemberData[userId].membershipExpiryDate).getTime() < new Date().getTime()
-    const powerUpEnded = new Date(self.otherAicMemberData[userId].powerUpEndTime).getTime() < new Date().getTime()
+    const membershipExpired = new Date(self.otherAicMemberData[userId]?.membershipExpiryDate).getTime() < Date.now()
+    const powerUpEnded = new Date(self.otherAicMemberData[userId]?.powerUpEndTime).getTime() < Date.now()
 
     if (!self.otherAicMemberData[userId] || membershipExpired || powerUpEnded) {
-      const membershipData = {
+      self.otherAicMemberData[userId] = {
         aicActiveMember:
           aicActiveMember !== undefined ? aicActiveMember && !membershipExpired : self.otherAicMemberData?.[userId]?.aicActiveMember,
         membershipExpiryDate: aicExpiryDate ?? self.otherAicMemberData?.[userId]?.membershipExpiryDate,
         isPowerActive: powerUpActive !== undefined ? powerUpActive && !powerUpEnded : self.otherAicMemberData?.[userId]?.isPowerActive,
         powerUpEndTime: powerUpExpiryTime ?? self.otherAicMemberData?.[userId]?.powerUpEndTime
       }
-      self.otherAicMemberData[userId] = membershipData
     }
   }
 })
@@ -225,7 +189,7 @@ export const AICModel = types
   .volatile(() => ({
     showInviteModal: false,
     filterValues: ACTION_HISTORY_FILTERS_DEFAULT_STATE,
-    aicTransactions: [],
+    aicTransactions: [] as object[],
     apiError: false,
     isFilterModalVisible: false,
     totalPages: {},
@@ -238,6 +202,7 @@ export const AICModel = types
       powerUpUsedCount: 0,
       totalPowerUpCount: 0,
       isPowerActive: false,
+      powerUpStartTime: '',
       powerUpEndTime: '',
       totalBenefits: 0,
       lastMonthBenefits: 0
@@ -251,12 +216,11 @@ export const AICModel = types
     appIconName: ''
   }))
   .actions((self) => ({
-
-    setShowAppIconChangeCard: (value): void => {
+    setShowAppIconChangeCard: (value: boolean): void => {
       self.showAppIconChangeCard = value
     },
 
-    openAicBenefitsModal: (modalType, data = {}): void => {
+    openAicBenefitsModal: (modalType: AicBenefitsModalType, data = {}): void => {
       self.aicBenefitsModalType = modalType
       self.aicBenefitsModalData = data
     },
@@ -277,21 +241,21 @@ export const AICModel = types
       self.inviteErrorMessage = value
     },
 
-    setIsFilterModalVisible: (value: boolean) => {
+    setIsFilterModalVisible: (value: boolean): void => {
       if (self.isFilterModalVisible !== value) {
         self.isFilterModalVisible = value
       }
     },
 
-    updateFilterValues: (filterValues) => {
+    updateFilterValues: (filterValues: typeof ACTION_HISTORY_FILTERS_DEFAULT_STATE): void => {
       self.filterValues = filterValues
     },
 
-    resetFilters: () => {
+    resetFilters: (): void => {
       self.filterValues = ACTION_HISTORY_FILTERS_DEFAULT_STATE
     },
 
-    updateTransactionData: (transactionType, transactionItems) => {
+    updateTransactionData: (transactionType: string, transactionItems: object[]): void => {
       if (self.offset[transactionType] === 0 || !self.aicTransactions) {
         self.aicTransactions = transactionItems
       } else {
@@ -299,13 +263,18 @@ export const AICModel = types
       }
     },
 
-    updateTotalPages: (transactionType, totalPages) => {
+    updateTotalPages: (transactionType: string, totalPages: number): void => {
       self.totalPages = { ...self.totalPages, [transactionType]: totalPages }
     },
 
-    updateAicMemberData: (aicMemberData) => {
-      self.aicMemberData = aicMemberData
+    updateAicMemberData: (aicMemberData: IAICMemberData): void => {
+      self.aicMemberData = { ...self.aicMemberData, ...aicMemberData }
     }
 
   }))
   .actions(aicActions)
+  .views((self) => ({
+    get isPowerUpActive(): boolean {
+      return self.aicMemberData?.isPowerActive && new Date(self.aicMemberData.powerUpEndTime).getTime() > Date.now()
+    }
+  }))

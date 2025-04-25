@@ -29,6 +29,7 @@ const CIRCLE_SIZE = 26
 const STROKE_WIDTH = 2
 const RADIUS = (CIRCLE_SIZE - STROKE_WIDTH) / 2
 const CIRCUMFERENCE = RADIUS * 2 * Math.PI
+
 export const InteractiveTimer = forwardRef((props: InteractiveTimerActionProps, ref: Ref<InteractiveTimerActionRef>) => {
   const { isEvCashout = false } = props
 

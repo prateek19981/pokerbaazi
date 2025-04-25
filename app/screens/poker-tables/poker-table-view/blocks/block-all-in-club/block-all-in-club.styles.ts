@@ -2,8 +2,9 @@ import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { LEADERBOARD_ICON_POSITION } from '../../components/table-leaderboard-button/table-leaderboard-button.styles'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 import { Device } from '@utils'
-import { POWER_UP_DETAILS_OFFSET } from './components/power-up-details/power-up-details.styles'
+import { POWER_UP_DETAILS_OFFSET } from '@constants'
 import { colors } from '@theme'
+import { TABS_BUTTON_POSITION } from '../../../poker-table-main/poker-table-main.styles'
 
 export const POWER_UP_HEIGHT = 44 * Device.tableScale
 export const POWER_UP_WIDTH = POWER_UP_HEIGHT * 2.75
@@ -17,11 +18,12 @@ export const styles = StyleSheet.create({
     left: POWER_UP_DETAILS_OFFSET - Device.tableShiftHorizontal
   } as ViewStyle,
 
-  BlockAllInClubOFC: {
-    position: 'absolute',
-    justifyContent: 'center',
-    bottom: 50 * Device.tableScale,
-    left: (Device.screenWidth - POWER_UP_WIDTH) / 2
+  OFCBlockAllInClub: {
+    top: TABS_BUTTON_POSITION + POWER_UP_HEIGHT
+  } as ViewStyle,
+
+  AOFBlockAllInClub: {
+    top: -Device.tableShift + LEADERBOARD_ICON_POSITION + POWER_UP_HEIGHT
   } as ViewStyle,
 
   BlockAllInClubDetails: {
@@ -34,10 +36,6 @@ export const styles = StyleSheet.create({
     borderRadius: POWER_UP_BORDER_RADIUS,
     overflow: 'hidden',
     zIndex: Z_INDEX_BLOCKS.LEADERBOARD - 1
-  } as ViewStyle,
-
-  AOFBlockAllInClub: {
-    top: -Device.tableShift + LEADERBOARD_ICON_POSITION + POWER_UP_HEIGHT
   } as ViewStyle,
 
   PowerUpIconContainer: {

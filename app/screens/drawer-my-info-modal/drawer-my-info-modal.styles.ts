@@ -1,6 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
+import { POPUP_MARGIN_HORIZONTAL, POPUP_WIDTH } from '../poker-tables/poker-modals/constants'
 
 export const AVATAR_BASE_RADIUS = 80
 
@@ -85,25 +86,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignContent: 'center',
   } as ViewStyle,
 
-    DisabledOverlay: {
-      borderColor: colors.palette.black60
-    } as ViewStyle,
+  DisabledOverlay: {
+    borderColor: colors.palette.black60
+  } as ViewStyle,
 
-    OverlayView: {
-      backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
-      zIndex: 1,
-      opacity: 1,
-      borderBottomLeftRadius: AVATAR_BASE_RADIUS / 2,
-      borderBottomRightRadius: AVATAR_BASE_RADIUS / 2,
-      position: 'absolute',
-      height: 20,
-      width: AVATAR_BASE_RADIUS,
-      left: 0,
-      bottom: 0,
-      justifyContent: 'center',
-      alignItems: 'center',
-      alignContent: 'center'
-    } as ViewStyle,
+  OverlayView: {
+    backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
+    zIndex: 1,
+    opacity: 1,
+    borderBottomLeftRadius: AVATAR_BASE_RADIUS / 2,
+    borderBottomRightRadius: AVATAR_BASE_RADIUS / 2,
+    position: 'absolute',
+    height: 20,
+    width: AVATAR_BASE_RADIUS,
+    left: 0,
+    bottom: 0,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignContent: 'center'
+  } as ViewStyle,
 
   TickIcon: {
     position: 'absolute',
@@ -294,4 +295,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 16
   } as ViewStyle,
 
+  BottomSheetBackgroundStyle: {
+    backgroundColor: colors.sideDrawerBackgroundColorV2
+  } as ViewStyle,
+
+  BottomSheetContainerStyle: {
+    width: POPUP_WIDTH,
+    marginHorizontal: POPUP_MARGIN_HORIZONTAL
+  } as ViewStyle
 })

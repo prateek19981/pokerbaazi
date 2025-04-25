@@ -2,7 +2,7 @@ import { PokerTableType } from '@models'
 import { PokerTableViewOFC } from '../../../../../models/poker-tables/poker-table-view-ofc'
 
 export interface BlockAllInClubProps {
-  table: PokerTableType | PokerTableViewOFC
+  table: PokerTableType
 }
 
 export interface BlockAllInClubRef {

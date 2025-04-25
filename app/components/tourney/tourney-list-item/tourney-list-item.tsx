@@ -108,19 +108,9 @@ export const BetaTag = (): JSX.Element => {
 
 const GRADIENT_PROPS = {
   colors: [colors.palette.white, colors.palette.yellowde],
-  locations: [0, 0.9],
-  start: { x: 0, y: 0 },
-  end: { x: 1, y: 0 },
+  locations: [0.5, 0.9],
   useAngle: true,
-  angle: 45,
-  angleCenter: { x: 0.7, y: 0.7 }
-}
-
-const TOP_CARD_GRADIENT_PROPS = {
-  colors: [colors.palette.goldrgb, colors.palette.goldyellowrgb],
-  locations: [0, 0.7],
-  useAngle: true,
-  angle: 94
+  angle: 95
 }
 
 const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props) => {
@@ -167,7 +157,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   const { showDebugInfo } = store.DebuggerStore
   const { specialTourneyData, showBetaTagOnNGE = true } = store.AppStaticConfigStore?.tournamentConfig || {}
   const isTrophyCabinetEnabled = store.AppStaticConfigStore?.trophyCabinetConfig?.enabled
-
+  const { discountChipAIC, discountChipNonAIC } = store?.AppStaticConfigStore?.aicConfig || {}
   const isAICFeatureEnabled = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTourneyLobby
   const isAICMember = store.AICStore.aicMemberData.aicActiveMember
   const isAICDiscounted = isAICFeatureEnabled && isDiscounted && isAICMember
@@ -224,11 +214,11 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   }
   const cardHeight = useMemo((): number => {
     if (showBottomContainer) {
-      return isNonAICDiscounted ? TOURNEY_MEMEBER_CARD_HEIGHT : TOURNEY_CARD_HEIGHT
+      return isDiscounted ? TOURNEY_MEMEBER_CARD_HEIGHT : TOURNEY_CARD_HEIGHT
     } else {
-      return isNonAICDiscounted ? TOURNEY_MEMBER_CARD_TOP_HEIGHT : TOURNEY_CARD_TOP_HEIGHT
+      return isDiscounted ? TOURNEY_MEMBER_CARD_TOP_HEIGHT : TOURNEY_CARD_TOP_HEIGHT
     }
-  }, [showBottomContainer, isNonAICDiscounted])
+  }, [showBottomContainer, isDiscounted])
 
   const onTourneyPress = useCallback((initialTabName: TourneyDetailsTabName | undefined = undefined): void => {
     onPress(tourney, initialTabName)
@@ -237,6 +227,8 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   const testID = `games-lobby-tournaments-list-item-${startTime}`
 
   const openAicBuyinModal = (): void => {
+    if (isAICMember) return
+
     store.ToasterStore.showBottomSheetDialog({
       id: 'AicBuyinModal',
       children: <AICBuyinModal originalPrice={tourney.buyIn} discountedPrice={subscribedMemberBuyin} />,
@@ -274,15 +266,6 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
       animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
       onPress={() => onTourneyPress()}
     >
-      {isAICDiscounted && <CustomLinearGradient
-        style={[styles.GradientContainer, style]}
-        {...TOP_CARD_GRADIENT_PROPS}
-      >
-        <View style={styles.MemberIconContainer}>
-          <CustomImage source={getImage('aic_member_icon')} style={styles.MemberIcon} resizeMode={'contain'} />
-          <CustomFastText style={styles.MemberShipInfoText}>All-IN Club Discount Applicable</CustomFastText>
-        </View>
-      </CustomLinearGradient>}
       <CustomShadowedView style={[styles.CardContainer, { height: cardHeight }, style, isAICDiscounted ? styles.AicBg : null ]}>
         <ContainerComponent>
           <CustomImage source={getTourneyIcon(tourney, specialTourneyData, isTrophyCabinetEnabled)} style={styles.TournamentImage} resizeMode={'contain'} />
@@ -295,10 +278,10 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
             : null
           }
           <View style={styles.CardTopRightContainer}>
-            <CustomFastText testID={`${testID}-title`} numberOfLines={1} style={styles.TournamentNameText}>
+            <CustomFastText testID={`${testID}-title`} numberOfLines={1} style={[styles.TournamentNameText, isNonAICDiscounted ? styles.TitleAic : null]}>
               {tourneyShortName || tourneyName}
             </CustomFastText>
-            <View style={styles.TournamentInfoContainer}>
+            <View style={[styles.TournamentInfoContainer, isAICDiscounted ? styles.TourneyMargin : null]}>
               <View testID={`${testID}-prize`} style={styles.TournamentPrizeContainer}>
                 <CustomImage style={styles.TournamentPrizeIcon} source={images.image_games_tournament_prize} />
                 <CustomFastText style={[styles.TournamentInfoText, styles.TournamentPrizeText]}>
@@ -317,14 +300,14 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
                 {isAICDiscounted ?
                   <>
                     <CustomFastText
-                      style={[styles.TournamentInfoText, isEntryTicket ? styles.TournamentEntryTicketText : styles.TournamentEntryText]}
-                    >
-                      {isEntryTicket ? `(${translate('tourney.ticket')})` : `₹${convertNumberToCommasKLC(subscribedMemberBuyin, true, false, true)}`}
-                    </CustomFastText>
-                    <CustomFastText
                       style={styles.strikeThrough}
                     >
                       {`₹${convertNumberToCommasKLC(buyIn, true, false, true)}`}
+                    </CustomFastText>
+                    <CustomFastText
+                      style={[styles.TournamentInfoText, isEntryTicket ? styles.TournamentEntryTicketText : styles.TournamentEntryText]}
+                    >
+                      {isEntryTicket ? `(${translate('tourney.ticket')})` : `₹${convertNumberToCommasKLC(subscribedMemberBuyin, true, false, true)}`}
                     </CustomFastText>
                   </>
                   : <CustomFastText
@@ -335,9 +318,9 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
                 }
               </View>
             </View>
-            {isNonAICDiscounted
-              ? <View style={styles.DiscountChipWrapper}>
-                <AicDiscountChip buyIn={buyIn} membershipPrice={subscribedMemberBuyin} onPress={openAicBuyinModal} />
+            {isNonAICDiscounted || isAICDiscounted
+              ? <View style={isAICDiscounted ? styles.DiscountChipWrapperAIC : styles.DiscountChipWrapperNonAIC}>
+                <AicDiscountChip buyIn={buyIn} membershipPrice={subscribedMemberBuyin} onPress={openAicBuyinModal} isAicMember={isAICMember} title={isAICMember ? discountChipAIC : discountChipNonAIC} />
               </View>
               : null}
             <View

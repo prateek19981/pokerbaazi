@@ -1,11 +1,4 @@
-import {
-  CustomImage,
-  CustomText,
-  CustomTouchableOpacity,
-  CustomView,
-  HEADER_HEIGHT,
-  LoadProgress
-} from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, CustomView, LoadProgress } from '@components'
 import React, { useCallback, useRef, useState } from 'react'
 import { styles } from './nps-new-updates-blogs.styles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
@@ -13,6 +6,7 @@ import { RefreshControl, SectionList } from 'react-native'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
+import { HEADER_HEIGHT } from '@constants'
 import { DATE_FORMAT, formatDate, images } from '@utils'
 import { NpsStoriesListEmptyComponent } from '../../../nps-stories-list/components/nps-stories-list-empty-component'
 
@@ -90,7 +84,7 @@ export const NPSNewUpdatesBlogList = () => {
     return (
       <CustomTouchableOpacity style={styles.ItemContainer} onPress={handleOverlayPress}>
         <CustomView style={styles.ThumbnailContainer}>
-          <CustomImage resizeMode='cover' source={{uri: item?.thumbnailUrl}} style= {styles.ThumbnailStyle} />
+          <CustomImage resizeMode='cover' source={{ uri: item?.thumbnailUrl }} style= {styles.ThumbnailStyle} />
         </CustomView>
         <CustomView style={styles.TextContainer}>
           <CustomView style={styles.TitleContainer}>

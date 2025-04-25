@@ -27,10 +27,6 @@ export const styles = StyleSheet.create({
     bottom: 0
   } as ImageStyle,
 
-  PowerUpActiveRing: {
-    bottom: null
-  } as ImageStyle,
-
   AvatarRoundContainer: {
     width: AVATAR_SIZE,
     height: AVATAR_SIZE,

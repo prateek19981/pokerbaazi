@@ -59,11 +59,8 @@ export const AicPowerUpBadge = forwardRef((_, ref: Ref<AicPowerUpBadgeRef>) => {
     powerUpLottieRef.current = null
     setShowPowerUpActive(false)
     if (showPowerText) {
-      timeout.current = null
-      timeout.current = setTimeout(() => {
-        setShowPowerText(false)
-        setShowParticles(true)
-      }, POWER_UP_DURATION)
+      setShowPowerText(false)
+      setShowParticles(true)
     }
   }, [showPowerText])
 

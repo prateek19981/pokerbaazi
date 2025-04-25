@@ -465,12 +465,14 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
   }
 
   const notPowerUp = () => {
-    table.c?.fireAnimationEvent('table-update-latest-aic-status', { seatId: 0, userId: 1, data: {
-      aicActiveMember: true,
-      membershipExpiryDate: '2026-02-21',
-      isPowerActive: false,
-      powerUpEndTime: '2022-02-21'
-    } as IAICMemberData, timestamp: Date.now() })
+    table.c?.fireAnimationEvent('table-update-latest-aic-status', {
+      seatId: 0, userId: 1, data: {
+        aicActiveMember: true,
+        membershipExpiryDate: '2026-02-21',
+        isPowerActive: false,
+        powerUpEndTime: '2022-02-21'
+      } as IAICMemberData, timestamp: Date.now()
+    })
   }
 
   const selfPowerUp = () => {
@@ -479,29 +481,11 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
   }
 
   const opponentPowerUp = () => {
-    const data: IAICMemberData = {
-      aicActiveMember: true,
-      membershipExpiryDate: '',
-      isPowerActive: true,
-      powerUpEndTime: '',
-      showPowerUpAnimation: true,
-      powerUpAnimationEnded: false,
-      isOpponent: true
-    }
-    table.c?.fireAnimationEvent('table-update-latest-aic-status', { data, seatId: 5 })
+    table?.c?.fireAnimationEvent('table-update-latest-aic-status', { seatId: 2, userId: 4543965, data: { aicActiveMember: true, membershipExpiryDate: '2026-02-21', isPowerActive: true, powerUpEndTime: '2026-02-21', showPowerUpAnimation: true, powerUpAnimationEnded: false, isTourney: false, isOpponent: true } })
   }
 
   const opponentPowerDown = () => {
-    const data: IAICMemberData = {
-      aicActiveMember: true,
-      membershipExpiryDate: '',
-      isPowerActive: false,
-      powerUpEndTime: '',
-      showPowerUpAnimation: false,
-      powerUpAnimationEnded: false,
-      isOpponent: true
-    }
-    table.c?.fireAnimationEvent('table-update-latest-aic-status', { data, seatId: 5 })
+    table?.c?.fireAnimationEvent('table-update-latest-aic-status', { seatId: 2, userId: 4543965, data: { aicActiveMember: true, membershipExpiryDate: '2026-02-21', isPowerActive: false, powerUpEndTime: '2026-02-21', showPowerUpAnimation: false, powerUpAnimationEnded: false, isTourney: false, isOpponent: true } })
   }
 
   const showAICBenefits = () => {

@@ -51,7 +51,7 @@ const getResizeMode = (contentFit: ResizeMode | 'fill'): ResizeMode => {
   return contentFit
 }
 
-const FastImageView: HostComponent<CustomImageProps & { resizeMode: ResizeMode}> = requireNativeComponent('FastImageView')
+const FastImageView: HostComponent<CustomImageProps & { resizeMode: ResizeMode }> = requireNativeComponent('FastImageView')
 
 const FastImage = forwardRef((props: CustomImageProps, ref: React.Ref<any>) => {
 
@@ -94,4 +94,5 @@ export const CustomImagePreload = (sources: string[]): void => {
   FastImageViewNativeModule.preload(sources.map(uri => ({ uri, priority: 'high', cache: 'immutable' })))
 }
 
-export type { ImageStyle }
+type CustomImageRef = typeof CustomImage
+export type { ImageStyle, CustomImageRef }

@@ -9,7 +9,6 @@ import {
   CustomTouchableOpacity,
   CustomView,
   GradientText,
-  HEADER_HEIGHT,
   Icon,
   ReanimatedScrollView,
   ScreenHeader,
@@ -19,6 +18,7 @@ import {
 import { StoreRef, useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
+import { HEADER_HEIGHT } from '@constants'
 import { deeplinkNavigate, Device, formatDate, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import React, { useEffect, useRef, useState } from 'react'
 import Collapsible from 'react-native-collapsible'
@@ -170,8 +170,7 @@ export const AICDashboard: React.FC = observer(() => {
   const scrollY = useSharedValue(0, true)
 
   const onScrollListener = useAnimatedScrollHandler((nativeEvent) => {
-    const positionY = nativeEvent.contentOffset.y
-    scrollY.value = positionY
+    scrollY.value = nativeEvent.contentOffset.y
   }, [])
 
   const headerAnimatedStyle = useAnimatedStyle(() => {
@@ -196,7 +195,7 @@ export const AICDashboard: React.FC = observer(() => {
     checkAppIcon()
   }, [])
 
-  const { aicInvite = {}, membershipExpiryDate = '', monthlyRenewDate = '' } = dashboardData
+  const { aicInvite = {}, monthlyRenewDate = '' } = dashboardData
   const inviteLeft = Math.max(aicInvite?.totalCount - aicInvite?.usedCount, 0)
   const renderEndDate = (): React.JSX.Element => {
     const renderDateText = (

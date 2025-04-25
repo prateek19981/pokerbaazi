@@ -5,6 +5,7 @@ import { Device } from '@utils'
 import { colors } from '@theme'
 import { BOTTOM_POSITION, BUTTON_SIZE, HORIZONTAL_POSITION, ICON_SIZE } from '../../../poker-table-view-ofc/components'
 import { TARGET_DETAILS_OFFSET } from './components/target-details/target-details.styles'
+import { TABS_BUTTON_SIZE } from '../../../poker-table-main/poker-table-main.styles'
 
 export const TARGET_HEIGHT = 50 * Device.tableScale
 export const TARGET_WIDTH = TARGET_HEIGHT * 3.2
@@ -33,7 +34,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   AOFBlockPersonalizedTargets: {
-    top: -Device.tableShift + LEADERBOARD_ICON_POSITION + 44
+    top: -Device.tableShift + LEADERBOARD_ICON_POSITION + TABS_BUTTON_SIZE
   } as ViewStyle,
 
   PersonalizedTargetsIcon: {

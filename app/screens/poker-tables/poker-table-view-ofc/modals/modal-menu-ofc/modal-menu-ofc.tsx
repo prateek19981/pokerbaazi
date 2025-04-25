@@ -1,4 +1,3 @@
-import { useNavigation } from '@react-navigation/native'
 import React, { forwardRef, memo, MutableRefObject, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 
@@ -46,7 +45,6 @@ const DEBOUNCE_DELAY = 1000
 const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps> = memo((props) => {
   const { activeTable, hide, settingsRef, themeRef, commonModalRef, ofcHandHistoryRef, ofcRulesRef, gameState } = props
 
-  const navigation = useNavigation()
   const store = useStores()
   const authDetails = store.AuthStore
 
@@ -60,7 +58,7 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
     const success = activeTable.c?.quit?.(false, checked)
 
     if (success) {
-      exitNextHandImageRef.current.setNativeProps({
+      exitNextHandImageRef.current?.setNativeProps({
         style: checked ? styles.CheckBoxActiveImage : styles.CheckBoxImage
       })
     }
@@ -70,7 +68,7 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
     const checked = !gameState.autoReady
     const success = activeTable.c?.autoReadyToggleRequest?.(checked, gameState.userSeatId)
     if (success) {
-      autoReadyImageRef.current.setNativeProps({
+      autoReadyImageRef.current?.setNativeProps({
         style: checked ? styles.CheckBoxActiveImage : styles.CheckBoxImage
       })
     }
@@ -82,11 +80,11 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
     PokerGameUtils.handleProfile()
   }).current
 
-  const goBack = () => {
+  const goBack = (): void => {
     PokerGameUtils.goBackFromTable(gameState)
   }
 
-  const onThemeSettingsPress = async () => {
+  const onThemeSettingsPress = async (): Promise<void> => {
     hide()
     const themeConfig: ThemeConfigData = {
       themeEnabled: false,
@@ -104,11 +102,11 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
     themeRef.current?.show(themeConfig)
   }
 
-  const hideCommonModal = () => {
+  const hideCommonModal = (): void => {
     commonModalRef.current?.hide()
   }
 
-  const onTableSettingsPress = async () => {
+  const onTableSettingsPress = async (): Promise<void> => {
     hide()
     trackEventCleverTap(TRACK_EVENTS.GAME_MENU_SETTINGS_CLICKED, store.AuthStore, {
       gameType: gameState.gameType,
@@ -121,7 +119,7 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
     }
   }
 
-  const exitTableHandler = async () => {
+  const exitTableHandler = async (): Promise<void> => {
     hideCommonModal()
     await delay(MODAL_CLOSING_DURATION)
     if (activeTable === store.PokerTables.activeTable) {
@@ -136,13 +134,13 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
     }
   }
 
-  const onGoBackToLobby = async () => {
+  const onGoBackToLobby = async (): Promise<void> => {
     hide()
     await delay(MODAL_CLOSING_DURATION)
     goBack()
   }
 
-  const onExitTablePress = async () => {
+  const onExitTablePress = async (): Promise<void> => {
     hide()
     try {
       Device.isFree && trackEventCleverTap(TRACK_EVENTS.EXIT_TABLE, store.AuthStore, {
@@ -182,10 +180,10 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
     }
   }
 
-  const cashierHandler = async () => {
+  const cashierHandler = async (): Promise<void> => {
     hide()
     await delay(MODAL_CLOSING_DURATION)
-    PokerGameUtils.handleCashier(EVENT_INITIATIONS.TABLE_MENU)
+    PokerGameUtils.handleCashier()
   }
 
   const handleSitoutNextHand = (): void => {
@@ -288,7 +286,7 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
         {store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable &&
           (store.AICStore.aicMemberData.aicActiveMember ||
             (store.AICStore.aicMemberData?.isPowerActive &&
-              new Date(store.AICStore.aicMemberData?.powerUpEndTime).getTime() > new Date().getTime()
+              new Date(store.AICStore.aicMemberData?.powerUpEndTime).getTime() > Date.now()
             )) &&
             gameState?.userSeated &&
             !gameState?.isPracticeGame && <>
@@ -465,7 +463,7 @@ export const ModalMenuOFC = forwardRef((props: ModalMenuOFCProps, ref) => {
     store.CashierStore?.getCashierData(false, false)
     const putData: OFCMenuDataInterface = {
       isVisible: true,
-      gameState: store.PokerTables.activeTable?.connector?.gameState,
+      gameState: store.PokerTables.activeTable?.c?.gameState,
       activeTable: store.PokerTables.activeTable
     }
     setOfcMenuData(putData)

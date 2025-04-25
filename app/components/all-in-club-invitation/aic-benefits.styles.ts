@@ -1,6 +1,6 @@
 import { createStyleSheet, fonts } from '@theme'
 import { Device } from '@utils'
-import { HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@constants'
 
 export const makeStyles = createStyleSheet((colors) => ({
   MainContainer: {

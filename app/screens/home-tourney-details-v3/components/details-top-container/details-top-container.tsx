@@ -62,7 +62,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
   const isEntryTicket: boolean = registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET
 
   const isTourneyFinished = [TOURNEY_LIST_STATUS.FINISHED].includes(tournamentStatus)
-
+  const { discountExcludeMsg, discountChipNonAIC } = store?.AppStaticConfigStore?.aicConfig || {}
   const isAICFeatureEnabled = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTourneyLobby
   const isAICMember = store.AICStore.aicMemberData.aicMember
   const isDiscounted = isAICFeatureEnabled && isAICMember && isSubscriptionEnabled
@@ -268,19 +268,19 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
         <CustomView style={styles.RowContainer}>
           <CustomTouchableOpacity onPress={onBuyinInfoPress} disabled={isEntryTicket} style={styles.TimeSecondItem}>
             <View style={styles.TimeSecondItemLeft}>
-              <View style={styles.BuyinPrizeInfoInnerContainer}>
+              <View style={isDiscounted ? styles.AICBuyinPrizeInfoInnerContainer : styles.BuyinPrizeInfoInnerContainer}>
                 <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[0].imageStyle]} source={buyInContent[0].image} />
                 {isDiscounted
-                  ?  <>
-                    <CustomFastText style={[styles.TextParagraph, buyInContent[0].valueStyle]}>{`${subscribedMemberBuyin}`}</CustomFastText>
+                  ? <>
+                    <CustomFastText style={[styles.TextParagraph, buyInContent[0].valueStyle]}>{`₹${convertNumberToCommasKLC(subscribedMemberBuyin, true, false, true)}`}</CustomFastText>
                     <CustomFastText style={[styles.StrikeThrough, buyInContent[0].valueStyle]}>{`₹${convertNumberToCommasKLC(buyInContent[0].value, true, false, true)}`}</CustomFastText>
                   </>
-                  : <CustomFastText style={[styles.TextParagraph, buyInContent[0].valueStyle]}>{`${buyInContent[0].value}`}</CustomFastText>}
+                  : <CustomFastText style={[styles.TextParagraph, buyInContent[0].valueStyle]}>{`₹${convertNumberToCommasKLC(buyInContent[0].value, true, false, true)}`}</CustomFastText>}
               </View>
               <View style={isDiscounted ? styles.AICBuyinConatainer : styles.BuyinLabelContainer}>
                 {isDiscounted && <CustomImage source={getImage('aic_member_icon')} style={styles.MemberIcon} resizeMode={'contain'} />}
-                <CustomFastText style={[styles.TextMinion, isDiscounted ? styles.AicBuyinText : null]}>{`${buyInContent[0].label}`}</CustomFastText>
-                <Icon name='info-icon-big' style={styles.InfoIcon} color={isDiscounted ? colors.palette.brownrgba : colors.palette.grey9D} />
+                <CustomFastText style={isDiscounted ? styles.AicBuyinText : styles.TextMinion}>{`${buyInContent[0].label}`}</CustomFastText>
+                <Icon name='info-icon-big' style={styles.InfoIcon} color={isDiscounted ? colors.palette.black : colors.palette.grey9D} />
               </View>
             </View>
           </CustomTouchableOpacity>
@@ -305,14 +305,14 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
         </CustomView>
         {isDiscounted ?
           <CustomView style={[styles.AlertContainer, styles.ErrorAlert]}>
-            <Icon name='header-cross-filled' size={14} color={colors.palette.errorDark} />
-            <CustomFastText style={styles.AlertText}>Discounts Exclude Re-buys</CustomFastText>
+            <CustomImage source={getImage('aic_warning_sign')} style={styles.WarningSign} />
+            <CustomFastText style={styles.AlertText}>{discountExcludeMsg}</CustomFastText>
           </CustomView>
           : null}
 
         {isNonAICDiscounted ?
           <CustomView style={styles.DiscountChipContainer}>
-            <AicDiscountChip buyIn={totalBuyin} membershipPrice={subscribedMemberBuyin} onPress={openAicBuyinModal} />
+            <AicDiscountChip buyIn={totalBuyin} membershipPrice={subscribedMemberBuyin} onPress={openAicBuyinModal} title={discountChipNonAIC} isAicMember={isAICMember} />
           </CustomView>
           : null}
       </View>

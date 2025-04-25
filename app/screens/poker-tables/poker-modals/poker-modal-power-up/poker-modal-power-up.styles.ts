@@ -31,12 +31,16 @@ export const styles = StyleSheet.create({
     transformOrigin: 'bottom'
   } as ViewStyle,
 
+  PowerUpOfpTextContainer: {
+    bottom: Device.screenHeight * 0.2
+  } as ViewStyle,
+
   PowerUpText: {
     color: colors.palette.yellowFBE2,
     fontFamily: fonts.bold,
     top: 0.1 * Device.screenHeight,
-    fontSize: 32,
-    lineHeight: 36
+    fontSize: 28,
+    lineHeight: 32
   } as TextStyle,
 
   PowerUpActiveText: {

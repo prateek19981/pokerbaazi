@@ -10,7 +10,6 @@ import {
   CustomImage,
   CustomImageSource,
   FTDBonusTileView,
-  HEADER_HEIGHT,
   LoadProgress,
   TinyCarouselReanimated
 } from '@components'
@@ -18,6 +17,7 @@ import { animateTiming, APP_REVIEW_MODULES, AppReview, convertNumberToCommasKLC,
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
+import { HEADER_HEIGHT } from '@constants'
 
 import { CashBalanceSection, Loader, OtherBalanceSection, OthersSection, PendingBonusSection, TDSApplicableItem } from '../components'
 

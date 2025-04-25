@@ -55,7 +55,7 @@ export const AICGameComponentsStyles = StyleSheet.create({
 
   PopUpContainer: {
     marginHorizontal: 16,
-    marginBottom: Device.insetBottom || 16,
+    marginBottom: 16,
     padding: 16,
     borderRadius: 16,
     backgroundColor: colors.sideDrawerContentBackgroundColorV2,

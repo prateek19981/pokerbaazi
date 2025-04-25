@@ -1,10 +1,11 @@
 import { getImage } from '@assets'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
-import { CustomFlatList, CustomImage, CustomText, CustomView, HEADER_HEIGHT, Icon } from '@components'
+import { CustomFlatList, CustomImage, CustomText, CustomView, Icon } from '@components'
 import BottomSheet, { BottomSheetBackdrop, BottomSheetScrollView } from '@gorhom/bottom-sheet'
 import { colors } from '@theme'
 import { Device } from '@utils'
+import { HEADER_HEIGHT } from '@constants'
 import { observer } from 'mobx-react-lite'
 import React, { useCallback, useMemo, useRef } from 'react'
 import { EventRound, EventStatus } from '../../../../models/nps'

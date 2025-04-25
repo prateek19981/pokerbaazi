@@ -163,7 +163,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   InfoIcon: {
     marginTop: 4,
     marginLeft: 4
-  } as ImageStyle,
+  } as TextStyle,
 
   BuyinBreakupContainer: {
     width: '100%',
@@ -224,22 +224,22 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   AICBuyinConatainer: {
     paddingRight: 12,
-    gap: 5,
-    backgroundColor: colors.palette.yellowrgba,
+    gap: 4,
+    backgroundColor: colors.palette.whiteF3,
     borderRadius: 4,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 4,
+    marginTop: 4
   } as ViewStyle,
   MemberIcon: {
     width: 24,
-    height: 24,
+    height: 22
   } as ImageStyle,
 
   AicBuyinText: {
     color: colors.palette.gre7A7,
-    marginBottom: 4
+    paddingVertical: 5
   } as TextStyle,
 
   AlertContainer: {
@@ -256,7 +256,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ErrorAlert: {
-    backgroundColor: colors.palette.errorLight
+    backgroundColor: colors.palette.greyF2
   } as ViewStyle,
 
   AlertText: {
@@ -274,5 +274,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   DiscountChipContainer: {
     marginTop: 15
-  } as ViewStyle
+  } as ViewStyle,
+
+  AICBuyinPrizeInfoInnerContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 8
+  } as ViewStyle,
+
+  WarningSign: {
+    height: 12,
+    width: 12
+  } as ImageStyle
 })

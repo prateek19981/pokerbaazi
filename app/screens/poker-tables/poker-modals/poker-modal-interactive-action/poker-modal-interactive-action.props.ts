@@ -40,4 +40,5 @@ export interface InteractiveActionButtonProps {
   bigBlind: number
   onPress: (id: number, actionId: string) => void
   onHide: (id: string) => void
+  table: PokerTableType
 }

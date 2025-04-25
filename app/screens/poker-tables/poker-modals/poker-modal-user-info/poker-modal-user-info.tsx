@@ -169,7 +169,14 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
   }).current
 
   const getAICData = useRef(async () => {
-    const userId = playerInfoModalDataRef.current?.userId
+    let userId = playerInfoModalDataRef.current?.userId
+
+    // [Manish] fetch self-player userId when table is anonymous and userId is 0
+    const { gameAnonymous, userSeatId } = currentTable.current?.c?.gameState || {}
+    if (gameAnonymous && userSeatId === playerInfoModalDataRef.current?.seatId) {
+      userId = store.AuthStore?.userId
+    }
+
     if (userId) {
       const allInClubData: IAICMultipleMemberData | undefined = await store.AICStore.fetchUserAICData([userId])
       if (allInClubData && allInClubData[userId]) {

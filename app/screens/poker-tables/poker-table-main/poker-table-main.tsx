@@ -7,6 +7,7 @@ import { PortalHost } from '@gorhom/portal'
 import { CustomTouchableOpacity, Icon, ScreenBlockerNew, ScreenBlockerRef, StatusBar, TABS_TYPE } from '@components'
 import {
   AppHaptics,
+  delay,
   Device,
   GameLobbyUtils,
   Logger,
@@ -36,6 +37,8 @@ import { PokerGameUtils } from './utils'
 import { PokerTableMainProps } from './poker-table-main.props'
 import { styles } from './poker-table-main.styles'
 import { FestivalIcon } from '../poker-table-view/components/festival-icon'
+import { AicPowerUpRocket } from '../poker-table-view/blocks/block-all-in-club'
+import { POWER_UP_FINISH_DURATION } from '../poker-modals/poker-modal-power-up/poker-modal-power-up.tsx'
 
 interface TabViewRef {
   setActiveTabIndex: (index: number, animated: boolean) => void
@@ -51,8 +54,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
 
   const { isEnabled: areFestivitiesEnabled, enabledLobbyTypes } = store.AppStaticConfigStore?.festivitiesConfig || {}
-  const displayFestivities =
-    areFestivitiesEnabled && enabledLobbyTypes && enabledLobbyTypes.includes(store.PokerTables.activeTable?.lobbyId as number)
+  const displayFestivities = areFestivitiesEnabled && enabledLobbyTypes && enabledLobbyTypes.includes(store.PokerTables.activeTable?.lobbyId as number)
 
   const blockerRef = useRef<ScreenBlockerRef>(null)
   const tableTabViewRef = useRef<TabViewRef>(null)
@@ -155,7 +157,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const onBlockerButtonPress = useRef(() => {
     const activeTable = store.PokerTables?.activeTable
-    if (store.PokerTables.isTutorialActive) {
+    if (store.PokerTables.isTutorialActive && activeTable) {
       store.AppStateStore.setTutorialCompleted(false)
       activeTable.setTableExiting(true)
       store.PokerTables.exitTable(activeTable, false)
@@ -312,7 +314,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     if (store.PokerTables?.openTables.length) {
-      ;((): void => {
+      ; ((): void => {
         if (store.PokerTables.isReady) {
           PubSubService.subscribeEvents(processPusherEvent)
           if (store.PokerTables.isLeaderboardTableOpen) {
@@ -321,8 +323,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           }
 
           // subscribe common:pb_public_notifications Centrifuge
-          PubSubService.subscribeEvent('common:pb_public_notifications', ({ data: eventData }) => {
+          PubSubService.subscribeEvent('common:pb_public_notifications', async ({ data: eventData }) => {
             const { userId, aicActiveMember, aicExpiryDate, powerUpActive, powerUpExpiryTime } = eventData.data
+            if (userId === store.AuthStore.userId) {
+              // [Manish] wait for finishing of self power-up animation
+              await delay(POWER_UP_FINISH_DURATION)
+            }
             const aicMembershipData = store.AICStore.otherAicMemberData[userId]
 
             store.PokerTables.openTables?.forEach?.((table: PokerTableType) => {
@@ -550,6 +556,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           <>
             <CustomTouchableOpacity testID={'game-table-menu-icon'} style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
               {displayFestivities && <FestivalIcon />}
+              <AicPowerUpRocket />
               <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
             </CustomTouchableOpacity>
 

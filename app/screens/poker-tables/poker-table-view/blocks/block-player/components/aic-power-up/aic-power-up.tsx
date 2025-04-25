@@ -13,19 +13,19 @@ export const AicPowerUp = forwardRef((_, ref: Ref<AicPowerUpRef>) => {
   const powerUpLottieRef = useRef<CustomLottieViewRef | null>(null)
 
   const [shouldShowPowerUp, setShouldShowPowerUp] = useState<boolean>(false)
-  const [isPowerUpEnded, setIsPowerUpEnded] = useState<boolean>(false)
+  const [isPowerUpGlowEffect, setIsPowerUpGlowEffect] = useState<boolean>(false)
 
   const onAnimationLoaded = useRef(() => {
     powerUpLottieRef.current?.play()
   }).current
 
   const onAnimationFinish = useRef(() => {
-    setIsPowerUpEnded(false)
+    setIsPowerUpGlowEffect(false)
     setShouldShowPowerUp(false)
   }).current
 
   const setAicInfo = useRef((showPowerUp: boolean, powerUpEnded: boolean) => {
-    setIsPowerUpEnded(powerUpEnded)
+    setIsPowerUpGlowEffect(powerUpEnded)
     setShouldShowPowerUp(showPowerUp)
   }).current
 
@@ -37,15 +37,19 @@ export const AicPowerUp = forwardRef((_, ref: Ref<AicPowerUpRef>) => {
 
   return (
     <>
-      {isPowerUpEnded && <CustomLottieView
-        ref={powerUpLottieRef}
-        onAnimationLoaded={onAnimationLoaded}
-        source={Lotties.AicSelfPowerUpDrop}
-        style={styles.PowerUpLottieDrop}
-        loop={false}
-        autoPlay={false}
-        onAnimationFinish={onAnimationFinish}
-      />}
+      {
+        isPowerUpGlowEffect
+          ? (<CustomLottieView
+            ref={powerUpLottieRef}
+            onAnimationLoaded={onAnimationLoaded}
+            source={Lotties.AicSelfPowerUpDrop}
+            style={styles.PowerUpLottieDrop}
+            loop={false}
+            autoPlay={false}
+            onAnimationFinish={onAnimationFinish}
+          />)
+          : null
+      }
       <ReanimatedCustomImage entering={FadeIn} exiting={FadeOut} contentFit={'contain'} source={getImage('aic_power_up_glow')} style={styles.PowerUpGlow} />
     </>
   )

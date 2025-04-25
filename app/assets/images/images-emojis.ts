@@ -54,6 +54,9 @@ export const AllEmojiImages = [
   'emoji_image_52',
   'emoji_image_53',
 
+  'emoji_image_54',
+  'emoji_image_55',
+
   // AIC Emojis
   'emoji_image_1001',
   'emoji_image_1002',
@@ -146,6 +149,9 @@ const getEmojiResource = (key: EmojiImageType): CustomImageSource => {
     case 'emoji_image_51': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-51.webp`)
     case 'emoji_image_52': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-52.webp`)
     case 'emoji_image_53': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-53.webp`)
+
+    case 'emoji_image_54': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-54.webp`)
+    case 'emoji_image_55': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-55.webp`)
 
     // AIC Emojis
     case 'emoji_image_1001': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-1001.webp`)
@@ -260,6 +266,8 @@ export const EmojiPreset: IUserInfoEmojiPreset = {
     { image: 'emoji_image_51', id: 51, count: 0 } as IEmojiPreset,
     { image: 'emoji_image_52', id: 52, count: 0 } as IEmojiPreset,
     { image: 'emoji_image_53', id: 53, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_54', id: 54, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_55', id: 55, count: 0 } as IEmojiPreset,
 
     // AIC Emojis
     { image: 'emoji_image_1001', id: 1001, count: 0 } as IEmojiPreset,

@@ -1,4 +1,4 @@
-import { ERROR_CODES } from '@services'
+import { ERROR_CODES } from '@baazi-games/js-api-services'
 
 export const PLAYER_CATEGORY = {
   A: 'A',

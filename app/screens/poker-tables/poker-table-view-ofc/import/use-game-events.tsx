@@ -364,20 +364,6 @@ export const useGameEvents = (
             player.setBalance(user?.currentBalance)
             player.setAvatar(user?.avatar)
             player.setVisibility(true)
-            const aicMemberData = await store.AICStore.fetchOpponentAicMemberData(user.id)
-            if (aicMemberData) {
-              const { aicActiveMember, membershipExpiryDate, isPowerActive, powerUpEndTime } = aicMemberData
-              table.c?.fireAnimationEvent(OpenFaceEvents.AicUpdatePlayerStatus, {
-                userName: user?.name || '',
-                userId: user?.id || '',
-                isActiveAicMember: aicActiveMember,
-                membershipExpiryDate,
-                isPowerActive,
-                powerUpEndTime,
-                showPowerUpAnimation: false,
-                powerUpAnimationEnded: true
-              })
-            }
           }
         })
       }

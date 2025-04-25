@@ -136,6 +136,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
 
   const runMeterImage = getRunMeterImage(runMeterValue)
   const store = useStores()
+  const isLoggedUserAICMember = store.AICStore?.aicMemberData?.aicActiveMember
   const { npcEnabled } = store.AppStaticConfigStore.npcGlorifyConfig ?? {}
   const showNPCRing = npcEnabled && isTourney && !!store?.AppStateStore?.npcTopRankers?.[userId]
 
@@ -185,16 +186,18 @@ export const UserInfo = memo((props: UserInfoProps) => {
   const handleAICInfoModal = (isPowerUp = false): void => {
     const { powerUp, allInClub } = store.AppStaticConfigStore.aicConfig?.infoModalMessages || {}
     const bottomSheetData = {
+      id: 'AllInClubInfoPopUp',
       header: '',
       message: '',
       children: (
         <AllInClubInfoPopUp
+          isAicMember={isLoggedUserAICMember}
           isPowerUp={isPowerUp}
           message={isPowerUp ? powerUp?.message1 : allInClub?.message1}
           message2={isPowerUp ? powerUp?.message2 : allInClub?.message2}
         />
       ),
-      snapPoints: [200],
+      snapPoints: [isLoggedUserAICMember ? 200 : 270],
       backgroundStyle: styles.BottomSheetBackgroundStyle,
       animationConfigs: { duration: 300 },
       containerStyle: styles.BottomSheetContainerStyle,
@@ -221,11 +224,11 @@ export const UserInfo = memo((props: UserInfoProps) => {
 
   const isAicEnabledForTable = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable
   const isActiveAicMember = useMemo(
-    () => aicData?.aicActiveMember && new Date(aicData?.membershipExpiryDate).getTime() >= new Date().getTime(),
+    () => aicData?.aicActiveMember && new Date(aicData?.membershipExpiryDate).getTime() >= Date.now(),
     [aicData]
   )
   const isPowerUpActive = useMemo(
-    () => aicData?.isPowerActive && new Date(aicData?.powerUpEndTime).getTime() >= new Date().getTime(),
+    () => aicData?.isPowerActive && new Date(aicData?.powerUpEndTime).getTime() >= Date.now(),
     [aicData]
   )
 
@@ -281,9 +284,19 @@ export const UserInfo = memo((props: UserInfoProps) => {
                   <CustomFastText style={[styles.UserDetailText, styles.StakeText]}>{`₹${stake}`}</CustomFastText>
                   {isOFC ? null : <CustomFastText style={[styles.UserDetailText, styles.StakeInBBText]}>{`(${stakeInBB})`}</CustomFastText>}
                 </View>
-                {isPowerUpActive && isAicEnabledForTable && (
-                  <PowerUpActiveContainer isOpponent={isOpponent} handleAICInfoModal={handleAICInfoModal} />
-                )}
+                {isTourney
+                  ? (
+                    <PoyScore
+                      skillScoreRankDiff={skillScoreRankDiff}
+                      skillScoreScoreDiff={skillScoreScoreDiff}
+                      skillScoreRank={skillScoreRank}
+                      skillScore={skillScore}
+                    />
+                  )
+                  : (isPowerUpActive && isAicEnabledForTable)
+                    ? <PowerUpActiveContainer isOpponent={isOpponent} handleAICInfoModal={handleAICInfoModal} />
+                    : null
+                }
               </View>
               <View style={styles.LocationDeviceContainer}>
                 <CustomFastText style={[styles.UserDetailText, styles.UserLocationText]} numberOfLines={1} ellipsizeMode={'tail'}>
@@ -292,16 +305,6 @@ export const UserInfo = memo((props: UserInfoProps) => {
                 <CustomFastText style={styles.DeviceText}>{`Device: ${device}`}</CustomFastText>
               </View>
             </View>
-            {isTourney
-              ? (
-                <PoyScore
-                  skillScoreRankDiff={skillScoreRankDiff}
-                  skillScoreScoreDiff={skillScoreScoreDiff}
-                  skillScoreRank={skillScoreRank}
-                  skillScore={skillScore}
-                />
-              )
-              : null}
           </View>
         </View>
       </View>

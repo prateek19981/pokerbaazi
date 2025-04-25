@@ -18,7 +18,7 @@ type ObjectTypeBoolean = {
   [key: string]: boolean
 }
 
-type FunctionType = (...args) => void
+type FunctionType = (...args) => void | Promise<void>
 
 type FunctionTypeNumber = (...args) => number
 

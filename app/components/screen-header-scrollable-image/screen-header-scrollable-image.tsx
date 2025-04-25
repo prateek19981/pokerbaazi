@@ -4,10 +4,11 @@ import Reanimated, { Extrapolation, interpolate, SharedValue, useAnimatedStyle }
 
 import { useTheme } from '@theme'
 import { Device } from '@utils'
+import { HEADER_HEIGHT } from '@constants'
 
 import { CustomFastText, CustomImage } from '../custom-native-components'
 import { ResizeMode } from '../custom-native-components/custom-image'
-import { HEADER_HEIGHT, ScreenHeader, ScreenHeaderProps } from '../screen-header'
+import { ScreenHeader, ScreenHeaderProps } from '../screen-header'
 
 import { makeStyles } from './screen-header-scrollable-image.styles'
 

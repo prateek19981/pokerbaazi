@@ -95,6 +95,7 @@ type AppStatePropsType = ModelProperties & {
   wptWinnerModalSeenDate: string
   wptWinnerModalSeenCount: number
   tournamentCompletedWidgetViewCount: number
+  selfLastFireLikes: Map<string, number>
   trophiesTutorialCount: number
   reKycModalSeenDate: string
   poyLeaderBoardScreenCount: number
@@ -303,6 +304,17 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     if (!self.fsUserData) {
       self.appSessionCount = data.appSessionCount || 0
       self.updateAppSessionCount()
+    }
+    if (data.aic_membership_details) {
+      self.rootStore.AICStore.updateAicMemberData({
+        aicActiveMember: data.aic_membership_details.aic_active_member || false,
+        isPowerActive: data.aic_membership_details.is_power_active || false,
+        membershipExpiryDate: data.aic_membership_details.membership_expiry_date || '',
+        powerUpStartTime: data.aic_membership_details.power_up_start_time || '',
+        powerUpEndTime: data.aic_membership_details.power_up_end_time || '',
+        powerUpUsedCount: data.aic_membership_details.power_up_used_count || 0,
+        totalPowerUpCount: data.aic_membership_details.total_power_up_count || 0
+      })
     }
     self.fsUserData = data
   },
@@ -1127,7 +1139,7 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get showFestivities(): boolean {
     if (self.rootStore?.AppStaticConfigStore?.festivitiesConfig?.isEnabled) {
-      const timeNow = new Date().getTime()
+      const timeNow = Date.now()
       const diff = timeNow - (self.festivitiesLastDisplayTime ?? 0)
       const minutes = diff / 60000
       if (minutes > self.rootStore?.AppStaticConfigStore?.festivitiesConfig?.intervalDurationInMins) {

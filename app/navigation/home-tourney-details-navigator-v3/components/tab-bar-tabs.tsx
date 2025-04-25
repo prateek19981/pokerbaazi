@@ -1,9 +1,10 @@
-import { CustomFastText, CustomTouchableOpacity, HEADER_HEIGHT, ReanimatedFlatList } from '@components'
+import { CustomFastText, CustomTouchableOpacity, ReanimatedFlatList } from '@components'
 import {
   ITourneyDetailsV3Tabs,
   TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT,
   TOURNEY_DETAILS_TAB_INNER_HEIGHT,
   TOURNEY_DETAILS_TAB_OUTER_HEIGHT,
+  HEADER_HEIGHT,
   TourneyDetailsTabName
 } from '@constants'
 import { colors, fonts } from '@theme'

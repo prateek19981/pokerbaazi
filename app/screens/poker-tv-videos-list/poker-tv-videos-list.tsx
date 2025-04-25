@@ -1,12 +1,4 @@
-import {
-  CollapsibleText,
-  CustomFlatList,
-  CustomView,
-  HEADER_HEIGHT,
-  LoadProgress,
-  ScreenHeader,
-  VideoComponent,
-} from '@components'
+import { CollapsibleText, CustomFlatList, CustomView, LoadProgress, ScreenHeader, VideoComponent } from '@components'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { styles } from './poker-tv-videos-list.styles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
@@ -18,6 +10,7 @@ import { colors } from '@theme'
 import { translate } from '@translate'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { PokerTvEmptyListComponent } from '../poker-tv-home/components'
+import { HEADER_HEIGHT } from '@constants'
 
 export interface Video {
   description: string
@@ -70,7 +63,7 @@ export const PokerTvVideosList = (props: PokerTvSeriesInterface) => {
             subSeriesId,
             'sub_series',
             store.AppStateStore.appLanguage,
-            store.PokerTvStore?.selectedTab,
+            store.PokerTvStore?.selectedTab
           )
           setSelectedSubSeries(response)
         } else {
@@ -79,7 +72,7 @@ export const PokerTvVideosList = (props: PokerTvSeriesInterface) => {
         isInitialDataFetched.current = true
         setLoading(false)
       })()
-    }, []),
+    }, [])
   )
 
   useEffect(() => {
@@ -109,7 +102,7 @@ export const PokerTvVideosList = (props: PokerTvSeriesInterface) => {
       } else {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,
-          error: `pokerTv.errorNetworkPlayingVideoRedirect`,
+          error: 'pokerTv.errorNetworkPlayingVideoRedirect'
         })
       }
     }
@@ -126,7 +119,7 @@ export const PokerTvVideosList = (props: PokerTvSeriesInterface) => {
             showPlayIcon: true,
             showProgress: true,
             progress: item.percentageCompleted,
-            onOverlayPress: handleOverlayPress,
+            onOverlayPress: handleOverlayPress
           }}
         />
       </CustomView>
@@ -163,32 +156,34 @@ export const PokerTvVideosList = (props: PokerTvSeriesInterface) => {
   return (
     <CustomView style={styles.Container}>
       {showHeader && <ScreenHeader title={selectedSubSeries?.title} containerStyle={styles.HeaderContainerStyle} isModal={false} />}
-      {isLoading ? (
-        <LoadProgress />
-      ) : (
-        <CustomFlatList
-          data={selectedSubSeries?.videos}
-          renderItem={renderItem}
-          contentContainerStyle={styles.ListContentContainer}
-          style={{ ...styles.VideoList, ...listStyle }}
-          showsVerticalScrollIndicator={false}
-          ListHeaderComponent={selectedSubSeries?.videos?.length && ListHeaderComponent}
-          ListEmptyComponent={
-            <PokerTvEmptyListComponent
-              lottieSource={images['image_poker_tv_no_content']}
-              errorInfo={translate(`pokerTv.noContentAvailable`)}
-            />
-          }
-          refreshControl={
-            <RefreshControl
-              refreshing={isRefreshing}
-              onRefresh={onRefresh}
-              progressViewOffset={HEADER_HEIGHT}
-              tintColor={colors.palette.white}
-            />
-          }
-        />
-      )}
+      {isLoading
+        ? (
+          <LoadProgress />
+        )
+        : (
+          <CustomFlatList
+            data={selectedSubSeries?.videos}
+            renderItem={renderItem}
+            contentContainerStyle={styles.ListContentContainer}
+            style={{ ...styles.VideoList, ...listStyle }}
+            showsVerticalScrollIndicator={false}
+            ListHeaderComponent={selectedSubSeries?.videos?.length && ListHeaderComponent}
+            ListEmptyComponent={
+              <PokerTvEmptyListComponent
+                lottieSource={images.image_poker_tv_no_content}
+                errorInfo={translate('pokerTv.noContentAvailable')}
+              />
+            }
+            refreshControl={
+              <RefreshControl
+                refreshing={isRefreshing}
+                onRefresh={onRefresh}
+                progressViewOffset={HEADER_HEIGHT}
+                tintColor={colors.palette.white}
+              />
+            }
+          />
+        )}
     </CustomView>
   )
 }

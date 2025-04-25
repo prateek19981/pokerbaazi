@@ -1,5 +1,5 @@
 import { Device } from '@baazi-games/rn-utils-device'
-import { HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@constants'
 import { createStyleSheet, fonts } from '@theme'
 import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
 
@@ -47,7 +47,7 @@ export const makeStyles = createStyleSheet((colors) => ({
 
   WinnerState: {
     marginTop: 4,
-    alignItems: 'center',
+    alignItems: 'center'
   },
   HeaderLineContainer: {
     paddingVertical: 6,

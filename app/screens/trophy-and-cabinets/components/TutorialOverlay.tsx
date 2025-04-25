@@ -1,4 +1,4 @@
-import { CustomText, CustomView, HEADER_HEIGHT } from '@components'
+import { CustomText, CustomView } from '@components'
 import { colors, fonts } from '@theme'
 import React from 'react'
 import { Easing, FadeIn, FadeOut } from 'react-native-reanimated'
@@ -7,6 +7,7 @@ import Animated from 'react-native-reanimated'
 import { StyleSheet } from 'react-native'
 import { Device } from '@utils'
 import { ArrowLottiePlayer } from './TutorialLotties'
+import { HEADER_HEIGHT } from '@constants'
 
 const styles = StyleSheet.create({
   ContainerStyle: {

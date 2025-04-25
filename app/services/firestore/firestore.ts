@@ -35,7 +35,14 @@ export type FirestoreUserDataType = {
   account_status?: string
   kyc_expiry_date?: string
   personalisedTarget?: ObjectType[]
-  tournament_awards_details?: any
+  tournament_awards_details?: {
+    img: string
+    no_of_participants: number
+    tournament_name: string
+    tournament_start_date: string
+    user_rank: number
+    winnings: number
+  }[]
   npc_freeroll_prize?: {
     tournament_id: number
     tournament_name: string
@@ -73,6 +80,15 @@ export type FirestoreUserDataType = {
     avatar_external_image?: string
   }
   tdsPromotionPopupViewCount?: number
+  aic_membership_details?: {
+    aic_active_member: boolean
+    is_power_active: boolean
+    membership_expiry_date: string
+    power_up_start_time: string
+    power_up_end_time: string
+    power_up_used_count: number
+    total_power_up_count: number
+  }
 }
 
 export type FirestoreUserDataTypeKeys = keyof FirestoreUserDataType
@@ -134,7 +150,7 @@ export const Firestore = {
         if (userData) {
           ErrorHandler.addBreadcrumb(`Firestore::getUserData - ${JSON.stringify(userData)}`)
           if (userData.user_lb_winnings) {
-            userDoc.set({ user_lb_winnings: firestore.FieldValue.delete()}, { merge: true })
+            userDoc.set({ user_lb_winnings: firestore.FieldValue.delete() }, { merge: true })
           }
           onResult(userData as FirestoreUserDataType)
         } else {
@@ -297,7 +313,7 @@ export const Firestore = {
     return null
   },
 
-  updateNPCSeatedUser: async (data: {[key: string]: string}): Promise<void> => {
+  updateNPCSeatedUser: async (data: { [key: string]: string }): Promise<void> => {
     try {
       const doc = firestore().collection('global_data').doc(String('npc_seated_users'))
       if (doc) {

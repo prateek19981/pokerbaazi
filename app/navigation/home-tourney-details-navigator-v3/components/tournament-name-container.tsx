@@ -4,10 +4,9 @@ import {
   CustomImage,
   CustomTouchableOpacity,
   getTourneyIcon,
-  HEADER_HEIGHT,
   onPressInfo
 } from '@components'
-import { GameVariants, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT, TOURNEY_LIST_STATUS } from '@constants'
+import { GameVariants, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT, TOURNEY_LIST_STATUS, HEADER_HEIGHT } from '@constants'
 import { useStores } from '@models'
 import { colors, fonts } from '@theme'
 import { translate } from '@translate'

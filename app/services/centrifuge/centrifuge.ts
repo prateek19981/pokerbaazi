@@ -1,7 +1,10 @@
+import { Device } from '@baazi-games/rn-utils-device'
 import { config } from '@config'
-import { EVENT_CONSTANTS, ErrorHandler, Logger } from '@services'
-import { Centrifuge, Subscription } from 'centrifuge'
 import { StoreRef } from '@models'
+import { Logger } from '@baazi-games/rn-services-logger'
+import { EVENT_CONSTANTS } from '../pubsub-service'
+import { ErrorHandler } from '../error-handler'
+import { Centrifuge, Subscription } from 'centrifuge'
 
 // SERVICE CONSTANTS
 export const CENTRIFUGE_EVENT_NAMES = {
@@ -25,18 +28,18 @@ interface CentrifugeServiceType {
   centrifuge: Centrifuge | null
   events: { [key: string]: Subscription }
 
-  connect(): Promise<void>
+  connect(): Promise<void> | void
   subscribeEvents(callback: FunctionType): void
-  subscribeSecondaryEvent:  (channelName: string, callback: FunctionType) => void
+  subscribeSecondaryEvent: (channelName: string, callback: FunctionType) => void
   subscribeEvent(eventName: string, channel?: string): Promise<void>
-  unsubscribeEvent(eventName: string, channel?: string): Promise<void>
-  unsubscribeAllEvents(): Promise<void>
-  disconnect(): Promise<void>
-  sendEvent(eventName: string, payload: any): Promise<void>
+  unsubscribeEvent(eventName: string, channel?: string): Promise<void> | void
+  unsubscribeAllEvents(): Promise<void> | void
+  disconnect(): Promise<void> | void
+  sendEvent(eventName: string, payload: object): Promise<void> | void
   subscribeChannel(channel: string): void
   unsubscribeChannel(channel: string): void
   unsubscribeAllChannels(): Promise<void>
-  eventCallbacks: ObjectType
+  eventCallbacks: PubSubEventCallbackType[]
   eventHandler: FunctionType
 }
 
@@ -45,21 +48,28 @@ export const CentrifugeService: CentrifugeServiceType = {
   events: {},
   eventCallbacks: [],
 
-  async connect() {
+  connect(): void {
+    Logger.log('CentrifugeService::connect')
     try {
       if (!CentrifugeService.centrifuge) {
         CentrifugeService.centrifuge = new Centrifuge(config.CENTRIFUGE_CONFIG.AUTH_ENDPOINT, {
-          debug: true,
+          debug: Device.isDebug,
           // token: ApiService.getInstance().getAuthToken().replace('Bearer ', ''),
-          getToken: async() => {
-            const firebaseToken = await StoreRef.store.AuthStore.getFirebaseIdToken()
-            return firebaseToken
-          }
+          getToken: async (): Promise<string> => await StoreRef.store?.AuthStore.getFirebaseIdToken()
         })
+
+        // Trigger actual connection establishment.
+        CentrifugeService.centrifuge.on('connected', (data) => Logger.log(`CentrifugeService::connected - data: ${JSON.stringify(data)}`))
+        CentrifugeService.centrifuge.on('connecting', (data) => Logger.log(`CentrifugeService::connecting - data: ${JSON.stringify(data)}`))
+        CentrifugeService.centrifuge.on('disconnected', (data) => Logger.log(`CentrifugeService::disconnected - data: ${JSON.stringify(data)}`))
+        CentrifugeService.centrifuge.on('error', (data) => Logger.error('CentrifugeService::error - ', `data: ${JSON.stringify(data)}`))
       }
-      // Trigger actual connection establishement.
-      if (CentrifugeService.centrifuge.state !== CONNECTION_STATES.CONNECTED && CentrifugeService.centrifuge.state !== CONNECTION_STATES.CONNECTING) {
-        await CentrifugeService.centrifuge.connect()
+
+      if (
+        CentrifugeService.centrifuge.state !== CONNECTION_STATES.CONNECTED &&
+        CentrifugeService.centrifuge.state !== CONNECTION_STATES.CONNECTING
+      ) {
+        CentrifugeService.centrifuge.connect()
       }
     } catch (error) {
       ErrorHandler.addBreadcrumb(`Centrifuge Connection Error: ${String(error)}`)
@@ -67,7 +77,8 @@ export const CentrifugeService: CentrifugeServiceType = {
   },
 
   subscribeChannel: (channel: string) => {
-    const publicEventServiceMapping = StoreRef.store.AppStaticConfigStore.pubSubEventsConfig.publicEventServiceMapping || {}
+    Logger.log(`CentrifugeService::subscribeChannel - channel: ${JSON.stringify(channel)}`)
+    const publicEventServiceMapping = StoreRef.store?.AppStaticConfigStore.pubSubEventsConfig.publicEventServiceMapping || {}
     Object.keys(publicEventServiceMapping).forEach((eventName) => {
       if (publicEventServiceMapping[eventName] === 'centrifuge') {
         CentrifugeService.subscribeEvent(eventName, channel)
@@ -76,7 +87,8 @@ export const CentrifugeService: CentrifugeServiceType = {
   },
 
   unsubscribeChannel: (channel: string) => {
-    const publicEventServiceMapping = StoreRef.store.AppStaticConfigStore.pubSubEventsConfig.publicEventServiceMapping || {}
+    Logger.log(`CentrifugeService::unsubscribeChannel - channel: ${JSON.stringify(channel)}`)
+    const publicEventServiceMapping = StoreRef.store?.AppStaticConfigStore.pubSubEventsConfig.publicEventServiceMapping || {}
     Object.keys(publicEventServiceMapping).forEach((eventName) => {
       if (publicEventServiceMapping[eventName] === 'centrifuge') {
         CentrifugeService.unsubscribeEvent(eventName, channel)
@@ -84,8 +96,8 @@ export const CentrifugeService: CentrifugeServiceType = {
     })
   },
 
-  eventHandler: (event: ObjectType) => {
-    Logger.log(`CENTRIFUGE::eventHandler - event: ${JSON.stringify(event)}` )
+  eventHandler: (event: PubSubEventType) => {
+    Logger.log(`CentrifugeService::eventHandler - event: ${JSON.stringify(event)}`)
     if (event?.data) {
       try {
         const { channelName, channel: eventName } = event
@@ -101,7 +113,8 @@ export const CentrifugeService: CentrifugeServiceType = {
 
   subscribeEvents: (callback: FunctionType) => {
     CentrifugeService.connect()
-    const eventServiceMapping = StoreRef.store.AppStaticConfigStore.pubSubEventsConfig.eventServiceMapping || {}
+    const eventServiceMapping = StoreRef.store?.AppStaticConfigStore.pubSubEventsConfig.eventServiceMapping || {}
+    Logger.log(`CentrifugeService::subscribeEvents - eventServiceMapping: ${JSON.stringify(eventServiceMapping)}`)
     Object.keys(eventServiceMapping).forEach((eventName) => {
       if (eventServiceMapping[eventName] === 'centrifuge') {
         if (!CentrifugeService.eventCallbacks.find((cb: FunctionType) => cb === callback)) {
@@ -113,6 +126,7 @@ export const CentrifugeService: CentrifugeServiceType = {
   },
 
   subscribeSecondaryEvent: async (channelName: string, callback: FunctionType) => {
+    Logger.log(`CentrifugeService::subscribeSecondaryEvent - channelName: ${JSON.stringify(channelName)}`)
     try {
       await CentrifugeService.connect()
       if (CentrifugeService.centrifuge && !CentrifugeService.centrifuge?.getSubscription(channelName)) {
@@ -125,14 +139,14 @@ export const CentrifugeService: CentrifugeServiceType = {
       ErrorHandler.addBreadcrumb(`Centrifuge Subscribe Error: ${String(error)}`)
       Logger.log(`Centrifuge: Subscribe Error ${String(error)}`)
     }
-
   },
 
   subscribeEvent: async (eventName: string, channel = '') => {
+    Logger.log(`CentrifugeService::subscribeEvent - eventName: ${JSON.stringify(eventName)} - channel: ${channel}`)
     try {
-      let channelName
+      let channelName: string
       if (CENTRIFUGE_EVENT_NAMES[eventName]) {
-        channelName = `${CENTRIFUGE_EVENT_NAMES[eventName] || channel}${StoreRef.store.AuthStore.userId}`
+        channelName = `${CENTRIFUGE_EVENT_NAMES[eventName] || channel}${StoreRef.store?.AuthStore.userId}`
       } else if (channel) {
         channelName = `${eventName}:${channel}`
       } else {
@@ -146,11 +160,8 @@ export const CentrifugeService: CentrifugeServiceType = {
         sub.on('publication', CentrifugeService.eventHandler)
 
         sub.subscribe()
-
         CentrifugeService.events[channelName] = sub
-
       }
-
     } catch (error) {
       ErrorHandler.addBreadcrumb(`Centrifuge Subscribe Error: ${String(error)}`)
       Logger.log(`Centrifuge: Subscribe Error ${String(error)}`)
@@ -158,10 +169,11 @@ export const CentrifugeService: CentrifugeServiceType = {
   },
 
   unsubscribeEvent(eventName: string, channel = '') {
+    Logger.log(`CentrifugeService::unsubscribeEvent - eventName: ${JSON.stringify(eventName)} - channel: ${channel}`)
     try {
-      let channelName
+      let channelName: string
       if (CENTRIFUGE_EVENT_NAMES[eventName]) {
-        channelName = `${CENTRIFUGE_EVENT_NAMES[eventName] || channel}${StoreRef.store.AuthStore.userId}`
+        channelName = `${CENTRIFUGE_EVENT_NAMES[eventName] || channel}${StoreRef.store?.AuthStore.userId}`
       } else if (channel) {
         channelName = `${eventName}:${channel}`
       } else {
@@ -174,7 +186,6 @@ export const CentrifugeService: CentrifugeServiceType = {
       Logger.log('CENTRIFUGE: Unsubscribed Events: ', channelName)
 
       delete CentrifugeService.events[channelName]
-
     } catch (error) {
       ErrorHandler.addBreadcrumb(`Centrifuge Unsubscribe Error: ${String(error)}`)
       Logger.log(`Centrifuge: Unsubscribe Channel Error: ${String(error)}`)
@@ -182,6 +193,7 @@ export const CentrifugeService: CentrifugeServiceType = {
   },
 
   unsubscribeAllEvents() {
+    Logger.log(`CentrifugeService::unsubscribeAllEvents - CentrifugeService.events: ${JSON.stringify(CentrifugeService.events)}`)
     try {
       for (const channelName in CentrifugeService.events) {
         if (CentrifugeService.centrifuge?.getSubscription(channelName)) {
@@ -191,17 +203,20 @@ export const CentrifugeService: CentrifugeServiceType = {
       }
 
       Logger.log('CENTRIFUGE: Unsubscribed All Events')
-
     } catch (error) {
       ErrorHandler.addBreadcrumb(`Centrifuge Unsubscribe Error: ${String(error)}`)
       Logger.log(`Centrifuge: Unsubscribe Channel Error: ${String(error)}`)
     }
   },
 
-  async disconnect() {
+  disconnect() {
+    Logger.log('CentrifugeService::disconnect')
     try {
-      if (CentrifugeService.centrifuge?.state !== CONNECTION_STATES.DISCONNECTED && CentrifugeService.centrifuge?.state !== CONNECTION_STATES.CLOSED) {
-        await CentrifugeService.centrifuge?.disconnect()
+      if (
+        CentrifugeService.centrifuge?.state !== CONNECTION_STATES.DISCONNECTED &&
+        CentrifugeService.centrifuge?.state !== CONNECTION_STATES.CLOSED
+      ) {
+        CentrifugeService.centrifuge?.disconnect()
       }
     } catch (error) {
       ErrorHandler.addBreadcrumb(`Centrifuge Disconnect Error: ${String(error)}`)
@@ -209,12 +224,10 @@ export const CentrifugeService: CentrifugeServiceType = {
     }
   },
 
-  // subscribeChannel: (eventName: string, callback: FunctionType) => void
-  // unsubscribeChannel: (eventName: string) => void
-
-  sendEvent(eventName: string, payload: any) {
+  sendEvent(eventName: string, payload: object) {
+    Logger.log(`CentrifugeService::sendEvent - eventName: ${JSON.stringify(eventName)} - payload: ${JSON.stringify(payload)}`)
     try {
-      const channelName = `${CENTRIFUGE_EVENT_NAMES[eventName]}${StoreRef.store.AuthStore.userId}`
+      const channelName = `${CENTRIFUGE_EVENT_NAMES[eventName]}${StoreRef.store?.AuthStore.userId}`
       CentrifugeService.centrifuge?.publish(channelName, payload)
       Logger.log(`CENTRIFUGE::sendEvent - channelName: ${channelName}, event: ${eventName}, payload: ${payload}`)
     } catch (error) {
@@ -223,9 +236,7 @@ export const CentrifugeService: CentrifugeServiceType = {
   },
 
   unsubscribeAllChannels: async () => {
+    Logger.log('CentrifugeService::unsubscribeAllChannels')
     await CentrifugeService.unsubscribeAllEvents()
-    // await CentrifugeService.disconnect()
-    // CentrifugeService.centrifuge = null
   }
-
 }

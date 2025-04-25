@@ -4,7 +4,6 @@ import { Device } from '@baazi-games/rn-utils-device'
 import { Lotties } from '@assets'
 import { TabScreenProps } from '../screens/home-tourney-details-v3/components'
 import { RAF_TAB_NAMES } from './refer-a-friend.constants'
-import { HEADER_HEIGHT } from '../components/screen-header/screen-header.styles'
 
 export const PokerShotsScreens = [
   'CASH_GAME',
@@ -411,6 +410,7 @@ export interface ITourneyDetailsV3Tabs {
   label: string
 }
 
+export const HEADER_HEIGHT = (Device.isIOS ? 44 : 50) + Device.statusBarHeight
 export const TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT = 100
 export const TOURNEY_DETAILS_TAB_OUTER_HEIGHT = 56
 export const TOURNEY_DETAILS_TAB_INNER_HEIGHT = 32

@@ -1,4 +1,4 @@
-import { Device } from '@utils'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export enum RAF_FILTER_LABEL {
   ACTIVE = 'Active This Week',

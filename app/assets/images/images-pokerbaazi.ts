@@ -396,6 +396,7 @@ export const AllImages = [
   'aic_member_background',
   'aic_power_up_icon',
   'aic_gaming_experience_icon',
+  'aic_gaming_experience_icon_white',
   'aic_info_popup_background',
   'aic_power_up_info_background',
   'aic_power_up_benefits_background',
@@ -407,6 +408,7 @@ export const AllImages = [
   'aic_power_up_avatar_ring',
   'aic_self_power_up_border',
   'aic_power_up_glow',
+  'aic_power_up_rocket',
 
   //   Leaderboard
   'leaderboard_round',
@@ -935,6 +937,8 @@ export const AllImages = [
   'aic_join_now_logo',
   'aic_arrow',
   'lock_icon',
+  'aic_discount_chip_bg_with_pattern',
+  'aic_warning_sign',
 
   //The Moneymaker 2025
 
@@ -1350,6 +1354,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'aic_member_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-member-background.webp`)
     case 'aic_power_up_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-icon.webp`)
     case 'aic_gaming_experience_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-gaming-experience-icon.webp`)
+    case 'aic_gaming_experience_icon_white': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-gaming-experience-icon-white.webp`)
     case 'aic_info_popup_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-info-popup-background.webp`)
     case 'aic_power_up_info_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-info-background.webp`)
     case 'aic_power_up_benefits_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-benefits-background.webp`)
@@ -1361,6 +1366,10 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'aic_power_up_avatar_ring': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-avatar-ring.webp`)
     case 'aic_self_power_up_border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-self-power-up-border.webp`)
     case 'aic_power_up_glow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-glow.webp`)
+    case 'aic_power_up_rocket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-rocket.webp`)
+    case 'aic_membership_pattern': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-membership-pattern.webp`)
+    case 'aic_discount_chip_bg_with_pattern': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-discount-chip-bg-with-pattern.webp`)
+    case 'aic_warning_sign': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-warning-sign.webp`)
     case 'aic_discount_chip_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-discount-chip-bg.webp`)
     case 'aic_membership_chip_pattern': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/membership-chip-pattern.webp`)
     case 'buy_chips_price_bg_light': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/buy-chips-price-bg-light.webp`)

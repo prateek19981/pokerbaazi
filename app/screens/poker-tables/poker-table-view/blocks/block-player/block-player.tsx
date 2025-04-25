@@ -62,7 +62,7 @@ export interface BlockPlayersRef {
   getAll: () => BlockPlayerRef[] | null[]
 }
 
-export const OPPONENT_POWER_UP_RESET_DELAY = 5000
+export const OPPONENT_POWER_UP_RESET_DELAY = 4000
 
 const AnimatedPress = Animated.createAnimatedComponent(Pressable)
 
@@ -122,7 +122,10 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     }
   }).current
 
-  const setAICData =  useRef((aicData?: IAICMemberData | undefined | null): void => {
+  const setAICData = useRef((aicData?: IAICMemberData | null): void => {
+    if (!playerSeatRef.current?.getVisibility()) {
+      return
+    }
     playerSeatRef.current?.setIsAICMember(aicData)
     if (aicData) {
       handleAICPowerUpParticles(aicData)
@@ -169,6 +172,8 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         playerSeatRef.current?.setLbRank(0)
         statusRef.current?.setLbRank(0)
         playerSeatRef.current?.hideCrown()
+        aicPowerUpParticlesRef.current?.setAicInfo(false, false)
+        setAICData(null)
       }
     },
 

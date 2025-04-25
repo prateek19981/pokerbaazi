@@ -213,12 +213,17 @@ const pokerTableModelHooks = (self) => ({
       const userIds: number[] = []
       users.forEach((user) => {
         const isOpponent = self.c?.gameState.userSeatId !== user?.seatId
-        if (!self.c?.gameState.gameAnonymous || !isOpponent) {
+
+        // [Manish] handle case of anonymous table when userId of self-player is 0
+        if (self.c?.gameState.gameAnonymous && !isOpponent) {
+          userIds.push(self.rootStore.AuthStore?.userId)
+          user.userId = self.rootStore.AuthStore?.userId
+        } else if (!self.c?.gameState.gameAnonymous || !isOpponent) {
           userIds.push(user?.userId)
         }
       })
-      const usersAICData: IAICMultipleMemberData | undefined =  yield self.rootStore.AICStore.fetchUserAICData(userIds)
 
+      const usersAICData: IAICMultipleMemberData | undefined =  yield self.rootStore.AICStore.fetchUserAICData(userIds)
       if (!usersAICData) {
         return
       }
@@ -228,10 +233,10 @@ const pokerTableModelHooks = (self) => ({
         data.isOpponent = self.c?.gameState.userSeatId !== user?.seatId
         data.isTourney = self.isTourney
         const isPlayerAicMember = usersAICData?.[user.userId]?.aicActiveMember
-          ? new Date(usersAICData?.[user.userId]?.membershipExpiryDate).getTime() > new Date().getTime()
+          ? new Date(usersAICData?.[user.userId]?.membershipExpiryDate).getTime() > Date.now()
           : false
         const isPlayerPowerActive = usersAICData?.[user.userId]?.isPowerActive
-          ? new Date(usersAICData?.[user.userId]?.powerUpEndTime).getTime() > new Date().getTime()
+          ? new Date(usersAICData?.[user.userId]?.powerUpEndTime).getTime() > Date.now()
           : false
         data.aicActiveMember = isPlayerAicMember
         data.isPowerActive = isPlayerPowerActive

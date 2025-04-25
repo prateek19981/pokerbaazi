@@ -56,7 +56,7 @@ const SeatComponent = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
 
   const setIsAICMember = useRef((aicData?: IAICMemberData | undefined | null) => {
     seatBadgeRef.current?.setIsAICMember(aicData)
-    seatAvatarRef.current?.updateShouldShowPowerRing(parseBool(aicData?.isPowerActive) && !parseBool(aicData?.isOpponent))
+    seatAvatarRef.current?.updateShouldShowPowerRing((parseBool(aicData?.isPowerActive) || parseBool(aicData?.showPowerUpAnimation)) && !parseBool(aicData?.isOpponent))
   }).current
 
   useImperativeHandle(ref, () => ({
@@ -108,7 +108,7 @@ const SeatComponent = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
   return (
     <View ref={seatContainerRef} testID={testID} pointerEvents={'none'} style={[styles.Players, containerStyle]}>
       <SeatAvatar ref={seatAvatarRef} />
-      {crownData.visible && <SeatCrown animate={crownData.animate} isShowAnimation={crownData.isShowAnimation} onHideCrown={() => setCrownData(CrownInitialData)}/>}
+      {crownData.visible && <SeatCrown animate={crownData.animate} isShowAnimation={crownData.isShowAnimation} onHideCrown={() => setCrownData(CrownInitialData)} />}
       <SeatBadge ref={seatBadgeRef} />
     </View>
   )

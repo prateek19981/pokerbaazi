@@ -21,7 +21,6 @@ const SeatAvatarComponent = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAva
 
   const [seatAvatarImage, setSeatAvatarImage] = useState(getAvatarImage(getAvatarIcon(avatar)))
   const [seatFrame, setSeatFrame] = useState(images.image_frame_avatar)
-  const [shouldShowPowerRing, setShouldShowPowerRing] = useState<boolean>(false)
 
   const setAvatar = useRef((avatarId: number) => {
     const avatarImage = getAvatarImage(getAvatarIcon(avatarId))
@@ -29,7 +28,6 @@ const SeatAvatarComponent = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAva
   }).current
 
   const updateShouldShowPowerRing = useRef((value: boolean) => {
-    setShouldShowPowerRing(value)
     setSeatFrame(value ? getImage('aic_power_up_avatar_ring') : images.image_frame_avatar)
   }).current
 
@@ -38,7 +36,7 @@ const SeatAvatarComponent = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAva
   return (
     <View style={styles.AvatarContainer}>
       <CustomImage style={styles.Avatar} contentFit={'contain'} source={seatAvatarImage} />
-      <CustomImage style={[styles.AvatarRing, shouldShowPowerRing && styles.PowerUpActiveRing]} contentFit={'contain'} source={seatFrame} />
+      <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={seatFrame} />
     </View>
   )
 })

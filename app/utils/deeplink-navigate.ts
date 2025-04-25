@@ -13,7 +13,7 @@ import { colors } from '@theme'
 import { translate } from '@translate'
 import { GameLobbyUtils, RootNavigation } from '@utils'
 
-import { GAME_LIST_TYPE } from '../constants/games.contants'
+import { GAME_LIST_TYPE } from '@constants'
 
 import {
   CASH_LOBBY_LISTING_SCREENS,

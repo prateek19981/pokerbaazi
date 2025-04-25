@@ -7,6 +7,7 @@ import {
   AICTagTypes,
   CustomFastText,
   CustomImage,
+  CustomImageSource,
   CustomPressable,
   CustomText,
   CustomView,
@@ -54,7 +55,7 @@ export interface ThemeConfigData {
   themeEnabled: boolean
   cardEnabled: boolean
   cardBackEnabled: boolean
-  customPreviewImageSource?: string | null
+  customPreviewImageSource?: CustomImageSource | null
   isOFC?: boolean
 }
 

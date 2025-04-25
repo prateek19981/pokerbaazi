@@ -728,7 +728,7 @@ const newKycActions = (self) => ({
         const expDate = new Date(self.rootStore.AppStateStore.fsUserData?.kyc_expiry_date)
         expDate.setHours(0, 0, 0, 0)
         expDate.setDate(expDate.getDate() + 1)
-        const diffInTime = new Date(expDate).getTime() - new Date().getTime()
+        const diffInTime = new Date(expDate).getTime() - Date.now()
         const diffInDays = Math.ceil(diffInTime / (1000 * 3600 * 24))
         if (diffInDays <= 0) {
           self.reKycStatus = 'EXPIRED'

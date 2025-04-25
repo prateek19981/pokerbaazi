@@ -1,6 +1,6 @@
-type ColorPalette = {
-  [key: string]: string
-}
+import { palette } from '@theme'
+
+type ColorPalette = typeof palette
 
 type ColorsType = {
   palette: ColorPalette

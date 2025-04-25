@@ -5,7 +5,7 @@ import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo
 import { CustomFastText, CustomImage } from '@components'
 import { images } from '@utils'
 import { AIC_BG_COLOR, AIC_BORDER_COLOR, DEFAULT_BG_COLOR, DEFAULT_BORDER_COLOR, styles } from './seat-badge.styles'
-import { View } from 'react-native'
+import { ColorValue, View } from 'react-native'
 import { AicPowerUpBadge, AicPowerUpBadgeRef } from '../aic-power-up-badge'
 
 const SeatDividerImage = images.image_divider
@@ -15,7 +15,7 @@ export interface SeatBadgeRef {
   setUsername: (value: string) => void
   getBalance: () => string
   setBalance: (value: string) => void
-  updateBorder: (color?: string | null) => void
+  updateBorder: (color?: ColorValue | null) => void
   setIsAICMember: (aicData?: IAICMemberData | undefined | null) => void
 }
 
@@ -85,7 +85,7 @@ const SeatBadgeComponent = forwardRef((_, ref: Ref<SeatBadgeRef>) => {
     }
   }).current
 
-  const updateBorder = useRef((color) => {
+  const updateBorder = useRef((color?: ColorValue | null) => {
     const newColor = color || DEFAULT_BORDER_COLOR
 
     if (badgeDataRef.borderColor !== newColor) {
@@ -94,7 +94,7 @@ const SeatBadgeComponent = forwardRef((_, ref: Ref<SeatBadgeRef>) => {
     }
   }).current
 
-  const setIsAICMember =  useCallback((aicData?: IAICMemberData | undefined | null): void => {
+  const setIsAICMember =  useCallback((aicData?: IAICMemberData | null): void => {
     const value = parseBool(aicData?.aicActiveMember)
     badgeDataRef.isUserAICMember = value
     setIsUserAICMember(value)

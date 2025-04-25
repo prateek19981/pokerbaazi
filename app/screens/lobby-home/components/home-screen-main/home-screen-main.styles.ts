@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { fonts } from '@theme'
-import { HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@constants'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
@@ -11,7 +11,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   Container: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   RefreshControlStyle: {
@@ -23,13 +23,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     height: HEADER_HEIGHT,
     width: Device.screenWidth,
-    opacity: 1,
+    opacity: 1
   } as ViewStyle,
 
   HeaderBackgroundContainer: {
     position: 'absolute',
     zIndex: 1,
-    width: Device.screenWidth,
+    width: Device.screenWidth
   } as ViewStyle,
 
   HeaderBackground: {
@@ -44,7 +44,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HeaderBlurView: {
     height: '100%',
-    width: '100%',
+    width: '100%'
   } as ViewStyle,
 
   HeaderContainer: {
@@ -56,32 +56,32 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ScrollToTopButton: {
-    bottom: 140,
+    bottom: 140
   } as ViewStyle,
 
   ChatContainerStyle: {
-    bottom: 125 + Device.insetBottom / 2,
+    bottom: 125 + Device.insetBottom / 2
   } as ViewStyle,
 
   LeftContainerSmall: {
-    width: 100,
+    width: 100
   } as ViewStyle,
 
   LeftContainerLarge: {
-    width: 200,
+    width: 200
   } as ViewStyle,
 
   HeaderRightComponentContainer: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   AddCashButton: {
     borderRadius: 40,
     borderWidth: 1,
     borderColor: colors.palette.white,
-    padding: 5,
+    padding: 5
   } as ViewStyle,
 
   AddCashButtonFree: {
@@ -89,28 +89,28 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: colors.palette.greyB3,
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   AddCashAmountContainer: {
-    minWidth: 0,
+    minWidth: 0
   } as ViewStyle,
 
   AmountText: {
     color: colors.palette.white,
     fontSize: 13,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   AddCashText: {
     color: colors.palette.white,
     fontSize: 11,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   TableRoundButton: {
     height: 24,
-    width: 24,
+    width: 24
   } as ViewStyle,
 
   NotificationDot: {
@@ -120,7 +120,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.red06,
     height: 8,
     width: 8,
-    borderRadius: 4,
+    borderRadius: 4
   } as ViewStyle,
 
   UpdateNudgeContainer: {
@@ -140,7 +140,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Timer: {
-    color: colors.palette.black00,
-  } as TextStyle,
+    color: colors.palette.black00
+  } as TextStyle
 
 })

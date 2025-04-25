@@ -1,5 +1,5 @@
 import { getImage, SVGS } from '@assets'
-import { CustomImage, CustomImageBackground, CustomText, CustomView, HEADER_HEIGHT, IconHeader } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, CustomView, IconHeader } from '@components'
 import { colors, fonts } from '@theme'
 import { translate } from '@translate'
 import { Device } from '@utils'
@@ -7,6 +7,7 @@ import React from 'react'
 import { StyleSheet } from 'react-native'
 import Animated, { FadeOut } from 'react-native-reanimated'
 import { styles } from '../trophy-and-cabinet.styles'
+import { HEADER_HEIGHT } from '@constants'
 
 const introStyles = StyleSheet.create({
   IntroBackgroundContainer: {

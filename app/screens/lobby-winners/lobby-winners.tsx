@@ -5,7 +5,6 @@ import {
   CustomPlotlineWidget,
   CustomPressable,
   CustomShimmerPlaceholder,
-  HEADER_HEIGHT,
   LoadProgress,
   ReactNativeModal,
   ReanimatedFlatList,
@@ -17,6 +16,7 @@ import { config } from '@config'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { Device } from '@utils'
+import { HEADER_HEIGHT } from '@constants'
 import { observer } from 'mobx-react-lite'
 import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, RefreshControl, View, ViewStyle } from 'react-native'
@@ -35,7 +35,7 @@ export const LobbyWinners: FC = observer(() => {
   const store = useStores()
   const { winnersList, totalRecords } = store.WinnersStore
 
-  const { fetchPoyLeaderboardUserLists, currentUser } = store.PoyLeaderboardStore
+  const { fetchPoyLeaderboardUserLists } = store.PoyLeaderboardStore
 
   const [refreshing, setRefreshing] = useState(false)
   const [isLoadingMore, setLoadingMore] = useState(false)

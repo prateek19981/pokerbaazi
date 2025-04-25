@@ -1,4 +1,4 @@
-import { HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@constants'
 import { createStyleSheet } from '@theme'
 import { Device } from '@utils'
 import { ImageStyle, ViewStyle } from 'react-native'

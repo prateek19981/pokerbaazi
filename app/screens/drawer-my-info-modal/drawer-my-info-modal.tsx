@@ -3,8 +3,7 @@ import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import {
-  CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, LoadProgress, ScreenHeader,
-  CustomView, CustomShadowedView, AICMemberTag, AICTagTypes
+  CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, LoadProgress, ScreenHeader, AICMemberTag, AICTagTypes, AllInClubInfoPopUp
 } from '@components'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -15,9 +14,8 @@ import { AllAvatarImages, AvatarImageType, getAvatarImage } from '../../assets/i
 
 import { Device, FacebookSdkErrorCodes, FBSDKGraphRequestError, images, Logger, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { AccessToken, GraphRequest, GraphRequestManager, LoginManager } from 'react-native-fbsdk-next'
-import { translate } from '@translate'
 import { ACTIVE_AVATAR, FETCH_PROFILE_IMAGE, SNACKBAR_STATUS } from '@constants'
-import { DrawerUpdateUserAvatarProps, AvatarImageBackgroundProps, FooterProps, ConnectFacebookProps } from './drawer-my-info-modal.props'
+import { DrawerUpdateUserAvatarProps, AvatarImageBackgroundProps, FooterProps } from './drawer-my-info-modal.props'
 
 /**
  * Change avatar button
@@ -72,32 +70,33 @@ const AvatarImageBackground = React.memo((props: AvatarImageBackgroundProps) => 
  * switches to sync when login successful
  * DO NOT REMOVE: this component is commented in code due to some caching issues, this will be used when facebook pic feture goes live.
  */
-const ConnectFacebook = React.memo((props: ConnectFacebookProps) => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-  const { configEnabled = false, isExternalImageSelected, handleFacebookConnect, hanldleFacebookSync } = props
 
-  if (!configEnabled) return null
-  return (
-    <CustomView style={styles.FbBlockPadding32}>
-      {
-        isExternalImageSelected
-          ? <CustomTouchableOpacity style={styles.SyncTapContainer} onPress={hanldleFacebookSync}>
-            <CustomImage source={images.sync_dark} style={styles.SyncIcon}/>
-            <CustomText style={styles.SyncLabel}>{translate('facebookPicture.sync')}</CustomText>
-            {/* {fbAccessToken ? DisableOverlay : null} */}
-          </CustomTouchableOpacity>
-          : <CustomTouchableOpacity onPress={handleFacebookConnect}>
-            <CustomShadowedView style={styles.FbTapContainer}>
-              <CustomImage source={images.facebook_logo} style={styles.FbLogo}/>
-              <CustomText style={styles.FbLabel}>{translate('facebookPicture.useFacebookPic')}</CustomText>
-            </CustomShadowedView>
-          </CustomTouchableOpacity>
-      }
-    </CustomView>
+// const ConnectFacebook = React.memo((props: ConnectFacebookProps) => {
+//   const { colors, isDark } = useTheme()
+//   const styles = makeStyles(colors, isDark)
+//   const { configEnabled = false, isExternalImageSelected, handleFacebookConnect, hanldleFacebookSync } = props
 
-  )
-})
+//   if (!configEnabled) return null
+//   return (
+//     <CustomView style={styles.FbBlockPadding32}>
+//       {
+//         isExternalImageSelected
+//           ? <CustomTouchableOpacity style={styles.SyncTapContainer} onPress={hanldleFacebookSync}>
+//             <CustomImage source={images.sync_dark} style={styles.SyncIcon}/>
+//             <CustomText style={styles.SyncLabel}>{translate('facebookPicture.sync')}</CustomText>
+//             {/* {fbAccessToken ? DisableOverlay : null} */}
+//           </CustomTouchableOpacity>
+//           : <CustomTouchableOpacity onPress={handleFacebookConnect}>
+//             <CustomShadowedView style={styles.FbTapContainer}>
+//               <CustomImage source={images.facebook_logo} style={styles.FbLogo}/>
+//               <CustomText style={styles.FbLabel}>{translate('facebookPicture.useFacebookPic')}</CustomText>
+//             </CustomShadowedView>
+//           </CustomTouchableOpacity>
+//       }
+//     </CustomView>
+
+//   )
+// })
 
 const COLUMNS = Math.floor(Device.screenWidth / (AVATAR_BASE_RADIUS + 24))
 
@@ -123,7 +122,6 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
   const currentAvatarImage = store.AuthStore.avatarImage
   const currentActiveAvatar = store.AuthStore.activeAvatar
   const currentAvatarExternalImage = store.AuthStore.avatarExternalImage
-  const configEnabled = store.AppStaticConfigStore.facebookPictureConfig?.enabled
 
   const [currentSelectedIcon, setCurrentSelectedIcon] = useState<AvatarImageType>(currentAvatarImage)
   const [isExternalImageSelected, setIsExternalImageSelected] = useState(currentActiveAvatar === ACTIVE_AVATAR.EXTERNAL)
@@ -156,11 +154,31 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
   const renderItem = useCallback(({ item }) => {
     const isSelected = currentSelectedIcon === item && !isExternalImageSelected
     const onPress = () => {
-      console.log(item)
       setCurrentSelectedIcon(item)
       if (isExternalImageSelected || externalImage.length > 10) {
         setIsExternalImageSelected(false)
       }
+    }
+    const onPremiumPress = () => {
+      const bottomSheetData = {
+        id: 'AllInClubInfoPopUp',
+        header: '',
+        message: '',
+        children: (
+          <AllInClubInfoPopUp
+            isAicMember={false}
+            isPowerUp={false}
+            title={'All-IN CLUB Avatars'}
+            message={'These avatars are exclusive to ALL-IN CLUB members only.'}
+          />
+        ),
+        snapPoints: [220],
+        backgroundStyle: styles.BottomSheetBackgroundStyle,
+        animationConfigs: { duration: 300 },
+        containerStyle: styles.BottomSheetContainerStyle,
+        handleComponent: null
+      }
+      store?.ToasterStore.showBottomSheetDialog(bottomSheetData)
     }
     const isAicEnabledForTable = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable
     const isPremiumAvatar = aicPremium?.includes?.(Number(item.replace('image_avatar_', '')))
@@ -168,7 +186,7 @@ export const DrawerUpdateUserAvatar = observer((props: DrawerUpdateUserAvatarPro
     const isAICMember = store.AICStore.aicMemberData.aicActiveMember
     const isBasicMember = isPremiumAvatar && !isAICMember
     return (
-      <CustomTouchableOpacity disabled={isBasicMember} onPress={onPress} style={styles.AvatarContainer}>
+      <CustomTouchableOpacity onPress={isBasicMember ? onPremiumPress : onPress} style={styles.AvatarContainer}>
         <IconAvatar showRing={isSelected} style={styles.AvatarImage} icon={item} />
         {isPremiumAvatar && <AICMemberTag type={AICTagTypes.Avatar} isAICMember={isAICMember} />}
         {isSelected || isBasicMember ? <View style={[styles.Overlay, isPremiumAvatar && !isAICMember && styles.DisabledOverlay]} /> : null}

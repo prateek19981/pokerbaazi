@@ -1,7 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
-import { HEADER_HEIGHT } from '@components'
 
 export const makeStyles = (colors) => StyleSheet.create({
   MainContainer: {
@@ -85,7 +84,7 @@ export const makeStyles = (colors) => StyleSheet.create({
     marginHorizontal: 2
   },
   RightPart: {
-    transform: [{ rotateZ: '180deg'}],
+    transform: [{ rotateZ: '180deg' }],
     flexDirection: 'row',
     alignItems: 'center'
   },

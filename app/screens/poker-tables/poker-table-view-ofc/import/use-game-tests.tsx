@@ -134,11 +134,11 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
   }
 
   const opponentPowerUp = () => {
-    table?.c?.fireAnimationEvent(OpenFaceEvents.AicUpdatePlayerStatus, { userName: 'user655', userId: 10655, isActiveAicMember: true, membershipExpiryDate: '2026-02-21', isPowerActive: true, powerUpEndTime: '2026-02-21', showPowerUpAnimation: true, powerUpAnimationEnded: false })
+    table?.c?.fireAnimationEvent(OpenFaceEvents.AicUpdateLatestStatus, { seatId: 2, userId: 4543965, data: { aicActiveMember: true, membershipExpiryDate: '2026-02-21', isPowerActive: true, powerUpEndTime: '2026-02-21', showPowerUpAnimation: true, powerUpAnimationEnded: false, isTourney: false, isOpponent: true } })
   }
 
   const opponentPowerDown = () => {
-    table?.c?.fireAnimationEvent(OpenFaceEvents.AicUpdatePlayerStatus, { userName: 'user655', userId: 10655, isActiveAicMember: true, membershipExpiryDate: '2026-02-21', isPowerActive: false, powerUpEndTime: '2026-02-21', showPowerUpAnimation: false, powerUpAnimationEnded: false })
+    table?.c?.fireAnimationEvent(OpenFaceEvents.AicUpdateLatestStatus, { seatId: 2, userId: 4543965, data: { aicActiveMember: true, membershipExpiryDate: '2026-02-21', isPowerActive: false, powerUpEndTime: '2026-02-21', showPowerUpAnimation: false, powerUpAnimationEnded: false, isTourney: false, isOpponent: true } })
   }
 
   const cachedButtons = useMemo(() => (

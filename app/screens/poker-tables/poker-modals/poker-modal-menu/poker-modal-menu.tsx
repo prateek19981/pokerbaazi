@@ -9,7 +9,6 @@ import {
   CustomImageRef,
   CustomText,
   CustomTouchableOpacity,
-  Divider,
   HeaderAddCashButton,
   Icon,
   IconAvatar,
@@ -78,7 +77,7 @@ export const PowerUpActivationContainer = ({ gameState, allInClubData, activateP
   const getEndTime = useRef((powerUpEndTime: string): string => {
     if (!powerUpEndTime) return 'NA'
 
-    const hoursRemaining = (new Date(powerUpEndTime).getTime() - new Date().getTime()) / (1000 * 60 * 60)
+    const hoursRemaining = (new Date(powerUpEndTime).getTime() - Date.now()) / (1000 * 60 * 60)
     const absoluteHours = Math.floor(hoursRemaining)
     if (absoluteHours < 0) return 'NA'
 
@@ -99,10 +98,10 @@ export const PowerUpActivationContainer = ({ gameState, allInClubData, activateP
     }
   }).current
 
-  const isPowerActivated = isPowerActive && new Date(powerUpEndTime).getTime() > new Date().getTime()
+  const isPowerActivated = isPowerActive && new Date(powerUpEndTime).getTime() > Date.now()
   const remainingPowerUpCount = totalPowerUpCount - powerUpUsedCount
   return (
-    gameState?.userSeated && !(gameState?.isPracticeGame || gameState?.isZoomGame || gameState?.isTourney) && (aicActiveMember || isPowerActivated) && <View style={styles.MenuOptionsContainer}>
+    gameState?.userSeated && !(gameState?.isPracticeGame || gameState?.isZoomGame || gameState?.isTourney) && (aicActiveMember || isPowerActivated) && <View style={[styles.MenuOptionsContainer, gameState.isOFC && styles.OfcMenuOptionsContainer]}>
       <View style={styles.PowerUpContainer}>
         <View style={styles.PowerUpInfoContainer}>
           <View style={styles.PowerUpHeaderContainer}>
@@ -112,24 +111,28 @@ export const PowerUpActivationContainer = ({ gameState, allInClubData, activateP
           <View style={styles.PowerUpInfo}>
             <CustomFastText style={styles.PowerUpInfoText}>{remainingPowerUpCount}/{totalPowerUpCount}</CustomFastText>
             <View style={styles.PowerUpBars}>
-              {Array.from(Array(totalPowerUpCount).keys()).map(number => <View key={number} style={[styles.PowerUpBar, number < remainingPowerUpCount && styles.ActivePowerUpBar]} />)}
+              {Array.from(Array(totalPowerUpCount || 20).keys()).map(number => <View key={number} style={[styles.PowerUpBar, number < remainingPowerUpCount && styles.ActivePowerUpBar]} />)}
             </View>
           </View>
         </View>
-        <CustomTouchableOpacity disabled={isPowerActivated || !remainingPowerUpCount} activeOpacity={1} onPress={activatePowerUp} style={[styles.PowerUpActionContainer, isPowerActivated && styles.RemainingTimeActionContainer]}>
-          {!isPowerActivated
-            ? <View style={styles.ActivateContainer}>
-              <CustomImage source={getImage('aic_power_up_icon')} contentFit={'contain'} style={styles.PowerUpIcon} />
-              <CustomFastText style={[styles.ActivateText, !remainingPowerUpCount && styles.DeactivateText]}>Activate</CustomFastText>
-            </View>
-            : <View style={styles.RemainingTimeContainer}>
-              <CustomFastText style={styles.RemainingText}>Ends In</CustomFastText>
-              <View style={styles.RemainingTimeBlock}>
-                <Icon name={'clock-processing'} size={10} color={colors.palette.orangeE5B} />
-                <CustomFastText style={styles.RemainingTime}>{getEndTime(powerUpEndTime)}</CustomFastText>
+        {
+          isPowerActivated
+            ? (
+              <View style={styles.RemainingTimeActionContainer}>
+                <CustomFastText style={styles.RemainingText}>Ends In</CustomFastText>
+                <View style={styles.RemainingTimeBlock}>
+                  <Icon name={'clock-processing'} size={10} color={colors.palette.orangeE5B} />
+                  <CustomFastText style={styles.RemainingTime}>{getEndTime(powerUpEndTime)}</CustomFastText>
+                </View>
               </View>
-            </View>}
-        </CustomTouchableOpacity>
+            )
+            : (
+              <CustomTouchableOpacity disabled={!remainingPowerUpCount} activeOpacity={1} onPress={activatePowerUp} style={styles.PowerUpActionContainer}>
+                <CustomImage source={getImage('aic_power_up_icon')} contentFit={'contain'} style={styles.PowerUpIcon} />
+                <CustomFastText style={[styles.ActivateText, !remainingPowerUpCount && styles.DeactivateText]}>Activate</CustomFastText>
+              </CustomTouchableOpacity>
+            )
+        }
         <CustomImage style={styles.PowerUpContainerBackground} source={getImage('aic_power_up_info_background')} contentFit={'fill'} />
       </View>
     </View>
@@ -167,7 +170,6 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const [itemsList, setActiveItems] = useState<ItemType[]>([])
 
   const {
-    learnVideoConfig = { videoUrlEn: '', videoAspectRatio: 0.46 },
     gameTableConfig = { showStraddleInMenu: false, chipsOffloadEnabled: false },
     splashThePotConfig = { isSplashEnabled: false }
   } = store.AppStaticConfigStore
@@ -577,14 +579,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
     const bottomSheetId = 'activate-power-up'
 
-    const onCancel = () => {
+    const onCancel = (): void => {
       store.ToasterStore.removeBottomSheetDialog(bottomSheetId)
       trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_POWERUP_MODAL_CLICKED, store.AuthStore, {
         cta: 'cancel'
       })
     }
 
-    const handleProceed = async () => {
+    const handleProceed = async (): Promise<void> => {
       onCancel()
       trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_POWERUP_MODAL_CLICKED, store.AuthStore, {
         cta: 'proceed'
@@ -634,7 +636,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       </CustomTouchableOpacity>
 
       <ScrollView {...props}>
-        {!!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable && <PowerUpActivationContainer gameState={gameState} allInClubData={store.AICStore.aicMemberData} activatePowerUp={activatePowerUp} />}
+        {store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable ? <PowerUpActivationContainer gameState={gameState} allInClubData={store.AICStore.aicMemberData} activatePowerUp={activatePowerUp} /> : null}
         <View style={styles.MenuOptionsContainer}>
           <CustomTouchableOpacity onPress={onGoBackToLobby} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
             <Icon name={'table-drawer-back-to-lobby'} color={colors.palette.white} size={20} />

@@ -47,19 +47,24 @@ export const aicConfig = {
       message2: 'Activate Power-Up mode and boost your earned cashback.'
     }
   },
+  discountChipAIC: 'ALL-IN CLUB',
+  discountChipNonAIC: 'Get this at Special Price',
+  allInClub: 'ALL-IN CLUB',
   aicJoinButtonText: 'Join Now',
   aicJoinViewMoreText: 'View More',
   aicBuyinModalHeading: 'Join the ALL-IN CLUB',
   aicBuyinModalSubHeading1: 'Discounted buy-ins for ALL-IN CLUB Members',
   aicBuyinModalSubHeading2: 'ALL-IN CLUB Privileges',
   aicBuyinModalFooterText: 'This is an invite only membership',
+  aicDiscountTitle: 'ALL-IN CLUB Discount Applicable',
+  discountExcludeMsg: 'Discounts Exclude Re-buys',
   aicBuyinBenefits: [
     {
       icon: 'image_rakeback_icon',
       text: 'Up to 10% cashback on all gameplay'
     },
     {
-      icon: 'aic_gaming_experience_icon',
+      icon: 'aic_gaming_experience_icon_white',
       text: 'Access exclusive emojis & throwables'
     },
     {

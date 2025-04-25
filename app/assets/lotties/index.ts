@@ -51,6 +51,9 @@ export const Emojis = {
   Emoji52: { uri: 'emoji_lottie_52.lottie' },
   Emoji53: { uri: 'emoji_lottie_53.lottie' },
 
+  Emoji54: { uri: 'emoji_lottie_54.lottie' },
+  Emoji55: { uri: 'emoji_lottie_55.lottie' },
+
   // AIC Emojis
   Emoji1001: { uri: 'emoji_lottie_1001.lottie' },
   Emoji1002: { uri: 'emoji_lottie_1002.lottie' },
@@ -84,8 +87,6 @@ export const Throwables = {
   Emoji2002: { uri: 'emoji_lottie_2002.lottie' },
   Emoji2003: { uri: 'emoji_lottie_2003.lottie' },
   Emoji2004: { uri: 'emoji_lottie_2004.lottie' },
-  Emoji2005: { uri: 'emoji_lottie_2005.lottie' },
-  Emoji2006: { uri: 'emoji_lottie_2006.lottie' },
 
   // Testing
   Emoji200: { uri: 'emoji_lottie_200.lottie' },
@@ -275,6 +276,7 @@ export const Lotties = {
 
   /** All-In Club */
   AicSelfPowerUp: { uri: 'aic_self_power_up.lottie' },
+  AicOfpSelfPowerUp: { uri: 'aic_ofp_self_power_up.lottie' },
   AicOpponentPowerUp: { uri: 'aic_opponent_power_up.lottie' },
   AicPowerUpParticles: { uri: 'aic_power_up_particles.lottie' },
   AicSelfPowerUpDrop: { uri: 'aic_self_power_up_drop.lottie' },

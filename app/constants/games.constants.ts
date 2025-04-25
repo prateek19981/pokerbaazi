@@ -1,6 +1,7 @@
 import { colors } from '@theme'
 import { getImage } from '@assets'
 import { convertNumberToCommasKLC, Device } from '@utils'
+import { ColorValue, ImageURISource } from 'react-native'
 
 export const MAX_OPEN_TABLES = 3
 
@@ -270,7 +271,7 @@ export const MINI_GAME_TYPE = {
   21: 'SUPER_HOLDEM'
 }
 
-export const getOFCGameTypeShadow = (fantasyGroupId: number) => {
+export const getOFCGameTypeShadow = (fantasyGroupId: number): ColorValue => {
   switch (fantasyGroupId) {
     case 1:
       return colors.palette.blue47

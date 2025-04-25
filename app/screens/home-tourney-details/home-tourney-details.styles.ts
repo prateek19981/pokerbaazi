@@ -1,4 +1,4 @@
-import { HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@constants'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
@@ -31,12 +31,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BlurModalButton: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   LargeIcon: {
     width: 24,
-    height: 24,
+    height: 24
   } as ImageStyle,
 
   TourneyDetailNameText: {

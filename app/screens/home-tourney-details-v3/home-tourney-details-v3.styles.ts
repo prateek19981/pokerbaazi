@@ -1,5 +1,5 @@
-import { HEADER_HEIGHT } from '@components'
-import { colors, fonts } from '@theme'
+import { HEADER_HEIGHT } from '@constants'
+import { fonts } from '@theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({

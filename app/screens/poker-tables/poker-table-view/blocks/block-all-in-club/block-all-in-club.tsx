@@ -1,5 +1,6 @@
 import React, { forwardRef, JSX, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { CustomImage, CustomTouchableOpacity, CustomView } from '@components'
+import { View } from 'react-native'
+import { CustomImage, CustomView } from '@components'
 import { getImage } from '@assets'
 import { styles } from './block-all-in-club.styles'
 import { POWER_UP_DURATION, PowerUpDetails } from './components/power-up-details/power-up-details'
@@ -35,9 +36,7 @@ export const BlockAllInClub = observer(forwardRef((props: BlockAllInClubProps, r
         powerUpDetailsRef.current?.animateTarget(data)
       }
       clearTimeout(timeout.current ?? undefined)
-      timeout.current = setTimeout(() => {
-        powerUpDetailsRef.current?.resetAnimation(true)
-      }, POWER_UP_DURATION * 3) as Timeout
+      timeout.current = setTimeout(() => powerUpDetailsRef.current?.resetAnimation(true), POWER_UP_DURATION * 3) as Timeout
     } else if (!isVisible) {
       setIsVisible(true)
     }
@@ -62,9 +61,9 @@ export const BlockAllInClub = observer(forwardRef((props: BlockAllInClubProps, r
   const calculateAndDisplayPowerUpDetails = useCallback((): void => {
     if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) return
 
-    const timeLeft = new Date(aicMemberData.powerUpEndTime).getTime() - new Date().getTime()
-    const timeLeftInMins = (new Date(aicMemberData.powerUpEndTime).getTime() - new Date().getTime()) / (1000 * 60)
-    const isPowerActive = aicMemberData.isPowerActive && new Date(aicMemberData.powerUpEndTime).getTime() > new Date().getTime()
+    const timeLeft = new Date(aicMemberData.powerUpEndTime).getTime() - Date.now()
+    const timeLeftInMins = (new Date(aicMemberData.powerUpEndTime).getTime() - Date.now()) / (1000 * 60)
+    const isPowerActive = aicMemberData.isPowerActive && new Date(aicMemberData.powerUpEndTime).getTime() > Date.now()
 
     if (isPowerActive && !isPowerActiveShown.current) {
       show({ header: 'Power-Up', message: 'Active', slot: TimeSlots.SlotDefault })
@@ -107,13 +106,13 @@ export const BlockAllInClub = observer(forwardRef((props: BlockAllInClubProps, r
   }
 
   return (
-    <CustomTouchableOpacity onPress={() => {}} activeOpacity={0.8} style={[table.isOFC ? styles.BlockAllInClubOFC : styles.BlockAllInClub, table.isTableAllInFold && styles.AOFBlockAllInClub]}>
+    <View style={[styles.BlockAllInClub, table.isOFC && styles.OFCBlockAllInClub, (table.isTableAllInFold || table.isSuperHoldem) && styles.AOFBlockAllInClub]}>
       <CustomView style={styles.BlockAllInClubDetails}>
         <PowerUpDetails ref={powerUpDetailsRef} setIsVisible={setIsVisible} />
       </CustomView>
       <CustomView style={styles.PowerUpIconContainer}>
         <CustomImage source={getImage('aic_power_up_icon')} contentFit={'contain'} style={styles.PowerUpIcon} />
       </CustomView>
-    </CustomTouchableOpacity>
+    </View>
   )
 }))

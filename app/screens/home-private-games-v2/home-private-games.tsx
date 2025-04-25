@@ -7,7 +7,6 @@ import {
   CustomFastText,
   CustomText,
   CustomTouchableOpacity,
-  HEADER_HEIGHT,
   HeaderAddCashButton,
   Icon,
   IconHeader,
@@ -31,6 +30,7 @@ import { PrivateTablesLoader } from './components/private-tables-loader/private-
 import { WelcomePrivateTables } from './components/welcome-private-table/welcome-private-table'
 import { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 import { delay, GameLobbyUtils, images } from '@utils'
+import { HEADER_HEIGHT } from '@constants'
 
 enum PRIVATE_TABLES_LIST_ITEM_TYPE {
   HOSTED = 'Hosted Tables',

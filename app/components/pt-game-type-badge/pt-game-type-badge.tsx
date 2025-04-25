@@ -2,7 +2,7 @@ import { CustomFastText, CustomImage, CustomText, CustomView } from '@components
 import React from 'react'
 import { ViewStyle } from 'react-native'
 
-import { GAME_ID, GameVariantColorPresets, GameVariants } from '../../constants/games.contants'
+import { GAME_ID, GameVariantColorPresets, GameVariants } from '@constants'
 import { useTheme } from '@theme'
 import { makeStyles } from './pt-game-type-badge.styles'
 import { images } from '@utils'

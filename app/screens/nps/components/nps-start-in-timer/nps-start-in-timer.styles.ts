@@ -1,4 +1,4 @@
-import { HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@constants'
 import { createStyleSheet } from '@theme'
 
 export const makeStyles = createStyleSheet((colors) => ({

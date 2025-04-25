@@ -81,6 +81,16 @@ export const GamePlayer = forwardRef((props: GamePlayerProps, ref: ForwardedRef<
       scaleY: 0.9
     })
 
+  const setAICData = useRef((aicData?: IAICMemberData | undefined | null): void => {
+    if (!playerSeatRef.current?.getVisibility()) {
+      return
+    }
+    playerSeatRef.current?.setIsAICMember(aicData)
+    if (aicData) {
+      handleAICPowerUpParticles(aicData)
+    }
+  }).current
+
   const getUsername = () => playerSeatRef.current?.getUsername?.()
 
   const setUsername = (value: string) => {
@@ -105,6 +115,8 @@ export const GamePlayer = forwardRef((props: GamePlayerProps, ref: ForwardedRef<
     if (!value) {
       playerSeatRef.current?.setUsername('')
       playerSeatRef.current?.setBalance('')
+      aicPowerUpParticlesRef.current?.setAicInfo(false, false)
+      setAICData(null)
     }
   }
 
@@ -141,13 +153,6 @@ export const GamePlayer = forwardRef((props: GamePlayerProps, ref: ForwardedRef<
       setTimeout(() => {
         aicPowerUpParticlesRef.current?.setAicInfo(false, false)
       }, OPPONENT_POWER_UP_RESET_DELAY)
-    }
-  }).current
-
-  const setAICData =  useRef((aicData?: IAICMemberData | undefined | null): void => {
-    playerSeatRef.current?.setIsAICMember(aicData)
-    if (aicData) {
-      handleAICPowerUpParticles(aicData)
     }
   }).current
 

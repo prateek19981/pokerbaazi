@@ -1,8 +1,8 @@
 import { Device } from '@baazi-games/rn-utils-device'
-import { HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@constants'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { POPUP_WIDTH } from '../../screens/poker-tables/poker-modals/constants.ts'
+import { POPUP_WIDTH } from '../../screens/poker-tables/poker-modals/constants'
 
 const RANK_WIDTH = 70
 const SKILL_SCORE_WIDTH = 78

@@ -372,7 +372,7 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="CashLeaderboardListing" getComponent={() => Screens.CashLeaderboardListing} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="FTDBonusDetails" getComponent={() => Screens.FTDBonusDetails} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerMyInfo" getComponent={() => Screens.DrawerMyInfo} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerUpdateUserAvatar" getComponent={() => Screens.DrawerUpdateUserAvatar} options={styles.baseModalConfig} />
+          <LobbyStack.Screen name="DrawerUpdateUserAvatar" getComponent={() => Screens.DrawerUpdateUserAvatar} options={{ ...styles.baseModalConfig, presentation: 'containedModal' }} />
           <LobbyStack.Screen name="DrawerMyTickets" getComponent={() => Screens.DrawerMyTickets} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PoyLeaderboard" getComponent={() => Screens.PoyLeaderboard} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PoyLeaderboardInfo" getComponent={() => Screens.PoyLeaderboardInfo} options={styles.mainScreenConfig} />

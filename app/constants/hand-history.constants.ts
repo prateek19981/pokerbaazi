@@ -1,7 +1,8 @@
 import { colors } from '@theme'
+import { JSX } from 'react'
 import { TableHistoryList } from '../screens/drawer-hand-history/components'
 import { SNACKBAR_STATUS } from './snackbar-dialog.constants'
-import { API_GAME_TYPES } from './games.contants'
+import { API_GAME_TYPES } from './games.constants'
 import { ToasterPriority } from './toaster.constants'
 import { HAND_HISTORY_TABS } from './navigation.constants'
 import { SnackbarData } from 'app/models/toaster'
@@ -13,7 +14,14 @@ export enum SortingFilterDays {
   lastThirtyDays = 'Last 30 Days',
 }
 
-export const HAND_HISTORY_TABS_CONFIG: any[] = [
+type HandHistoryTabType = {
+  name: string
+  component: JSX.Element | ((props: { gameType: string }) => JSX.Element)
+  options: { title: string }
+  initialProps: { gameType: string }
+}
+
+export const HAND_HISTORY_TABS_CONFIG: HandHistoryTabType[] = [
   {
     name: HAND_HISTORY_TABS.cashGames.name,
     component: TableHistoryList,

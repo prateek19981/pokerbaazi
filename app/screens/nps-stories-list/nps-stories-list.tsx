@@ -1,10 +1,11 @@
-import React, { useCallback, useRef, useState, useEffect, memo } from 'react'
-import {CustomFlatList, CustomView, HEADER_HEIGHT, LoadProgress, ScreenHeader } from '@components'
+import React, { useCallback, useRef, useState, useEffect } from 'react'
+import { CustomFlatList, CustomView, LoadProgress, ScreenHeader } from '@components'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { styles } from './nps-stories-list-styles'
 import { RefreshControl, ViewStyle } from 'react-native'
 import { useStores } from '@models'
+import { HEADER_HEIGHT } from '@constants'
 import { colors } from '@theme'
 import { NpsStoriesListThumbnail } from './components/nps-stories-list-thumbnail'
 import { translate } from '@translate'
@@ -67,7 +68,7 @@ export const NpsStoriesList = observer((props: NpsStoriesListInterface) => {
 
   const renderItem = useCallback(
     ({ item }) => <NpsStoriesListThumbnail key={item.id} shortsData={item} onPress={() => onPressShortsItem(item)} />,
-    [npsShortVideo, onPressShortsItem],
+    [npsShortVideo, onPressShortsItem]
   )
   const onRefresh = useRef(async () => {
     setRefreshing(true)
@@ -77,17 +78,18 @@ export const NpsStoriesList = observer((props: NpsStoriesListInterface) => {
 
   const EmptyListComponent: React.FC = () => (
     <NpsStoriesListEmptyComponent
-      lottieSource={images['image_poker_tv_no_content']}
-      errorInfo={translate(`pokerTv.noContentAvailable`)}
+      lottieSource={images.image_poker_tv_no_content}
+      errorInfo={translate('pokerTv.noContentAvailable')}
     />
   )
 
   return (
     <CustomView style={styles.Container}>
       <ScreenHeader title={'Players Stories'} containerStyle={styles.HeaderContainerStyle} />
-      {isLoading ? (
-        <LoadProgress />
-      )
+      {isLoading
+        ? (
+          <LoadProgress />
+        )
         : (
           <CustomFlatList
             numColumns={2}

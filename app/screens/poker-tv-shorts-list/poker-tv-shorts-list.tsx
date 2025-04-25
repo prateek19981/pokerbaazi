@@ -1,5 +1,5 @@
-import React, { useCallback, useRef, useState, useEffect, memo } from 'react'
-import { CollapsibleText, CustomFlatList, CustomView, GenericErrorLottie, HEADER_HEIGHT, LoadProgress, ScreenHeader } from '@components'
+import React, { useCallback, useRef, useState, useEffect } from 'react'
+import { CollapsibleText, CustomFlatList, CustomView, LoadProgress, ScreenHeader } from '@components'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { styles } from './poker-tv-shorts-list.styles'
@@ -11,6 +11,8 @@ import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { images } from '@utils'
+import { HEADER_HEIGHT } from '@constants'
+
 import { PokerTvEmptyListComponent } from '../poker-tv-home/components'
 
 interface PokerTvSeriesInterface {
@@ -46,7 +48,7 @@ export const PokerTvShortsList = observer((props: PokerTvSeriesInterface) => {
             subSeriesId,
             'sub_series',
             store.AppStateStore.appLanguage,
-            store.PokerTvStore?.selectedTab,
+            store.PokerTvStore?.selectedTab
           )
           setSelectedSubSeries(response)
         } else {
@@ -55,7 +57,7 @@ export const PokerTvShortsList = observer((props: PokerTvSeriesInterface) => {
         isInitialDataFetched.current = true
         setLoading(false)
       })()
-    }, []),
+    }, [])
   )
 
   useEffect(() => {
@@ -73,15 +75,15 @@ export const PokerTvShortsList = observer((props: PokerTvSeriesInterface) => {
         shortsItem: item,
         subSeriesId: selectedSubSeries?.id,
         subSeriesName: selectedSubSeries?.title,
-        seriesName: pokerTvSeriesShortsList?.title,
+        seriesName: pokerTvSeriesShortsList?.title
       })
     },
-    [selectedSubSeries],
+    [selectedSubSeries]
   )
 
   const renderItem = useCallback(
     ({ item }) => <PokerTvShortsThumbnail key={item.id} shortsData={item} onPress={() => onPressShortsItem(item)} />,
-    [selectedSubSeries?.shorts, onPressShortsItem],
+    [selectedSubSeries?.shorts, onPressShortsItem]
   )
 
   const ListHeaderComponent = () => (
@@ -114,33 +116,35 @@ export const PokerTvShortsList = observer((props: PokerTvSeriesInterface) => {
   return (
     <CustomView style={styles.Container}>
       {showHeader && <ScreenHeader title={selectedSubSeries?.title} containerStyle={styles.HeaderContainerStyle} isModal={false} />}
-      {isLoading ? (
-        <LoadProgress />
-      ) : (
-        <CustomFlatList
-          numColumns={3}
-          ListHeaderComponent={ListHeaderComponent}
-          contentContainerStyle={styles.ListContentContainer}
-          data={selectedSubSeries?.shorts}
-          columnWrapperStyle={styles.ListContainer}
-          renderItem={renderItem}
-          style={listStyle}
-          ListEmptyComponent={
-            <PokerTvEmptyListComponent
-              lottieSource={images['image_poker_tv_no_content']}
-              errorInfo={translate(`pokerTv.noContentAvailable`)}
-            />
-          }
-          refreshControl={
-            <RefreshControl
-              refreshing={isRefreshing}
-              onRefresh={onRefresh}
-              progressViewOffset={HEADER_HEIGHT}
-              tintColor={colors.palette.white}
-            />
-          }
-        />
-      )}
+      {isLoading
+        ? (
+          <LoadProgress />
+        )
+        : (
+          <CustomFlatList
+            numColumns={3}
+            ListHeaderComponent={ListHeaderComponent}
+            contentContainerStyle={styles.ListContentContainer}
+            data={selectedSubSeries?.shorts}
+            columnWrapperStyle={styles.ListContainer}
+            renderItem={renderItem}
+            style={listStyle}
+            ListEmptyComponent={
+              <PokerTvEmptyListComponent
+                lottieSource={images.image_poker_tv_no_content}
+                errorInfo={translate('pokerTv.noContentAvailable')}
+              />
+            }
+            refreshControl={
+              <RefreshControl
+                refreshing={isRefreshing}
+                onRefresh={onRefresh}
+                progressViewOffset={HEADER_HEIGHT}
+                tintColor={colors.palette.white}
+              />
+            }
+          />
+        )}
     </CustomView>
   )
 })

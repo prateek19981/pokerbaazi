@@ -6,8 +6,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 20,
-    gap: 16
+    paddingVertical: 20
   } as ViewStyle,
   Pattern: {
     position: 'absolute',

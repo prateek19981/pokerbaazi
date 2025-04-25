@@ -24,7 +24,7 @@ const SCALE_OUTPUT_RANGE = [1, 1, 1.2, 0.5]
 const OPACITY_OUTPUT_RANGE = [0, 1, 0.8, 0]
 const PERIMETER_POINTS_COUNT = 100
 const INITIAL_BORDER_OPACITY = 0.5
-const POWER_UP_FINISH_DURATION = POWER_UP_DURATION * 1.5
+export const POWER_UP_FINISH_DURATION = POWER_UP_DURATION * 1.4
 
 export const PokerModalPowerUp = forwardRef((props: PokerModalAicPowerUpProps, ref: Ref<PokerModalAicPowerUpRef>) => {
 
@@ -52,7 +52,7 @@ export const PokerModalPowerUp = forwardRef((props: PokerModalAicPowerUpProps, r
       const aicData: IAICMemberData = {
         isOpponent: false,
         showPowerUpAnimation: true,
-        powerUpAnimationEnded: true,
+        powerUpAnimationEnded: !table.isOFC,
         aicActiveMember: true,
         membershipExpiryDate: '',
         isPowerActive: true,
@@ -78,9 +78,19 @@ export const PokerModalPowerUp = forwardRef((props: PokerModalAicPowerUpProps, r
     }
   })
 
-  const powerUpBorderAnimatedStyle = useAnimatedStyle(() => ({
-    opacity: borderOpacity.value
-  }))
+  const ofpPowerUpTextAnimatedStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(timeline.value, TIMELINE_INPUT_RANGE, OPACITY_OUTPUT_RANGE)
+    return {
+      opacity
+    }
+  })
+
+  const powerUpBorderAnimatedStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(timeline.value, TIMELINE_INPUT_RANGE, OPACITY_OUTPUT_RANGE)
+    return {
+      opacity: !opacity ? 0 : borderOpacity.value
+    }
+  })
 
   useEffect(() => {
     if (isVisible) {
@@ -126,7 +136,7 @@ export const PokerModalPowerUp = forwardRef((props: PokerModalAicPowerUpProps, r
       onModalHide={() => setIsVisible(false)}
     >
       <CustomLottieView
-        source={Lotties.AicSelfPowerUp}
+        source={table.isOFC ? Lotties.AicOfpSelfPowerUp : Lotties.AicSelfPowerUp}
         autoPlay={true}
         loop={false}
         ref={selfPowerUpLottieRef}
@@ -134,10 +144,10 @@ export const PokerModalPowerUp = forwardRef((props: PokerModalAicPowerUpProps, r
         onAnimationFinish={hide}
         style={styles.LottieView}
       />
-      {!table.isOFC && <Reanimated.View entering={FadeIn} style={[styles.PowerUpTextContainer, powerUpTextAnimatedStyle]}>
-        <CustomFastText style={styles.PowerUpText}>POWER-UP</CustomFastText>
+      <Reanimated.View entering={FadeIn} style={[styles.PowerUpTextContainer, table.isOFC && styles.PowerUpOfpTextContainer, table.isOFC ? ofpPowerUpTextAnimatedStyle : powerUpTextAnimatedStyle]}>
+        <CustomFastText style={styles.PowerUpText}>POWERUP</CustomFastText>
         <CustomFastText style={[styles.PowerUpText, styles.PowerUpActiveText]}>ACTIVE</CustomFastText>
-      </Reanimated.View>}
+      </Reanimated.View>
       <Reanimated.View style={[styles.PowerUpContainer, powerUpBorderAnimatedStyle]}>
         <CustomImage style={styles.PowerUpBorder} contentFit={'contain'} source={getImage('aic_self_power_up_border')} />
         <CustomImage style={styles.PowerUpBorder} contentFit={'contain'} source={getImage('aic_self_power_up_border')} />

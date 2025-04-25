@@ -1,13 +1,13 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@constants'
 import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderBackgroundContainer: {
     position: 'absolute',
     zIndex: 1,
-    width: Device.screenWidth,
+    width: Device.screenWidth
   } as ViewStyle,
 
   HeaderBackground: {
@@ -35,18 +35,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 2
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-    elevation: 4.5,
+    elevation: 4.5
   } as ViewStyle,
 
   TableRoundButton: {
     justifyContent: 'center',
     alignItems: 'center',
     height: 32,
-    width: 24,
+    width: 24
   },
 
   IconMore: {
@@ -56,7 +56,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   DropDownContentContainer: {
     justifyContent: 'flex-start',
-    paddingVertical: 12,
+    paddingVertical: 12
   } as ViewStyle,
 
   DropDownItem: {
@@ -64,7 +64,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center',
     paddingHorizontal: 15,
-    paddingVertical: 12,
+    paddingVertical: 12
   } as ViewStyle,
 
   DropDownText: {
@@ -75,7 +75,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   IconStyleDropDown: {
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
   },
 
   HeaderOverflow: {
@@ -83,11 +83,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     height: HEADER_HEIGHT,
     width: Device.screenWidth,
-    opacity: 1,
+    opacity: 1
   } as ViewStyle,
 
   ImageContainer: {
-    overflow: 'hidden',
+    overflow: 'hidden'
   } as ViewStyle,
 
   CenterComponent: {
@@ -95,13 +95,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     alignSelf: 'center',
-    alignContent: 'center',
+    alignContent: 'center'
   } as ViewStyle,
 
   CenterComponentText: {
     fontSize: 16,
     color: colors.palette.white,
-    fontFamily: fonts.medium,
-  } as TextStyle,
+    fontFamily: fonts.medium
+  } as TextStyle
 
 })

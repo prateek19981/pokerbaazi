@@ -24,12 +24,8 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: AVATAR_RING_SIZE,
     height: AVATAR_RING_HEIGHT,
-    bottom : 0
+    bottom: 0
   },
-
-  PowerUpActiveRing: {
-    bottom: null
-  } as ImageStyle,
 
   Avatar: {
     width: AVATAR_SIZE,

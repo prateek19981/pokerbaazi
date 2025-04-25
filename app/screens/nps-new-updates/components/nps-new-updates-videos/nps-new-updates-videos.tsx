@@ -1,23 +1,14 @@
-import {
-  CollapsibleText,
-  CustomFlatList,
-  CustomView,
-  HEADER_HEIGHT,
-  LoadProgress,
-  ScreenHeader,
-  VideoComponent
-} from '@components'
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { styles } from './nps-new-updates-videos.styles'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { RefreshControl, ViewStyle } from 'react-native'
+import { CustomFlatList, CustomView, LoadProgress, VideoComponent } from '@components'
+import { HEADER_HEIGHT, POKER_TV_SERIES_NAVIGATION_TYPE } from '@constants'
 import { useStores } from '@models'
-import { POKER_TV_SECTIONS, POKER_TV_SERIES_CONTENT_TYPE, POKER_TV_SERIES_NAVIGATION_TYPE, SNACKBAR_STATUS } from '@constants'
-import { PokerTvFilterRow } from '../../../poker-tv-series-details/components'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { RefreshControl, ViewStyle } from 'react-native'
 import { PokerTvEmptyListComponent } from '../../../poker-tv-home/components'
+import { styles } from './nps-new-updates-videos.styles'
 
 export interface Video {
   description: string

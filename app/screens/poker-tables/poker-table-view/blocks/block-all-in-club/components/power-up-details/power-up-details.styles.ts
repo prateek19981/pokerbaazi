@@ -3,8 +3,7 @@ import { Z_INDEX_BLOCKS } from '../../../../poker-table-view.config'
 import { colors, fonts } from '@theme'
 import { POWER_UP_BORDER_RADIUS, POWER_UP_HEIGHT, POWER_UP_WIDTH } from '../../block-all-in-club.styles'
 import { Device } from '@utils'
-
-export const POWER_UP_DETAILS_OFFSET = 6 * Device.tableScale
+import { POWER_UP_DETAILS_OFFSET } from '@constants'
 
 export const styles = StyleSheet.create({
 

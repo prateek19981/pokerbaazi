@@ -1,5 +1,5 @@
 import { getEmojiImage, getImage } from '@assets'
-import { CustomFastText, CustomImage, CustomTouchableOpacity, IconAvatar } from '@components'
+import { CustomFastText, CustomImage, CustomTouchableOpacity, IconAvatar, AICJoinButton } from '@components'
 import { useStores } from '@models'
 import React, { FC, JSX, memo } from 'react'
 import { View } from 'react-native'
@@ -62,10 +62,11 @@ interface IAllInClubInfoPopUpProps {
   title?: string
   message: string
   message2?: string
+  isAicMember: boolean
 }
 
 export const AllInClubInfoPopUp: FC<IAllInClubInfoPopUpProps> = memo((props) => {
-  const { isPowerUp = false, title = '', message = '', message2 = '' } = props
+  const { isPowerUp = false, title = '', message = '', message2 = '', isAicMember } = props
   return (
     <View style={styles.ParentContainer}>
       <CustomImage style={styles.AICInfoPopupBackground} contentFit={'contain'} source={getImage('aic_info_popup_background')} />
@@ -81,6 +82,7 @@ export const AllInClubInfoPopUp: FC<IAllInClubInfoPopUpProps> = memo((props) => 
         <CustomFastText style={styles.PowerUpDescription}>{message}</CustomFastText>
         {message2 ? <CustomFastText style={styles.PowerUpDescription}>{message2}</CustomFastText> : null}
       </View>
+      {!isAicMember ? <AICJoinButton bottomSheetId='AllInClubInfoPopUp' /> : null}
     </View>
   )
 })
@@ -107,16 +109,18 @@ export const AICMemberTag: FC<IAICMemberTagProps> = memo(({ isAICMember, type = 
 
   const handleAICInfoModal = (localType = AICTagTypes.Emoji): void => {
     const bottomSheetData = {
+      id: 'AllInClubInfoPopUp',
       header: '',
       message: '',
       children: (
         <AllInClubInfoPopUp
           isPowerUp={false}
+          isAicMember={isAICMember}
           title={`ALL-IN CLUB ${AIC_TAGS[localType]}`}
           message={`Become an ALL-IN Club member to use this exclusive ${String(AIC_TAGS[localType]).toLowerCase()}`}
         />
       ),
-      snapPoints: [180],
+      snapPoints: [isAICMember ? 180 : 230],
       backgroundStyle: styles.BottomSheetBackgroundStyle,
       animationConfigs: { duration: 300 },
       containerStyle: styles.BottomSheetContainerStyle,

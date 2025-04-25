@@ -2,10 +2,10 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const TOURNEY_CARD_TOP_HEIGHT = 106
-export const TOURNEY_MEMBER_CARD_TOP_HEIGHT = TOURNEY_CARD_TOP_HEIGHT + 26
+export const TOURNEY_MEMBER_CARD_TOP_HEIGHT = TOURNEY_CARD_TOP_HEIGHT + 45
 export const TOURNEY_CARD_BOTTOM_HEIGHT = 28
 export const TOURNEY_CARD_HEIGHT = TOURNEY_CARD_TOP_HEIGHT + TOURNEY_CARD_BOTTOM_HEIGHT
-export const TOURNEY_MEMEBER_CARD_HEIGHT = TOURNEY_CARD_HEIGHT + 26
+export const TOURNEY_MEMEBER_CARD_HEIGHT = TOURNEY_CARD_HEIGHT + 45
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardContainer: {
@@ -63,9 +63,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.inverseBlackWhiteColor
   } as ViewStyle,
 
+  TitleAic: {
+    marginBottom: 10
+  },
+
   TournamentInfoContainer: {
     justifyContent: 'center',
-    flexDirection: 'row'
+    flexDirection: 'row',
+    paddingHorizontal: 5
   } as ViewStyle,
 
   TournamentPrizeContainer: {
@@ -447,8 +452,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   MemberIcon: {
     width: 24,
     height: 24,
-    alignSelf: 'center',
-    marginRight: 4
+    alignSelf: 'center'
   } as ImageStyle,
   MemberShipInfoText: {
     fontSize: 10,
@@ -459,20 +463,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   membershipPattern: {
     position: 'absolute',
     top: 0,
-    height: 100,
+    height: 87,
+    width: 111,
     bottom: 0,
-    left: 200,
     right: 0
   } as ImageStyle,
   strikeThrough: {
     textDecorationLine: 'line-through',
     color: colors.palette.grey909,
-    fontSize: 12,
-    paddingLeft: 4,
+    fontSize: 14,
+    paddingRight: 2,
     fontFamily: fonts.semibold
   } as TextStyle,
 
-  DiscountChipWrapper: {
+  DiscountChipWrapperAIC: {
+    marginBottom: 10,
+    marginRight: 12
+  } as ViewStyle,
+
+  DiscountChipWrapperNonAIC: {
     marginVertical: 10,
     marginRight: 12
   } as ViewStyle,
@@ -480,5 +489,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   infoIcon: {
     color: colors.palette.blackd,
     fontWeight: 'bold'
-  } as TextStyle
+  } as TextStyle,
+
+  TourneyMargin: {
+    marginTop: 10
+  }
 })

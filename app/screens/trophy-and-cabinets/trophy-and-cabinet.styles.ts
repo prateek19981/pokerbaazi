@@ -1,7 +1,7 @@
-import { HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@constants'
 import { fonts, palette } from '@theme'
 import { Device } from '@utils'
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle } from 'react-native'
 
 const ASPECT_RATIO_BG = 360 / 800
 const ASPECT_RATIOS = 360 / 536

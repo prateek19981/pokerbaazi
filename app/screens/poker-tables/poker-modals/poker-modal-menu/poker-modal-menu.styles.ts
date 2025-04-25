@@ -81,6 +81,10 @@ export const styles = StyleSheet.create({
     minWidth: 280
   } as ViewStyle,
 
+  OfcMenuOptionsContainer: {
+    backgroundColor: colors.palette.grey1F2D
+  } as ViewStyle,
+
   PowerUpContainer: {
     padding: 16,
     minWidth: '90%',
@@ -125,7 +129,9 @@ export const styles = StyleSheet.create({
 
   PowerUpBars: {
     flexDirection: 'row',
-    gap: 4
+    gap: 4,
+    flex: 1,
+    overflow: 'hidden'
   } as ViewStyle,
 
   PowerUpBar: {
@@ -145,11 +151,20 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 11,
     borderWidth: 0.5,
     borderColor: colors.palette.goldCA9,
-    backgroundColor: colors.palette.grey110
+    backgroundColor: colors.palette.grey110,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6
   } as ViewStyle,
 
   RemainingTimeActionContainer: {
-    paddingVertical: 5
+    borderRadius: 6,
+    paddingVertical: 5,
+    paddingHorizontal: 11,
+    borderWidth: 0.5,
+    borderColor: colors.palette.goldCA9,
+    backgroundColor: colors.palette.grey110,
+    alignItems: 'center'
   } as ViewStyle,
 
   ActivateContainer: {
@@ -173,10 +188,6 @@ export const styles = StyleSheet.create({
   DeactivateText: {
     color: colors.palette.white48
   } as TextStyle,
-
-  RemainingTimeContainer: {
-    alignItems: 'center'
-  } as ViewStyle,
 
   RemainingText: {
     color: colors.palette.whiteE6F,

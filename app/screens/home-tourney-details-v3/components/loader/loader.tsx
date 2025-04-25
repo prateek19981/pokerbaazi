@@ -1,6 +1,7 @@
-import { HEADER_HEIGHT, LoadProgressV2 } from '@components'
 import React, { JSX } from 'react'
 import { StyleSheet, View, ViewStyle } from 'react-native'
+import { HEADER_HEIGHT } from '@constants'
+import { LoadProgressV2 } from '@components'
 
 export const styles = StyleSheet.create({
   LoaderContainer: {

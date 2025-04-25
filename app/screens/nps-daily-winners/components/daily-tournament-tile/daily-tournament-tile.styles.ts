@@ -1,12 +1,11 @@
 
-import { HEADER_HEIGHT } from '@components'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { StyleSheet } from 'react-native'
 export const FEATURED_GRADIENT_COLORS = ['#B68E4A', '#FFD599', '#B68E4A']
 
 export const styles = StyleSheet.create({
-  // tournament contianer
+  // tournament container
   TournamentContainer: {
     width: Device.windowWidth - 32,
     backgroundColor: colors.palette.brownC27,

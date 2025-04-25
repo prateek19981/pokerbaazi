@@ -1,17 +1,10 @@
 import React, { FunctionComponent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, RefreshControl, View, ScrollView } from 'react-native'
+import { RefreshControl, View, ScrollView } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import Reanimated, { runOnJS, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 
-import {
-  ContactSupportMenu,
-  CustomAudio,
-  HEADER_HEIGHT,
-  HeaderAddCashButton,
-  ReanimatedFlatList,
-  ScreenHeader
-} from '@components'
+import { ContactSupportMenu, CustomAudio, HeaderAddCashButton, ReanimatedFlatList, ScreenHeader } from '@components'
 import {
   AppHaptics,
   AudioPlayer,
@@ -26,7 +19,7 @@ import {
 } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { ACTIVE_AVATAR, HOME_SECTIONS } from '@constants'
+import { ACTIVE_AVATAR, HOME_SECTIONS, HEADER_HEIGHT } from '@constants'
 
 import { HomeScreenSection } from '../home-screen-section'
 import { HomeScreenLoader } from '../home-screen-loader'

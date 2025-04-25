@@ -78,6 +78,7 @@ const CustomTypes = {
 
   /* pub-sub types */
   PubSubEventCallbackType: 'readonly',
+  PubSubEventType: 'readonly',
 
   /* toaster types */
   SnackbarOptions: 'readonly',

@@ -1,7 +1,7 @@
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { StyleSheet, ViewStyle, ImageStyle, TextStyle } from 'react-native'
-import { HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@constants'
 
 export const WIDTH = Device.screenWidth
 export const HEIGHT = Device.screenHeight
@@ -174,9 +174,9 @@ export const styles = StyleSheet.create({
 
   VisitTournamentText: { fontSize: 16, fontFamily: fonts.medium } as TextStyle,
 
-  BottomOverlay: { justifyContent: 'flex-end', height: 148, position: 'absolute', zIndex: 2, bottom: 0, width: Device.screenWidth},
+  BottomOverlay: { justifyContent: 'flex-end', height: 148, position: 'absolute', zIndex: 2, bottom: 0, width: Device.screenWidth },
 
   HeaderPlate: { height: 24, width: 134, alignSelf: 'center' } as ViewStyle,
-  HeaderPlateImage: { height: '100%', width: '100%'} as ImageStyle,
-  HeaderTitleContainer: {flex: 1}
+  HeaderPlateImage: { height: '100%', width: '100%' } as ImageStyle,
+  HeaderTitleContainer: { flex: 1 }
 })

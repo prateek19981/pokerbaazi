@@ -1,7 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
-import { HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@constants'
 
 export const styles = StyleSheet.create({
 
@@ -22,17 +22,17 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.transparent,
     height: '100%',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   TabBarButtonFocused: {
     borderBottomWidth: 2,
-    borderColor: colors.palette.white,
+    borderColor: colors.palette.white
   } as ViewStyle,
 
   TabIcon: {
     width: 22,
-    height: 22,
+    height: 22
   },
 
   TabUnfocusedStyle: {
@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TabLabelFocused: {
-    color: colors.palette.white,
-  } as TextStyle,
+    color: colors.palette.white
+  } as TextStyle
 
 })

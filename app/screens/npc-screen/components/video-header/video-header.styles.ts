@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
-import { HEADER_HEIGHT } from '@components'
+import { HEADER_HEIGHT } from '@constants'
 
 const bannerHeight = (260 / 360) * Device.screenWidth
 const carouselHeight = Math.min(bannerHeight, 194 + HEADER_HEIGHT)
@@ -17,10 +17,10 @@ export const styles = StyleSheet.create({
     height: '100%',
     overflow: 'hidden',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ImageStyle,
 
   Video: {
-    backgroundColor: colors.palette.black00,
+    backgroundColor: colors.palette.black00
   } as ViewStyle
 })
