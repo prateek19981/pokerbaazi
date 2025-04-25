@@ -5,23 +5,17 @@ import { useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 import { BackHandler, View } from 'react-native'
 
-import { ModalAnimation, ModalType, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
+import { ModalAnimation, ModalType, SwipeModal, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import {
   TinyCarouselReanimated
 } from '@components'
-import {
-  NUDGE_TYPES
-} from '@constants'
-import { useNavigation } from '@react-navigation/core'
 import { Device } from '@utils'
 
-import { OfcAutoClaimModal } from '../ofc-rewards/components/bottom-sheets/ofc-auto-claim-modal'
 import { makeStyles } from './nudge-modal.styles'
 import { SwipeDetailModal } from './transaction-modal'
 
 export const NudgeModal: React.FunctionComponent = observer(() => {
   const store = useStores()
-  const navigation = useNavigation()
   const {
     showPendingTransactionModal,
     homeScreenFocused,
@@ -30,30 +24,25 @@ export const NudgeModal: React.FunctionComponent = observer(() => {
     setNudgeModalData
   } = store.AppStateStore
 
-  const { autoClaimOfc, updateAutoClaimOfcData } = store.OfcRewardsStore
-
   const transactions = completedTxnNudgeModalData?.length > 0 ? completedTxnNudgeModalData : nudgeModalData
-  const autoClaimOfcValue = autoClaimOfc
 
   const { colors, isDark } = useTheme()
-  const modalData = [...autoClaimOfcValue, ...transactions]
+  const modalData = [...transactions]
   const styles = makeStyles(colors, isDark)
 
   const showNudgeModal = !showPendingTransactionModal && homeScreenFocused && modalData?.length > 0
-  const modalRef = useRef(null)
+  const modalRef = useRef<SwipeModalRef>(null)
   const hide = useRef(() => modalRef.current?.hide()).current
 
-  const onModalHide = () => {
-    modalRef.current?.hide()
+  const onModalHide = (): void => {
+    modalRef.current?.hide && modalRef.current.hide()
     setTimeout(() => {
       if (completedTxnNudgeModalData?.length > 0) {
         const txnidArray = completedTxnNudgeModalData.map((item) => item.txnid)
-
         store.CashierStore.removeTransactionIds(txnidArray)
         store.CashierStore.removeTransactionData(txnidArray)
         store.AppStateStore.setCompletedTxnNudgeModalData([])
       }
-      updateAutoClaimOfcData([])
       setNudgeModalData([])
     }, 300)
   }
@@ -86,35 +75,25 @@ export const NudgeModal: React.FunctionComponent = observer(() => {
       showHeader={false}
       enableSwipe={false}
     >
-      {modalData?.length > 1 ? (
-        <TinyCarouselReanimated
-          items={modalData}
-          renderItem={({ item }) => {
-            if (item?.type === NUDGE_TYPES.AUTO_CLAIMED) {
-              return (
-                <View style={styles.OfcContainer}>
-                  <OfcAutoClaimModal item={item} onModalHide={hide} continueAction={() => { navigation.navigate('OfcAllCashRewards') }} />
-                </View>
-              )
-            } else {
-              return item ? <SwipeDetailModal hide={hide} item={item} /> : null
+      {modalData?.length > 1
+        ? (
+          <TinyCarouselReanimated
+            items={modalData}
+            renderItem={({ item }) =>
+              item ? <SwipeDetailModal hide={hide} item={item} /> : null
             }
-          }}
-          autoplay={false}
-          showPaginationDots={true}
-          paginationStyle={styles.PaginationDots}
-          height={Device.screenHeight}
-          loop={false}
-        />
-      ) : autoClaimOfcValue.length > 0 ? (
-        <View style={{ height: Device.screenHeight }}>
-          <OfcAutoClaimModal onModalHide={() => { hide() }} item={autoClaimOfcValue[0]} continueAction={() => { navigation.navigate('OfcAllCashRewards') }} />
-        </View>
-      ) : (
-        <View style={{ height: Device.screenHeight }}>
-           {transactions?.[0] ? <SwipeDetailModal hide={() => { hide() }} item={transactions?.[0]} /> : null}
-        </View>
-      )}
+            autoplay={false}
+            showPaginationDots={true}
+            paginationStyle={styles.PaginationDots}
+            height={Device.screenHeight}
+            loop={false}
+          />
+        )
+        : (
+          <View style={{ height: Device.screenHeight }}>
+            {transactions?.[0] ? <SwipeDetailModal hide={hide} item={transactions?.[0]} /> : null}
+          </View>
+        )}
     </SwipeModal>
   )
 })

@@ -47,6 +47,7 @@ import { getScreen } from '@screens'
 import { TdsDeductionModal } from '../../screens/tax-ledger-reset/components/tds-deduction-modal/tds-deduction-modal'
 import { getPokerShotStack } from '@baazi-games/poker-shots/app/navigation/app-navigator'
 import { PSLTopNav } from '../psl-navigator'
+import { OfcAutoClaimModal } from '../../screens/ofc-rewards/components/bottom-sheets/ofc-auto-claim-modal/ofc-auto-claim-modal'
 
 const LobbyStack = createNativeStackNavigator()
 const LobbyTabs = createBottomTabNavigator()
@@ -298,6 +299,7 @@ const AppModals = observer(() => {
             <AicBuyingModal/>
             <AllInClubInvitation/>
             <PokerTvModal />
+            <OfcAutoClaimModal />
           </>
         : null
       }

@@ -12,27 +12,29 @@ export const makeStyles = (colors: any) =>
       marginHorizontal: (Device.screenWidth - POPUP_WIDTH) / 2,
       backgroundColor: colors.palette.white,
       overflow: 'hidden',
-      alignContent: 'center',
+      alignContent: 'center'
     } as ViewStyle,
 
     parentView: {
       justifyContent: 'flex-end',
       flexGrow: 1,
-    }as ViewStyle,
+      position: 'absolute',
+      bottom: Device.isIOS ? 0 : -20
+    } as ViewStyle,
     Header: {
       justifyContent: 'center',
       paddingBottom: 11,
       paddingTop: 8,
       backgroundColor: colors.palette.white,
       borderTopLeftRadius: 100,
-      borderTopRightRadius: 100,
+      borderTopRightRadius: 100
     } as ViewStyle,
     Nudge: {
       alignSelf: 'center',
       backgroundColor: colors.palette.black00,
       borderRadius: 5,
       height: 4,
-      width: 50,
+      width: 50
     } as ViewStyle,
 
     ButtonContainer: {
@@ -40,18 +42,18 @@ export const makeStyles = (colors: any) =>
       borderRadius: 8,
       backgroundColor: colors.palette.blue04,
       marginHorizontal: 24,
-      alignItems: 'center',
+      alignItems: 'center'
     } as ViewStyle,
     ButtonTitle: {
       color: colors.palette.white,
       fontSize: 14,
       fontFamily: fonts.semibold,
-      paddingVertical: 13,
+      paddingVertical: 13
     } as TextStyle,
     ButtonWrapper: {
       flexDirection: 'row',
       marginTop: 28,
-      paddingBottom: 50,
+      paddingBottom: 50
     } as ViewStyle,
 
     ImageContainer: {} as ViewStyle,
@@ -62,7 +64,7 @@ export const makeStyles = (colors: any) =>
       alignItems: 'center',
       position: 'absolute',
       zIndex: 1,
-      top: -50,
+      top: -50
     } as ImageStyle,
     HeaderTextContainer: {
       alignItems: 'center',
@@ -72,16 +74,16 @@ export const makeStyles = (colors: any) =>
     CreditedTextContainer: {
       alignItems: 'center',
       justifyContent: 'flex-end',
-      marginBottom: 4,
+      marginBottom: 4
     } as ViewStyle,
     HeadingText: {
       fontSize: 26,
-      fontFamily: fonts.bold,
+      fontFamily: fonts.bold
     } as TextStyle,
     SubHeadingText: {
       fontSize: 14,
       color: colors.palette.gre7A7,
-      marginTop: 6,
+      marginTop: 6
     } as TextStyle,
     CreditedContainer: {
       flex: 1,
@@ -91,7 +93,7 @@ export const makeStyles = (colors: any) =>
       borderStyle: 'solid',
       borderRadius: 8,
       marginHorizontal: 32,
-      justifyContent: 'flex-end',
+      justifyContent: 'flex-end'
     } as ViewStyle,
     CreditedText: {
       fontSize: 11,
@@ -103,11 +105,10 @@ export const makeStyles = (colors: any) =>
       color: colors.palette.orangeCA,
       fontFamily: fonts.bold,
       marginTop: 6,
-      includeFontPadding: false,
+      includeFontPadding: false
     } as TextStyle,
     row: {
-      flexDirection: 'row',
-
+      flexDirection: 'row'
     } as ViewStyle,
 
     RowCenter: {
@@ -154,5 +155,5 @@ export const makeStyles = (colors: any) =>
       alignItems: 'center',
       justifyContent: 'center',
       minWidth: 64
-    },
+    }
   })
