@@ -6,12 +6,12 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-na
 
 import { config } from '@config'
 import { ApiService, ErrorHandler, getNewFirebaseToken, Logger } from '@services'
-import { Device, getAppInstanceId, deeplinkNavigate, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { Device, deeplinkNavigate, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { makeStyles } from './poker-shots.styles'
 import { AppNavigator as PokerShotAppNavigator } from '@baazi-games/poker-shots/app/navigation/app-navigator'
-import { AppConfig } from '@baazi-games/poker-shots/app/services'
+import { AppConfig as PokerShotsConfig } from '@baazi-games/poker-shots/app/services'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { MESSAGE_TYPE } from '@constants'
 
@@ -27,14 +27,14 @@ export const PokerShots = observer((props: PokerShotsProps) => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { enabledV2 = false } = store.AppStaticConfigStore.pokershotConfig ?? {}
+  const enabledV2 = store.AppStaticConfigStore.pokershotConfig?.enabledV2 || false
 
   const { screenName = '' } = props.route?.params || {}
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const webViewRef = useRef(null)
+  const webViewRef = useRef<WebView>(null)
   const isLoaded = useSharedValue(0, true)
 
   const uri = config.POKER_SHOTS_URL.replace('__SCREEN__', screenName)
@@ -47,34 +47,38 @@ export const PokerShots = observer((props: PokerShotsProps) => {
     store.UserStore.updatePokerShotsLastLogin()
   })
 
-  const handleBrowserMessage = async ({ nativeEvent: { data: message } }) => {
+  const handlePokerShotEvents = async (params: DeeplinkNavigationDataType): Promise<void> => {
+    if (params.type === MESSAGE_TYPE.GO_BACK) {
+      if (webViewRef.current?.canGoBack) {
+        webViewRef.current.goBack()
+      } else {
+        navigation.goBack()
+      }
+    } else if (params.type === MESSAGE_TYPE.GA_EVENT) {
+      if (params.eventName) {
+        trackCustomEventFirebase(params.eventName, store.AuthStore.userTypeInfo, params.eventParams || {})
+      }
+    } else if (params.type === MESSAGE_TYPE.CT_EVENT) {
+      if (params.eventName) {
+        trackEventCleverTap(params.eventName, store.AuthStore.userTypeInfo, params.eventParams || {})
+      }
+    } else if (params.type === MESSAGE_TYPE.REFRESH_TOKEN) {
+      const authToken = await getNewFirebaseToken()
+      webViewRef.current?.postMessage(JSON.stringify({ authToken }))
+    }
+    store.AudioPlayerStore.setForcePause(!!params.videoIsPlaying)
+
+    if (params.redirectionType) {
+      deeplinkNavigate(params)
+    }
+  }
+
+  const handleBrowserMessage = ({ nativeEvent: { data: message } }): void => {
     try {
       const params: DeeplinkNavigationDataType = JSON.parse(message)
-      if (params.type === MESSAGE_TYPE.GO_BACK) {
-        if (webViewRef.current?.canGoBack) {
-          webViewRef.current.goBack()
-        } else {
-          navigation.goBack()
-        }
-      } else if (params.type === MESSAGE_TYPE.GA_EVENT) {
-        if (params.eventName) {
-          trackCustomEventFirebase(params.eventName, store.AuthStore, params.eventParams || {})
-        }
-      } else if (params.type === MESSAGE_TYPE.CT_EVENT) {
-        if (params.eventName) {
-          trackEventCleverTap(params.eventName, store.AuthStore, params.eventParams || {})
-        }
-      } else if (params.type === MESSAGE_TYPE.REFRESH_TOKEN) {
-        const authToken = await getNewFirebaseToken()
-        webViewRef.current?.postMessage(JSON.stringify({ authToken }))
-      }
-      store.AudioPlayerStore.setForcePause(params.videoIsPlaying)
-
-      if (params.redirectionType) {
-        deeplinkNavigate(params)
-      }
+      handlePokerShotEvents(params)
     } catch (error) {
-      Logger.error(`Error in handling webview post message: ${error}`, error)
+      Logger.error('Pokershots::handleBrowserMessage - error: ', error)
     }
   }
 
@@ -82,26 +86,34 @@ export const PokerShots = observer((props: PokerShotsProps) => {
     isLoaded.value = withTiming(1, { duration: 1000 })
   }).current
 
-  const initializePokerShots = async () => {
-    const appInstanceId = await getAppInstanceId()
+  const initializePokerShots = (): void => {
     store.UserStore.updatePokerShotsLastLogin()
-    AppConfig.init({
-      initApi: false,
-      errorHandler: ErrorHandler,
-      commonRequestParams: { app_instance_id: appInstanceId, app_type: Device.appType },
-      configType: Device.isProd ? 'prod' : 'qa',
-      partnerName: 'PokerBaazi',
-      extraConfig: { careerScreenName: 'DrawerMyCareer' }
-    })
+    if (enabledV2){
+      PokerShotsConfig.init({
+        initApi: false,
+        ErrorHandler: ErrorHandler,
+        partnerName: 'PokerBaazi',
+        extraConfig: { careerScreenName: 'DrawerMyCareer' },
+        onMessage: handlePokerShotEvents
+      })
+    }
   }
 
   useEffect(() => {
     initializePokerShots()
   }, [])
 
-  return useMemo(
-    () =>
-      !enabledV2 ? (
+  return useMemo(() => {
+    if (enabledV2) {
+      return (
+        <View style={styles.Container}>
+          <View style={styles.WebView}>
+            <PokerShotAppNavigator initPokerStack={false} />
+          </View>
+        </View>
+      )
+    } else {
+      return (
         <View style={styles.Container}>
           <View style={styles.Header} />
           <Animated.View style={[styles.WebViewContainer, webViewAnimatedStyle]}>
@@ -127,13 +139,7 @@ export const PokerShots = observer((props: PokerShotsProps) => {
             />
           </Animated.View>
         </View>
-      ) : (
-        <View style={styles.Container}>
-          <View style={styles.WebView}>
-            <PokerShotAppNavigator initPokerStack={false} />
-          </View>
-        </View>
-      ),
-    [uri]
-  )
+      )
+    }
+  }, [uri, enabledV2])
 })
