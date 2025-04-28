@@ -242,7 +242,7 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
                     </CustomView>
                     <CustomView style={[styles.TDSDetailsWrapper, styles.MarginBottom10]}>
                       <CustomText style={styles.TDSDetailsText}>Taxable amount</CustomText>
-                      <CustomText style={styles.TDSDetailsText}>{`\u20B9${+(transaction.tdsAmount / 0.3).toFixed(2)}`}</CustomText>
+                      <CustomText style={styles.TDSDetailsText}>{`\u20B9${transaction?.taxableAmount}`}</CustomText>
                     </CustomView>
                     <CustomView style={styles.TDSDetailsWrapper}>
                       <CustomText style={styles.TDSDetailsText}>TDS on winnings @30%</CustomText>
