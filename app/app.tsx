@@ -121,7 +121,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       onRequest: (request: APIRequest): void => {
         try {
           const requestUrlWithoutQuery = RequestTrace.getRequestUrlFromRequestInterceptor(request?.baseURL, request?.url)
-          const requestTrace = RequestTrace.startNetworkTrace(requestUrlWithoutQuery, request.method)
+          const requestTrace = RequestTrace.startNetworkTrace(requestUrlWithoutQuery, request.method?.toLocaleUpperCase?.())
           request.metadata = { requestTrace }
         } catch (error) {
           ErrorHandler.addBreadcrumb(`App::onRequest url:${request.baseURL} - error: ${error.message}`)
