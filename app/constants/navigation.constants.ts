@@ -14,6 +14,9 @@ export const PokerShotsScreens = [
   'SearchAndCompare',
   'PreflopRange',
   'AnalyseTaggedHandsScreen',
+  'My Hands',
+  'Rival Hands',
+  'EvChartsScreen',
   'EditDeleteTagsScreen',
   'OddsCalculator',
   'SessionDetails',
@@ -70,7 +73,6 @@ export const LEADERBOARD_TABS = {
     label: 'Lifetime Winnings',
     eventName: 'lifetime_winnings'
   }
-
 }
 
 export const CASH_LEADERBOARD_TABS = {
@@ -88,11 +90,38 @@ export const CASH_LEADERBOARD_TABS = {
   }
 }
 
-export const CASH_LOBBY_LISTING_SCREENS = ['HomeCashGames', 'HomeCashGamesAof', 'HomeCashGamesSuperHoldem', 'HomeCashGamesFlash', 'HomeCashGamesItemModal', 'HomePrivateGames', 'HomeCashGamesBombPot']
-export const TOURNEY_LISTING_SCREENS = ['HomeTourney', 'TAB1', 'TAB2', 'TAB3', 'TAB4', 'HomeTourneyRegistered', 'HomeSitAndGo', 'ALL', 'SATELLITES']
+export const CASH_LOBBY_LISTING_SCREENS = [
+  'HomeCashGames',
+  'HomeCashGamesAof',
+  'HomeCashGamesSuperHoldem',
+  'HomeCashGamesFlash',
+  'HomeCashGamesItemModal',
+  'HomePrivateGames',
+  'HomeCashGamesBombPot'
+]
+export const TOURNEY_LISTING_SCREENS = [
+  'HomeTourney',
+  'TAB1',
+  'TAB2',
+  'TAB3',
+  'TAB4',
+  'HomeTourneyRegistered',
+  'HomeSitAndGo',
+  'ALL',
+  'SATELLITES'
+]
 export const OFC_LISTING_SCREENS = ['HomeOpenFace', 'HomeOpenFaceItemModal']
-export const PRACTICE_LOBBY_LISTING_SCREENS = ['HomePracticeGames', FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name]
-export const POKER_SCHOOL_SCREENS = ['PokerSchoolFreeLessons', 'PokerSchoolIndividualCourse', 'PokerSchoolVideoPlayer', 'PokerSchoolFreeQuizzes']
+export const PRACTICE_LOBBY_LISTING_SCREENS = [
+  'HomePracticeGames',
+  FREEROLL_PRACTICE_TABS.freeroll.name,
+  FREEROLL_PRACTICE_TABS.practice.name
+]
+export const POKER_SCHOOL_SCREENS = [
+  'PokerSchoolFreeLessons',
+  'PokerSchoolIndividualCourse',
+  'PokerSchoolVideoPlayer',
+  'PokerSchoolFreeQuizzes'
+]
 export const GUEST_SCREENS = ['GuestLoginMobileNumber', 'GuestLoginCredentials', 'GuestRegisterInvite']
 
 export interface TabItem {
@@ -384,10 +413,28 @@ export const SPLASH_HAND_SECTION_TABS = {
 }
 
 export const BottomTabScreens = [
-  'Home', 'Cashier', 'More', 'MyCareerTab', 'PokerShots',  POKER_TV_TABS.learn.name, POKER_TV_TABS.pokerTv.name,
-  'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
-  'LeaderboardInfo', 'LeaderboardUserStats', 'PersonalisedTargetSummary',
-  'Referral', 'ReferralStack', RAF_TAB_NAMES.MY_REFERRALS, RAF_TAB_NAMES.NO_REFERRALS, RAF_TAB_NAMES.REFERRED_BY, 'NPS', ...PokerShotsScreens
+  'Home',
+  'Cashier',
+  'More',
+  'MyCareerTab',
+  'PokerShots',
+  POKER_TV_TABS.learn.name,
+  POKER_TV_TABS.pokerTv.name,
+  'PokerSchoolPracticeGames',
+  'PokerSchoolHome',
+  'PokerSchoolCourses',
+  'PokerSchoolLearning',
+  'PokerSchoolFeeds', // School Lobby Screens
+  'LeaderboardInfo',
+  'LeaderboardUserStats',
+  'PersonalisedTargetSummary',
+  'Referral',
+  'ReferralStack',
+  RAF_TAB_NAMES.MY_REFERRALS,
+  RAF_TAB_NAMES.NO_REFERRALS,
+  RAF_TAB_NAMES.REFERRED_BY,
+  'NPS',
+  ...PokerShotsScreens
 ]
 
 if (Device.isSchool) {
@@ -431,4 +478,5 @@ export const TOURNEY_DETAILS_TAB_OUTER_HEIGHT = 56
 export const TOURNEY_DETAILS_TAB_INNER_HEIGHT = 32
 export const TOURNEY_DETAILS_SCREENS_PADDING = HEADER_HEIGHT + TOURNEY_DETAILS_TAB_OUTER_HEIGHT
 export const TOURNEY_DETAILS_DETAILS_PADDING = HEADER_HEIGHT + TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT + TOURNEY_DETAILS_TAB_OUTER_HEIGHT
-export const TOURNEY_DETAILS_IMAGE_CONTAINER_HEIGHT = HEADER_HEIGHT + TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT + TOURNEY_DETAILS_TAB_OUTER_HEIGHT
+export const TOURNEY_DETAILS_IMAGE_CONTAINER_HEIGHT =
+  HEADER_HEIGHT + TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT + TOURNEY_DETAILS_TAB_OUTER_HEIGHT

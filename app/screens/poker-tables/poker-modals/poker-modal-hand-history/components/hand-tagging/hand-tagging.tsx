@@ -79,7 +79,7 @@ export const HandTagging = (props: HandTaggingProps) => {
     }
   }, [handHistory])
 
-  if (!isUserPartOfHand || !Object.keys(handTaggedData).includes(currentHandId) || isLoading) {
+  if (!Object.keys(handTaggedData).includes(currentHandId) || isLoading) {
     return null
   }
 
@@ -112,6 +112,7 @@ export const HandTagging = (props: HandTaggingProps) => {
             onSaveBookmark={onSavebookMark}
             isTournament={isTourney}
             onUpdateIsTagCreationErrorModalVisible={setIsTagCreationErrorModalVisible}
+            isRivalHand={!isUserPartOfHand}
           />
         )
         : null}
