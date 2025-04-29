@@ -35,7 +35,8 @@
     "trace": "node ./bin/decode-stacktrace.mjs",
     "splash": "node ./bin/splash-native.mjs",
     "images": "node ./bin/images.mjs",
-    "watchman:clean": "watchman watch-del './'; watchman watch-project './'"
+    "watchman:clean": "watchman watch-del './'; watchman watch-project './'",
+    "prepare": "husky install"
   },
   "overrides": {
     "react-native": "$react-native",
