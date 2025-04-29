@@ -1,14 +1,14 @@
 import { DATE_FORMAT, getFormattedDate } from '@baazi-games/js-common-utils'
 
 import { CleverTap, Logger } from '@services'
+import { parseString } from '../helper'
+import { getCommonParams } from '../oauth-params'
+import { PACK_VERSION } from '../version'
+import { TRACK_EVENTS } from './events'
+import { trackCustomEventFB } from './facebook-events'
 
 import { setFireBaseUserProperty, trackCustomEventFirebase, trackCustomEventFirebaseWithJustEventData } from './firebase-events'
-import { getCommonParams } from '../oauth-params'
-import { parseString } from '../helper'
-import { TRACK_EVENTS } from './events'
 import { trackPlotlineEvent } from './plotline-events'
-import { trackCustomEventFB } from './facebook-events'
-import { PACK_VERSION } from '../version'
 
 export const trackEventCleverTapOnBoard = (userId: string|number, username: string, user: any, deviceParams?: ObjectType) => {
   Logger.log(`CleverTapEvents::trackEventCleverTapRegistration - userId: ${userId}, username: ${username}`)
@@ -19,6 +19,7 @@ export const trackEventCleverTapOnBoard = (userId: string|number, username: stri
     Phone: user?.phoneNumber || '',
     medium: 'App',
     deviceAdIdentifier: parseString(deviceParams?.device_ad_identifier)
+
   }
 
   CleverTap.onUserLogin(onBoardData)
@@ -36,7 +37,6 @@ export const trackEventCleverTapOnBoard = (userId: string|number, username: stri
 export const trackEventCleverTap = async (eventName: string, authDetails: any, extraParams: any = {}, firebaseEvent = true, plotlineEvent = false, facebookEvent = false) => {
   const deviceParams = await getCommonParams()
   Logger.log(`CleverTapEvents::trackEventCleverTap - eventName: ${eventName}`)
-
   CleverTap.recordEvent(eventName,
     {
       userName: parseString(authDetails?.userNickname),
@@ -81,6 +81,8 @@ export const trackEventCleverTapRegistration = (userId: string|number, username:
     Phone: user?.phoneNumber || '',
     signUpCode: signUpCode || '',
     medium: 'App',
+    AccountStatus: 'Active',
+    poker_break_is_active: false,
     source: method || '',
     deviceAdIdentifier: parseString(deviceParams?.device_ad_identifier)
   }
