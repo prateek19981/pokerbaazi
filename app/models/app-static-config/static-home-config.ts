@@ -1,4 +1,5 @@
 export const homeConfig = {
+  minOnlinePLayerCountToShow: 100,
   sections: [
     {
       activeOpacity: 0.96,

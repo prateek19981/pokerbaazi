@@ -1,8 +1,7 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { createStyleSheet, fonts } from '@theme'
+import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
 
-export const makeStyles = (colors: ColorsType, isDark: boolean) => StyleSheet.create({
-
+export const makeStyles = createStyleSheet((colors, _isDark) => ({
   CardContainerWrapper: {
     marginHorizontal: 16,
     marginVertical: 8,
@@ -88,5 +87,4 @@ export const makeStyles = (colors: ColorsType, isDark: boolean) => StyleSheet.cr
     height: 19,
     width: 19
   } as ImageStyle
-
-})
+}))

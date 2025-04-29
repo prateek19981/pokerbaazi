@@ -3,12 +3,18 @@ import { colors } from './colors/colors'
 import { Device } from '@utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
+export type ColorsType = typeof colors
+
 // Base type for style objects
-type NamedStyles<T> = { [P in keyof T]: ViewStyle | TextStyle | ImageStyle }
+type NamedStyles<T> = {
+  [P in keyof T]: ViewStyle | TextStyle | ImageStyle
+}
+
 // Main type utility for creating typed styles
 type StylesFromDefinition<T> = {
   [P in keyof T]: T[P]
 }
+
 // Type for the makeStyles function
 type MakeStylesFunction<T extends NamedStyles<T>> = (color: ColorsType, isDark?: boolean) => StylesFromDefinition<T>
 
@@ -26,7 +32,8 @@ export const ThemeContext = createContext<Theme>({
   isDark: false,
   colors
 })
-export const useTheme = () => useContext(ThemeContext)
+
+export const useTheme = (): Theme => useContext(ThemeContext)
 
 export const lightBlurType = Device.isIOS ? 'xlight' : 'light'
 export const darkBlurType = Device.isIOS ? 'extraDark' : 'dark'

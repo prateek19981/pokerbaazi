@@ -1,5 +1,7 @@
-import React, { memo, ReactNode, useRef } from 'react'
-import { ColorValue, StatusBarProps, StyleProp, TextStyle, View, ViewStyle } from 'react-native'
+import { AvatarImageType } from '@assets'
+import { HeaderIcon } from '@rneui/base/dist/Header/components/HeaderIcon'
+import React, { FC, memo, ReactNode, useRef } from 'react'
+import { ColorValue, ImageStyle, StatusBarProps, StyleProp, TextProps, TextStyle, View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -22,16 +24,15 @@ export interface ScreenHeaderProps extends HeaderProps {
   titleStyle?: StyleProp<TextStyle>
   showBackButton?: boolean
   onBackButtonPress?: () => void
-  avatarImage?: any
+  avatarImage: AvatarImageType
   activeAvatar?: ACTIVE_AVATAR
   avatarExternalImage?: string
-  showUsername?: boolean
+  showUsername: boolean
   onUserAvatarPress?: () => void
   showTitleDropDown?: boolean
   backButtonColor?: string
   titleColor?: string
-  barStyle?: any
-  isModal?: boolean
+  isModal: boolean
   isLinearGradient?: boolean
   linearGradientProps?: object
   titleIcon?: string
@@ -47,8 +48,15 @@ const DefaultStatusBarProps: StatusBarProps = {
   showHideTransition: 'fade'
 }
 
-const BackButtonComponent = ({ backButtonColor, onBackButtonPress, isModal }) => {
+interface BackButtonComponentProps {
+  backButtonColor: string
+  onBackButtonPress: () => void
+  isModal: boolean
+}
 
+const BackButtonComponent: FC<BackButtonComponentProps> = (props) => {
+
+  const { backButtonColor, onBackButtonPress, isModal } = props
   const { isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -62,7 +70,15 @@ const BackButtonComponent = ({ backButtonColor, onBackButtonPress, isModal }) =>
   />)
 }
 
-const FreeUserAvatarComponent = observer((props: any) => {
+interface FreeUserAvatarComponentProps {
+  onAvatarPress: () => void
+  isUsernameChangeAllowed: boolean
+  avatarImage: AvatarImageType
+  activeAvatar?: ACTIVE_AVATAR
+  avatarExternalImage?: string
+}
+
+const FreeUserAvatarComponent: FC<FreeUserAvatarComponentProps> = observer((props) => {
   const { onAvatarPress, avatarImage, isUsernameChangeAllowed, activeAvatar = ACTIVE_AVATAR.INTERNAL, avatarExternalImage = '' } = props
 
   const { isDark } = useTheme()
@@ -70,10 +86,10 @@ const FreeUserAvatarComponent = observer((props: any) => {
 
   const store = useStores()
   const navigation = useNavigation()
-  const { homeScreenBanner } = store.AppBannersStore
+  const homeScreenBanner = store.AppBannersStore.homeScreenBanner as (DeeplinkNavigationDataType | null)
   const headerButton = store.AppStaticConfigStore?.headerUpgradeButtonConfig || {}
 
-  const onPressJoinVip = () => {
+  const onPressJoinVip = (): void => {
     const mobile = store.UserStore.personalInformation.mobile
     trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, {}, true, true)
     trackCustomBranchEvent(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, { userContactNumber: `${mobile}` })
@@ -88,7 +104,7 @@ const FreeUserAvatarComponent = observer((props: any) => {
     trackEventCleverTap(TRACK_EVENTS.BANNER_CLICKED, store.AuthStore, {
       banner_name: 'Join VIP',
       lobby_name: 'Home Screen',
-      redirection: homeScreenBanner?.redirectionParams.redirectionUrl,
+      redirection: homeScreenBanner?.redirectionParams?.redirectionUrl,
       banner_type: 'Header'
     })
   }
@@ -106,7 +122,17 @@ const FreeUserAvatarComponent = observer((props: any) => {
   )
 })
 
-const UserAvatarComponent = observer((props: any) => {
+interface UserAvatarComponentProps {
+  onAvatarPress: () => void
+  isUsernameChangeAllowed: boolean
+  avatarImage: AvatarImageType
+  showUsername: boolean
+  activeAvatar?: ACTIVE_AVATAR
+  avatarExternalImage?: string
+  leftContainerStyle?: ViewStyle
+}
+
+const UserAvatarComponent: FC<UserAvatarComponentProps> = observer((props) => {
 
   const { leftContainerStyle, onAvatarPress, isUsernameChangeAllowed, avatarImage, showUsername, activeAvatar, avatarExternalImage } = props
 
@@ -114,9 +140,13 @@ const UserAvatarComponent = observer((props: any) => {
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { userNickname, totalPlayers } = store.AuthStore
+
+  const { userNickname } = store.AuthStore
+  const { totalPlayers } = store.AppStateStore
   const { reKycStatus } = store.UserStore
   const { aicMemberData } = store.AICStore
+  const showTotalPlayers = !Device.isSchool  && (totalPlayers >= (store.AppStaticConfigStore.homeConfig.minOnlinePLayerCountToShow || 100))
+
   const showDot = (store.UserStore.isUserAvatarDotVisible || reKycStatus )
   return (
     <CustomTouchableOpacity testID='left-drawer-avatar' style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>
@@ -125,14 +155,15 @@ const UserAvatarComponent = observer((props: any) => {
       {showUsername &&
         <View style={styles.UserNameContainer}>
           <CustomText style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</CustomText>
-          {!Device.isSchool && totalPlayers && totalPlayers > 100
-            ? (
-              <View style={styles.OnlinePlayerCountContainer}>
-                <View style={styles.OnlineIcon} />
-                <CustomText style={styles.OnlinePlayerCount} numberOfLines={1}>{totalPlayers} Online</CustomText>
-              </View>
-            )
-            : <></>
+          {
+            showTotalPlayers
+              ? (
+                <View style={styles.OnlinePlayerCountContainer}>
+                  <View style={styles.OnlineIcon} />
+                  <CustomText style={styles.OnlinePlayerCount} numberOfLines={1}>{totalPlayers} Online</CustomText>
+                </View>
+              )
+              : null
           }
         </View>
       }
@@ -140,7 +171,17 @@ const UserAvatarComponent = observer((props: any) => {
   )
 })
 
-const HeaderLeftComponent = observer((props: any) => {
+interface HeaderLeftComponentProps {
+  avatarImage: AvatarImageType
+  showUsername: boolean
+  isModal: boolean
+  showBackButton?: boolean
+  backButtonColor?: string
+  onBackButtonPress?: () => void
+  onUserAvatarPress?: () => void
+}
+
+const HeaderLeftComponent: FC<HeaderLeftComponentProps> = observer((props) => {
   const { avatarImage, showBackButton = true, backButtonColor = colors.headerTitleColor, onBackButtonPress, isModal, onUserAvatarPress } = props
   const navigation = useNavigation()
   const store = useStores()
@@ -150,7 +191,7 @@ const HeaderLeftComponent = observer((props: any) => {
   const onAvatarPress = useRef(() => {
     AudioPlayer.playClickSound()
     trackPlotlineEvent(PLOTLINE_EVENTS.PROFILE_ICON_CLICKED)
-    trackCustomEventFirebase(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore)
+    trackCustomEventFirebase(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore.userTypeInfo)
     if (onUserAvatarPress) {
       onUserAvatarPress()
     } else {
@@ -165,7 +206,13 @@ const HeaderLeftComponent = observer((props: any) => {
   )
 })
 
-const HeaderRightComponent = ({ rightComponent }) => {
+interface HeaderRightComponentProps {
+  rightComponent?: React.ReactElement | TextProps | HeaderIcon
+}
+
+const HeaderRightComponent: FC<HeaderRightComponentProps> = (props ) => {
+
+  const { rightComponent } = props
 
   const { isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -177,30 +224,41 @@ const HeaderRightComponent = ({ rightComponent }) => {
   )
 }
 
-const HeaderCenterComponent = ({ styles, title, titleIcon, titleStyle }) => {
+interface HeaderCenterComponentProps {
+  styles: {
+    HeaderIcon: ImageStyle
+    CenterContainer: ViewStyle
+    Triangle: ViewStyle
+  }
+  title?: string
+  titleStyle?: StyleProp<TextStyle>
+  titleIcon?: string | null
+}
+
+const HeaderCenterComponent: FC<HeaderCenterComponentProps> = ({ styles, title, titleIcon, titleStyle }) => {
 
   if (titleIcon) {
     return (
       <View style={styles.CenterContainer}>
-        <CustomImage style={styles.HeaderIcon} source={images[titleIcon]} height={35} width={35} />
+        <CustomImage style={styles.HeaderIcon} source={images[titleIcon]}  />
         <CustomText style={[commonStyles.HeaderTitle, titleStyle]}>{title}</CustomText>
       </View>
     )
   }
 
   return (
-    <CustomTouchableOpacity disabled={!Device.isFull}
+    <CustomTouchableOpacity
+      disabled={!Device.isFull}
       style={styles.CenterContainer}
-      onPress={() => {
-        StoreRef.store.AppStateStore.setShowAllGamesModal(true)
-      }}>
+      onPress={() => StoreRef.store?.AppStateStore.setShowAllGamesModal(true)}
+    >
       <CustomText style={[commonStyles.HeaderTitle, titleStyle]}>{title}</CustomText>
       {Device.isFull && <View style={styles.Triangle} />}
     </CustomTouchableOpacity>
   )
 }
 
-const getTitleComponent = (titleColor: ColorValue, title?: string, styles?: { [key: string]: ViewStyle }, titleStyle?: StyleProp<TextStyle>) => ({
+const getTitleComponent = (titleColor: ColorValue, title?: string, styles?: { [key: string]: ViewStyle }, titleStyle?: StyleProp<TextStyle>): { text?: string; style: StyleProp<TextStyle>[] } => ({
   text: title,
   style: [commonStyles.HeaderTitle, styles?.HeaderTitleWidth, { color: titleColor }, titleStyle]
 })

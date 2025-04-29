@@ -1,9 +1,8 @@
 import { Device } from '@baazi-games/rn-utils-device'
-import { CustomImageStyle } from '@components'
-import { fonts } from '@theme'
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { createStyleSheet, fonts } from '@theme'
+import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = createStyleSheet((colors, isDark) => ({
   FullWidthOffer: {
     width: Device.screenWidth - 50
   },
@@ -37,7 +36,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   NudgeSubHeading: {
     color: isDark ? colors.palette.greyA6A : colors.palette.gre7A7,
-    fontSize: 10,
+    fontSize: 10
   },
 
   DepositLimitContainer: {
@@ -67,7 +66,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   DepositBreakupContainer: {
-    marginHorizontal: -16,
+    marginHorizontal: -16
   },
 
   TDSAlertRow: {
@@ -91,12 +90,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TdsButtonTextContainer: {
     marginLeft: 20,
     justifyContent: 'center',
-    flex: 1,
+    flex: 1
   },
 
   TdsCardIconOffset: {
     height: 48,
-    width: 48,
+    width: 48
   },
 
   TdsOtherGreyStaticText: {
@@ -104,21 +103,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     lineHeight: 17,
     fontFamily: fonts.regular,
-    marginBottom: 2,
+    marginBottom: 2
   } as TextStyle,
 
   TdsOtherGreySubText: {
     color: colors.palette.grey646,
     fontSize: 10,
     lineHeight: 12,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   RightIcon: {
     transform: [{ rotate: '90deg' }]
   },
   Flex: {
-    flex: 1,
+    flex: 1
   },
   ContentContainer: {
     paddingHorizontal: 16
@@ -126,34 +125,34 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CashBalanceTitle: {
     flex: 0.5,
-    alignItems: 'flex-start',
+    alignItems: 'flex-start'
   } as ViewStyle,
 
   CashBalanceValue: {
     flex: 0.5,
-    alignItems: 'flex-end',
+    alignItems: 'flex-end'
   } as ViewStyle,
 
   CashBalanceHeader: {
     flexDirection: 'row',
     marginTop: 25,
-    marginBottom: 8,
+    marginBottom: 8
   } as ViewStyle,
 
   StaticText: {
     color: isDark ? colors.palette.white : colors.palette.black212,
     fontSize: 16,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   RupeeText: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   BalanceText: {
     color: isDark ? colors.palette.white : colors.palette.black212,
     fontSize: 16,
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.semibold
   } as TextStyle,
 
   PaginationStyle: {
@@ -172,13 +171,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     flexDirection: 'column',
     alignItems: 'flex-start',
-    justifyContent: 'flex-start',
+    justifyContent: 'flex-start'
   } as ViewStyle,
 
   SectionMainTitle: {
     color: colors.inverseBlackWhiteColor,
     fontSize: 18,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   SectionHeaderRedirectionContainer: {
@@ -187,23 +186,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-end',
     marginRight: 6,
-    marginTop: 4,
+    marginTop: 4
   } as ViewStyle,
 
   SectionRedirectionText: {
     fontSize: 14,
     marginRight: 8,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   FeaturedCarouselContainer: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   OverflowVisible: {
-    overflow: 'visible',
+    overflow: 'visible'
   },
 
   FeaturedOffersContainer: {
@@ -219,7 +218,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 15,
     paddingVertical: 12,
     marginTop: 20,
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white
   } as ViewStyle,
 
   GstInfoHeadingContainer: {
@@ -251,13 +250,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 22,
     padding: 5,
     borderLeftWidth: 0,
-    transform: [{ rotate: '-45deg' }],
+    transform: [{ rotate: '-45deg' }]
   } as ViewStyle,
 
   PaymentMethodsContainer: {
     alignItems: 'center',
     alignSelf: 'center',
-    marginTop: 40,
+    marginTop: 40
   },
 
   PaySecurelyText: {
@@ -271,6 +270,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 222,
     height: 47,
     alignSelf: 'center',
-    marginVertical: 40,
-  } as CustomImageStyle,
-})
+    marginVertical: 40
+  } as ImageStyle
+}))

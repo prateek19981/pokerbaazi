@@ -77,7 +77,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     await store.UserStore.getProfileDetails('Home', params)
     await store.UserStore.getActivePromotions('Home', { personalise_target_data: true, aic_member_data: true })
 
-    await store.AuthStore.getTotalPlayersNGE()
+    store.AppStateStore.fetchGlobalGameData()
     // TODO: Will fetch these details from Profile API once the changes are done in API
     /**
      * Make the API call only in case Missions are enabled in Config

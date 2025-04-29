@@ -20,8 +20,6 @@ export interface OnProgressEvent {
 
 export declare type ResizeMode = 'contain' | 'cover' | 'stretch' | 'center'
 
-export type CustomImageStyle = ImageStyle | StyleProp<ImageStyle> | (ImageStyle | undefined)[]
-
 export interface CustomImageProps extends ViewProps {
   ref?: React.Ref<any>
   source: CustomImageSource | null
@@ -29,7 +27,7 @@ export interface CustomImageProps extends ViewProps {
   resizeMode?: ResizeMode
   tintColor?: number | string
   testID?: string
-  style?: CustomImageStyle
+  style?: StyleProp<ImageStyle>
 
   onLoadStart?(): void
   onProgress?(event: OnProgressEvent): void

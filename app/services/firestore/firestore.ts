@@ -3,8 +3,6 @@ import firestore, { FirebaseFirestoreTypes } from '@react-native-firebase/firest
 import { StoreRef } from '@models'
 import { ErrorHandler, Logger } from '../index'
 
-const CACHE_AGE_MILLIS = 5 * 1000
-
 export type FirestoreUserDataType = {
   appSessionCount?: number
   aofBuyInCount?: number
@@ -95,6 +93,14 @@ export type FirestoreUserDataType = {
 export type FirestoreUserDataTypeKeys = keyof FirestoreUserDataType
 
 export type FirestoreGlobalGameType = {
+  online_player_count: {
+    [key: string]: {
+      user_count: number
+    }
+  }
+}
+
+export type FirestoreGlobalGameCashType = {
   total_players: number
 }
 
@@ -122,17 +128,6 @@ export interface FirestoreNPCSeatedUsers {
   [key: string]: boolean
 }
 
-type FireStoreCacheType = {
-  globalData: {
-    data?: FirestoreGlobalGameType
-    dataExpiry: number
-  }
-}
-
-const FIRESTORE_CACHE: FireStoreCacheType = {
-  globalData: { dataExpiry: 0 }
-}
-
 export const Firestore = {
 
   init: (): void => {
@@ -141,7 +136,7 @@ export const Firestore = {
   },
 
   /**
-   *  This method can be used to fetch user specific data from the firestore.
+   *  This method can be used to fetch user-specific data from the firestore.
    */
   getUserData: (onResult: (value: FirestoreUserDataType) => void): (() => void) | null  => {
     try {
@@ -170,7 +165,7 @@ export const Firestore = {
   },
 
   /**
-   *  This method can be used to fetch global app config data which is common for all users from the firestore.
+   *  This method can be used to fetch global app config data, which is common for all users from the firestore.
    */
   getGlobalAppConfigData: (onResult: (value: FirestoreGlobalAppConfigType) => void): (() => void) | null  => {
     try {
@@ -228,29 +223,53 @@ export const Firestore = {
   },
 
   /**
-   *  This method can be used to fetch global data which is common for all users from the firestore.
+   *  This method can be used to fetch global data, which is common for all users from the firestore.
    */
-  getGlobalGameData: async (): Promise<FirestoreGlobalGameType | void> => {
+  getGlobalGameData: (onResult: (value: FirestoreGlobalGameType) => void): (() => void) | null  => {
+
     try {
-      const cacheGlobalData = FIRESTORE_CACHE.globalData
-      if (!cacheGlobalData.data || cacheGlobalData.dataExpiry < Date.now()) {
-        const globalGameDoc = firestore().collection('global_data').doc('game')
-        if (globalGameDoc) {
-          const globalGameData = await globalGameDoc.get()
-          if (globalGameData?.exists && globalGameData.data()) {
-            FIRESTORE_CACHE.globalData = {
-              data: globalGameData.data() as FirestoreGlobalGameType,
-              dataExpiry: Date.now() + CACHE_AGE_MILLIS
-            }
-          } else {
-            ErrorHandler.addBreadcrumb('Firestore::getGlobalGameData - globalGameData not available')
-          }
+      const onResultHandler = (documentSnapshot: FirebaseFirestoreTypes.DocumentSnapshot): void => {
+        const globalGameData = documentSnapshot?.exists && documentSnapshot?.data()
+        if (globalGameData) {
+          ErrorHandler.addBreadcrumb(`Firestore::getGlobalGameData - ${JSON.stringify(globalGameData)}`)
+          onResult(globalGameData as FirestoreGlobalGameType)
+        } else {
+          ErrorHandler.addBreadcrumb('Firestore::getGlobalGameData - global game data not available')
+          onResult({ online_player_count: {} })
         }
       }
-      return FIRESTORE_CACHE.globalData.data
+      const onError = (error: Error): void => ErrorHandler.addBreadcrumb(`Firestore::getGlobalGameData - error: ${error}`)
+      return firestore().collection('global_data').doc('game_engine').onSnapshot(onResultHandler, onError)
+
     } catch (error) {
-      Logger.error(`Firestore::getGlobalGameData - error: ${error}`, error)
+      ErrorHandler.addBreadcrumb(`Firestore::getGlobalGameData - error: ${error}`)
     }
+    return null
+  },
+
+  /**
+   *  This method can be used to fetch global data for cash tables, which is common for all users from the firestore.
+   */
+  getGlobalGameDataCash: (onResult: (value: FirestoreGlobalGameCashType) => void): (() => void) | null  => {
+    // TODO: To be removed after server code is deployed on cash server.
+    try {
+      const onResultHandler = (documentSnapshot: FirebaseFirestoreTypes.DocumentSnapshot): void => {
+        const globalGameDataCash = documentSnapshot?.exists && documentSnapshot?.data()
+        if (globalGameDataCash) {
+          ErrorHandler.addBreadcrumb(`Firestore::getGlobalGameDataCash - ${JSON.stringify(globalGameDataCash)}`)
+          onResult(globalGameDataCash as FirestoreGlobalGameCashType)
+        } else {
+          ErrorHandler.addBreadcrumb('Firestore::getGlobalGameDataCash - global game data not available')
+          onResult({ total_players: 0 })
+        }
+      }
+      const onError = (error: Error): void => ErrorHandler.addBreadcrumb(`Firestore::getGlobalGameDataCash - error: ${error}`)
+      return firestore().collection('global_data').doc('game').onSnapshot(onResultHandler, onError)
+
+    } catch (error) {
+      ErrorHandler.addBreadcrumb(`Firestore::getGlobalGameDataCash - error: ${error}`)
+    }
+    return null
   },
 
   getOutageData: (onResult: (value: FirestoreOutageDataType) => void): (() => void) | null  => {

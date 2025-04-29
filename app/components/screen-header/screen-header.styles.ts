@@ -1,13 +1,14 @@
-import { ImageStyle, Insets, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, Insets, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { fonts } from '@theme'
+import { createStyleSheet, fonts } from '@theme'
 import { HEADER_HEIGHT } from '@constants'
 
-export const makeStyles = (colors: ColorsType, isDark: boolean) => StyleSheet.create({
+export const makeStyles = createStyleSheet((colors, _isDark) => ({
+
   Container: {
     borderBottomWidth: 0,
     paddingHorizontal: 21,
-    borderBottomColor: Device.isSchool ? colors.palette.grey4E4 : colors.palette.white,
+    borderBottomColor: colors.palette.white,
     backgroundColor: colors.headerColor,
     paddingTop: Device.statusBarHeight,
     height: HEADER_HEIGHT,
@@ -143,6 +144,9 @@ export const makeStyles = (colors: ColorsType, isDark: boolean) => StyleSheet.cr
   } as ViewStyle,
 
   HeaderIcon: {
+    height: 35,
+    width: 35,
     marginRight: 4
-  }
-})
+  } as ImageStyle
+
+}))

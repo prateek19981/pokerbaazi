@@ -1,7 +1,7 @@
 import React, { FC, ForwardedRef, forwardRef, JSX, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { ActivityIndicator, StyleProp, TextStyle, View, ViewStyle } from 'react-native'
+import { ActivityIndicator, ImageStyle, StyleProp, TextStyle, View, ViewStyle } from 'react-native'
 
-import { CustomFastText, CustomImage, CustomImageSource, CustomImageStyle, CustomTouchableOpacity, CustomView } from '../custom-native-components'
+import { CustomFastText, CustomImage, CustomImageSource, CustomTouchableOpacity, CustomView } from '../custom-native-components'
 import { CustomLinearGradient } from '../custom-linear-gradient'
 import { ContainerColors, IndicatorColor, styles } from './game-message.style'
 import { Timer, TimerRef } from '../timer'
@@ -18,9 +18,9 @@ export interface GameMessageProps {
   titleContainerStyle?: StyleProp<ViewStyle>
   onTitlePress?: FunctionType | undefined
   messageImageSource?: CustomImageSource | null | undefined
-  messageImageStyle?: CustomImageStyle
+  messageImageStyle?: ImageStyle
   headerImageSource?: CustomImageSource | null | undefined
-  headerImageStyle?: CustomImageStyle
+  headerImageStyle?: ImageStyle
   containerStyle?: StyleProp<ViewStyle>
   showLoader?: boolean
   indicatorColor?: string

@@ -87,8 +87,6 @@ const authInstance = () => ({
   autoLogout: false,
   userBalance: 0,
   userLevel: 'Bronze',
-  totalPlayersOGE: 0,
-  totalPlayersNGE: 0,
   userPromoBalance: 0,
   isLocationAllowed: true,
   isDeviceParamsAllowed: true,
@@ -113,9 +111,6 @@ const authViews = (self: any) => ({
     return getFirebaseInstance()?.auth()?.currentUser
   },
 
-  get totalPlayers() {
-    return self.totalPlayersOGE + self.totalPlayersNGE
-  },
   get checkGameSessionOGE() {
     return !self.isGameLoggedInOGE && self.rootStore.BiometricsStore.isBiometricVerified
   },
@@ -207,12 +202,6 @@ const authSessionActions = (self: any) => ({
     }
   }),
 
-  updateTotalPlayersOGE: (value: number) => {
-    if (self.totalPlayersOGE !== value) {
-      self.totalPlayersOGE = value
-    }
-  },
-
   setOGELoginError: (value: boolean, message?: string) => {
     self.ogeLoginError = {
       isError: value,
@@ -226,13 +215,6 @@ const authSessionActions = (self: any) => ({
       errorMessage: message ?? self.ogeOFCLoginError.errorMessage
     }
   },
-
-  getTotalPlayersNGE: flow(function *() {
-    const gameData = yield Firestore.getGlobalGameData()
-    if (gameData) {
-      self.totalPlayersNGE = gameData.total_players || 0
-    }
-  }),
 
   joinMainLobby: flow(function *() {
     const { address, zone, useSSL } = self.rootStore.AppStateStore.ngeEnvironmentCash
@@ -421,64 +403,64 @@ const authSessionActions = (self: any) => ({
       }
     }
 
-    lobbyConnector.removeAllListeners('error')
-    lobbyConnector.removeAllListeners('connect_error')
-    lobbyConnector.on('error', (data: any) => {
-      lobbyErrorListener('error', data)
-    })
-    lobbyConnector.on('connect_error', (data: any) => {
-      lobbyErrorListener('connect_error', data)
-    })
-
-    lobbyConnector.detachEventHandler()
-    lobbyConnector.attachEventHandler((_type: any, event: string, data: any) => {
-      if (event === 'lobby-auto-logout') {
-        self.eject()
-      } else if (event === 'update-total-players-count') {
-        try {
-          self.updateTotalPlayersOGE(data?.totalPlayers || 0)
-        } catch (error) {
-          Logger.log(error)
+    if (lobbyConnector) {
+      lobbyConnector.removeAllListeners('error')
+      lobbyConnector.removeAllListeners('connect_error')
+      lobbyConnector.on('error', (data: any) => lobbyErrorListener('error', data))
+      lobbyConnector.on('connect_error', (data: any) => lobbyErrorListener('connect_error', data))
+      lobbyConnector.detachEventHandler()
+      lobbyConnector.attachEventHandler((_type: any, event: string, data: any) => {
+        if (event === 'lobby-auto-logout') {
+          self.eject()
+        } else if (event === 'update-total-players-count') {
+          try {
+            self.rootStore.AppStateStore.setTotalPlayersOGE(data?.totalPlayers)
+          } catch (error) {
+            Logger.log(error)
+          }
         }
-      }
-    })
-    try {
-      ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - Trying to connect ${LOG_TAG} for user, USER_ID: ${USER_ID}`)
-      yield lobbyConnector.connect()
-      if (isOFC) {
-        self.rootStore.PokerTables.reconnectTablesOFC()
-      } else {
-        self.rootStore.PokerTables.reconnectTables()
-      }
-      ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - ${LOG_TAG} connected Successfully for user, USER_ID: ${USER_ID}`)
-    } catch (error) {
-      Logger.error(`AuthStore::connectMainLobbyOGE - ${LOG_TAG} connection failed, error: ${error}`, error)
-      lobbyConnector?.disconnect()
-      return { success: false, message: translate('authApi.lobbyConnectionFailed') }
-    }
+      })
 
-    try {
-      const userInfo = yield lobbyConnector.getUserInfo(Device.appType, SESSION_ID, 2, 1, SESSION_ID, 1)
-      ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - Got user info from ${LOG_TAG} response, SESSION_ID: ${SESSION_ID}, data :${JSON.stringify(userInfo)}`)
-      if (userInfo.success) {
-        const retryConfig = isOFC ? OGE_OFC_LOBBY_RETRY_CONFIG : OGE_LOBBY_RETRY_CONFIG
-        retryConfig.retryCount = 0
-        if (!isOFC) {
-          self.userBalance = userInfo.userBalance
-          self.totalPlayersOGE = userInfo.totalPlayers
-          self.userId = Number(USER_ID)
-          self.sessionId = SESSION_ID
-          self.autoLogout = false
+      try {
+        ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - Trying to connect ${LOG_TAG} for user, USER_ID: ${USER_ID}`)
+        yield lobbyConnector.connect()
+        if (isOFC) {
+          self.rootStore.PokerTables.reconnectTablesOFC()
+        } else {
+          self.rootStore.PokerTables.reconnectTables()
         }
-        ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - Got user info from ${LOG_TAG}`)
-        return { success: true }
-      } else {
-        Logger.log(`AuthStore::connectMainLobbyOGE - Get user info failed for ${LOG_TAG}`)
+        ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - ${LOG_TAG} connected Successfully for user, USER_ID: ${USER_ID}`)
+      } catch (error) {
+        Logger.error(`AuthStore::connectMainLobbyOGE - ${LOG_TAG} connection failed, error: ${error}`, error)
+        lobbyConnector?.disconnect()
+        return { success: false, message: translate('authApi.lobbyConnectionFailed') }
+      }
+
+      try {
+        const userInfo = yield lobbyConnector.getUserInfo(Device.appType, SESSION_ID, 2, 1, SESSION_ID, 1)
+        ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - Got user info from ${LOG_TAG} response, SESSION_ID: ${SESSION_ID}, data :${JSON.stringify(userInfo)}`)
+        if (userInfo.success) {
+          const retryConfig = isOFC ? OGE_OFC_LOBBY_RETRY_CONFIG : OGE_LOBBY_RETRY_CONFIG
+          retryConfig.retryCount = 0
+          if (!isOFC) {
+            self.userBalance = userInfo.userBalance
+            self.userId = Number(USER_ID)
+            self.sessionId = SESSION_ID
+            self.autoLogout = false
+            self.rootStore.AppStateStore.setTotalPlayersOGE(userInfo?.totalPlayers)
+          }
+          ErrorHandler.addBreadcrumb(`AuthStore::connectMainLobbyOGE - Got user info from ${LOG_TAG}`)
+          return { success: true }
+        } else {
+          Logger.log(`AuthStore::connectMainLobbyOGE - Get user info failed for ${LOG_TAG}`)
+          return { success: false, message: translate('authApi.getUserInfoFailed') }
+        }
+      } catch (error) {
+        Logger.error(`AuthStore::connectMainLobbyOGE - Get user info failed for ${LOG_TAG}, USER_ID: ${USER_ID}, error: ${error}`, error)
         return { success: false, message: translate('authApi.getUserInfoFailed') }
       }
-    } catch (error) {
-      Logger.error(`AuthStore::connectMainLobbyOGE - Get user info failed for ${LOG_TAG}, USER_ID: ${USER_ID}, error: ${error}`, error)
-      return { success: false, message: translate('authApi.getUserInfoFailed') }
+    } else {
+      Logger.error(`AuthStore::connectMainLobbyOGE - lobbyConnector not present for ${LOG_TAG}, lobbyConnector: ${lobbyConnector}, USER_ID: ${USER_ID}`, 'AuthStore::connectMainLobbyOGE - lobbyConnector not present')
     }
   }),
 

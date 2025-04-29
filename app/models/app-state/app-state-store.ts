@@ -6,6 +6,8 @@ import {
   ErrorHandler,
   Firestore,
   FirestoreGlobalAppConfigType,
+  FirestoreGlobalGameCashType,
+  FirestoreGlobalGameType,
   FirestoreNPCSeatedUsers,
   FirestoreNPCTopRankers,
   FirestoreUserDataType,
@@ -143,6 +145,9 @@ type AppStateVolatileType = {
   fsUserData: FirestoreUserDataType | null
   rgConfig: RGConfigType
   isHomeAudioPlayed: boolean
+  totalPlayersOGE: number
+  totalPlayersNGE: number
+  totalPlayersNGECash: number
 }
 
 type AppStateViewsType = {
@@ -196,13 +201,16 @@ type AppStateViewsType = {
   isUserPartiallyBanned: boolean
   userPartiallyBannedStateId: number | null
   tdsPromotionPopupViewCount: number
-  isAicScreenSeen: boolean
+  isAicScreenSeen?: boolean
+  totalPlayers: number
 }
 
 type AppStateActionsType = ModelActions & {
   // Actions
   setUserFireStoreData: (data: FirestoreUserDataType) => void
   setGlobalAppConfigFireStoreData: (data: FirestoreGlobalAppConfigType) => void
+  setGlobalGameFireStoreData: (data: FirestoreGlobalGameType) => void
+  setGlobalGameFireStoreDataCash: (data: FirestoreGlobalGameCashType) => void
   fetchNPCRankHolders: () => (() => void) | null
   fetchUserFireStoreData: () => (() => void) | null
   fetchNPCSeatedUsers: () => (() => void) | null
@@ -327,6 +335,14 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     }
   },
 
+  setGlobalGameFireStoreData: (data: FirestoreGlobalGameType): void => {
+    self.totalPlayersNGE = Object.values(data.online_player_count).reduce((previousValue, currentValue) => previousValue + Number(currentValue.user_count || 0), 0)
+  },
+
+  setGlobalGameFireStoreDataCash: (data: FirestoreGlobalGameCashType): void => {
+    self.totalPlayersNGECash = data.total_players
+  },
+
   fetchNPCRankHolders: (): (() => void) | null => Firestore.getNPCRankHolder((data: FirestoreNPCTopRankers) => {
     const { npcEnabled } = self.rootStore.AppStaticConfigStore.npcGlorifyConfig
     if (!npcEnabled || !data) {
@@ -389,6 +405,12 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   fetchUserFireStoreData: (): (() => void) | null => Firestore.getUserData(self.setUserFireStoreData),
 
   fetchGlobalAppConfigFireStoreData: (): (() => void) | null => Firestore.getGlobalAppConfigData(self.setGlobalAppConfigFireStoreData),
+
+  fetchGlobalGameData: (): void => {
+    Firestore.getGlobalGameData(self.setGlobalGameFireStoreData)
+    // TODO: To be removed after server code is deployed on cash server.
+    Firestore.getGlobalGameDataCash(self.setGlobalGameFireStoreDataCash)
+  },
 
   updateUserFireStoreData: async (data: FirestoreUserDataType): Promise<void> => {
     await Firestore.updateUserData(data)
@@ -801,7 +823,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
           return start <= hour && hour < end
         }
 
-        const isRestricted =  data.error?.alwaysEnabled || isCurrentHourInRange(currentHour, restrictionTime.start, restrictionTime.end)
+        const isRestricted = data.error?.alwaysEnabled || isCurrentHourInRange(currentHour, restrictionTime.start, restrictionTime.end)
         const isWarning = data.warning?.alwaysEnabled || isCurrentHourInRange(currentHour, warningTime.start, warningTime.end)
 
         if (isRestricted || isWarning) {
@@ -1007,6 +1029,10 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
 
   setIsHomeAudioPlayed: (value: boolean): void => {
     self.isHomeAudioPlayed = value
+  },
+
+  setTotalPlayersOGE: (value: number): void => {
+    self.totalPlayersOGE = value || 0
   },
 
   clearAppStateData: (): void => {
@@ -1289,8 +1315,12 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return self.fsUserData?.tdsPromotionPopupViewCount || 0
   },
 
-  get isAicScreenSeen(): boolean {
+  get isAicScreenSeen(): boolean | undefined {
     return self.fsUserData ? self.fsUserData.isAicScreenSeen : true
+  },
+
+  get totalPlayers(): number {
+    return (self.totalPlayersOGE || 0) + (self.totalPlayersNGE || 0) + (self.totalPlayersNGECash || 0)
   }
 
 })
@@ -1383,5 +1413,8 @@ export const AppStateModel = types
     trophiesTutorialCount: 0,
     npcTopRankers: null,
     npcSeatedUsers: null,
-    isHomeAudioPlayed: false
+    isHomeAudioPlayed: false,
+    totalPlayersNGE: 0,
+    totalPlayersNGECash: 0,
+    totalPlayersOGE: 0
   }))

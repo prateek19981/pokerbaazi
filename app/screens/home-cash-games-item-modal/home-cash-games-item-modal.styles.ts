@@ -1,9 +1,8 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { createStyleSheet, fonts } from '@theme'
 import { Device } from '@utils'
-import { fonts } from '@theme'
+import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
 
-export const makeStyles = (colors: ColorsType, isDark: boolean) => StyleSheet.create({
-
+export const makeStyles = createStyleSheet((colors, isDark) => ({
   Wrapper: {
     flex: 1,
     backgroundColor: colors.palette.green22
@@ -126,7 +125,7 @@ export const makeStyles = (colors: ColorsType, isDark: boolean) => StyleSheet.cr
   } as ViewStyle,
 
   ModalHeaderContentContainer: {
-    flex: .33,
+    flex: 0.33,
     alignItems: 'flex-start'
   } as ViewStyle,
 
@@ -365,5 +364,4 @@ export const makeStyles = (colors: ColorsType, isDark: boolean) => StyleSheet.cr
     width: '100%',
     height: 70
   } as ViewStyle
-
-})
+}))

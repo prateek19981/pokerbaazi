@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import { CustomButton, CustomImage, CustomImageBackground, CustomImageStyle, CustomText, CustomTouchable, CustomTouchableOpacity, CustomView } from '@components'
+import { CustomButton, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, CustomView } from '@components'
+import { ImageStyle } from 'react-native'
 import { makeStyles } from './aic-renew-component.styles'
 import { colors } from '@theme'
 import { getImage } from '@assets'
@@ -12,7 +13,7 @@ interface AicRenewComponentProps {
   isAicMember: boolean
   expiryDate?: string
   amountSaved?: number
-  containerStyle?: CustomImageStyle
+  containerStyle?: ImageStyle
   isFromWithdrawScreen?: boolean
 }
 
@@ -63,9 +64,9 @@ export const AicRenewComponent: React.FC<AicRenewComponentProps> = observer((pro
     </CustomView>
   )
 
-  const renderText = (str): React.JSX.Element => {
+  const renderText = (text: string): React.JSX.Element[] => {
     const regex = isAicMember ? /(₹\d+\.\d+|₹\d+)/g : /(₹\d+\.\d+|₹\d+|ALL-IN CLUB)/g
-    const parts = str.split(regex)
+    const parts = text.split(regex)
     return parts.map((part, index) => {
       if (part?.match(regex)) {
         return (

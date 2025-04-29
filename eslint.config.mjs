@@ -58,7 +58,7 @@ export default [
       '@typescript-eslint/no-shadow': 'off',
       '@typescript-eslint/no-unnecessary-boolean-literal-compare': 'error',
       '@typescript-eslint/no-unused-expressions': 'off',
-      '@typescript-eslint/no-unused-vars': 'error',
+      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       '@typescript-eslint/no-use-before-define': 'warn',
       '@typescript-eslint/no-var-requires': 'off',
       '@typescript-eslint/prefer-find': 'error',

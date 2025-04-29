@@ -86,9 +86,6 @@ const CustomTypes = {
   /* clevertap types */
   CTUserSegment: 'readonly',
 
-  // styles types
-  ColorsType: 'readonly',
-
   // MST Store & Migration
   StoresType: 'readonly',
   MigrationDataType: 'readonly',

@@ -20,19 +20,16 @@ export const commonStyles = StyleSheet.create({
   BigButton: {
     width: BIG_BUTTON_WIDTH,
     height: BIG_BUTTON_HEIGHT,
-    borderRadius: BIG_BUTTON_BORDER_RADIUS,
-  } as ViewStyle,
+    borderRadius: BIG_BUTTON_BORDER_RADIUS
+  } as ViewStyle
 })
 
-
-export const getShadowStyle = (elevation = 4, shadowColor: ColorValue = colors.shadowColor): ViewStyle => {
-  return {
-    shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 0
-    },
-    shadowOpacity: elevation / (Device.isAndroid ? 50 : 40),
-    shadowRadius: elevation * (Device.isAndroid ? 6 : 2)
-  }
-}
+export const getShadowStyle = (elevation = 4, shadowColor: ColorValue = colors.shadowColor): ViewStyle => ({
+  shadowColor,
+  shadowOffset: {
+    width: 0,
+    height: 0
+  },
+  shadowOpacity: elevation / (Device.isAndroid ? 50 : 40),
+  shadowRadius: elevation * (Device.isAndroid ? 6 : 2)
+})
