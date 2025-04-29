@@ -2,7 +2,7 @@ import { Instance, detach, flow, types } from 'mobx-state-tree'
 
 import { AppHaptics, GameLobbyUtils } from '@utils'
 import { ACTIVE_AVATAR, GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, SnackbarDuration, ToasterPriority } from '@constants'
-import { Logger, Api, roomManager, ErrorHandler } from '@services'
+import { Logger, Api, roomManager, ErrorHandler, SfsConnector } from '@services'
 import { Environment } from '../environment'
 
 import { withRootStore } from '../extensions/with-root-store'
@@ -558,6 +558,13 @@ const pokerTableSettingsActions = (self) => ({
     yield self.rootStore.AuthStore.joinMainLobby()
     Environment.ngeMainLobbyConnector?.setTableSettings(settingsPayload)
 
+    if (self.rootStore.ngeTourCommLobbyConnectors) {
+      const connectedServers = Object.values(self.rootStore.ngeTourCommLobbyConnectors) as SfsConnector[]
+      connectedServers.forEach((connector: SfsConnector) => {
+        connector?.setTableSettings(settingsPayload)
+      })
+    }
+
   }),
 
   saveTableSettings: (tableSettings: TableSettingsType): void => {
@@ -668,13 +675,9 @@ const pokerTableSettingsActions = (self) => ({
     return emojiConfig?.newTag?.includes(id) && (self.emojiUsed[`emojiId-${id}`] || 0) < emojiConfig.newTagCount
   },
 
-  showAicPremiumTagOnEmoji: (id: number) => {
-    return self.rootStore.AppStaticConfigStore.emojiConfig?.aicPremium?.includes?.(id)
-  },
+  showAicPremiumTagOnEmoji: (id: number) => self.rootStore.AppStaticConfigStore.emojiConfig?.aicPremium?.includes?.(id),
 
-  showAicPremiumTagOnThrowable: (id: number) => {
-    return self.rootStore.AppStaticConfigStore?.throwableConfig?.aicPremium?.includes?.(id)
-  },
+  showAicPremiumTagOnThrowable: (id: number) => self.rootStore.AppStaticConfigStore?.throwableConfig?.aicPremium?.includes?.(id),
 
   setThrowableFrequency: (id: number) => {
     const throwableUsed = { ...self.throwableUsed }
@@ -694,7 +697,7 @@ const pokerTableSettingsActions = (self) => ({
       self.recentlyPlayedCashGames.unshift({ gameType, smallBlind, bigBlind, lobbyId })
     }
   },
-  setOFCGamesRecentlyPlayedFrequency: (fantasyGroupId: number, pointValue: number, isCashGame = true, isPracticeGame = false, lobbyId = LOBBY_ID.OPEN_FACE): void => {
+  setOFCGamesRecentlyPlayedFrequency: (fantasyGroupId: number, pointValue: number, lobbyId = LOBBY_ID.OPEN_FACE): void => {
     const ofpGamesItemIndex = self.recentlyPlayedCashGames.findIndex((item: CashGameTableType) => (
       Number(item.gameType) === Number(fantasyGroupId) && item.bigBlind === pointValue && item.smallBlind === pointValue && item.lobbyId === lobbyId
     ))
@@ -882,6 +885,7 @@ const newServerTableMainActions = (self) => ({
       })
       return { success: true }
     } catch (err) {
+      Logger.error(`PokerTableMain::fetchAutoOpenTables - error: ${err}`, err)
       return { success: false }
     }
   }),

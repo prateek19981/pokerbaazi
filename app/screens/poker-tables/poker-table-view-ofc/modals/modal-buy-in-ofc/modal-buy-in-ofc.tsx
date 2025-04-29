@@ -596,8 +596,6 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
         store.PokerTables.setOFCGamesRecentlyPlayedFrequency(
           table.fantasyGroupId || 1,
           table.pointValue || 2,
-          table.coinType === COIN_TYPE.CASH,
-          table.coinType === COIN_TYPE.PRACTICE,
           LOBBY_ID.OPEN_FACE
         )
         table.connector?.autoReady?.(buyInStateRef.current.autoReady, buyInStateRef.current.reservedSeatId)
@@ -671,7 +669,7 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
     updateBuyInStateData(buyInStateRef.current?.reservedSeatId, buyInStateRef.current?.gameId, buyInStateRef.current?.pointValue, !buyInStateRef.current?.autoReady)
   }).current
 
-  const show = async (gameState: GameState, seatId: number, autoOpen = false, tableIndex: number, buyInModalData: any, isBurstOut = false) => {
+  const show = async (gameState: GameState, seatId: number, autoOpen: boolean, tableIndex: number, buyInModalData: any, isBurstOut = false) => {
 
     if (gameState.coinType !== COIN_TYPE.PRACTICE && store.AppStateStore.shouldShowRGModal()) {
       store.AppStateStore.showRGModal(true, undefined)
