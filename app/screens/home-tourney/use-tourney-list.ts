@@ -78,7 +78,7 @@ export const getIsNGETourneyEnabled = (lobbyType: LobbyType): boolean => {
 
 const getQueryVariables = (): QueryVariables => {
   const variables: QueryVariables = { Tab: TourneyTab.ALL_NO_FILTER }
-  if (Device.isStaging) {
+  if (!Device.isRelease) {
     variables.buildType = Device.isProd ? BuildType.STAGE_PROD : BuildType.STAGE_QA
   }
   return variables

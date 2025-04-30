@@ -285,7 +285,9 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
           }
         })
         await Promise.all(promiseRequests)
-        setFetching(false)
+        if (requests.includes(TOURNEY_REQUESTS.USER_TOURNEY_STATUS) && requests.includes(TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA)){
+          setFetching(false)
+        }
       }
       Logger.log('REQUESTS ====>', Date.now(), { timeTaken: Date.now() - startTimeStamp })
     }

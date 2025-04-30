@@ -2,7 +2,7 @@ import { ScreenHeaderScrollableOverflow } from '@components'
 import { ITourneyDetailsV3Tabs, TOURNEY_DETAILS_IMAGE_CONTAINER_HEIGHT, TourneyDetailsTabName } from '@constants'
 import { colors } from '@theme'
 import React, { FC, forwardRef, JSX, Ref, useImperativeHandle, useRef } from 'react'
-import { StyleSheet, View, ViewStyle } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import Reanimated, { SharedValue, useAnimatedStyle } from 'react-native-reanimated'
 import { TTourneyDetailsV2Type } from '../../../models/home-tourney-v2'
 import { TabBarScreenHeader } from './tab-bar-screen-header'
@@ -10,13 +10,6 @@ import { ITabBarTabsRef, TabBarTabs } from './tab-bar-tabs'
 import { TournamentNameContainer } from './tournament-name-container'
 
 const styles = StyleSheet.create({
-  Container: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: colors.palette.transparent
-  } as ViewStyle,
 
   ScrollableHeaderOverflowStyle: {
     backgroundColor: colors.palette.transparent
@@ -71,7 +64,7 @@ export const TabBar = forwardRef((props: ITabBarProps, ref: Ref<ITabBarRef>) => 
   useImperativeHandle(ref, () => ({ setSelectedIndex: tabBarTabsRef.current?.setSelectedIndex  }))
 
   return (
-    <View style={styles.Container}>
+    <>
       <ImageHeader scrollY={scrollY} />
       <ScreenHeaderScrollableOverflow scrollableHeaderOverflowStyle={styles.ScrollableHeaderOverflowStyle} scrollY={scrollY} />
       <TabBarScreenHeader
@@ -82,6 +75,6 @@ export const TabBar = forwardRef((props: ITabBarProps, ref: Ref<ITabBarRef>) => 
       />
       <TournamentNameContainer tourney={tourney} tourneyDetails={tourneyDetails} scrollY={scrollY} showBubbleProtectionModal={showBubbleProtectionModal} />
       <TabBarTabs ref={tabBarTabsRef} tourneyTabs={tourneyTabs} initialTab={initialTab} onPress={onPress} scrollY={scrollY} />
-    </View>
+    </>
   )
 })
