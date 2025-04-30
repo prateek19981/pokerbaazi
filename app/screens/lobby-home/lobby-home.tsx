@@ -60,6 +60,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const { isTournamentsDataAvailable } = store.TrophyCabinetStore
   const isAicScreenSeen = store.AppStateStore.isAicScreenSeen
   const { aicMemberData, isAicDataFetched } = store.AICStore
+  const { isAicEnabled } = store.AppStaticConfigStore.aicConfig
 
   const subscriptions = useRef<(FunctionType | null)[]>([])
   const hardwareBackListener = useRef<NativeEventSubscription | null>(null)
@@ -243,7 +244,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isFocused])
 
   useEffect(() => {
-    if (isAicDataFetched && !isAicScreenSeen && !aicMemberData?.aicMember) {
+    if (isAicEnabled && isAicDataFetched && !isAicScreenSeen && !aicMemberData?.aicMember) {
       navigateToAic()
     }
   }, [isAicScreenSeen, aicMemberData, isAicDataFetched])
