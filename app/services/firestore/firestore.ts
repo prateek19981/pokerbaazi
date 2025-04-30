@@ -126,6 +126,19 @@ export type FirestoreUserDataType = {
   modalSeenData?: {
     ofcDate?: string
   }
+  pokerTvFeedback?: {
+    visibilityCount: number
+    lastSeenTimestamp?: number
+    segmentName: string
+    feedbackSubmitted?: boolean
+  }
+  videoFeedbackList?: {
+    [videoId: string]: {
+      visibilityCount: number
+      lastSeenTimestamp: number
+    }
+  }
+  pokerTvVideoRecommendation?: number
 }
 export type FirestoreUserDataTypeKeys = keyof FirestoreUserDataType
 

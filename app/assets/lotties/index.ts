@@ -301,14 +301,22 @@ export const Lotties = {
   MoneyMakerSelected: { uri: 'money_maker_selected.lottie' },
   MoneyMakerUnSelected: { uri: 'money_maker_unselected.lottie' },
 
+  /** TCS */
+  POTAnimationOpt: require('./json/pot_animation_opt.json'),
+
   /** Poker Tv */
   PokerTvNewTag: { uri: 'poker_tv_new_tag.lottie' },
   PokerTvTransition: require('./json/poker-tv-transition.json'),
   PBUpgardeMsiteSelected: { uri: 'pb_upgrade_selected.lottie' },
   PBUpgardeMsiteUnSelected: { uri: 'pb_upgrade_unselected.lottie' },
-
-  /** TCS */
-  POTAnimationOpt: require('./json/pot_animation_opt.json')
+  EmojiFeedback1: { uri: 'emoji_feedback_1.lottie' },
+  EmojiFeedback2: { uri: 'emoji_feedback_2.lottie' },
+  EmojiFeedback3: { uri: 'emoji_feedback_3.lottie' },
+  EmojiFeedback4: { uri: 'emoji_feedback_4.lottie' },
+  EmojiFeedback5: { uri: 'emoji_feedback_5.lottie' },
+  FeedbackSuccess: { uri: 'feedback_success.lottie' },
+  PokerTvVideoLike: { uri: 'pokertv_video_like.lottie' },
+  PokerTvShortsFire: { uri: 'shorts_fire.lottie' }
 }
 
 export const getEmojiSource = (lottieId: number, required = false): { uri: string } =>

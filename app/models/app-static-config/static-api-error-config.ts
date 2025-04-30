@@ -759,6 +759,6 @@ export const apiErrorConfig = {
     'postUserSchoolBulkProgressFailed': 'Unable to submit your responses. Please try again or contact support',
     'updateExperiencedUserFailed': 'Unable to update user details. Please try again',
     'getAppAssetsConfigFailed': 'Unable to fetch app assets config',
-    'getPokerTvDataFailed': 'We\'re currently unable to fetch your details'
+    'getPokerTvDataFailed': 'We\'re currently unable to fetch your details. Try again later.'
   }
 }

@@ -62,9 +62,7 @@ export const NPSLinearVideo: React.FunctionComponent<NpsLinearVideoProps> = obse
 
     const onVideoPlay = () => {
       const params = {
-        video: item,
-        sectionId: npsLinearVideo?.id,
-        sectionTitle: npsLinearVideo?.title,
+        video: { id: item.id },
         subSeriesId,
         isFromNps: true
       }

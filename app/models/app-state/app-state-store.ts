@@ -114,7 +114,8 @@ type AppStatePropsType = ModelProperties & {
   debugNewTourneyDetailsDesign: boolean
   gameTableHandTaggingInfoTooltipCount: number
   pokerTvTransitionTimestamp: number
-
+  pokerTvRecentSearches: Array<string>
+  learnRecentSearches: Array<string>
   // START: Temporary for dynamic board card delays and speeds
   flopFlip: number
   flopDelay: number
@@ -212,6 +213,9 @@ type AppStateViewsType = {
   isAicScreenSeen?: boolean
   totalPlayers: number
   modalSeenStatus: ModalSeenData
+  pokerTvSearchRecommendationCount: number
+  pokerTvFeedback: Record<string, any>
+  pokerTvVideoFeedbackList: Record<string, any>
 }
 
 type AppStateActionsType = ModelActions & {
@@ -1063,6 +1067,24 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.totalPlayersOGE = value || 0
   },
 
+  addPokerTvRecentSearch(query: string) {
+    if (!self.pokerTvRecentSearches.includes(query)) {
+      self.pokerTvRecentSearches.unshift(query)
+      if (self.pokerTvRecentSearches.length > 5) {
+        self.pokerTvRecentSearches.pop()
+      }
+    }
+  },
+
+  addLearnRecentSearch(query: string) {
+    if (!self.learnRecentSearches.includes(query)) {
+      self.learnRecentSearches.unshift(query)
+      if (self.learnRecentSearches.length > 5) {
+        self.learnRecentSearches.pop()
+      }
+    }
+  },
+
   clearAppStateData: (): void => {
     self.appSessionCount = 0
     self.lastSessionTimeStamp = 0
@@ -1322,6 +1344,18 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get modalSeenStatus(): ModalSeenData {
     return self.fsUserData?.modalSeenData || {}
+  },
+
+  get pokerTvSearchRecommendationCount(): number {
+    return self.fsUserData?.pokerTvVideoRecommendation || 0
+  },
+
+  get pokerTvFeedback(): Record<string, any> {
+    return self.fsUserData?.pokerTvFeedback || {}
+  },
+
+  get pokerTvVideoFeedbackList(): Record<string, any> {
+    return self.fsUserData?.videoFeedbackList || {}
   }
 
 })
@@ -1382,7 +1416,9 @@ export const AppStateModel = types
     turnFlip: DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP,
     // END: Temporary for dynamic board card delays and speeds
 
-    pokerTvTransitionTimestamp: 0
+    pokerTvTransitionTimestamp: 0,
+    pokerTvRecentSearches: types.array(types.string),
+    learnRecentSearches: types.array(types.string)
   })
   .volatile(() => ({
     fsUserData: null,

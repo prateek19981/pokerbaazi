@@ -11,10 +11,11 @@ interface PokerTvSeriesGroupTabScreens {
   groupId: number
   seriesId: number
   subSeriesId: number
+  setDefaultSubSeriesIdForShare: React.Dispatch<React.SetStateAction<number>>
 }
 
 export const PokerTvSeriesGroupTabScreens: React.FC<PokerTvSeriesGroupTabScreens> = (props) => {
-  const { groupType, groupId, seriesId, subSeriesId, tabName, section, groupName } = props
+  const { groupType, groupId, seriesId, subSeriesId, tabName, section, groupName, setDefaultSubSeriesIdForShare } = props
   const SeriesListing = tabName === 'VideosSeries' ? VideoSeries : ShortsSeries
   return (
     <SeriesListing
@@ -24,6 +25,7 @@ export const PokerTvSeriesGroupTabScreens: React.FC<PokerTvSeriesGroupTabScreens
       groupType={groupType}
       seriesId={seriesId}
       subSeriesId={subSeriesId}
+      setDefaultSubSeriesIdForShare={setDefaultSubSeriesIdForShare}
     />
   )
 }

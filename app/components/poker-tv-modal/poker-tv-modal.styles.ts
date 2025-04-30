@@ -207,5 +207,13 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     right: 4
-  } as TextStyle
+  } as TextStyle,
+
+  RedDotIcon: {
+    height: 12,
+    width: 12,
+    position: 'absolute',
+    right: 4,
+    top: 4
+  } as ImageStyle
 })

@@ -3,8 +3,16 @@ import { CustomImageSource } from '@components'
 import { STATIC_IMAGE_CONFIG_BASE_URL } from '@assets'
 
 export const AllImages = [
+  'poker_tv_all_card_background',
+  'poker_tv_search_byte_tag',
+  'poker_tv_search_video_tag',
+  'poker_tv_search_play_icon',
+  'poker_tv_search_arrow',
+  'poker_tv_search_tag_image',
   'poker_tv_tab_icon',
   'poker_tv_tab_icon_focused',
+  'poker_tv_shorts_fire',
+  'poker_tv_red_dot',
   'learn_tab_icon',
   'learn_tab_icon_focused',
   'ptv_no_content',
@@ -924,6 +932,13 @@ export const AllImages = [
   'image_npc_winner_state',
   'image_refund_ticket',
   'image_success_tick',
+
+  //App feedback
+  'emoji_feedback_1',
+  'emoji_feedback_2',
+  'emoji_feedback_3',
+  'emoji_feedback_4',
+  'emoji_feedback_5',
 
   //AIC
   'image_aic_card_non_member',
@@ -2033,6 +2048,13 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'image_refund_ticket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/refund-ticket.webp`)
     case 'image_success_tick': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/success-tick.webp`)
 
+    // app feedback
+    case 'emoji_feedback_1': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/app-feedback/emoji-feedback-1.webp`)
+    case 'emoji_feedback_2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/app-feedback/emoji-feedback-2.webp`)
+    case 'emoji_feedback_3': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/app-feedback/emoji-feedback-3.webp`)
+    case 'emoji_feedback_4': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/app-feedback/emoji-feedback-4.webp`)
+    case 'emoji_feedback_5': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/app-feedback/emoji-feedback-5.webp`)
+
     //pokertv
     case 'ptv_no_content': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/ptv-no-content.webp`)
     case 'poker_tv_tab_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/poker-tv-tab-icon.webp`)
@@ -2040,6 +2062,14 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'learn_tab_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/learn-tab-icon.webp`)
     case 'learn_tab_icon_focused': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/learn-tab-icon-focused.webp`)
     case 'learn_widget_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/learn-widget-image.webp`)
+    case 'poker_tv_shorts_fire': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/shorts-fire.webp`)
+    case 'poker_tv_red_dot': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/poker-tv-red-dot.webp`)
+    case 'poker_tv_all_card_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/all-filter-card-background.webp`)
+    case 'poker_tv_search_byte_tag': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/byte-tag.webp`)
+    case 'poker_tv_search_video_tag': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/video-tag.webp`)
+    case 'poker_tv_search_play_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/play-icon.webp`)
+    case 'poker_tv_search_arrow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/right-diagonal-arrow.webp`)
+    case 'poker_tv_search_tag_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/tag-image.webp`)
 
     //PSL 2025
     case 'psl_auction_stream': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-auction-stream.webp`)

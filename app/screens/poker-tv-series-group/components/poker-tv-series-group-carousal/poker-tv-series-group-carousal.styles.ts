@@ -1,5 +1,8 @@
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
+import { Device } from '@utils'
+
+export const WIDTH_SCALE = Device.windowWidth / 360
 
 export const styles = StyleSheet.create({
   CarousalContainer: {

@@ -59,7 +59,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.regular,
     textAlign: 'center',
-    marginTop: 8,
+    marginTop: 4,
     lineHeight: 18
   } as TextStyle,
   Button: {

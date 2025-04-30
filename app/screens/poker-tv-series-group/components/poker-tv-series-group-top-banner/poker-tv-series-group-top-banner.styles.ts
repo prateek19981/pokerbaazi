@@ -9,18 +9,16 @@ export const styles = StyleSheet.create({
   HeaderCenterText: {
     color: palette.white,
     fontSize: 16
-  },
+  } as ViewStyle,
   HeaderText: {
     color: colors.palette.white,
     fontSize: 24,
     fontWeight: '800',
-    fontFamily: fonts.regular,
     lineHeight: 28
   } as TextStyle,
   DescriptionText: {
     color: colors.palette.gre7A7,
     fontSize: 11,
-    fontWeight: '400',
     fontFamily: fonts.regular,
     lineHeight: 16,
     marginTop: 4
@@ -33,26 +31,29 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   SeriesSelectionContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    paddingTop: 12
   } as ViewStyle,
   SeriesSelectionText: {
     color: colors.palette.greyE9E,
     fontSize: 12,
-    fontWeight: '500',
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     lineHeight: 16
   } as TextStyle,
   SeriesSelection: {
     flexDirection: 'row',
-    paddingVertical: 6,
-    borderRadius: 8,
     alignItems: 'center'
+  } as ViewStyle,
+  ShareView: {
+    flexDirection: 'row',
+    borderRadius: 8,
+    alignItems: 'center',
+    marginLeft: 16
   } as ViewStyle,
   VideoCountText: {
     color: colors.palette.grey909,
     fontSize: 12,
-    fontWeight: '500',
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     lineHeight: 16,
     alignSelf: 'center'
   } as TextStyle,
@@ -91,10 +92,32 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth,
     justifyContent: 'center',
     top: 0
-  },
+  } as ViewStyle,
   BackArrowContainer: {
     position: 'absolute',
     bottom: 10,
     left: 14
-  }
+  } as ViewStyle,
+  LikeContainer: {
+    alignItems: 'center',
+    flexDirection: 'row'
+  } as ViewStyle,
+  LikeLottie: {
+    height: 60,
+    width: 60,
+    position: 'absolute',
+    bottom: -4,
+    left: -17,
+    zIndex: 10
+  } as ImageStyle,
+  LikeCountText: {
+    color: colors.palette.white,
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    lineHeight: 20,
+    marginLeft: 4
+  } as TextStyle,
+  LikeShareParentContainer: {
+    flexDirection: 'row'
+  } as ViewStyle
 })

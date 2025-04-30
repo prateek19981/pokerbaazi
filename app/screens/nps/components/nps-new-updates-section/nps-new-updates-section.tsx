@@ -89,9 +89,7 @@ export const NPSNewUpdatesSection: React.FunctionComponent<NpsLinearVideoProps> 
 
     const onVideoPlay = () => {
       const params = {
-        video: item,
-        sectionId: npsLinearVideo?.id,
-        sectionTitle: npsLinearVideo?.title,
+        video: { id: item?.id },
         subSeriesId,
         isFromNps: true
       }

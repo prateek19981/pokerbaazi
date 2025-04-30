@@ -114,6 +114,7 @@ import { lobbyDrawerConfig } from './static-lobby-drawer-config'
 import { tableThemeConfig } from './table-theme-config.ts'
 import { pslConfig } from './psl-config.ts'
 import { appIconConfig } from './app-icon-config.ts'
+import { pokerTvFeedbackConfig } from './poker-tv-feedback-config.ts'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -228,7 +229,8 @@ export const AppStaticConfigData = {
   pbUpgradeConfig,
   lobbyDrawerConfig,
   pslConfig,
-  appIconConfig
+  appIconConfig,
+  pokerTvFeedbackConfig
 }
 
 export enum AppTheme {
@@ -513,7 +515,8 @@ export const AppStaticConfigModel = types
     lobbyDrawerConfig: types.frozen(AppStaticConfigData.lobbyDrawerConfig),
     tableThemeConfig: types.frozen(AppStaticConfigData.tableThemeConfig),
     pslConfig: types.frozen(AppStaticConfigData.pslConfig),
-    appIconConfig: types.frozen(AppStaticConfigData.appIconConfig)
+    appIconConfig: types.frozen(AppStaticConfigData.appIconConfig),
+    pokerTvFeedbackConfig: types.frozen(AppStaticConfigData.pokerTvFeedbackConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

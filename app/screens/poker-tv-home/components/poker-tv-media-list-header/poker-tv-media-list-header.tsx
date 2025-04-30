@@ -8,12 +8,11 @@ import { styles } from './poker-tv-media-list-header.styles.ts'
 interface PokerTvMediaListHeaderProps {
   title?: string
   navigateTo?: () => void
-  removeArrow?: boolean
   testID?: string
 }
 
 export const PokerTvMediaListHeader: React.FunctionComponent<PokerTvMediaListHeaderProps> = (props) => {
-  const { title, navigateTo, removeArrow = false, testID = '' } = props
+  const { title, navigateTo, testID = '' } = props
 
   const onHeaderPress = (): void => {
     navigateTo?.()
@@ -32,9 +31,9 @@ export const PokerTvMediaListHeader: React.FunctionComponent<PokerTvMediaListHea
     >
       <CustomView style={styles.Header} testID={testID}>
         <CustomText style={styles.Title}>{title}</CustomText>
-        {!removeArrow  && <CustomView style={styles.HeaderArrow}>
+        <CustomView style={styles.HeaderArrow}>
           <Icon name={'more-arrow'} size={12} color={colors.palette.white} />
-        </CustomView>}
+        </CustomView>
       </CustomView>
     </CustomTouchable>
   )

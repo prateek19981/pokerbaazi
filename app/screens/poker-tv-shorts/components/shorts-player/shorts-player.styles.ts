@@ -1,13 +1,20 @@
 import { YOUTUBE_SHORTS_FRAME_HEIGHT } from '@constants'
-import { colors, fonts } from '@theme'
+import { colors, fonts, palette } from '@theme'
 import { Device } from '@utils'
-import { ViewStyle, StyleSheet, TextStyle } from 'react-native'
+import { ViewStyle, StyleSheet, TextStyle, ImageStyle } from 'react-native'
+
+const BOTTOM_THUMBNAIL_OFFSET = 16 + (Device.windowHeight - (Device.windowWidth * 16) / 9) / 2 - Device.statusBarHeight / 2
 
 export const styles = StyleSheet.create({
   WebViewContent: {
     flex: 1,
-    height: YOUTUBE_SHORTS_FRAME_HEIGHT,
+    height: YOUTUBE_SHORTS_FRAME_HEIGHT
   } as ViewStyle,
+  ThumbnailImage: {
+    position: 'absolute',
+    height: '100%',
+    width: '100%'
+  },
   LoaderBackground: {
     height: YOUTUBE_SHORTS_FRAME_HEIGHT,
     width: '100%',
@@ -20,41 +27,42 @@ export const styles = StyleSheet.create({
   PlayPauseButton: {
     top: '45%',
     position: 'absolute',
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as ViewStyle,
   ShareButton: {
     top: 0,
     height: 50,
     right: 0,
     width: '20%',
-    position: 'absolute',
+    position: 'absolute'
   } as ViewStyle,
   BackButton: {
     position: 'absolute',
     top: Device.isAndroid ? 85 : 65,
-    right: Device.isAndroid ? 28 : 12,
+    right: Device.isAndroid ? 28 : 12
   } as ViewStyle,
   MuteButton: {
-    bottom: 60,
+    marginTop: 20
+  } as ViewStyle,
+  FireButton: {
+  } as ViewStyle,
+  FireSoundContainer: {
+    bottom: BOTTOM_THUMBNAIL_OFFSET,
     position: 'absolute',
-    zIndex: 9999,
-    right: 16,
+    zIndex: 10,
+    right: 16
   } as ViewStyle,
   CategoryButton: {
-    bottom: 60,
-    position: 'absolute',
-    zIndex: 9999,
-    left: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    width: '75%',
+    width: '75%'
   } as ViewStyle,
   CategoryTitle: {
     fontSize: 16,
     lineHeight: 19,
     marginRight: 4,
     fontFamily: fonts.semibold,
-    color: colors.palette.greyE9E,
+    color: colors.palette.greyE9E
   } as TextStyle,
   Loader: {
     backgroundColor: colors.palette.blackT80,
@@ -66,4 +74,61 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingLeft: 2
   } as ViewStyle,
+  FireCountText: {
+    fontSize: 12,
+    lineHeight: 12,
+    fontFamily: fonts.medium,
+    color: palette.white,
+    alignSelf: 'center',
+    marginTop: 6
+  } as TextStyle,
+  FireLottie: {
+    width: 180,
+    height: 180,
+    position: 'absolute',
+    right: -32,
+    zIndex: 10,
+    bottom: 130
+  } as ImageStyle,
+  FireLottieWithText: {
+    width: 180,
+    height: 180,
+    position: 'absolute',
+    right: -32,
+    zIndex: 10,
+    bottom: BOTTOM_THUMBNAIL_OFFSET + 40
+  } as ImageStyle,
+  TagsScrollContainer: {
+    minHeight: 24,
+    marginTop: 12
+  } as ViewStyle,
+
+  TagsContentContainer: {} as ViewStyle,
+
+  SingleTagContainer: {
+    padding: 4,
+    paddingHorizontal: 12,
+    marginRight: 8,
+    borderColor: colors.palette.white008,
+    backgroundColor: palette.transparent,
+    borderWidth: 1,
+    borderRadius: 44
+  } as ViewStyle,
+  Tag: {
+    color: colors.palette.blue100,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    lineHeight: 14
+  } as TextStyle,
+  NameTagDataContainer: {
+    bottom: BOTTOM_THUMBNAIL_OFFSET,
+    position: 'absolute',
+    zIndex: 9999,
+    left: 16,
+    width: '80%'
+  } as ViewStyle,
+  FireBtnStyle: {
+    height: 28,
+    width: 28
+  } as ImageStyle
 })

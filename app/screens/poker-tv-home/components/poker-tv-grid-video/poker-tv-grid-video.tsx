@@ -1,10 +1,9 @@
-import { Device, images } from '@utils'
+import { Device } from '@utils'
 import React, { memo, useMemo } from 'react'
 import {
   CustomTouchable,
   CustomText,
   CustomView,
-  CustomImage,
   CustomImageBackground,
   AnimationType,
   CustomLottieView
@@ -12,17 +11,17 @@ import {
 
 import { styles } from './poker-tv-grid-video.styles'
 import { observer } from 'mobx-react-lite'
-import { ViewProps } from 'react-native-svg/lib/typescript/fabric/utils'
 import { Lotties, SVGS } from '@assets'
+import { ViewStyle } from 'react-native'
 
 export interface PokerTvGridlVideoProps {
-  item?: object
+  item?: Record<any, any>
   progress?: number
   duration?: string
   showProgress?: boolean
   onOverlayPress?: () => void
 }
-export  interface ProgressProps {
+interface ProgressProps {
   showProgress: boolean
   progressValue: number
 }
@@ -31,7 +30,7 @@ const Progress = memo((props: ProgressProps) => {
   const { progressValue = 0, showProgress = false } = props
   const progressWidth = {
     width: `${progressValue}%`
-  } as ViewProps
+  } as ViewStyle
   if (!showProgress || !progressValue) { return <></> }
   return (
     <CustomView style={styles.TotalProgress}>
@@ -59,7 +58,7 @@ export const PokerTvGridlVideo: React.FunctionComponent<PokerTvGridlVideoProps> 
       activeOpacity={0.6}
     >
       {item?.isNew ? <CustomLottieView resizeMode={'contain'} autoPlay={true} loop={false} style={styles.Lottie} source={Lotties.PokerTvNewTag} /> : null}
-      <CustomImageBackground style={styles.VideoBGImageContainer} source={{ uri: item.thumbnailUrl }} resizeMode={'cover'} >
+      <CustomImageBackground style={styles.VideoBGImageContainer} source={{ uri: item?.thumbnailUrl }} resizeMode={'cover'} >
         <SVGS.TvPlay height={24} width={24} style={styles.BigPlayVideoIcon} />
         <Progress showProgress={showProgress} progressValue={progress} />
       </CustomImageBackground>

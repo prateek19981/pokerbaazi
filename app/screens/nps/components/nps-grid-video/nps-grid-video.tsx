@@ -62,9 +62,7 @@ export const NPSGridVideo: React.FunctionComponent<PrepFilmsProps> = observer(({
   const renderItem = ({ item }): React.ReactElement => {
     const onVideoPlay = (): void => {
       const params = {
-        video: item,
-        sectionId: npsGridVideo?.id,
-        sectionTitle: npsGridVideo?.title,
+        video: { id: item?.id },
         subSeriesId,
         isFromNps: true
       }

@@ -1,23 +1,20 @@
 import React, { useEffect, useImperativeHandle, useRef } from 'react'
 
-import YoutubeIframe from 'react-native-youtube-iframe'
+import YoutubeIframe, { YoutubeIframeRef } from 'react-native-youtube-iframe'
 import { WebViewProps } from 'react-native-webview'
 
-import { Device, formatSecToHMS, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { Device, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
 import { ANDROID_HARDWARE_LAYER_MIN_VERSION, TRACK_EVENT_PROGRESS } from '@constants'
-import { PokerTvYoutubeIframeProps } from './poker-tv-youtube-iframe.props'
+import { PokerTvYoutubeIframeProps, PokerTvYoutubeIframeRef } from './poker-tv-youtube-iframe.props'
 import { styles } from './poker-tv-youtube-iframe.styles'
 import { LogBox } from 'react-native'
-import { useIsFocused } from '@react-navigation/native'
 import { useStores } from '@models'
 
-const PokerTvPlayer = React.forwardRef((props: PokerTvYoutubeIframeProps, ref) => {
+const PokerTvPlayer = React.forwardRef<PokerTvYoutubeIframeRef, PokerTvYoutubeIframeProps>((props, ref ) => {
   const {
     onChangeStateCustom,
-    onVideoProgress,
     onErrorCustom,
-    videoProgress,
     videoId,
     videoStaticData,
     eventData,
@@ -25,60 +22,58 @@ const PokerTvPlayer = React.forwardRef((props: PokerTvYoutubeIframeProps, ref) =
     trackEventsAndUserActivity,
     ...rest
   } = props
-  const qualityRef = useRef(null)
-  const playerRef = useRef(null)
-  const seekToRef = useRef(true)
+  const qualityRef = useRef<string|null>(null)
+  const playerRef = useRef<YoutubeIframeRef | null>(null)
   const lastDuration = useRef(0)
   const lastVideoProgress = useRef(-1)
-  const intervalRef = useRef({ interval: null }).current
+  const intervalRef = useRef<Timeout|null>(null)
   const store = useStores()
   const { updateWatchedVideos } = store.PokerTvStore
-  const isFocused = useIsFocused()
 
-  const onError = (syntheticEvent) => {
-    onErrorCustom(syntheticEvent)
+  const onError = (syntheticEvent): void => {
+    onErrorCustom?.(syntheticEvent)
   }
 
   const webViewConfig: WebViewProps = {
     renderToHardwareTextureAndroid: true,
-    androidLayerType: Device.isAndroid && Device.getAndroidVersion() <= ANDROID_HARDWARE_LAYER_MIN_VERSION ? 'hardware' : 'none',
-    onError,
+    androidLayerType: Device.isAndroid && Device.getAndroidVersion() as number <= ANDROID_HARDWARE_LAYER_MIN_VERSION ? 'hardware' : 'none',
+    onError
   }
 
-  const addVideoProgressListener = async () => {
-    !!videoProgress && seekToRef.current && playerRef.current.seekTo(videoProgress, true)
-    seekToRef.current = false
-    intervalRef.interval = setInterval(async () => {
+  const addVideoProgressListener = (): void => {
+    intervalRef.current = setInterval(async () => {
       if (playerRef.current) {
         const elapsedSec = await playerRef.current.getCurrentTime()
         const videoDuration = (await playerRef.current.getDuration()) || 0
-        const videoDurationPercentage = Math.round(videoDuration) / 100
         const eventElapsedSec = Math.round(elapsedSec)
-        const currentVideoProgress = formatSecToHMS(Math.floor(elapsedSec))
-        // calculate video progress percentage
-        const videoProgress = (eventElapsedSec * 100) / (videoDuration ?? 1) + 2 // margin of 2 is added for rounding off at 100% position
-        const trackProgress = TRACK_EVENT_PROGRESS.find((e) => e <= videoProgress)
-        if (trackProgress !== undefined && lastVideoProgress.current !== trackProgress) {
+        const videoProgressPercent = (eventElapsedSec * 100) / (videoDuration ?? 1) + 2 // margin of 2 is added for rounding off at 100% position
+        const trackProgress = TRACK_EVENT_PROGRESS.find((e) => e <= videoProgressPercent)
+
+        if (trackProgress && lastVideoProgress.current !== trackProgress) {
           lastVideoProgress.current = trackProgress
           if (trackEventsAndUserActivity) {
             trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
+              duration: eventElapsedSec,
               video_completed: `${trackProgress}%`,
               video_name: title || '',
               youtube_video_id: videoId || '',
               video_url: eventData?.videoUrl || '',
               quality: qualityRef.current || '',
               series_name: eventData?.sectionTitle || '',
-              subseries_name: eventData?.subseriesName || '',
-              duration: eventElapsedSec,
+              subseries_name: eventData?.subseriesName || ''
             })
           }
         }
-        videoStaticData.finishedVideo = videoProgress > 96
-        videoStaticData.videoDurationWatched = eventElapsedSec
-        videoStaticData.subseriesName = eventData?.subseriesName
-        videoStaticData.seriesName = eventData?.sectionTitle
-        videoStaticData.videoName = title
-        videoStaticData.videoUrl = eventData?.videoUrl
+
+        Object.assign(videoStaticData, {
+          finishedVideo: videoProgressPercent > 96,
+          videoDurationWatched: eventElapsedSec,
+          subseriesName: eventData?.subseriesName,
+          seriesName: eventData?.sectionTitle,
+          videoName: title,
+          videoUrl: eventData?.videoUrl
+        })
+
         if (elapsedSec < lastDuration.current - 10) {
           trackEventCleverTap(TRACK_EVENTS.VIDEO_REWATCH, store.AuthStore, {
             video_name: title || '',
@@ -87,28 +82,27 @@ const PokerTvPlayer = React.forwardRef((props: PokerTvYoutubeIframeProps, ref) =
             series_name: eventData?.sectionTitle || '',
             screen_name: 'PokerTvVideoDetails',
             end_time: videoDuration,
-            start_time: elapsedSec,
+            start_time: elapsedSec
           })
         }
+
         lastDuration.current = elapsedSec
         updateWatchedVideos(videoStaticData)
-        onVideoProgress?.({ currentVideoProgress, eventElapsedSec, videoDurationPercentage })
       }
     }, 1000)
   }
 
-  const removeVideoProgressListener = () => {
-    if (intervalRef.interval) {
-      clearInterval(intervalRef.interval)
-      intervalRef.interval = null
+  const removeVideoProgressListener = (): void => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current)
+      intervalRef.current = null
     }
   }
 
-  useEffect(() => {
-    if (!isFocused) {
-      intervalRef.interval && removeVideoProgressListener()
-    }
-  }, [isFocused])
+  useEffect(() => (): void => {
+    // cleanup
+    intervalRef.current && removeVideoProgressListener()
+  }, [])
 
   useEffect(() => {
     LogBox.ignoreLogs([
@@ -116,28 +110,23 @@ const PokerTvPlayer = React.forwardRef((props: PokerTvYoutubeIframeProps, ref) =
       'Encountered an error loading page',
       'startLoadWithResult invoked with invalid lockIdentifier',
     ])
-
-    if (props.videoId) {
-      seekToRef.current = true
-      intervalRef.interval && removeVideoProgressListener()
-    }
   }, [props.videoId])
 
-  const onStateChange = async (state) => {
+  const onStateChange = (state): void => {
     if (state === 'playing') {
-      if (!intervalRef.interval) {
+      if (!intervalRef.current) {
         addVideoProgressListener()
       }
     } else {
-      intervalRef.interval && removeVideoProgressListener()
+      intervalRef.current && removeVideoProgressListener()
     }
-    onChangeStateCustom(state)
+    onChangeStateCustom?.(state)
   }
 
   useImperativeHandle(ref, () => ({
-    seekTo: (time: number) => {
+    seekTo: (time: number): void => {
       playerRef.current?.seekTo(time, true)
-    },
+    }
   }))
 
   return (
@@ -150,7 +139,6 @@ const PokerTvPlayer = React.forwardRef((props: PokerTvYoutubeIframeProps, ref) =
         qualityRef.current = quality
       }}
       volume={100}
-      height={Device.horizontalScale(211)}
       onChangeState={onStateChange}
       onError={onError}
       {...rest}

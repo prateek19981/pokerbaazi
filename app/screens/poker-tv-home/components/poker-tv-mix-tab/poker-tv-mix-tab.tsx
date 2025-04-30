@@ -4,7 +4,6 @@ import { styles } from './poker-tv-mix-tab.styles'
 
 interface PokerTvSeriesHeaderProps {
   testID: string
-  title: string
   activeList: 'videos' | 'shorts'
   onButtonPress: FunctionType
   showButtons: boolean

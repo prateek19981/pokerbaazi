@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect } from 'react'
 import { PokerTvTopNavigator } from '../../navigation/poker-tv-navigator'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+import NetInfo from '@react-native-community/netinfo'
 
 interface PokerTvHomeProps {
   route: {
@@ -16,18 +17,22 @@ interface PokerTvHomeProps {
 
 export const PokerTvHome = observer((props: PokerTvHomeProps) => {
   const store = useStores()
-  const getHomeScreenData = useRef(async (section = '') => {
-    await store.PokerTvStore.fetchPokerTvHomeData(section, store.AppStateStore.appLanguage)
-  }).current
+  const tab = props.route.params?.tab
 
   useEffect(() => {
     if (store?.PokerTvStore.showPokerTvTransitionFirstTime){
       store?.PokerTvStore?.setShowPokerTvTransition?.(true)
     }
+    const unsubscribe = NetInfo.addEventListener(state => {
+      const hasInternet = (state.isConnected ?? false) && (state.isInternetReachable ?? true)
+      store.PokerTvStore.setHasInternet(hasInternet)
+    })
+
+    return (): void => unsubscribe()
   }, [])
 
   return (
-    <PokerTvTopNavigator getHomeScreenData={getHomeScreenData} {...props} />
+    <PokerTvTopNavigator tab={tab} />
   )
 }
 )

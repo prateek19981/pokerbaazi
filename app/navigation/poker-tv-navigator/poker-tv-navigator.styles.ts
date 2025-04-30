@@ -4,7 +4,7 @@ import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs'
 
 export const styles = StyleSheet.create({
   SceneContainerStyle: {
-    backgroundColor: colors.palette.blue01F
+    backgroundColor: colors.palette.black0F
   } as ViewStyle
 })
 

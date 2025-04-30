@@ -2,7 +2,7 @@ import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { CustomFlatList, CustomImage, CustomLinearGradient, CustomTouchableOpacity, CustomView, CustomFastText } from '@components'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { Logger, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { useRef } from 'react'
 import { styles } from './poker-tv-modal.styles'
@@ -10,18 +10,21 @@ import { ScrollView } from 'react-native-gesture-handler'
 import { colors } from '@theme'
 import { POKER_TV_SERIES_NAVIGATION_TYPE } from '@constants'
 import { translate } from '@translate'
+import { getImage } from '@assets'
 
 export const PokerTvModal = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
+  const scrollRef = useRef<ScrollView>(null)
   const isVisible = store?.PokerTvStore.pokerTvModalVisibility
   const selectedTab = store.PokerTvStore.selectedTab
 
   const { buttonData } = store.PokerTvStore
-  const seriesList = store.AppStaticConfigStore.pokerTvConfig?.buttonList ?? buttonData?.series ?? []
+  const seriesList = store.PokerTvStore?.buttonList ?? buttonData?.series ?? []
   const tagsList = (buttonData?.tags ?? []).slice(0, 8)
   const playersList = buttonData?.players ?? []
   const categoryList = buttonData?.categories ?? []
+  const highlightedSeries =  buttonData?.highlightedSeries
 
   const hideModal = () => {
     try {
@@ -31,6 +34,7 @@ export const PokerTvModal = observer(() => {
         animated: true
       })
     } catch (error) {
+      Logger.log('error in hiding modal', error)
     }
   }
 
@@ -132,8 +136,6 @@ export const PokerTvModal = observer(() => {
     })
   }
 
-  const scrollRef = useRef<ScrollView>(null)
-
   return (
     <SwipeModal
       onBackdropPress={hideModal}
@@ -166,6 +168,7 @@ export const PokerTvModal = observer(() => {
                   style={styles.ExpandableButtonStyle}
                   onPress={() => navigateToVideoListing(item)}
                 >
+                  {highlightedSeries === item?.id &&  <CustomImage source={getImage('poker_tv_red_dot')} style={styles.RedDotIcon} />}
                   <CustomView style={styles.IconStyle}>
                     <CustomImage style={styles.IconImage} source={{ uri: item?.thumbnailUrl }} resizeMode="contain" />
                   </CustomView>

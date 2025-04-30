@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { CustomView, PokerTvNetworkError } from '@components'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
@@ -6,7 +6,7 @@ import { PokerTvVideoListCard } from '../../../poker-tv-home/components'
 import { POKER_TV_SERIES_CONTENT_TYPE } from '@constants'
 import { SNACKBAR_STATUS } from '@services'
 import { styles } from './poker-tv-series-group-video-listing.styles'
-import * as LoaderMain from '../../../poker-tv-home/components/loader/loader'
+import { ListingLoaderScreen } from '../../../poker-tv-home/components/loader'
 import { PokerTvNoContent } from '../../../poker-tv-videos-list/components'
 import { ViewMoreWithFooter } from '../view-more-with-footer'
 import { observer } from 'mobx-react-lite'
@@ -37,17 +37,18 @@ export interface VideoSeriesProps {
   seriesId: number
   subSeriesId: number
   section: 'poker_tv' | 'learn'
+  setDefaultSubSeriesIdForShare: React.Dispatch<React.SetStateAction<number>>
 }
 
 export const VideoSeries: React.FC<VideoSeriesProps> = observer((props) => {
   const navigation = useNavigation()
-  const { groupType, groupId, groupName, seriesId, subSeriesId, section } = props
+  const { groupType, groupId, groupName, seriesId, subSeriesId, section, setDefaultSubSeriesIdForShare } = props
 
   const store = useStores()
   const { seriesSelectedFilterId = null } = store.PokerTvStore
   const isInitialDataFetched = useRef(false)
   const [isLoading, setLoading] = useState(true)
-  const [isRefreshing, setRefreshing] = useState(true)
+  // const [isRefreshing, setRefreshing] = useState(true)
   const [pokerTvSeriesVideosList, setPokerTvSeriesVideosList] = useState({})
   const [selectedSubSeries, setSelectedSubSeries] = useState<any>({})
   const selectedSubSeriesRef = useRef<any>(null)
@@ -80,11 +81,11 @@ export const VideoSeries: React.FC<VideoSeriesProps> = observer((props) => {
   }
 
   const onRefresh = async () => {
-    setRefreshing(true)
+    // setRefreshing(true)
     selectedSubSeriesRef.current = selectedSubSeries
     await getInitialData()
     // need to set the new value, but useEffect is taking care of this
-    setRefreshing(false)
+    // setRefreshing(false)
   }
 
   const onPressViewMore = () => {
@@ -104,13 +105,10 @@ export const VideoSeries: React.FC<VideoSeriesProps> = observer((props) => {
 
   const renderItem = ({ item }: { item: Video }) => {
     const handleOverlayPress = () => {
-      if (store?.isLobbyConnected) {
+      if (store?.PokerTvStore?.hasInternet) {
         const params = {
-          video: item,
-          sectionTitle: selectedSubSeries?.title,
-          sectionId: pokerTvSeriesVideosList?.id,
           subSeriesId: selectedSubSeries?.id,
-          isFromNps: false,
+          video: { id: item?.id },
           groupId,
           groupType
         }
@@ -141,6 +139,10 @@ export const VideoSeries: React.FC<VideoSeriesProps> = observer((props) => {
   }
 
   useEffect(() => {
+    selectedSubSeries?.id && setDefaultSubSeriesIdForShare(selectedSubSeries.id)
+  }, [selectedSubSeries])
+
+  useEffect(() => {
     getInitialData()
   }, [seriesId])
 
@@ -157,7 +159,7 @@ export const VideoSeries: React.FC<VideoSeriesProps> = observer((props) => {
     }
   }, [pokerTvSeriesVideosList, seriesSelectedFilterId])
 
-  if (isInitialDataFetched.current && !store.isLobbyConnected && !videoData?.length) {
+  if (isInitialDataFetched.current && !store?.PokerTvStore?.hasInternet && !videoData?.length) {
     return (
       <PokerTvNetworkError
         onRetry={onRefresh}
@@ -171,7 +173,7 @@ export const VideoSeries: React.FC<VideoSeriesProps> = observer((props) => {
   return (
     <CustomView style={styles.Container}>
       {isLoading ? (
-        <LoaderMain.ListingLoaderScreen isGroup={true} />
+        <ListingLoaderScreen isGroup={true} />
       ) : !videoData?.length ? (
         <PokerTvNoContent />
       ) : (

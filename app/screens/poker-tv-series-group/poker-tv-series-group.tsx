@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { CustomText, CustomView, PokerTvNetworkError, ReanimatedScrollView, ScreenHeader } from '@components'
 import { styles, HEADER_CAROUSEL_HEIGHT, HEADER_CONTENT_HEIGHT } from './poker-tv-series-group.styles'
-import { AUTOPAUSE_VIDEO_OFFSET, CARD_LAYOUT_TYPE, POKER_TV_SERIES_LISTING_TABS, POKER_TV_TABS } from '@constants'
+import { AUTOPAUSE_VIDEO_OFFSET, POKER_TV_SERIES_LISTING_TABS, POKER_TV_TABS } from '@constants'
 import {
   PokerTvSeriesGroupTopBanner,
   TabBarTabs,
@@ -14,7 +14,7 @@ import { useStores } from '@models'
 import { Logger } from '@services'
 import { PokerTvError } from '../poker-tv-home/components'
 import { ExpoAudioPlayer, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import * as Loader from '../poker-tv-home/components/loader/loader'
+import { ListingGroupLoader } from '../poker-tv-home/components/loader'
 import { observer } from 'mobx-react-lite'
 import Animated, {
   runOnJS,
@@ -26,6 +26,7 @@ import Animated, {
   useSharedValue
 } from 'react-native-reanimated'
 import { palette } from '@theme'
+import { translate } from '@translate'
 
 interface PokerTvSeriesGroupProps {
   route: {
@@ -35,21 +36,9 @@ interface PokerTvSeriesGroupProps {
       from: 'poker_tv' | 'learn'
       groupType?: 'category' | 'player' | 'tag'
       tab: 'ShortsSeries' | 'VideosSeries'
+      defaultSeriesId?: number
+      defaultSubSeriesId?: number
     }
-  }
-}
-interface Route {
-  params: {
-    tab: 'ShortsSeries' | 'VideosSeries'
-    seriesId: number
-    subSeriesId: number
-    sectionType: 'poker_tv' | 'learn'
-    cardLayout?: CARD_LAYOUT_TYPE
-    seriesTitle?: string
-    setScrollY?: (n: number) => void
-    FooterComponent: React.FC
-    groupType: 'category' | 'player' | 'tag'
-    groupId: number
   }
 }
 
@@ -68,23 +57,29 @@ const tabs: TabItem[] = [
   { name: POKER_TV_SERIES_LISTING_TABS.videos.name, label: POKER_TV_SERIES_LISTING_TABS.videos.label },
   { name: POKER_TV_SERIES_LISTING_TABS.shorts.name, label: POKER_TV_SERIES_LISTING_TABS.shorts.label },
 ]
-
 export const PokerTvSeriesGroup: React.FC<PokerTvSeriesGroupProps> = observer((props) => {
-  const params = props.route.params || {}
-  Logger.log(`[poker_tv] : ${JSON.stringify(params)}`)
+  const { groupId, title = '', groupType = 'category', from = 'poker_tv', tab = 'VideosSeries', defaultSeriesId, defaultSubSeriesId } = props.route.params || {}
 
-  const [selectedTab, setSelectedTab] = useState(tabs[0])
-  const { groupId, title = '', groupType = 'category', from = 'poker_tv', tab = 'VideosSeries' } = params
   const store = useStores()
-
+  const {
+    fetchPokerTvSeriesGroupData,
+    setSeriesSelectedFilterId,
+    setSeriesSelectedFilterTabName,
+    seriesSelectedFilterTabName
+  } = store.PokerTvStore
+  const [selectedTab, setSelectedTab] = useState(tabs[0])
   const [isSubseriesModalVisible, setIsSubseriesModalVisible] = useState<boolean>(false)
   const [groupData, setGroupData] = useState<null | ObjectType>(null)
   const [isLoading, setisLoading] = useState(true)
-  const [route, setRoute] = useState<null | Route>(null)
+  const [seriesId, setSeriesId] = useState<number|null>(null)
+  const [subSeriesId, setSubSeriesId] = useState<number|null>(null)
   const [selectedSeries, setSelectedSeries] = useState<null | ObjectType>(null)
   const [shouldAutoPause, setShouldAutoPause] = useState(false)
+  const [defaultSubSeriesIdForShare, setDefaultSubSeriesIdForShare] = useState(defaultSubSeriesId as number)
   const scrollY = useSharedValue(0)
   const prevScrollY = useSharedValue(0)
+  const tabSelectedIndex = tabs.findIndex((i) => selectedTab.name === i.name)
+
   const onScroll = useAnimatedScrollHandler({
     onScroll: (ev) => {
       scrollY.value = ev.contentOffset.y
@@ -96,6 +91,7 @@ export const PokerTvSeriesGroup: React.FC<PokerTvSeriesGroupProps> = observer((p
       prevScrollY.value = scrollY.value
     }
   })
+
   const animatedHeaderBackgroundStyle = useAnimatedStyle(() => ({
     backgroundColor: interpolateColor(
       scrollY.value,
@@ -104,58 +100,43 @@ export const PokerTvSeriesGroup: React.FC<PokerTvSeriesGroupProps> = observer((p
     )
   }))
 
-  const tabSelectedIndex = tabs.findIndex((i) => selectedTab.name === i.name)
   const hideSubseriesModal = (): void => {
     setIsSubseriesModalVisible(false)
   }
 
-  const updateRoute = (data: ObjectType, index: number): void => {
-    /** default redirection is to videos of videoseries, it changes if either the tab was passed or videos count was 0*/
-    const goToTab = (tab === 'ShortsSeries' || data.videoCount === 0) && data.shortCount !== 0 ? 'ShortsSeries' : 'VideosSeries'
+  const updateIdsFromData = (data: ObjectType, index: number): void => {
     if (groupType === 'player' || groupType === 'tag') {
-      setRoute({
-        params: {
-          tab: goToTab,
-          seriesId: data?.id as number,
-          subSeriesId: data?.id as number,
-          seriesTitle: data?.name as string,
-          sectionType: from,
-          groupId,
-          groupType,
-          cardLayout: CARD_LAYOUT_TYPE.TINY_THUMBNAIL,
-          setScrollY: () => {},
-          FooterComponent: () => <FooterComponent from={from} groupData={data} groupType={groupType} />
-        }
-      })
-    } else {
-      const selectedSeries = data?.series?.[index || 0]
-      if (!selectedSeries) {
-        return
-      }
-      setSelectedSeries(selectedSeries) // for header
-      setRoute({
-        params: {
-          tab: goToTab,
-          seriesId: selectedSeries?.id,
-          subSeriesId: selectedSeries?.subSeriesId,
-          sectionType: from,
-          seriesTitle: data?.name as string,
-          groupType,
-          groupId,
-          cardLayout: CARD_LAYOUT_TYPE.TINY_THUMBNAIL,
-          setScrollY: () => {},
-          FooterComponent: () => <FooterComponent from={from} groupData={data} groupType={groupType} />
-        }
-      })
+      setSeriesId(data?.id as number)
+      /** NOTE: default subseries id will only come from deeplink */
+      setSubSeriesId(defaultSubSeriesId || data?.id as number)
+      return
     }
+
+    const selectedSeries = data?.series?.[index || 0]
+    if (!selectedSeries) {
+      return
+    }
+
+    setSelectedSeries(selectedSeries) // for header
+    setSeriesId(selectedSeries?.id as number)
+    /** NOTE: default subseries id will only come from deeplink */
+    setSubSeriesId(defaultSubSeriesId || selectedSeries?.subSeriesId as number)
+  }
+
+  const initialSetup = (): void => {
+    store.PokerTvStore.setSelectedTab(from === 'learn' ? POKER_TV_TABS.learn.name : POKER_TV_TABS.pokerTv.name)
   }
 
   const fetchData = async (): Promise<void> => {
     try {
       setisLoading(true)
       const tabParam = from === 'learn' ? 'learn' : 'poker-tv'
-      const response = await store.PokerTvStore.fetchPokerTvSeriesGroupData(groupId, groupType, tabParam, store.AppStateStore.appLanguage)
-      updateRoute(response, 0)
+      const response = await fetchPokerTvSeriesGroupData(groupId, groupType, tabParam, store.AppStateStore.appLanguage)
+
+      // setting default based on defaultSeriesId passed on navigation
+      const defaultSeriesIndex = Math.max(0, response?.series?.findIndex?.(item => item.id === defaultSeriesId))
+      updateIdsFromData(response, defaultSeriesIndex)
+
       // setting default tab based on video/series counts
       const goToTab = (tab === 'ShortsSeries' || response?.videoCount === 0) && response?.shortCount !== 0 ? 'ShortsSeries' : 'VideosSeries'
       const selectedTab = tabs.find(item => item.name === goToTab) || tabs[0]
@@ -166,34 +147,60 @@ export const PokerTvSeriesGroup: React.FC<PokerTvSeriesGroupProps> = observer((p
     } catch (e) {
       setisLoading(false)
       Logger.log('[poker-tv] [series-group] - fetchData:', JSON.stringify(e))
-      !store.isLobbyConnected && Logger.log('[poker-tv] [series-group] - fetchData: internet not connected')
+      !store?.PokerTvStore?.hasInternet && Logger.log('[poker-tv] [series-group] - fetchData: internet not connected')
     }
   }
 
-  const stopAppLaunchSound = async () => {
+  const reloadData = (): void => {
+    setisLoading(true)
+    fetchData()
+  }
+
+  const stopAppLaunchSound = async (): Promise<void> => {
     await ExpoAudioPlayer.stop()
     await ExpoAudioPlayer.stopAllLocalSounds()
-  }
-  const initialSetup = (): void => {
-    // setScrollY(0)
-    store.PokerTvStore.setSelectedTab(from === 'learn' ? POKER_TV_TABS.learn.name : POKER_TV_TABS.pokerTv.name)
   }
 
   const onPressTabs = (i: number): void => {
     setSelectedTab(tabs[i])
   }
 
-  const clearSelectedSubSeriesStored = () => {
-    store.PokerTvStore.setSeriesSelectedFilterId(null)
+  const clearSelectedSubSeriesStored = (): void => {
+    setSeriesSelectedFilterId(null)
   }
+
+  const clearSelectedFilterTabNameStored = useRef((): void => {
+    setSeriesSelectedFilterTabName(null)
+  }).current
+
+  const handleSubSeriesSelectionModal = (index): void => {
+    hideSubseriesModal()
+    updateIdsFromData(groupData as ObjectType, index)
+    const focusedSubSeries = groupData?.series && groupData?.series?.[index]
+    focusedSubSeries &&
+      trackEventCleverTap(TRACK_EVENTS.SERIES_DROPDOWN_CLICKED, store.AuthStore, {
+        series_name: focusedSubSeries?.title || '',
+        series_id: focusedSubSeries?.id || ''
+      })
+  }
+
+  useEffect(() => {
+    if (seriesSelectedFilterTabName && groupData?.id) {
+      // Note: groupData?.id check ensures, that this effect only works when this screen is backnavigated.
+      const selectedSeries = tabs.find(item => item.name === seriesSelectedFilterTabName) || tabs[0]
+      setSelectedTab(selectedSeries)
+      clearSelectedFilterTabNameStored()
+    }
+  }, [seriesSelectedFilterTabName])
 
   useEffect(() => {
     initialSetup()
     fetchData()
     store.AudioPlayerStore.setPlayHomeLaunchSound(false)
     stopAppLaunchSound()
-    return () => {
+    return (): void => {
       clearSelectedSubSeriesStored()
+      clearSelectedFilterTabNameStored()
       scrollY.value = 0
     }
   }, [groupId, title, groupType])
@@ -205,52 +212,59 @@ export const PokerTvSeriesGroup: React.FC<PokerTvSeriesGroupProps> = observer((p
   return (
     <CustomView style={styles.ScreenContainer}>
       {isLoading ? (
-        <Loader.ListingGroupLoader />
+        <ListingGroupLoader />
       ) : !groupData?.id ? (
-        !store.isLobbyConnected ? (
-          <PokerTvNetworkError isFlex={false} onRetry={fetchData} />
+        store?.PokerTvStore?.hasInternet ? (
+          <PokerTvError buttonTitle={translate('pokerTv.reload')} onPress={reloadData} showHeader={true} />
         ) : (
-          <PokerTvError />
+          <PokerTvNetworkError onRetry={reloadData} />
         )
       ) : (
         <>
-          {route?.params?.seriesId ? (
-            <CustomView style={styles.ScreenContainer}>
-              <ReanimatedScrollView onScroll={onScroll} style={styles.ScreenContainer} contentContainerStyle={styles.ContentContainerStyle}>
-                <PokerTvSeriesGroupTopBanner
-                  setIsSubseriesModalVisible={setIsSubseriesModalVisible}
-                  title={String(groupData?.name) || title}
-                  groupId={Number(groupData?.id) || groupId}
-                  groupData={groupData}
-                  groupType={groupType}
-                  selectedSeries={selectedSeries}
-                  updateRoute={updateRoute}
-                  shouldAutoPause={shouldAutoPause}
-                />
-                <CustomView>
-                  <TabBarTabs groupType={groupType} tabs={tabs} onPressTab={onPressTabs} selectedIndex={tabSelectedIndex} />
-                  <PokerTvSeriesGroupTabScreens
-                    tabName={selectedTab.name}
-                    groupName={String(groupData?.name) || title}
-                    groupId={groupId}
+          {seriesId && subSeriesId
+            ? (
+              <CustomView style={styles.ScreenContainer}>
+                <ReanimatedScrollView onScroll={onScroll} style={styles.ScreenContainer} contentContainerStyle={styles.ContentContainerStyle}>
+                  <PokerTvSeriesGroupTopBanner
+                    setIsSubseriesModalVisible={setIsSubseriesModalVisible}
+                    title={String(groupData?.name) || title}
+                    groupId={Number(groupData?.id) || groupId}
+                    defaultSubSeriesId={defaultSubSeriesIdForShare}
+                    tab={selectedTab.name}
+                    groupData={groupData}
                     groupType={groupType}
-                    section={from}
-                    seriesId={route?.params?.seriesId}
-                    subSeriesId={route?.params?.subSeriesId}
+                    selectedSeries={selectedSeries}
+                    shouldAutoPause={shouldAutoPause}
+                    hasLiked={groupData?.hasLiked}
+                    totalLikeCount={groupData?.likeCount}
+                    fallbackShareLink={groupData?.url}
                   />
-                </CustomView>
-                <FooterComponent from={from} groupData={groupData} groupType={groupType} />
-              </ReanimatedScrollView>
-              <Animated.View style={[styles.InititalHeaderStyles, animatedHeaderBackgroundStyle]}>
-                <ScreenHeader
-                  centerComponent={<PokerTVSeriesGroupTitle scrollY={scrollY} title={String(groupData?.name) || title} />}
-                  containerStyle={styles.ScreenHeaderContainerStyles}
-                />
-              </Animated.View>
-            </CustomView>
-          ) : (
-            <PokerTvError />
-          )}
+                  <CustomView>
+                    <TabBarTabs groupType={groupType} tabs={tabs} onPressTab={onPressTabs} selectedIndex={tabSelectedIndex} />
+                    <PokerTvSeriesGroupTabScreens
+                      setDefaultSubSeriesIdForShare={setDefaultSubSeriesIdForShare}
+                      tabName={selectedTab.name}
+                      groupName={String(groupData?.name) || title}
+                      groupId={groupId}
+                      groupType={groupType}
+                      section={from}
+                      seriesId={seriesId}
+                      subSeriesId={subSeriesId}
+                    />
+                  </CustomView>
+                  <FooterComponent from={from} groupData={groupData} groupType={groupType} groupId={groupId} />
+                </ReanimatedScrollView>
+                <Animated.View style={[styles.InititalHeaderStyles, animatedHeaderBackgroundStyle]}>
+                  <ScreenHeader
+                    centerComponent={<PokerTVSeriesGroupTitle scrollY={scrollY} title={String(groupData?.name) || title} />}
+                    containerStyle={styles.ScreenHeaderContainerStyles}
+                  />
+                </Animated.View>
+              </CustomView>
+            )
+            : (
+              <PokerTvError />
+            )}
         </>
       )}
       {!!groupData?.id && (
@@ -258,16 +272,7 @@ export const PokerTvSeriesGroup: React.FC<PokerTvSeriesGroupProps> = observer((p
           isVisible={isSubseriesModalVisible}
           hideModal={hideSubseriesModal}
           selectedSubseries={selectedSeries as ObjectType}
-          setSelectedSubseries={(index) => {
-            hideSubseriesModal()
-            updateRoute(groupData as ObjectType, index)
-            const focusedSubSeries = groupData?.series && groupData?.series?.[index]
-            focusedSubSeries &&
-              trackEventCleverTap(TRACK_EVENTS.SERIES_DROPDOWN_CLICKED, store.AuthStore, {
-                series_name: focusedSubSeries?.title || '',
-                series_id: focusedSubSeries?.id || ''
-              })
-          }}
+          setSelectedSubseries={handleSubSeriesSelectionModal}
           data={groupData}
         />
       )}

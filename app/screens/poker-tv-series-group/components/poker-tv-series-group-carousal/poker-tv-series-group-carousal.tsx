@@ -1,21 +1,20 @@
 import React, { useCallback, useRef, useState } from 'react'
-import { CustomImage, CustomTouchable, CustomTouchableOpacity, CustomView, Icon, ReanimatedCarousel } from '@components'
-import { styles } from './poker-tv-series-group-carousal.styles'
-import { ArrayType } from 'i18n-js'
+import { CustomImage, CustomTouchableOpacity, CustomView, ReanimatedCarousel } from '@components'
+import { styles, WIDTH_SCALE } from './poker-tv-series-group-carousal.styles'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { colors } from '@theme'
 import { useNavigation } from '@react-navigation/native'
-import { POKER_TV_BANNER_CONTENT_TYPE, POKER_VIDEO_DETAILS_FROM_TYPE } from '@constants'
+import { POKER_TV_BANNER_CONTENT_TYPE } from '@constants'
 import { useStores } from '@models'
 import { checkIsBefore, SNACKBAR_STATUS } from '@services'
+import { observer } from 'mobx-react-lite'
 
 interface PokerTvSeriesGroupCarousalProps {
-  banners: ArrayType
+  banners: ObjectType []
   tab: string
   isFromPokerHome?: boolean
 }
 
-export const PokerTvSeriesGroupCarousal = (props: PokerTvSeriesGroupCarousalProps) => {
+export const PokerTvSeriesGroupCarousal = observer((props: PokerTvSeriesGroupCarousalProps) => {
   const { banners, tab, isFromPokerHome = false } = props
   const navigation = useNavigation()
   const [activeIndex, setActiveIndex] = useState<number>(0)
@@ -38,10 +37,10 @@ export const PokerTvSeriesGroupCarousal = (props: PokerTvSeriesGroupCarousalProp
   }).current
 
   const handleVideoRedirection = useRef((item, isLive = false) => {
-    if (store?.isLobbyConnected) {
+    if (store?.PokerTvStore?.hasInternet) {
       const params = {
         video: isLive ? item?.liveVideo : item?.video,
-        from: POKER_VIDEO_DETAILS_FROM_TYPE.other
+        isBannerVideo: isLive
       }
       logEvent({ video: params.video })
       navigation.navigate('PokerTvVideoDetails', params)
@@ -97,15 +96,6 @@ export const PokerTvSeriesGroupCarousal = (props: PokerTvSeriesGroupCarousalProp
     }
   }
 
-  const getHeight = (): number => {
-    const WIDTH_SCALE = Device.windowWidth / 360
-
-    return WIDTH_SCALE * 278
-  }
-  const handleBack = () => {
-    navigation.goBack()
-  }
-
   const Pagination = (): React.ReactElement => (
     <CustomView style={styles.PaginationContainer}>
       {banners.map((_, index) => (
@@ -117,18 +107,17 @@ export const PokerTvSeriesGroupCarousal = (props: PokerTvSeriesGroupCarousalProp
   const renderItem = useCallback(({ item, index }) => {
     const isLiveVideo = item?.type === POKER_TV_BANNER_CONTENT_TYPE.LIVE
     const showLiveIcon = isLiveVideo && checkIsBefore(new Date(item?.liveVideo?.startingAt), new Date())
-    const onPress = () => onPressCarouselItem(item, isLiveVideo ? { isLive: showLiveIcon } : {})
-    return isFromPokerHome ?
+    const onPress = (): void => {
+      if (isFromPokerHome) {
+        onPressCarouselItem(item, isLiveVideo ? { isLive: showLiveIcon } : {})
+      }
+    }
+    return (
       <CustomTouchableOpacity testID={`${tab}-carousel-item-${index}`} key={index} style={styles.CarousalContainer} onPress={onPress}>
-        <CustomImage style={styles.CarouselImage} source={{ uri: item.thumbnailUrl }} resizeMode={'stretch'}/>
+        <CustomImage style={styles.CarouselImage} source={{ uri: item.thumbnailUrl }} resizeMode={'stretch'} />
       </CustomTouchableOpacity>
-      : (
-        <CustomView testID={`${tab}-carousel-item-${index}`} key={index} style={styles.CarousalContainer} >
-          <CustomImage style={styles.CarouselImage} source={{ uri: item.thumbnailUrl }} resizeMode={'stretch'}/>
-        </CustomView>
-      )
-  }, [tab]
-  )
+    )
+  }, [tab])
 
   return (
     <CustomView style={isFromPokerHome && styles.Container}>
@@ -136,7 +125,7 @@ export const PokerTvSeriesGroupCarousal = (props: PokerTvSeriesGroupCarousalProp
         enabled={isEnabled}
         loop={isEnabled}
         width={Device.screenWidth}
-        height={getHeight()}
+        height={WIDTH_SCALE * 278}
         autoPlayInterval={2000}
         autoPlay={isEnabled}
         data={banners}
@@ -147,4 +136,4 @@ export const PokerTvSeriesGroupCarousal = (props: PokerTvSeriesGroupCarousalProp
       {isEnabled ? <Pagination/> : null}
     </CustomView>
   )
-}
+})

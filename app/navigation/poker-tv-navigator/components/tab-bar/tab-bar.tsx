@@ -9,6 +9,9 @@ import { BlurView } from '@react-native-community/blur'
 import { POKER_TV_TABS } from '@constants'
 import { getImage, SVGS } from '@assets'
 import { Device } from '@utils'
+import { useNavigation } from '@react-navigation/native'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { useStores } from '@models'
 
 interface TabIconProps {
   focused: boolean
@@ -24,23 +27,28 @@ const TabIcon: React.FC<TabIconProps> = memo((props) => {
   return <CustomImage source={getImage(imageName)} style={styles.TabIcon} />
 })
 
-const SearchButton: React.FC<{ navigation: ObjectType }> = memo((props) => {
+const isPokerTvSelected = (route: string): boolean => route?.toLowerCase?.()?.includes?.('pokertv')
+
+const SearchButton: React.FC<{ selectedroute: string }> = memo(({ selectedroute }) => {
+  const store = useStores()
+  const navigation = useNavigation()
   const onPress = (): void => {
-    // TODO: needed in next phase
-    // navigate to search screen.
-    // props.navigation.navigate('SearchScreen')
+    trackEventCleverTap(TRACK_EVENTS.POKER_TV_SEARCH_CLICKED, store?.AuthStore, {
+      source: isPokerTvSelected(selectedroute) ? POKER_TV_TABS.pokerTv.name : POKER_TV_TABS.learn.name,
+      button: 'search_icon'
+    })
+    navigation.navigate('PokerTvDiscover', { navigationFrom: isPokerTvSelected(selectedroute) ? 'poker_tv' : 'learn'
+    })
   }
+  const testId = isPokerTvSelected(selectedroute) ? 'pokertv-search-icon' : 'learn-search-icon'
   return (
-    <CustomPressable style={styles.SearchContainer} onPress={onPress}>
-      <SVGS.SearchThin/>
+    <CustomPressable testID={testId} style={styles.SearchContainer} onPress={onPress}>
+      <SVGS.SearchThin height={24} width={24}/>
     </CustomPressable>
   )
 })
 
-const isPokerTvSelected = (route: string) => route?.toLowerCase?.()?.includes?.('pokertv')
-
 export const TabBar = ({ state, descriptors, navigation }) => {
-
   const selectedroute = state.routeNames[state.index]
   const translateVal = useSharedValue(isPokerTvSelected(selectedroute) ? 0 : TABBAR_WIDTH / 2)
   useEffect(() => {
@@ -53,8 +61,7 @@ export const TabBar = ({ state, descriptors, navigation }) => {
 
   return (
     <View testID='pokertv-top-tab' style={styles.Container}>
-      {/* TODO: needed in next phase */}
-      {/* <SearchButton navigation={navigation}/> */}
+      <SearchButton selectedroute={selectedroute}/>
 
       <CustomView style={styles.BlurContainer}>
         {

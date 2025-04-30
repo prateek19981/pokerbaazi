@@ -2,6 +2,7 @@ import { Device } from '@utils'
 import { WebViewProps } from 'react-native-webview'
 import { translate } from '@translate'
 import { colors } from '@theme'
+import { FilterItem } from 'app/screens/poker-tv-discover-results/poker-tv-discover-results.props'
 
 export const TRACK_EVENT_PROGRESS = [100, 75, 50, 25, 0]
 export const ANDROID_HARDWARE_LAYER_MIN_VERSION = 22
@@ -120,7 +121,14 @@ export const POKER_TV_DEEPLINKED_SCREENS = [
   'ShortsSeries',
   'VideosSeries',
   'PokerTvVideosList',
-  'PokerTvShortsList'
+  'PokerTvShortsList',
+
+  'PokerTvSeriesDetails',
+  'PokerTvCategories',
+
+  'PokerTvDiscover',
+  'PokerTvDiscoverResults',
+  'PokerTvPlayersScreen'
 ]
 
 // animations constant
@@ -128,3 +136,34 @@ export const TAB_HEIGHT_SERIES_NAVIGATOR = 42
 export const TAB_HEIGHT_FILTER_SERIES_SCREENS = 48
 export const HEIGHT_ANIMATION_OFFSET = 50
 export const AUTOPAUSE_VIDEO_OFFSET = 100
+
+export const filtersPokerTv: FilterItem[] = [
+  { name: 'All', label: 'All' },
+  { name: 'Collection', label: 'Collection' },
+  { name: 'Players', label: 'Players' },
+  { name: 'Tags', label: 'Tags' },
+  { name: 'Videos', label: 'Videos' },
+  { name: 'Shorts', label: 'Bytes' }
+]
+
+export const filtersLearn: FilterItem[] = [
+  { name: 'All', label: 'All' },
+  { name: 'Collection', label: 'Collection' },
+  { name: 'Tags', label: 'Tags' },
+  { name: 'Videos', label: 'Videos' },
+  { name: 'Shorts', label: 'Bytes' }
+]
+
+export const searchSuggestionFeedback = {
+  title: 'Suggest a video',
+  description: 'Can\'t find what you\'re looking for?\nSuggest a video you\'d like to see on PokerTV!',
+  placeHolder: 'Share the video title, event name, or anything poker-related you\'d like to watch!',
+  count: 0
+}
+export const enum SEARCH_CONTENT_GROUP_TYPE {
+  VIDEOS= 'videos',
+  SHORTS= 'shorts',
+  COLLECTION= 'collection',
+  TAGS= 'tags',
+  PLAYERS= 'players',
+}

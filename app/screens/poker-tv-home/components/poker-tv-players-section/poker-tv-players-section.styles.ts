@@ -21,7 +21,10 @@ export const styles = StyleSheet.create({
   },
   HeaderContainer: {
     padding: 16,
-    paddingTop: 0
+    paddingTop: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between'
   },
   Title: {
     color: colors.palette.white,
@@ -50,12 +53,21 @@ export const styles = StyleSheet.create({
   },
   NameStyle: {
     fontSize: 10,
-    fontWeight: '500',
+    fontFamily: fonts.medium,
     lineHeight: 10,
     marginTop: 8,
     color: colors.palette.greyBDB
   },
 
   FlatlistContainer: { paddingLeft: 16 } as ViewStyle,
-  OuterContainer: {} as ViewStyle
+  OuterContainer: {} as ViewStyle,
+  HeaderArrow: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 24,
+    height: 24,
+    borderRadius: 24,
+    backgroundColor: colors.palette.white008
+  } as ViewStyle
+
 })

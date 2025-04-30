@@ -32,8 +32,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 14,
     color: colors.palette.whiteFF,
-    fontFamily: fonts.regular,
-    fontWeight: '400',
+    fontFamily: fonts.regular
   },
   BannerImageStyle: { borderRadius: 8 }
 })

@@ -30,7 +30,8 @@ export const styles = StyleSheet.create({
   GradientStyle: { flex: 1, borderRadius: 12, padding: 1 },
 
   TransparentFeaturedCategory: {
-    backgroundColor: palette.transparent, borderWidth: 0
+    backgroundColor: palette.transparent,
+    borderWidth: 0
   },
 
   FeaturedCategoryLearn: {
@@ -57,7 +58,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CategoryImageContainerLearn: {
-
     width: 40 * WIDTH_SCALE,
     height: 40 * WIDTH_SCALE,
     backgroundColor: palette.white004,
@@ -69,7 +69,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ThumbnailStyle: {
-    width: '100%', height: '100%'
+    width: '100%',
+    height: '100%'
   } as ImageStyle,
   ScrollContainer: { flex: 1, width: Device.windowWidth, paddingHorizontal: 16, paddingTop: 16, backgroundColor: palette.black0F },
 
@@ -77,8 +78,7 @@ export const styles = StyleSheet.create({
 
   TagSection: { gap: 8, marginBottom: 32, flexDirection: 'row', flexWrap: 'wrap' } as ViewStyle,
 
-  GridContainer: {
-  },
+  GridContainer: {},
 
   CategoryContainer: { flex: 1, gap: 12 },
 
@@ -96,7 +96,7 @@ export const styles = StyleSheet.create({
     lineHeight: 24,
     fontFamily: fonts.medium,
     textAlign: 'center'
-  }as TextStyle,
+  } as TextStyle,
 
   TitleContainer: {
     marginBottom: 16
@@ -121,7 +121,6 @@ export const styles = StyleSheet.create({
   IndexStyleLearn: {
     color: colors.palette.greyD9,
     fontSize: 40,
-    fontFamily: fonts.semibold,
     fontWeight: '800',
     opacity: 0.12,
     position: 'absolute',
@@ -129,5 +128,11 @@ export const styles = StyleSheet.create({
     right: 8
   } as TextStyle,
 
-  TitleText: { fontSize: 12, fontFamily: fonts.medium, lineHeight: 16, color: palette.white, marginTop: 4 } as TextStyle
+  TitleText: {
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    lineHeight: 16,
+    color: palette.white,
+    marginTop: 4
+  } as TextStyle
 })

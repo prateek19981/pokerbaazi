@@ -33,8 +33,7 @@ export const styles = StyleSheet.create({
   SubTitle: {
     fontSize: 12,
     lineHeight: 18,
-    fontWeight: '500',
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: colors.palette.grey909
   } as TextStyle
 })

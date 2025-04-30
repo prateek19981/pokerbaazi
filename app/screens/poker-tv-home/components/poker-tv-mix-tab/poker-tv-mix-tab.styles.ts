@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { Device } from '@utils'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   SeriesHeader: {
@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
   ActiveButton: { borderColor: colors.palette.white, backgroundColor: colors.palette.white },
   ButtonText: {
     fontSize: 12,
-    fontWeight: '500',
+    fontFamily: fonts.medium,
     lineHeight: 16,
     color: colors.palette.greyA6A
   },

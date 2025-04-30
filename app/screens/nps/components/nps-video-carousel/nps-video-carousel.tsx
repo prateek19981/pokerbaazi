@@ -106,7 +106,8 @@ export const NPSVideoCarousel: React.FunctionComponent<NPSVideoCarouselProps> = 
           video = videoString
         }
         const params = {
-          video: video,
+          video: { id: video.id },
+          subSeriesId: item?.redirectionParams?.extraParams?.subSeriesId,
           from: POKER_VIDEO_DETAILS_FROM_TYPE.other
         }
         navigation.navigate('PokerTvVideoDetails', params)

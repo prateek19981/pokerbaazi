@@ -130,7 +130,6 @@ export const styles = StyleSheet.create({
   IndexStyleLearn: {
     color: colors.palette.greyD9,
     fontSize: 40,
-    fontFamily: fonts.semibold,
     fontWeight: '800',
     opacity: 0.12,
     position: 'absolute',

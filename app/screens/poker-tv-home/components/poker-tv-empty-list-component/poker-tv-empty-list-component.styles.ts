@@ -5,11 +5,10 @@ export const styles = StyleSheet.create({
   ErrorDetail: {
     fontSize: 18,
     color: colors.palette.white,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.bold
   },
   ErrorContainer: {
-    alignSelf: 'center',
-    marginTop: 200,
+    alignSelf: 'center'
   },
   ErrorInfo: {
     fontSize: 14,

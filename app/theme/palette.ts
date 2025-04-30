@@ -421,6 +421,8 @@ export const palette = {
   black025: 'rgba(200, 207, 237, 0.25)',
   black281: '#281E00',
   black016: 'rgba(0, 0, 0, 0.16)',
+  black51: '#515151',
+  black222: '#222222',
 
   whiteFBF: '#FBFAF8',
   whiteF3: '#FBF8F3',
@@ -516,6 +518,7 @@ export const palette = {
   greyF0: '#F0F0F0',
   greyFA: '#FAFBFC',
   greyF2: '#F2F2F2',
+  greyF29: '#F2F2F299',
   greyF24: '#F2F2F266',
   greyF5: '#F5F5F5',
   grey98: 'rgba(98, 106, 150, 1)',

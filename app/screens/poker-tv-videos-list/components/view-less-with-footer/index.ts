@@ -1,0 +1,1 @@
+export * from './view-less-with-footer'

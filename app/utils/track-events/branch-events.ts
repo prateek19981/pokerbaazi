@@ -179,7 +179,8 @@ export const generateBranchObjectLink = async (
   channel: string,
   campaign: string,
   desktopUrl: string,
-  webUrl: string = ''
+  webUrl: string = '',
+  customControlParams?: ObjectType
 ) => {
   const branchUniversalObject = await RNBranch.default.createBranchUniversalObject('canonicalIdentifier', {
     locallyIndex: true,
@@ -204,7 +205,7 @@ export const generateBranchObjectLink = async (
     $web_only: !!webUrl
   }
   // generateShortUrl is defined as void but it is returning URL object
-  const { url } = await branchUniversalObject.generateShortUrl(linkProperties, controlParams)
+  const { url } = await branchUniversalObject.generateShortUrl(linkProperties, customControlParams || controlParams)
   return { branchUniversalObject, url }
 }
 

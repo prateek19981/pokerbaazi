@@ -1,11 +1,11 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { CustomView, PokerTvNetworkError } from '@components'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { PokerTvShortsListCard } from '../../../poker-tv-home/components'
 import { POKER_TV_SERIES_CONTENT_TYPE } from '@constants'
 import { styles } from './poker-tv-series-group-shorts-listing.styles'
-import * as LoaderMain from '../../../poker-tv-home/components/loader/loader'
+import { ListingLoaderScreen } from '../../../poker-tv-home/components/loader'
 import { PokerTvNoContent } from '../../../poker-tv-videos-list/components'
 import { ListFilterComponent } from '../poker-tv-series-group-list-filter'
 import { ViewMoreWithFooter } from '../view-more-with-footer'
@@ -18,17 +18,17 @@ export interface ShortsSeriesProps {
   seriesId: number
   subSeriesId: number
   section: 'poker_tv' | 'learn'
+  setDefaultSubSeriesIdForShare: React.Dispatch<React.SetStateAction<number>>
 }
 
 export const ShortsSeries: React.FC<ShortsSeriesProps> = observer((props) => {
   const navigation = useNavigation()
-  const { groupType, groupId, seriesId, subSeriesId, section, groupName } = props
+  const { groupType, groupId, seriesId, subSeriesId, section, groupName, setDefaultSubSeriesIdForShare } = props
 
   const store = useStores()
   const { seriesSelectedFilterId = null } = store.PokerTvStore
   const isInitialDataFetched = useRef(false)
   const [isLoading, setLoading] = useState(true)
-  const [isRefreshing, setRefreshing] = useState(true)
   const [pokerTvSeriesShortsList, setPokerTvSeriesShortsList] = useState({})
   const [selectedSubSeries, setSelectedSubSeries] = useState<any>({})
   const selectedSubSeriesRef = useRef<any>(null)
@@ -38,7 +38,6 @@ export const ShortsSeries: React.FC<ShortsSeriesProps> = observer((props) => {
 
   const getInitialData = async () => {
     !isInitialDataFetched.current && setLoading(true)
-    // SERIES V2 API.
     const response = await store.PokerTvStore?.fetchPokerTvSeriesDetailsV2(
       seriesId,
       section,
@@ -47,8 +46,6 @@ export const ShortsSeries: React.FC<ShortsSeriesProps> = observer((props) => {
       groupType,
       subSeriesId
     )
-    // fix for initial data not set. fix this dependency on store in phase 2
-    // SENSING UPCOMING ERROR RELATED TO DATA CLEAR.
     const initialSubSeries = response?.shortsList?.[0]
     setPokerTvSeriesShortsList(response)
     setSelectedSubSeries(initialSubSeries)
@@ -57,20 +54,13 @@ export const ShortsSeries: React.FC<ShortsSeriesProps> = observer((props) => {
     setLoading(false)
   }
 
-  const clearPokerTvSeriesShortsList = () => {
-    setPokerTvSeriesShortsList({})
-  }
-
   const onFilterPress = (item) => {
     setSelectedSubSeries(item)
   }
 
   const onRefresh = async () => {
-    setRefreshing(true)
     selectedSubSeriesRef.current = selectedSubSeries
     await getInitialData()
-    // need to set the new value, but useEffect is taking care of this
-    setRefreshing(false)
   }
 
   const onPressShortsItem = useCallback(
@@ -108,6 +98,10 @@ export const ShortsSeries: React.FC<ShortsSeriesProps> = observer((props) => {
   )
 
   useEffect(() => {
+    selectedSubSeries?.id && setDefaultSubSeriesIdForShare(selectedSubSeries?.id)
+  }, [selectedSubSeries])
+
+  useEffect(() => {
     getInitialData()
   }, [seriesId])
 
@@ -123,7 +117,7 @@ export const ShortsSeries: React.FC<ShortsSeriesProps> = observer((props) => {
     }
   }, [pokerTvSeriesShortsList, seriesSelectedFilterId])
 
-  if (isInitialDataFetched.current && !store.isLobbyConnected && !videoData?.length) {
+  if (isInitialDataFetched.current && !store?.PokerTvStore?.hasInternet && !videoData?.length) {
     return (
       <PokerTvNetworkError
         onRetry={onRefresh}
@@ -137,7 +131,7 @@ export const ShortsSeries: React.FC<ShortsSeriesProps> = observer((props) => {
   return (
     <CustomView style={styles.Container}>
       {isLoading ? (
-        <LoaderMain.ListingLoaderScreen isGroup={true} />
+        <ListingLoaderScreen isGroup={true} />
       ) : !videoData?.length ? (
         <PokerTvNoContent />
       ) : (

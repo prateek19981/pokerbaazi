@@ -10,5 +10,6 @@ export const pokerTvConfig = {
   learnHomeConfig: {
     sections: []
   },
-  buttonList: []
+  buttonList: [],
+  minimumLikeCount: 100
 }

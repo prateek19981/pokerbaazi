@@ -9,10 +9,11 @@ export interface PokerTvVideoDetailsProps {
       subSeriesId: number
       video: Video
       sectionTitle: string
-      selectedTabSection?: 'poker_tv' | 'section' // Note: only use this prop in case of deep link,
+      selectedTabSection?: 'poker_tv' | 'learn' // Note: only use this prop in case of deeplink,
       isFromNps?: boolean
       groupType?: 'player'|'category'|'tag'
       groupId?: number
+      isBannerVideo?: boolean
     }
   }
 }
@@ -20,9 +21,10 @@ export interface PokerTvVideoDetailsProps {
 export interface TagsRowProps {
   tagsData: { id: number; name: string }[]
   onTagPress?: (tagItem: string) => void
-  sectionTitleToUse: number
-  subSeriesIdToUse: number
+  sectionTitleToUse: string
+  subSeriesIdToUse: string
   title: string
+  selectedTab: string
 }
 
 export interface Video {
@@ -34,13 +36,19 @@ export interface Video {
   seriesId: number
   startingAt?: number // for live video
   subSeriesId: number
-  tags: string[]
+  tags: { id: number; name: string }[]
   thumbnailUrl: string
   title: string
   url: string
   videoDuration?: string
-  videoDurationWatched: any
+  videoDurationWatched: string
   youtubeId: string
   groupId: number
   groupType: string
+  likeCount: number
+  hasLiked: boolean
+  mappedSeries?: string
+  mappedSeriesName?: string[]
+  mappedSubSeries?: string
+  mappedSubSeriesName?: string[]
 }

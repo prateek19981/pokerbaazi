@@ -548,6 +548,9 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="MoneyMaker" getComponent={() => getScreen('MoneyMaker')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="MoneyMakerWinnersFinalTable" getComponent={() => getScreen('MoneyMakerWinnersFinalTable')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="MoneyMakerWinnersGallery" getComponent={() => getScreen('MoneyMakerWinnersGallery')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvDiscover" getComponent={() => getScreen('PokerTvDiscover')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvDiscoverResults" getComponent={() => getScreen('PokerTvDiscoverResults')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvPlayersScreen" getComponent={() => getScreen('PokerTvPlayersScreen')} options={styles.mainScreenConfig} />
 
           {/*IPM Tournament Winners*/}
           <LobbyStack.Screen name="TournamentWinners" getComponent={() => getScreen('TournamentWinners')} options={styles.mainScreenConfig} />

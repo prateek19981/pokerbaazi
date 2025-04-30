@@ -1,1 +1,0 @@
-export * from './view-more-with-footer'

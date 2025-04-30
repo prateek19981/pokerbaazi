@@ -13,6 +13,9 @@ export const styles = StyleSheet.create({
   HeaderContainerStyle: {
     backgroundColor: colors.palette.black00
   } as ViewStyle,
+  HeaderContainerErrorStyle: {
+    backgroundColor: colors.palette.black0F
+  } as ViewStyle,
 
   VideoPlayerContainer: {
     height: Device.windowWidth * VIDEO_ASPECT_RATIO,
@@ -35,7 +38,7 @@ export const styles = StyleSheet.create({
   ShareAndTranslateContainer: {
     width: '100%',
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    gap: 8,
     marginTop: 16,
     marginBottom: 16,
     paddingHorizontal: 16
@@ -69,6 +72,26 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 1
+  } as ViewStyle,
+  FeedbackContainer: {
+    borderRadius: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    backgroundColor: colors.palette.black00,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 1,
+    flexDirection: 'row'
+  } as ViewStyle,
+  LikeContainer: {
+    borderRadius: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    backgroundColor: colors.palette.black00,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 1,
+    flexDirection: 'row'
   } as ViewStyle,
 
   TranslateContainer: {
@@ -136,5 +159,20 @@ export const styles = StyleSheet.create({
 
   ScrollContentContainer: {
     paddingBottom: 20
-  } as ViewStyle
+  } as ViewStyle,
+  FeedbackText: {
+    color: colors.palette.white,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    lineHeight: 16,
+    marginLeft: 4
+  } as TextStyle,
+  LikeLottie: {
+    height: 60,
+    width: 60,
+    position: 'absolute',
+    bottom: 0,
+    left: -12,
+    zIndex: 10
+  } as ImageStyle
 })

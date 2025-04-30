@@ -12,8 +12,19 @@ export interface PokerTvShortsProps {
       subSeriesName: string
       seriesName: string
       isFromNps?: boolean
+      fireCount: number
+      selectedTabSection?: 'poker_tv' | 'learn'
     }
   }
+}
+
+export interface TagsRowProps {
+  selectedTab: 'poker_tv'|'learn'
+  tagsData: { id: number; name: string }[]
+  onTagPress?: (tagItem: string) => void
+  seriesName: string
+  subSeriesId: number
+  title: string
 }
 
 export interface Shorts {
@@ -26,6 +37,8 @@ export interface Shorts {
   id: number
   hosting: string
   name: string
+  tags?: { id: number; name: string } []
+  fireCount?: number
 }
 
 export interface ShortsPlayerProps {
@@ -39,6 +52,10 @@ export interface ShortsPlayerProps {
   subSeriesName: string
   subSeriesId: number
   ref: Ref<FlatList>
-  seriesName: string
+  mappedSeriesName: string
+  mappedSubSeriesName: string
   isFromNps?: boolean
+  selectedTab: 'poker_tv'| 'learn'
+  groupId: number
+  groupType: 'tag' | 'player' | 'category'
 }

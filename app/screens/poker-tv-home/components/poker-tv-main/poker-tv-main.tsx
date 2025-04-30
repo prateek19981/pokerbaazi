@@ -1,57 +1,56 @@
-import React, { useCallback, useRef, useState } from 'react'
-import { CustomView } from '@components'
-import { PokerTvListHeader } from '../poker-tv-list-header/poker-tv-list-header'
-import { styles } from '../../poker-tv-home.styles'
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-import { HEADER_HEIGHT } from '@constants'
-import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { translate } from '@translate'
-import { useFocusEffect } from '@react-navigation/native'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { FlatList, RefreshControl } from 'react-native'
+import { AppFeedbackModal, CustomView, PokerTvNetworkError } from '@components'
+import { useStores } from '@models'
+import { HEADER_HEIGHT, POKER_TV_TAB_NAME } from '@constants'
+import { Logger, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { observer } from 'mobx-react-lite'
 import { colors } from '@theme'
-import * as Loader from '../loader/loader'
-import { POKER_TV_SECTIONS, POKER_TV_TABS, SECTION_LAYOUT_TYPE } from '@constants'
-import { PokerTvEmptyListComponent } from '../poker-tv-empty-list-component'
-import { PokerTvFloaterButton } from '../poker-tv-floater-button'
-import { PokerTvLearnWidget } from '../poker-tv-learn-widget'
-import { PokerTvPlayers } from '../poker-tv-players-section'
-import { PokerTvMediaGridList } from '../pokert-tv-media-list-grid'
-import { PokerTvMediaVerticalList } from '../pokert-tv-media-list-vertical'
-import { PokerTvMediaHorizontalListTag } from '../poker-tv-media-list-horizontal-tag'
-import { PokerTvMediaHorizontalList } from '../poker-tv-media-list-horizontal'
-import { DiscoverByTag } from '../discover-by-tag'
-import { VideoBanner } from '../video-banner'
-import { MidBanner } from '../mid-video-banner'
-import { ComingSoon } from '../coming-soon'
-import { PokerTvFeaturedCategory } from '../poker-tv-featured-category/poker-tv-featured-category'
+import { useFocusEffect } from '@react-navigation/native'
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
-import { PokerTvSeriesGroupCarousal } from './../../../poker-tv-series-group/components/poker-tv-series-group-carousal'
-export interface PokerTvMainInterface {
-  route: {
-    params: {
-      getHomeScreenData: FunctionType
-    }
-  }
-}
+import { POKER_TV_SECTIONS, POKER_TV_TABS, SECTION_LAYOUT_TYPE } from '@constants'
 
-export const PokerTvMain: React.FC<PokerTvMainInterface> = observer((props) => {
+import { PokerTvListHeader } from '../poker-tv-list-header'
+import { styles } from '../../poker-tv-home.styles'
+import { LoaderMain } from '../loader'
+import {
+  PokerTvFloaterButton,
+  PokerTvLearnWidget,
+  PokerTvPlayers,
+  PokerTvMediaGridList,
+  PokerTvMediaVerticalList,
+  PokerTvMediaHorizontalListTag,
+  PokerTvMediaHorizontalList,
+  DiscoverByTag,
+  TopBanners,
+  MidBanner,
+  PokerTVMediaListCarousel,
+  PokerTvFeaturedCategory,
+  PokerTvError
+} from '../../components'
+import { Portal } from '@gorhom/portal'
+import { translate } from '@translate'
 
-  const { getHomeScreenData } = props.route.params
+export const PokerTvMain: React.FC = observer(() => {
   const isInitialDataFetched = useRef(false)
   const [isLoading, setLoading] = useState(true)
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false)
+  const [hasLowRating, setHasLowRating] = useState(false)
   const [isRefreshing, setRefreshing] = useState(false)
   const [isTopBannerVisible, setIsTopBannerVisible] = useState(false)
   const [isMidVideoBannerVisible, setIsMidVideoBannerVisible] = useState(false)
 
   const store = useStores()
-  const sectionData = store.AppStaticConfigStore.pokerTvConfig?.pokerTvHomeConfig?.sections || []
-  const sortedSectionData = ([...sectionData])?.sort((a: ObjectType, b: ObjectType) => (a?.order as number - (b?.order as number)))
+  const configData = store.PokerTvStore.pokerTvHomeConfig || []
+  const sortedConfigData = [...configData]?.sort((a: ObjectType, b: ObjectType) => (a?.order as number) - (b?.order as number))
   const { pokerTvSectionData } = store.PokerTvStore
+  const feedbackData = store.AppStaticConfigStore.pokerTvFeedbackConfig?.pokerTv
+
   const tabBarHeight = useBottomTabBarHeight()
   const PaddingBottomStyle = {
     paddingBottom: tabBarHeight + 84 // (40 for floater button+ 16 for margin+ 28 for nps)
   }
+
   const keyExtractor = (item: ObjectType): string => `poker-tv-item-${item?.sectionKey}-${item?.sectionTitle}`
 
   const viewabilityConfig = {
@@ -60,17 +59,17 @@ export const PokerTvMain: React.FC<PokerTvMainInterface> = observer((props) => {
 
   // Track visibility changes of items in FlatList
   const onViewableItemsChanged = useRef(({ viewableItems }) => {
-    setIsTopBannerVisible(([...viewableItems]).some(item => item.item.sectionLayoutType === SECTION_LAYOUT_TYPE.TOP_BANNER))
-    setIsMidVideoBannerVisible(([...viewableItems]).some(item => item.item.sectionLayoutType === SECTION_LAYOUT_TYPE.MID_VIDEO_BANNER))
+    setIsTopBannerVisible([...viewableItems].some((item) => item.item.sectionLayoutType === SECTION_LAYOUT_TYPE.TOP_BANNER))
+    setIsMidVideoBannerVisible([...viewableItems].some((item) => item.item.sectionLayoutType === SECTION_LAYOUT_TYPE.MID_VIDEO_BANNER))
   })
 
   const renderItem = useCallback(
-    ({ item, index }) => {
+    ({ item }) => {
       /** currentSection, config's item.sectionKey === apiData's section id
        *  only addition of series is flexible.
        */
 
-      const currentSection = pokerTvSectionData.find((section: ObjectType) => section?.id === item?.sectionKey)
+      const currentSection = pokerTvSectionData?.find((section: ObjectType) => section?.id === item?.sectionKey)
       const data = currentSection?.data
 
       const configData = item?.data
@@ -81,11 +80,18 @@ export const PokerTvMain: React.FC<PokerTvMainInterface> = observer((props) => {
       const sectionLayoutType: SECTION_LAYOUT_TYPE = item?.sectionLayoutType
       switch (sectionLayoutType) {
         case SECTION_LAYOUT_TYPE.TOP_BANNER:
-          return <TopBanners video={data?.video} bannerImages={data?.banners} isTopBannerVisible={isTopBannerVisible} />
+          return (
+            <TopBanners
+              logParams={{ source: 'PokerTvMain' }}
+              video={data?.video}
+              bannerImages={data?.banners}
+              isTopBannerVisible={isTopBannerVisible}
+            />
+          )
         case SECTION_LAYOUT_TYPE.CATEGORY:
           return (
             <PokerTvFeaturedCategory
-              screenName='PokerTvMain'
+              screenName="PokerTvMain"
               tab={POKER_TV_SECTIONS.pokerTv}
               category={data?.categoryData}
               title={item.sectionTitle}
@@ -95,7 +101,7 @@ export const PokerTvMain: React.FC<PokerTvMainInterface> = observer((props) => {
         case SECTION_LAYOUT_TYPE.MID_VIDEO_BANNER:
           return (
             <MidBanner
-              source='PokerTvMain'
+              source="PokerTvMain"
               testID={'poker-tv-mid-video-banner'}
               backgroundImage={item.data?.backgroundImage}
               description={item.sectionDesc}
@@ -103,6 +109,8 @@ export const PokerTvMain: React.FC<PokerTvMainInterface> = observer((props) => {
               params={item.data?.params}
               video={item.data?.video}
               isMidVideoBannerVisible={isMidVideoBannerVisible}
+              isYtVideo={item.data?.isYtVideo}
+              ytVideo={item.data?.ytVideo}
             />
           )
         case SECTION_LAYOUT_TYPE.LEARN_WIDGET:
@@ -114,13 +122,14 @@ export const PokerTvMain: React.FC<PokerTvMainInterface> = observer((props) => {
               playersData={data?.playersData}
               title={item?.sectionTitle}
               screenName={'PokerTvMain'}
+              count={configData?.count}
             />
           )
         case SECTION_LAYOUT_TYPE.VIDEO_HORIZONTAL_TAG:
           return (
             <PokerTvMediaHorizontalListTag
               testID={'poker-tv-home-section-highlighted-tag'}
-              screenName='PokerTvMain'
+              screenName="PokerTvMain"
               series={data}
               configData={item}
             />
@@ -132,13 +141,13 @@ export const PokerTvMain: React.FC<PokerTvMainInterface> = observer((props) => {
               tags={data?.tagsData}
               configData={configData}
               sectionTitle={item?.sectionTitle}
-              screenName='PokerTvMain'
+              screenName="PokerTvMain"
             />
           )
         case SECTION_LAYOUT_TYPE.SHORTS_HORIZONTAL:
           return (
             <PokerTvMediaHorizontalList
-              screenName='PokerTvMain'
+              screenName="PokerTvMain"
               testID={`poker-tv-home-section-${configData?.testID}`}
               series={data}
               configData={item}
@@ -147,7 +156,7 @@ export const PokerTvMain: React.FC<PokerTvMainInterface> = observer((props) => {
         case SECTION_LAYOUT_TYPE.VIDEO_HORIZONTAL:
           return (
             <PokerTvMediaHorizontalList
-              screenName='PokerTvMain'
+              screenName="PokerTvMain"
               testID={`poker-tv-home-section-${configData?.testID}`}
               series={data}
               configData={item}
@@ -156,7 +165,7 @@ export const PokerTvMain: React.FC<PokerTvMainInterface> = observer((props) => {
         case SECTION_LAYOUT_TYPE.VIDEO_GRID:
           return (
             <PokerTvMediaGridList
-              screenName='PokerTvMain'
+              screenName="PokerTvMain"
               testID={`poker-tv-home-section-${configData?.testID}`}
               series={data}
               configData={item}
@@ -165,7 +174,7 @@ export const PokerTvMain: React.FC<PokerTvMainInterface> = observer((props) => {
         case SECTION_LAYOUT_TYPE.VIDEO_VERTICAL:
           return (
             <PokerTvMediaVerticalList
-              screenName='PokerTvMain'
+              screenName="PokerTvMain"
               testID={`poker-tv-home-section-${configData?.testID}`}
               series={data}
               configData={item}
@@ -174,10 +183,9 @@ export const PokerTvMain: React.FC<PokerTvMainInterface> = observer((props) => {
 
         case SECTION_LAYOUT_TYPE.VIDEO_HORIZONTAL_CAROUSEL:
           return (
-            <ComingSoon
-              screenName='PokerTvMain'
+            <PokerTVMediaListCarousel
+              screenName="PokerTvMain"
               testID={`poker-tv-home-section-${configData?.testID}`}
-              tab={POKER_TV_TABS.pokerTv.name}
               series={data}
               configData={configData}
               title={item.sectionTitle}
@@ -187,12 +195,12 @@ export const PokerTvMain: React.FC<PokerTvMainInterface> = observer((props) => {
           return null
       }
     },
-    [pokerTvSectionData, isMidVideoBannerVisible, isTopBannerVisible ]
+    [pokerTvSectionData, configData, isMidVideoBannerVisible, isTopBannerVisible]
   )
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)
-    await getHomeScreenData(POKER_TV_SECTIONS.pokerTv)
+    await store.PokerTvStore.fetchPokerTvHomeData(POKER_TV_SECTIONS.pokerTv, store.AppStateStore.appLanguage)
     setRefreshing(false)
   }).current
 
@@ -200,75 +208,166 @@ export const PokerTvMain: React.FC<PokerTvMainInterface> = observer((props) => {
     trackEventCleverTap(TRACK_EVENTS.TAB_CHANGED, store.AuthStore, {
       tab_name: POKER_TV_TABS.pokerTv.name
     })
+
     store.PokerTvStore.setSelectedTab(POKER_TV_TABS.pokerTv.name)
   }
 
+  const submitLowRating = (review: string, rating: number): void => {
+    trackEventCleverTap(TRACK_EVENTS.POKER_TV_NEGATIVE_FEEDBACK_CLICKED, store?.AuthStore, {
+      text: review,
+      emoji: rating,
+      header: feedbackData?.lowRatingText,
+      subheader: feedbackData?.lowRatingDescription
+    })
+  }
+
+  const onSubmitPokerTvFeedback = (review: string, rating: number, lowRatingSelected?: boolean): void => {
+    const existingFeedback = store.AppStateStore?.pokerTvFeedback || {}
+    const newData = {
+      pokerTvFeedback: {
+        ...existingFeedback,
+        feedbackSubmitted: true
+      }
+    }
+    store.AppStateStore.updateUserFireStoreData(newData)
+
+    if (rating && !lowRatingSelected) {
+      trackEventCleverTap(TRACK_EVENTS.POKER_TV_FEEDBACK_CLICKED, store?.AuthStore, {
+        text: review,
+        emoji: rating,
+        header: feedbackData?.title,
+        subheader: feedbackData?.description
+      })
+
+      if (rating <= 3) {
+        setHasLowRating(true)
+      }
+    }
+  }
+
+  const fetchInitialData = async (): Promise<void> => {
+    try {
+      !isInitialDataFetched.current && setLoading(true)
+      await store.PokerTvStore.fetchPokerTvHomeConfig()
+      await store.PokerTvStore.fetchPokerTvHomeData(POKER_TV_SECTIONS.pokerTv, store.AppStateStore.appLanguage)
+      store?.PokerTvStore?.fetchFloaterButtonData(POKER_TV_SECTIONS.pokerTv, store?.AppStateStore?.appLanguage)
+      store?.PokerTvStore.fetchPokerTvSearchDefaultData(store?.AppStateStore?.appLanguage)
+      isInitialDataFetched.current = true
+      setLoading(false)
+      if (store?.PokerTvStore?.pokerTvSectionData?.length > 0) {
+        store?.PokerTvStore?.setShowFloaterButton(true)
+      }
+    } catch (e) {
+      setLoading(false)
+      Logger.log('Error in fetching Poker tv data, [poker tv main]', JSON.stringify(e))
+    }
+  }
+
+  const onReload = (): void => {
+    setLoading(true)
+    fetchInitialData()
+  }
+
+  useEffect(() => {
+    const feedbackConfig = store.AppStaticConfigStore.pokerTvFeedbackConfig
+    const firestoreData = store.AppStateStore?.pokerTvFeedback
+    if (feedbackConfig?.screen === POKER_TV_TABS.pokerTv.name && !isLoading && pokerTvSectionData?.length) {
+      const storedSegment = firestoreData.segmentName || ''
+      const visibilityCount = firestoreData.visibilityCount || 0
+      const lastSeen = firestoreData.lastSeenTimestamp || 0
+      const currentTime = Date.now()
+      const visibilityGapInMs = feedbackConfig.visibilityGap * 60 * 60 * 1000
+
+      const isSameSegment = storedSegment === feedbackConfig.segmentName
+      const isGapCompleted = currentTime - lastSeen >= visibilityGapInMs
+      const isBelowCount = visibilityCount < feedbackConfig.count
+
+      const isNewSegment = !isSameSegment
+      const shouldShow = (isNewSegment && feedbackConfig.count) || (isSameSegment && isGapCompleted && isBelowCount && !firestoreData.feedbackSubmitted)
+
+      if (shouldShow) {
+        setShowFeedbackModal(true)
+        const newData = {
+          pokerTvFeedback: {
+            visibilityCount: isNewSegment ? 1 : visibilityCount + 1,
+            lastSeenTimestamp: currentTime,
+            segmentName: feedbackConfig.segmentName,
+            feedbackSubmitted: false
+          }
+        }
+        store.AppStateStore.updateUserFireStoreData(newData)
+        trackEventCleverTap(TRACK_EVENTS.POKER_TV_FEEDBACK_POPUP_VIEWED, store?.AuthStore, {
+          mapped_series_name: null,
+          mapped_sub_series_name: null,
+          tabs: POKER_TV_TAB_NAME[POKER_TV_TABS.pokerTv.name],
+          screen_name: 'PokerTvMain',
+          video_name: null
+        })
+      }
+    }
+  }, [isLoading])
+
   useFocusEffect(
     useCallback(() => {
-      (async () => {
-        !isInitialDataFetched.current && setLoading(true)
-        await getHomeScreenData(POKER_TV_SECTIONS.pokerTv)
-        store?.PokerTvStore?.fetchFloaterButtonData(POKER_TV_SECTIONS.pokerTv, store?.AppStateStore?.appLanguage)
-        isInitialDataFetched.current = true
-        setLoading(false)
-        if (store?.PokerTvStore?.pokerTvSectionData?.length > 0){
-          store?.PokerTvStore?.setShowFloaterButton(true)
-        }
-      })()
+      fetchInitialData()
       tabFocusedToPokerTv()
-      return () => {
+      return (): void => {
         !store?.PokerTvStore?.pokerTvSectionData?.length && store?.PokerTvStore?.setShowFloaterButton(false)
       }
     }, [])
   )
 
-  return (
-    <>
-      {!isLoading
-        ? (
-          <CustomView style={styles.FlatList}>
-            <FlatList
-              refreshControl={
-                <RefreshControl
-                  refreshing={isRefreshing}
-                  onRefresh={onRefresh}
-                  progressViewOffset={HEADER_HEIGHT}
-                  tintColor={colors.palette.white}
-                />
-              }
-              data = {sortedSectionData || []}
-              renderItem={renderItem}
-              keyExtractor={keyExtractor}
-              style={styles.FlatList}
-              showsVerticalScrollIndicator={false}
-              ListEmptyComponent={
-                <PokerTvEmptyListComponent
-                  errorInfo={translate('pokerTv.noContentAvailable')}
-                  lottieSource={images.image_poker_tv_no_content}
-                />
-              }
-              onViewableItemsChanged={onViewableItemsChanged.current}
-              viewabilityConfig={viewabilityConfig}
-              contentContainerStyle={PaddingBottomStyle}
-              ListHeaderComponent={<PokerTvListHeader testID1={'poker_tv_header_bottom_1'} testID2={'poker_tv_header_bottom_2'} />}
-            />
-            <PokerTvFloaterButton />
-          </CustomView>
-        )
-        : (
-          <Loader.LoaderMain />
-        )}
-    </>
+  if (!isLoading && (!pokerTvSectionData?.length || !sortedConfigData.length)) {
+    return <CustomView style={styles.FlatList}>
+      {
+        (store.PokerTvStore.hasInternet)
+          ? <PokerTvError buttonTitle={translate('pokerTv.reload')} onPress={onReload} />
+          : <PokerTvNetworkError buttonTitle={translate('pokerTv.reload')} onRetry={onReload}  />
+      }
+    </CustomView>
+  }
+
+  return isLoading ? (
+    <LoaderMain />
+  ) : (
+    <CustomView style={styles.FlatList}>
+      <FlatList
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefreshing}
+            onRefresh={onRefresh}
+            progressViewOffset={HEADER_HEIGHT}
+            tintColor={colors.palette.white}
+          />
+        }
+        data={sortedConfigData}
+        renderItem={renderItem}
+        keyExtractor={keyExtractor}
+        style={styles.FlatList}
+        showsVerticalScrollIndicator={false}
+        onViewableItemsChanged={onViewableItemsChanged.current}
+        viewabilityConfig={viewabilityConfig}
+        contentContainerStyle={PaddingBottomStyle}
+        ListHeaderComponent={<PokerTvListHeader testID1={'poker_tv_header_bottom_1'} testID2={'poker_tv_header_bottom_2'} />}
+      />
+      <Portal name="AppFeedbackPortal">
+        <AppFeedbackModal
+          isVisible={showFeedbackModal}
+          setIsVisible={setShowFeedbackModal}
+          showEmojiRatings={!hasLowRating}
+          hasLowRatings={hasLowRating}
+          title={ hasLowRating ? feedbackData?.lowRatingText : feedbackData?.title}
+          description={ hasLowRating ? feedbackData?.lowRatingDescription : feedbackData?.description}
+          placeHolder={feedbackData?.placeHolder}
+          ratingLabels={feedbackData?.selectionText}
+          maxTextLimit={feedbackData?.textLimit}
+          submitText={'Submit'}
+          submitSuccessText={'Done'}
+          onFeedbackSubmit={hasLowRating ? submitLowRating : onSubmitPokerTvFeedback}
+          onFeedbackModalHide={() => setHasLowRating(false)}
+        />
+      </Portal>
+      <PokerTvFloaterButton />
+    </CustomView>
   )
 })
-
-const TopBanners: React.FC<{ video: ObjectType; bannerImages: ObjectType[]; isTopBannerVisible: boolean }> = (props) => {
-  if (props.video) {
-    const { thumbnailUri, videoUri } = props.video || { thumbnailUri: '', videoUri: '' }
-    return <VideoBanner logParams={{ source: 'PokerTvMain' }} thumbnailUri={thumbnailUri as string} videoUri={videoUri as string} isTopBannerVisible={props.isTopBannerVisible} tab={POKER_TV_SECTIONS.pokerTv}/>
-  }
-  if (props.bannerImages) {
-    return <PokerTvSeriesGroupCarousal tab={POKER_TV_TABS.pokerTv.name} banners={props?.bannerImages} isFromPokerHome={true} />
-  }
-  return null
-}

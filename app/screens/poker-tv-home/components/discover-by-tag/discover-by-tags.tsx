@@ -5,12 +5,14 @@ import {
   CustomView,
   CustomImage,
   CustomImageBackground,
-  CustomPressable
+  CustomPressable,
+  CustomTouchableOpacity
 } from '@components'
 
 import { styles } from './discover-by-tags.styles'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
 export interface DiscoverByTagProps {
   tags?: []
@@ -52,8 +54,9 @@ const Tag: React.FC<{ item;testID;logEvent }> = ({ item, testID, logEvent }) => 
   )
 }
 
-export const DiscoverByTag: React.FunctionComponent<DiscoverByTagProps> = (props) => {
+export const DiscoverByTag: React.FunctionComponent<DiscoverByTagProps> = observer((props) => {
   const store = useStores()
+  const navigation = useNavigation()
   const { tags = [], configData, sectionTitle, testID, screenName = '' } = props
   const backgroundUrl = configData?.backgroundImageUrl || ''
   const logEvent = (title: string): void => {
@@ -67,6 +70,14 @@ export const DiscoverByTag: React.FunctionComponent<DiscoverByTagProps> = (props
       section: sectionTitle
     })
   }
+  const onPress = (): void => {
+    trackEventCleverTap(TRACK_EVENTS.POKER_TV_SEARCH_CLICKED, store?.AuthStore, {
+      source: screenName,
+      button: 'explore_more'
+    })
+    navigation.navigate('PokerTvDiscover', { navigationFrom: store.PokerTvStore?.selectedTab })
+  }
+
   if (tags.length === 0)  return null
   return (
     <CustomImageBackground
@@ -80,6 +91,9 @@ export const DiscoverByTag: React.FunctionComponent<DiscoverByTagProps> = (props
       <CustomView style={styles.Container}>
         {tags.map((item, index) => <Tag key={`${testID}-${index}`} testID={`${testID}-${index}`} logEvent={logEvent} item={item}/>)}
       </CustomView>
+      <CustomTouchableOpacity style={styles.ButtonStyle} onPress={onPress}>
+        <CustomText style={styles.ButtonTextStyle}>Explore More</CustomText>
+      </CustomTouchableOpacity>
     </CustomImageBackground>
   )
-}
+})

@@ -6,7 +6,7 @@ import { StyleSheet } from 'react-native'
 export const styles = StyleSheet.create({
   MediaBackgroundContainer: {
     width: Device.screenWidth,
-    paddingBottom: 24,
+    paddingBottom: 16,
     marginBottom: 24,
     height: 'auto',
     paddingHorizontal: 16
@@ -43,13 +43,13 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 16,
     color: colors.palette.white,
-    fontWeight: '500'
+    fontFamily: fonts.medium
   },
   ExploreMoreText: {
     fontSize: 12,
     lineHeight: 23,
     color: colors.palette.white,
-    fontWeight: '500'
+    fontFamily: fonts.medium
   },
   ExploreMoreTextContainer: {
     paddingHorizontal: 12,
@@ -67,5 +67,20 @@ export const styles = StyleSheet.create({
     lineHeight: 24,
     fontFamily: fonts.semibold,
     color: colors.palette.greyF9E
+  } as TextStyle,
+
+  ButtonStyle: {
+    width: '100%',
+    height: 32,
+    backgroundColor: colors.palette.white008,
+    marginTop: 16,
+    borderRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+  ButtonTextStyle: {
+    color: colors.palette.white,
+    fontSize: 12,
+    fontFamily: fonts.medium
   } as TextStyle
 })

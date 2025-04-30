@@ -11,6 +11,7 @@ import { PokerTvHorizontalVideo } from '../poker-tv-horizontal-video'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { colors } from '@theme'
 import { PokerTvShortsListCard } from '../poker-tv-shorts-list-card'
+import { observer } from 'mobx-react-lite'
 
 interface PokerTvMediaListTagHeaderProps {
   title?: string
@@ -26,7 +27,7 @@ export interface PokerTvMediaHorizontalListTagProps {
 
 type ActiveSeriesList = 'videos' | 'shorts'
 
-export const PokerTvMediaHorizontalListTag: React.FunctionComponent<PokerTvMediaHorizontalListTagProps> = ({ series, screenName, testID, configData }) => {
+export const PokerTvMediaHorizontalListTag: React.FunctionComponent<PokerTvMediaHorizontalListTagProps> = observer(({ series, screenName, testID, configData }) => {
   const navigation = useNavigation()
   const hasMixedContent = series?.subSeriesType === POKER_TV_SERIES_CONTENT_TYPE.MIX
   const [activeList, setActiveList] = useState<ActiveSeriesList>(
@@ -121,8 +122,15 @@ export const PokerTvMediaHorizontalListTag: React.FunctionComponent<PokerTvMedia
     const renderItem = useCallback(
       ({ item }) => {
         const onOverlayPress = (): void => {
-          if (store?.isLobbyConnected) {
-            navigation.navigate('PokerTvShorts', { shortsItem: item, subSeriesId, subSeriesName: title, seriesName: sectionTitle })
+          if (store?.PokerTvStore?.hasInternet) {
+            navigation.navigate('PokerTvShorts', {
+              shortsItem: item,
+              subSeriesId,
+              groupId: series?.tagId as number,
+              groupType: 'tag',
+              subSeriesName: title,
+              seriesName: sectionTitle
+            })
             trackEventCleverTap(TRACK_EVENTS.POKER_TV_HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
               section: 'Highlighted Tag',
               source: screenName,
@@ -141,7 +149,7 @@ export const PokerTvMediaHorizontalListTag: React.FunctionComponent<PokerTvMedia
           <PokerTvShortsListCard key={item.id} shortsData={item}  onPress={onOverlayPress} isFromNpsHome={false}/>
         )
       },
-      [shorts, store?.isLobbyConnected]
+      [shorts, store?.PokerTvStore?.hasInternet]
     )
 
     return (
@@ -165,11 +173,9 @@ export const PokerTvMediaHorizontalListTag: React.FunctionComponent<PokerTvMedia
     const renderItem = useCallback(
       ({ item }) => {
         const onOverlayPress = () => {
-          if (store?.isLobbyConnected) {
+          if (store?.PokerTvStore?.hasInternet) {
             const params = {
-              video: item,
-              sectionId,
-              sectionTitle,
+              video: { id: item?.id },
               subSeriesId,
               isFromNps,
               groupId: series?.tagId as number,
@@ -201,7 +207,7 @@ export const PokerTvMediaHorizontalListTag: React.FunctionComponent<PokerTvMedia
           />
         )
       },
-      [videos, route, store?.isLobbyConnected]
+      [videos, route, store?.PokerTvStore?.hasInternet]
     )
 
     return (
@@ -229,7 +235,6 @@ export const PokerTvMediaHorizontalListTag: React.FunctionComponent<PokerTvMedia
       {hasMixedContent && (
         <PokerTvMixTab
           testID={testID}
-          title={headerTitle}
           activeList={activeList}
           onButtonPress={handlePress}
           showButtons={true}
@@ -257,4 +262,4 @@ export const PokerTvMediaHorizontalListTag: React.FunctionComponent<PokerTvMedia
       )}
     </CustomImageBackground>
   )
-}
+})

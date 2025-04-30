@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
   VideoTitle: {
     fontSize: 11,
     color: colors.palette.greyF2,
-    fontWeight: '500',
+    fontFamily: fonts.medium,
     lineHeight: 16,
     marginBottom: 5
   } as TextStyle,

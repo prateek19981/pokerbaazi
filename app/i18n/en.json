@@ -504,7 +504,7 @@
     "topUpOverride": "Your previous top-up request will be cancelled. Are you sure you want to continue?",
     "buyInInsufficient": "Insufficient funds available",
     "buyInSeatReserved": "You got a little late. This seat is already taken. Choose a different seat or table",
-    "highStake" : "You have restricted yourself from playing this stake",
+    "highStake": "You have restricted yourself from playing this stake",
     "buyInTableLimitExceeded": "You have restricted yourself from playing this stake. Please choose a lower limit table",
     "serverMaintenanceMessage": "Cash games will be going under maintenance for a short while. You may close this table",
     "serverMaintenanceHeader": "Server Maintenance",
@@ -1307,6 +1307,12 @@
     "playerB": "Player B",
     "bbcHint": "Bad beat occurs when a player is highly likely to win a hand at showdown, but ends up tying or loosing it."
   },
+  "appFeedback": {
+    "feedbackSuccessHeading": "Thank You!",
+    "feedbackSuccessDescription": "We have received your feedback",
+    "okay": "Okay",
+    "submit": "Submit"
+  },
   "pokerTv": {
     "viewAll": "View All",
     "pokerTvMain": "Poker TV",
@@ -1320,7 +1326,7 @@
     "errorSharing": "Oops! An error occurred while sharing. Try again later.",
     "errorUnderMaintenance": "We're currently under maintenance. Try again later.",
     "errorLanguageSwitch": "This video is currently unavailable in your selected language.",
-    "errorPlayingVideo": "Unable to load video. Try again later.",
+    "errorPlayingVideo": "We're currently unable to fetch data. Try again later.",
     "errorNetworkPlayingVideoRedirect": "Unable to load video. Please check your internet connection.",
     "noContentAvailable": "Stay tuned! We're brewing fresh content.",
     "noInternetConnection": "No Internet Connection!",
@@ -1328,6 +1334,7 @@
     "discoverByPlayers": "Discover by Players",
     "discoverByTags": "Discover by Tags",
     "featuredCategories": "Featured Categories",
+    "categories": "Categories",
     "networkError": "Please check your internet connection",
     "youAreOffline": "You are offline",
     "okay": "Okay",
@@ -1341,7 +1348,19 @@
     "learnNow": "Learn Now",
     "noContentTitle": "Poker content is on the way!",
     "noContentDescription": "Stay tuned, we’re raising the stakes and \n brewing up more content",
-    "selectFrom": "Select From"
+    "selectFrom": "Select From",
+    "videoDetailsShareFeedback": "Share Feedback",
+    "submit": "Submit",
+    "reload": "Reload",
+    "suggestionTitle": "Didn’t find what you \nwere looking for?",
+    "suggestionDesc": "Suggest a video & we’ll look into it.",
+    "suggestionBtnTitle": "Suggest a Video",
+    "send": "Send",
+    "done": "Done",
+    "recentSearches": "Your Recent Searches",
+    "popularSearches": "Popular Searches",
+    "playerNoResult": "No results found for player",
+    "playerInputPlaceholder": "Search by Top Players"
   },
   "moneyMaker": {
     "moreBracelets": "MORE BRACELETS TO BE WON",
@@ -1529,10 +1548,10 @@
     "overview": "Overview"
   },
   "kycAttemptExhausted": "You have exhausted the attempts for the day. Please try again tomorrow.",
-  "crash":{
-  "header":"Unexpected Error Occured!",
-  "descriptionHeader":"We have reported this to our team!",
-  "descriptionMessage":"Try restarting the app!"
+  "crash": {
+    "header": "Unexpected Error Occured!",
+    "descriptionHeader": "We have reported this to our team!",
+    "descriptionMessage": "Try restarting the app!"
   },
   "npc": {
     "branchShareFeature": "share",
@@ -1542,7 +1561,7 @@
   },
   "trophyAndCabinet": {
     "enterNowButton": "Enter Now",
-    "setUp" :"SETUP",
+    "setUp": "SETUP",
     "yourCabinet": "YOUR CABINET"
   }
 }

@@ -10,15 +10,7 @@ import { TabBar } from './components'
 const PokerTVTabs = createBottomTabNavigator()
 
 export interface PokerTvNavigatorProps {
-  route: {
-    params: {
-      tab?: string
-    }
-  }
-  params: {
-    tab?: string
-  }
-  getHomeScreenData: FunctionType
+  tab?: string
 }
 
 const tabs: {
@@ -31,21 +23,19 @@ const tabs: {
 ]
 
 export const PokerTvTopNavigator: React.FC<PokerTvNavigatorProps> = (props) => {
-  const { route, params, getHomeScreenData } = props
-  const initialTab = route.params?.tab || params?.tab
+  const { tab: initialTab } = props
   return (
     <PokerTVTabs.Navigator
       screenOptions={TabBarOptions}
       sceneContainerStyle={styles.SceneContainerStyle}
       initialRouteName={initialTab}
-      tabBar={(props) => <TabBar {...props} initialRoute={initialTab} />}
+      tabBar={(props) => <TabBar {...props} />}
     >
       {tabs.map((tab) => (
         <PokerTVTabs.Screen
           key={tab.name}
           navigationKey={tab.name}
           options={{ label: tab.label }}
-          initialParams={{ getHomeScreenData }}
           {...tab}
         />)
       )}

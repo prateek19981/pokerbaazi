@@ -1,168 +1,127 @@
-import {
-  CustomText,
-  CustomView,
-  PokerTvNetworkError,
-  ReanimatedFlatList,
-  ScreenHeader
-} from '@components'
-import Animated, { Extrapolation, interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
-import { styles } from './poker-tv-videos-list.styles'
+import React, { memo, useEffect, useRef, useState } from 'react'
+import { FlatList, ListRenderItem, RefreshControl } from 'react-native'
+import { CustomText, CustomView, PokerTvNetworkError, ScreenHeader } from '@components'
 import { useNavigation } from '@react-navigation/native'
-import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ViewStyle } from 'react-native'
-import { HEADER_HEIGHT } from '@constants'
+import { HEADER_HEIGHT, CARD_LAYOUT_TYPE, POKER_TV_SERIES_NAVIGATION_TYPE, SNACKBAR_STATUS, POKER_TV_TABS } from '@constants'
 import { useStores } from '@models'
-import {
-  CARD_LAYOUT_TYPE,
-  HEIGHT_ANIMATION_OFFSET,
-  POKER_TV_SERIES_CONTENT_TYPE,
-  POKER_TV_SERIES_NAVIGATION_TYPE,
-  SNACKBAR_STATUS,
-  TAB_HEIGHT_FILTER_SERIES_SCREENS,
-  TAB_HEIGHT_SERIES_NAVIGATOR
-} from '@constants'
 import { colors } from '@theme'
+import { Logger, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+
+import { styles } from './poker-tv-videos-list.styles'
 import { PokerTvFilterRow } from '../poker-tv-series-details/components'
-import { FlatList, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { PokerTvVideoListCard } from '../poker-tv-home/components'
 import { PokerTvNoContent } from './components'
-import { PokerTvVideoListExpandedCard } from '../poker-tv-home/components/poker-tv-video-list-expanded-card'
-import * as Loader from '../poker-tv-home/components/loader/loader'
-export interface Video {
-  isNew?: boolean
-  description: string
-  hosting: string
-  id: number
-  percentageCompleted: number
-  seriesId: number
-  startingAt?: number // for live video
-  subSeriesId: number
-  tags: string[]
-  thumbnailUrl: string
-  title: string
-  url: string
-  videoDuration?: string
-  videoDurationWatched: any
-  youtubeId: string
-}
+import  { ListingLoaderScreen } from '../poker-tv-home/components/loader'
+import { PokerTvError, PokerTvVideoListCard, PokerTvVideoListExpandedCard } from '../poker-tv-home/components'
+import { ListFilterComponentProps, PokerTvSeriesInterface, Video } from './poker-tv-video-list.props'
+import { observer } from 'mobx-react-lite'
 
-interface PokerTvSeriesInterface {
-  route: {
-    params: {
-      groupId: number
-      groupType: 'category'|'tag'|'player'
-      getSeriesData?: FunctionType
-      seriesId?: number
-      subSeriesId?: number
-      navigationType?: POKER_TV_SERIES_NAVIGATION_TYPE
-      isNps?: boolean
-      setScrollY?: (n: number) => void
-      FooterComponent?: React.FC
-      cardLayout?: CARD_LAYOUT_TYPE
-    }
-  }
-  showHeader?: boolean
-  listStyle?: ViewStyle
-  scrollHandler?: ((event: NativeSyntheticEvent<NativeScrollEvent>) => void)
-  initialPadding?: number
-  scrollY?: SharedValue<number>
-  fromSeriesGroup: boolean
-}
-const ListFilterComponent: React.FC<{
-  initialPadding: number
-  scrollY: SharedValue<number>
-  navigationType?: POKER_TV_SERIES_NAVIGATION_TYPE
-  onFilterPress: (item) => void
-  selectedSubSeries: { id: number; description: string }
-  pokerTvSeriesVideosList: { videoList?: {
-    sectionId: number
-    id: number
-    title: string
-    description: string
-    filterTitle: string
-  }[] }
-}> = memo(({ selectedSubSeries, pokerTvSeriesVideosList, onFilterPress, initialPadding,  scrollY }) => {
-  const style = useAnimatedStyle(() => ({
-    top: interpolate(
-      scrollY.value,
-      [0, initialPadding - HEADER_HEIGHT - TAB_HEIGHT_SERIES_NAVIGATOR],
-      [initialPadding, HEADER_HEIGHT + TAB_HEIGHT_SERIES_NAVIGATOR],
-      Extrapolation.CLAMP
-    ),
-    zIndex: 20
-  }))
-  return (
-    <Animated.View style={[styles.DescriptionContainer, style]}>
-      <PokerTvFilterRow
-        selectedSubSeriesId={selectedSubSeries?.id}
-        filterData={pokerTvSeriesVideosList?.videosList}
-        onFilterPress={onFilterPress}
-      />
-    </Animated.View>
-  )
-})
+const ListFilterComponent: React.FC<ListFilterComponentProps> = memo(({ selectedSubSeries, pokerTvSeriesVideosList, onFilterPress }) =>  (
+  <CustomView style={styles.DescriptionContainer}>
+    <PokerTvFilterRow
+      selectedSubSeriesId={selectedSubSeries?.id}
+      filterData={pokerTvSeriesVideosList?.videosList || []}
+      onFilterPress={onFilterPress}
+    />
+  </CustomView>
+))
 
-export const PokerTvVideosList = (props: PokerTvSeriesInterface) => {
+export const PokerTvVideosList: React.FC<PokerTvSeriesInterface> = observer((props) => {
   const navigation = useNavigation()
-  const defaultSharedValue = useSharedValue(0)
-  const animFlatlistRef = useRef<Animated.FlatList<FlatList> | null>(null)
-  const { showHeader = true, listStyle, scrollHandler, initialPadding = 0, scrollY = defaultSharedValue } = props
-  const { getSeriesData, groupType, groupId, seriesId, subSeriesId, navigationType, isNps, FooterComponent, fromSeriesGroup, cardLayout = CARD_LAYOUT_TYPE.EXPANDED_THUMBNAIL } = props.route.params
+  const {
+    groupType,
+    groupId,
+    seriesId,
+    subSeriesId,
+    fromSeriesGroup,
+    cardLayout = CARD_LAYOUT_TYPE.EXPANDED_THUMBNAIL,
+    from,
+
+    showHeader = true,
+    navigationType,
+    isNps
+  } = props.route.params
+
   const store = useStores()
   const isInitialDataFetched = useRef(false)
+  const isApiFailed = useRef(false)
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
-  const { pokerTvSeriesVideosList, setSeriesSelectedFilterId, clearPokerTvSeriesVideosList } = store.PokerTvStore
+  const { setSeriesSelectedFilterId, setSelectedTab, selectedTab } = store.PokerTvStore
+
+  const [pokerTvSeriesVideosList, setPokerTvSeriesVideosList] = useState({})
   const [selectedSubSeries, setSelectedSubSeries] = useState<any>({})
   const selectedSubSeriesRef = useRef<any>(null)
-  const [sliceCount, setSliceCount] = useState(4)
-  const videoData = useMemo(() => (!FooterComponent)
-    ? selectedSubSeries?.videos
-    : (selectedSubSeries?.videos || []).slice(0, Math.min(sliceCount, selectedSubSeries?.videos?.length || 0))
-  , [selectedSubSeries, sliceCount, FooterComponent])
 
-  const Card = ( cardLayout === CARD_LAYOUT_TYPE.TINY_THUMBNAIL || fromSeriesGroup) ?  PokerTvVideoListCard : PokerTvVideoListExpandedCard
-  const isFromSeriesGroup = Boolean(scrollHandler)
+  // computed properties
+  const videoData = selectedSubSeries?.videos || []
+  const isNavigationSubseries = navigationType === POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES
+  const isFilterPresent = !!selectedSubSeries?.videos?.length && !isNavigationSubseries
+  const isHeaderDecriptionVisible = selectedSubSeries?.description && !fromSeriesGroup
+  const Card = (cardLayout === CARD_LAYOUT_TYPE.TINY_THUMBNAIL || fromSeriesGroup) ?  PokerTvVideoListCard : PokerTvVideoListExpandedCard
 
-  const getInitialData = async () => {
-    !isInitialDataFetched.current && setLoading(true)
-    if (navigationType === POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES) {
-      const response = await store.PokerTvStore?.fetchSubSeriesData(
-        subSeriesId,
-        'sub_series',
+  const getInitialData = async (): Promise<void> => {
+    try {
+      !isInitialDataFetched.current && setLoading(true)
+      const payloadId = groupType === 'player' || groupType === 'tag'
+        ? groupId
+        : isNavigationSubseries
+          ? subSeriesId
+          : seriesId // category , series from sereies detail.
+
+      const payloadType = groupType === 'player' || groupType === 'tag'
+        ? groupType
+        : isNavigationSubseries
+          ? 'sub_series' // category , series from sereies detail.
+          : 'series' // category , series from sereies detail.
+
+      const response = await store.PokerTvStore?.fetchPokerTvSeriesDetailsV2(
+        payloadId as number,
+        from || selectedTab,
         store.AppStateStore.appLanguage,
-        store.PokerTvStore?.selectedTab
+        'videos',
+        payloadType,
+        subSeriesId
       )
-      setSelectedSubSeries(response)
-    } else {
-      await getSeriesData(seriesId, store.PokerTvStore?.selectedTab, POKER_TV_SERIES_CONTENT_TYPE.VIDEOS)
-      // fix for initial data not set. fix this dependency on store in phase 2
-      const initialSubSeries = store.PokerTvStore?.pokerTvSeriesVideosList?.videosList?.[0]
+
+      const initialSubSeries = response?.videosList?.[0]
+      setPokerTvSeriesVideosList(response)
       setSelectedSubSeries(initialSubSeries)
+      isInitialDataFetched.current = true
+      isApiFailed.current = !response
+      setLoading(false)
+    } catch (e) {
+      setLoading(false)
+      Logger.log('[poker tv short list] error fetching short list data,', e)
     }
-    isInitialDataFetched.current = true
-    setLoading(false)
   }
 
-  const clearData = () => {
-    if (navigationType !== POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES) {
-      clearPokerTvSeriesVideosList()
-    }
+  const onReload = async (): Promise<void> => {
+    isApiFailed.current = false
+    setRefreshing(true)
+    await getInitialData()
+  }
+  const onRefresh = async (): Promise<void> => {
+    setRefreshing(true)
+    selectedSubSeriesRef.current = selectedSubSeries
+    await getInitialData()
+    // need to set the new value, but useEffect is taking care of this
+    setRefreshing(false)
+  }
+
+  const onFilterPress = (item): void => {
+    setSelectedSubSeries(item)
   }
 
   useEffect(() => {
     getInitialData()
-    return () => {
-      clearData()
-    }
   }, [])
 
   useEffect(() => {
-    if (pokerTvSeriesVideosList?.videosList?.length) {
-      // done to prevent the re-initialization of filter
-      const selectedCachedFilter = pokerTvSeriesVideosList?.videosList?.find((item) => item?.id === selectedSubSeriesRef.current?.id)
-      const selected = pokerTvSeriesVideosList?.videosList?.find((item) => item?.id === subSeriesId)
-      setSelectedSubSeries( selectedCachedFilter || selected || pokerTvSeriesVideosList?.videosList?.[0])
+    const videoList = pokerTvSeriesVideosList?.videosList || []
+    if (videoList?.length) {
+      const selectedCachedFilter = videoList?.find((item) => item?.id === selectedSubSeriesRef.current?.id)
+      const selected = videoList?.find((item) => item?.id === subSeriesId)
+      setSelectedSubSeries( selectedCachedFilter || selected || videoList?.[0])
       selectedSubSeriesRef.current = null
     }
   }, [pokerTvSeriesVideosList])
@@ -173,30 +132,22 @@ export const PokerTvVideosList = (props: PokerTvSeriesInterface) => {
     }
   }, [selectedSubSeries])
 
-  const initialScroll = (): void => {
-    animFlatlistRef.current?.scrollToOffset({
-      animated: false,
-      offset: Math.min(scrollY.value,
-        initialPadding - TAB_HEIGHT_SERIES_NAVIGATOR - TAB_HEIGHT_FILTER_SERIES_SCREENS - HEIGHT_ANIMATION_OFFSET ) }) // offset.
-  }
+  useEffect(() => {
+    if (from) {
+      from === 'poker_tv' && selectedTab !== from && setSelectedTab(POKER_TV_TABS.pokerTv.name)
+      from === 'learn' && selectedTab !== from && setSelectedTab(POKER_TV_TABS.learn.name)
+    }
+  }, [from])
 
-  const onFilterPress = (item) => {
-    setSliceCount(4)
-    setSelectedSubSeries(item)
-    initialScroll()
-  }
-
-  const renderItem = ({ item }: { item: Video }) => {
-    const handleOverlayPress = () => {
-      if (store?.isLobbyConnected) {
+  const renderItem: ListRenderItem<Video>  = ({ item }) => {
+    const handleOverlayPress = (): void => {
+      if (store?.PokerTvStore?.hasInternet) {
         const params = {
           video: item,
-          sectionTitle: selectedSubSeries?.title,
-          sectionId: pokerTvSeriesVideosList?.id,
           subSeriesId: selectedSubSeries?.id,
-          isFromNps: isNps,
+          groupType,
           groupId,
-          groupType
+          isFromNps: isNps
         }
         isNps && trackEventCleverTap(TRACK_EVENTS.NPS_PLAYER_STORIES_VIDEO_CLICKED, store.AuthStore, {
           video_name: item?.title,
@@ -230,66 +181,53 @@ export const PokerTvVideosList = (props: PokerTvSeriesInterface) => {
     )
   }
 
-  const onRefresh = async () => {
-    setRefreshing(true)
-    selectedSubSeriesRef.current = selectedSubSeries
-    await getInitialData()
-    // need to set the new value, but useEffect is taking care of this
-    setRefreshing(false)
-  }
-
-  const INITIAL_POSITION_OFFSET = initialPadding - TAB_HEIGHT_SERIES_NAVIGATOR - TAB_HEIGHT_FILTER_SERIES_SCREENS + HEADER_HEIGHT // - HEIGHT_ANIMATION_OFFSET
-  const offsetOfEmptyStates =  POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES === navigationType
-    ? 0
-    : initialPadding < 150
-      ? 100
-      : -Math.min(scrollY.value, INITIAL_POSITION_OFFSET )
-
-  const isFilterPresent = !!selectedSubSeries?.videos?.length && navigationType !== POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES
-  const isHeaderDecriptionVisible = selectedSubSeries?.description && !isFromSeriesGroup
-  // moving this in the no content ui is causing bugs.
-  if (isInitialDataFetched.current && !store.isLobbyConnected && !videoData?.length) {
+  if (isApiFailed.current) {
     return (
-      <PokerTvNetworkError
-        onRetry={onRefresh}
-        isFlex={navigationType !== POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES}
-        showHeader={navigationType === POKER_TV_SERIES_NAVIGATION_TYPE.SUB_SERIES}
-      />
+      !store?.PokerTvStore?.hasInternet
+        ? <PokerTvNetworkError isFlex={!isNavigationSubseries} showHeader={isNavigationSubseries} onRetry={onReload} />
+        : <PokerTvError showHeader={isNavigationSubseries} onRetry={onReload}/>
     )
   }
+
   return (
     <CustomView style={styles.Container}>
-      {showHeader && <ScreenHeader title={selectedSubSeries?.title} containerStyle={styles.HeaderContainerStyle} isModal={false} />}
+      {showHeader && <ScreenHeader
+        avatarImage={null}
+        showUsername={false}
+        title={selectedSubSeries?.title}
+        containerStyle={styles.HeaderContainerStyle}
+        isModal={false}
+      />
+      }
       {
         isLoading
           ? (
-            <CustomView style={[styles.FullScreenFlex, { marginTop: offsetOfEmptyStates } ]}>
-              <Loader.ListingLoaderScreen isGroup={Boolean(scrollHandler)} />
+            <CustomView style={styles.FullScreenFlex}>
+              <ListingLoaderScreen isGroup={fromSeriesGroup} />
             </CustomView>
           )
           : !videoData?.length
-            ? (<CustomView style={[styles.FullScreenFlex, { paddingTop: Math.max((initialPadding - scrollY.value), 0) }]}>
-              <PokerTvNoContent/>
-            </CustomView>            )
-            : <CustomView style={[styles.ListContainer, listStyle]}>
+            ? (
+              <CustomView style={styles.FullScreenFlex}>
+                <PokerTvNoContent/>
+              </CustomView>
+            )
+            : <CustomView style={styles.ListContainer}>
               {isFilterPresent && <ListFilterComponent
-                initialPadding={initialPadding}
-                scrollY={scrollY}
                 onFilterPress={onFilterPress}
                 pokerTvSeriesVideosList={pokerTvSeriesVideosList}
                 selectedSubSeries={selectedSubSeries}
               />}
-              <ReanimatedFlatList
-                onScroll={scrollHandler}
-                ref={animFlatlistRef}
+              <FlatList
                 scrollEventThrottle={16.67}
                 data={videoData}
                 renderItem={renderItem}
                 style={styles.VideoList}
                 contentContainerStyle={[
-                  { ...styles.ListContentContainer, paddingTop: initialPadding },
-                  !isHeaderDecriptionVisible && isFilterPresent &&  { ...styles.ListPaddingTopOffeset, paddingTop: initialPadding },
-                  !isHeaderDecriptionVisible && !isFilterPresent && { ...styles.ListPaddingTop, paddingTop: initialPadding }]}
+                  styles.ListContentContainer,
+                  !isHeaderDecriptionVisible && isFilterPresent && styles.ListPaddingTopOffeset,
+                  !isHeaderDecriptionVisible && !isFilterPresent && styles.ListPaddingTop
+                ]}
                 showsVerticalScrollIndicator={false}
                 ListHeaderComponent={isHeaderDecriptionVisible && (
                   <CustomView style={[ styles.DescriptionTextContainer, !isFilterPresent && styles.Margin]}>
@@ -300,7 +238,7 @@ export const PokerTvVideosList = (props: PokerTvSeriesInterface) => {
                   <RefreshControl
                     refreshing={isRefreshing}
                     onRefresh={onRefresh}
-                    progressViewOffset={HEADER_HEIGHT + initialPadding}
+                    progressViewOffset={HEADER_HEIGHT}
                     tintColor={colors.palette.white}
                   />
                 }
@@ -309,4 +247,4 @@ export const PokerTvVideosList = (props: PokerTvSeriesInterface) => {
       }
     </CustomView>
   )
-}
+})

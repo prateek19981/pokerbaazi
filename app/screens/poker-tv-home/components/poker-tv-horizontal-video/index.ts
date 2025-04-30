@@ -1,1 +1,1 @@
-export * from './poker-tv-horizontal-video.tsx'
+export * from './poker-tv-horizontal-video'

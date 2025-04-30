@@ -59,13 +59,13 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     lineHeight: 24,
     color: colors.palette.white,
-    fontWeight: '700'
+    fontFamily: fonts.bold
   } as TextStyle,
   TitleHead: {
     fontSize: 12,
     lineHeight: 16,
     color: colors.palette.greyA6A,
-    fontWeight: '500'
+    fontFamily: fonts.medium
   } as TextStyle,
 
   HeaderArrow: {
@@ -80,8 +80,7 @@ export const styles = StyleSheet.create({
   SubTitle: {
     fontSize: 12,
     lineHeight: 18,
-    fontWeight: '500',
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: colors.palette.grey909
   } as TextStyle,
   HeaderIconStyle: {

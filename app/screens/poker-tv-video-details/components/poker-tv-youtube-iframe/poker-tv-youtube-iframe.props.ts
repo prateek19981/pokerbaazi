@@ -39,22 +39,22 @@ export interface PokerTvYoutubeIframeProps extends YoutubeIframeProps {
   /**
    * Specifies the YouTube Video progress of the video to be played.
    */
-  videoProgress?: number
+  // videoProgress?: number
 
   /**
    * video static data to post
    */
-  videoStaticData?: {
-    section: 'learn' | 'poker_tv'
-    videoId: number
-    seriesId: number
-    subSeriesId: number
-    videoDurationWatched: number
-    finishedVideo: boolean
-    subseriesName: string
-    seriesName: string
-    videoName: string
-    videoUrl: string
+  videoStaticData: {
+    section?: 'learn' | 'poker_tv'
+    videoId?: number
+    seriesId?: number
+    subSeriesId?: number
+    videoDurationWatched?: number
+    finishedVideo?: boolean
+    subseriesName?: string
+    seriesName?: string
+    videoName?: string
+    videoUrl?: string
   }
 
   /**
@@ -70,4 +70,8 @@ export interface PokerTvYoutubeIframeProps extends YoutubeIframeProps {
    * should track the user activity for continue watching and clever tap events.
    */
   trackEventsAndUserActivity: boolean
+}
+
+export interface PokerTvYoutubeIframeRef {
+  seekTo: (n: number, allowSeekAhead: boolean) => void
 }

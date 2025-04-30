@@ -205,6 +205,8 @@ import TvPause from './tv-pause.svg'
 import TvPlay from './tv-play.svg'
 import NetworkError from './network-error-red.svg'
 
+import ExpandIcon from './expand-icon.svg'
+
 export const SVGS = {
   AMEX,
   AccountLedger,
@@ -397,5 +399,6 @@ export const SVGS = {
   AmountIncrease,
   AmountDecrease,
   SearchThin,
-  NetworkError
+  NetworkError,
+  ExpandIcon
 }

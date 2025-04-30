@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
     height: '100%',
     alignItems: 'center', justifyContent: 'center',
     paddingVertical: 12,
-
+    flexDirection: 'row',
     paddingHorizontal: 16, borderRightWidth: 0.5, borderColor: colors.palette.yellowFFD5912
   } as ViewStyle,
 
@@ -56,5 +56,11 @@ export const styles = StyleSheet.create({
     marginRight: 2
   },
 
-  FlatlistContainer: { } as ViewStyle
+  FlatlistContainer: { } as ViewStyle,
+  RedDotIcon: {
+    height: 12,
+    aspectRatio: 1,
+    marginRight: 4,
+    alignSelf: 'center'
+  } as ImageStyle
 })

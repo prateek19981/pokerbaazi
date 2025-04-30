@@ -5,26 +5,55 @@ import {
   CustomView,
   CustomImage,
   CustomPressable,
-  CustomFastText
+  CustomFastText,
+  Icon
 } from '@components'
 
 import { styles } from './poker-tv-players-section.styles'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { ViewStyle } from 'react-native'
+import { colors } from '@theme'
 
 interface PokerTvPlayersProps {
   playersData: any[]
-  title?: string
+  title: string
   testID: string
   screenName: string // for CT events
+  groupType?: 'tag'|'player'|'category'
+  groupId?: number
+  imageContainerStyle?: ViewStyle
+  textContainerStyle?: ViewStyle
+  count?: number
 }
 
 export const PokerTvPlayers: React.FC<PokerTvPlayersProps> = observer((props) => {
-  const { playersData, title = '', testID = '', screenName = '' } = props
+  const {
+    playersData,
+    title = '',
+    testID = '',
+    screenName = '',
+    imageContainerStyle = {},
+    textContainerStyle = {},
+    groupId,
+    groupType,
+    count = 0
+  } = props
   const store = useStores()
   const selectedTab = store.PokerTvStore.selectedTab
   const navigation = useNavigation()
+  const trimmedPlayerList = count ? playersData.slice(0, count) : playersData
+
+  const navigateToPlayerScreen = (): void => {
+    const params: any = {
+      title,
+      selectedTab: selectedTab
+    }
+    if (groupId) { params.groupId = groupId}
+    if (groupType) { params.groupType = groupType}
+    navigation.navigate('PokerTvPlayersScreen', params )
+  }
 
   const renderItem = ({ item, index }): React.ReactElement => {
     const handlePress = (): void => {
@@ -45,19 +74,20 @@ export const PokerTvPlayers: React.FC<PokerTvPlayersProps> = observer((props) =>
         from: selectedTab
       })
     }
+
     return (
       <CustomPressable testID={`${testID}-${index}`} style={styles.ItemContainer} onPress={handlePress}>
-        <CustomView style={styles.ImageContainer}>
+        <CustomView style={[styles.ImageContainer, imageContainerStyle]}>
           <CustomImage source={{ uri: item?.thumbnailUrl }} resizeMode="cover" style={styles.ProfileImageStyle} />
         </CustomView>
-        <CustomView>
+        <CustomView style={textContainerStyle} >
           <CustomFastText style={styles.NameStyle}>{item?.name}</CustomFastText>
         </CustomView>
       </CustomPressable>
     )
   }
 
-  if (!playersData.length) {
+  if (!playersData?.length) {
     return null
   }
 
@@ -65,11 +95,14 @@ export const PokerTvPlayers: React.FC<PokerTvPlayersProps> = observer((props) =>
     <CustomView testID={testID} style={styles.Container}>
       <CustomView style={styles.HeaderContainer}>
         <CustomFastText testID={`${testID}-title`} style={styles.Title}>{title}</CustomFastText>
+        { playersData.length > 3 && <CustomPressable style={styles.HeaderArrow} onPress={navigateToPlayerScreen}>
+          <Icon name={'more-arrow'} size={12} color={colors.palette.white} />
+        </CustomPressable>}
       </CustomView>
       <CustomView style={styles.OuterContainer}>
         <CustomFlatList
           horizontal
-          data={playersData}
+          data={trimmedPlayerList}
           renderItem={renderItem}
           keyExtractor={(_, index) => index.toString()}
           contentContainerStyle={styles.FlatlistContainer}

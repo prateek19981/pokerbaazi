@@ -34,7 +34,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.greyA6A,
     flex: 1,
     fontSize: 14,
-    fontWeight: '400',
     fontFamily: fonts.regular,
     paddingRight: 20
   } as TextStyle,
@@ -42,7 +41,6 @@ export const styles = StyleSheet.create({
     flex: 1,
     color: colors.palette.white,
     fontSize: 14,
-    fontWeight: '400',
     fontFamily: fonts.regular,
     paddingRight: 20
   } as TextStyle,

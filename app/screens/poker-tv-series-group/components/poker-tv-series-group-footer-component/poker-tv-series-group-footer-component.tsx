@@ -10,9 +10,10 @@ interface FooterComponentProps {
   from: 'poker_tv'|'learn'
   groupData: ObjectType
   groupType: 'category'|'tag'|'player'
+  groupId: number
 }
 
-export const FooterComponent: React.FC<FooterComponentProps> = React.memo(({ from, groupData, groupType }) => {
+export const FooterComponent: React.FC<FooterComponentProps> = React.memo(({ from, groupData, groupType, groupId }) => {
   const title = groupType === 'category'
     ? 'Meet The Players'
     : groupType === 'player'
@@ -22,7 +23,7 @@ export const FooterComponent: React.FC<FooterComponentProps> = React.memo(({ fro
   return (
     <CustomView style={styles.FooterContainer} >
       { showPlayers && <CustomView style={styles.PlayerContainer}>
-        <PokerTvPlayers testID={`series-group-${from}-${groupType}-players`} playersData={groupData?.players || []} title={title} screenName='PokerTvSeriesGroup'/>
+        <PokerTvPlayers groupId={groupId} groupType={groupType} testID={`series-group-${from}-${groupType}-players`} playersData={groupData?.players || []} title={title} screenName='PokerTvSeriesGroup'/>
       </CustomView>
       }
       {from === 'learn'

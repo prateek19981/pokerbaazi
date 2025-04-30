@@ -1,10 +1,9 @@
-import { Device, images } from '@utils'
+import { Device } from '@utils'
 import React, { memo, useMemo } from 'react'
 import {
   CustomTouchable,
   CustomText,
   CustomView,
-  CustomImage,
   CustomImageBackground,
   AnimationType,
   CustomLottieView
@@ -12,17 +11,17 @@ import {
 
 import { styles } from './poker-tv-horizontal-video.styles.ts'
 import { observer } from 'mobx-react-lite'
-import { ViewProps } from 'react-native-svg/lib/typescript/fabric/utils'
 import { Lotties, SVGS } from '@assets'
+import { ViewStyle } from 'react-native'
 
 export interface PokerTvHorizontalVideoProps {
-  item?: object
+  item?: Record<any, any>
   progress?: number
   duration?: string
   showProgress?: boolean
   onOverlayPress?: () => void
 }
-export  interface ProgressProps {
+interface ProgressProps {
   showProgress: boolean
   progressValue: number
 }
@@ -31,7 +30,7 @@ const Progress = memo((props: ProgressProps) => {
   const { progressValue = 0, showProgress = false } = props
   const progressWidth = {
     width: `${progressValue}%`
-  } as ViewProps
+  } as ViewStyle
   if (!showProgress || !progressValue) { return <></> }
   return (
     <CustomView style={styles.TotalProgress}>

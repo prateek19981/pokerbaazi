@@ -22,7 +22,7 @@ interface PokerTvShortsListCardProps {
   isFromNpsHome?: boolean
 }
 
-export const PokerTvShortsListCard = (props: PokerTvShortsListCardProps) => {
+export const PokerTvShortsListCard: React.FC<PokerTvShortsListCardProps> = (props) => {
   const { shortsData, onPress, isFromNpsHome } = props
   const shortDuration = shortsData?.videoDuration
   const testID = `player-stories-video-${shortsData?.id}`

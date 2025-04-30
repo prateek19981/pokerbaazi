@@ -53,14 +53,21 @@ export const NPSNewUpdatesVideoList = (props: PokerTvSeriesInterface) => {
 
   useFocusEffect(
     useCallback(() => {
-      (async () => {
+      (() => {
         !isInitialDataFetched.current && setLoading(true)
-        const response = await store.PokerTvStore?.fetchSubSeriesData(
-          subSeriesId,
-          'sub_series',
-          store.AppStateStore.appLanguage,
-          store.PokerTvStore?.selectedTab
-        )
+        const response = []
+        /**
+         * Api refactors have been done to poker tv.
+         * This api is depricated, and the feature is also not live.
+         * if the feature gets revived, then migrated this call to poker tv fetchPokerTvSeriesDetailsV2
+         * fetchSubSeriesData -> fetchPokerTvSeriesDetailsV2
+         */
+        // await store.PokerTvStore?.fetchSubSeriesData(
+        //   subSeriesId,
+        //   'sub_series',
+        //   store.AppStateStore.appLanguage,
+        //   store.PokerTvStore?.selectedTab
+        // )
         setSelectedSubSeries(response)
         isInitialDataFetched.current = true
         setLoading(false)
@@ -76,9 +83,7 @@ export const NPSNewUpdatesVideoList = (props: PokerTvSeriesInterface) => {
   const renderItem = ({ item }: { item: Video }) => {
     const handleOverlayPress = () => {
       const params = {
-        video: item,
-        sectionTitle: selectedSubSeries?.title,
-        sectionId: pokerTvSeriesVideosList?.id,
+        video: { id: item?.id },
         subSeriesId: selectedSubSeries?.id,
         isFromNps: isNps
       }
@@ -109,14 +114,20 @@ export const NPSNewUpdatesVideoList = (props: PokerTvSeriesInterface) => {
     )
   }
 
-  const onRefresh = useRef(async () => {
+  const onRefresh = useRef(() => {
     setRefreshing(true)
-    await store.PokerTvStore?.fetchSubSeriesData(
-      subSeriesId,
-      'sub_series',
-      store.AppStateStore.appLanguage,
-      store.PokerTvStore?.selectedTab
-    )
+    /**
+     * Api refactors have been done to poker tv.
+     * This api is depricated, and the feature is also not live.
+     * if the feature gets revived, then migrated this call to poker tv fetchPokerTvSeriesDetailsV2
+     * fetchSubSeriesData -> fetchPokerTvSeriesDetailsV2
+     */
+    // await store.PokerTvStore?.fetchSubSeriesData(
+    //   subSeriesId,
+    //   'sub_series',
+    //   store.AppStateStore.appLanguage,
+    //   store.PokerTvStore?.selectedTab
+    // )
     setRefreshing(false)
   }).current
 

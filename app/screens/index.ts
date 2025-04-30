@@ -193,6 +193,9 @@ export const AllScreens = [
   'PokerTvShorts',
   'PokerTvShortsList',
   'PokerTvVideosList',
+  'PokerTvDiscover',
+  'PokerTvDiscoverResults',
+  'PokerTvPlayersScreen',
 
   // Game Listing Screens
   'HomeTourneyFinished',
@@ -333,15 +336,21 @@ const getScreenResource = (key: ScreenType): JSX.Element | null => {
     case 'PokerTvHome':
       return require('./poker-tv-home/poker-tv-home').PokerTvHome
     case 'PokerTvVideoDetails':
-      return require('./poker-tv-video-details/poker-tv-video-details').PokerTvVideoDetails
+      return require('./poker-tv-video-details/poker-tv-video-details-v2').PokerTvVideoDetails
     case 'PokerTvSeriesDetails':
       return require('./poker-tv-series-details/poker-tv-series-details').PokerTvSeriesDetails
     case 'PokerTvShorts':
-      return require('./poker-tv-shorts/poker-tv-shorts').PokerTvShorts
+      return require('./poker-tv-shorts/poker-tv-shorts-v2').PokerTvShorts
     case 'PokerTvShortsList':
       return require('./poker-tv-shorts-list/poker-tv-shorts-list').PokerTvShortsList
     case 'PokerTvVideosList':
       return require('./poker-tv-videos-list/poker-tv-videos-list').PokerTvVideosList
+    case 'PokerTvDiscover':
+      return require('./poker-tv-discover/poker-tv-discover').PokerTvDiscover
+    case 'PokerTvDiscoverResults':
+      return require('./poker-tv-discover-results/poker-tv-discover-results').PokerTvDiscoverResults
+    case 'PokerTvPlayersScreen':
+      return require('./poker-tv-players-screen/poker-tv-players-screen').PokerTvPlayersScreen
 
     // Game Listing Screens
     case 'HomeTourneyFinished':

@@ -1,4 +1,4 @@
-import { palette } from '@theme'
+import { palette, fonts } from '@theme'
 import { TextStyle, StyleSheet, ViewStyle, ImageStyle } from 'react-native'
 import { Device } from '@utils'
 
@@ -82,7 +82,7 @@ export const styles = StyleSheet.create({
     color: palette.greyA6A,
     fontSize: 11,
     lineHeight: 16,
-    fontWeight: '400'
+    fontFamily: fonts.regular
   } as TextStyle,
 
   Line: {

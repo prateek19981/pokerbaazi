@@ -554,6 +554,22 @@ export const TRACK_EVENTS = {
   SERIES_FILTER_APPLIED: 'series_filter_applied',
   POKER_TV_HOME_SCREEN_ITEM_CLICKED: 'poker_tv_home_screen_item_clicked',
 
+  POKER_TV_SEARCH_CLICKED: 'poker_tv_search_clicked',
+  POKER_TV_SEARCH_SCREEN_CLICKED: 'poker_tv_search_screen_clicked',
+  POKER_TV_SEARCH: 'poker_tv_search',
+  POKER_TV_NO_RESULT_FOUND: 'poker_tv_no_result_found',
+  POKER_TV_SUGGESTION_CLICKED: 'poker_tv_suggestion_clicked',
+  FIRE_BUTTON_CLICKED: 'fire_button_clicked',
+  POKER_TV_FEEDBACK_POPUP_VIEWED: 'poker_tv_feedback_popup_viewed',
+  LIKE_BUTTON_CLICKED: 'like_button_clicked',
+
+  //poker tv feedback events
+  POKER_TV_FEEDBACK_CLICKED: 'poker_tv_feedback_clicked',
+  POKER_TV_NEGATIVE_FEEDBACK_CLICKED: 'poker_tv_negative_feedback_clicked',
+
+  LEARN_VIDEO_FEEDBACK: 'learn_video_feedback',
+  NO_SEARCH_FEEDBACK: 'no_search_feedback',
+
   // Winner-Popups events
   WINNER_HAND_STRENGTH_POPUP: 'winner_hand_strength_popup',
   WINNER_BIG_POT_POPUP: 'winner_big_pot_popup',

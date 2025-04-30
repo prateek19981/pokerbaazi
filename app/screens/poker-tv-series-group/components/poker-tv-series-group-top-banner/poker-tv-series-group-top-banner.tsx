@@ -1,26 +1,30 @@
 import React, { useState, useRef } from 'react'
-import  Animated, { Extrapolation, interpolate, SharedValue, useAnimatedStyle } from 'react-native-reanimated'
-import { CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { styles } from './poker-tv-series-group-top-banner.styles'
 import { POKER_TV_TABS, shareSeriesGroupTemplate } from '@constants'
 import { PokerTvSeriesGroupCarousal } from '../poker-tv-series-group-carousal'
 import { PokerTvSeriesGroupVideoBanner } from '../poker-tv-series-group-video-banner'
-import { colors } from '@theme'
+import { colors, palette } from '@theme'
 import { translate } from '@translate'
 import { generateBranchObjectLink, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import RNShare from 'react-native-share'
 import { useStores } from '@models'
-import { SNACKBAR_STATUS } from '@services'
+import { convertNumberToCommasKLC, Logger, SNACKBAR_STATUS } from '@services'
+import { Lotties } from '@assets'
 
 interface PokerTvSeriesGroupTopBannerProps {
+  defaultSubSeriesId?: number
+  tab: string
   setIsSubseriesModalVisible: React.Dispatch<React.SetStateAction<boolean>>
   groupData: ObjectType | null
   groupId: number
   title: string
   groupType?: 'category' | 'player'| 'tag'
   selectedSeries: ObjectType | null
-  updateRoute: (data: ObjectType, index: number) => void
   shouldAutoPause: boolean
+  hasLiked?: boolean
+  totalLikeCount?: number
+  fallbackShareLink?: string
 }
 
 const TopBanners: React.FC<{ logParams: ObjectType; testID: string; videoUrl: string;thumbnailUrl: string; bannerImages: ObjectType[]; shouldAutoPause: boolean }> = (props) => {
@@ -35,20 +39,58 @@ const TopBanners: React.FC<{ logParams: ObjectType; testID: string; videoUrl: st
 }
 
 export const PokerTvSeriesGroupTopBanner: React.FunctionComponent<PokerTvSeriesGroupTopBannerProps> = React.memo((props) => {
-  const { groupId, title = '', groupType = 'category', groupData, selectedSeries, setIsSubseriesModalVisible, shouldAutoPause } = props
+  const {
+    groupId,
+    defaultSubSeriesId,
+    tab,
+    title = '',
+    groupType = 'category',
+    groupData,
+    selectedSeries,
+    setIsSubseriesModalVisible,
+    shouldAutoPause,
+    hasLiked = false,
+    totalLikeCount = 0,
+    fallbackShareLink = ''
+  } = props
 
   const store = useStores()
-  const selectedTab = store.PokerTvStore.selectedTab
-  const [measuredHeight, setMeasuredHeight] = useState<number | null>(null)
+  const { postPokerTvVideoLiked, selectedTab } = store.PokerTvStore
+  const [isLiked, setIsLiked] = useState(hasLiked)
+  const [showLikeLottie, setShowLikeLottie] = useState(false)
+  const [likeCount, setLikeCount] = useState(totalLikeCount)
+  const minimumLikeCount = store.AppStaticConfigStore.pokerTvConfig?.minimumLikeCount || 100
   const branchLinkRef = useRef<null|string>(null)
 
-  const videoCount = `${groupData?.totalCount} posts`
+  const testId = `like-${selectedTab}-${groupType}`
+
+  const videoCountText = `${groupData?.totalCount} posts`
+
+  const onLikePress = async (): Promise<void> => {
+    const type = groupType
+    const hasLiked = !isLiked
+    const id = groupId
+    trackEventCleverTap(TRACK_EVENTS.LIKE_BUTTON_CLICKED, store?.AuthStore, {
+      mapped_series_name: title || null,
+      mapped_sub_series_name: null,
+      video_name: null,
+      hashtag: null,
+      source: selectedTab,
+      screen_group_type: groupType,
+      screen_name: 'PokerTvSeriesGroup'
+    })
+    const videoLikedResponse = await postPokerTvVideoLiked(id, type, hasLiked)
+    if (videoLikedResponse) {
+      setLikeCount(videoLikedResponse?.likeCount)
+      !isLiked && setShowLikeLottie(true)
+      setIsLiked(!isLiked)
+    }
+  }
 
   const showSubseriesModal = (): void => {
     trackEventCleverTap(TRACK_EVENTS.SERIES_DROPDOWN_CLICKED, store.AuthStore, {
       series_name: selectedSeries?.title || '',
       series_id: selectedSeries?.id || ''
-      // sub_series_name is not available, videos_name not possible, shorts_name not possible, screen_name always same.
     })
     setIsSubseriesModalVisible(true)
   }
@@ -61,32 +103,46 @@ export const PokerTvSeriesGroupTopBanner: React.FunctionComponent<PokerTvSeriesG
       groupId: groupId,
       title: title,
       groupType,
-      from: selectedTab
+      from: selectedTab,
+      defaultSeriesId: selectedSeries?.id as number,
+      tab,
+      defaultSubSeriesId: defaultSubSeriesId
     })
   }
 
   const getBranchData = async (): Promise<void> => {
-    if (!branchLinkRef.current) {
-      try {
-        const branchLinkData = await generateBranchObjectLink(
-          shareSeriesGroupTemplate.shareTitle,
-          shareSeriesGroupTemplate.shareTitle,
-          referShareCustomMetadata,
-          translate('inviteAndEarn.branchShareReferFeature'),
-          translate('inviteAndEarn.branchShareReferGenericChannel'),
-          translate('inviteAndEarn.branchShareReferCampaign'),
-          translate('inviteAndEarn.branchShareReferDesktopUrl')
-        )
-        if (branchLinkData.url) {
-          branchLinkRef.current = branchLinkData.url
+    try {
+      const webUrl = fallbackShareLink
+
+      let customControlParams
+      if (webUrl) {
+        customControlParams = {
+          $fallback_url: webUrl,
+          $desktop_url: webUrl ?? translate('inviteAndEarn.branchShareReferDesktopUrl')
         }
-      } catch (e) {
-        console.log('Error', e)
       }
+
+      const branchLinkData = await generateBranchObjectLink(
+        shareSeriesGroupTemplate.shareTitle,
+        shareSeriesGroupTemplate.shareTitle,
+        referShareCustomMetadata,
+        translate('inviteAndEarn.branchShareReferFeature'),
+        translate('inviteAndEarn.branchShareReferGenericChannel'),
+        translate('inviteAndEarn.branchShareReferCampaign'),
+        translate('inviteAndEarn.branchShareReferDesktopUrl'),
+        '',
+        customControlParams
+      )
+
+      if (branchLinkData.url) {
+        branchLinkRef.current = branchLinkData.url
+      }
+    } catch (e) {
+      console.log('Error', e)
     }
   }
 
-  const logEvent = () => {
+  const logEvent = (): void => {
     switch (groupType) {
       case 'category':
         trackEventCleverTap(TRACK_EVENTS.CATEGORY_SHARED, store.AuthStore, {
@@ -126,6 +182,7 @@ export const PokerTvSeriesGroupTopBanner: React.FunctionComponent<PokerTvSeriesG
         logEvent()
       }
     } catch (e) {
+      Logger.log(e)
       store.ToasterStore.showSnackbar({
         status: SNACKBAR_STATUS.ERROR,
         error: 'pokerTv.errorSharing'
@@ -170,11 +227,27 @@ export const PokerTvSeriesGroupTopBanner: React.FunctionComponent<PokerTvSeriesG
               />
             </CustomTouchableOpacity>
             : (
-              <CustomText style={styles.VideoCountText}>{videoCount}</CustomText>
+              <CustomText style={styles.VideoCountText}>{videoCountText}</CustomText>
             )}
-          <CustomTouchableOpacity testID='series-group-share' onPress={handleShare} style={styles.SeriesSelection}>
-            <Icon size={24} color={colors.palette.greyE9E} name="line-share" />
-          </CustomTouchableOpacity>
+          <CustomView style={styles.LikeShareParentContainer}>
+            <CustomTouchableOpacity testID={testId} disabled={showLikeLottie} style={styles.LikeContainer} onPress={onLikePress}>
+              {showLikeLottie && <CustomLottieView
+                source={Lotties.PokerTvVideoLike}
+                autoPlay={true}
+                loop={false}
+                style={styles.LikeLottie}
+                onAnimationFinish={() => {
+                  setShowLikeLottie(false)
+                }}
+              />}
+              {/* Like image */}
+              <Icon size={24} name= {isLiked ? 'heart' : 'unselected-like'} color={isLiked ? palette.redE1B : palette.white}/>
+              {likeCount >= minimumLikeCount &&  <CustomText style={styles.LikeCountText}>{convertNumberToCommasKLC(likeCount, true, false, true, true, true)}</CustomText>}
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity debounceDelay={2000} testID='series-group-share' onPress={handleShare} style={styles.ShareView}>
+              <Icon size={24} color={colors.palette.greyE9E} name="line-share" />
+            </CustomTouchableOpacity>
+          </CustomView>
         </CustomView>
       </CustomView>
     </CustomView>

@@ -3,7 +3,6 @@ import { Device } from '@utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 const SCREEN_WIDTH = Device.screenWidth
 const CARD_WIDTH = (224 / 360) * SCREEN_WIDTH
-const CARD_HEIGHT = (181 / 360) * SCREEN_WIDTH
 const IMAGE_HEIGHT = CARD_WIDTH * 0.5625
 export const WIDTH_SCALE = Device.windowWidth / 360
 
@@ -70,7 +69,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.white
   } as TextStyle,
   VideoDetailsContainer: {
-    // paddingLeft: 8,
     paddingRight: 12,
     paddingVertical: 8
   } as ViewStyle,
