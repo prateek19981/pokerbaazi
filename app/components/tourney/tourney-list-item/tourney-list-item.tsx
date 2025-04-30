@@ -356,7 +356,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
           : null}
         {featured ? <FeaturedIcon /> : null}
         {showDebugInfo && isNGE && !Device.isRelease ? <NGEDebugInfo tourney={tourney} /> : null}
-        {(showBetaTagOnNGE && isNGE) ? <BetaTag /> : null}
+        {(showBetaTagOnNGE && isNGE && !(Device.isRelease && Device.isIOS)) ? <BetaTag /> : null}
       </CustomShadowedView>
     </Container>
   )
