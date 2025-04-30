@@ -5,7 +5,7 @@ import { TOURNEY_LIST_STATUS } from '@constants'
 import { useFocusEffect } from '@react-navigation/native'
 import { useTheme } from '@theme'
 
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC } from '@utils'
 import React, { FC, useCallback, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { ContentObject, ListHeader } from '../list-header/list-header'
@@ -47,17 +47,17 @@ export const Prize: FC<TabScreenProps> = (props) => {
     contents.push({
       value: `${remainingPlayersCount}/${totalEntriesFormatted}`,
       label: 'Remaining',
-      image: images.image_games_tournament_players
+      image: getImage('entries_icon_v2')
     })
   } else {
-    contents.push({ value: String(totalEntriesFormatted), label: 'Total Entries', image: images.image_games_tournament_players })
+    contents.push({ value: String(totalEntriesFormatted), label: 'Total Entries', image: getImage('entries_icon_v2') })
   }
 
   const totalPrizeAmount = convertNumberToCommasKLC(totalPrizePool || '-', true, false, true, false)
-  contents.push({ value: String(totalPrizeAmount), label: 'Prize Pool', image: images.image_games_tournament_prize })
+  contents.push({ value: String(totalPrizeAmount), label: 'Prize Pool', image: getImage('prize_icon_v2') })
 
   const paidPlacesCount = convertNumberToCommasKLC(paidPlaces || '-', false, true, true, false)
-  contents.push({ value: String(paidPlacesCount), label: 'Places Paid', image: getImage('coins_two_without_background') })
+  contents.push({ value: String(paidPlacesCount), label: 'Places Paid', image: getImage('paid_icon_v2') })
 
   const renderItem = useCallback(({ item }: { item: IClubbedPrizeListData }) => {
     const isPodium = [1, 2, 3].includes(Number(item.rank))
@@ -83,7 +83,7 @@ export const Prize: FC<TabScreenProps> = (props) => {
           )
           : (
             <View style={styles.ThirdItemRowContent}>
-              <CustomImage style={styles.MoneyIconStyle} source={images.image_games_tournament_entry} contentFit={'contain'} />
+              <CustomImage style={styles.MoneyIconStyle} source={getImage('money_icon_v2')} contentFit={'contain'} />
               <CustomFastText style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(
                 +item.amount,
                 true,

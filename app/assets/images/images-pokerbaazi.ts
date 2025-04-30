@@ -455,6 +455,10 @@ export const AllImages = [
   'first_rank_icon_yellow_fill',
   'flash_thunderbolt_icon_yellow_fill',
   'hand_rankings_chart',
+  'entries_icon_v2',
+  'money_icon_v2',
+  'paid_icon_v2',
+  'prize_icon_v2',
 
   // Table Specifications Icons
   'game_feature_icon_straddle',
@@ -1402,6 +1406,10 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'money_coins_green_yellow_icon_24px': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/money-coins-green-yellow-icon-24px.webp`)
     case 'table_green_icon_24px': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/table-green-icon-24px.webp`)
     case 'trophy_yellow_icon_24px': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/trophy-yellow-icon-24px.webp`)
+    case 'entries_icon_v2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/entries-icon-v2.webp`)
+    case 'money_icon_v2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/money-icon-v2.webp`)
+    case 'paid_icon_v2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/paid-icon-v2.webp`)
+    case 'prize_icon_v2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/prize-icon-v2.webp`)
 
     // avatars
     case 'avatar_ring': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/avatars/avatar-ring.webp`)

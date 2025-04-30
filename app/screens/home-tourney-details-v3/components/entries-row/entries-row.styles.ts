@@ -60,15 +60,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   SecondItemRowContent: {
     flex: 1,
-    alignItems: 'center',
-    flexDirection: 'row',
-    justifyContent: 'flex-start'
+    alignItems: 'flex-start',
+    justifyContent: 'center'
   } as ViewStyle,
 
   ThirdItemRowContent: {
     width: 54,
     alignSelf: 'center',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     justifyContent: 'center'
   } as ViewStyle,
 
@@ -84,7 +83,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-start',
     width: 100,
-    paddingLeft: 10
+    paddingLeft: 6
   } as ViewStyle,
 
   FourthItemRowContentMoreWidth: {
@@ -109,21 +108,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ReEntryContainer: {
-    marginLeft: 6,
-    marginRight: 6,
+    marginLeft: 4,
+    marginRight: 4,
     height: 16,
     width: 16,
     borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.palette.green0F,
+    backgroundColor: colors.palette.green4E,
     borderWidth: 1,
-    borderColor: colors.palette.green4E
+    borderColor: colors.palette.green0F
   } as ViewStyle,
 
   ReEntryText: {
     fontSize: 10,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semibold,
     color: colors.palette.white
   } as TextStyle,
 
@@ -137,6 +136,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 11,
     color: colors.palette.grey909
   } as TextStyle,
+
+  NameContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
 
   TextParagraph: {
     fontSize: 13,

@@ -1,3 +1,4 @@
+import { getImage } from '@assets'
 import {
   DEFAULT_BLIND_LEVEL,
   DEFAULT_DYNAMIC_DATA,
@@ -106,10 +107,10 @@ export const Tables: FC<TabScreenProps> = observer((props) => {
       contents.push({
         value: `${remainingPlayersCount}/${totalEntriesFormatted}`,
         label: 'Remaining',
-        image: images.image_games_tournament_players
+        image: getImage('entries_icon_v2')
       })
     } else {
-      contents.push({ value: String(totalEntriesFormatted), label: 'Total Entries', image: images.image_games_tournament_players })
+      contents.push({ value: String(totalEntriesFormatted), label: 'Total Entries', image: getImage('entries_icon_v2') })
     }
   }
 
@@ -130,7 +131,7 @@ export const Tables: FC<TabScreenProps> = observer((props) => {
             </View>
           </View>
           <View style={styles.SecondItemOfRow}>
-            <CustomImage style={styles.SecondItemOfRowIcon} source={images.image_games_tournament_players} contentFit={'contain'} />
+            <CustomImage style={styles.SecondItemOfRowIcon} source={getImage('entries_icon_v2')} contentFit={'contain'} />
             <CustomFastText style={styles.TextPrimary}>{item.playerCount}</CustomFastText>
           </View>
           <View style={styles.ThirdItemOfRow}>

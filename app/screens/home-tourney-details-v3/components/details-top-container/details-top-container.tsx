@@ -168,21 +168,21 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
   const buyInContent: ContentObject[] = [
     {
       label: translate('tourney.buyIn'),
-      image: isEntryTicket ? images.image_ticket_icon : images.image_games_tournament_entry,
+      image: isEntryTicket ? images.image_ticket_icon : getImage('money_icon_v2'),
       value: isEntryTicket ? `(${translate('tourney.ticket')})` : `${convertNumberToCommasKLC(Number(totalBuyin), true, false, true)}`,
       showInfoIcon: !isEntryTicket,
       onInfoIconPress: onBuyinInfoPress
     },
     {
       label: translate('tourney.prize'),
-      image: getImage('tournament_icon_default'),
+      image: getImage('prize_icon_v2'),
       value: `₹${convertNumberToCommasKLC(totalPrizePool || 0, true, true, true)}`,
       imageStyle: styles.PrizeImage,
       valueStyle: styles.PrizeValue
     },
     {
       label: entrantsText,
-      image: images.image_games_tournament_players,
+      image: getImage('entries_icon_v2'),
       value: `${(uniquePlayerCount || 0) + (reentryRebuyCount || 0)}`
     }
   ]

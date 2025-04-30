@@ -18,7 +18,7 @@ import { useNavigation } from '@react-navigation/core'
 import { useFocusEffect } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FC, useCallback, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
@@ -89,17 +89,17 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
     contents.push({
       value: `${remainingPlayersCount}/${totalEntriesFormatted}`,
       label: 'Remaining',
-      image: images.image_games_tournament_players
+      image: getImage('entries_icon_v2')
     })
   } else {
-    contents.push({ value: String(totalEntriesFormatted), label: 'Total Entries', image: images.image_games_tournament_players })
+    contents.push({ value: String(totalEntriesFormatted), label: 'Total Entries', image: getImage('entries_icon_v2') })
   }
 
   const totalPrizeAmount = convertNumberToCommasKLC(totalPrizePool || '-', true, false, true, false)
-  contents.push({ value: String(totalPrizeAmount), label: 'Prize Pool', image: images.image_games_tournament_prize })
+  contents.push({ value: String(totalPrizeAmount), label: 'Prize Pool', image: getImage('prize_icon_v2') })
 
   const paidPlacesCount = convertNumberToCommasKLC(paidPlaces || '-', false, true, true, false)
-  contents.push({ value: String(paidPlacesCount), label: 'Places Paid', image: getImage('coins_two_without_background') })
+  contents.push({ value: String(paidPlacesCount), label: 'Places Paid', image: getImage('paid_icon_v2') })
 
   const [searchInput, setSearchInput] = useState('')
   const currentUser: ICustomRankListData | undefined = rankListData?.find(

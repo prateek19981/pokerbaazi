@@ -141,7 +141,7 @@ const PrizeContainer = (props: { userPrize: IPrizeListData | IWinnerListData | u
   } else {
     return (
       <>
-        <CustomImage style={styles.MoneyIconStyle} source={images.image_games_tournament_entry} />
+        <CustomImage style={styles.MoneyIconStyle} source={getImage('money_icon_v2')} />
         <CustomFastText style={[styles.TextPrimary, isCurrentUser && styles.LinearGradientText]}>{`${convertNumberToCommasKLC(
           (+(userPrize?.amount || 0)),
           true,
@@ -180,24 +180,24 @@ const SecondItemRowContent = (props: { isCurrentUser: boolean; userName: string;
 
   return (
     <View style={styles.SecondItemRowContent}>
-      <View>
+      <View style={styles.NameContainer}>
         <CustomFastText numberOfLines={1} style={[styles.TextParagraph, styles.UsernameText, isCurrentUser && styles.LinearGradientText]}>
           {userName}
         </CustomFastText>
-        {location
+        {instanceNumber > 1
           ? (
-            <CustomFastText numberOfLines={1} style={[styles.TextParagraph, styles.LocationText, isCurrentUser && styles.LinearGradientLocationText]}>
-              {location}
-            </CustomFastText>
+            <View style={styles.ReEntryContainer}>
+              <CustomFastText style={styles.ReEntryText}>{instanceNumber}</CustomFastText>
+            </View>
           )
           : null
         }
       </View>
-      {instanceNumber > 1
+      {location
         ? (
-          <View style={styles.ReEntryContainer}>
-            <CustomFastText style={styles.ReEntryText}>{instanceNumber}</CustomFastText>
-          </View>
+          <CustomFastText numberOfLines={1} style={[styles.TextParagraph, styles.LocationText, isCurrentUser && styles.LinearGradientLocationText]}>
+            {location}
+          </CustomFastText>
         )
         : null
       }
@@ -297,7 +297,6 @@ const RowContent: FC<IRowContentProps> = (props) => {
     <>
       <FirstItemRowContent isCurrentUser={isCurrentUser} rank={rank} />
       <SecondItemRowContent isCurrentUser={isCurrentUser} userName={userName} location={location} instanceNumber={instanceNumber} />
-      {showTableIcon && <ThirdItemRowContent showTableIcon={showTableIcon} onTablePress={onTablePress} onRowPress={onRowPress} />}
       <FourthItemRowContent
         userPrize={userPrize}
         isBusted={isBusted}
@@ -307,6 +306,7 @@ const RowContent: FC<IRowContentProps> = (props) => {
         showInBB={showInBB}
         showBubbleRefundModal={showBubbleRefundModal}
       />
+      {showTableIcon && <ThirdItemRowContent showTableIcon={showTableIcon} onTablePress={onTablePress} onRowPress={onRowPress} />}
     </>
   )
 }
