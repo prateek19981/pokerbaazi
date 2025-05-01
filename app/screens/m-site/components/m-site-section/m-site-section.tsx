@@ -1,4 +1,4 @@
-import React, { memo, useMemo } from 'react'
+import React, { memo, JSX, useMemo } from 'react'
 import { View } from 'react-native'
 import EVDynamicListing from '../../../../components/ev-dynamic-listing/ev-dynamic-listing.tsx'
 import { MSiteVideoTab } from '../m-site-section-video'
@@ -27,10 +27,11 @@ export const MSITE_SECTIONS = {
   TROPHIES_INFO: 'TROPHIES_INFO'
 }
 
-const MSiteSectionComponent = (props: MSiteSectionProps) => {
+const MSiteSectionComponent = (props: MSiteSectionProps): JSX.Element | null => {
   const { section, scrollY, navigateTo } = props
   const store = useStores()
-  const { isEvCashoutEnabled, dynamicMSiteEnabled } = store?.AppStaticConfigStore?.evCashoutConfig || {}
+  const { isEvCashoutEnabled, dynamicMSiteEnabled } = store.AppStaticConfigStore?.evCashoutConfig || {}
+  const isExistingUser = store.EVSavingsStore?.evSavings > 0 || false
 
   const HeaderComponent = useMemo(() => {
     if (section?.header) {
@@ -42,7 +43,7 @@ const MSiteSectionComponent = (props: MSiteSectionProps) => {
   if (section.key) {
     switch (section.key) {
       case MSITE_SECTIONS.HEADER_BANNER:
-        return <MSiteBannerItem section={section} scrollY={scrollY} navigateTo={navigateTo} />
+        return <MSiteBannerItem section={section} scrollY={scrollY} navigateTo={navigateTo} isExistingUser={dynamicMSiteEnabled && isExistingUser} />
       case MSITE_SECTIONS.VIDEO_TAB:
         return <MSiteVideoTab section={section} navigateTo={navigateTo} />
 

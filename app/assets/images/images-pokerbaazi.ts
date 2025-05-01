@@ -164,6 +164,7 @@ export const AllImages = [
   'image_aof_action_fold',
   'ev_savings_background',
   'ev_savings_star',
+  'ev_old_user_banner',
 
   // Common Actions : iRIT & EV Cashout
   'image_action_orange',
@@ -1106,6 +1107,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'image_aof_action_fold': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ev-cashout/aof-action-fold.webp`)
     case 'ev_savings_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ev-cashout/ev-savings-bg.webp`)
     case 'ev_savings_star': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ev-cashout/ev-savings-star.webp`)
+    case 'ev_old_user_banner': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ev-cashout/ev-old-user-banner.webp`)
 
     // Common Actions : iRIT & EV Cashout
     case 'image_action_orange': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/action-orange.webp`)

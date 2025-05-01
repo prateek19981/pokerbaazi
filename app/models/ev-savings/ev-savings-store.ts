@@ -1,4 +1,4 @@
-import { API_GAME_TYPES, HAND_HISTORY_FILTER_TYPES, HAND_HISTORY_WINNINGS_FILTER_VALUES } from '@constants'
+import { HAND_HISTORY_WINNINGS_FILTER_VALUES } from '@constants'
 import { Api } from '@services'
 import { DATE_FORMAT, formatDate, subtractFromDate, TIME_HANDS } from '@utils'
 import { flow, types } from 'mobx-state-tree'
@@ -13,20 +13,6 @@ export enum EV_SAVINGS_TYPE {
 }
 
 const dateFormat = DATE_FORMAT.YYYY_MM_DD
-
-const initialSessionData = {
-  totalRecords: 0,
-  blinds: '',
-  buyIn: '',
-  gameType: '',
-  miniGamesTypeId: 0,
-  startDateTime: '',
-  tournamentName: '',
-  winLoss: '',
-  hands: [],
-  rank: 0,
-  tourTypeId: 0
-}
 
 export const EVSavingsModel = types
   .model('EVSavings')
@@ -93,7 +79,8 @@ export const EVSavingsModel = types
         }
 
         const data = yield Api.getEVSavings(payload)
-        const { hands, totalRecords, evSavings } = data.msg
+        const { hands, totalRecords, evSavings: savingsValue } = data.msg
+        const evSavings = Number(savingsValue) || 0
         if (!self.totalRecords) {
           self.totalRecords = totalRecords
         }

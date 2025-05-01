@@ -32,6 +32,7 @@ const MSiteComponent: FC<MSiteComponentProps> = (props) => {
   const [data, setData] = useState<Array<any> | null>()
   const [isLoading, setIsLoading] = useState(true)
   const [theme, setTheme] = useState<any>()
+  const { isEvCashoutEnabled, dynamicMSiteEnabled } = store.AppStaticConfigStore?.evCashoutConfig || {}
 
   const keyExtractor = (item: { key: any }, index: number): string => `section-${item.key}-${index}`
 
@@ -41,6 +42,9 @@ const MSiteComponent: FC<MSiteComponentProps> = (props) => {
 
   const fetchMSiteData = useRef(async (fileName: string) => {
     setIsLoading(true)
+    if (isEvCashoutEnabled && dynamicMSiteEnabled) {
+      await store.EVSavingsStore.getTableHistory()
+    }
     const remoteData = await store.AppStaticConfigStore.getMSiteConfig(fileName)
     if (remoteData) {
       setData(remoteData.sections)

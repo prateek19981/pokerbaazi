@@ -43,7 +43,7 @@ const EVDynamicListing = observer(() => {
   const [sortingFilter, setSortingFilter] = useState('lastSevenDays')
   const [isSortingModalVisible, setIsSortingModalVisible] = useState<boolean>(false)
   const showExtendedListing = (): void => {
-    store.EVSavingsStore.setFilter(EV_SAVINGS_TYPE.EXTENDED_LIST, true)
+    store.EVSavingsStore?.setFilter(EV_SAVINGS_TYPE.EXTENDED_LIST, true)
     setViewMore(true)
   }
 
@@ -57,34 +57,32 @@ const EVDynamicListing = observer(() => {
 
   const handleSortingSelect = (selectedOption: SortingFilterDays) => {
     setSortingFilter(selectedOption)
-    store.EVSavingsStore.setFilter(EV_SAVINGS_TYPE.DATE, selectedOption)
+    store.EVSavingsStore?.setFilter(EV_SAVINGS_TYPE.DATE, selectedOption)
     setIsSortingModalVisible(false)
   }
 
   const handleSelectedFilter = (filter: Array<string>): void => {
     const filterValue: string[] | undefined = filter?.map((item) => HAND_HISTORY_FILTER_MINI_GAME_TYPES[item])
-    store.EVSavingsStore.setFilter(EV_SAVINGS_TYPE.GAME_TYPE, filterValue)
+    store.EVSavingsStore?.setFilter(EV_SAVINGS_TYPE.GAME_TYPE, filterValue)
   }
 
   const onWinningsFilterChange = (filterValue: boolean): void => {
-    store.EVSavingsStore.setFilter(EV_SAVINGS_TYPE.SORT_BY, filterValue)
+    store.EVSavingsStore?.setFilter(EV_SAVINGS_TYPE.SORT_BY, filterValue)
   }
 
-  const selectedFilter = store.EVSavingsStore.selectedFilters
-  const tableHistory = store.EVSavingsStore.tableHistory
-  const evSavings  = store.EVSavingsStore.evSavings
-  const isEvUser = store.EVSavingsStore.isEvUser
-  const totalRecords = store.EVSavingsStore.totalRecords
+  const selectedFilter = store.EVSavingsStore?.selectedFilters
+  const tableHistory = store.EVSavingsStore?.tableHistory
+  const evSavings  = store.EVSavingsStore?.evSavings || 0
+  const isEvUser = store.EVSavingsStore?.isEvUser
+  const totalRecords = store.EVSavingsStore?.totalRecords
 
-  useEffect(() => {
-    ;(async () => {
-      if (!viewMore) {
-        setListLoading(true)
-      } else {
-      }
-      await store.EVSavingsStore.getTableHistory()
-      setListLoading(false)
-    })()
+  useEffect(() => {(async (): Promise<void> => {
+    if (!viewMore) {
+      setListLoading(true)
+    }
+    await store.EVSavingsStore.getTableHistory()
+    setListLoading(false)
+  })()
   }, [selectedFilter])
 
   const showHandPlayIcon: boolean = store.AppStaticConfigStore?.handReplayerConfig?.enabledForAPI
@@ -144,16 +142,23 @@ const EVDynamicListing = observer(() => {
 
   return (
     <CustomView style={styles.Container}>
-      <CustomImageBackground source={getImage('ev_savings_background')} resizeMode='contain' style={styles.ImageBackground}>
-        <CustomView style = {styles.SavingsContainer}>
-          <CustomView style={styles.SavingsTopSection}>
-            <CustomImage source={getImage('ev_savings_star')} resizeMode='contain' style={styles.SavingsStar}/>
-            <CustomFastText style = {styles.SavingsMainText}>YOUR SAVINGS</CustomFastText>
-            <CustomImage source={getImage('ev_savings_star')} resizeMode='contain' style={styles.SavingsStar}/>
-          </CustomView>
-          <CustomFastText style={styles.SavingsValue}>{`₹${Math.round(evSavings)}`}</CustomFastText>
-        </CustomView>
-      </CustomImageBackground>
+      {
+        evSavings > 0
+          ? (
+            <CustomImageBackground source={getImage('ev_savings_background')} resizeMode='contain' style={styles.ImageBackground}>
+              <CustomView style = {styles.SavingsContainer}>
+                <CustomView style={styles.SavingsTopSection}>
+                  <CustomImage source={getImage('ev_savings_star')} resizeMode='contain' style={styles.SavingsStar}/>
+                  <CustomFastText style = {styles.SavingsMainText}>YOUR SAVINGS</CustomFastText>
+                  <CustomImage source={getImage('ev_savings_star')} resizeMode='contain' style={styles.SavingsStar}/>
+                </CustomView>
+                <CustomFastText style={styles.SavingsValue}>{`₹${Math.round(evSavings)}`}</CustomFastText>
+              </CustomView>
+            </CustomImageBackground>
+          )
+          : null
+      }
+
       <CustomFastText style={styles.ContainerTitle}>See Hands with Most savings</CustomFastText>
       {listLoading
         ? (
@@ -172,7 +177,7 @@ const EVDynamicListing = observer(() => {
                     style={styles.Filters}
                   />
                   <WinningsFilter
-                    value={store.EVSavingsStore.selectedFilters?.sortByWinningsHighToLow}
+                    value={store.EVSavingsStore?.selectedFilters?.sortByWinningsHighToLow}
                     onValueChange={onWinningsFilterChange}
                     style={styles.WinningsFilter}
                   />
