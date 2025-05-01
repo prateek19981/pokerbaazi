@@ -164,12 +164,12 @@ export const makeStyles = createStyleSheet((colors) => ({
   },
   HowToJoinTitle: {
     color: colors.palette.grey373,
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: fonts.semibold
   },
   HowToJoinSubTitle: {
     color: colors.palette.gre7A7,
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: fonts.medium,
     marginTop: 4
   },
@@ -177,7 +177,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     flex: 1
   },
   HowToJoinLineContainer: {
-    marginVertical: 12,
+    marginVertical: 4,
     overflow: 'hidden',
     width: 1,
     marginLeft: 24
@@ -227,6 +227,9 @@ export const makeStyles = createStyleSheet((colors) => ({
     justifyContent: 'center',
     marginHorizontal: 8,
     minHeight: 48
+  },
+  BenefitsCardsStyle: {
+    backgroundColor: colors.palette.white
   },
   RepeatButton: {
     flex: 1,

@@ -84,12 +84,22 @@ export const makeStyles = createStyleSheet((colors) => ({
   },
 
   BannerText: {
-    color: colors.palette.grey2B,
+    color: colors.palette.goldAE,
     textAlign: 'center',
     fontFamily: fonts.bold,
-    fontSize: 10,
+    fontSize: 16
+  },
+
+  BannerHeaderText: {
+    color: colors.palette.goldAE,
+    textAlign: 'center',
+    fontFamily: fonts.semibold,
+    fontSize: 14
+  },
+
+  BannerHeaderTextContainer: {
     position: 'absolute',
-    top: 32,
+    top: 24,
     width: bannerWidth
   },
 
@@ -124,6 +134,6 @@ export const makeStyles = createStyleSheet((colors) => ({
     left: 0,
     right: 0,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   }
 }))

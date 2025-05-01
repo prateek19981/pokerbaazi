@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Keyboard } from 'react-native'
 
-import { TRACK_EVENTS, trackCustomEventFirebase, getMaskedEmailId } from '@utils'
+import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { PaymentMethodModes, PaymentModes } from '@constants'
 import { PaymentService } from '@services'
 import { useStores } from '@models'
@@ -30,6 +30,8 @@ export const useDeposit = () => {
       const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = orderInfo
       if (clientTokenExpiry > +new Date() && orderId) {
         await cb?.(clientAuthToken, orderId)
+      } else {
+        setDepositInitiated(false)
       }
     } else if (selectedPaymentMode === PaymentModes.RAZORPAY) {
       const { orderId = '', amount: payAmount = 0, txnId = '' } = orderInfo

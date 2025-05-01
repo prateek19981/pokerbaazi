@@ -1,10 +1,10 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { SNACKBAR_STATUS, WALLET_TRANSACTION_CONSTANTS, TransactionsConfig, TransactionType, TRANSACTIONS_FILTERS_DEFAULT_STATE, shouldFetchTransactionStatus, isTransactionSuccess, isTransactionFailed } from '@constants'
+import { shouldFetchTransactionStatus, SNACKBAR_STATUS, TRANSACTIONS_FILTERS_DEFAULT_STATE, TransactionsConfig, TransactionType, WALLET_TRANSACTION_CONSTANTS } from '@constants'
 import { Api, ERROR_CODES } from '@services'
 
-import { withRootStore } from '../extensions/with-root-store'
 import { DATE_FORMAT, formatDate } from '@utils'
+import { withRootStore } from '../extensions/with-root-store'
 
 const getTransformedData = (list = []) => {
   const pendingTransactions = []
@@ -108,7 +108,7 @@ export const WalletTransactionModel = types
     },
   }))
   .actions((self) => ({
-    fetchTransactions: flow(function* (transactionType: string, offset = 0, resetTransactions = true) {
+    fetchTransactions: flow(function* (transactionType: string, offset = 0) {
       const curTime = Date.now()
       self.latestApiCallTime = curTime
 
@@ -219,58 +219,7 @@ export const WalletTransactionModel = types
         self.rootStore.onApiError({ error, defaultError: 'getWalletTransactionFailed', sentryLogText: 'getWalletTransaction' })
         return false
       }
-    }),
-
-    getPendingTransactionsStatus: flow(function* (transactionType) {
-      try {
-        // const transactionIds = []
-        const depositTransactionIds = []
-        const withdrawTransactionIds = []
-        // self.pendingTransactions.forEach(transaction => {
-        //   if (shouldFetchTransactionStatus(transaction)) {
-        //     transactionIds.push(transaction.transId)
-        //   }
-        // })
-        self.pendingTransactions.forEach(transaction => {
-          if (shouldFetchTransactionStatus(transaction)) {
-            if (transaction.txnType === TransactionType.DEPOSIT) {
-              depositTransactionIds.push(transaction.transId)
-            } else {
-              withdrawTransactionIds.push(transaction.transId)
-            }
-          }
-        })
-        if (depositTransactionIds?.length <= 0 && withdrawTransactionIds.length <= 0) return false
-
-        const depositPayload = { txn_id: depositTransactionIds.join(','), type: 'deposit' }
-        const withdrawPayload = { txn_id: withdrawTransactionIds.join(','), type: 'withdraw' }
-
-        if (depositTransactionIds.length > 0) {
-          const depositResult = yield Api.getPaymentStatus(depositPayload)
-          const depositData = depositResult.msg
-          for (const index in depositData) {
-            const status = depositData[index]?.paymentStatus?.trim().toUpperCase().replaceAll(/[ -]/g, '_')
-            if (isTransactionSuccess(status) || isTransactionFailed(status)) {
-              return true
-            }
-          }
-        }
-        if (withdrawTransactionIds.length > 0) {
-          const result = yield Api.getPaymentStatus(withdrawPayload)
-          const data = result.msg
-          for (const index in data) {
-            const status = data[index]?.paymentStatus?.trim().toUpperCase().replaceAll(/[ -]/g, '_')
-            if (isTransactionSuccess(status) || isTransactionFailed(status)) {
-              return true
-            }
-          }
-        }
-        return false
-      } catch (error) {
-        // self.rootStore.onApiError({ error, defaultError: 'fetchPaymentStatusFailed', sentryLogText: 'getPaymentStatus' })
-        return false
-      }
-    }),
+    })
   }))
   .actions((self) => ({
     revertTransaction: flow(function* (screenId: string, transactionType: string, transactionId: string, type: string) {
@@ -283,7 +232,7 @@ export const WalletTransactionModel = types
       try {
         yield Api.revertWalletTransactionV2(payload)
         self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
-        yield self.fetchTransactions(transactionType, 0, false)
+        yield self.fetchTransactions(transactionType, 0)
         self.isRevertWalletTransactionLoading = false
         self.rootStore.ToasterStore.showSnackbar({
           id: screenId,

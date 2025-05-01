@@ -1,7 +1,5 @@
 import { CustomLinearGradient, CustomText, CustomView } from '@components'
 import { ActionHistoryListType } from '@constants'
-import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 import React from 'react'
@@ -19,19 +17,12 @@ export const ActionHistoryListItem = observer((props: ActionHistoryListItemProps
 
   const { transaction, transactionType } = props
 
-  const { type, tournamentName, totalWithdrawlAmount, activated, amount, rakebackPercentage, rakebackAmount, powerUpRakebackPercentage, powerUpRakeback, boostedRakeback } = transaction
-
-  const rootStore = useStores()
-  const navigation = useNavigation()
-
-  const status = transaction.status?.trim().toUpperCase().replaceAll(/[ -]/g, '_')
+  const { type, tournamentName, totalWithdrawlAmount, activated, amount, rakebackAmount, powerUpRakeback, boostedRakeback } = transaction
 
   const commonProps = {
     transaction,
     transactionType
   }
-
-  const rakebackPowerupRatio = +(powerUpRakebackPercentage / rakebackPercentage).toFixed(2)
 
   const bottomInfo = amount > 0
     ? (type === ActionHistoryListType.DISCOUNTED_TICKETS
@@ -71,16 +62,16 @@ export const ActionHistoryListItem = observer((props: ActionHistoryListItemProps
             <CustomView style={styles.DashedDivider} />
           </CustomView>
           <CustomView style={styles.RakebackDetailsRow}>
-            <CustomText style={styles.WithdrawAmountText}>{'Total cashback Credited'}</CustomText>
-            <CustomText>{'₹'}{amount}</CustomText>
+            <CustomText style={styles.TotalCashbackText}>{'Total cashback Credited'}</CustomText>
+            <CustomText style={styles.AmountText}>{'₹'}{amount}</CustomText>
           </CustomView>
           <CustomView style={styles.RakebackDetailsRow}>
             <CustomText style={styles.WithdrawAmountText}>{'Standard Cashback'}</CustomText>
-            <CustomText>{'₹'}{rakebackAmount}</CustomText>
+            <CustomText style={styles.AmountTextValue}>{'₹'}{rakebackAmount}</CustomText>
           </CustomView>
           <CustomView style={styles.RakebackDetailsRow}>
             <CustomText style={styles.WithdrawAmountText}>{'Boosted Cashback'}</CustomText>
-            <CustomText>{'₹'}{powerUpRakeback}</CustomText>
+            <CustomText style={styles.AmountTextValue}>{'₹'}{powerUpRakeback > 0 ? powerUpRakeback : 0 }</CustomText>
           </CustomView>
         </CustomView>}
       </CustomLinearGradient>

@@ -1,5 +1,5 @@
-import { AICActionHistoryListItem, CashierTransactionListItem, CustomLinearGradient } from '@components'
-import { ActionHistoryListType, TransactionType } from '@constants'
+import { AICActionHistoryListItem } from '@components'
+import { ActionHistoryListType } from '@constants'
 import { colors } from '@theme'
 import React from 'react'
 
@@ -9,7 +9,7 @@ interface DefaultTransactionListItemProps {
 
 const actionHistoryListConfig = {
   [ActionHistoryListType.POWER_UP]: {
-    title: 'Powerups',
+    title: 'Power-Ups',
     image: 'image_aic_power_up_icon',
     iconStyle: {
       width: 22,
@@ -42,7 +42,7 @@ const actionHistoryListConfig = {
     }
   },
   [ActionHistoryListType.RAKEBACK]: {
-    title: 'Upto __RAKEBACK__% Rakeback',
+    title: '__RAKEBACK__% Cashback',
     image: 'image_rakeback_icon',
     iconStyle: {
       width: 22,

@@ -115,6 +115,7 @@ export * from './aic-dashboard'
 export * from './aic-discounted-tickets'
 export * from './aic-action-history'
 export * from './aic-benefits-screen'
+export * from './aic-main'
 
 // App Inbox
 export * from './app-inbox'

@@ -5,7 +5,6 @@ import { getImage } from '@assets'
 import { convertNumberToCommasKLC } from '@services'
 import { RootNavigation, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
-import { aicConfig } from '../../models/app-static-config/aic-config'
 
 interface IAicBuyinModalProps {
   originalPrice: number
@@ -15,7 +14,7 @@ interface IAicBuyinModalProps {
 export const AICBuyinModal = (props: IAicBuyinModalProps): React.JSX.Element => {
   const store = useStores()
   const { discountedPrice, originalPrice } = props
-  const { aicBuyinBenefits, aicJoinButtonText, aicBuyinModalHeading, aicJoinViewMoreText, aicBuyinModalSubHeading1, aicBuyinModalSubHeading2, aicBuyinModalFooterText  } = store.AppStaticConfigStore.aicConfig || aicConfig
+  const { aicBuyinBenefits, aicJoinButtonText, aicBuyinModalHeading, aicJoinViewMoreText, aicBuyinModalSubHeading1, aicBuyinModalSubHeading2, aicBuyinModalFooterText  } = store.AppStaticConfigStore?.aicConfig?.tourney || {}
 
   const onPress = (): void => {
     store.ToasterStore.removeBottomSheetDialog('AicBuyinModal')

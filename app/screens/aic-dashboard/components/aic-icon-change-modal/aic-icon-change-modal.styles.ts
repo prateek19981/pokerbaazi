@@ -42,7 +42,7 @@ export const makeStyle = createStyleSheet((colors) => ({
   } as ViewStyle,
 
   ImageAicIcons: {
-    marginRight: 18,
+    marginRight: 16,
     marginLeft: 16,
     height: 44,
     width: 39

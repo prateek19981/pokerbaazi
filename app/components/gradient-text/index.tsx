@@ -9,6 +9,7 @@ interface GradientTextProps extends TextProps {
   gradientColors?: ColorValue[]
   useAngle?: boolean
   angle?: number
+  location?: number[]
 }
 
 const styles = StyleSheet.create({

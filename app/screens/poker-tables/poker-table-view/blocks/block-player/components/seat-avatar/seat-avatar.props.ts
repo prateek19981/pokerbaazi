@@ -1,3 +1,4 @@
+import { ImageType } from '@assets'
 import { ACTIVE_AVATAR } from '@constants'
 
 export interface SeatAvatarRef {
@@ -12,7 +13,7 @@ export interface SeatAvatarProps {
   avatar?: number
 }
 
-export const getAvatarRing = (lbRank = 0) => {
+export const getAvatarRingImageName = (lbRank = 0, isPowerUpActive = false): ImageType => {
   switch (lbRank) {
     case 1:
       return 'image_frame_avatar_lb_1'
@@ -21,6 +22,6 @@ export const getAvatarRing = (lbRank = 0) => {
     case 3:
       return 'image_frame_avatar_lb_3'
     default:
-      return 'image_frame_avatar'
+      return isPowerUpActive ? 'aic_power_up_avatar_ring' : 'image_frame_avatar'
   }
 }

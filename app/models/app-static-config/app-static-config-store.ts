@@ -234,6 +234,7 @@ export type TAvatarGroups = {
     showInAllAvatars: boolean
     categoryImageUrl: string
     avatars: ObjectTypeString
+    avatarIds: number[]
   }
 }
 
@@ -245,12 +246,13 @@ const DefaultAvatarGroups: TAvatarGroups = {
     categoryImageUrl: '',
     avatars: {
       '1': ''
-    }
+    },
+    avatarIds: [1]
   }
 }
 
 const staticConfigActions = (self): ModelActions => ({
-  fetchConfig: flow(function *(segmentKey = DEFAULT_SEGMENT_KEY) {
+  fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
       const response = yield Api.getAppStaticConfig({ segmentKey, isRelease: Device.isRelease })
       const data = JSON.parse(JSON.stringify(response?.msg).replace(/\\\\n/g, '\\n'))
@@ -277,7 +279,7 @@ const staticConfigActions = (self): ModelActions => ({
     }
   }),
 
-  fetchErrorsConfig: flow(function *(segmentKey = DEFAULT_SEGMENT_KEY) {
+  fetchErrorsConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
       const response = yield Api.getErrorsConfig({ segmentKey, isRelease: Device.isRelease })
       const data = response?.msg
@@ -289,7 +291,7 @@ const staticConfigActions = (self): ModelActions => ({
     }
   }),
 
-  fetchDefaultAppStaticConfig: flow(function *() {
+  fetchDefaultAppStaticConfig: flow(function* () {
     yield Promise.all([
       new Promise((resolve) => self.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve)),
       new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve))
@@ -304,7 +306,7 @@ const staticConfigActions = (self): ModelActions => ({
     self.isDefaultConfigFetched = true
   }),
 
-  fetchAppStaticConfig: flow(function *(force = false, forceUserConfigSegment = '', forceUserBannerSegment = '') {
+  fetchAppStaticConfig: flow(function* (force = false, forceUserConfigSegment = '', forceUserBannerSegment = '') {
     try {
       if (!self.isDefaultConfigFetched || force) {
         yield self.fetchDefaultAppStaticConfig()
@@ -371,7 +373,7 @@ const staticConfigActions = (self): ModelActions => ({
     ).replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)
   },
 
-  getMSiteConfig: flow(function *(mSiteConfigFileName) {
+  getMSiteConfig: flow(function* (mSiteConfigFileName) {
     try {
       const response = yield Api.getMSiteStaticConfig({ mSiteConfigFileName })
       return response?.msg
@@ -625,16 +627,7 @@ export const AppStaticConfigModel = types
         }, {})
     },
     get allUniqueAvatarIds(): ObjectTypeString {
-      let avatarSet = {}
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-expect-error
-      const allAvatars: TAvatarGroups = self.allAvatars
-      Object.keys(allAvatars).forEach((key: string) => {
-        if (allAvatars[key]?.avatars) {
-          avatarSet = { ...avatarSet, ...allAvatars[key].avatars }
-        }
-      })
-      return avatarSet
+      return self.userAvatarConfig.avatarMappings
     }
   }))
   .actions((self) => ({

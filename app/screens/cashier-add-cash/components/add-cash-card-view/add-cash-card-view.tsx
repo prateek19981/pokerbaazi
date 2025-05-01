@@ -79,7 +79,7 @@ export const AddCashCardView = observer(
 
     const { startShowRenewDays = 7 } = store.AppStaticConfigStore.aicConfig || {}
 
-    const { aicMemberData, aicPackageList } = store.AICStore
+    const { aicMemberAPIData, aicPackageList } = store.AICStore
 
     const { available, consumed, availableCount, consumedCount, typeAmount, typeCount, perTxnLimit } = depositLimits
     const { suggestedAddCashAmounts } = store.AppStaticConfigStore
@@ -91,7 +91,7 @@ export const AddCashCardView = observer(
 
     const isDepositBlocked = isAccountBlocked || isPokerBreakActive
 
-    const showAicComponent = (aicPackageList?.length > 0 && aicMemberData?.aicMember && getDifferenceInDays(aicMemberData?.membershipExpiryDate) < startShowRenewDays)
+    const showAicComponent = (aicPackageList?.length > 0 && aicMemberAPIData?.aicMember && getDifferenceInDays(aicMemberAPIData?.membershipExpiryDate) < startShowRenewDays)
 
     const updateDepositAmount = (text: string): void => {
       let transformedString = text.split(',').join('')

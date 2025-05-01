@@ -6,9 +6,11 @@ import { colors } from '@theme'
 import Reanimated, { FadeIn, FadeOut, interpolate, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated'
 import { BlockPlayer, BlockPlayerRef } from '../../poker-table-view/blocks'
 import { useGamePoints } from '../../poker-table-view/import/use-game-points'
-import { IAICMemberData, PokerTableType } from '@models'
+import { IAICMemberData, PokerTableType, useStores } from '@models'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { POWER_UP_DURATION } from '../../poker-table-view/blocks/block-player/components/aic-power-up-badge'
+import { AudioPlayer, Logger, SoundType } from '@utils'
+import { config } from '@config'
 
 export interface PokerModalAicPowerUpRef {
   show: () => void
@@ -29,6 +31,8 @@ export const POWER_UP_FINISH_DURATION = POWER_UP_DURATION * 1.4
 export const PokerModalPowerUp = forwardRef((props: PokerModalAicPowerUpProps, ref: Ref<PokerModalAicPowerUpRef>) => {
 
   const { table } = props
+
+  const store = useStores()
 
   const blockPlayerRef = useRef<BlockPlayerRef>(null)
   const selfPowerUpModalRef = useRef<SwipeModalRef>(null)
@@ -115,9 +119,27 @@ export const PokerModalPowerUp = forwardRef((props: PokerModalAicPowerUpProps, r
       blockPlayerRef.current?.setLbRank(table.lbCurrentRank || 0)
       borderOpacity.value = withRepeat(withTiming(1), -1, true)
     }
+    return () => {
+      AudioPlayer.stopAudio('aicSelfPowerUp')
+    }
   }, [isVisible])
 
   useImperativeHandle(ref, () => ({ show, hide }))
+
+  const play = useRef((sound: SoundType, force = false) => {
+    try {
+      if (store.PokerTables.isSoundSelected && !store.isAppMinimized && config.ENABLE_AUDIO) {
+        AudioPlayer.playSound(sound, force)
+      }
+    } catch (err) {
+      Logger.error(`Cannot play sound: ${err}`, err)
+    }
+  }).current
+
+  const onAnimationLoaded = useRef(() => {
+    selfPowerUpLottieRef.current?.play()
+    play('aicSelfPowerUp', true)
+  }).current
 
   if (!isVisible) {
     return null
@@ -140,7 +162,7 @@ export const PokerModalPowerUp = forwardRef((props: PokerModalAicPowerUpProps, r
         autoPlay={true}
         loop={false}
         ref={selfPowerUpLottieRef}
-        onAnimationLoaded={() => selfPowerUpLottieRef.current?.play()}
+        onAnimationLoaded={onAnimationLoaded}
         onAnimationFinish={hide}
         style={styles.LottieView}
       />
@@ -153,7 +175,7 @@ export const PokerModalPowerUp = forwardRef((props: PokerModalAicPowerUpProps, r
         <CustomImage style={styles.PowerUpBorder} contentFit={'contain'} source={getImage('aic_self_power_up_border')} />
       </Reanimated.View>
       <Reanimated.View entering={FadeIn} exiting={FadeOut} style={table.isOFC ? styles.BlockPlayerContainerOFC : styles.BlockPlayerContainer}>
-        <BlockPlayer ref={blockPlayerRef} point={points.seats[0]} blocksNotInitialized={blocksNotInitialized} />
+        <BlockPlayer ref={blockPlayerRef} point={points.seats[0]} blocksNotInitialized={blocksNotInitialized} table={table} />
       </Reanimated.View>
     </SwipeModal>
   )

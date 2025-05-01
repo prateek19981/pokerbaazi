@@ -83,6 +83,7 @@ export const userInitialData = {
   totalCoins: '',
   dailyLbWinnings: 0,
   lifetimeLbWinnings: 0,
+  isLoadingAicDetails: false,
   isLoadingProfileDetails: true,
   isLoadingKYCDetails: false,
   isUpdatingProfileDetails: false,

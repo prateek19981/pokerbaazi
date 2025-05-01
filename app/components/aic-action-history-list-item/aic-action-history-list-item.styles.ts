@@ -28,7 +28,8 @@ export const makeStyles = createStyleSheet((colors) => ({
   CustomIcon: {
   },
   Heading: {
-    flex: 1
+    flex: 1,
+    gap: 4
   },
   FlexGap: {
     width: 8

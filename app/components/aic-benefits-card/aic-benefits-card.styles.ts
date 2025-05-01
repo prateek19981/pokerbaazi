@@ -1,6 +1,5 @@
 import { StyleSheet } from 'react-native'
 import { fonts } from '@theme'
-import { Device } from '@utils'
 
 export const makeStyles = (colors) => StyleSheet.create({
   InfoCardContainer: {
@@ -19,14 +18,15 @@ export const makeStyles = (colors) => StyleSheet.create({
     fontFamily: fonts.bold
   },
   SubTitleText: {
+    lineHeight: 17,
     color: colors.palette.grey373,
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: fonts.semibold,
     marginRight: 3
   },
   InfoText: {
     color: colors.palette.gre7A7,
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: fonts.medium,
     flex: 1,
     letterSpacing: -0.48,
@@ -57,12 +57,15 @@ export const makeStyles = (colors) => StyleSheet.create({
   },
   DetailContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-end',
     justifyContent: 'space-between'
   },
   SubTitleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 4
+  },
+  Flex: {
+    flex: 1
   }
 })

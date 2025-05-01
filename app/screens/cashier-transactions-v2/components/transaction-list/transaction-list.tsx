@@ -64,14 +64,14 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
   }, [filterValues])
 
   const refreshTransactionListWithoutLoading = useCallback(async() => {
-    await store.WalletTransactionStore.fetchTransactions(transactionType, 0, false)
+    await store.WalletTransactionStore.fetchTransactions(transactionType, 0)
     setRefreshedTransactionList(!refreshedTransactionList)
   }, [transactionType, refreshedTransactionList])
 
   const onRefresh = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await store.WalletTransactionStore.fetchTransactions(transactionType, 0, false)
+    await store.WalletTransactionStore.fetchTransactions(transactionType, 0)
     setIsRefreshing(false)
   }
 

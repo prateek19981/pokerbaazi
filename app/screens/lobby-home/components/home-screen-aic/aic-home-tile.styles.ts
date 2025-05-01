@@ -51,6 +51,22 @@ export const makeStyles = createStyleSheet((colors) => ({
     fontFamily: fonts.semibold,
     color: colors.palette.yellowB5
   },
+  NonMemberText: {
+    fontSize: 14,
+    fontFamily: fonts.semibold,
+    color: colors.palette.yellowB5
+  },
+  SavingTextLessThan10: {
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: colors.palette.gre7A7,
+    marginTop: 4
+  },
+  SavingChestText: {
+    fontSize: 14,
+    fontFamily: fonts.semibold,
+    color: colors.palette.black00
+  },
   ArrowContainer: {
     width: 20,
     height: 20,

@@ -55,13 +55,23 @@ enum CHIP_NAME {
   TICKET = 'Ticket'
 }
 
-const ContainerComponent = (props: PropsWithChildren<{ isDiscounted: boolean }>): JSX.Element => {
+const ContainerComponent = (props: PropsWithChildren<{ isDiscounted: boolean; warningMsg: string }>): JSX.Element => {
   if (props.isDiscounted) {
     return (
-      <CustomImageBackground source={getImage('buy_chips_price_bg_light')} resizeMode={'stretch'} style={styles.BuyInPriceContainer}>
-        <CustomImage style={styles.DiscountChipImage} source={getImage('aic_rebuy_chip_pattern')} resizeMode="stretch" />
-        {props.children}
-      </CustomImageBackground>
+      <>
+        <CustomImageBackground source={getImage('buy_chips_price_bg_light')} resizeMode={'stretch'} style={styles.BuyInPriceContainer}>
+          <CustomImage style={styles.DiscountChipImage} source={getImage('aic_rebuy_chip_pattern')} resizeMode="stretch" />
+          {props.children}
+        </CustomImageBackground>
+        <CustomView style={[styles.AlertContainer, styles.ErrorAlert]}>
+          <CustomView style={styles.WarningContainer}>
+            <CustomImage source={getImage('image_orange_warning')} style={styles.WarningSign} />
+          </CustomView>
+          <CustomView style={styles.WarnMsgContainer}>
+            <CustomFastText style={styles.AlertText}>{props.warningMsg}</CustomFastText>
+          </CustomView>
+        </CustomView>
+      </>
     )
   } else {
     return <View style={styles.InfoContainer}>{props.children}</View>
@@ -94,7 +104,8 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
 
   const {
     userTournamentStatus = TOURNEY_DETAILS_STATUS.REGISTER,
-    isUserRegistered = false
+    isUserRegistered = false,
+    isUserBurstOut = false
   } = userTournamentStatusData
 
   const {
@@ -110,7 +121,7 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
   } = dynamicLobbyData
 
   const discountData: ITourneySubscriptionData = tourneyDetails?.discountData ? tourneyDetails.discountData as ITourneySubscriptionData : ({} as unknown as ITourneySubscriptionData)
-  const { subscribedMemberBuyin, isSubscriptionEnabled } = discountData
+  const { subscribedMemberBuyin, isSubscriptionEnabled, isDiscountAvailed: discountAlreadyAvailed } = discountData
 
   const canUserRegister = [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG, TOURNEY_DETAILS_STATUS.BUY_CHIPS].includes(
     userTournamentStatus
@@ -160,10 +171,14 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
     canRegisterOrUnregister = false
   }
 
-  const isAICFeatureEnabled = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTourneyLobby
-  const isAICMember = store.AICStore.aicMemberData.aicActiveMember
-  const isDiscounted = isAICFeatureEnabled && isAICMember && isSubscriptionEnabled
-  const finalBuyin = isDiscounted ? subscribedMemberBuyin : totalBuyin
+  const { discountAvailedJoinMsg, discountAvailedMsg, discountExcludeMsg, refundInfo } = store?.AppStaticConfigStore?.aicConfig?.tourney || {}
+  const isAICEnabledForTourney = store.AppStaticConfigStore?.aicConfig?.tourney?.enabled
+  const isAICMember = store.AICStore?.aicMemberData?.aicActiveMember
+  const isDiscounted = isAICEnabledForTourney && isAICMember && isSubscriptionEnabled
+  const isDiscountAvailed = isAICEnabledForTourney && isAICMember && discountAlreadyAvailed
+  const showRegisterWarning = regInlineError.show || (isUserBurstOut && isDiscountAvailed)
+
+  const finalBuyin = isDiscounted && !isDiscountAvailed ? subscribedMemberBuyin : totalBuyin
 
   const register = async (): Promise<void> => {
     let action: REGISTER_ACTION
@@ -254,15 +269,15 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
           <CustomFastText style={styles.BalanceAmount}>₹{convertNumberToCommasKLC(myBalance || 0, false, true, true)}</CustomFastText>
         </View>
 
-        {regInlineError.show && <RegistrationMessage message={regInlineError.message} buyIn={totalBuyin} discountedBuyin={subscribedMemberBuyin} />}
-        {!regInlineError.show && <ContainerComponent isDiscounted={isDiscounted}>
+        {showRegisterWarning && <RegistrationMessage message={regInlineError.show ? regInlineError.message : discountAvailedMsg } buyIn={totalBuyin} discountedBuyin={subscribedMemberBuyin} joinMessage={discountAvailedJoinMsg} />}
+        {!showRegisterWarning && <ContainerComponent isDiscounted={isDiscounted} warningMsg={canRegister ? discountExcludeMsg : refundInfo}>
           <CustomFastText style={styles.InfoText}>Buy-In</CustomFastText>
           <CustomView style={styles.buyinRightContainer}>
-            { isDiscounted ?
+            {isDiscounted && <CustomImage source={getImage('aic_member_icon')} style={styles.MemberIcon} resizeMode={'contain'} />}
+            { isDiscounted && (subscribedMemberBuyin !== totalBuyin) ?
               <>
-                <CustomImage source={getImage('aic_member_icon')} style={styles.MemberIcon} resizeMode={'contain'} />
-                <CustomFastText style={styles.InfoAmount}>₹{convertNumberToCommasKLC(subscribedMemberBuyin || 0, false, true, true)}</CustomFastText>
                 <CustomFastText style={styles.originalAmount}>{`₹${convertNumberToCommasKLC(totalBuyin, true, false, true)}`} </CustomFastText>
+                <CustomFastText style={styles.InfoAmount}>₹{convertNumberToCommasKLC(subscribedMemberBuyin || 0, false, true, true)}</CustomFastText>
               </>
               :
               <CustomFastText style={styles.InfoAmount}>₹{convertNumberToCommasKLC(totalBuyin || 0, false, true, true)}</CustomFastText>

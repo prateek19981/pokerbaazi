@@ -1,6 +1,6 @@
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 
 import { CustomButton, CustomImage, CustomImageBackground, CustomLottieView, CustomText, CustomView } from '@components'
 import { useStores } from '@models'
@@ -32,14 +32,24 @@ export const AicCongratulationsScreen: React.FC<AicCongratulationsScreenProps> =
 
   const navigation = useNavigation()
 
+  const goldenLottieRef1 = useRef(null)
+  const goldenLottieRef2 = useRef(null)
+
+  useEffect(() => {
+    setTimeout(() => {
+      goldenLottieRef1.current?.play()
+      goldenLottieRef2.current?.play()
+    }, 500)
+  }, [])
+
   return (
     <CustomView style={styles.OuterContainer}>
       <CustomImage source={getImage('image_aic_lines_bg')} style={styles.LinesHeaderBg} resizeMode="cover" />
       <CustomView style={styles.TopContainer}>
         <CustomText style={styles.CongratsUser}>Congratulations!</CustomText>
-        <CustomText style={styles.OfficiallyMember}>{ isRenew ? 'You’ve successfully renewed your ALL-IN CLUB membership' : 'You’ve successfully purchased ALL-IN CLUB membership'}</CustomText>
-        <CustomLottieView source={Lotties.GoldenConfetti} autoPlay={true} loop={false} style={styles.Lottie1} />
-        <CustomLottieView source={Lotties.GoldenConfetti} autoPlay={true} loop={false} style={styles.Lottie2} />
+        <CustomText style={styles.OfficiallyMember}>{ isRenew ? 'You’ve successfully renewed your\nALL-IN CLUB membership' : 'You’ve successfully purchased ALL-IN CLUB membership'}</CustomText>
+        <CustomLottieView ref={goldenLottieRef1} source={Lotties.GoldenConfetti} autoPlay={false} loop={false} style={styles.Lottie1} />
+        <CustomLottieView ref={goldenLottieRef2} source={Lotties.GoldenConfetti} autoPlay={false} loop={false} style={styles.Lottie2} />
       </CustomView>
       <CustomImage source={getImage('image_aic_invitation_bg')} style={styles.GradientBg} resizeMode="cover" />
 

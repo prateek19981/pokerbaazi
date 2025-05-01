@@ -181,7 +181,7 @@ const pokerTableModelHooks = (self) => ({
     }
   },
 
-  connect: flow(function *() {
+  connect: flow(function* () {
     ErrorHandler.addBreadcrumb(`OFCTableStore::connect - roomId: ${self.serverUrl}|${self.roomId}`)
     try {
       yield self.connector?.connect()
@@ -193,38 +193,31 @@ const pokerTableModelHooks = (self) => ({
     // See error, connected, disconnect.
   }),
 
-  initialize: flow(function *() {
+  initialize: flow(function* () {
     yield self.connector?.init(self.isReplacingTable, self.shouldShiftSeats)
     self.setReplacingTable(false)
     self.setShouldShiftSeats(true)
   }),
 
-  getGamePlayerStats: flow(function *(users: StatsUsersInterface[]) {
+  getGamePlayerStats: flow(function* (users: StatsUsersInterface[]) {
     yield delay(10)
     ErrorHandler.addBreadcrumb(`OFCTableStore::getGamePlayerStats - users: ${JSON.stringify(users)}`)
     // Not Handled
   }),
 
-  getGameAICStatus: flow(function *(users: StatsUsersInterface[], showPowerUpAnimation: boolean, powerUpAnimationEnded: boolean) {
+  getGameAICStatus: flow(function* (users: StatsUsersInterface[], showPowerUpAnimation: boolean, powerUpAnimationEnded: boolean) {
     try {
       if (!users?.length) {
         return
       }
       Logger.log(`TableStore::getGameAICStatus - roomId: ${self.serverAddress}|${self.roomId}, users: ${JSON.stringify(users)}`)
-      const userIds: number[] = []
-      users.forEach((user) => {
-        const isOpponent = self.c?.gameState.userSeatId !== user?.seatId
+      const userIds: number[] = users.map((user) => user.userId)
 
-        // [Manish] handle case of anonymous table when userId of self-player is 0
-        if (self.c?.gameState.gameAnonymous && !isOpponent) {
-          userIds.push(self.rootStore.AuthStore?.userId)
-          user.userId = self.rootStore.AuthStore?.userId
-        } else if (!self.c?.gameState.gameAnonymous || !isOpponent) {
-          userIds.push(user?.userId)
-        }
-      })
+      if (!userIds.length) {
+        return
+      }
 
-      const usersAICData: IAICMultipleMemberData | undefined =  yield self.rootStore.AICStore.fetchUserAICData(userIds)
+      const usersAICData: IAICMultipleMemberData | undefined = yield self.rootStore.AICStore.fetchUserAICData(userIds)
       if (!usersAICData) {
         return
       }
@@ -250,7 +243,7 @@ const pokerTableModelHooks = (self) => ({
     }
   }),
 
-  replaceTable: flow(function *(roomId: number) {
+  replaceTable: flow(function* (roomId: number) {
     if (self.roomId !== roomId) {
       self.setReplacingTable(true)
       const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === roomId)
@@ -265,7 +258,7 @@ const pokerTableModelHooks = (self) => ({
     }
   }),
 
-  reconnectTable: flow(function *() {
+  reconnectTable: flow(function* () {
     self.setInitialized(false)
     self.connectStatus = -1
     self.destroyConnector()
@@ -487,7 +480,7 @@ const pokerTableViews = (self) => ({
     return self.shiftSeatsProgress === SEAT_SHIFT_PROGRESS.COMPLETED
   },
 
-  get tableIndex () {
+  get tableIndex() {
     return self.rootStore.PokerTables?.openTables?.findIndex((table) => table.roomId === self.roomId)
   },
 
@@ -505,11 +498,11 @@ const pokerTableViews = (self) => ({
 
   get isActive() {
     return isAlive(self) && self.rootStore.PokerTables.isFocused && // If we want to force game table to be active, this flag takes over
-    (
-      self.forceActive ||
-      // Otherwise, we only have one active table, which deactivates when PokerTableMain blurs
-      self.rootStore.PokerTables.activeTable === self
-    )
+      (
+        self.forceActive ||
+        // Otherwise, we only have one active table, which deactivates when PokerTableMain blurs
+        self.rootStore.PokerTables.activeTable === self
+      )
   },
 
   get isAudible() {

@@ -187,19 +187,25 @@ export const makeStyles = createStyleSheet((colors) => ({
     fontFamily: fonts.medium
   },
   Lottie1: {
-    width: 160,
-    height: 160,
+    width: 140,
+    height: 140,
     position: 'absolute',
     transform: [{ rotate: '90deg' }],
     zIndex: -4,
-    right: '-15%'
+    right: -30,
+    justifyCOntent: 'center',
+    alignItems: 'center',
+    top: -38
   },
   Lottie2: {
-    width: 160,
-    height: 160,
+    width: 140,
+    height: 140,
     position: 'absolute',
     transform: [{ scaleX: -1 }, { rotate: '90deg' }],
     zIndex: -4,
-    left: '-15%'
+    left: -30,
+    justifyCOntent: 'center',
+    alignItems: 'center',
+    top: -38
   }
 }))

@@ -107,6 +107,15 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     setShowDepositBreakupModal(true)
   }
 
+  const onBackPress = (): void => {
+    navigation.goBack()
+  }
+
+  const onHardwareBackPress = (): boolean => {
+    goBackCallback?.()
+    return true
+  }
+
   const isRecommendedSelected = () => {
     if (recommendedPaymentMethodList?.length) {
       const isSelected = recommendedPaymentMethodList.some(item => item?.code === selectedCashMethod?.code)
@@ -194,7 +203,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                 await store.PaymentStore.getPaymentStoreData()
               }
               setDeletedCard('0')
-            } catch (error) {
+            } catch {
               setDeletedCard('0')
             }
           }
@@ -454,10 +463,15 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       setLoading(true)
       const isValid = await store.PaymentStore.validateDepositAmount()
       if (!isValid) {
-        navigation.goBack()
+        onBackPress()
       }
       setLoading(false)
     })()
+    const unsubscribe = navigation.addListener('beforeRemove', () => {
+      onHardwareBackPress()
+    })
+
+    return unsubscribe
   }, [])
 
   const RecommendedSection = useMemo(() => recommendedPaymentMethodList?.length
@@ -583,7 +597,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     <Fragment key={'VIPMembershipAmount'}>
       <CustomView style={styles.HeaderContainer}>
         <CustomText style={styles.CommonTitle}>{'ALL-IN CLUB Membership'}</CustomText>
-        <CustomText style={styles.CommonTitle}>₹{ addCommasToNumber(selectedAicPackage.discountedPrice)}</CustomText>
+        <CustomText style={styles.CommonTitle}>₹{ addCommasToNumber(selectedAicPackage?.discountedPrice)}</CustomText>
       </CustomView>
       <CustomView style={styles.TileContainer}>
         <CustomView style={styles.LeftContainer}>
@@ -595,7 +609,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             <CustomText style={styles.UserName}>{fullName}</CustomText>
           </CustomView>
 
-          <CustomText style={styles.PlanValidity}>{`${selectedAicPackage.packageName} Plan - ${getFormattedDate(membershipExpiryTime, DATE_FORMAT.Do_MMM)} - ${getFormattedDate(selectedAicPackage.validUpto, DATE_FORMAT.Do_MMM)}`}</CustomText>
+          <CustomText style={styles.PlanValidity}>{`${selectedAicPackage?.packageName} Plan - ${getFormattedDate(membershipExpiryTime, DATE_FORMAT.Do_MMM)} - ${getFormattedDate(selectedAicPackage?.validUpto, DATE_FORMAT.Do_MMM)}`}</CustomText>
         </CustomView>
 
         <CustomImage source={getImage('image_aic_logo')} style={styles.AicLogoStyle} />
@@ -651,10 +665,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       <ScreenHeader
         title={isDepositInitiated ? 'Payment Status' : 'Payment Method'}
         showBackButton={!isDepositInitiated}
-        onBackButtonPress={() => {
-          navigation.goBack()
-          goBackCallback?.()
-        }}
+        onBackButtonPress={onBackPress}
       />
       {isLoading ? (
         <Loader />

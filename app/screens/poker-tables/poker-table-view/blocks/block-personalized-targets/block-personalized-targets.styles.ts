@@ -1,5 +1,4 @@
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
-import { TABS_BUTTON_SIZE } from '../../../poker-tables.constants'
 import { BUTTON_SIDE_MARGIN, LEADERBOARD_ICON_POSITION } from '../../components/table-leaderboard-button/table-leaderboard-button.styles'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 import { Device } from '@utils'
@@ -34,7 +33,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   AOFBlockPersonalizedTargets: {
-    top: -Device.tableShift + LEADERBOARD_ICON_POSITION + TABS_BUTTON_SIZE
+    top: -Device.tableShift + LEADERBOARD_ICON_POSITION + TARGET_HEIGHT
   } as ViewStyle,
 
   PersonalizedTargetsIcon: {

@@ -4,6 +4,7 @@ import React from 'react'
 import { makeStyles } from './aic-action-history-list-item.styles'
 import { getImage, ImageType } from '@assets'
 import { ViewStyle } from 'react-native'
+import { DATE_FORMAT, getFormattedDate } from '@services'
 
 interface IAICActionHistoryListItem {
   title: string
@@ -40,7 +41,7 @@ export const AICActionHistoryListItem = React.memo((props: IAICActionHistoryList
         {!!titleSubText && (
           <CustomView>
             <CustomText style={[styles.AmountText, titleSubTextStyle]}>{titleSubText}</CustomText>
-            {!!transactionTimeRight && <CustomText style={styles.TransactionTimeText}>{transactionTimeRight}</CustomText>}
+            {!!transactionTimeRight && <CustomText style={styles.TransactionTimeText}>{getFormattedDate(transactionTimeRight, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>}
           </CustomView>
         )}
       </CustomView>

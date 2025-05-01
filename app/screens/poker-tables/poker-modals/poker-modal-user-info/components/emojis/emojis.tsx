@@ -10,6 +10,7 @@ import { colors } from '@theme'
 
 export interface EmojisProps {
   onEmojiPress: (emojiId: number) => void
+  isSelfUserAICMember: boolean
 }
 
 const EmojiListEmptyComponent: FC = () => (
@@ -22,7 +23,7 @@ const RECENT_EMOJI_SECTION_KEY = 'recent'
 
 export const Emojis = memo((props: EmojisProps) => {
 
-  const { onEmojiPress } = props
+  const { onEmojiPress, isSelfUserAICMember = false } = props
 
   const store = useStores()
 
@@ -90,18 +91,17 @@ export const Emojis = memo((props: EmojisProps) => {
   useEffect(() => {
     store.PokerTables.setSelectedEmojiSectionId(selectedSectionId)
   }, [selectedSectionId])
-  const isAicEnabledForTable = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable
+  const isAicEnabledForTable = store.AppStaticConfigStore?.aicConfig?.table?.enabled
   const renderItem = useRef(({ item }) => {
     const showNewTag = store.PokerTables.showNewTagOnEmoji(item.id)
     const isPremiumEmoji = store.PokerTables.showAicPremiumTagOnEmoji(item.id)
     if (!isAicEnabledForTable && isPremiumEmoji) return
-    const isAICMember = store.AICStore.aicMemberData.aicActiveMember
-    const isBasicMember = isPremiumEmoji && !isAICMember
+    const isBasicMember = isPremiumEmoji && !isSelfUserAICMember
     return (
       <CustomTouchableOpacity disabled={item.disabled || isBasicMember} activeOpacity={1} style={styles.EmojiContainer} onPress={() => onEmojiPress(item.id)}>
         <CustomImage style={[styles.LottieIcon, isBasicMember && styles.DisabledLottieIcon]} source={getEmojiImage(item.image)} tintColor={item.disabled ? colors.palette.grey2B : null} />
         {showNewTag ? <CustomImage style={styles.EmojiNewIcon} source={getEmojiImage('emoji_image_new_tag')} /> : null}
-        {isPremiumEmoji && <AICMemberTag isDark={true} isAICMember={isAICMember} />}
+        {isPremiumEmoji && <AICMemberTag isDark={true} isAICMember={isSelfUserAICMember} />}
       </CustomTouchableOpacity>
     )
   }).current

@@ -59,16 +59,16 @@ export const BlockAllInClub = observer(forwardRef((props: BlockAllInClubProps, r
   }).current
 
   const calculateAndDisplayPowerUpDetails = useCallback((): void => {
-    if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) return
+    if (!store.AppStaticConfigStore?.aicConfig?.table?.enabled) return
 
     const timeLeft = new Date(aicMemberData.powerUpEndTime).getTime() - Date.now()
-    const timeLeftInMins = (new Date(aicMemberData.powerUpEndTime).getTime() - Date.now()) / (1000 * 60)
+    const timeLeftInMins = timeLeft / (1000 * 60)
     const isPowerActive = aicMemberData.isPowerActive && new Date(aicMemberData.powerUpEndTime).getTime() > Date.now()
 
     if (isPowerActive && !isPowerActiveShown.current) {
       show({ header: 'Power-Up', message: 'Active', slot: TimeSlots.SlotDefault })
       isPowerActiveShown.current = true
-    } else if (timeLeft <= 0 && !isPowerEndedShown.current) {
+    } else if (timeLeft <= 0 && timeLeftInMins >= -TIME_VARIANCE && !isPowerEndedShown.current) {
       show({ header: 'Power-Up', message: 'Ended' })
       isPowerEndedShown.current = true
     } else if (isPowerActive && timeLeftInMins <= TIME_SLOTS[0] && timeLeftInMins >= TIME_SLOTS[0] - TIME_VARIANCE && timeLeftSlot.current < TimeSlots.Slot5) {
@@ -81,7 +81,7 @@ export const BlockAllInClub = observer(forwardRef((props: BlockAllInClubProps, r
       show({ header: 'Time left', message: '30 Mins', slot: TimeSlots.Slot30 })
       timeLeftSlot.current = TimeSlots.Slot30
     }
-  }, [isVisible, aicMemberData, store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable])
+  }, [isVisible, aicMemberData, store.AppStaticConfigStore?.aicConfig?.table?.enabled])
 
   useEffect(() => {
     if (isFocused && table.isReady && table.userSeated) {

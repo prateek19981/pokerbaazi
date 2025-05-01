@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 
-import { CustomButton, CustomImage, CustomText, CustomTouchableOpacity, CustomView } from '@components'
+import { CustomButton, CustomImage, CustomShimmerPlaceholder, CustomText, CustomTouchableOpacity, CustomView, ShimmerType } from '@components'
 import { useTheme } from '@theme'
 
 import { getImage } from '@assets'
@@ -53,6 +53,7 @@ export const AicDepositBottomSheet: React.FC<AicDepositBottomSheetProps> = obser
   const [paymentMode, setPaymentMode] = useState(null)
   const [paymentModeKey, setPaymentModeKey] = useState<PaymentMethodSections | null>(null)
   const [gatewayFeeComponent, setGatewayFeeComponent] = useState({})
+  const [isLoading, setIsLoading] = useState(true)
 
   const { onDeposit } = useDeposit()
 
@@ -108,21 +109,26 @@ export const AicDepositBottomSheet: React.FC<AicDepositBottomSheetProps> = obser
     )
   }
 
+  const getPaymentGatewayDetails = async (): Promise<void> => {
+    try {
+      const { customerId, paymentMode } = await store.PaymentStore.getPaymentStoreData()
+      PaymentService.init(paymentMode, errorListener, successListener)
+      await PaymentService.initSDK(customerId)
+      const upiList = await PaymentService.getAvailableUpiApps()
+      store.PaymentStore.updateUpiList(upiList)
+    } catch (error) {
+      Logger.log('Error while fetching payment store data', error)
+    }
+  }
+
   useEffect(() => {
     (async (): Promise<void> => {
-      try {
-        const { paymentMode, customerId } = await store.PaymentStore.getPaymentStoreData()
-        PaymentService.init(paymentMode, errorListener, successListener)
-        await PaymentService.initSDK(customerId)
-        const upiList = await PaymentService.getAvailableUpiApps()
-        store.PaymentStore.updateUpiList(upiList)
-      } catch (error) {
-        Logger.log('Error while fetching payment store data', error)
-      }
+      setIsLoading(true)
+      const promise = [store.PaymentStore.getAddCashAmountSuggestions(true), getPaymentGatewayDetails()]
+      await Promise.all(promise)
+      setIsLoading(false)
     })()
-    return () => {
-      PaymentService.terminate()
-    }
+    return PaymentService.terminate()
   }, [])
 
   const handleDeposit = async (): Promise<void | null> => {
@@ -286,12 +292,10 @@ export const AicDepositBottomSheet: React.FC<AicDepositBottomSheetProps> = obser
   return (
     <CustomView style={styles.MainView}>
       {walletBalance > 0 && (
-        <CustomView style={styles.FullAmountBox}>
+        <CustomTouchableOpacity style={styles.FullAmountBox} onPress={() => setUseWalletBalanceForAic(!useWalletBalanceForAic)}>
           <CustomView style={styles.TopContent}>
             <CustomView style={styles.LeftContent}>
-              <CustomTouchableOpacity onPress={() => setUseWalletBalanceForAic(!useWalletBalanceForAic)}>
-                <CustomImage style={styles.IconStyles} source={getImage(useWalletBalanceForAic ? 'image_aic_radio_checked' : 'image_aic_radio_unchecked')} />
-              </CustomTouchableOpacity>
+              <CustomImage style={styles.IconStyles} source={getImage(useWalletBalanceForAic ? 'image_aic_radio_checked' : 'image_aic_radio_unchecked')} />
               <CustomView>
                 <CustomView style={styles.PBWalletBalance}>
                   <CustomText style={styles.TextStyle1}>Use my </CustomText>
@@ -301,12 +305,14 @@ export const AicDepositBottomSheet: React.FC<AicDepositBottomSheetProps> = obser
                 <CustomText style={styles.TextStyle2}>{`Current Balance - ₹${walletBalance}`}</CustomText>
               </CustomView>
             </CustomView>
-            <CustomText style={styles.TextStyle3}>{`-₹${Math.min(walletBalance, selectedAicPackage.discountedPrice)}`}</CustomText>
+            <CustomText style={styles.TextStyle3}>{`-₹${Math.min(walletBalance, selectedAicPackage?.discountedPrice)}`}</CustomText>
           </CustomView>
-        </CustomView>
+        </CustomTouchableOpacity>
       )}
 
-      {((useWalletBalanceForAic && aicMembershipDepositAmount <= 0) || !paymentMode)
+      {isLoading && <CustomShimmerPlaceholder style={styles.Shimmer} shimmerType={ShimmerType.SHIMMER} />}
+
+      {!isLoading && (((aicMembershipDepositAmount <= 0) || !paymentMode)
         ? (<CustomView style={styles.BottomContent}>
           <CustomButton
             title={'JOIN NOW'}
@@ -330,8 +336,9 @@ export const AicDepositBottomSheet: React.FC<AicDepositBottomSheetProps> = obser
             isPaymentEnabled = {!(paymentModeKey === PaymentMethodSections.CARD && (paymentMode?.cvvLessSupport ? false : !cvv))}
             isValidDepositAmount = {true}
             isDepositLoading={isDepositLoading}
+            containerStyle={styles.PaymentBottomSheet}
           />
-        )}
+        ))}
     </CustomView>
   )
 })

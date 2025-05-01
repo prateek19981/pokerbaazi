@@ -164,7 +164,8 @@ export const styles = StyleSheet.create({
     borderWidth: 0.5,
     borderColor: colors.palette.goldCA9,
     backgroundColor: colors.palette.grey110,
-    alignItems: 'center'
+    alignItems: 'center',
+    minWidth: 80
   } as ViewStyle,
 
   ActivateContainer: {

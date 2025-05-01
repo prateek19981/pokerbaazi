@@ -1,6 +1,6 @@
 import { ACTION_HISTORY_FILTERS_DEFAULT_STATE, AICActionHistoryConfig, AicBenefitsModalType, AicPackageType, APP_ICONS, AppIconType, SNACKBAR_STATUS } from '@constants'
 import { Api, DATE_FORMAT, formatDate, Logger, RNChangeIconService } from '@services'
-import { Device } from '@utils'
+import { Device, getDifferenceInDays } from '@utils'
 import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions/with-root-store'
 
@@ -196,13 +196,16 @@ const aicActions = (self) => ({
 
   getAicPackageList: flow(function *(isAicMembershipAdded = false) {
     try {
+      self.aicPackageList = []
       const data = yield Api.getAicPackageList()
       const result = data.msg
       const aicPackageList = result?.packages
       const membershipExpiryDate = result?.membershipExpiryDate
       if (aicPackageList) {
-        self.aicPackageList = aicPackageList
-        const selectedPackage = self.aicPackageList.find((ele) => ele.isRecommended) || self.aicPackageList[0]
+        // Sort the packages array so that recommended packages appear first
+        self.aicPackageList = aicPackageList?.sort((a, b) => b.isRecommended - a.isRecommended)
+
+        const selectedPackage = self.aicPackageList[0]
         self.rootStore.PaymentStore.updatedAicMembershipData(selectedPackage, isAicMembershipAdded)
         self.rootStore.PaymentStore.setUseWalletBalanceForAic(false)
         self.membershipExpiryDate = membershipExpiryDate
@@ -216,8 +219,9 @@ const aicActions = (self) => ({
     try {
       yield self.getAicPackageList(true)
       if (self.aicPackageList.length){
-        yield self.rootStore.CashierStore.getCashierData(false, false)
-        yield self.rootStore.PaymentStore.getAddCashAmountSuggestions(true)
+        const promise = [self.rootStore.CashierStore.getCashierData(false, false)]
+        yield Promise.all(promise)
+        self.rootStore.PaymentStore.setUseWalletBalanceForAic(true)
         self.setAicBuyingModalVisible(true)
       }
       return true
@@ -240,6 +244,18 @@ export const AICModel = types
     offset: {},
     latestApiCallTime: 0,
     aicMemberData: {
+      aicMember: false,
+      aicActiveMember: false,
+      membershipExpiryDate: '',
+      powerUpUsedCount: 0,
+      totalPowerUpCount: 0,
+      isPowerActive: false,
+      powerUpStartTime: '',
+      powerUpEndTime: '',
+      totalBenefits: 0,
+      lastMonthBenefits: 0
+    },
+    aicMemberAPIData: {
       aicMember: false,
       aicActiveMember: false,
       membershipExpiryDate: '',
@@ -317,6 +333,9 @@ export const AICModel = types
 
     updateAicMemberData: (aicMemberData: IAICMemberData, isAicDataFetched = false): void => {
       self.aicMemberData = { ...self.aicMemberData, ...aicMemberData }
+      if (isAicDataFetched) {
+        self.aicMemberAPIData = { ...self.aicMemberAPIData, ...aicMemberData }
+      }
       if (!self.isAicDataFetched) self.isAicDataFetched = isAicDataFetched
     },
 
@@ -338,6 +357,18 @@ export const AICModel = types
         totalBenefits: 0,
         lastMonthBenefits: 0
       }
+      self.aicMemberAPIData = {
+        aicMember: false,
+        aicActiveMember: false,
+        membershipExpiryDate: '',
+        powerUpUsedCount: 0,
+        totalPowerUpCount: 0,
+        isPowerActive: false,
+        powerUpStartTime: '',
+        powerUpEndTime: '',
+        totalBenefits: 0,
+        lastMonthBenefits: 0
+      }
       self.isAicDataFetched = false
       self.aicPackageList = []
     }
@@ -347,5 +378,13 @@ export const AICModel = types
   .views((self) => ({
     get isPowerUpActive(): boolean {
       return self.aicMemberData?.isPowerActive && new Date(self.aicMemberData.powerUpEndTime).getTime() > Date.now()
+    },
+
+    get isMembershipNearExpiry(): boolean {
+      const { startShowRenewDays } = self.rootStore.AppStaticConfigStore.aicConfig || {}
+      const membershipExpiryDate = self.aicMemberData?.membershipExpiryDate
+
+      const daysLeftInExpiry = membershipExpiryDate ? Math.ceil(getDifferenceInDays(membershipExpiryDate)) : 0
+      return daysLeftInExpiry <= startShowRenewDays
     }
   }))

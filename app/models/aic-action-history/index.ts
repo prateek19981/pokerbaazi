@@ -1,1 +1,1 @@
-export * from './wallet-transaction-store'
+export * from './aic-action-history-store'

@@ -123,6 +123,7 @@ const NormalScreens = [
   'AICDiscountedTickets',
   'AICActionHistory',
   'AICBenefitsScreen',
+  'AICMain',
   'MoneyMaker',
   'MoneyMakerWinnersFinalTable'
 ]
@@ -183,7 +184,8 @@ const MinimisedScreens = [
   'AICDashboard',
   'AICDiscountedTickets',
   'AICActionHistory',
-  'AICBenefitsScreen'
+  'AICBenefitsScreen',
+  'AICMain'
 ]
 
 const ScreensWithCustomBottomSpace = {

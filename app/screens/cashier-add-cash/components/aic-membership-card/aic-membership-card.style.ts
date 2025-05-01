@@ -29,13 +29,13 @@ export const makeStyles = createStyleSheet((colors) => ({
   } as ViewStyle,
   MembershipContainer: {
     borderColor: colors.palette.greyE9E,
-    borderWidth: 1,
+    borderWidth: 0.5,
     borderRadius: 8,
     backgroundColor: colors.palette.white,
     flex: 1
   },
   MembershipCardSelected: {
-    borderWidth: 1,
+    borderWidth: 0.5,
     borderColor: colors.palette.transparent,
     backgroundColor: colors.palette.transparent
   },
@@ -53,7 +53,8 @@ export const makeStyles = createStyleSheet((colors) => ({
   SecondaryText: {
     fontSize: 10,
     lineHeight: 12,
-    color: colors.palette.grey373
+    color: colors.palette.grey373,
+    fontFamily: fonts.medium
   },
   TickContainer: {
     flexDirection: 'row',
@@ -61,16 +62,15 @@ export const makeStyles = createStyleSheet((colors) => ({
     gap: 4
   } as ViewStyle,
   MonthText: {
-    fontSize: 10,
-    lineHeight: 12,
+    fontSize: 12,
     fontFamily: fonts.semibold,
     color: colors.palette.grey373,
     marginBottom: 2
   } as TextStyle,
   PriceText: {
-    fontSize: 10,
-    lineHeight: 12,
-    color: colors.palette.grey373
+    fontSize: 12,
+    color: colors.palette.grey373,
+    fontFamily: fonts.semibold
   } as TextStyle,
   MarginLeft: {
     marginLeft: 12
@@ -84,7 +84,8 @@ export const makeStyles = createStyleSheet((colors) => ({
     fontFamily: fonts.bold
   } as TextStyle,
   StrikeValue: {
-    textDecorationLine: 'line-through'
+    textDecorationLine: 'line-through',
+    fontFamily: fonts.regular
   } as TextStyle,
 
   CheckBox: {

@@ -383,6 +383,7 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="ReferralStack" getComponent={() => Screens.ReferAFriend} initialParams={RAF_FROM_OTHER_NAVIGATION} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierAddCash" getComponent={() => Screens.CashierAddCash} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="AICScreen" getComponent={() => Screens.AICScreen} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="AICMain" getComponent={() => Screens.AICMain} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="AICDashboard" getComponent={() => Screens.AICDashboard} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="AICDiscountedTickets" getComponent={() => Screens.AICDiscountedTickets} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="AICActionHistory" getComponent={() => Screens.AICActionHistory} options={styles.mainScreenConfig} />

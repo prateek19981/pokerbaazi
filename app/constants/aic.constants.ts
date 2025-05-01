@@ -31,7 +31,7 @@ export const AICActionHistoryConfig = {
     requestType: 'all'
   },
   [AICActionHistoryType.POWERUPS]: {
-    title: 'Powerups',
+    title: 'Power-Ups',
     requestType: 'powerup'
   },
   [AICActionHistoryType.WITHDRAWALS]: {
@@ -43,7 +43,7 @@ export const AICActionHistoryConfig = {
     requestType: 'discounted_tickets'
   },
   [AICActionHistoryType.RAKEBACK]: {
-    title: 'Rakeback',
+    title: 'Cashback',
     requestType: 'rakeback'
   }
 }

@@ -32,6 +32,13 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between'
   } as ViewStyle,
 
+  DiscountTextContainerReverse: {
+    flex: 1,
+    flexDirection: 'row-reverse',
+    justifyContent: 'space-between',
+    marginLeft: 8
+  } as ViewStyle,
+
   DiscountContainerLeft: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -73,9 +80,10 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   InfoIcon: {
-    color: colors.palette.black,
-    fontWeight: 'bold',
-    marginLeft: 4
+    marginLeft: 4,
+    width: 12,
+    height: 12,
+    color: colors.palette.black
   } as TextStyle,
 
   MemberIcon: {

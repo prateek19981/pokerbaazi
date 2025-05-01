@@ -83,5 +83,31 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
     paddingHorizontal: 16,
     paddingBottom: 30,
     backgroundColor: colors.palette.white
-  } as ViewStyle
+  } as ViewStyle,
+
+  Shimmer: {
+    width: Device.screenWidth,
+    height: 78,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: colors.palette.greyE9E,
+    backgroundColor: colors.palette.white
+  },
+
+  PaymentBottomSheet: {
+    elevation: 0,
+    shadowColor: colors.palette.white,
+    shadowOpacity: 0,
+
+    ...(Device.isIOS
+      ? {
+        shadowOffset: {
+          width: 0,
+          height: 0
+        },
+        shadowOpacity: 0,
+        shadowRadius: 0
+      }
+      : {})
+  }
 }))

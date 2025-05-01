@@ -50,7 +50,7 @@ const AicIconChangeModal: React.FC<AicIconChangeModalProps> = ({ isVisible, onMo
         </CustomView>
         <CustomView style={styles.InnerContainer2}>
           <CustomView style={styles.TransitionContainer}>
-            <CustomText style={styles.BodyTextStyle}>{'Upgrade your app icon to the exclusive\nALL-IN CLUB icon.'}</CustomText>
+            <CustomText style={styles.BodyTextStyle}>{'Upgrade to the exclusive ALL-IN CLUB icon'}</CustomText>
             <CustomView style={styles.PokerBaaziLogo}>
               <CustomImage source={getImage('image_aic_pb_blue_logo')} style={styles.PokerBaaziLogoBlue} />
               <CustomImage source={getImage('image_aic_arrow')} style={styles.PokerBaaziLimitChangeArrow} resizeMode={'contain'} />

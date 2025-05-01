@@ -79,7 +79,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
   const [activeTab, setActiveTab] = useState<TABLE_PLAYER_STATS_TAB_ITEMS>()
   const [trophyList, setTrophyList] = useState<PlayerTrophyListData[]>([])
 
-  const { isOpponent, userSeated, isOFC, gameAnonymous } = playerInfoModalData
+  const { isOpponent, userSeated, isOFC, gameAnonymous, isSelfUserAICMember = false } = playerInfoModalData
 
   const getPlayerNote = useRef(async () => {
     if (playerInfoModalDataRef.current?.isOpponent && !playerInfoModalDataRef.current?.gameAnonymous && !playerInfoModalDataRef.current?.isOFC) {
@@ -245,7 +245,8 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
       skillScore: -1,
       skillScoreRankDiff: 0,
       skillScoreScoreDiff: 0,
-      skillScoreRank: 0
+      skillScoreRank: 0,
+      isSelfUserAICMember: store.AICStore.aicMemberData?.aicActiveMember ?? false
     }
     setPlayerInfoModalData(data)
     playerInfoModalDataRef.current = data
@@ -299,7 +300,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
       const color = updatedNoteCurrentData?.activeColorIndex ? NoteColorTags[index] : ''
       const isSuccess = await updatePlayerNotes(null, color)
       if (gameState) {
-        trackCustomEventFirebase(TRACK_EVENTS.COLOR_TAGGED, store.AuthStore, {
+        trackCustomEventFirebase(TRACK_EVENTS.COLOR_TAGGED, store.AuthStore.userTypeInfo, {
           color_code: color,
           clicked_item_text: color ? 'select' : 'unselect',
           table_id: store.PokerTables.activeTable?.roomId,
@@ -320,7 +321,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
     const table = currentTable.current
     const gameState = table?.c?.gameState
 
-    trackCustomEventFirebase(TRACK_EVENTS.GAME_THROWABLE_CLICKED, store.AuthStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_THROWABLE_CLICKED, store.AuthStore.userTypeInfo, {
       emojiId: objectId,
       oppponentUserId: playerInfoModalCurrentData?.userId
     })
@@ -332,7 +333,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
 
   const onEmojiPress = useRef((emojiId: number) => {
     const table = currentTable.current
-    trackCustomEventFirebase(TRACK_EVENTS.GAME_EMOJI_CLICKED, store.AuthStore, { emojiId })
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_EMOJI_CLICKED, store.AuthStore.userTypeInfo, { emojiId })
     store.PokerTables.setEmojiFrequency(emojiId)
     hide()
     table?.c.sendEmoji(emojiId)
@@ -348,7 +349,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
       const gameState = table?.c?.gameState
       const isSuccess = await updatePlayerNotes(newNote, null)
       if (gameState) {
-        trackCustomEventFirebase(TRACK_EVENTS.NOTES_ADDED, store.AuthStore, {
+        trackCustomEventFirebase(TRACK_EVENTS.NOTES_ADDED, store.AuthStore.userTypeInfo, {
           note: newNote,
           clicked_item_text: 'SAVE',
           table_id: table?.roomId,
@@ -484,11 +485,11 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
       }
 
       if (ThrowingObjects) {
-        return <ThrowingObjects onThrowingObjectPress={onThrowingObjectPress} />
+        return <ThrowingObjects isSelfUserAICMember={isSelfUserAICMember} onThrowingObjectPress={onThrowingObjectPress} />
       }
     }
     return null
-  }, [isOpponent, userSeated])
+  }, [isOpponent, userSeated, isSelfUserAICMember])
 
   const EmojisComponent = useMemo(() => {
     if (isOpponent) {
@@ -498,11 +499,11 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
         Emojis = require('./components/emojis/emojis').Emojis
       }
       if (Emojis) {
-        return <Emojis onEmojiPress={onEmojiPress} />
+        return <Emojis isSelfUserAICMember={isSelfUserAICMember} onEmojiPress={onEmojiPress} />
       }
     }
     return null
-  }, [isOpponent])
+  }, [isOpponent, isSelfUserAICMember])
 
   const PlayerNotesEditComponent = useMemo(() => {
     if (playerInfoModalData.isOFC) return null

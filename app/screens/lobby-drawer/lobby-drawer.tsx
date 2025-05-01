@@ -276,7 +276,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
             <CustomTouchableOpacity
               testID={'lobby-drawer-winners'}
               style={styles.Button}
-              onPress={() => onPressNavigateToScreen(aicMemberData?.aicActiveMember ? 'AICDashboard' : 'AICScreen')}
+              onPress={() => onPressNavigateToScreen('AICMain')}
             >
               <CustomImage source={getImage('image_aic_drawer_icon')} style={styles.AicIcon} />
               <CustomText style={styles.MenuItemText}>ALL-IN CLUB</CustomText>

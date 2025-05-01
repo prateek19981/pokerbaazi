@@ -1,7 +1,5 @@
 export const aicConfig = {
-  isAicEnabledForTourneyLobby: false,
-  isAicEnabledForTable: false,
-  powerUpHours: 12,
+  isAicEnabled: false,
   aicInfoPopUpMaxCount: 1,
   invitationLetterMessage:
     'You’ve been upgraded to the ALL-IN CLUB\n—a premium, invite-only experience.\n\nUnlock:\n ·  Enhanced gameplay\n ·  Exclusive perks\n ·  Premium benefits.\n\nDive right in, explore and make the most of your\nALL-IN CLUB privileges.\n\nLet the games begin!',
@@ -14,6 +12,7 @@ export const aicConfig = {
   buttonTopText: 'Update your app to experience AIC',
   startShowRenewDays: 7,
   stopShowRenewDaysHome: 3,
+  showAicWidgetValueHome: 10,
   aicSections: {
     discountedTickets: true,
     changeAppIcon: true,
@@ -23,56 +22,26 @@ export const aicConfig = {
   aicBannersConfig: {
     aicEmoji: {
       title: 'EXCLUSIVE EMOJIS',
+      headerTitle: 'EMOJIS',
+      headerSubTitle: 'EXCLUSIVE',
       show: true,
       imageStyle: { width: 140, height: 140 }
     },
     aicTheme: {
       title: 'EXCLUSIVE THROWABLES',
+      headerTitle: 'THROWABLES',
+      headerSubTitle: 'EXCLUSIVE',
       show: true,
       imageStyle: { width: 140, height: 140 }
     },
     aicAvatar: {
       title: 'EXCLUSIVE AVATARS',
+      headerTitle: 'AVATARS',
+      headerSubTitle: 'EXCLUSIVE',
       show: true,
       imageStyle: { width: 100, height: 100 }
     }
   },
-  isAicEnabled: false,
-  infoModalMessages: {
-    allInClub: {
-      message1: 'ALL-IN CLUB is a premium membership plan which can be availed only by receiving an invite.',
-      message2: 'Unlock exclusive privileges with an invite-only membership plan'
-    },
-    powerUp: {
-      message1: 'Power-Ups is an exclusive ALL-IN CLUB feature that lets you enjoy a boosted Cashback.',
-      message2: 'Activate Power-Up mode and boost your earned cashback.'
-    }
-  },
-  discountChipAIC: 'ALL-IN CLUB',
-  discountChipNonAIC: 'Get this at Special Price',
-  allInClub: 'ALL-IN CLUB',
-  aicJoinButtonText: 'Join Now',
-  aicJoinViewMoreText: 'View More',
-  aicBuyinModalHeading: 'Join the ALL-IN CLUB',
-  aicBuyinModalSubHeading1: 'Discounted buy-ins for ALL-IN CLUB Members',
-  aicBuyinModalSubHeading2: 'ALL-IN CLUB Privileges',
-  aicBuyinModalFooterText: 'This is an invite only membership',
-  aicDiscountTitle: 'ALL-IN CLUB Discount Applicable',
-  discountExcludeMsg: 'Discounts Exclude Re-buys',
-  aicBuyinBenefits: [
-    {
-      icon: 'image_rakeback_icon',
-      text: 'Up to 10% cashback on all gameplay'
-    },
-    {
-      icon: 'aic_gaming_experience_icon_white',
-      text: 'Access exclusive emojis & throwables'
-    },
-    {
-      icon: 'aic_power_up_icon',
-      text: 'Enjoy 3 power-ups to boost cashback'
-    }
-  ],
   aicFaqs: [
     {
       id: 0,
@@ -89,7 +58,7 @@ export const aicConfig = {
     {
       id: 2,
       title: 'How do Power-Ups work, and what happens after they expire?',
-      content: 'Power-Ups double your cashback (up to 10%) for 12 hours. You get 3 Power-Ups every 30 days that can be activated anytime from the side drawer. Once activated, they cannot be paused or reused. After they expire, your cashback returns to the standard ALL-IN CLUB rate.'
+      content: 'Power-Ups double your cashback (up to 10%) for 12 hours. You get 3 Power-Ups every 30 days that can be activated anytime. Once activated, they cannot be paused or reused. After they expire, your cashback returns to the standard ALL-IN CLUB rate.'
     },
     {
       id: 3,
@@ -106,5 +75,47 @@ export const aicConfig = {
       title: 'What happens if I don’t use all my Power-Ups in a cycle?',
       content: 'Unused Power-Ups are not carried forward. Your quota of 3 Power-Ups resets every 30 days, regardless of whether you\'re on a monthly or quarterly plan.'
     }
-  ]
+  ],
+  table: {
+    enabled: false,
+    powerUpHours: 12,
+    infoModalMessages: {
+      allInClub: {
+        message1: 'Unlock a world of exclusive rewards and priority benefits with the ALL-IN CLUB membership.'
+      },
+      powerUp: {
+        message1: 'Power-Ups is an exclusive ALL-IN CLUB feature that lets you enjoy a boosted Cashback.',
+        message2: 'Activate Power-Up mode and boost your earned cashback.'
+      }
+    }
+  },
+  tourney: {
+    enabled: false,
+    discountChipAIC: 'ALL-IN CLUB',
+    discountChipNonAIC: 'Get this at Special Price',
+    aicJoinButtonText: 'Join Now',
+    aicJoinViewMoreText: 'View More',
+    aicBuyinModalHeading: 'Join the ALL-IN CLUB',
+    aicBuyinModalSubHeading1: 'Discounted buy-ins for ALL-IN CLUB Members',
+    aicBuyinModalSubHeading2: 'ALL-IN CLUB Privileges',
+    aicBuyinModalFooterText: 'This is an invite only membership',
+    discountExcludeMsg: 'Discounts Exclude Re-buys',
+    discountAvailedMsg: 'You have already utilized your ALL-IN CLUB discount',
+    discountAvailedJoinMsg: 'Join now at original price of',
+    refundInfo: 'Refund will reflect registration discounts',
+    aicBuyinBenefits: [
+      {
+        icon: 'image_rakeback_icon',
+        text: 'Up to 10% cashback on all gameplay'
+      },
+      {
+        icon: 'aic_gaming_experience_icon_white',
+        text: 'Access exclusive emojis & throwables'
+      },
+      {
+        icon: 'aic_power_up_icon',
+        text: 'Enjoy 3 power-ups to boost cashback'
+      }
+    ]
+  }
 }

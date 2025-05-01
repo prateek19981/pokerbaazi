@@ -3,7 +3,7 @@ import { Keyboard, View } from 'react-native'
 import Animated, { SlideInDown } from 'react-native-reanimated'
 
 import { CustomButton, CustomImage, CustomKeyboardAvoidingView, CustomLinearGradient, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
-import { AicPackageType, PaymentMethodModes, TransactionSuccessRate } from '@constants'
+import { AicPackageType, TransactionSuccessRate } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { addCommasToNumber, Device, getCardImage, getCardType, getCardTypeFormLogo, payOptionImageName } from '@utils'
@@ -30,10 +30,11 @@ interface DepositBottomSheetProps {
   isDepositLoading: boolean
   cvvLessSupport?: boolean
   selectedAicPackage?: AicPackageType | null
+  containerStyle?: ObjectType
 }
 
 export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
-  const { onDepositPress, show, netPayAmount, addToWalletAmount = 0, paymentMode, setCvv, showCvv, cvvLessSupport, onPayUsingPress, gstBonus, isPaymentEnabled, isDepositLoading, selectedAicPackage = null } = props
+  const { onDepositPress, show, netPayAmount, addToWalletAmount = 0, paymentMode, setCvv, showCvv, cvvLessSupport, onPayUsingPress, gstBonus, isPaymentEnabled, isDepositLoading, selectedAicPackage = null, containerStyle = {} } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
@@ -85,7 +86,7 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
     <CustomKeyboardAvoidingView behavior="padding" enabled={enabledKeyboardAvoiding}>
       {show
         ? (<Animated.View entering={SlideInDown.springify().damping(17)} style={styles.SheetContainer}>
-          <CustomTouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()} style={styles.SheetView}>
+          <CustomTouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()} style={[styles.SheetView, containerStyle]}>
             {selectedAicPackage && <AicSubscriptionCard membershipPrice={selectedAicPackage?.discountedPrice} validTillDate={selectedAicPackage?.validUpto} packageName={selectedAicPackage?.packageName} walletAmount={addToWalletAmount} />}
             {!!gstBonus && <CustomLinearGradient
               colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']}

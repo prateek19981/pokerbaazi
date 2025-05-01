@@ -266,7 +266,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.blackdull2,
-    marginLeft: 4,
+    marginRight: 4,
     textDecorationLine: 'line-through'
   } as TextStyle,
 
@@ -280,7 +280,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     flexDirection: 'row',
     alignItems: 'center',
-    height: 23,
+    height: 24,
     position: 'relative',
     borderRadius: 4,
     borderWidth: 0.2,
@@ -312,6 +312,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 7,
     gap: 5
   } as ViewStyle,
 
@@ -368,5 +369,47 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.semibold,
     textAlign: 'center'
-  }
+  },
+
+  AlertContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    width: '100%',
+    borderWidth: 1,
+    borderBottomRightRadius: 4,
+    borderBottomLeftRadius: 4,
+    borderTopColor: colors.palette.transparent,
+    borderBottomColor: colors.palette.black10,
+    borderLeftColor: colors.palette.black10,
+    borderRightColor: colors.palette.black10,
+    gap: 7,
+    marginTop: -8,
+    marginBottom: 10,
+    paddingHorizontal: 5,
+    paddingVertical: 6
+  },
+  SuccessAlert: {
+    backgroundColor: colors.palette.successLight
+  } as ViewStyle,
+
+  ErrorAlert: {
+    flexWrap: 'wrap'
+  } as ViewStyle,
+
+  WarningContainer: {
+    maxWidth: '10%'
+  },
+  WarnMsgContainer: {
+    maxWidth: '90%'
+  },
+  AlertText: {
+    fontSize: 12,
+    color: colors.palette.grey909
+  } as TextStyle,
+
+  WarningSign: {
+    height: 16,
+    width: 16
+  } as ImageStyle
 })

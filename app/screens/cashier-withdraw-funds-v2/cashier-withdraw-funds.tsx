@@ -69,6 +69,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const { tdsPromotionPopupViewCount, updateTdsPromotionPopupViewCount } = store.AppStateStore
   const tdsPromotionPopupMaxViewCount = store.AppStaticConfigStore?.cashierConfig.tdsPromotionPopupMaxViewCount || 2
   const { account: bankDetails } = store.UserStore
+  const { aicMemberData } = store.AICStore
   const { getWithdrawStreakEnableActiveTargets } = store.PersonalisedTargetStoreV2
   const [showTdsPromoPopUp, setShowTdsPromoPopUp] = useState(false)
   const isTdsBonusActive = tdsBonus.isActive && new Date(tdsBonus.validTill).getTime() > Date.now()
@@ -97,7 +98,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const totalFreeWithdrawCount = aicWithdrawData?.totalWithdrawCount + normalFreeMonthlyWithdrawCount
   const availableFreeWithdrawCount = totalFreeWithdrawCount - aicWithdrawData?.usedWithdrawCount - normalFreeMonthlyWithdrawConsumedCount
-  const isLessThanMonthPackage = getDifferenceInDays(aicWithdrawData?.expiryDate, aicWithdrawData?.membershipStartDate) < 30
+  const isLessThanMonthPackage = Math.ceil(getDifferenceInDays(aicWithdrawData?.expiryDate, aicWithdrawData?.membershipStartDate)) < 30
 
   useEffect(() => {
     ;(async () => {
@@ -387,7 +388,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           screenId={screenId}
           onClickWithdraw={onClickWithdraw}
         />
-        {(isAicRenewEnabled || !aicWithdrawData?.aicMember) ? <AicRenewComponent isFromWithdrawScreen={true} isAicMember={aicWithdrawData?.aicMember} expiryDate={aicWithdrawData?.expiryDate} amountSaved={aicWithdrawData?.withdrawalFeeSaved} /> : <AicWithdrawCount totalWithdrawCount={aicWithdrawData?.totalWithdrawCount + normalFreeMonthlyWithdrawCount} availableWithdrawCount={availableFreeWithdrawCount} onInfoPress={() => setIsCountModalVisible(true)} isLessThanMonthPackage={isLessThanMonthPackage} />}
+        {(isAicRenewEnabled || !aicWithdrawData?.aicMember) ? <AicRenewComponent isAicMember={aicWithdrawData?.aicMember} expiryDate={aicWithdrawData?.expiryDate} amountSaved={aicMemberData?.totalBenefits} /> : <AicWithdrawCount totalWithdrawCount={aicWithdrawData?.totalWithdrawCount + normalFreeMonthlyWithdrawCount} availableWithdrawCount={availableFreeWithdrawCount} onInfoPress={() => setIsCountModalVisible(true)} isLessThanMonthPackage={isLessThanMonthPackage} />}
         {isTdsBonusActive && (
           <TdsPromotionProgress
             withdrawCount={tdsBonus.totalCount}

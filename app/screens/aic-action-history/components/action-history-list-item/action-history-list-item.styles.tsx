@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const makeStyles = (colors: any) =>
@@ -53,12 +53,30 @@ export const makeStyles = (colors: any) =>
     WithdrawAmountText: {
       color: colors.palette.gre7A7,
       fontSize: 12,
-      flex: 1
+      flex: 1,
+      fontFamily: fonts.medium
     },
     WithdrawAmountValue: {
       color: colors.palette.gre7A7,
       fontSize: 12,
       fontFamily: fonts.semibold
+    },
+    TotalCashbackText: {
+      fontSize: 12,
+      fontFamily: fonts.semibold,
+      textTransform: 'capitalize',
+      color: colors.palette.black,
+      flex: 1
+    },
+    AmountText: {
+      fontSize: 14,
+      fontFamily: fonts.semibold,
+      color: colors.palette.black
+    },
+    AmountTextValue: {
+      fontSize: 14,
+      color: colors.palette.gre7A7,
+      fontFamily: fonts.medium
     },
     BottomInfoContainer: {
       backgroundColor: colors.palette.greyECF,
@@ -87,22 +105,22 @@ export const makeStyles = (colors: any) =>
     },
     RakebackContainer: {
       marginHorizontal: 16,
-      marginBottom: 12
+      marginBottom: 8
     },
     RakebackDetailsRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      marginVertical: 5
+      marginVertical: 4
     },
     DividerContainer: {
       overflow: 'hidden',
       height: 1,
-      marginBottom: 10
+      marginBottom: 8
     } as ViewStyle,
 
     DashedDivider: {
       borderStyle: 'dashed',
       borderWidth: 1,
-      borderColor: colors.palette.greyD3D
+      borderColor: colors.palette.greyD0
     } as ViewStyle
   })

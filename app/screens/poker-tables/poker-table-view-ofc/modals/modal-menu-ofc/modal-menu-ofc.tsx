@@ -250,7 +250,7 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
       id: bottomSheetId,
       header: '',
       message: '',
-      children: <ActivatePowerUpPopUp onCancel={onCancel} handleProceed={handleProceed} powerUpHours={store.AppStaticConfigStore?.aicConfig?.powerUpHours} />,
+      children: <ActivatePowerUpPopUp onCancel={onCancel} handleProceed={handleProceed} powerUpHours={store.AppStaticConfigStore?.aicConfig?.table?.powerUpHours} />,
       snapPoints: [240],
       backgroundStyle: styles.BottomSheetBackgroundStyle,
       animationConfigs: { duration: 300 },
@@ -283,7 +283,7 @@ const ModalMenuOFCComponent: React.FunctionComponent<ModalMenuOFCComponentProps>
       <Divider style={styles.Divider} />
 
       <GestureScrollView>
-        {store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable &&
+        {store.AppStaticConfigStore?.aicConfig?.table?.enabled &&
           (store.AICStore.aicMemberData.aicActiveMember ||
             (store.AICStore.aicMemberData?.isPowerActive &&
               new Date(store.AICStore.aicMemberData?.powerUpEndTime).getTime() > Date.now()

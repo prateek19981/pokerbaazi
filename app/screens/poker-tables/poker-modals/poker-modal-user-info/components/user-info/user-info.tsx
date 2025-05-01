@@ -15,6 +15,7 @@ import {
 } from '@components'
 import { ACTIVE_AVATAR, GameVariants } from '@constants'
 import { IAICMemberData, PokerTableType, useStores } from '@models'
+import { topRanks } from '@services'
 import { colors } from '@theme'
 import { Device, getGameListType, getSuperScript, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import React, { FC, memo, useMemo } from 'react'
@@ -22,7 +23,7 @@ import { View } from 'react-native'
 import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
 import { FadeIn, FadeInLeft, FlipInXUp, ZoomIn } from 'react-native-reanimated'
 
-import { getAvatarRing } from '../../../../poker-table-view/blocks/block-player/components'
+import { getAvatarRingImageName } from '../../../../poker-table-view/blocks/block-player/components'
 import { PlayerInfoData } from '../../poker-modal-user-info.props'
 import { PoyScore } from '../poy-score/poy-score.tsx'
 import { styles } from './user-info.styles'
@@ -141,10 +142,8 @@ export const UserInfo = memo((props: UserInfoProps) => {
   const showNPCRing = npcEnabled && isTourney && !!store?.AppStateStore?.npcTopRankers?.[userId]
 
   const displayUsername = username.substring(0, 15)
-  const lbRankImage = images[getAvatarRing(lbRank)]
-  const showLbRank = !isOFC && [1, 2, 3].includes(lbRank) && lbRankImage
 
-  const ContextMenuActionsLB: Array<ContextMenuAction> = showLbRank
+  const ContextMenuActionsLB: Array<ContextMenuAction> = !isOFC && topRanks.includes(lbRank)
     ? [
       {
         title: `Running ${lbRank}${getSuperScript(lbRank)} in ${isTourney ? 'Tournament' : 'Leaderboard'}`,
@@ -152,8 +151,6 @@ export const UserInfo = memo((props: UserInfoProps) => {
       }
     ]
     : []
-
-  const seatFrame = useMemo((): CustomImageSource => (showLbRank ? lbRankImage : images.image_frame_avatar), [lbRankImage, showLbRank])
 
   const UserAvatarView = (): React.JSX.Element => (
     <>
@@ -171,7 +168,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
         dropdownMenuMode={true}
         previewBackgroundColor={colors.palette.transparent}
       >
-        <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={seatFrame} />
+        <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={getImage(getAvatarRingImageName(lbRank, aicData?.isPowerActive))} />
       </ContextMenu>
       {!isOpponent
         ? (
@@ -184,7 +181,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
   )
 
   const handleAICInfoModal = (isPowerUp = false): void => {
-    const { powerUp, allInClub } = store.AppStaticConfigStore.aicConfig?.infoModalMessages || {}
+    const { powerUp, allInClub } = store.AppStaticConfigStore.aicConfig?.table?.infoModalMessages || {}
     const message = isPowerUp ? powerUp?.message1 : allInClub?.message1
     const message2 = isPowerUp ? powerUp?.message2 : allInClub?.message2
     onPressAICGameInfo(true, isPowerUp, isLoggedUserAICMember, '', message, message2)
@@ -206,7 +203,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
     )
   }
 
-  const isAicEnabledForTable = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable
+  const isAicEnabledForTable = store.AppStaticConfigStore?.aicConfig?.table?.enabled
   const isActiveAicMember = useMemo(
     () => aicData?.aicActiveMember && new Date(aicData?.membershipExpiryDate).getTime() >= Date.now(),
     [aicData]

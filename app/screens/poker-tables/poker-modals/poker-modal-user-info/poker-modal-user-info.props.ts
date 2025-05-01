@@ -7,6 +7,7 @@ import { IPlayerNote } from './poker-modal-user-info.utils'
 
 export interface PlayerInfoData {
   seatId: number
+  isSelfUserAICMember: boolean
   isOpponent: boolean
   gameAnonymous: boolean
   isAllInFold: boolean
@@ -94,7 +95,8 @@ export const InitialPlayerInfoData: PlayerInfoData = {
   skillScore: -1,
   skillScoreRankDiff: 0,
   skillScoreScoreDiff: 0,
-  skillScoreRank: 0
+  skillScoreRank: 0,
+  isSelfUserAICMember: false
 }
 
 export const InitialNoteData: IPlayerNote = {

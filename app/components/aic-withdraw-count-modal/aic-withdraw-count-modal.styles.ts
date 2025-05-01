@@ -87,12 +87,12 @@ export const makeStyles = (colors: any) =>
       flexDirection: 'row',
       alignItems: 'center'
     },
-    InfoText: { color: colors.palette.grey373, fontSize: 12, lineHeight: 18, fontFamily: fonts.semibold},
-    InfoSubText: {color: colors.palette.gre7A7, fontSize: 10, marginTop: 8, fontFamily: fonts.medium},
-    BoldText: {color: colors.palette.gre7A7, fontSize: 10, marginTop: 8, fontFamily: fonts.bold},
-    CountText: { color: colors.palette.orange61, fontSize: 12, lineHeight: 18, fontFamily: fonts.semibold},
-    RedText: {color: colors.palette.redAE3},
-    GreyText: {color: colors.palette.grey373},
+    InfoText: { color: colors.palette.grey373, fontSize: 12, lineHeight: 18, fontFamily: fonts.semibold },
+    InfoSubText: { color: colors.palette.gre7A7, fontSize: 10, marginTop: 4, fontFamily: fonts.medium },
+    BoldText: { color: colors.palette.gre7A7, fontSize: 10, marginTop: 8, fontFamily: fonts.bold },
+    CountText: { color: colors.palette.orange61, fontSize: 12, lineHeight: 18, fontFamily: fonts.semibold },
+    RedText: { color: colors.palette.redAE3 },
+    GreyText: { color: colors.palette.grey373 },
     HeaderIcon: {
       width: 40,
       height: 40

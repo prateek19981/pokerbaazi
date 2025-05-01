@@ -26,7 +26,6 @@ import { translate } from '@translate'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { PokerModalUserInfoUtils } from '../../poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
 import { InitialMessageData, ModalInfoOFCInterface } from '../modals'
-import { colors } from '@theme'
 import { GamePlayerRef } from '../blocks'
 
 export const useGameEvents = (
@@ -66,7 +65,7 @@ export const useGameEvents = (
     }
   }, [table])
 
-  const play = useCallback(async (sound: SoundType, force = false) => {
+  const play = useCallback((sound: SoundType, force = false) => {
     try {
       if (table.isAudible && !store.isAppMinimized) {
         AudioPlayer.playSound(sound, force)
@@ -356,7 +355,7 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.Players) {
-        params.forEach(async (user) => {
+        params.forEach((user) => {
           const player = blocks.players?.current?.getByIndex(user.seatId)
           if (player) {
             player.setUsername(user?.name)
@@ -428,7 +427,7 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.AicCheckPowerUpStatus) {
-        if (!gameState || !store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) {
+        if (!gameState || !store.AppStaticConfigStore?.aicConfig?.table?.enabled) {
           return
         }
         blocks.allInClub?.current?.calculateAndDisplayPowerUpDetails()
@@ -447,18 +446,17 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.AicSelfPowerUp) {
-        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) return
+        if (!store.AppStaticConfigStore?.aicConfig?.table?.enabled) return
         modals.aicPowerUp?.current?.show()
-        play('aicSelfPowerUp').then(() => {})
       }
 
       else if (event === OpenFaceEvents.AicSelfPowerUpEnded) {
-        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) return
+        if (!store.AppStaticConfigStore?.aicConfig?.table?.enabled) return
         table.c?.fireAnimationEvent(OpenFaceEvents.AicCheckPowerUpStatus, { showPowerUpAnimation: true, powerUpAnimationEnded: true })
       }
 
       else if (event === OpenFaceEvents.AicGetLatestStatus) {
-        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) {
+        if (!store.AppStaticConfigStore?.aicConfig?.table?.enabled) {
           return
         }
         const eventParams: AicGetLatestStatus = params || {}
@@ -471,7 +469,7 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.AicUpdateLatestStatus) {
-        if (!gameState || !store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) {
+        if (!gameState || !store.AppStaticConfigStore?.aicConfig?.table?.enabled) {
           return
         }
         if ((params.seatId === 0 || params.seatId)) {
@@ -761,7 +759,7 @@ export const useGameEvents = (
 
         const data: ModalInfoOFCInterface = InitialMessageData
         switch (params.infoType) {
-          case 'maintenance' : {
+          case 'maintenance': {
             const hands = params.info.handRemaining ?? 0
             data.title = 'Maintenance update'
             data.message = `Server is going for maintenance after ${hands} hand${hands > 1 ? 's' : ''}`
@@ -769,7 +767,7 @@ export const useGameEvents = (
             data.time = 4000
             break
           }
-          case 'table_closed' : {
+          case 'table_closed': {
             data.title = 'Table closed'
             data.message = 'OFP Games will be unavailable for the next 15-20 mins for server maintenance'
             break

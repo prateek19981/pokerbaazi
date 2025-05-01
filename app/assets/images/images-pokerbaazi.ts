@@ -438,6 +438,7 @@ export const AllImages = [
   'aic_self_power_up_border',
   'aic_power_up_glow',
   'aic_power_up_rocket',
+  'aic_power_up_particles',
 
   //   Leaderboard
   'leaderboard_round',
@@ -506,6 +507,10 @@ export const AllImages = [
   'image_third_rank',
   'instant_withdraw_rounded_background',
   'pineapple_blue',
+  'image_frame_avatar',
+  'image_frame_avatar_lb_1',
+  'image_frame_avatar_lb_2',
+  'image_frame_avatar_lb_3',
 
   'declaration_icon',
   'edit_hand_icon',
@@ -980,6 +985,7 @@ export const AllImages = [
   'lock_icon',
   'aic_discount_chip_bg_with_pattern',
   'aic_warning_sign',
+  'aic_discount_chip_bg_reverse',
   'image_aic_left_lines',
 
   //The Moneymaker 2025
@@ -1413,6 +1419,10 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'ring_rank_4': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/ring-rank-4.webp`)
     case 'text_congratulations': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/leaderboard/text-congratulations.webp`)
     case 'avatar_ring_rank_1': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/avatar-ring-rank-1.webp`)
+    case 'image_frame_avatar': return getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/avatar-ring.webp'))
+    case 'image_frame_avatar_lb_1': return getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/avatar-ring-lb-1.webp'))
+    case 'image_frame_avatar_lb_2': return getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/avatar-ring-lb-2.webp'))
+    case 'image_frame_avatar_lb_3': return getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/avatar-ring-lb-3.webp'))
 
     // All-In Club
     case 'aic_member_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-member-icon.webp`)
@@ -1432,8 +1442,10 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'aic_self_power_up_border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-self-power-up-border.webp`)
     case 'aic_power_up_glow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-glow.webp`)
     case 'aic_power_up_rocket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-rocket.webp`)
+    case 'aic_power_up_particles': return getSource(require('./all-in-club/aic-power-up-particles.webp'))
     case 'aic_membership_pattern': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-membership-pattern.webp`)
     case 'aic_discount_chip_bg_with_pattern': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-discount-chip-bg-with-pattern.webp`)
+    case 'aic_discount_chip_bg_reverse': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-discount-chip-bg-reverse.webp`)
     case 'aic_warning_sign': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-warning-sign.webp`)
     case 'aic_discount_chip_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-discount-chip-bg.webp`)
     case 'aic_membership_chip_pattern': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/membership-chip-pattern.webp`)
@@ -1938,10 +1950,10 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
 
     //pokertv
     case 'ptv_no_content': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/ptv-no-content.webp`)
-    case 'poker_tv_tab_icon':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/poker-tv-tab-icon.webp`)
-    case 'poker_tv_tab_icon_focused':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/poker-tv-tab-icon-focused.webp`)
-    case 'learn_tab_icon':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/learn-tab-icon.webp`)
-    case 'learn_tab_icon_focused':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/learn-tab-icon-focused.webp`)
+    case 'poker_tv_tab_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/poker-tv-tab-icon.webp`)
+    case 'poker_tv_tab_icon_focused': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/poker-tv-tab-icon-focused.webp`)
+    case 'learn_tab_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/learn-tab-icon.webp`)
+    case 'learn_tab_icon_focused': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/learn-tab-icon-focused.webp`)
     case 'learn_widget_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/learn-widget-image.webp`)
 
     default: return null

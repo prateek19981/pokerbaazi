@@ -9,17 +9,17 @@ interface IDepositTimer {
 }
 
 const PaymentPolling = observer((props: IDepositTimer) => {
-  const { refreshTransactionList, transactionType } = props
+  const { refreshTransactionList } = props
 
   const store = useStores()
   const { pendingTransactions } = store.WalletTransactionStore
 
   const timer = useRef(null)
 
-  const startPaymentStatusPolling = async () => {
+  const startPaymentStatusPolling = () => {
     if (timer.current) return null
     timer.current = setInterval(async () => {
-      const shouldRefreshTransactionList = await store.WalletTransactionStore.getPendingTransactionsStatus(transactionType)
+      const shouldRefreshTransactionList = await store.WalletTransactionStore.getPendingTransactionsStatus()
       if (shouldRefreshTransactionList) {
         refreshTransactionList()
       }

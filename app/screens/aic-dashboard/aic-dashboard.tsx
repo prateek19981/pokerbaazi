@@ -12,10 +12,10 @@ import {
   Icon,
   ReanimatedScrollView,
   ScreenHeader,
-  LoadProgress,
+  LoadProgressV2,
   AICWithdrawCountModal
 } from '@components'
-import { StoreRef, useStores } from '@models'
+import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { HEADER_HEIGHT } from '@constants'
@@ -168,7 +168,7 @@ export const AICDashboard: React.FC = observer(() => {
   const availableFreeWithdrawalCount = totalFreeWithdrawalCount - dashboardData?.normalFreeWithdrawal?.normalUsedCount - dashboardData?.freeWithdrawal?.usedCount
 
   // const isNextMonthMembershipAvailable = getDateDiffInMilliseconds(dashboardData?.monthlyRenewDate, dashboardData?.membershipExpiryDate) > 0
-  const isLessThanMonthPackage = getDifferenceInDays(dashboardData?.membershipExpiryDate, dashboardData?.membershipPlanStartDate) < 30
+  const isLessThanMonthPackage = Math.ceil(getDifferenceInDays(dashboardData?.membershipExpiryDate, dashboardData?.membershipPlanStartDate)) < 30
 
   const scrollY = useSharedValue(0, true)
 
@@ -251,7 +251,7 @@ export const AICDashboard: React.FC = observer(() => {
       setRunPowerUpAnimation(true)
     }
     closeAicBenefitsModal()
-    trackEventCleverTap(TRACK_EVENTS.AIC_POWER_UP_MODAL_CLICKED, StoreRef.store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.AIC_POWER_UP_MODAL_CLICKED, store.AuthStore, {
       cta: 'proceed'
     })
   }
@@ -295,7 +295,7 @@ export const AICDashboard: React.FC = observer(() => {
         backgroundColor: colors.palette.black00
       }
     })
-    trackEventCleverTap(TRACK_EVENTS.AIC_TNC_CLICKED, StoreRef.store.AuthStore)
+    trackEventCleverTap(TRACK_EVENTS.AIC_TNC_CLICKED, store.AuthStore)
   }).current
 
   const textGradientColor = [colors.palette.goldAE, 'rgba(174, 126, 30, 0.5)']
@@ -305,7 +305,7 @@ export const AICDashboard: React.FC = observer(() => {
   return (
     <CustomView style={styles.MainContainer}>
       {isLoading ?
-        (<LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
+        (<LoadProgressV2 containerStyle={styles.AbsoluteCenter} />
         ) :
         (
           <ReanimatedScrollView
@@ -375,7 +375,7 @@ export const AICDashboard: React.FC = observer(() => {
                           </CustomText>
                           <CustomTouchableOpacity style={styles.RowCenter} onPress={() => {
                             navigation.navigate('AICActionHistory')
-                            trackEventCleverTap(TRACK_EVENTS.AIC_DB_ALL_TIME_SAVINGS_CLICKED, StoreRef.store.AuthStore, {
+                            trackEventCleverTap(TRACK_EVENTS.AIC_DB_ALL_TIME_SAVINGS_CLICKED, store.AuthStore, {
                               amount_saved: dashboardData?.earnings?.lifetimeBenefits?.totalRakebackAmount,
                               boosted_rb: dashboardData?.earnings?.lifetimeBenefits?.rakebackPowerupAmount,
                               standard_rb: dashboardData?.earnings?.lifetimeBenefits?.rakebackAmount,
@@ -393,12 +393,11 @@ export const AICDashboard: React.FC = observer(() => {
                       <CustomView>
                         <CustomText style={styles.EarningsSourceText}>{'Your Savings Breakdown'}</CustomText>
                         <CustomView style={styles.EarningDetailRow}>
-                          <CustomText style={styles.EarningDetailTitle}>{'Cashback Earned'}</CustomText>
                           <CustomTouchableOpacity
-                            style={styles.ChevronIconContainer}
+                            style={styles.InviteCardRow}
                             onPress={() => {
                               setEarningsViewCollapsed(!earningsViewCollapsed)
-                              trackEventCleverTap(TRACK_EVENTS.AIC_DB_SAVINGS_TOGGLE_CLICKED, StoreRef.store.AuthStore, {
+                              trackEventCleverTap(TRACK_EVENTS.AIC_DB_SAVINGS_TOGGLE_CLICKED, store.AuthStore, {
                                 widget: 'all_time',
                                 status: earningsViewCollapsed ? 'expanded' : 'collapsed',
                                 amount_saved: dashboardData?.earnings?.lifetimeBenefits?.totalRakebackAmount,
@@ -407,14 +406,16 @@ export const AICDashboard: React.FC = observer(() => {
                                 all_time_savings: dashboardData?.earnings?.lifetimeBenefits?.totalAmount
                               })
                             }}
-                            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                           >
-                            <Icon
-                              name={'play'}
-                              size={6}
-                              color={colors.palette.black00}
-                              style={earningsViewCollapsed ? styles.ChevronUpIcon : styles.ChevronDownIcon}
-                            />
+                            <CustomText style={styles.EarningDetailTitle}>{'Cashback Earned'}</CustomText>
+                            <CustomView style={styles.ChevronIconContainer}>
+                              <Icon
+                                name={'play'}
+                                size={6}
+                                color={colors.palette.black00}
+                                style={earningsViewCollapsed ? styles.ChevronUpIcon : styles.ChevronDownIcon}
+                              />
+                            </CustomView>
                           </CustomTouchableOpacity>
                           <CustomView style={styles.Flex1} />
                           <CustomText style={styles.EarningDetailValue}>
@@ -488,7 +489,7 @@ export const AICDashboard: React.FC = observer(() => {
               </CustomView>
               <CustomTouchableOpacity style={styles.ViewAllTickets} onPress={() => {
                 navigation.navigate('AICDiscountedTickets')
-                trackEventCleverTap(TRACK_EVENTS.AIC_DB_TOURNAMENT_CLICKED, StoreRef.store.AuthStore, {
+                trackEventCleverTap(TRACK_EVENTS.AIC_DB_TOURNAMENT_CLICKED, store.AuthStore, {
                   view_all_tournaments: true
                 })
               }}>
@@ -577,7 +578,7 @@ export const AICDashboard: React.FC = observer(() => {
             }}>
               <CustomText style={styles.ViewAllBenefitsText}>{'View All Privileges'}</CustomText>
             </CustomTouchableOpacity>
-            {HeaderRow('FAQ’S')}
+            {HeaderRow('FAQs')}
             <FaqSection />
             <CustomTouchableOpacity style={styles.TermsConditionsContainer} onPress={handleTermPress}>
               <CustomView style={styles.TermsConditionsIconContainer}>
@@ -597,13 +598,13 @@ export const AICDashboard: React.FC = observer(() => {
           setShowaicIconChangeSuccessModal(true)
         }}
       />
-      { showInviteModal && <AicInviteModal refreshPage={refreshPage} onModalHide={() => setIsInviteVisible(false)} isVisible={isInviteVisible} />}
+      {showInviteModal && <AicInviteModal refreshPage={refreshPage} onModalHide={() => setIsInviteVisible(false)} isVisible={isInviteVisible} />}
       <AICBenefitsInfoModal
         aicBenefitsModalType={aicBenefitsModalType}
         onModalHide={closeAicBenefitsModal}
         onCancel={() => {
           closeAicBenefitsModal()
-          trackEventCleverTap(TRACK_EVENTS.AIC_POWER_UP_MODAL_CLICKED, StoreRef.store.AuthStore, {
+          trackEventCleverTap(TRACK_EVENTS.AIC_POWER_UP_MODAL_CLICKED, store.AuthStore, {
             cta: 'cancel'
           })
         }}
@@ -623,7 +624,7 @@ export const AICDashboard: React.FC = observer(() => {
         monthlyExpiryDate={dashboardData?.monthlyExpiryDate}
         monthlyRenewDate={dashboardData?.monthlyRenewDate}
       />
-      { Device.isAndroid && <AicIconChangeSuccessModal isVisible={showaicIconChangeSuccessModal} onModalHide={() => {setShowaicIconChangeSuccessModal(false)} }/> }
+      {Device.isAndroid && <AicIconChangeSuccessModal isVisible={showaicIconChangeSuccessModal} onModalHide={() => { setShowaicIconChangeSuccessModal(false) }} />}
       <ScreenHeader backButtonColor={colors.palette.gre7A7} containerStyle={[styles.HeaderStyle, styles.ScreenHeaderContainer]} />
       <Reanimated.View style={[styles.ScreenHeaderContainer, headerAnimatedStyle]}>
         <CustomImage source={getImage('image_aic_header_bg')} style={styles.HeaderBg} resizeMode={'stretch'} />

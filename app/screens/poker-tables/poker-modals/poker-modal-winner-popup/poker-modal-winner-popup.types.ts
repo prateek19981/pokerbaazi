@@ -27,14 +27,13 @@ export interface WinnerDataInterface {
   bigBlind?: number
   winAmount?: number
   participants?: number
-  tournamentName: string
+  tournamentName?: string
   rank?: number
   ticket?: any
   bounty?: number
   isChildTournament?: boolean
   winnerInfo?: ObjectType[]
   winInfo?: ObjectType
-  isPlayerBubbleProtected?: boolean
 }
 
 export const screenId = 'WinnerModalPopup'

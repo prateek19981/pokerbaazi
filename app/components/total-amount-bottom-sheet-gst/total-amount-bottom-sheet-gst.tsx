@@ -185,7 +185,7 @@ export const TotalAmountBottomSheetGst = observer((props: TotalAmountBottomSheet
                     <CustomText style={styles.TextStyle2}>{`Current Balance - ₹${walletBalance}`}</CustomText>
                   </CustomView>
                 </CustomView>
-                <CustomText style={styles.TextStyle3}>{`-₹${Math.min(walletBalance, selectedAicPackage.discountedPrice)}`}</CustomText>
+                <CustomText style={styles.TextStyle3}>{`-₹${Math.min(walletBalance, selectedAicPackage?.discountedPrice)}`}</CustomText>
               </CustomView>
             </CustomView>
           )}
@@ -295,10 +295,10 @@ export const TotalAmountBottomSheetGst = observer((props: TotalAmountBottomSheet
                   <View style={styles.FlexGap} />
                   <CustomText numberOfLines={1} style={styles.DefaultSummaryValue}>
                     {currencySymbol}
-                    {selectedAicPackage.discountedPrice}
+                    {selectedAicPackage?.discountedPrice}
                   </CustomText>
                 </CustomView>
-                <CustomText style={styles.SubText}>{`${selectedAicPackage.packageName} membership`}</CustomText>
+                <CustomText style={styles.SubText}>{`${selectedAicPackage?.packageName} membership`}</CustomText>
               </View>}
 
               <CustomLinearGradient colors={isDark ? ['rgba(0, 169, 75, 0.15)', 'rgba(32, 142, 247, 0.00)'] : boughtAicMembership ? gradientAicColors : [colors.palette.green00A, colors.palette.green2080]} angle={boughtAicMembership ? 94 : isDark ? 180 : 0} style={styles.LimitedOfferGradientContainer} useAngle={true}>
@@ -337,7 +337,7 @@ export const TotalAmountBottomSheetGst = observer((props: TotalAmountBottomSheet
                         {!!amount && (
                           <CustomText style={styles.WalletAmountText}>
                             {currencySymbol}
-                            {amountYouWillGet - selectedAicPackage.discountedPrice}
+                            {amountYouWillGet - selectedAicPackage?.discountedPrice}
                             {' + '}
                           </CustomText>
                         )}

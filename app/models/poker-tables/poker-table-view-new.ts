@@ -920,13 +920,19 @@ const pokerTableModelHooks = (self): ModelActions => ({
         const isOpponent = self.c?.gameState.userSeatId !== user?.seatId
 
         // [Manish] handle case of anonymous table when userId of self-player is 0
-        if (self.c?.gameState.gameAnonymous && !isOpponent) {
+        if (self.c?.gameState.gameAnonymous && isOpponent) {
+          self.room?.fireAnimationEvent('table-update-latest-aic-status', { seatId: user.seatId, userId: 0, data: {}, timestamp: Date.now() })
+        } else if (self.c?.gameState.gameAnonymous && !isOpponent) {
           userIds.push(self.rootStore.AuthStore?.userId)
           user.userId = self.rootStore.AuthStore?.userId
         } else if (!self.c?.gameState.gameAnonymous || !isOpponent) {
           userIds.push(user?.userId)
         }
       })
+
+      if (!userIds.length) {
+        return
+      }
 
       const usersAICData: IAICMultipleMemberData | undefined = yield self.rootStore.AICStore.fetchUserAICData(userIds)
       if (!usersAICData) {

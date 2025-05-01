@@ -247,6 +247,7 @@ export const makeStyles = (colors) => StyleSheet.create({
   HeaderSubText: {
     color: colors.palette.grey373,
     fontSize: 14,
+    lineHeight: 18,
     fontFamily: fonts.medium,
     marginTop: 16
   },
@@ -257,9 +258,10 @@ export const makeStyles = (colors) => StyleSheet.create({
     fontFamily: fonts.semibold
   },
   AllInClubText: {
+    lineHeight: 42,
     fontSize: 36,
     fontFamily: fonts.bold,
-    marginTop: 8,
+    marginTop: 4,
     letterSpacing: -1.44
   },
   BoldText: {

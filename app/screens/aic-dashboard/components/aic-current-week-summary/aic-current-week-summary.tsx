@@ -26,9 +26,8 @@ export const AicCurrentWeekRakebackSummary = (props) => {
           </CustomView>
           <CustomView>
             <CustomView style={styles.WeeklyDetailRow}>
-              <CustomText style={styles.EarningDetailTitle}>{'Cashback Accumulated'}</CustomText>
               <CustomTouchableOpacity
-                style={styles.ChevronIconContainer}
+                style={styles.InviteCardRow}
                 onPress={() => {
                   setWeeklySummaryCollapsed(!weeklySummaryCollapsed)
                   trackEventCleverTap(TRACK_EVENTS.AIC_DB_SAVINGS_TOGGLE_CLICKED, StoreRef.store.AuthStore, {
@@ -39,14 +38,18 @@ export const AicCurrentWeekRakebackSummary = (props) => {
                     standard_rb: currentWeekRakeback?.rakebackAmount
                   })
                 }}
-                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
               >
-                <Icon
-                  name={'play'}
-                  size={6}
-                  color={colors.palette.black00}
-                  style={weeklySummaryCollapsed ? styles.ChevronUpIcon : styles.ChevronDownIcon}
-                />
+                <CustomText style={styles.EarningDetailTitle}>{'Cashback Accumulated'}</CustomText>
+                <CustomView
+                  style={styles.ChevronIconContainer}
+                >
+                  <Icon
+                    name={'play'}
+                    size={6}
+                    color={colors.palette.black00}
+                    style={weeklySummaryCollapsed ? styles.ChevronUpIcon : styles.ChevronDownIcon}
+                  />
+                </CustomView>
               </CustomTouchableOpacity>
               <CustomView style={styles.Flex1} />
               <CustomText style={styles.EarningDetailValue}>
@@ -82,9 +85,10 @@ export const AicCurrentWeekRakebackSummary = (props) => {
           </CustomView>
           <CustomView style={styles.WeeklyInfoContainer}>
             <CustomText style={styles.WeeklyInfoText}>
-              {'Cashback is credited weekly, every Monday at midnight'}
+              {'Cashback is credited weekly, every Monday at 12 AM'}
             </CustomText>
           </CustomView>
+          <CustomImage source={getImage('image_aic_lines_down')} resizeMode='stretch' style={styles.AicLinesBgStyle} />
         </CustomView>
       )}
     </>

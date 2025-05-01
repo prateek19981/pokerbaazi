@@ -69,5 +69,8 @@ export const makeStyles = createStyleSheet((colors) => ({
   },
   SmallCountText: {
     fontSize: 10
+  },
+  Flex: {
+    flex: 1
   }
 }))

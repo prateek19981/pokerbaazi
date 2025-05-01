@@ -1,5 +1,5 @@
 import React from 'react'
-import { CustomImageBackground, CustomText, CustomTouchable, CustomView, Icon } from '@components'
+import { CustomImageBackground, CustomText, CustomTouchable, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { makeStyles } from './aic-withdraw-count.style'
 import { colors } from '@theme'
 import { getImage } from '@assets'
@@ -25,28 +25,30 @@ export const AicWithdrawCount: React.FC<AicWithdrawCount> = (props: AicWithdrawC
       : `You’ve availed all ${totalWithdrawCount} free withdrawals for the month`
 
   return (
-    <CustomImageBackground style={[styles.Container, containerStyle]} source={getImage('image_aic_card_bottom_star_bg')} resizeMode={'stretch'} testID={testId}>
-      <CustomView style={styles.LeftContainer}>
-        <CustomView style={styles.Row}>
-          <CustomText style={styles.PrimaryText}>{primaryText}</CustomText>
-          <CustomTouchable onPress={onInfoPress} hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}>
-            <Icon name={'info-icon-cashier'} style={styles.InfoIcon} color={colors.palette.gre7A7} size={16} />
-          </CustomTouchable>
+    <CustomTouchableOpacity style={styles.Flex} onPress={onInfoPress}>
+      <CustomImageBackground style={[styles.Container, containerStyle]} source={getImage('image_aic_card_bottom_star_bg')} resizeMode={'stretch'} testID={testId}>
+        <CustomView style={styles.LeftContainer}>
+          <CustomView style={styles.Row}>
+            <CustomText style={styles.PrimaryText}>{primaryText}</CustomText>
+            <CustomTouchable hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}>
+              <Icon name={'info-icon-cashier'} style={styles.InfoIcon} color={colors.palette.gre7A7} size={16} />
+            </CustomTouchable>
+          </CustomView>
+          <CustomText style={styles.SecondaryText}>
+            {secondaryText}
+          </CustomText>
         </CustomView>
-        <CustomText style={styles.SecondaryText}>
-          {secondaryText}
-        </CustomText>
-      </CustomView>
-      <CustomView style={styles.RightContainer}>
-        <CustomImageBackground style={styles.CountContainer} source={getImage('image_aic_count_circle')} resizeMode={'contain'}>
-          <CustomText
-            style={[styles.CountText, !availableWithdrawCount && styles.RedText, totalWithdrawCount > 9 && styles.SmallCountText]}
-          >{`${availableWithdrawCount}/${totalWithdrawCount}`}</CustomText>
-        </CustomImageBackground>
-        <CustomView style={styles.LeftTextContainer}>
-          <CustomText style={styles.LeftText}>Left</CustomText>
+        <CustomView style={styles.RightContainer}>
+          <CustomImageBackground style={styles.CountContainer} source={getImage('image_aic_count_circle')} resizeMode={'contain'}>
+            <CustomText
+              style={[styles.CountText, !availableWithdrawCount && styles.RedText, totalWithdrawCount > 9 && styles.SmallCountText]}
+            >{`${availableWithdrawCount}/${totalWithdrawCount}`}</CustomText>
+          </CustomImageBackground>
+          <CustomView style={styles.LeftTextContainer}>
+            <CustomText style={styles.LeftText}>Left</CustomText>
+          </CustomView>
         </CustomView>
-      </CustomView>
-    </CustomImageBackground>
+      </CustomImageBackground>
+    </CustomTouchableOpacity>
   )
 }

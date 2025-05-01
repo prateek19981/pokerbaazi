@@ -207,16 +207,6 @@ export const images = {
   'show_card_icon': getSource(require('../../screens/poker-tables/poker-table-view/assets/show-card-icon.png')),
   'image_deal_icon': getSource(require('../../screens/poker-tables/poker-table-view/assets/deal-icon.png')),
 
-  'image_frame_avatar': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/avatar-ring.webp')),
-  'image_frame_avatar_lb_1': getSource(
-    require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/avatar-ring-lb-1.webp')
-  ),
-  'image_frame_avatar_lb_2': getSource(
-    require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/avatar-ring-lb-2.webp')
-  ),
-  'image_frame_avatar_lb_3': getSource(
-    require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/avatar-ring-lb-3.webp')
-  ),
   'image_divider': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/divider.png')),
   'image_rit_background': getSource(
     require('../../screens/poker-tables/poker-table-view/blocks/block-rit/assets/block-rit-background.png')

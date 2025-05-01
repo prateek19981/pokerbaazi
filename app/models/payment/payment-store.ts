@@ -167,7 +167,7 @@ const updateDataActions = (self) => ({
   },
 
   updatedAicMembershipData: (selectedPackage, isAicMembershipAdded = false) => {
-    self.selectedAicPackage = selectedPackage
+    self.selectedAicPackage = selectedPackage || {}
     self.isAicMembershipAdded = isAicMembershipAdded
   }
 
@@ -311,28 +311,32 @@ const paymentActions = (self) => ({
       switch (error?.code) {
         case ERROR_CODES.DEPOSIT_CODE_INVALID: {
           error?.message.includes('Pre-KYC') && trackEventCleverTap(TRACK_EVENTS.PRE_KYC_LIMIT_EXCEEDED_POPUP, self.rootStore.AuthStore)
-          return self.rootStore.ToasterStore.showDialog(
+          self.rootStore.ToasterStore.showDialog(
             {
               status: DIALOG_STATE.FAILURE,
               message: error.message.includes('already') ? translate('accountApi.alreadyHaveTournamentTicket') : errorText
             },
             { translate: false, priority: ToasterPriority.HIGH }
           )
+          return false
         }
         case ERROR_CODES.DEPOSIT_AMOUNT_INVALID:{
-          return self.rootStore.ToasterStore.showSnackbar({
+          self.rootStore.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
             error: errorText
           }, { translate: false, priority: ToasterPriority.HIGH })
+          return false
         }
         case ERROR_CODES.USER_FROM_BANNED_STATE:{
-          return self.rootStore.ToasterStore.showSnackbar({
+          self.rootStore.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
             error: errorText
           }, { translate: false, priority: ToasterPriority.HIGH })
+          return false
         }
         default:
-          return self.rootStore.onApiError({ error, dynamicValues, defaultError: 'validateDepositAmountFailed', sentryLogText: 'validateDepositAmount' })
+          self.rootStore.onApiError({ error, dynamicValues, defaultError: 'validateDepositAmountFailed', sentryLogText: 'validateDepositAmount' })
+          return false
       }
     } finally {
       if (isValidDepositAmount && self.gstApplicableOnDeposit && !self.shouldShowGstFreePopup) {

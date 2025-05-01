@@ -6,7 +6,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     flexDirection: 'row',
     justifyContent: 'space-between',
     borderRadius: 8,
-    padding: 12,
+    padding: 16,
     backgroundColor: colors.palette.whiteF3,
     marginHorizontal: 16,
     marginTop: 24,
@@ -26,8 +26,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     fontFamily: fonts.bold
   },
   SecondaryText: {
-    fontSize: 10,
-    lineHeight: 12,
+    fontSize: 12,
     fontFamily: fonts.medium,
     color: colors.palette.gre7A7,
     marginTop: 4

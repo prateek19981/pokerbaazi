@@ -270,15 +270,16 @@ const userActions = (self) => ({
    */
   getActivePromotions: flow(function *(screenId: string, payload: ObjectType) {
     try {
+      self.isLoadingAicDetails = true
       const data = yield Api.getActivePromotions(payload)
       if (data.msg?.personalisedTargetData) self.rootStore.PersonalisedTargetStoreV2.setActiveTargetsList(data.msg?.personalisedTargetData || {})
       if (data.msg?.aicMemberData) {
         self.rootStore.AICStore.updateAicMemberData(data.msg?.aicMemberData || {}, true)
         self.rootStore.AICStore.checkAppIcon()
       }
-
+      self.isLoadingAicDetails = false
     } catch (error) {
-      self.isLoadingProfileDetails = false
+      self.isLoadingAicDetails = false
       self.rootStore.onApiError({ error, defaultError: 'getProfileDetailsFailed', sentryLogText: 'getProfileDetails' })
     }
   }),

@@ -14,12 +14,11 @@ interface AicRenewComponentProps {
   expiryDate?: string
   amountSaved?: number
   containerStyle?: ImageStyle
-  isFromWithdrawScreen?: boolean
 }
 
 export const AicRenewComponent: React.FC<AicRenewComponentProps> = observer((props: AicRenewComponentProps) => {
   const styles = makeStyles(colors)
-  const { isAicMember, expiryDate = '', amountSaved = 0, containerStyle, isFromWithdrawScreen = false } = props
+  const { isAicMember, expiryDate = '', amountSaved = 0, containerStyle } = props
 
   const navigation = useNavigation()
   const store = useStores()
@@ -34,9 +33,7 @@ export const AicRenewComponent: React.FC<AicRenewComponentProps> = observer((pro
   const daysLeft = !expiryDate ? 0 : Math.ceil(getDifferenceInDays(expiryDate))
   const primaryText = isAicMember ? daysLeft > 0 ? `ALL-IN CLUB Membership Expires ${daysLeft > 1 ? `in ${daysLeft} Days` : 'Today'}` : 'ALL-IN CLUB Membership Expired' : 'Make FREE Withdrawals'
   const secondaryText = isAicMember
-    ? isFromWithdrawScreen
-      ? `₹${+(+amountSaved)?.toFixed(2)} processing fees saved on withdrawals\nRenew to continue enjoying the privilege`
-      : (amountSaved > 0 ? `₹${+(+amountSaved)?.toFixed(2)} saved with ALL-IN CLUB\n` : '') + 'Renew to continue enjoying the privilege'
+    ? (amountSaved > 0 ? `₹${+(+amountSaved)?.toFixed(2)} saved with ALL-IN CLUB! ` : '') + 'Renew to continue enjoying the privilege'
     : 'Join ALL-IN CLUB and save big on withdrawal processing fees.'
 
   const onRenewPress = async (): Promise<void> => {

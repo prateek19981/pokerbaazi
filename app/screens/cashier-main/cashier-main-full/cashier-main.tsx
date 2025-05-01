@@ -41,6 +41,7 @@ export const CashierMain: React.FC = observer(() => {
   const aicMember = store.AICStore.aicMemberData?.aicMember
   const totalCashbackSavingsConfig = store.AppStaticConfigStore.cashierConfig?.totalCashbackSavings
   const isTotalCashbackSavingsNudgeEnabled = !!totalCashbackSavingsConfig?.isTotalCashbackSavingsEnabled
+  const { isMembershipNearExpiry, aicMemberData } = store.AICStore
 
   const showFtdTile = !ftdBonus.ftdStatus && store.AppStaticConfigStore.cashierConfig.showFTDBanner
 
@@ -199,9 +200,9 @@ export const CashierMain: React.FC = observer(() => {
 
   const snapPoints = useMemo(() => {
     let height = commission >= 1 ? 380 : 240
-    if (aicMember) height += 52
+    if (aicMember && (isMembershipNearExpiry || aicMemberData?.isPowerActive)) height += 52
     return [Device.screenHeight - (height + HEADER_HEIGHT), Device.screenHeight - HEADER_HEIGHT]
-  }, [commission, aicMember])
+  }, [commission, aicMember, isMembershipNearExpiry, aicMemberData])
   const renderItem = useCallback(
     ({ item }) => {
       switch (item) {

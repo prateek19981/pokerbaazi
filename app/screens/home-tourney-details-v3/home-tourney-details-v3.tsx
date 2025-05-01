@@ -177,9 +177,9 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
 
   const buttonDetails = TourneyDetailsPresets[userTournamentStatus]
 
-  const isAICFeatureEnabled = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTourneyLobby
-  const isAICMember = store.AICStore.aicMemberData.aicActiveMember
-  const isDiscounted = isAICFeatureEnabled && isAICMember && isSubscriptionEnabled
+  const isAICEnabledForTourney = store.AppStaticConfigStore?.aicConfig?.tourney?.enabled
+  const isAICMember = store.AICStore?.aicMemberData?.aicActiveMember
+  const isDiscounted = isAICEnabledForTourney && isAICMember && isSubscriptionEnabled
   const finalBuyin = isDiscounted ? subscribedMemberBuyin : totalBuyin
 
   const onBubbleViewMore = useRef((): void => {

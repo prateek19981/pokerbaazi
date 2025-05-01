@@ -8,11 +8,12 @@ import { EmojiPreset as UserInfoEmojiPreset, getEmojiImage } from '@assets'
 
 export interface ThrowingObjectsProps {
   onThrowingObjectPress: (objectId: number) => void
+  isSelfUserAICMember: boolean
 }
 
 export const ThrowingObjects = memo((props: ThrowingObjectsProps) => {
 
-  const { onThrowingObjectPress } = props
+  const { onThrowingObjectPress, isSelfUserAICMember = false } = props
 
   const store = useStores()
   const throwableUsed = store.PokerTables.throwableUsed
@@ -45,16 +46,15 @@ export const ThrowingObjects = memo((props: ThrowingObjectsProps) => {
 
   const renderThrowingObjectItem = useRef(({ item }) => {
     const showNewTag = store.PokerTables.showNewTagOnThrowable(item.id)
-    const isAicEnabledForTable = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable
+    const isAicEnabledForTable = store.AppStaticConfigStore?.aicConfig?.table?.enabled
     const isPremiumEmoji = store.PokerTables.showAicPremiumTagOnThrowable(item.id)
     if (!isAicEnabledForTable && isPremiumEmoji) return
-    const isAICMember = store.AICStore.aicMemberData.aicActiveMember
-    const isBasicMember = isPremiumEmoji && !isAICMember
+    const isBasicMember = isPremiumEmoji && !isSelfUserAICMember
     return (
       <CustomTouchableOpacity disabled={isBasicMember} activeOpacity={1} onPress={() => onThrowingObjectPress(item.id)}>
         <CustomImage style={[styles.ThrowObjectIcon, isBasicMember && styles.DisabledThrowIcon]} source={getEmojiImage(item.image)} />
         {showNewTag ? <CustomImage style={styles.ThrowObjectNewIcon} source={getEmojiImage('emoji_image_new_tag')} /> : null}
-        {isPremiumEmoji && <AICMemberTag isDark={true} isAICMember={isAICMember} />}
+        {isPremiumEmoji && <AICMemberTag isDark={true} isAICMember={isSelfUserAICMember} />}
       </CustomTouchableOpacity>
     )
   }).current

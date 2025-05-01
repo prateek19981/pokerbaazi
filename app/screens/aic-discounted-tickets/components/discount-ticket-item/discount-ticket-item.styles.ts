@@ -19,7 +19,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   BuyinText: {
     textDecorationLine: 'line-through',
-    fontSize: 10,
+    fontSize: 11,
     color: colors.palette.gre7A7
   },
 

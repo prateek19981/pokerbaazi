@@ -111,7 +111,7 @@ export const WithdrawMode = (props: WithdrawModeProps) => {
             <CustomText
               style={[styles.FooterMessage, styles.FooterMessageValue, styles.FooterRedMessage]}
             >{`${normalFreeMonthlyWithdrawCount}/${normalFreeMonthlyWithdrawCount} Used`}</CustomText>
-            <CustomText style={styles.FooterMessage}>{withdrawFlowStandardCountExhaustedText?.replace('__NEXT_MONTH__', nextMonth)}</CustomText>
+            <CustomText style={styles.FooterMessage}>{withdrawFlowStandardCountExhaustedText?.replace('__NEXT_MONTH__', nextMonth)?.replace('__STANDARD_WITHDRAW_FEE__', standardWithdrawRate?.toString())}</CustomText>
           </CustomView>
         )
         : (

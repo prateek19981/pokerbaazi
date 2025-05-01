@@ -150,7 +150,7 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
   const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
 
   const isAppMinimized = store.isAppMinimized
-  const { amount, paymentStatusInfo, aicMembershipDepositAmount } = store.PaymentStore
+  const { amount, paymentStatusInfo } = store.PaymentStore
   const { aicPackageList } = store.AICStore
   const { totalBalance, pendingDeposits } = store.CashierStore
 
@@ -297,7 +297,7 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
       <CustomView style={styles.AmountDetailsContainer}>
         <CustomView style={styles.AmountLottieViewContainer}>
           <CustomView>
-            <CustomText style={styles.AmountText}>₹{convertNumberToCommasKLC(amount + (isMembershipAdded ? 0 : aicMembershipDepositAmount), false, true)}</CustomText>
+            <CustomText style={styles.AmountText}>₹{convertNumberToCommasKLC((+currentPaymentInfo?.amount) - (isMembershipAdded ? (selectedAicPackage?.discountedPrice || 0) : 0), false, true)}</CustomText>
             <CustomText style={styles.AmountSubText}>{'Money Added Successfully'}</CustomText>
             <CustomText style={styles.TotalBalance}>
               {'Updated PokerBaazi Balance '}

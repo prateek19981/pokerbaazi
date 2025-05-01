@@ -114,6 +114,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TextParagraph: {
     fontSize: 14,
+    paddingLeft: 4,
     color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.semibold
   } as TextStyle,
@@ -161,9 +162,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   InfoIcon: {
+    width: 12,
+    height: 12,
     marginTop: 4,
     marginLeft: 4
-  } as TextStyle,
+  } as ImageStyle,
 
   BuyinBreakupContainer: {
     width: '100%',
@@ -218,38 +221,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textDecorationLine: 'line-through',
     color: colors.palette.grey909,
     fontSize: 12,
-    paddingLeft: 4,
     fontFamily: fonts.semibold
   } as TextStyle,
 
-  AICBuyinConatainer: {
-    paddingRight: 12,
-    gap: 4,
-    backgroundColor: colors.palette.whiteF3,
-    borderRadius: 4,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 4
-  } as ViewStyle,
   MemberIcon: {
     width: 24,
     height: 22
   } as ImageStyle,
 
-  AicBuyinText: {
-    color: colors.palette.gre7A7,
-    paddingVertical: 5
-  } as TextStyle,
-
   AlertContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 4,
-    height: 26,
+    alignItems: 'flex-end',
+    width: '100%',
+    borderRadius: BORDER_RADIUS,
+    borderCurve: 'continuous',
+    height: 45,
     gap: 4,
-    marginTop: 20
+    marginTop: -20,
+    zIndex: -1
   },
   SuccessAlert: {
     backgroundColor: colors.palette.successLight
@@ -261,7 +251,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   AlertText: {
     fontSize: 12,
-    color: colors.palette.blackdull2
+    color: colors.palette.grey909,
+    marginBottom: 6
   } as TextStyle,
 
   ToolTipTextValueStrike: {
@@ -269,11 +260,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
     color: colors.palette.grey909,
     textDecorationLine: 'line-through',
-    marginLeft: 5
+    marginRight: 5
   } as TextStyle,
 
   DiscountChipContainer: {
-    marginTop: 15
+    marginTop: 14
   } as ViewStyle,
 
   AICBuyinPrizeInfoInnerContainer: {
@@ -284,6 +275,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   WarningSign: {
     height: 12,
-    width: 12
+    width: 12,
+    marginBottom: 8
   } as ImageStyle
 })

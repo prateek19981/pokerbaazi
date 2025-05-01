@@ -108,7 +108,7 @@ export const WalletTransactionModel = types
     },
   }))
   .actions((self) => ({
-    fetchTransactions: flow(function* (transactionType: string, offset = 0, resetTransactions = true) {
+    fetchTransactions: flow(function* (transactionType: string, offset = 0) {
       const curTime = Date.now()
       self.latestApiCallTime = curTime
 
@@ -146,7 +146,8 @@ export const WalletTransactionModel = types
         // transaction_type: transactionConfig.requestType,
         // transaction_sub_type: transactionConfig.requestSubType,
         is_tab: self.fetchDynamicTab && 'yes',
-        ...filterValuesRequest
+        ...filterValuesRequest,
+        aic_data: true
       }
 
       try {
@@ -221,7 +222,7 @@ export const WalletTransactionModel = types
       }
     }),
 
-    getPendingTransactionsStatus: flow(function* (transactionType) {
+    getPendingTransactionsStatus: flow(function* () {
       try {
         // const transactionIds = []
         const depositTransactionIds = []
@@ -266,7 +267,7 @@ export const WalletTransactionModel = types
           }
         }
         return false
-      } catch (error) {
+      } catch {
         // self.rootStore.onApiError({ error, defaultError: 'fetchPaymentStatusFailed', sentryLogText: 'getPaymentStatus' })
         return false
       }
@@ -283,7 +284,7 @@ export const WalletTransactionModel = types
       try {
         yield Api.revertWalletTransactionV2(payload)
         self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
-        yield self.fetchTransactions(transactionType, 0, false)
+        yield self.fetchTransactions(transactionType, 0)
         self.isRevertWalletTransactionLoading = false
         self.rootStore.ToasterStore.showSnackbar({
           id: screenId,

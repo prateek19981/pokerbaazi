@@ -4,6 +4,7 @@ import { IAICMemberData } from '@models'
 import React, { forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import Reanimated, { FadeIn, FadeOut } from 'react-native-reanimated'
 import { styles } from './aic-power-up-badge.styles'
+import { ImageStyle } from 'react-native'
 
 export interface AicPowerUpBadgeRef {
   setAicMemberData: (data: IAICMemberData) => void
@@ -30,6 +31,7 @@ export const AicPowerUpBadge = forwardRef((_, ref: Ref<AicPowerUpBadgeRef>) => {
   const [showPowerUpActive, setShowPowerUpActive] = useState<boolean>(false)
   const [showPowerText, setShowPowerText] = useState<boolean>(false)
   const [showParticles, setShowParticles] = useState<boolean>(false)
+  const [showParticlesImage, setShowParticlesImage] = useState<boolean>(false)
 
   useEffect(() => {
     const showPowerUpActiveAnimation = aicMemberData.isPowerActive && !aicMemberData.isTourney
@@ -70,6 +72,14 @@ export const AicPowerUpBadge = forwardRef((_, ref: Ref<AicPowerUpBadgeRef>) => {
     }
   }, [showParticles])
 
+  const onPowerUpParticlesAnimationFinish = useRef(() => {
+    setShowParticlesImage(true)
+  }).current
+
+  const onImageLoad = useRef(() => {
+    setShowParticles(false)
+  }).current
+
   useImperativeHandle(ref, () => ({ setAicMemberData }))
 
   return (
@@ -107,15 +117,30 @@ export const AicPowerUpBadge = forwardRef((_, ref: Ref<AicPowerUpBadgeRef>) => {
           />
         </CustomView>
       )}
-      {showParticles && (
+      {aicMemberData.isPowerActive && (
         <Reanimated.View style={styles.PowerUpActiveParticles} entering={FadeIn} exiting={FadeOut}>
-          <CustomLottieView
-            ref={powerUpParticlesLottieRef}
-            source={Lotties.AicPowerUpParticles}
-            style={styles.PowerUpActiveParticles}
-            onAnimationLoaded={onPowerUpParticlesAnimationLoaded}
-            loop={true}
-          />
+          {showParticles
+            ? (
+              <CustomLottieView
+                ref={powerUpParticlesLottieRef}
+                source={Lotties.AicPowerUpParticles}
+                style={styles.PowerUpActiveParticles}
+                loop={false}
+                onAnimationLoaded={onPowerUpParticlesAnimationLoaded}
+                onAnimationFinish={onPowerUpParticlesAnimationFinish}
+              />
+            )
+            : null}
+          {showParticlesImage
+            ? (
+              <CustomImage
+                style={styles.PowerUpActiveParticles as ImageStyle}
+                onFastImageLoad={onImageLoad}
+                contentFit={'contain'}
+                source={getImage('aic_power_up_particles')}
+              />
+            )
+            : null}
         </Reanimated.View>
       )}
       {aicMemberData.aicActiveMember && (
@@ -123,7 +148,9 @@ export const AicPowerUpBadge = forwardRef((_, ref: Ref<AicPowerUpBadgeRef>) => {
           pointerEvents={'none'}
           style={styles.PowerStatus}
           contentFit={'contain'}
-          source={getImage(aicMemberData.isPowerActive && showParticles ? 'aic_player_power_up' : 'aic_player_power_down')}
+          source={getImage(
+            aicMemberData.isPowerActive && (showParticles || showParticlesImage) ? 'aic_player_power_up' : 'aic_player_power_down'
+          )}
         />
       )}
     </>

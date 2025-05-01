@@ -98,7 +98,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
   const playShowdownSoundRef = useRef<boolean>(true)
 
   const isOutsEnabled = store.AppStaticConfigStore.isOutsEnabled(table.newGameEngine)
-  const { outsTooltipCount = 2 } =  store.AppStaticConfigStore.gameTableConfig?.equityConfig || {}
+  const { outsTooltipCount = 2 } = store.AppStaticConfigStore.gameTableConfig?.equityConfig || {}
   const megaSplashNotificationThresholdBB = store.AppStaticConfigStore.splashThePotConfig?.megaSplashNotificationThresholdBB || 100
 
   const play = useCallback((sound: SoundType, force = false, allowInactiveTable = false) => {
@@ -396,7 +396,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       .filter((seat: any) => seat.cards.length > 0 && (params.userSeatId === seat.seatId || seat.state !== 'fold'))
       .map((seat: any) => ({ seatId: seat.seatId, cards: seat.cards }))
 
-    ;(async () => {
+      ; (async () => {
       try {
         await blocks.dealCards?.current?.dealCards(false, params.userSeatId ?? -1, theme.frontCardType, theme.backCardType, userSeats)
         await blocks.dealCards?.current?.openCards(theme.frontCardType, theme.backCardType, true, false, false, userSeats, params.userSeatId)
@@ -1345,9 +1345,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         Object.values(params).forEach((item) => {
           if (
             typeof item !== 'object' ||
-              item === null ||
-              !('seatId' in item) ||
-              !('optedForEVChop' in item)
+            item === null ||
+            !('seatId' in item) ||
+            !('optedForEVChop' in item)
           ) {
             return
           }
@@ -1382,7 +1382,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
         // Leaderboard winning animation
         if (table.lbWinnerData && gameState?.showLbWinnerAnimation) {
-          const showLbWinnerAnimation =  ((table.lbWinnerData.timestamp || 0) + (store.AppStaticConfigStore.leaderboardConfig.resetWinnerDataTime || 300000)) > Date.now()
+          const showLbWinnerAnimation = ((table.lbWinnerData.timestamp || 0) + (store.AppStaticConfigStore.leaderboardConfig.resetWinnerDataTime || 300000)) > Date.now()
           showLbWinnerAnimation && blocks.leaderboard.current?.showWinnerAnimation(table.lbWinnerData || {})
         }
         play('cardsDeal')
@@ -1396,7 +1396,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           .filter((seat: any) => seat.cards.length > 0 && (params.userSeatId === seat.seatId || seat.state !== 'fold'))
           .map((seat) => ({ seatId: seat.seatId, cards: seat.cards }))
 
-        ;(async () => {
+          ; (async () => {
           try {
             await blocks.dealCards?.current?.dealCards(shouldAnimate, params.userSeatId ?? -1, theme.frontCardType, theme.backCardType, userSeats)
             await blocks.dealCards?.current?.openCards(theme.frontCardType, theme.backCardType, true, false, shouldAnimate, userSeats, params.userSeatId, setTableTabCards)
@@ -1435,7 +1435,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         sharedComponents.tableTabs?.current?.hideTabTimer(table.tableIndex)
       } else if (event === 'table-interactive-message-hide') {
         modals.interactiveMessage.current.hide()
-      }  else if (event === 'table-open-cards-shift-down') {
+      } else if (event === 'table-open-cards-shift-down') {
         if (params.roundName) {
           blocks.openCards?.current?.shiftCardsDown(shouldAnimate, params.roundName)
         }
@@ -1706,7 +1706,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
         if (enabled && !table?.isTableClosed) {
           const { type = TourneyMicroNotificationType.NONE, data = {} } = params
-          blocks.tourneyMicroNotification?.current?.show(type, data, duration )
+          blocks.tourneyMicroNotification?.current?.show(type, data, duration)
           if ([TourneyMicroNotificationType.PAY_JUMP, TourneyMicroNotificationType.YOUR_ARE_IN_ITM].includes(type)) {
             play('delightWinning', false, true)
           }
@@ -2078,7 +2078,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-hide-straddle-button') {
         modals.straddle?.current.hide()
       } else if (event === 'table-check-power-up-status') {
-        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) {
+        if (!store.AppStaticConfigStore?.aicConfig?.table?.enabled) {
           return
         }
         blocks.allInClub?.current?.calculateAndDisplayPowerUpDetails()
@@ -2095,20 +2095,19 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           table.c.fireAnimationEvent('table-get-latest-aic-status', aicStatusParams)
         }
       } else if (event === 'table-aic-self-power-up') {
-        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) return
+        if (!store.AppStaticConfigStore?.aicConfig?.table?.enabled) return
         if (gameState.isSplashInProgress) {
           gameState.isSelfPowerUpInProgress = false
           return
         }
         gameState.isSelfPowerUpInProgress = true
         modals.aicPowerUp?.current?.show()
-        play('aicSelfPowerUp')
       } else if (event === 'table-aic-self-power-up-ended') {
-        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) return
+        if (!store.AppStaticConfigStore?.aicConfig?.table?.enabled) return
         gameState.isSelfPowerUpInProgress = false
         table.c?.fireAnimationEvent('table-check-power-up-status', { showPowerUpAnimation: true, powerUpAnimationEnded: true })
       } else if (event === 'table-get-latest-aic-status') {
-        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) {
+        if (!store.AppStaticConfigStore?.aicConfig?.table?.enabled) {
           return
         }
         if (params.seats?.length) {
@@ -2118,7 +2117,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           table.getGameAICStatus(statsUsers, params.showPowerUpAnimation ?? false, params.powerUpAnimationEnded ?? false).then(() => {})
         }
       } else if (event === 'table-update-latest-aic-status') {
-        if (!store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable) {
+        if (!store.AppStaticConfigStore?.aicConfig?.table?.enabled) {
           return
         }
         if ((params.seatId === 0 || params.seatId)) {

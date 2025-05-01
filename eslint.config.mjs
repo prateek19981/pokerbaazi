@@ -106,7 +106,8 @@ export default [
       'stylistic/indent': ['error', 2],
       'stylistic/member-delimiter-style': ['error', { multiline: { delimiter: 'none' } }],
       'stylistic/type-annotation-spacing': 'error',
-      'stylistic/object-curly-spacing': ['warn', 'always']
+      'stylistic/object-curly-spacing': ['warn', 'always'],
+      'react/jsx-key': ['error', { 'checkFragmentShorthand': true }]
     }
   },
   {

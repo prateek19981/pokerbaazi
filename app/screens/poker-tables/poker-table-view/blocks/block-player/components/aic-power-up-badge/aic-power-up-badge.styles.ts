@@ -1,6 +1,6 @@
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../../../poker-table-view.config'
-import { ImageStyle, Platform, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { BADGE_HEIGHT, PLAYER_HEIGHT, PLAYER_WIDTH } from '../../block-player.styles'
 import { colors, fonts } from '@theme'
 
@@ -37,8 +37,8 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     height: '100%',
     width: '100%',
-    zIndex: Z_INDEX_BLOCKS.COMMON_MODAL
-  } as ViewStyle,
+    zIndex: -1
+  } as ViewStyle | ImageStyle,
 
   PowerUpActiveContainer: {
     zIndex: Z_INDEX_BLOCKS.PLAYER,

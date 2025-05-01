@@ -602,7 +602,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       id: bottomSheetId,
       header: '',
       message: '',
-      children: <ActivatePowerUpPopUp onCancel={onCancel} handleProceed={handleProceed} powerUpHours={store.AppStaticConfigStore?.aicConfig?.powerUpHours} />,
+      children: <ActivatePowerUpPopUp onCancel={onCancel} handleProceed={handleProceed} powerUpHours={store.AppStaticConfigStore?.aicConfig?.table?.powerUpHours} />,
       snapPoints: [240],
       backgroundStyle: styles.BottomSheetBackgroundStyle,
       animationConfigs: { duration: 300 },
@@ -637,7 +637,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       </CustomTouchableOpacity>
 
       <ScrollView {...props}>
-        {store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable ? <PowerUpActivationContainer gameState={gameState} allInClubData={store.AICStore.aicMemberData} activatePowerUp={activatePowerUp} /> : null}
+        {store.AppStaticConfigStore?.aicConfig?.table?.enabled ? <PowerUpActivationContainer gameState={gameState} allInClubData={store.AICStore.aicMemberData} activatePowerUp={activatePowerUp} /> : null}
         <View style={styles.MenuOptionsContainer}>
           <CustomTouchableOpacity onPress={onGoBackToLobby} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
             <Icon name={'table-drawer-back-to-lobby'} color={colors.palette.white} size={20} />

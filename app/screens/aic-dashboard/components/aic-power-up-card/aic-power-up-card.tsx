@@ -97,7 +97,7 @@ export const AICPowerUpCard: React.FC<IAICPowerUpCard> = observer((props) => {
   }
 
   return (
-    <CustomView style={styles.PowerUpCardContainer} testID={testId}>
+    <CustomTouchableOpacity style={styles.PowerUpCardContainer} testID={testId} onPress={onInfoIconPress}>
       <CustomImageBackground source={getImage('image_aic_card_bottom_star_bg')} style={styles.NoEarningsCard} resizeMode="stretch">
         <CustomView style={styles.Flex1}>
           <CustomView style={styles.RowCenter}>
@@ -142,8 +142,8 @@ export const AICPowerUpCard: React.FC<IAICPowerUpCard> = observer((props) => {
       </CustomImageBackground>
       <CustomView style={styles.PowerUpInfoRow}>
         {(isPowerActive || powerUpRemainingCount > 0) && <CustomImage source={getImage('image_aic_power_up_rakeback_icon')} style={styles.RakebackIcon} />}
-        <CustomText style={styles.InfoText}>{isPowerActive ? `Play Cash Games now to earn ${rakebackPowerupRatio}X cashback` : powerUpRemainingCount > 0 ? `Activate Power-Up: Earn ${rakebackPowerupRatio}X cashback` : monthlyRenewDate ? `Power-Up Exhausted: Renews on ${getFormattedDate(monthlyRenewDate, DATE_FORMAT.DD_MM_yyyy)}` : 'You have made use of all 3 Power-Ups'}</CustomText>
+        <CustomText style={styles.InfoText}>{isPowerActive ? `Play Cash Games now to earn ${rakebackPowerupRatio}X Cashback` : powerUpRemainingCount > 0 ? `Activate Power-Up: Earn ${rakebackPowerupRatio}X cashback` : monthlyRenewDate ? `Power-Up Exhausted: Renews on ${getFormattedDate(monthlyRenewDate, DATE_FORMAT.DD_MM_yyyy)}` : 'You have made use of all 3 Power-Ups'}</CustomText>
       </CustomView>
-    </CustomView>
+    </CustomTouchableOpacity>
   )
 })

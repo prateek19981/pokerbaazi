@@ -13,6 +13,7 @@ import { GameState } from '@services'
 import { TABS_BUTTON_SIZE } from '../../../../../poker-tables.constants'
 
 import { styles } from './power-up-rocket.styles'
+import { LOBBY_ID } from '@constants'
 
 const CIRCLE_SIZE = TABS_BUTTON_SIZE
 const STROKE_WIDTH = 2
@@ -20,6 +21,9 @@ const RADIUS = (CIRCLE_SIZE - STROKE_WIDTH) / 2
 const CIRCUMFERENCE = RADIUS * 2 * Math.PI
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle)
+
+// NOTE: [Manish] for handling issue of delay in setting gameState
+const powerUpEnabledLobbies = [LOBBY_ID.RING_GAME, LOBBY_ID.ALL_IN_OR_FOLD, LOBBY_ID.OPEN_FACE, LOBBY_ID.PRIVATE_TABLE]
 
 export const AicPowerUpRocketComponent = (props: { remainingTimeInMillis: number; totalTimeInMillis: number }) => {
   const store = useStores()
@@ -39,8 +43,8 @@ export const AicPowerUpRocketComponent = (props: { remainingTimeInMillis: number
   useEffect(() => {
     if (remainingTimeInMillis && totalTimeInMillis) {
       progress.value = (remainingTimeInMillis / totalTimeInMillis)
-      progress.value = withTiming(0, { duration: remainingTimeInMillis }, () => {
-        runOnJS(refreshUserPowerUpData)()
+      progress.value = withTiming(0, { duration: remainingTimeInMillis }, (finished) => {
+        if (finished) runOnJS(refreshUserPowerUpData)()
       })
     }
   }, [remainingTimeInMillis, totalTimeInMillis])
@@ -80,11 +84,11 @@ export const AicPowerUpRocket = observer(() => {
   const { isPowerUpActive, aicMemberData } = store.AICStore
   const powerUpEndTime = aicMemberData.powerUpEndTime
   const powerUpStartTime = aicMemberData.powerUpStartTime
-  const { isAicEnabledForTable } = store.AppStaticConfigStore.aicConfig || {}
+  const { enabled: isAicEnabledForTable } = store.AppStaticConfigStore.aicConfig?.table || {}
   const table = store.PokerTables.activeTable as PokerTableType
   const gameState = table?.c?.gameState || {} as GameState
 
-  if (!table || table.isPracticeTable || gameState?.isPracticeGame || gameState?.isZoomGame || gameState?.isTourney || !powerUpEndTime || !isAicEnabledForTable || !isPowerUpActive){
+  if (!table || table.isPracticeTable || !powerUpEnabledLobbies.includes(table.lobbyId) || gameState?.isPracticeGame || gameState?.isZoomGame || gameState?.isTourney || !powerUpEndTime || !isAicEnabledForTable || !isPowerUpActive) {
     return null
   }
 
@@ -92,7 +96,7 @@ export const AicPowerUpRocket = observer(() => {
   const totalTimeInMillis = getDateDiffInMilliseconds(powerUpStartTime, powerUpEndTime)
 
   if (remainingTimeInMillis > 0 && totalTimeInMillis > 0) {
-    return <AicPowerUpRocketComponent remainingTimeInMillis={remainingTimeInMillis} totalTimeInMillis={totalTimeInMillis}/>
+    return <AicPowerUpRocketComponent remainingTimeInMillis={remainingTimeInMillis} totalTimeInMillis={totalTimeInMillis} />
   } else {
     return null
   }

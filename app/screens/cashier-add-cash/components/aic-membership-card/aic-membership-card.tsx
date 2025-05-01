@@ -35,7 +35,7 @@ const Cards: React.FC<CardsProps> = (props: CardsProps) => {
           <Icon
             name={selectedPackageId === packageId ? 'radio-checked' : 'radio-unchecked'}
             size={14}
-            color={selectedPackageId === packageId ? colors.palette.yellowB5 : colors.palette.greyD3D}
+            color={selectedPackageId === packageId ? colors.palette.yellowB5 : colors.palette.grey373}
           />
         </CustomView>
       </CustomTouchableOpacity>

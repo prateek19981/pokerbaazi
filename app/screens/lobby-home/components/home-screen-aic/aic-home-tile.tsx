@@ -9,23 +9,35 @@ import { useNavigation } from '@react-navigation/native'
 
 export const AicHomeTile: React.FC = observer(() => {
   const store = useStores()
-  const {aicMemberData} = store.AICStore
+  const { aicMemberData } = store.AICStore
+  const { showAicWidgetValueHome = 10 } = store.AppStaticConfigStore.aicConfig
   const styles = makeStyles(colors)
   const navigation = useNavigation()
   const onPress = (): void => {
-    navigation.navigate('AICDashboard')
+    navigation.navigate('AICMain')
   }
 
-  if (!aicMemberData?.aicMember) return
-  if (!aicMemberData?.aicActiveMember) return <AicRenewComponent isAicMember={true} amountSaved={aicMemberData?.totalBenefits}/>
+  const isSavingsLow = aicMemberData?.totalBenefits < showAicWidgetValueHome
+
+  if (aicMemberData?.aicMember && !aicMemberData?.aicActiveMember) return <AicRenewComponent isAicMember={true} amountSaved={aicMemberData?.totalBenefits}/>
   return (
     <CustomTouchable style={styles.MainContainer} onPress={onPress}>
       <CustomImageBackground style={styles.Container} source={getImage('image_aic_card_right_star_bg')}>
         <CustomView style={styles.LeftContainer}>
-          <CustomText style={styles.SavingText}>{`₹${aicMemberData?.totalBenefits}`}</CustomText>
+          {aicMemberData?.aicMember
+            ? isSavingsLow
+              ? <CustomView>
+                <CustomText style={styles.SavingChestText}>{'Your savings chest is empty!'}</CustomText>
+                <CustomText style={styles.SavingTextLessThan10}>
+                  {'Play to start filling it with cashback\nand rewards.'}
+                </CustomText>
+              </CustomView>
+              : <CustomText style={styles.SavingText}>{`₹${aicMemberData?.totalBenefits}`}</CustomText>
+            : <CustomText style={styles.NonMemberText}>{'An Exclusive Club For The\nElites Of Poker'}</CustomText>
+          }
           <CustomView style={styles.Row}>
             <CustomText style={styles.PrimaryText}>
-              ALL-IN CLUB savings
+              {aicMemberData?.aicMember ? 'ALL-IN CLUB savings' : 'Check out ALL-IN CLUB' }
             </CustomText>
             <Icon name={'more-arrow'} size={8} />
           </CustomView>

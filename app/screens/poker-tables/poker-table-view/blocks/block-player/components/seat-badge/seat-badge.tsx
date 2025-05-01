@@ -94,7 +94,7 @@ const SeatBadgeComponent = forwardRef((_, ref: Ref<SeatBadgeRef>) => {
     }
   }).current
 
-  const setIsAICMember =  useCallback((aicData?: IAICMemberData | null): void => {
+  const setIsAICMember = useCallback((aicData?: IAICMemberData | null): void => {
     const value = parseBool(aicData?.aicActiveMember)
     badgeDataRef.isUserAICMember = value
     setIsUserAICMember(value)

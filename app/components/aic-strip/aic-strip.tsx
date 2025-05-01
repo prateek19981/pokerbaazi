@@ -69,11 +69,11 @@ export const AicStrip: React.FC<AicStripProps> = observer((props: AicStripProps)
     setIsPowerupActive(isPowerActive)
   }, [isPowerActive])
 
-  if ((isFromHomeScreen && !isPowerupActive && !isNearExpiry) || !isAicMember) return
+  if ((!isPowerupActive && !isNearExpiry) || !isAicMember) return
   if (isFromHomeScreen && stopRenewDate) return
 
   const primaryText = isPowerupActive
-    ? 'Powerup Active'
+    ? 'Power-Up Active'
     : isNearExpiry
       ? daysLeftInExpiry <= 0 ? 'Membership Expired' : `Membership Expires ${daysLeftInExpiry > 1 ? `in ${daysLeftInExpiry} Days` : 'Today'}`
       : `₹${totalBenefits} saved with ALL-IN CLUB`
@@ -121,7 +121,10 @@ export const AicStrip: React.FC<AicStripProps> = observer((props: AicStripProps)
                     <AicTimer
                       screenId={'AicTimerHome'}
                       cooldownDate={powerUpEndTime}
-                      timerEndHandler={() => setIsPowerupActive(false)}
+                      timerEndHandler={() => {
+                        store.UserStore.getActivePromotions('Wallet', { aic_member_data: true })
+                        setIsPowerupActive(false)
+                      }}
                       timerTextStyle={[styles.TimerText, isFromHomeScreen ? styles.YellowText : {}]}
                     />
                     <CustomText style={[styles.TimerText, isFromHomeScreen ? styles.YellowText : {}]}>{' left'}</CustomText>

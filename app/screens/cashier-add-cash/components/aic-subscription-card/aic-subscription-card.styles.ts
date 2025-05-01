@@ -54,7 +54,7 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
   },
 
   ValidDateText: {
-    color: colors.palette.grey909,
+    color: colors.palette.grey7C,
     fontSize: 12,
     lineHeight: 15,
     fontFamily: fonts.medium

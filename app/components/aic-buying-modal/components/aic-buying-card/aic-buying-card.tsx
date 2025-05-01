@@ -1,7 +1,7 @@
 import React from 'react'
 import { makeStyles } from './aic-buying-card.style'
 import { colors } from '@theme'
-import { CustomImage, CustomImageBackground, CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { CustomImage, CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { getImage } from '@assets'
 import { AicPackageType } from '@constants'
 import { DATE_FORMAT, getFormattedDate } from '@services'
@@ -27,30 +27,31 @@ const MembershipCard: React.FC<MembershipCardProps> = (props: MembershipCardProp
   const isPriceDiscounted = price > discountedPrice
 
   return (
-    <CustomImageBackground
-      source={isSelected ? getImage('image_aic_membership_select_bg') : null}
-      style={styles.CardContainer}
-      contentFit={'fill'}
-    >
-      <CustomView style={styles.CardSubContainer}>
-        <CustomView style={styles.LeftContainer}>
-          {isPriceDiscounted && (
-            <CustomLinearGradient colors={gradientColor} style={styles.DiscountContainer} angle={94} useAngle={true}>
-              <CustomText style={styles.DiscountText}>{`SAVE ${savingPercent}%`}</CustomText>
-            </CustomLinearGradient>
-          )}
-          <CustomText style={styles.MonthsText}>{packageName}</CustomText>
+    <CustomView style={isSelected ? styles.CardContainer : styles.CardContainerUnselected}>
+      <CustomView style={styles.TopContainer}>
+        <CustomView style={styles.CardSubContainer}>
+          <CustomView style={styles.LeftContainer}>
+            {isPriceDiscounted && (
+              <CustomLinearGradient colors={gradientColor} style={styles.DiscountContainer} angle={94} useAngle={true}>
+                <CustomText style={styles.DiscountText}>{`SAVE ${savingPercent}%`}</CustomText>
+              </CustomLinearGradient>
+            )}
+            <CustomView>
+              <CustomText style={styles.MonthsText}>{packageName}</CustomText>
+            </CustomView>
+          </CustomView>
+          <Icon
+            name={isSelected ? 'radio-checked' : 'radio-unchecked'}
+            size={24}
+            color={isSelected ? colors.palette.yellowB5 : colors.palette.grey373}
+          />
         </CustomView>
-        <Icon
-          name={isSelected ? 'radio-checked' : 'radio-unchecked'}
-          size={24}
-          color={isSelected ? colors.palette.yellowB5 : colors.palette.grey373}
-        />
       </CustomView>
-      <CustomView style={styles.CardSubContainer}>
+      <CustomView style={styles.CardSubContainerBottom}>
         <CustomView style={styles.PriceContainer}>
           <CustomText style={styles.PriceText}>
-            {isPriceDiscounted && <CustomText style={styles.StrikeValue}>{`₹${price}`}</CustomText>}{` ₹${discountedPrice}`}
+            {isPriceDiscounted && <CustomText style={styles.StrikeValue}>{`₹${price}`}</CustomText>}
+            {` ₹${discountedPrice}`}
           </CustomText>
         </CustomView>
         <CustomView>
@@ -71,7 +72,7 @@ const MembershipCard: React.FC<MembershipCardProps> = (props: MembershipCardProp
         </CustomLinearGradient>
       )}
       <CustomImage source={getImage('image_aic_left_lines')} style={styles.CardBg} resizeMode={'stretch'} />
-    </CustomImageBackground>
+    </CustomView>
   )
 }
 

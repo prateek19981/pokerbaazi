@@ -121,23 +121,25 @@ export const makeStyles = createStyleSheet((colors) => ({
   },
 
   MemberCardTitle: {
-    color: colors.palette.grey050,
-    fontSize: 9,
-    fontFamily: fonts.medium
+    color: colors.palette.white,
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    opacity: .75
   },
 
   MemberCardExpiryText: {
-    color: colors.palette.grey050,
-    fontSize: 9,
+    color: colors.palette.white,
+    fontSize: 12,
     fontFamily: fonts.medium,
-    textAlign: 'right'
+    textAlign: 'right',
+    opacity: .75
   },
 
   MemberCardValue: {
     color: colors.palette.white,
-    fontSize: 10,
+    fontSize: 12,
     fontFamily: fonts.semibold,
-    marginTop: 4
+    marginTop: 4,
   },
 
   AICCardIcon: {
@@ -388,7 +390,7 @@ export const makeStyles = createStyleSheet((colors) => ({
   },
   EarningsSourceText: {
     color: colors.palette.grey373,
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: fonts.semibold,
     marginTop: 20,
     marginBottom: 6
@@ -410,7 +412,7 @@ export const makeStyles = createStyleSheet((colors) => ({
   },
   EarningCollapsedTitle: {
     color: colors.palette.gre7A7,
-    fontSize: 10,
+    fontSize: 12,
     fontFamily: fonts.medium
   },
   EarningCollapsedValue: {
@@ -619,8 +621,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     alignItem: 'center'
   },
   CircularBackground: {
-    width: 52,
-    height: 52,
+    padding: 8,
     borderRadius: 100,
     backgroundColor: colors.palette.white174,
     justifyContent: 'center',
@@ -631,7 +632,7 @@ export const makeStyles = createStyleSheet((colors) => ({
   },
   PBGoldenLogo: {
     width: 37,
-    height: 33,
+    height: 37,
     flexShrink: 0
   },
   TextContainer: {

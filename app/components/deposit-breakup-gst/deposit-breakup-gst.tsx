@@ -304,7 +304,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
               <CustomView style={styles.AicLogoContainer}>
                 <CustomText style={styles.AmountYouWillGet}>
                   {currencySymbol}
-                  {amountYouWillGet - selectedAicPackage.discountedPrice}
+                  {amountYouWillGet - selectedAicPackage?.discountedPrice}
                   {' + '}
                 </CustomText>
                 <CustomImage source={getImage('image_aic_logo')} style={styles.AicIcon} />

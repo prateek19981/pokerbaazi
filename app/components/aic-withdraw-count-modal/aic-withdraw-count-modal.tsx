@@ -88,7 +88,7 @@ export const AICWithdrawCountModal: React.FunctionComponent<IAICBenefitsInfoModa
               </CustomView>
               <CustomText style={styles.InfoSubText}>
                 {standardAvailableWithdrawCount
-                  ? 'Valid from 1st to 30th/31st of every month'
+                  ? 'Valid from 1st till the end of every calendar month'
                   : `You’ve used all ${standardTotalWithdrawCount} FREE standard withdrawals`}
               </CustomText>
             </CustomView>

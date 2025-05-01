@@ -7,12 +7,13 @@ import { convertNumberToCommasKLC } from '@services'
 
 interface RegistrationMessageProps {
   message: string
+  joinMessage: string
   buyIn: number
   discountedBuyin: number
 }
 
 export const RegistrationMessage = (props: RegistrationMessageProps) => {
-  const { message, discountedBuyin, buyIn } = props
+  const { message, joinMessage, discountedBuyin, buyIn } = props
   return (
     <>
       <CustomView style={styles.MessageContainer}>
@@ -24,14 +25,19 @@ export const RegistrationMessage = (props: RegistrationMessageProps) => {
         <CustomView style={styles.MessagePriceContainer}>
           <CustomFastText style={styles.MessagePriceLabel}>Buy-in</CustomFastText>
           <CustomView style={styles.DiscountPriceContainer}>
-            <CustomImage source={getImage('aic_membership_icon')} style={styles.MemberIcon} resizeMode={'contain'} />
-            <CustomFastText style={styles.InfoAmount}>₹{convertNumberToCommasKLC(discountedBuyin || 0, false, true, true)}</CustomFastText>
-            <CustomFastText style={styles.originalAmount}>{`₹${convertNumberToCommasKLC(buyIn, true, false, true)}`} </CustomFastText>
+            <CustomImage source={getImage('aic_member_icon')} style={styles.MemberIcon} resizeMode={'contain'} />
+            {discountedBuyin === buyIn
+              ? <CustomFastText style={styles.InfoAmount}>₹{convertNumberToCommasKLC(buyIn || 0, false, true, true)}</CustomFastText> :
+              <>
+                <CustomFastText style={styles.InfoAmount}>₹{convertNumberToCommasKLC(discountedBuyin || 0, false, true, true)}</CustomFastText>
+                <CustomFastText style={styles.originalAmount}>{`₹${convertNumberToCommasKLC(buyIn, true, false, true)}`} </CustomFastText>
+              </>
+            }
           </CustomView>
         </CustomView>
       </CustomView>
       <CustomView style={styles.UpdateMessageContainer}>
-        <CustomFastText style={styles.UpdateMessageText}>Join now at original price of {`₹${convertNumberToCommasKLC(buyIn, true, false, true)}`}</CustomFastText>
+        <CustomFastText style={styles.UpdateMessageText}>{`${joinMessage} ₹${convertNumberToCommasKLC(buyIn, true, false, true)}`}</CustomFastText>
       </CustomView>
     </>
   )

@@ -21,6 +21,7 @@ import { DURATION_BLOCKS } from '../../screens/poker-tables/poker-table-view/pok
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { RootViewsType, withRootStore } from '../extensions'
 import { PokerTableType } from '../poker-tables'
+import { IAICMemberData } from '../aic/aic.ts'
 
 const APP_SESSION_DURATION = 1800000
 
@@ -351,7 +352,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
       self.updateAppSessionCount()
     }
     if (data.aic_membership_details) {
-      self.rootStore.AICStore.updateAicMemberData({
+      const aicFirestoreData = {
         aicActiveMember: data.aic_membership_details.aic_active_member || false,
         isPowerActive: data.aic_membership_details.is_power_active || false,
         membershipExpiryDate: data.aic_membership_details.membership_expiry_date || '',
@@ -359,6 +360,15 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
         powerUpEndTime: data.aic_membership_details.power_up_end_time || '',
         powerUpUsedCount: data.aic_membership_details.power_up_used_count || 0,
         totalPowerUpCount: data.aic_membership_details.total_power_up_count || 0
+      }
+      self.rootStore.AICStore.updateAicMemberData(aicFirestoreData)
+      self.rootStore.PokerTables?.openTables?.forEach?.((table: PokerTableType) => {
+        table.c?.fireAnimationEvent('table-update-latest-aic-status', {
+          seatId: table.c?.gameState?.userSeatId,
+          userId: self.rootStore.AuthStore?.userId,
+          data: aicFirestoreData as IAICMemberData,
+          timestamp: Date.now()
+        })
       })
     }
     self.fsUserData = data
@@ -837,7 +847,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
 
   // state restriction
 
-  getUserStateRestrictedInfo: (screen: StateRestrictionScreen = 'DEFAULT'):  StateRestriction => {
+  getUserStateRestrictedInfo: (screen: StateRestrictionScreen = 'DEFAULT'): StateRestriction => {
 
     const result: StateRestriction = { enabled: false, nudgeVisible: false, isRestricted: false }
 
@@ -1158,7 +1168,7 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
   },
 
   get showAicInfoPopUp(): boolean {
-    return self.rootStore?.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable && self.aicInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.aicConfig?.aicInfoPopUpMaxCount ?? 1)
+    return self.rootStore?.AppStaticConfigStore?.aicConfig?.table?.enabled && self.aicInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.aicConfig?.aicInfoPopUpMaxCount ?? 1)
   },
 
   get showChipsOffloadInfoPopUp(): boolean {
@@ -1326,7 +1336,7 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return self.fsUserData?.personalisedTarget || []
   },
 
-  get npcFreerollPrize():  ObjectType {
+  get npcFreerollPrize(): ObjectType {
     return self.fsUserData?.npc_freeroll_prize || {}
   },
 

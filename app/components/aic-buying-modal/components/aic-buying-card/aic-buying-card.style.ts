@@ -18,25 +18,39 @@ export const makeStyles = createStyleSheet((colors) => ({
     fontFamily: fonts.semibold,
     marginBottom: 4
   } as TextStyle,
-  HeaderSecondaryText: { fontSize: 12, lineHeight: 15, fontFamily: fonts.medium, color: colors.palette.gre7A7 } as TextStyle,
+  HeaderSecondaryText: { fontSize: 12, fontFamily: fonts.medium, color: colors.palette.gre7A7 } as TextStyle,
   JoinText: {
     fontSize: 14,
     lineHeight: 17,
     fontFamily: fonts.medium,
     color: colors.palette.goldAE,
     textAlign: 'center',
-    marginTop: 29,
+    marginTop: 24,
     marginBottom: 16
   } as TextStyle,
   CardContainer: {
     backgroundColor: colors.palette.whiteF3,
     borderRadius: 16,
     width: Device.screenWidth - 32,
-    padding: 16,
-    marginVertical: 8
+    height: 104,
+    padding: 14,
+    marginVertical: 8,
+    borderColor: colors.palette.yellowB5,
+    borderWidth: 2
   } as ImageStyle,
-  CardSubContainer: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' } as ViewStyle,
-  LeftContainer: { justifyContent: 'flex-start' } as ViewStyle,
+  CardContainerUnselected: {
+    backgroundColor: colors.palette.whiteF3,
+    borderRadius: 16,
+    width: Device.screenWidth - 32,
+    padding: 14,
+    height: 104,
+    marginVertical: 8,
+    borderColor: colors.palette.whiteF3,
+    borderWidth: 2
+  } as ImageStyle,
+  CardSubContainer: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flex: 1 } as ViewStyle,
+  CardSubContainerBottom: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' } as ViewStyle,
+  LeftContainer: { flexDirection: 'column', justifyContent: 'flex-end', height: '100%' } as ViewStyle,
   DiscountContainer: {
     paddingVertical: 4,
     paddingHorizontal: 8,
@@ -46,11 +60,10 @@ export const makeStyles = createStyleSheet((colors) => ({
     flex: 0,
     alignSelf: 'flex-start',
     zIndex: 3
-
   } as ViewStyle,
   DiscountText: { fontSize: 10, lineHeight: 12, color: colors.palette.grey373, fontFamily: fonts.medium } as TextStyle,
   MonthsText: { fontSize: 16, lineHeight: 19, color: colors.palette.grey373, fontFamily: fonts.bold, marginTop: 12 } as TextStyle,
-  PriceText: { fontSize: 14, lineHeight: 17, color: colors.palette.grey373 } as TextStyle,
+  PriceText: { fontSize: 14, lineHeight: 17, color: colors.palette.grey373, fontFamily: fonts.semibold } as TextStyle,
   StrikeValue: {
     textDecorationLine: 'line-through'
   } as TextStyle,
@@ -62,6 +75,10 @@ export const makeStyles = createStyleSheet((colors) => ({
     lineHeight: 15,
     color: colors.palette.gre7A7,
     fontFamily: fonts.medium
+  },
+  TopContainer: {
+    flex: 1,
+    justifyContent: 'flex-end'
   },
   BorderContainer: {
     borderRadius: 16,
@@ -75,7 +92,8 @@ export const makeStyles = createStyleSheet((colors) => ({
     borderBottomLeftRadius: 4,
     borderBottomRightRadius: 4,
     position: 'absolute',
-    right: 20
+    right: 20,
+    top: -2
   } as ViewStyle,
   RecommendText: {
     fontSize: 10,

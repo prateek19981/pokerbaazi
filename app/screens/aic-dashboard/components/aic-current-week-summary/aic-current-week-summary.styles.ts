@@ -398,7 +398,7 @@ export const makeStyles = createStyleSheet((colors) => ({
   },
   EarningCollapsedTitle: {
     color: colors.palette.gre7A7,
-    fontSize: 10,
+    fontSize: 12,
     fontFamily: fonts.medium
   },
   EarningCollapsedValue: {
@@ -423,7 +423,8 @@ export const makeStyles = createStyleSheet((colors) => ({
     borderRadius: 24,
     backgroundColor: colors.palette.whiteF3,
     marginHorizontal: 16,
-    padding: 16
+    padding: 16,
+    overflow: 'hidden'
   },
   WeeklyDetailRow: {
     flexDirection: 'row',
@@ -645,5 +646,13 @@ export const makeStyles = createStyleSheet((colors) => ({
   AICArrowIcon: {
     height: 12,
     width: 6
+  },
+  AicLinesBgStyle: {
+    position: 'absolute',
+    width: 180,
+    height: 54,
+    bottom: 0,
+    right: -35,
+    zIndex: -10
   }
 }))

@@ -157,11 +157,11 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   const { showDebugInfo } = store.DebuggerStore
   const { specialTourneyData, showBetaTagOnNGE = true } = store.AppStaticConfigStore?.tournamentConfig || {}
   const isTrophyCabinetEnabled = store.AppStaticConfigStore?.trophyCabinetConfig?.enabled
-  const { discountChipAIC, discountChipNonAIC } = store?.AppStaticConfigStore?.aicConfig || {}
-  const isAICFeatureEnabled = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTourneyLobby
-  const isAICMember = store.AICStore.aicMemberData.aicActiveMember
-  const isAICDiscounted = isAICFeatureEnabled && isDiscounted && isAICMember
-  const isNonAICDiscounted = isAICFeatureEnabled && isDiscounted && !isAICMember
+  const { discountChipAIC, discountChipNonAIC } = store?.AppStaticConfigStore?.aicConfig?.tourney || {}
+  const isAICEnabledForTourney = store.AppStaticConfigStore?.aicConfig?.tourney?.enabled
+  const isAICMember = store.AICStore?.aicMemberData?.aicActiveMember
+  const isAICDiscounted = isAICEnabledForTourney && isDiscounted && isAICMember
+  const isNonAICDiscounted = isAICEnabledForTourney && isDiscounted && !isAICMember
   const TourneyPresets = isNewListing ? TourneyListingPresets : isDark ? TourneyListPresetsDark : TourneyListPresets
 
   let date = getDate(startTime)
@@ -227,7 +227,6 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   const testID = `games-lobby-tournaments-list-item-${startTime}`
 
   const openAicBuyinModal = (): void => {
-    if (isAICMember) return
 
     store.ToasterStore.showBottomSheetDialog({
       id: 'AicBuyinModal',
@@ -297,7 +296,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
                   style={styles.TournamentEntryIcon}
                   source={isEntryTicket ? images.image_ticket_icon : images.image_games_tournament_entry}
                 />
-                {isAICDiscounted ?
+                {isAICDiscounted && (buyIn !== subscribedMemberBuyin) ?
                   <>
                     <CustomFastText
                       style={styles.strikeThrough}
@@ -319,8 +318,8 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
               </View>
             </View>
             {isNonAICDiscounted || isAICDiscounted
-              ? <View style={isAICDiscounted ? styles.DiscountChipWrapperAIC : styles.DiscountChipWrapperNonAIC}>
-                <AicDiscountChip buyIn={buyIn} membershipPrice={subscribedMemberBuyin} onPress={openAicBuyinModal} isAicMember={isAICMember} title={isAICMember ? discountChipAIC : discountChipNonAIC} />
+              ? <View style={styles.DiscountChipWrapperAIC}>
+                <AicDiscountChip buyIn={buyIn} membershipPrice={subscribedMemberBuyin} onPress={!isAICMember ? openAicBuyinModal : undefined} isAicMember={isAICMember} title={isAICMember ? discountChipAIC : discountChipNonAIC} />
               </View>
               : null}
             <View

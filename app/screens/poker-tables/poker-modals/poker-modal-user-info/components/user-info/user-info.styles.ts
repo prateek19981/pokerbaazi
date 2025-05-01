@@ -206,7 +206,7 @@ export const styles = StyleSheet.create({
 
   PowerUpContainer: {
     flexDirection: 'row',
-    justifyContent: 'center',
+    alignSelf: 'flex-start',
     alignItems: 'center',
     gap: 6,
     paddingHorizontal: 8,

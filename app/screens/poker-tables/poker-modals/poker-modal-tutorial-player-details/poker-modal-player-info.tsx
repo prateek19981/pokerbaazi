@@ -16,7 +16,7 @@ import { useStores } from '@models'
 
 import { POPUP_WIDTH } from '../constants'
 import { NO_OF_EMOJIS_PER_ROW, styles } from './poker-modal-tutorial-player-details.styles'
-import { EmojiPreset, getAvatarIcon, getEmojiImage } from '@assets'
+import { EmojiPreset, getAvatarIcon, getEmojiImage, getImage } from '@assets'
 import { ACTIVE_AVATAR } from '@constants'
 
 interface PlayerInfoProps {
@@ -242,7 +242,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
             <View style={styles.ImageContainer}>
               <View style={styles.BlackImageContainer} />
               <IconAvatar ref={avatarRef} icon={getAvatarIcon(0)} style={styles.PlayerIconStyle} />
-              <CustomImage style={styles.SunFlareImage} source={images.image_frame_avatar} />
+              <CustomImage style={styles.SunFlareImage} source={getImage('image_frame_avatar')} />
             </View>
             <View style={styles.UserDetailView}>
               <View style={styles.UserNameLevelContainer}>

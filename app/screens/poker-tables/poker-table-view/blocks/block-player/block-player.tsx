@@ -104,17 +104,9 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   })
 
   const handleAICPowerUpParticles = useRef((aicData: IAICMemberData): void => {
-    const { showPowerUpAnimation, powerUpAnimationEnded, isTourney, isPowerActive, isOpponent } = aicData
-    const showPowerActiveParticles = parseBool(
-      showPowerUpAnimation &&
-      !isTourney &&
-      (
-        (isOpponent && isPowerActive)
-        || !isOpponent
-      )
-    )
+    const { showPowerUpAnimation, powerUpAnimationEnded, isPowerActive, isOpponent } = aicData
     const isPowerUpEnded = parseBool(powerUpAnimationEnded && isPowerActive)
-    aicPowerUpParticlesRef.current?.setAicInfo(showPowerActiveParticles, isPowerUpEnded)
+    aicPowerUpParticlesRef.current?.setAicInfo(showPowerUpAnimation ?? false, isPowerUpEnded)
     if (isOpponent) {
       setTimeout(() => {
         aicPowerUpParticlesRef.current?.setAicInfo(false, false)
@@ -127,7 +119,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       return
     }
     playerSeatRef.current?.setIsAICMember(aicData)
-    if (aicData) {
+    if (aicData && (!aicData.isTourney || (aicData.isTourney && !aicData.isOpponent))) {
       handleAICPowerUpParticles(aicData)
     }
   }).current

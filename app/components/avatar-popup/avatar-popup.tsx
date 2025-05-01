@@ -44,6 +44,7 @@ type TAvatarListObject = {
   categoryName: string
   categoryImageUrl: string
   avatars: ObjectTypeString
+  avatarIds: number[]
 }
 
 interface FooterProps {
@@ -149,7 +150,7 @@ const AvatarRow: FC<IAvatarRowProps> = (props) => {
 
   const scrollRef = useRef<FlatList>(null)
 
-  const renderItem = useCallback(({ item, index }: { item: string; index: number }) => {
+  const renderItem = useCallback(({ item, index }: { item: number; index: number }) => {
 
     const onPress = (avatarId: number): void => {
       onAvatarPress(avatarId)
@@ -162,7 +163,7 @@ const AvatarRow: FC<IAvatarRowProps> = (props) => {
 
     return (
       <AvatarComponent
-        avatarId={Number(item)}
+        avatarId={item}
         currentSelectedAvatarId={currentSelectedAvatarId}
         onAvatarPress={onPress}
         isDark={isDark}
@@ -176,7 +177,7 @@ const AvatarRow: FC<IAvatarRowProps> = (props) => {
     <>
       <FlatList
         ref={scrollRef}
-        data={Object.keys(avatarCategory.avatars)}
+        data={avatarCategory.avatarIds}
         renderItem={renderItem}
         style={styles.AvatarListContainer}
         contentContainerStyle={styles.AvatarListContentContainer}
@@ -206,7 +207,7 @@ const AvatarPopup = observer((props: IAvatarPopupProps) => {
 
   const transformedAvatarList: TAvatarListObject[] = useMemo(() => {
     const allAvatars = store.AppStaticConfigStore.allAvatars
-    const isAicEnabledForTable = store.AppStaticConfigStore?.aicConfig?.isAicEnabledForTable
+    const isAicEnabledForTable = store.AppStaticConfigStore?.aicConfig?.table?.enabled || store.AppStaticConfigStore?.aicConfig?.isAicEnabled
 
     const list: TAvatarListObject[] = []
     Object.keys(allAvatars).forEach((key: string) => {
@@ -216,6 +217,7 @@ const AvatarPopup = observer((props: IAvatarPopupProps) => {
         list.push({
           type: 'HEADER',
           categoryName: key,
+          avatarIds: allAvatars[key].avatarIds,
           avatars: allAvatars[key].avatars,
           categoryImageUrl: allAvatars[key].categoryImageUrl || '',
           isAIC: allAvatars[key].isAIC
@@ -223,6 +225,7 @@ const AvatarPopup = observer((props: IAvatarPopupProps) => {
         list.push({
           type: 'DATA',
           categoryName: key,
+          avatarIds: allAvatars[key].avatarIds,
           avatars: allAvatars[key].avatars,
           categoryImageUrl: allAvatars[key].categoryImageUrl || '',
           isAIC: allAvatars[key].isAIC
@@ -247,7 +250,7 @@ const AvatarPopup = observer((props: IAvatarPopupProps) => {
             {
               item.categoryImageUrl
                 ? (
-                  <CustomImage source={{ uri: item.categoryImageUrl }} style={styles.CategoryImage}/>
+                  <CustomImage source={{ uri: item.categoryImageUrl }} style={styles.CategoryImage} />
                 )
                 : null
             }

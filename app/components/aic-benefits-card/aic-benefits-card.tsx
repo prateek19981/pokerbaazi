@@ -17,7 +17,7 @@ const aicBenefitsMapping = {
   [AicBenefitsModalType.POWER_UP]: {
     title: 'Power-Ups',
     subTitle: '__RAKEBACK_POWERUP_RATIO__X Cashback',
-    info: 'Get __POWER_UP_COUNT__ power-ups & boost\nyour Cashback',
+    info: 'Get __POWER_UP_COUNT__ Power-ups & boost Cashback upto __POWERUP_RAKEBACK_PERCENTAGE__%',
     bgIconSource: 'images_power_up_card_bg',
     absoluteIcon: 'image_boost_icon'
   },
@@ -30,11 +30,11 @@ const aicBenefitsMapping = {
   [AicBenefitsModalType.WITHDRAWALS]: {
     title: 'FREE',
     subTitle: 'Withdrawals',
-    info: 'Win More,\nSave More',
+    info: 'No Fees on Your Wins',
     icon: 'image_withdraw_icon'
   },
   [AicBenefitsModalType.RAKEBACK]: {
-    title: 'Upto __RAKEBACK_PERCENTAGE__%',
+    title: '__RAKEBACK_PERCENTAGE__%',
     subTitle: 'Cashback',
     info: 'More Gameplay,\nMore Savings',
     icon: 'image_rakeback_icon'
@@ -56,23 +56,25 @@ export const AICInfoCards = (props: AICInfoCardsProps) => {
   const { title = '', subTitle = '', info = '', bgIconSource = 'images_benefits_card_bg', icon, absoluteIcon } = aicBenefitsMapping[type] || {}
 
   return (
-    <CustomImageBackground source={getImage(bgIconSource)} style={[styles.InfoCardContainer, containerStyle]} resizeMode={'stretch'}>
-      <CustomView style={styles.TextContainer}>
-        <CustomView>
-          <CustomText style={styles.TitleText}>{title?.replace('__RAKEBACK_PERCENTAGE__', benefitsData?.rakebackPercentage)}</CustomText>
-          <CustomView style={styles.SubTitleContainer}>
-            <CustomText style={styles.SubTitleText}>{subTitle?.replace('__RAKEBACK_POWERUP_RATIO__', benefitsData?.rakebackRatioOnPowerUp)}</CustomText>
-            <CustomTouchableOpacity onPress={onInfoIconPress}>
-              <Icon name={'info-icon-cashier'} size={16} color={colors.palette.gre7A7} />
-            </CustomTouchableOpacity>
+    <CustomTouchableOpacity style={styles.Flex} onPress={onInfoIconPress}>
+      <CustomImageBackground source={getImage(bgIconSource)} style={[styles.InfoCardContainer, containerStyle]} resizeMode={'stretch'}>
+        <CustomView style={styles.TextContainer}>
+          <CustomView>
+            <CustomText style={styles.TitleText}>{title?.replace('__RAKEBACK_PERCENTAGE__', benefitsData?.rakebackPercentage)}</CustomText>
+            <CustomView style={styles.SubTitleContainer}>
+              <CustomText style={styles.SubTitleText}>{subTitle?.replace('__RAKEBACK_POWERUP_RATIO__', benefitsData?.rakebackRatioOnPowerUp)}</CustomText>
+              <CustomTouchableOpacity onPress={onInfoIconPress}>
+                <Icon name={'info-icon-cashier'} size={16} color={colors.palette.gre7A7} />
+              </CustomTouchableOpacity>
+            </CustomView>
+          </CustomView>
+          <CustomView style={styles.DetailContainer}>
+            <CustomText style={styles.InfoText}>{info?.replace('__POWER_UP_COUNT__', benefitsData?.powerUpCount)?.replace('__POWERUP_RAKEBACK_PERCENTAGE__', ((benefitsData?.rakebackRatioOnPowerUp || 1) * (benefitsData?.rakebackPercentage || 0)))}</CustomText>
+            {icon ? <CustomImage source={getImage(icon)} style={styles.CardIconStyle} /> : <CustomView style={styles.EmptySpaceStyle} />}
           </CustomView>
         </CustomView>
-        <CustomView style={styles.DetailContainer}>
-          <CustomText style={styles.InfoText}>{info?.replace('__POWER_UP_COUNT__', benefitsData?.powerUpCount)}</CustomText>
-          {icon ? <CustomImage source={getImage(icon)} style={styles.CardIconStyle} /> : <CustomView style={styles.EmptySpaceStyle} />}
-        </CustomView>
-      </CustomView>
-      {!!absoluteIcon && <CustomImage source={getImage(absoluteIcon)} style={styles.AbsoluteIconStyle} />}
-    </CustomImageBackground>
+        {!!absoluteIcon && <CustomImage source={getImage(absoluteIcon)} style={styles.AbsoluteIconStyle} />}
+      </CustomImageBackground>
+    </CustomTouchableOpacity>
   )
 }
