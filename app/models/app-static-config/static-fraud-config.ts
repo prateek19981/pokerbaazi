@@ -1,3 +1,3 @@
 export const fraudConfig = {
-  enableKaspersky: false
+  kasperskySessionCount: 10
 }
