@@ -22,6 +22,7 @@ import { PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
+import { TABS_BUTTON_BORDER_COLOR } from '../../../poker-tables.constants'
 import { styles, TABLE_LEADERBOARD_BUTTON_SIZE, UP_DOWN_ARROW_HEIGHT } from './table-leaderboard-button.styles'
 
 interface TableTopUpProps {
@@ -212,7 +213,6 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
 
   const { table, sharedComponents } = props
 
-  const userId = store.AuthStore.userId
   const { lbWinnerData, lbCurrentRank, leaderboardData } = table
   const { gameState } = table.c
 
@@ -678,7 +678,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     setNudgeData(data)
   }
 
-  const showTimeNudge = async () => {
+  const showTimeNudge = (): void => {
     Logger.log('TableLeaderboardButton::showTimeNudge')
     if (canRunAnimation() && interval.current.remainingTime) {
       sendShowingNudgeEvent(`TIME_LEFT_${interval.current.remainingTime.toUpperCase()}`)
@@ -692,7 +692,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     }
   }
 
-  const showChangeInNudge = async () => {
+  const showChangeInNudge = (): void => {
     Logger.log('TableLeaderboardButton::showChangeInNudge')
     sendShowingNudgeEvent(isRankIncreased ? 'MOVED_UP_RANKS' : 'MOVED_DOWN_RANKS')
 
@@ -704,7 +704,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     })
   }
 
-  const showTopRankNudge = async () => {
+  const showTopRankNudge = (): void => {
     Logger.log('TableLeaderboardButton::showTopRankNudge')
     if (!TOP_RANKS.includes(lbCurrentRank)) return
 
@@ -717,7 +717,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     })
   }
 
-  const showPaidPlacesNudge = async () => {
+  const showPaidPlacesNudge = (): void => {
     Logger.log('TableLeaderboardButton::showPaidPlacesNudge')
     sendChangeInRankEvent(TRACK_EVENTS.LEADERBOARD_ITM_SHOW)
 
@@ -731,7 +731,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     })
   }
 
-  const showWinnerNudge = async (lbWinner: LeaderboardUserType) => {
+  const showWinnerNudge = (lbWinner: LeaderboardUserType): void => {
     Logger.log(`TableLeaderboardButton::showWinnerNudge - lbWinner: ${JSON.stringify(lbWinner)}`)
     if (!lbWinner) return
 
@@ -749,7 +749,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     }
   }
 
-  const animateLeaderboardButton = async () => {
+  const animateLeaderboardButton = (): void => {
     lbButtonAnimation.value = 0
 
     const showChangeInRankAnimation = previousRank.current && lbCurrentRank && (isRankIncreased || isRankDecreased)
@@ -797,7 +797,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     }
   }
 
-  const syncTableLeaderboards = async () => {
+  const syncTableLeaderboards = (): void => {
     Logger.log('TableLeaderboardButton::syncTableLeaderboards')
     try {
       circleRef.current?.animate(0.1)
@@ -850,7 +850,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
     timeout.current = setTimeout(updateLeaderBoardStatus, timeoutDuration)
   }
 
-  const handleOpenLeaderboard = useCallback(async () => {
+  const handleOpenLeaderboard = useCallback(() => {
     Logger.log('TableLeaderboardButton::handleOpenLeaderboard')
     trackEventCleverTap(
       TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED,
@@ -964,7 +964,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
               width={2}
               maxValue={100}
               tintColor={progressRingColor}
-              backgroundColor={colors.palette.blue48}
+              backgroundColor={TABS_BUTTON_BORDER_COLOR}
               defaultDuration={0}
             />
           </Reanimated.View>

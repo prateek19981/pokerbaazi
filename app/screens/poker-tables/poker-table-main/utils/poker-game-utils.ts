@@ -27,6 +27,7 @@ import {
 import { Alert, StyleProp, ViewStyle } from 'react-native'
 import { SnackbarData } from '../../../../models/toaster'
 import { TableInfoButtonInterface, TableInfoDataInterface } from '../../poker-modals'
+import { Modals } from '../../poker-table-view/import/use-game-modals'
 import { SharedComponentsRef } from '../import/use-game-shared-components'
 import { RefObject } from 'react'
 import { PokerTableUserSeatModel } from '../poker-table-main-state.props'
@@ -364,7 +365,7 @@ export const PokerGameUtils = {
     }
   },
 
-  getInfoPopup: (tableInfoModalConfig: TableInfoModalConfig, table: PokerTableType, sharedComponents: SharedComponentsRef, modals, infoModalType?: InfoType): TableInfoDataInterface => {
+  getInfoPopup: (tableInfoModalConfig: TableInfoModalConfig, table: PokerTableType, sharedComponents: SharedComponentsRef, modals: Modals, infoModalType?: InfoType): TableInfoDataInterface => {
     const store = StoreRef.store
     const gameState = table?.c?.gameState
     const popupInfoType =
@@ -524,7 +525,7 @@ export const PokerGameUtils = {
     return modalConfig
   },
 
-  showInfoPopup: (sharedComponents: SharedComponentsRef, modals, table: PokerTableType, infoModalType?: InfoType): void => {
+  showInfoPopup: (sharedComponents: SharedComponentsRef, modals: Modals, table: PokerTableType, infoModalType?: InfoType): void => {
     const tableInfoModalConfig = StoreRef.store?.AppStaticConfigStore?.tableInfoModalConfig ?? ({} as TableInfoModalConfig)
     if (!tableInfoModalConfig) return
 

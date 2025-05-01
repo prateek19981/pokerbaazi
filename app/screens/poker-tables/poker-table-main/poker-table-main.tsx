@@ -1,10 +1,11 @@
+import { getImage } from '@assets'
 import React, { useCallback, useEffect, useMemo, useRef } from 'react'
 import { BackHandler, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { PortalHost } from '@gorhom/portal'
 
-import { CustomTouchableOpacity, Icon, ScreenBlockerNew, ScreenBlockerRef, StatusBar, TABS_TYPE } from '@components'
+import { CustomImage, CustomTouchableOpacity, ScreenBlockerNew, ScreenBlockerRef, StatusBar, TABS_TYPE } from '@components'
 import {
   AppHaptics,
   delay,
@@ -561,14 +562,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             <CustomTouchableOpacity testID={'game-table-menu-icon'} style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
               {displayFestivities && <FestivalIcon />}
               <AicPowerUpRocket />
-              <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
+              <CustomImage source={getImage('game_table_menu_icon')} style={styles.StatsMenuIcon} />
             </CustomTouchableOpacity>
 
             {store.PokerTables.openTables.length
               ? (
                 <CustomTouchableOpacity testID={'game-table-stats-icon'} style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
                   {displayFestivities && <FestivalIcon />}
-                  <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+                  <CustomImage source={getImage('game_table_stats_icon')} style={styles.StatsMenuIcon} />
                 </CustomTouchableOpacity>
               )
               : null}

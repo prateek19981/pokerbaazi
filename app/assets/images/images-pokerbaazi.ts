@@ -193,6 +193,10 @@ export const AllImages = [
   'deal_flag',
   'hand_tag_uncheck',
   'hand_tag_check',
+  'game_table_chat_icon',
+  'game_table_hand_history_icon',
+  'game_table_stats_icon',
+  'game_table_menu_icon',
 
   // Winner Popups New
   'winner_congrats_won_blue',
@@ -1078,6 +1082,10 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'deal_flag': return getSource(require('./poker-table/deal-flag.webp'))
     case 'hand_tag_uncheck': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/hand-tag-uncheck.webp`)
     case 'hand_tag_check': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/hand-tag-check.webp`)
+    case 'game_table_chat_icon': return getSource(require('./poker-table/game-table-chat-icon.webp'))
+    case 'game_table_hand_history_icon': return getSource(require('./poker-table/game-table-hand-history-icon.webp'))
+    case 'game_table_stats_icon': return getSource(require('./poker-table/game-table-stats-icon.webp'))
+    case 'game_table_menu_icon': return getSource(require('./poker-table/game-table-menu-icon.webp'))
 
     // Winner Popups
     case 'winner_congrats_won_blue': return getSource(require('./winner-popups/winner-congrats-won-blue.webp'))

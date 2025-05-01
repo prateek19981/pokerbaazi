@@ -1,8 +1,8 @@
+import { getImage } from '@assets'
 import React, { useRef } from 'react'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity, Icon } from '@components'
-import { colors } from '@theme'
+import { CustomImage, CustomTouchableOpacity } from '@components'
 import { AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { PokerTableType, useStores } from '@models'
 
@@ -28,7 +28,7 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observe
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const gameState = table?.c?.gameState
 
-    trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_CLICKED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_CLICKED, store.AuthStore.userTypeInfo,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState?.gameBigBlind,
@@ -38,7 +38,7 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observe
         isPrivateTable: gameState?.isPrivateTable,
         isSng: gameState?.isSng,
         isTournament: gameState?.isTourney
-      },
+      }
     )
 
     sharedComponents?.chat?.current?.show()
@@ -50,7 +50,7 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observe
     return (
       <CustomTouchableOpacity testID='game-table-chat-button' style={styles.ButtonChat} onPress={handleChatSidebar}>
         {displayFestivities && <FestivalIcon />}
-        <Icon name={'table-chat-icon'} size={22} color={colors.palette.whiteFF} />
+        <CustomImage source={getImage('game_table_chat_icon')} style={styles.ChatIcon} />
       </CustomTouchableOpacity>
     )
   }

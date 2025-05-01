@@ -1,15 +1,20 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { Device } from '@utils'
+import {
+  TABS_BUTTON_BG_COLOR,
+  TABS_BUTTON_BORDER_COLOR,
+  TABS_BUTTON_BORDER_WIDTH,
+  TABS_BUTTON_POSITION,
+  TABS_BUTTON_SIZE
+} from '../../../poker-tables.constants'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 import { colors, fonts } from '@theme'
-import { TABS_BUTTON_POSITION, TABS_BUTTON_SIZE } from '../../../poker-table-main/poker-table-main.styles'
 
-const RANK_RING_SIZE = 54 * Device.tableScale
-export const BUTTON_SIDE_MARGIN = 6 * Device.tableScale
-export const TABLE_LEADERBOARD_BUTTON_SIZE = 44 * Device.tableScale
-export const UP_DOWN_ARROW_HEIGHT = 150 * Device.tableScale
-export const LEADERBOARD_ICON_SIZE = 40 * Device.tableScale
-export const LEADERBOARD_ICON_POSITION = TABS_BUTTON_POSITION + TABS_BUTTON_SIZE + (11 * Device.tableScale)
+const RANK_RING_SIZE = 54
+export const BUTTON_SIDE_MARGIN = 6
+export const TABLE_LEADERBOARD_BUTTON_SIZE = 44
+export const UP_DOWN_ARROW_HEIGHT = 150
+export const LEADERBOARD_ICON_SIZE = 44
+export const LEADERBOARD_ICON_POSITION = TABS_BUTTON_POSITION + TABS_BUTTON_SIZE + 11
 
 export const styles = StyleSheet.create({
 
@@ -103,9 +108,9 @@ export const styles = StyleSheet.create({
     width: TABLE_LEADERBOARD_BUTTON_SIZE,
     zIndex: 1,
     borderRadius: TABS_BUTTON_SIZE / 2,
-    borderWidth: 2,
-    borderColor: colors.palette.blue48,
-    backgroundColor: colors.palette.black0E
+    borderWidth: TABS_BUTTON_BORDER_WIDTH,
+    borderColor: TABS_BUTTON_BORDER_COLOR,
+    backgroundColor: TABS_BUTTON_BG_COLOR
   } as ViewStyle,
 
   LeaderboardGlowingContainer: {
@@ -136,7 +141,7 @@ export const styles = StyleSheet.create({
 
   LeaderboardIcon: {
     position: 'absolute',
-    bottom: 9 * Device.tableScale
+    bottom: 9
   } as ViewStyle,
 
   RankPodium: {
@@ -146,13 +151,13 @@ export const styles = StyleSheet.create({
 
   RankBackgroundContainer: {
     position: 'absolute',
-    top: 27 * Device.tableScale,
+    top: 27,
     zIndex: 5
   } as ViewStyle,
 
   RankBackground: {
-    height: 23 * Device.tableScale,
-    width: 35 * Device.tableScale,
+    height: 23,
+    width: 35,
     justifyContent: 'center',
     alignItems: 'center'
   } as ImageStyle,

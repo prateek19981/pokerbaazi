@@ -56,6 +56,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between'
   } as ViewStyle,
 
+  HandHistoryIcon: {
+    width: 26,
+    height: 26
+  } as ImageStyle,
+
   HeaderText: {
     color: colors.palette.white,
     fontFamily: fonts.medium,

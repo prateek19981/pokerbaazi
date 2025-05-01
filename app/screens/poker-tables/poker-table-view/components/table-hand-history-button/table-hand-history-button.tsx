@@ -1,8 +1,8 @@
+import { getImage } from '@assets'
 import React, { useCallback } from 'react'
 
-import { CustomTouchableOpacity, Icon } from '@components'
+import { CustomImage, CustomTouchableOpacity } from '@components'
 import { PokerTableType, useStores } from '@models'
-import { colors } from '@theme'
 import { trackCustomEventFirebase, TRACK_EVENTS, AppHaptics } from '@utils'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
@@ -28,7 +28,7 @@ export const TableHandHistoryButton: React.FunctionComponent<TableHandHistoryBut
   const handleHandHistory = useCallback(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const gameState = table?.c?.gameState
-    trackCustomEventFirebase(TRACK_EVENTS.GAME_HAND_HISTORY_CLICKED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_HAND_HISTORY_CLICKED, store.AuthStore.userTypeInfo,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState?.gameBigBlind,
@@ -40,8 +40,8 @@ export const TableHandHistoryButton: React.FunctionComponent<TableHandHistoryBut
         isTournament: gameState?.isTourney,
         list_type: PokerGameUtils.getGameNameFromGameState(gameState),
         game_type: table?.gameId,
-        table_id: table?.id,
-      },
+        table_id: table?.id
+      }
     )
     sharedComponents.handHistory.current && sharedComponents.handHistory.current.show()
   }, [])
@@ -52,7 +52,7 @@ export const TableHandHistoryButton: React.FunctionComponent<TableHandHistoryBut
     return (
       <CustomTouchableOpacity testID='game-table-hand-history-button' style={styles.ButtonHand} onPress={handleHandHistory}>
         {displayFestivities && <FestivalIcon />}
-        <Icon name={'table-hand-history'} size={22} color={colors.palette.whiteFF} />
+        <CustomImage source={getImage('game_table_hand_history_icon')} style={styles.HandHistoryIcon} />
       </CustomTouchableOpacity>
     )
   }

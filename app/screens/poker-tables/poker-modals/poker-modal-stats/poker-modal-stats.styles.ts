@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
   MainContainer: {
     height: Device.screenHeight,
     width: MODAL_WIDTH,
-    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2
+    backgroundColor: colors.sideDrawerBackgroundColorV2
   } as ViewStyle,
 
   Modal: {
@@ -25,16 +25,16 @@ export const styles = StyleSheet.create({
 
   StatsContainer: {
     flex: 1,
-    backgroundColor: colors.palette.black0E1
+    backgroundColor: colors.sideDrawerBackgroundColorV2
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: colors.palette.black252,
+    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
     paddingTop: 52
   } as ViewStyle,
 
   HeaderTabsContainer: {
-    backgroundColor: colors.palette.black252
+    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2
   } as ViewStyle,
 
   TabContainer: {
@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     height: 38,
     marginTop: 0,
-    backgroundColor: colors.palette.black252
+    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2
   } as ViewStyle,
 
   TabLabelContainer: {

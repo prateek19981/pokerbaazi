@@ -2,9 +2,9 @@ import { APP_LOGO_RATIO } from '@components'
 import { colors, fonts } from '@theme'
 
 import { Device } from '@utils'
-import { TABS_BUTTON_SIZE } from '../../screens/poker-tables/poker-table-main/poker-table-main.styles.ts'
 import { Z_INDEX_MODALS } from '../../screens/poker-tables/poker-table-view/poker-table-view.config'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { TABS_BUTTON_SIZE } from '../../screens/poker-tables/poker-tables.constants'
 
 const MARGIN_HORIZONTAL = 16
 const MARGIN_TOP = 30

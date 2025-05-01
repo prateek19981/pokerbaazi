@@ -57,7 +57,7 @@ const DeprecatedChat: FC = () => (
 
 const Loader: FC = () => (
   <View style={styles.LoaderContainer}>
-    <LoadProgressV2 isForceDark={true} />
+    <LoadProgressV2 isForceDark={true} showLoaderText={false} />
   </View>
 )
 
@@ -152,7 +152,7 @@ export const PokerModalChat = memo(
       onSendPress(sendData).then()
       closeAllSheets(true)
       chatActionComponentRef.current?.setReplyInfo(null)
-      trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_TEMPLATE_MESSAGE_SENT, store.AuthStore, { chatMessage: `${item}` })
+      trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_TEMPLATE_MESSAGE_SENT, store.AuthStore.userTypeInfo, { chatMessage: `${item}` })
     }).current
 
     const onReplyToMessage = useRef((username: string, message: string, msgType: string) => {

@@ -10,8 +10,8 @@ import { CustomImage } from '@components'
 import { getImage } from '@assets'
 import { colors } from '@theme'
 import { GameState } from '@services'
+import { TABS_BUTTON_SIZE } from '../../../../../poker-tables.constants'
 
-import { TABS_BUTTON_SIZE } from '../../../../../poker-table-main/poker-table-main.styles'
 import { styles } from './power-up-rocket.styles'
 
 const CIRCLE_SIZE = TABS_BUTTON_SIZE

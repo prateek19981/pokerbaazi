@@ -1,21 +1,23 @@
+import { colors } from '@theme'
 import React, { useRef } from 'react'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomTouchableOpacity } from '@components'
-import { getGameListType, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { CustomTouchableOpacity, Icon } from '@components'
+import { getGameListType, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 import { GameVariants } from '@constants'
 import { PokerTableType, useStores } from '@models'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 import { InfoType, PokerGameUtils } from '../../../poker-table-main/utils'
+import { Modals } from '../../import/use-game-modals'
 
 import { styles } from './table-info-button.styles'
 
 interface TableInfoButtonProps {
   sharedComponents: SharedComponentsRef
   table: PokerTableType
-  modals: any
+  modals: Modals
 }
 
 export const TableInfoButton: React.FunctionComponent<TableInfoButtonProps> = observer((props) => {
@@ -45,7 +47,7 @@ export const TableInfoButton: React.FunctionComponent<TableInfoButtonProps> = ob
 
   return (
     <CustomTouchableOpacity style={styles.TableInfoButton} onPress={handleOpenInfoButtonModal}>
-      <CustomImage source={images.image_table_info} style={styles.InfoIcon} />
+      <Icon name={'info-icon-big'} size={22} color={colors.palette.orangeDarker} style={styles.InfoIcon} />
     </CustomTouchableOpacity>
   )
 })

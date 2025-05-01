@@ -1,8 +1,8 @@
 import { Device } from '@baazi-games/rn-utils-device'
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
-import { TABS_BUTTON_POSITION, TABS_BUTTON_SIZE } from '../../poker-table-main/poker-table-main.styles'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view/poker-table-view.config.ts'
 import { colors } from '@theme'
+import { TABS_BUTTON_POSITION, TABS_BUTTON_SIZE } from '../../poker-tables.constants'
 
 export const BUTTON_SIDE_MARGIN = 6 * Device.tableScale
 export const BUBBLE_BUTTON_SIZE = 44 * Device.tableScale

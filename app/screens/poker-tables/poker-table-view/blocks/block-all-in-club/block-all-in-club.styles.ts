@@ -1,10 +1,10 @@
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+import { TABS_BUTTON_POSITION } from '../../../poker-tables.constants'
 import { LEADERBOARD_ICON_POSITION } from '../../components/table-leaderboard-button/table-leaderboard-button.styles'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 import { Device } from '@utils'
 import { POWER_UP_DETAILS_OFFSET } from '@constants'
 import { colors } from '@theme'
-import { TABS_BUTTON_POSITION } from '../../../poker-table-main/poker-table-main.styles'
 
 export const POWER_UP_HEIGHT = 44 * Device.tableScale
 export const POWER_UP_WIDTH = POWER_UP_HEIGHT * 2.75

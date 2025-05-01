@@ -1,3 +1,4 @@
+import { getImage } from '@assets'
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState, JSX } from 'react'
 import { View } from 'react-native'
 import {
@@ -5,13 +6,11 @@ import {
   CustomImage,
   CustomTouchableOpacity,
   GenericErrorLottie,
-  Icon,
   LoadProgressV2,
   SwipeModal
 } from '@components'
 import { GameVariants, RAISE_A_BUG_NAVIGATION_FROM } from '@constants'
 import { PokerTableType, useStores } from '@models'
-import { colors } from '@theme'
 import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useNavigation } from '@react-navigation/core'
 import { cloneDeep } from 'lodash'
@@ -28,7 +27,7 @@ import { translate } from '@translate'
 import { ModalType, SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { HandReplayButton } from '../../../poker-table-replayer'
-import { HandInfo, RaiseABugIngressButton } from '../../../raise-a-bug/components'
+import { RaiseABugIngressButton } from '../../../raise-a-bug/components'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
 const ARROW_IN_ACTIVE_OPACITY = 0.2
@@ -267,7 +266,7 @@ export const PokerModalHandHistory = memo(
               <View style={styles.SafeAreaContainer}>
                 <View style={styles.HeaderTextContainer}>
                   <View style={styles.CardHistoryContainer}>
-                    <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
+                    <CustomImage source={getImage('game_table_hand_history_icon')} style={styles.HandHistoryIcon} />
                     <CustomFastText style={styles.HeaderText}>{'Hand History'}</CustomFastText>
                   </View>
                   <View style={styles.HeaderOptionsContainer}>

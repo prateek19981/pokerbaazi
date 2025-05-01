@@ -1,6 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { TABS_BUTTON_POSITION } from '../../poker-table-main.styles'
+import { TABS_BUTTON_POSITION } from '../../../poker-tables.constants'
 
 const CHIP_SIZE = 10
 const CHIP_HEIGHT = 14

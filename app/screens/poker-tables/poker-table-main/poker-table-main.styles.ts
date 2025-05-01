@@ -1,9 +1,15 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
+import {
+  TABS_BUTTON_BG_COLOR,
+  TABS_BUTTON_BORDER_COLOR,
+  TABS_BUTTON_BORDER_WIDTH,
+  TABS_BUTTON_ICON_SIZE,
+  TABS_BUTTON_POSITION,
+  TABS_BUTTON_SIZE
+} from '../poker-tables.constants'
 
-export const TABS_BUTTON_SIZE = 44 * Device.tableScale
-export const TABS_BUTTON_POSITION = Device.tableTabsTop + 2
 export const styles = StyleSheet.create({
   Container: {
     width: '100%',
@@ -15,9 +21,9 @@ export const styles = StyleSheet.create({
     height: TABS_BUTTON_SIZE,
     width: TABS_BUTTON_SIZE,
     borderRadius: TABS_BUTTON_SIZE / 2,
-    borderWidth: 2,
-    borderColor: colors.palette.blue48,
-    backgroundColor: colors.palette.black0E,
+    borderWidth: TABS_BUTTON_BORDER_WIDTH,
+    borderColor: TABS_BUTTON_BORDER_COLOR,
+    backgroundColor: TABS_BUTTON_BG_COLOR,
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
@@ -30,15 +36,20 @@ export const styles = StyleSheet.create({
     height: TABS_BUTTON_SIZE,
     width: TABS_BUTTON_SIZE,
     borderRadius: TABS_BUTTON_SIZE / 2,
-    borderWidth: 2,
-    borderColor: colors.palette.blue48,
-    backgroundColor: colors.palette.black0E,
+    borderWidth: TABS_BUTTON_BORDER_WIDTH,
+    borderColor: TABS_BUTTON_BORDER_COLOR,
+    backgroundColor: TABS_BUTTON_BG_COLOR,
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
     top: Device.tableTabsTop + 2,
     right: 6 * Device.tableScale,
     zIndex: 1
-  }
+  },
+
+  StatsMenuIcon: {
+    width: TABS_BUTTON_ICON_SIZE,
+    height: TABS_BUTTON_ICON_SIZE
+  } as ImageStyle
 
 })

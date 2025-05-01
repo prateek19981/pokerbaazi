@@ -1,7 +1,7 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState, useMemo, FC, useCallback } from 'react'
-import { ActivityIndicator, View } from 'react-native'
+import React, { forwardRef, JSX, memo, Ref, useImperativeHandle, useRef, useState, useMemo, useCallback } from 'react'
+import { View } from 'react-native'
 
-import { CustomFastText, CustomTouchableOpacity, SwipeModal, SwipeModalRef } from '@components'
+import { CustomFastText, CustomTouchableOpacity, LoadProgressV2, SwipeModal, SwipeModalRef } from '@components'
 import { AppHaptics } from '@utils'
 import { PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
@@ -22,11 +22,11 @@ import { GameState } from '@services'
 
 const Loader = (): React.JSX.Element => (
   <View style={styles.LoaderContainer}>
-    <ActivityIndicator color={colors.palette.white} size={'large'} />
+    <LoadProgressV2 isForceDark={true} showLoaderText={false} />
   </View>
 )
 
-const HeaderContainer = (props: HeaderComponentProps) => {
+const HeaderContainer = (props: HeaderComponentProps): JSX.Element => {
   const { selectedTab, onPress } = props
   const TABS = [TAB_ITEMS.GAME_RESULTS, TAB_ITEMS.TABLE_SPECIFICATIONS]
 
