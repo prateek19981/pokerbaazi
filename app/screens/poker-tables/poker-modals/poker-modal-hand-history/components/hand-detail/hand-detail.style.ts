@@ -70,11 +70,15 @@ export const styles = StyleSheet.create({
     color: colors.palette.white
   } as TextStyle,
 
+  PlayerInfo: {
+    gap: 2,
+    maxWidth: '60%'
+  } as ViewStyle,
+
   ItemText: {
     fontFamily: fonts.medium,
     color: colors.palette.white,
-    fontSize: 12,
-    marginTop: 2
+    fontSize: 12
   } as TextStyle,
 
   Amount: {
@@ -290,8 +294,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ItemSelfRoundText: {
-    fontFamily: fonts.medium,
-    fontSize: 12,
     color: colors.palette.yellow85
   } as TextStyle,
 
@@ -380,6 +382,11 @@ export const styles = StyleSheet.create({
   ActionText: {
     width: 48
   } as TextStyle,
+
+  HandTypeIcon: {
+    height: 16,
+    width: 16
+  } as ImageStyle,
 
   EVStatsContainer: {
     paddingHorizontal: 10,

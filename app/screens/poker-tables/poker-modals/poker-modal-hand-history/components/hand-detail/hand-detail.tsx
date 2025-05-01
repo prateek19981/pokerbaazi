@@ -97,6 +97,7 @@ export const HandDetail = memo((props: HandDetailProps) => {
     roundDetails = {},
     communityCards = [],
     playerDetails = [],
+    hasRit2,
     communityCardsRIT = [],
     communityCardsDoubleBoard = [],
     communityCardsThirdBoard = [],
@@ -110,6 +111,7 @@ export const HandDetail = memo((props: HandDetailProps) => {
     splashDetails = {} as HandSplashDetails
   } = data?.handHistory?.[handIndex] || {}
   const roundDetailsMap = Object.entries(roundDetails) as Array<any>
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const lastRound = roundDetailsMap.findLast(([_, roundInfo]) => roundInfo.length !== 0)
   const communityCardsSecondBoard = isDoubleBoard ? communityCardsDoubleBoard : communityCardsRIT
   const flatListRef = useRef<FlatList>(null)
@@ -178,6 +180,7 @@ export const HandDetail = memo((props: HandDetailProps) => {
           splashDetails={splashDetails}
           ante={ante}
           bigBlind={bigBlind}
+          hasRit2={hasRit2 as boolean}
           communityCards={communityCards}
           communityCardsSecondBoard={communityCardsSecondBoard}
           communityCardsThirdBoard={communityCardsThirdBoard}

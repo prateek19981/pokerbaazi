@@ -5,7 +5,7 @@ import { PokerGameUtils } from '../../../../poker-table-main/utils'
 import React from 'react'
 import { EVCashoutTag } from '../hand-summary/hand-summary'
 import { getActionColorTheme, playerActionText } from '../hand-detail/hand-detail'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { styles } from '../hand-detail/hand-detail.style'
 
 export const FrontCardCount = {
@@ -31,12 +31,14 @@ interface DetailItemProps {
   isBombPot?: boolean
   lastRound?: any
   index: number
+  hasRit2: boolean
 }
 
 const DetailItem: React.FC<DetailItemProps> = ({
   data,
   roundName,
   isDoubleBoard,
+  hasRit2,
   communityCards,
   communityCardsSecondBoard,
   communityCardsThirdBoard,
@@ -51,6 +53,8 @@ const DetailItem: React.FC<DetailItemProps> = ({
   index
 }) => {
   const store = useStores()
+  const table = store.PokerTables.activeTable as PokerTableType
+
   return (
     <CustomView key={`tp-s${roundName}-${index}`} style={styles.TurnsContainer}>
       <CustomView style={styles.ItemHeader}>
@@ -61,7 +65,7 @@ const DetailItem: React.FC<DetailItemProps> = ({
 
         <CustomView style={styles.FeatureContainer}>
           <CustomView style={styles.HandTypeContainer}>
-            {/* {!table.c?.gameState?.ngeGameConfig?.isRit && !!(hasRit2 || communityCardsRIT.length) && <CustomImage source={getImage(hasRit2 ? 'rit_plus_one' : 'rit')} style={styles.HandTypeIcon} contentFit={'contain'} />} */}
+            {!table.c?.gameState?.ngeGameConfig?.isRit && !!(hasRit2 || (!isDoubleBoard && communityCardsSecondBoard.length)) && <CustomImage source={getImage(hasRit2 ? 'rit_plus_one' : 'rit')} style={styles.HandTypeIcon} contentFit={'contain'} />}
             {(splashDetails?.splashDropAmount || isBombPot) && roundName === 'Preflop'
               ? (
                 <>
@@ -155,11 +159,11 @@ const DetailItem: React.FC<DetailItemProps> = ({
           }
           return (
             <CustomView key={`itemRow${indexRow}`} style={styles.ItemInfoRow}>
-              <CustomView>
+              <CustomView style={styles.PlayerInfo}>
                 <CustomView style={[styles.EventContainer, styles.GreyBackground]}>
                   <CustomFastText style={styles.EventText}>{playerActionText(infoRow.userPosition)}</CustomFastText>
                 </CustomView>
-                <CustomFastText numberOfLines={1} style={isSelf ? styles.ItemSelfRoundText : styles.ItemText}>
+                <CustomFastText numberOfLines={1} style={[styles.ItemText, isSelf && styles.ItemSelfRoundText]}>
                   {infoRow.username}
                 </CustomFastText>
               </CustomView>
@@ -177,6 +181,7 @@ const DetailItem: React.FC<DetailItemProps> = ({
         })}
       </CustomView>
     </CustomView>
-  )}
+  )
+}
 
 export default DetailItem

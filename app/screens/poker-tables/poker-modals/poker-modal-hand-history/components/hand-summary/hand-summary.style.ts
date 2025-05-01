@@ -37,10 +37,7 @@ export const styles = StyleSheet.create({
   ItemContainer: {
     borderBottomWidth: 0.5,
     borderColor: colors.palette.gray34,
-    paddingVertical: DEFINED_SCALE
-  } as ViewStyle,
-
-  Item: {
+    paddingVertical: DEFINED_SCALE,
     flexDirection: 'row',
     justifyContent: 'space-between'
   } as ViewStyle,
@@ -140,8 +137,6 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ItemSelfText: {
-    fontFamily: fonts.medium,
-    fontSize: 12,
     color: colors.palette.yellow85
   } as TextStyle,
 
@@ -158,7 +153,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   PlayerInfo: {
-    gap: 2
+    gap: 2,
+    maxWidth: '60%'
   } as ViewStyle,
 
   PositionText: {
