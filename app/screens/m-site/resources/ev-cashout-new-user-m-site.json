@@ -85,7 +85,7 @@
       "sectionRedirection": {
         "redirectionType": "WEBLINK",
         "redirectionParams": {
-          "redirectionUrl": "https://www.youtube.com/embed/3GtoA4meB0g?si=51i8Ts4_GNOJqqo7",
+          "redirectionUrl": "https://www.youtube.com/embed/UUiWLdLJ_J0",
           "browserRedirection": "internal",
           "showHeader": true,
           "headerColor": "#1C1F62",
@@ -304,6 +304,11 @@
             "id": 7,
             "title": "How to temporarily switch off Equity Payout option from table settings?",
             "content": "Click on the hamburger icon (☰) on the top left corner of the game table. \nClick on Table Settings. \nUnder Basic, turn off the toggle icon beside Equity Payout to temporarily switch the feature off "
+          },
+          {
+            "id": 8,
+            "title": "Can a user opt for both EV Cashout and Run It Multiple Times in the same hand?",
+            "content": "Yes — but only if both features are available on the table. When two players go all-in before the river:\n\n • 𝗕𝗼𝘁𝗵 𝗽𝗹𝗮𝘆𝗲𝗿𝘀 𝘄𝗶𝗹𝗹 𝗳𝗶𝗿𝘀𝘁 𝗴𝗲𝘁 𝘁𝗵𝗲 𝗼𝗽𝘁𝗶𝗼𝗻 𝘁𝗼 𝘂𝘀𝗲 𝗘𝗩 𝗖𝗮𝘀𝗵𝗼𝘂𝘁.\n • If 𝗯𝗼𝘁𝗵 𝗱𝗲𝗰𝗹𝗶𝗻𝗲, the player with higher equity gets to choose how the board runs: 𝗢𝗻𝗰𝗲, 𝗧𝘄𝗶𝗰𝗲, 𝗼𝗿 𝗥𝗜𝗧⁺¹.\n • If opponent accepts, the board runs accordingly.\n\nThis gives players the option to either 𝘀𝗲𝗰𝘂𝗿𝗲 𝘁𝗵𝗲𝗶𝗿 𝗲𝗾𝘂𝗶𝘁𝘆 𝗶𝗺𝗺𝗲𝗱𝗶𝗮𝘁𝗲𝗹𝘆 or 𝗿𝗲𝗱𝘂𝗰𝗲 𝘃𝗮𝗿𝗶𝗮𝗻𝗰𝗲 by running the board multiple times."
           }
         ]
       },
