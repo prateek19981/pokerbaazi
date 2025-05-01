@@ -18,6 +18,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'center'
   } as TextStyle,
 
+  EmptyListContactUsText: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    color: colors.palette.black00,
+    letterSpacing: -0.304,
+    textAlign: 'center'
+  } as TextStyle,
+
   BackToHomeButton: {
     width: Device.screenWidth - 32,
     alignItems: 'center',
@@ -48,5 +56,7 @@ export const styles = StyleSheet.create({
 
   NoBottomPaddingFooter: {
     marginBottom: 0
-  } as ViewStyle
+  } as ViewStyle,
+
+  LoadContainer: { flexGrow: 1, height: Device.screenHeight } as ViewStyle
 })

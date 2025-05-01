@@ -36,7 +36,7 @@ const convertLocaleKLC = (klc: string|number) => {
 export const RAFWithoutReferral: React.FC<RAFWithoutReferralProps> = observer((props) => {
   const store = useStores()
   const { showHeader = false, showFooter = false } = props.route?.params || {}
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   const { referrerHiFAQs = [], referrerFAQs = [], info = {} } = store.AppStaticConfigStore?.rafConfig || {}
   const isAppLanguageEnglish = store.AppStateStore?.isAppLanguageEnglish
   const faqs = isAppLanguageEnglish ? referrerFAQs : referrerHiFAQs

@@ -1,15 +1,16 @@
-import React, { useEffect, useState } from 'react'
-import { observer } from 'mobx-react-lite'
 import { CustomFastText, CustomFlatList, CustomView, LoadProgress } from '@components'
-
-import { styles } from './raf-with-referral.styles'
-import { ActiveReferralCard, ExpiredReferralCard, ReferralListHeader } from './components'
 import { FOCUSED_TAB_LABEL, RAF_FILTER_ID, RAF_PLOTLINE_TEST_ID, RAF_TAB_NAMES } from '@constants'
 import { useStores } from '@models'
 import { useFocusEffect } from '@react-navigation/native'
 import { Logger } from '@services'
-import { RAFScreenFaq } from '../refer-a-friend/components'
 import { TRACK_EVENTS } from '@utils'
+import { observer } from 'mobx-react-lite'
+import React, { useState } from 'react'
+import { RAFScreenFaq } from '../refer-a-friend/components'
+import { ActiveReferralCard, ExpiredReferralCard, ReferralListHeader } from './components'
+
+import { styles } from './raf-with-referral.styles'
+
 const initialActiveReferralPayload = {
   weekly_active: true,
   page_number: 1
@@ -51,7 +52,7 @@ export const RAFWithReferral = observer(() => {
     isPrivateGameBannerVisible
   } = store?.AppStaticConfigStore?.rafConfig || {}
 
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   const isSelectedFilterActive = selectedFilter === RAF_FILTER_ID.ACTIVE
   const referralData = isSelectedFilterActive ? weeklyActiveReferralList : weeklyInactiveReferralList
   const textualBanner = isSelectedFilterActive ? referralActiveListTextualBanner : referralInactiveListTextualBanner

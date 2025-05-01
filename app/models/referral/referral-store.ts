@@ -108,7 +108,7 @@ const referralActions = (self) => ({
   },
 
   updateWeeklyActiveList: (payload, data) => {
-    const {referralList, expiredReferralList, hasNext} = data
+    const { referralList, expiredReferralList, hasNext } = data
     self.weeklyActiveReferralList = [...self.weeklyActiveReferralList, ...referralList, ...expiredReferralList]
     self.currentPageActive = payload?.page_number
     self.hasNextActive = hasNext
@@ -116,7 +116,7 @@ const referralActions = (self) => ({
   },
 
   updateWeeklyInactiveList: (payload, data) => {
-    const {referralList, expiredReferralList, hasNext} = data
+    const { referralList, expiredReferralList, hasNext } = data
     self.weeklyInactiveReferralList = [...self.weeklyInactiveReferralList, ...referralList, ...expiredReferralList]
     self.currentPageInactive = payload?.page_number
     self.hasNextInactive = hasNext
@@ -153,17 +153,21 @@ const referralActions = (self) => ({
       const { msg } = yield Api.getWeeklyRewardSlab()
       const { totalRewardLimit, rewardBanner, rewardSlabs } = msg || {}
       self.blockedMessage = null
+      self.blockedMessageCode = null
       self.totalRewardLimit = totalRewardLimit
       self.rewardBanner = rewardBanner
       self.rewardSlabs = rewardSlabs
 
     } catch (error: any) {
       if (error?.code === 'RAEO000002') {
-        self.blockedMessage = translate('referAndEarn.emptyScreenRAFAffliate')
+        self.blockedMessage = translate('referAndEarn.emptyScreenRAFAffiliate')
+        self.blockedMessageCode = error?.code
       } else if (error?.code === 'RAEO000003') {
-        self.blockedMessage = translate('referAndEarn.emptyScreenRAFminimumCriteria')
+        self.blockedMessage = translate('referAndEarn.emptyScreenRAFMinimumCriteria')
+        self.blockedMessageCode = error?.code
       } else {
         self.blockedMessage = null
+        self.blockedMessageCode = null
         self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: error?.message || '' }, snackbarOptions)
       }
       self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: error?.message || '' }, snackbarOptions)
@@ -188,17 +192,21 @@ const referralActions = (self) => ({
       self.currentReward = currentReward
       self.targetReward = targetReward
       self.blockedMessage = null
+      self.blockedMessageCode = null
       self.bonusPercent = bonusPercent
       self.lifetimeEarningLimitReached = lifetimeEarningLimitReached
       self.maxEarningLimit =  maxEarningLimit
 
     } catch (error: any) {
       if (error?.code === 'RAEO000002') {
-        self.blockedMessage = translate('referAndEarn.emptyScreenRAFAffliate')
+        self.blockedMessage = translate('referAndEarn.emptyScreenRAFAffiliate')
+        self.blockedMessageCode = error?.code
       } else if (error?.code === 'RAEO000003') {
-        self.blockedMessage = translate('referAndEarn.emptyScreenRAFminimumCriteria')
+        self.blockedMessage = translate('referAndEarn.emptyScreenRAFMinimumCriteria')
+        self.blockedMessageCode = error?.code
       } else {
         self.blockedMessage = null
+        self.blockedMessageCode = null
         self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: error?.message || '' }, snackbarOptions)
       }
       Logger.log('[RAF] ~ fetchWeeklyRewardSlabTarget:', JSON.stringify(error))
@@ -245,6 +253,7 @@ const referralActions = (self) => ({
     self.currentReward = null
     self.targetReward = null
     self.blockedMessage = null
+    self.blockedMessageCode = null
     self.bonusPercent = 0
     self.lifetimeEarningLimitReached = false
     self.maxEarningLimit = null
@@ -357,6 +366,7 @@ export const ReferralModel = types
     currentReward: null,
     targetReward: null,
     blockedMessage: '',
+    blockedMessageCode: '',
     bonusPercent: 0,
     lifetimeEarningLimitReached: false,
     maxEarningLimit: null,

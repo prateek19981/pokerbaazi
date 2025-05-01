@@ -1,25 +1,25 @@
-import React, { useEffect, useState } from 'react'
-import { observer } from 'mobx-react-lite'
-import { useFocusEffect } from '@react-navigation/native'
-import { translate } from '@translate'
+import { CustomFastText, CustomImage, CustomScrollView, CustomText, CustomView, IconAvatar, LoadProgress } from '@components'
+import { ACTIVE_AVATAR, FOCUSED_TAB_LABEL, RAF_PLOTLINE_TEST_ID, RAF_TAB_NAMES } from '@constants'
 import { useStores } from '@models'
+import { useFocusEffect } from '@react-navigation/native'
 import { useTheme } from '@theme'
-import { CustomView, CustomText, CustomScrollView, IconAvatar, CustomFastText, CustomImage, LoadProgress} from '@components'
-import { DATE_FORMAT, TRACK_EVENTS, convertNumberToCommasKLC, formatDate, images } from '@utils'
+import { translate } from '@translate'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images, TRACK_EVENTS } from '@utils'
+import { observer } from 'mobx-react-lite'
+import React, { useEffect, useState } from 'react'
+import { RewardsHeader } from '../raf-with-referral/components'
+import { RAFScreenFaq } from '../refer-a-friend/components'
+import { RefreeRewardCard } from './components'
 
 import { makeStyles } from './raf-referred-by.styles'
-import { RefreeRewardCard } from './components'
-import { RewardsHeader } from '../raf-with-referral/components'
-import { ACTIVE_AVATAR, FOCUSED_TAB_LABEL, RAF_PLOTLINE_TEST_ID, RAF_TAB_NAMES } from '@constants'
-import { RAFScreenFaq } from '../refer-a-friend/components'
 
 export const RAFReferredBy = observer(() => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
 
-  const {refreeFAQs = [], info = {} } = store.AppStaticConfigStore?.rafConfig || {}
+  const { refreeFAQs = [], info = {} } = store.AppStaticConfigStore?.rafConfig || {}
   const tooltipInfo = info?.referredByTotalEarning
 
   const {
