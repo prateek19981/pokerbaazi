@@ -20,7 +20,7 @@ const truncateAccountName = (str) => {
 }
 const truncateUpiName = (str) => {
   const match = str?.split('@')
-  const result = match[0].slice(0, 2) + 'XX@' + match[1]
+  const result = match?.length == 2 ? match[0]?.slice(0, 2) + 'XX@' + match[1] : str
   return result
 }
 
@@ -59,7 +59,7 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
         : truncateUpiName(bankDetails?.upi)
     bankTitle = transaction?.paymentAccountDetails?.accountName !== '' ? transaction?.paymentAccountDetails?.accountName : accountTitle
     const accountDescription =
-      transaction?.paymentReceivingMode === 'BANK' || transaction?.paymentReceivingMode === '' ? bankDetails?.accountNumber.slice(-4) : ''
+      transaction?.paymentReceivingMode === 'BANK' || transaction?.paymentReceivingMode === '' ? bankDetails?.accountNumber?.slice(-4) : ''
     bankDescription =
       transaction?.paymentAccountDetails?.accountNo !== '' && transaction?.paymentReceivingMode === 'BANK'
         ? transaction?.paymentAccountDetails?.accountNo
