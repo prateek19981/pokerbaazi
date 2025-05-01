@@ -16,6 +16,7 @@ export const WithdrawalBreakup = ({ transaction }) => {
   const store = useStores()
   const { withdrawLimits } = store.WithDrawStore
   const isAicWithdraw = transaction.feeSavedReason === FEE_SAVED_REASON.AIC
+  const isWithdrawlFeeFree = transaction?.discountedFeeRate <= 0 || +transaction?.feeAmount <= 0
   const openDeductionInfo = async () => {
     if (!withdrawLimits.length) await store.WithDrawStore.getWithdrawLimits()
 
@@ -42,6 +43,27 @@ export const WithdrawalBreakup = ({ transaction }) => {
       isNegative: transaction.tdsDeducted > 0
     }
   ]
+  const renderFeeRate = () => {
+    if (!transaction?.feeRate || transaction.isRefunded) return null
+    const discountedFeeRate = transaction.discountedFeeRate
+    const feeRate = transaction.feeRate
+
+    return (
+      <>
+        {(discountedFeeRate < feeRate || isWithdrawlFeeFree) && (
+          <CustomText style={styles.StrikeThroughText}>@{feeRate}%</CustomText>
+        )}
+        {discountedFeeRate > 0 && !isWithdrawlFeeFree
+          ? (
+            <CustomText> @{discountedFeeRate}%</CustomText>
+          )
+          : (
+            <CustomText style={styles.GreenText}>{' FREE'}</CustomText>
+          )}
+      </>
+    )
+  }
+
   return (
     <CustomView style={styles.WithdrawBreakupContainer}>
       <CustomView style={styles.WithdrawRequestedContainer}>
@@ -62,14 +84,19 @@ export const WithdrawalBreakup = ({ transaction }) => {
         <CustomView style={styles.WithdrawFeeContainerWrapper}>
           <CustomView style={styles.WithdrawFeeContainer}>
             <CustomView style={styles.WithdrawBreakupKey}>
-              <CustomText style={styles.WithdrawBreakupKey}>{`${transaction.withdrawType === WithdrawalType.INSTANT ? 'Instant' : 'Standard'} withdrawal`}</CustomText>
-              <CustomText style={styles.WithdrawBreakupKey}>{`fee ${transaction.feeRate ? '@' + transaction.feeRate + '%' : ''}`}</CustomText>
+              <CustomText
+                style={styles.WithdrawBreakupKey}
+              >{`${transaction.withdrawType === WithdrawalType.INSTANT ? 'Instant' : 'Standard'} withdrawal`}</CustomText>
+              <CustomText style={styles.WithdrawBreakupKey}>
+                {transaction.discountedFeeRate < transaction.feeRate ? 'fee ' : 'fee'}
+                {renderFeeRate()}
+              </CustomText>
             </CustomView>
             <CustomText style={styles.WithdrawBreakupValue}>
               {transaction.feeAmount > transaction.feeDeducted && !transaction.isRefunded && (
                 <CustomText style={styles.FeeRefunded}>{`-₹${transaction.feeAmount}`}</CustomText>
               )}
-              {!(Number(transaction.feeDeducted) > 0) && <CustomText style={styles.FreeText}>{' Free'}</CustomText>}
+              {!(Number(transaction.feeDeducted) > 0) && <CustomText style={styles.FreeText}>{' FREE'}</CustomText>}
               {Number(transaction.feeDeducted) > 0 &&
                 (transaction.isRefunded
                   ? (
@@ -83,7 +110,15 @@ export const WithdrawalBreakup = ({ transaction }) => {
               )}
             </CustomText>
           </CustomView>
-          {isAicWithdraw && <AicSavingStrip primartText={'ALL-IN CLUB Benefit'} secondaryText={'Fee Saved:'} amount={transaction.feeSavedAmount} showNotch={true} containerStyle={styles.AicSavingStrip} />}
+          {isAicWithdraw && (
+            <AicSavingStrip
+              primartText={'ALL-IN CLUB Benefit'}
+              secondaryText={'Fee Saved:'}
+              amount={transaction.feeSavedAmount}
+              showNotch={true}
+              containerStyle={styles.AicSavingStrip}
+            />
+          )}
         </CustomView>
 
         <CustomView style={styles.TaxesContainer}>
@@ -125,7 +160,17 @@ export const WithdrawalBreakup = ({ transaction }) => {
                   </Fragment>
                 ))}
               </CustomView>
-              {transaction?.tdsBonus?.isApplied ? <TdsBonus isStandardWithdraw={transaction.withdrawType === WithdrawalType.NORMAL} containerStyle={styles.TdsBonusInstantStyle} bonusAmount={transaction?.tdsBonus?.amount} isTdsCalculated={isTdsDeducted(transaction?.paymentStatus)} isSuccess={isTransactionSuccess(transaction?.paymentStatus?.toUpperCase())} /> : null}
+              {transaction?.tdsBonus?.isApplied
+                ? (
+                  <TdsBonus
+                    isStandardWithdraw={transaction.withdrawType === WithdrawalType.NORMAL}
+                    containerStyle={styles.TdsBonusInstantStyle}
+                    bonusAmount={transaction?.tdsBonus?.amount}
+                    isTdsCalculated={isTdsDeducted(transaction?.paymentStatus)}
+                    isSuccess={isTransactionSuccess(transaction?.paymentStatus?.toUpperCase())}
+                  />
+                )
+                : null}
             </>
           )}
       </CustomView>

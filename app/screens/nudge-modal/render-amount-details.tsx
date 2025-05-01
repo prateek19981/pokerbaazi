@@ -72,10 +72,11 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
       : ''
 
   const feeRefundedText = transaction?.isRefunded && transaction?.discountAppliedOnFeeAmount > '0.00' ? 'Refunded' : ''
+  const isWithdrawlFeeFree = transaction?.rateOfDiscountApplicable <= 0 || +transaction?.withdrawalFeeAmount <= 0
   const FreeOrRefundedTextValue =
     (transaction?.discountAppliedOnFeeAmount === '' || transaction?.discountAppliedOnFeeAmount === '0.00') &&
       (transaction?.withdrawalFeeAmount > '0.00' || transaction?.discountAppliedOnFeeAmount === '0.00')
-      ? 'Free'
+      ? 'FREE'
       : feeRefundedText
   const discountedFeeValue =
     transaction?.discountAppliedOnFeeAmount > '0.00' && !transaction?.isRefunded
@@ -119,6 +120,28 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
       : {}
   const depositPendingStyle = transaction?.transactionType === TransactionType.DEPOSIT && isPending ? styles.PaddingVertical16 : {}
   const withdrawalNormalStyle = transaction?.processType === WithdrawalType.NORMAL ? styles.marginTop20 : {}
+
+  const renderDiscountedFeeRate = () => {
+    if (!transaction?.rateOfFeeApplicable || transaction?.isRefunded) return null
+
+    const rateOfDiscountApplicable = transaction.rateOfDiscountApplicable
+    const rateOfFeeApplicable = transaction.rateOfFeeApplicable
+    return (
+      <>
+        {(rateOfDiscountApplicable < rateOfFeeApplicable || isWithdrawlFeeFree) && (
+          <CustomText style={styles.StrikeThroughText}>@{rateOfFeeApplicable}%</CustomText>
+        )}
+        {rateOfDiscountApplicable > 0 && !isWithdrawlFeeFree
+          ? (
+            <CustomText> @{rateOfDiscountApplicable}%</CustomText>
+          )
+          : (
+            <CustomText style={styles.GreenText}>{' FREE'}</CustomText>
+          )}
+      </>
+    )
+  }
+
   return (
     <CustomView style={[styles.AmountDetailsContainer, isFailed || isReverted ? styles.Padding14 : withdrawalInstantStyle]}>
       {transaction?.transactionType === TransactionType.WITHDRAWALS && transaction?.processType === WithdrawalType.INSTANT && !isFailed && (
@@ -186,7 +209,9 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
                     {' withdrawal'}
                   </CustomText>
                   <CustomText style={[styles.feeApplicableText, styles.FeeApplicableColor]}>
-                    {`fee ${transaction?.rateOfFeeApplicable ? '@' + transaction?.rateOfFeeApplicable + '%' : ''}`}
+                    {transaction.rateOfDiscountApplicable < transaction.rateOfFeeApplicable ? 'fee ' : 'fee'}
+                    {renderDiscountedFeeRate()}
+
                   </CustomText>
                 </CustomView>
                 <CustomView style={styles.RowContainer}>

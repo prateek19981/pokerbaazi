@@ -23,7 +23,25 @@ export const Breakup = ({ withdrawalAmount, mode, taxes, onPressTaxes, isTaxColl
       renderCustomView: DeductionLimitModal
     })
   }
-
+  const renderApplicableFeeRate = () => {
+    if (!withdrawDetails?.applicableFeeRate) return null
+    const finalFeeRate = withdrawDetails.finalFeeRate
+    const applicableFeeRate = withdrawDetails.applicableFeeRate
+    return (
+      <>
+        {finalFeeRate < applicableFeeRate && (
+          <CustomText style={styles.StrikeThroughText}>@{applicableFeeRate}%</CustomText>
+        )}
+        {finalFeeRate > 0
+          ? (
+            <CustomText> @{finalFeeRate}%</CustomText>
+          )
+          : (
+            <CustomText style={styles.GreenText}>{' FREE'}</CustomText>
+          )}
+      </>
+    )
+  }
   return (
     <CustomView style={styles.BreakupContainer} testID="withdraw-type-deductions">
       <CustomView style={styles.HorizontalPadding}>
@@ -42,7 +60,8 @@ export const Breakup = ({ withdrawalAmount, mode, taxes, onPressTaxes, isTaxColl
           <CustomView>
             <CustomText style={styles.BreakupTexts}>{`${mode === WithdrawalType.INSTANT ? 'Instant' : 'Standard'} withdrawal`}</CustomText>
             <CustomText style={styles.BreakupTexts}>
-              {`fee ${withdrawDetails.applicableFeeRate ? '@' + withdrawDetails.applicableFeeRate + '%' : ''}`}
+              {withdrawDetails.finalFeeRate < withdrawDetails.applicableFeeRate ? 'fee ' : 'fee'}
+              {renderApplicableFeeRate()}
             </CustomText>
           </CustomView>
           <CustomView style={styles.RowCentered}>

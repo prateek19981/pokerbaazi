@@ -181,5 +181,12 @@ export const makeStyles = (colors: any) =>
     },
     AicSavingStrip: {
       width: '100%'
-    }
+    },
+    StrikeThroughText: {
+      textDecorationLine: 'line-through'
+    } as TextStyle,
+    GreenText: {
+      color: colors.palette.green4E,
+      fontFamily: fonts.medium
+    } as TextStyle
   })

@@ -128,5 +128,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     TdsPrimaryTextStyle: {
       fontSize: 14,
       lineHeight: 17
-    } as ViewStyle
+    } as ViewStyle,
+    StrikeThroughText: {
+      textDecorationLine: 'line-through'
+    } as TextStyle
   })

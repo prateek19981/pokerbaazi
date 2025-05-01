@@ -37,6 +37,29 @@ export const Breakup = ({
 
   const isFeeApplicable =
     withdrawBreakupDetails.applicableFeeAmount > withdrawBreakupDetails.finalFeeAmount && withdrawBreakupDetails.applicableFeeAmount > 0
+  const isWithdrawlFeeFree = withdrawBreakupDetails?.rateOfDiscountApplicable <= 0 || +withdrawBreakupDetails?.finalFeeAmount <= 0
+
+  const renderWithdrawBreakupFeeRate = () => {
+    if (!withdrawBreakupDetails?.applicableFeeRate) return null
+
+    const finalFeeRate = withdrawBreakupDetails.finalFeeRate
+    const applicableFeeRate = withdrawBreakupDetails.applicableFeeRate
+    return (
+      <>
+        {(finalFeeRate < applicableFeeRate || isWithdrawlFeeFree) && (
+          <CustomText style={styles.StrikeThroughText}>@{applicableFeeRate}%</CustomText>
+        )}
+        {finalFeeRate > 0 && !isWithdrawlFeeFree
+          ? (
+            <CustomText> @{finalFeeRate}%</CustomText>
+          )
+          : (
+            <CustomText style={styles.GreenText}>{' FREE'}</CustomText>
+          )}
+      </>
+    )
+  }
+
   return (
     <CustomView style={styles.BreakupContainer}>
       <CustomView style={styles.HorizontalPadding}>
@@ -60,7 +83,8 @@ export const Breakup = ({
               {`${modeType === WithdrawalType.INSTANT ? 'Instant' : 'Standard'} withdrawal`}
             </CustomText>
             <CustomText style={styles.BreakupTexts}>
-              {`fee ${withdrawBreakupDetails.applicableFeeRate ? '@' + withdrawBreakupDetails.applicableFeeRate + '%' : ''}`}
+              {withdrawBreakupDetails.finalFeeRate < withdrawBreakupDetails.applicableFeeRate ? 'fee ' : 'fee'}
+              {renderWithdrawBreakupFeeRate()}
             </CustomText>
           </CustomView>
           <CustomView style={styles.RowCentered}>

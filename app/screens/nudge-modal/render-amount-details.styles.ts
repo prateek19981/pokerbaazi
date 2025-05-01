@@ -207,5 +207,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
     MarginTopNone: {
       marginTop: 0
-    }
+    },
+    StrikeThroughText: {
+      textDecorationLine: 'line-through'
+    } as TextStyle,
+    GreenText: {
+      color: colors.palette.green4E,
+      fontFamily: fonts.semibold
+    } as TextStyle
   })
