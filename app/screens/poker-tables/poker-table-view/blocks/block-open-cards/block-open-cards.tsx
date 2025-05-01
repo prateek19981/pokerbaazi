@@ -137,8 +137,8 @@ const WinType: FC<WinType> = (props) => {
       <CustomImageBackground source={getImage('winner_info_win_type_bg')} resizeMode={'stretch'} style={styles.GradientWinTypeContainer}>
         <CustomReanimatedFastText entering={FadeInLeft} style={styles.WinTypeText}>{formattedHandStrength}</CustomReanimatedFastText>
       </CustomImageBackground>
-      <Reanimated.View style={[styles.BorderStyle, styles.TopBorder, topBorderStyle]}/>
-      <Reanimated.View style={[styles.BorderStyle, styles.BottomBorder, bottomBorderStyle]}/>
+      <Reanimated.View style={[styles.BorderStyle, styles.TopBorder, topBorderStyle]} />
+      <Reanimated.View style={[styles.BorderStyle, styles.BottomBorder, bottomBorderStyle]} />
     </View>
   )
 }
@@ -154,7 +154,7 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
   const [openCards, setOpenCards] = useState<CardOpenAnimationType[]>([])
   const [cards, setCards] = useState<CardType[]>([])
   const [winTypes, setWinTypes] = useState<string[]>([])
-  const prevCards = useRef<CardType[]>([])
+  const prevCards = useRef<CardType[] | null[]>([])
   const secondBoardSize = useRef<BlockCardSize>(BlockCardSize.Default)
   const isDoubleBoard = useRef<boolean>(false)
 
@@ -222,8 +222,8 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
         const x = (firstX + ((width + margin) * cardRef.index)) * scale
 
         if (!animate) {
-          cardRef.setVerticalPosition(translateY, false),
-          cardRef.setCardScale(scale, false),
+          cardRef.setVerticalPosition(translateY, false)
+          cardRef.setCardScale(scale, false)
           cardRef.setPosition(x, false)
           return
         }
@@ -270,13 +270,17 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
 
     for (const block of blocks) {
       const promiseBlocksArr = block.map(async ({ cardRef, front }: IBlockOpenCard) => {
-        if (!cardRef?.getVariables) return
+        if (!cardRef?.getVariables) {
+          prevCards.current[cardRef.key] = null
+          return
+        }
 
         const { scale, translateY, isResponsiveSecondBoard, isResponsiveThirdBoard } = getResponsiveCardStyle(newCards, cardRef.key)
         const { width, margin } = cardRef.getVariables()
         const firstX = openCardsCenter.x - (2.5 * width + 2 * margin)
         const initialX = openCardsCenter.x
         const x = firstX + ((width + margin) * cardRef.index)
+
         cardRef.setCard(front, false)
         cardRef.setDeck(backDeckType, frontDeckType)
 
@@ -288,17 +292,15 @@ export const BlockOpenCards = forwardRef((props: BlockOpenCardsProps, ref: Ref<B
         ])
 
         if (!animate || ((isResponsiveSecondBoard || isResponsiveThirdBoard) && !isCardDoubleBoard)) {
-          await Promise.all([
-            cardRef.setVisibility(true),
-            cardRef.setPosition(x, false)
-          ])
+          cardRef.setFlip(true, false)
+          cardRef.setVisibility(true)
+          cardRef.setPosition(x, false)
+          cardRef.setFlip(false, false)
 
           if (!isCardDoubleBoard && newCards[cardRef.key + 5] !== null) {
-            await Promise.all([
-              cardRef.setVerticalPosition(translateY, false),
-              cardRef.setCardScale(scale, false),
-              cardRef.setPosition(x * scale, false)
-            ])
+            cardRef.setVerticalPosition(translateY, false)
+            cardRef.setCardScale(scale, false)
+            cardRef.setPosition(x * scale, false)
           }
           return
         }
