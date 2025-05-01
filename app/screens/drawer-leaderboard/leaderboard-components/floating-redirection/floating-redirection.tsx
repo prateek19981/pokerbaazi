@@ -11,13 +11,13 @@ import Animated, {
   withDelay,
   withRepeat,
   withSequence,
-  withTiming,
+  withTiming
 } from 'react-native-reanimated'
 import { View } from 'react-native'
 
 interface FloatingRedirectionProps {
   type: 'cash' | 'tournament'
-  navigationType: 'cash' | 'tournament' | 'back'
+  navigationType?: 'cash' | 'tournament' | 'back'
   goBackRoute?: string
   goBackParams?: any
   isBottomTab?: boolean
@@ -26,7 +26,7 @@ interface FloatingRedirectionProps {
 
 export const FloatingRedirection = (props: FloatingRedirectionProps) => {
   const navigation = useNavigation()
-  const { type, navigationType,  goBackRoute = null, goBackParams = {}, isBottomTab = false, animated = false } = props
+  const { type, navigationType, goBackRoute = null, goBackParams = {}, isBottomTab = false, animated = false } = props
   const title = type === 'cash' ? 'CASH GAMES' : 'TOURNAMENTS'
 
   const right = useSharedValue(120, true)
@@ -52,24 +52,22 @@ export const FloatingRedirection = (props: FloatingRedirectionProps) => {
     }
   })
 
-  const animatedText = useAnimatedStyle(() => {
-    return {
-      ...styles.TextContainer,
-      transform: [{ translateX: right.value }]
-    }
-  })
+  const animatedText = useAnimatedStyle(() => ({
+    ...styles.TextContainer,
+    transform: [{ translateX: right.value }]
+  }))
 
   if (animated) {
     return <CustomTouchableOpacity style={[styles.StickyFooterContainer, isBottomTab && styles.StickyFooterContainerBottom]} onPress={onPress}>
-    <View style={styles.IconContainer}>
-      <IconHeader icon={'header-back'} size={16} color={colors.palette.white} style={styles.arrowBack} />
-    </View>
+      <View style={styles.IconContainer}>
+        <IconHeader icon={'header-back'} size={16} color={colors.palette.white} style={styles.arrowBack} />
+      </View>
 
-    <Animated.View style={animatedText}>
-      <CustomText style={styles.StickyFooterText} numberOfLines={1}>{title}</CustomText>
-      <IconHeader icon={'header-back'} size={16} color={colors.palette.white} style={styles.IconBack} />
-    </Animated.View>
-  </CustomTouchableOpacity>
+      <Animated.View style={animatedText}>
+        <CustomText style={styles.StickyFooterText} numberOfLines={1}>{title}</CustomText>
+        <IconHeader icon={'header-back'} size={16} color={colors.palette.white} style={styles.IconBack} />
+      </Animated.View>
+    </CustomTouchableOpacity>
   }
 
   return (

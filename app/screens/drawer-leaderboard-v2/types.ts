@@ -1,7 +1,9 @@
 import { GAME_TILES } from '@constants'
 import { ViewStyle } from 'react-native'
 
-export interface CashLeaderboardHomeProps {}
+export interface CashLeaderboardHomeProps {
+  route: RouteParamsType
+}
 
 export interface LeaderboardCarouselProps {
   isLoading: boolean
@@ -30,7 +32,7 @@ export interface GameTileProps {
   title: string
   image: CustomImageSourceType
   subtitle: string
-  winnings: number
+  winnings: number | string
   isLoading: boolean
   onPress: (id) => void
   isAnyLeaderboardActive: boolean

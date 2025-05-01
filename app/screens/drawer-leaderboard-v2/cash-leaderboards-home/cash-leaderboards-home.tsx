@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import {  View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
@@ -16,7 +16,7 @@ import { FloatingRedirection } from '../../drawer-leaderboard/leaderboard-compon
 
 import { styles } from './cash-leaderboards-home.styles'
 
-export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer((props: ObjectType) => {
+export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer((props: CashLeaderboardHomeProps) => {
   const store = useStores()
   const [loading, setLoading] = useState(true)
   const navigation = useNavigation()
@@ -96,7 +96,7 @@ export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer
           </View>
         </CustomScrollView>
       </View>
-      <FloatingRedirection type={'cash'} animated={true} />
+      <FloatingRedirection type={'cash'} animated={true} navigationType={'cash'} />
     </>
   )
 })
