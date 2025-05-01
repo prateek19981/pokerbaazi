@@ -71,11 +71,8 @@
   self.window.rootViewController = navigationController;
   self.window.windowScene.delegate = self;
   [self.window makeKeyAndVisible];
-
+  
   rootView.backgroundColor = [UIColor blackColor];
-  // ⬅️ initialize the splash screen
-  [RNBootSplash initWithStoryboard:@"PokerBaaziSplash" rootView: rootView];
-
   return YES;
 }
 

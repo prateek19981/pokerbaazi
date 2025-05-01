@@ -1,13 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
+<!-- res/drawable/bootsplash.xml -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"
+android:opacity="opaque"
+  >
 
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android" android:opacity="opaque">
-  <item android:drawable="@color/bootsplash_background" />
+<!-- Background color -->
+<item android:drawable="@color/bootsplash_background" />
 
- <item android:gravity="center">
-    <bitmap
-      android:gravity="center"
-      android:src="@mipmap/bootsplash_logo"  />
-    </item>
+<!-- Full-screen image (fills height and width) -->
+<item
+  android:gravity="fill"
+  >
+  <bitmap
+    android:gravity="fill"
+    android:tileMode="disabled"
+    android:src="@mipmap/bootsplash_logo"
+  />
+</item>
 </layer-list>
-
 

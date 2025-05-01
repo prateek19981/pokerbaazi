@@ -43,10 +43,11 @@ import * as ExpoFileSystem from 'expo-file-system'
 import { getScreen } from '@screens'
 import ErrorBoundary from './screens/error-boundary/error-boundary'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { colors } from '@theme'
 const queryClient = new QueryClient()
 
 ReactScreens.enableScreens()
-const GestureRootViewStyle = { flex: 1 }
+const GestureRootViewStyle = { flex: 1, backgroundColor: colors.palette.black00 }
 
 interface AppProps {
   UIApplicationLaunchOptionsRemoteNotificationKey?: { data: string }

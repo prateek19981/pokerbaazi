@@ -306,7 +306,7 @@ export const AppLaunchMain: FC = () => {
           source={images.image_app_launch_splash_placeholder}
           style={styles.ImageSplash}
           contentFit={'cover'}
-          onLoad={appLaunchTasks}
+          onLoadEnd={appLaunchTasks}
         />
         {SPLASH_TYPE === SplashTypeEnum.VIDEO
           ? (

@@ -7,19 +7,19 @@ import android.os.Bundle
 import android.os.Parcel
 import android.os.Process
 import android.view.View
-import android.view.WindowInsets
-import android.view.WindowInsetsController
 import android.view.WindowManager
 import com.baazigames.pokerbaazi.utils.Logger
 import com.clevertap.android.pushtemplates.PushTemplateNotificationHandler
 import com.clevertap.android.sdk.CleverTapAPI
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
+import com.facebook.react.ReactRootView
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 import com.truecaller.android.sdk.oAuth.TcSdk
-import com.zoontek.rnbootsplash.RNBootSplash
 import expo.modules.ReactActivityDelegateWrapper
+import expo.modules.splashscreen.SplashScreenImageResizeMode
+import expo.modules.splashscreen.singletons.SplashScreen
 import io.branch.rnbranch.RNBranchModule
 import kotlin.math.abs
 
@@ -75,10 +75,6 @@ class MainActivity : ReactActivity() {
 
     clearIntent(intent)
 
-    when (BuildConfig.APP_TYPE) {
-      "free" -> RNBootSplash.init(R.drawable.bootsplash_free, this)
-      else -> RNBootSplash.init(R.drawable.bootsplash, this)
-    }
     CleverTapAPI.setNotificationHandler(PushTemplateNotificationHandler())
     if (BuildConfig.BUILD_TYPE == "release") {
       CleverTapAPI.setDebugLevel(CleverTapAPI.LogLevel.OFF)

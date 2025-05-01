@@ -1,6 +1,5 @@
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
-import RNBootSplash from 'react-native-bootsplash'
 import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
@@ -176,7 +175,7 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
       <CustomTouchableOpacity style={styles.Center} onPress={onVersionPress}>
         <CustomLottieView style={styles.ImageAvailable} source={Lotties.AppUpdates} autoPlay={true} loop={true} />
       </CustomTouchableOpacity>
-      <CustomText style={styles.VersionChangelogTitle}>What's New</CustomText>
+      <CustomText style={styles.VersionChangelogTitle}>{'What\'s New'}</CustomText>
       <CustomText style={styles.VersionChangelogSubTitle}>(Current Version - {PACK_VERSION})</CustomText>
     </>
   ), [isDark])
@@ -207,9 +206,6 @@ const AppUpdaterView = observer(({ type, onLaterPress }: any) => {
     store.AppUpdateStore.setDownloading(true)
     try {
       await update.download(store)
-      if (updateInfo?.type === 'code-push' && type === 'modal') {
-        RNBootSplash.show()
-      }
       await update.install()
     } catch (error) {
       Logger.error(`On Update game button press: ${error}`, error)

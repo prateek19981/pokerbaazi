@@ -8,7 +8,6 @@
 #import <CleverTap+InAppNotifications.h>
 #import <Plotline/Plotline-Swift.h>
 
-#import <RNBootSplash.h>
 #import <Firebase.h>
 #import <RNBranch/RNBranch.h>
 #import <SDWebImageWebPCoder/SDWebImageWebPCoder.h>

@@ -1,11 +1,14 @@
 import 'expo-asset'
-import * as React from 'react'
+import React from 'react'
 import { AppRegistry } from 'react-native'
 import App from './app/app'
 import { enableFreeze } from 'react-native-screens'
 import { Device } from '@utils'
+import * as SplashScreen from 'expo-splash-screen'
 
 enableFreeze(true)
+
+SplashScreen.preventAutoHideAsync()
 
 const RootComponent = App
 if (Device.isDebug) {

@@ -1,7 +1,7 @@
 import { StoreRef } from '@models'
 import React, { JSX } from 'react'
 import { TextStyle, ViewStyle } from 'react-native'
-import RNBootSplash from 'react-native-bootsplash'
+import * as SplashScreen from 'expo-splash-screen'
 import { createNavigationContainerRef, NavigationState, PartialState } from '@react-navigation/native'
 
 import { TabBarBackground, TabBarIcon, TabBarLabel } from '@components'
@@ -55,9 +55,9 @@ export const getTabOptions = (tabItem: TabItem, tabBarBadgeValue: number|null = 
   tabBarBackground: () => <TabBarBackground tabItem={tabItem} />
 })
 
-export const hideSplash = (): void => {
+export const hideSplash = async (): Promise<void> => {
   try {
-    RNBootSplash.hide({ fade: true })
+    await SplashScreen.hideAsync()
   } catch (error) {
     Logger.error(`Navigation::hideSplash - error: ${error}`, error)
   }

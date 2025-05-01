@@ -35,7 +35,7 @@ project 'PokerBaazi', {
 
 target 'PokerBaazi' do
 
-  use_expo_modules!(exclude: ['expo-splash-screen'])
+  use_expo_modules!
   post_integrate do |installer|
     begin
       expo_patch_react_imports!(installer)

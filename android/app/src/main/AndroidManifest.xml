@@ -34,12 +34,11 @@
     android:requestLegacyExternalStorage="true"
     android:roundIcon="@mipmap/ic_launcher"
     android:supportsRtl="false"
-    android:theme="@style/AppTheme"
     android:usesCleartextTraffic="false"
     android:largeHeap="true"
     android:gwpAsanMode="always"
     tools:ignore="GoogleAppIndexingWarning"
-    tools:replace="android:supportsRtl,android:allowBackup,android:usesCleartextTraffic,android:theme"
+    tools:replace="android:supportsRtl,android:allowBackup,android:usesCleartextTraffic"
     tools:targetApi="r"
   >
     <meta-data android:name="com.truecaller.android.sdk.ClientId" android:value="@string/truecaller_client_id"/>
@@ -48,7 +47,6 @@
     <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@mipmap/ic_stat_notification_icon"/>
     <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/colorPrimary" tools:replace="android:resource"/>
     <meta-data android:name="google_analytics_automatic_screen_reporting_enabled" android:value="false" tools:replace="android:value"/>
-    <meta-data android:name="CLEVERTAP_INAPP_EXCLUDE" android:value="RNBootSplashActivity"/>
     <meta-data android:name="CLEVERTAP_ACCOUNT_ID" android:value="@string/clevertap_account_id"/>
     <meta-data android:name="CLEVERTAP_TOKEN" android:value="@string/clevertap_token"/>
     <meta-data android:name="com.google.android.gms.ads.AD_MANAGER_APP" android:value="true"/>
@@ -60,7 +58,10 @@
     <meta-data android:name="expo.modules.updates.EXPO_UPDATE_URL" android:value="@string/expo_update_url"/>
     <meta-data android:name="expo.modules.updates.UPDATES_CONFIGURATION_REQUEST_HEADERS_KEY" android:value="@string/expo_channel_name"/>
     <meta-data android:name="expo.modules.updates.EXPO_RUNTIME_VERSION" android:value="@string/expo_runtime_version"/>
-    <activity android:name="com.baazigames.pokerbaazi.MainActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|uiMode" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" tools:ignore="LockedOrientationActivity">
+    <activity android:name="com.baazigames.pokerbaazi.MainActivity" android:theme="@style/AppTheme" android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|uiMode" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" tools:ignore="LockedOrientationActivity">
+      <intent-filter>
+        <category android:name="android.intent.category.DEFAULT" />
+      </intent-filter>
       <intent-filter>
         <data android:scheme="@string/UriScheme"/>
         <action android:name="android.intent.action.VIEW"/>
@@ -79,13 +80,6 @@
       </intent-filter>
     </activity>
     <activity android:name="in.juspay.hypersdk.core.CustomtabResult" android:exported="true" tools:node="merge"/>
-    <activity android:name="com.zoontek.rnbootsplash.RNBootSplashActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="portrait" android:theme="@style/BootTheme" android:windowSoftInputMode="adjustResize" tools:ignore="LockedOrientationActivity">
-      <intent-filter>
-        <category android:name="android.intent.category.DEFAULT" />
-<!--        <action android:name="android.intent.action.MAIN" />-->
-<!--        <category android:name="android.intent.category.LAUNCHER" />-->
-      </intent-filter>
-    </activity>
 
     <!-- Default Icon -->
     <activity-alias

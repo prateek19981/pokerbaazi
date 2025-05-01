@@ -9,7 +9,7 @@
         tools:ignore="GoogleAppIndexingWarning">
 
       <!-- <activity
-        android:name="com.zoontek.rnbootsplash.RNBootSplashActivity"
+        android:name="com.baazigames.pokerbaazi.MainActivity"
         android:exported="true"
         android:launchMode="singleTask"
         android:screenOrientation="portrait"

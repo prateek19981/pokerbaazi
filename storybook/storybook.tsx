@@ -2,7 +2,6 @@ import React, { FunctionComponent, JSX, useEffect } from 'react'
 import { StatusBar, StyleSheet } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
-import RNBootSplash from 'react-native-bootsplash'
 
 import { IconHeader } from '@components'
 import { colors } from '@theme'
@@ -30,7 +29,7 @@ export const Storybook: FunctionComponent = () => {
   const navigation = useNavigation()
 
   useEffect(() => {
-    RNBootSplash.hide()
+    // RNBootSplash.hide()
   }, [])
 
   const headerLeft = (): JSX.Element => (
