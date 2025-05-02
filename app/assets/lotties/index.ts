@@ -1,6 +1,7 @@
 import { config } from '@config'
 
 export const STATIC_LOTTIES_CONFIG_BASE_URL = `${config.STATIC_ASSETS_BASE_URL}/assets/lotties`
+const LOTTIES_REMOTE_PATH = `${config.STATIC_IMAGE_CONFIG_BASE_URL}/assets/lotties`
 
 export const Emojis = {
   /**  Emoji */
@@ -122,7 +123,7 @@ export const BombPotLotties = {
 }
 
 export const LeaderboardLotties = {
-  LeaderboardPrizePool: { uri: 'prize_pool.lottie' }
+  LeaderboardPrizePool: { uri: `${LOTTIES_REMOTE_PATH}/other/prize_pool.lottie` }
 }
 
 export const TourneyMessagesLotties = {
@@ -167,40 +168,40 @@ export const Lotties = {
   WinnerPopupTRank3: { uri: 'winner_popup_tourney_rank_3.lottie' },
 
   /**  Tutorial */
-  TutorialConfetti: { uri: 'tutorial_confetti.lottie' },
-  TutorialArrow2: { uri: 'tutorial_arrow_2.lottie' },
-  TutorialArrow3: { uri: 'tutorial_arrow_3.lottie' },
-  TutorialArrow4: { uri: 'tutorial_arrow_4.lottie' },
-  TutorialArrowRanking: { uri: 'tutorial_arrow_ranking.lottie' },
-  TutorialCardsPreview: { uri: 'tutorial_cards_preview.lottie' },
-  TutorialFingerGesture: { uri: 'tutorial_finger_gesture.lottie' },
-  TutorialPulse: { uri: 'tutorial_pulse.lottie' },
+  TutorialConfetti: { uri: `${LOTTIES_REMOTE_PATH}/tutorial/tutorial_confetti.lottie` },
+  TutorialArrow2: { uri: `${LOTTIES_REMOTE_PATH}/tutorial/tutorial_arrow_2.lottie` },
+  TutorialArrow3: { uri: `${LOTTIES_REMOTE_PATH}/tutorial/tutorial_arrow_3.lottie` },
+  TutorialArrow4: { uri: `${LOTTIES_REMOTE_PATH}/tutorial/tutorial_arrow_4.lottie` },
+  TutorialArrowRanking: { uri: `${LOTTIES_REMOTE_PATH}/tutorial/tutorial_arrow_ranking.lottie` },
+  TutorialCardsPreview: { uri: `${LOTTIES_REMOTE_PATH}/tutorial/tutorial_cards_preview.lottie` },
+  TutorialFingerGesture: { uri: `${LOTTIES_REMOTE_PATH}/tutorial/tutorial_finger_gesture.lottie` },
+  TutorialPulse: { uri: `${LOTTIES_REMOTE_PATH}/tutorial/tutorial_pulse.lottie` },
 
   /** Leaderboard */
-  LeaderboardWallet: { uri: 'leaderboard_wallet.lottie' },
-  LeaderboardLiveGame: { uri: 'leaderboard_live_game.lottie' },
-  LeaderboardNotStarted: { uri: 'leaderboard_not_started.lottie' },
-  LeaderboardGoldMedal: { uri: 'leaderboard_gold_medal.lottie' },
-  LeaderboardSilverMedal: { uri: 'leaderboard_silver_medal.lottie' },
-  LeaderboardBronzeMedal: { uri: 'leaderboard_bronze_medal.lottie' },
-  LeaderboardRupee: { uri: 'leaderboard_rupee.lottie' },
+  LeaderboardWallet: { uri: `${LOTTIES_REMOTE_PATH}/leaderboard/leaderboard_wallet.lottie` },
+  LeaderboardLiveGame: { uri: `${LOTTIES_REMOTE_PATH}/leaderboard/leaderboard_live_game.lottie` },
+  LeaderboardNotStarted: { uri: `${LOTTIES_REMOTE_PATH}/leaderboard/leaderboard_not_started.lottie` },
+  LeaderboardGoldMedal: { uri: `${LOTTIES_REMOTE_PATH}/leaderboard/leaderboard_gold_medal.lottie` },
+  LeaderboardSilverMedal: { uri: `${LOTTIES_REMOTE_PATH}/leaderboard/leaderboard_silver_medal.lottie` },
+  LeaderboardBronzeMedal: { uri: `${LOTTIES_REMOTE_PATH}/leaderboard/leaderboard_bronze_medal.lottie` },
+  LeaderboardRupee: { uri: `${LOTTIES_REMOTE_PATH}/leaderboard/leaderboard_rupee.lottie` },
 
   /** Personalised Target */
-  PTargetCongrats: { uri: 'ptarget_congrats.lottie' },
+  PTargetCongrats: { uri: `${LOTTIES_REMOTE_PATH}/other/ptarget_congrats.lottie` },
 
   /** Bad Beat */
-  BBCUnlock: { uri: 'bbc_unlock.lottie' },
+  BBCUnlock: { uri: `${LOTTIES_REMOTE_PATH}/bad-beat/bbc_unlock.lottie` },
 
   /** Cashier Transactions */
-  CashierBonusChest: { uri: 'cashier_bonus_chest.lottie' },
-  CashierGiftCardError: { uri: 'cashier_gift_card_error.lottie' },
-  CashierGiftCardSuccess: { uri: 'cashier_gift_card_success.lottie' },
-  CashierConfetti: { uri: 'cashier_confetti.lottie' },
+  CashierBonusChest: { uri: `${LOTTIES_REMOTE_PATH}/cashier/cashier_bonus_chest.lottie` },
+  CashierGiftCardError: { uri: `${LOTTIES_REMOTE_PATH}/cashier/cashier_gift_card_error.lottie` },
+  CashierGiftCardSuccess: { uri: `${LOTTIES_REMOTE_PATH}/cashier/cashier_gift_card_success.lottie` },
+  CashierConfetti: { uri: `${LOTTIES_REMOTE_PATH}/cashier/cashier_confetti.lottie` },
   CashierPaymentFailed: { uri: 'cashier_payment_failed.lottie' },
   CashierPaymentSuccess: { uri: 'cashier_payment_success.lottie' },
   CashierPaymentPending: { uri: 'cashier_payment_pending.lottie' },
-  CashierWithdrawTxSuccess: { uri: 'cashier_withdraw_tx_success.lottie' },
-  CashierWithdrawTxInProgress: { uri: 'cashier_withdraw_tx_in_progress.lottie' },
+  CashierWithdrawTxSuccess: { uri: `${LOTTIES_REMOTE_PATH}/cashier/cashier_withdraw_tx_success.lottie` },
+  CashierWithdrawTxInProgress: { uri: `${LOTTIES_REMOTE_PATH}/cashier/cashier_withdraw_tx_in_progress.lottie` },
   CashierTransactionApiFailed: require('./json/cashier-transaction-api-failed.json'),
   ConfettiLottie: require('./json/confetti.json'),
   PulsingCircle: require('./json/pulsing-circle.json'),
@@ -226,24 +227,24 @@ export const Lotties = {
   AppNoInternet: { uri: 'no_internet.lottie' },
 
   /** KYC */
-  KYCAadhaarScan: { uri: 'kyc_aadhar_scan.lottie' },
-  KYCCheckbox: { uri: 'kyc_check_box.lottie' },
-  KYCEncashWinnings: { uri: 'kyc_encash_winning.lottie' },
-  KYCFaceScan: { uri: 'kyc_face_scan.lottie' },
-  KYCFetchDocuments: { uri: 'kyc_fetch_documents.lottie' },
-  KYCFetchSuccess: { uri: 'kyc_fetch_success.lottie' },
-  KYCIDCardScan: { uri: 'kyc_id_cardard_scan.lottie' },
-  KYCPANScan: { uri: 'kyc_pan_scan.lottie' },
-  KYCUnlockCash: { uri: 'kyc_unlock_cash.lottie' },
+  KYCAadhaarScan: { uri: `${LOTTIES_REMOTE_PATH}/kyc/kyc_aadhar_scan.lottie` },
+  KYCCheckbox: { uri: `${LOTTIES_REMOTE_PATH}/kyc/kyc_check_box.lottie` },
+  KYCEncashWinnings: { uri: `${LOTTIES_REMOTE_PATH}/kyc/kyc_encash_winning.lottie` },
+  KYCFaceScan: { uri: `${LOTTIES_REMOTE_PATH}/kyc/kyc_face_scan.lottie` },
+  KYCFetchDocuments: { uri: `${LOTTIES_REMOTE_PATH}/kyc/kyc_fetch_documents.lottie` },
+  KYCFetchSuccess: { uri: `${LOTTIES_REMOTE_PATH}/kyc/kyc_fetch_success.lottie` },
+  KYCIDCardScan: { uri: `${LOTTIES_REMOTE_PATH}/kyc/kyc_id_cardard_scan.lottie` },
+  KYCPANScan: { uri: `${LOTTIES_REMOTE_PATH}/kyc/kyc_pan_scan.lottie` },
+  KYCUnlockCash: { uri: `${LOTTIES_REMOTE_PATH}/kyc/kyc_unlock_cash.lottie` },
 
   Bell: { uri: 'bell_lottie.lottie' },
-  CoinRupee: { uri: 'coin_rupee.lottie' },
+  CoinRupee: { uri: `${LOTTIES_REMOTE_PATH}/other/coin_rupee.lottie` },
   PokerTvLiveSignal: require('./json/poker-tv-live.json'),
   MoneyMakerBracelet: require('./json/money-maker-bracelet.json'),
   NotificationBell: require('./json/notification-bell.json'),
   NewTag: { uri: 'new_tag.lottie' },
   Loader: { uri: 'loader.lottie' },
-  Uploading: { uri: 'uploading.lottie' },
+  Uploading: { uri: `${LOTTIES_REMOTE_PATH}/other/uploading.lottie` },
   AlarmClock: require('./json/alarm-clock.json'),
   Bulb: require('./json/bulb-lottie.json'),
   PlayerEliminated: require('./json/player-eliminated-v4.json'),
@@ -262,13 +263,13 @@ export const Lotties = {
   Hurray: require('./json/hurray.json'),
 
   /** IPM */
-  IPMBottomSheet: { uri: 'ipm_bottom_sheet.lottie' },
+  IPMBottomSheet: { uri: `${LOTTIES_REMOTE_PATH}/other/ipm_bottom_sheet.lottie` },
 
   /** G.O.A.T */
-  GoatBottomSheet: { uri: 'goat_winners_bottom_sheet.lottie' },
+  GoatBottomSheet: { uri: `${LOTTIES_REMOTE_PATH}/other/goat_winners_bottom_sheet.lottie` },
 
   /** WPT */
-  WPTBottomSheet: { uri: 'wpt_bottom_sheet.lottie' },
+  WPTBottomSheet: { uri: `${LOTTIES_REMOTE_PATH}/other/wpt_bottom_sheet.lottie` },
 
   /** NPS */
   NPSBottomSheet: { uri: 'nps_winner_bottom_sheet.lottie' },
@@ -276,9 +277,9 @@ export const Lotties = {
   BirthdayConfetti: require('./json/birthday-confetti.json'),
 
   // Trophy Cabinet
-  TrophyModalConfetti: { uri: 'trophy_winner_confetti.lottie' },
-  TrophyTutorialHand: { uri: 'hand_lottie.lottie' },
-  TrophyTutorialArrow: { uri: 'arrow_lottie.lottie' },
+  TrophyModalConfetti: { uri: `${LOTTIES_REMOTE_PATH}/trophy-cabinet/trophy_winner_confetti.lottie` },
+  TrophyTutorialHand: { uri: `${LOTTIES_REMOTE_PATH}/trophy-cabinet/hand_lottie.lottie` },
+  TrophyTutorialArrow: { uri: `${LOTTIES_REMOTE_PATH}/trophy-cabinet/arrow_lottie.lottie` },
 
   LoaderV2Blue: require('./json/loader-v2-blue.json'),
   LoaderV3Chip: { uri: 'loader_chip_rotation.lottie' },
@@ -287,7 +288,7 @@ export const Lotties = {
 
   CircleIconAlert: { uri: 'circle_icon_alert.lottie' },
 
-  NPSDuring: { uri: 'nps_during.lottie' },
+  NPSDuring: {uri: `${LOTTIES_REMOTE_PATH}/other/nps_during.lottie` },
 
   InviteLetter: require('./json/invite.json'),
 

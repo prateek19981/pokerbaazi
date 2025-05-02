@@ -595,6 +595,7 @@ export const LobbyStackNavigator = !Device.isFull
 
           <LobbyStack.Screen name="PokerTvCategories" getComponent={() =>  getScreen('PokerTvCategories')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PokerTvSeriesGroup" getComponent={() => getScreen('PokerTvSeriesGroup')} options={styles.mainScreenConfig} />
+
           {/** Storybook for non-release modes */}
           {StoryBook}
 
