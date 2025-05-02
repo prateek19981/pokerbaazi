@@ -36,6 +36,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row'
   } as ViewStyle,
 
+  retryIcon: {
+    marginRight: 8
+  },
+
+  retryBackgroundContainer: {
+    backgroundColor: colors.palette.greyF2
+  },
+
+  retryText: {
+    fontSize: 16,
+    lineHeight: 24,
+    fontFamily: fonts.medium,
+    color: colors.palette.black212
+  },
+
   ButtonTriggerTableText: {
     fontSize: 15,
     fontFamily: fonts.regular,

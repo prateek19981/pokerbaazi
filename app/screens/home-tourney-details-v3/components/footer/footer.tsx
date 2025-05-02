@@ -1,12 +1,21 @@
 import { getImage, Lotties } from '@assets'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
-import { CustomFastText, CustomImage, CustomLinearGradient, CustomLottieView, CustomText, CustomTouchableOpacity, Icon } from '@components'
+import {
+  CustomFastText,
+  CustomImage,
+  CustomLinearGradient,
+  CustomLottieView,
+  CustomText,
+  CustomTouchableOpacity,
+  CustomView,
+  Icon
+} from '@components'
 import { TOURNEY_LIST_STATUS, TourneyDetailsPresets, TTourneyDetailsPreset } from '@constants'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import React, { FC } from 'react'
-import { View } from 'react-native'
+import { ActivityIndicator, View } from 'react-native'
 import { makeStyles } from './footer.styles'
 
 interface IBubbleProtectionComponentProps {
@@ -44,6 +53,8 @@ interface FooterProps {
   showBubbleProtectionModal: () => void
   isBubbleProtectionAllowed: boolean
   tournamentStatus: number
+  isLoading?: boolean
+  hasStatusError?: boolean
 }
 
 export const Footer: React.FunctionComponent<FooterProps> = (props) => {
@@ -63,7 +74,9 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
     isBonusChipsAllowed,
     isBreak = true,
     buyIn,
-    isTicketOnly = false
+    isTicketOnly = false,
+    isLoading = false,
+    hasStatusError = false
   } = props
   const totalBuyIn = convertNumberToCommasKLC(Number(buyIn), true, false, true)
 
@@ -74,6 +87,27 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
   const breakText: string = isAllottingSeat
     ? 'Tournament is currently on a break. Seat will be allotted after the break ends'
     : 'Tournament is currently on a break'
+
+  if (isLoading || hasStatusError) {
+    return (
+      <CustomView style={styles.Footer}>
+        <CustomTouchableOpacity
+          disabled={isLoading}
+          style={[styles.ButtonTriggerTableContainer, styles.retryBackgroundContainer]}
+          onPress={onButtonPress}
+        >
+          {isLoading ? (
+            <ActivityIndicator size={'small'} color={colors.palette.black212} />
+          ) : (
+            <>
+              <Icon style={styles.retryIcon} name="refresh" size={24} color={colors.palette.black212} />
+              <CustomFastText style={styles.retryText}>{'Retry'}</CustomFastText>
+            </>
+          )}
+        </CustomTouchableOpacity>
+      </CustomView>
+    )
+  }
 
   return (
     <>

@@ -112,7 +112,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     [tourney.serverUrl, tourney.lobbyName, screenId]
   )
 
-  const { isSuccess, regMessage = '' } = tourneyDetails || ({} as TTourneyDetailsV2Type)
+  const { isSuccess, regMessage = '', userTourneyStatusLoading, userTourneyStatusError } = tourneyDetails || ({} as TTourneyDetailsV2Type)
 
   const closeCommonModal = useRef((): void => {
     tourneyDetails?.resetRegMessage()
@@ -225,6 +225,10 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
   }).current
 
   const onButtonPress = useCallback(() => {
+    if (userTourneyStatusError) {
+      getTourneyDetails([TOURNEY_REQUESTS.USER_TOURNEY_STATUS])
+      return
+    }
     if (!userTournamentStatus) {
       return
     }
@@ -256,11 +260,11 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
         break
       }
     }
-  }, [userTournamentStatus])
+  }, [userTournamentStatus, userTourneyStatusError])
 
   const getTourneyDetails = useRef(
     async (
-      requests: TOURNEY_REQUESTS[] = [TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA, TOURNEY_REQUESTS.USER_TOURNEY_STATUS],
+      requests: TOURNEY_REQUESTS[] = [TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA],
       forceFetch: boolean = false
     ) => {
       const startTimeStamp = Date.now()
@@ -285,7 +289,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
           }
         })
         await Promise.all(promiseRequests)
-        if (requests.includes(TOURNEY_REQUESTS.USER_TOURNEY_STATUS) && requests.includes(TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA)){
+        if (requests.includes(TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA)){
           setFetching(false)
         }
       }
@@ -307,7 +311,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
   useFocusEffect(
     useCallback(() => {
       getTourneyDetails()
-      getTourneyDetails([TOURNEY_REQUESTS.TOURNAMENT_SUBSCRIPTION_DATA])
+      getTourneyDetails([TOURNEY_REQUESTS.USER_TOURNEY_STATUS, TOURNEY_REQUESTS.TOURNAMENT_SUBSCRIPTION_DATA])
       tourneyDetails?.getTourneyTickets?.()
       fetchParentSattyData()
       return (): void => {
@@ -403,6 +407,8 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
                   isBreak={isTourneyOnBreak}
                   buyIn={finalBuyin}
                   isTicketOnly={registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET}
+                  isLoading={userTourneyStatusLoading}
+                  hasStatusError={userTourneyStatusError}
                 />
               </>
             )

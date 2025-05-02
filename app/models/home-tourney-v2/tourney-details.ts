@@ -90,6 +90,8 @@ const initialState = {
   userDynamicLobbyData: {},
   playerEntriesList: [],
   userTourneyStatusData: {},
+  userTourneyStatusLoading: false,
+  userTourneyStatusError: false,
   tableList: [],
   userTableMapping: {},
   prizeList: [],
@@ -772,14 +774,22 @@ const tourneyDetailsActions = (self) => ({
   getUserTourneyStatus: flow(function *() {
     Logger.info(`TourneyDetailsV2::getUserTourneyStatus - connectorConnected: ${self.connector?.connected}`)
     try {
+      self.userTourneyStatusLoading = true
+      self.userTourneyStatusError = false
       yield self.joinTourneyLobby({ from: 'getUserTourneyStatus', timestamp: Date.now() })
       Logger.info(`TourneyDetailsV2::getUserTourneyStatus - getUserTourneyStatus: ${self.room?.getUserTourneyStatus}`)
       if (self.room?.getUserTourneyStatus) {
         const result: IUserTourneyStatus = yield self.room.getUserTourneyStatus({ userId: self.rootStore.AuthStore.userId })
+        if (!result) {
+          self.userTourneyStatusError = true
+        }
         return result
       }
     } catch (error) {
+      self.userTourneyStatusError = true
       Logger.error('TourneyDetailsV2::getUserTourneyStatus - error:', error)
+    } finally {
+      self.userTourneyStatusLoading = false
     }
     return undefined
   }),
