@@ -7,7 +7,7 @@ import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
-import React, { FC, useMemo } from 'react'
+import React, { FC, useCallback, useMemo } from 'react'
 import { View } from 'react-native'
 import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { getCurrentLevel, getTimeContainerTagValues, getTimeHeading, getTransformedBuyinBreakup } from '../../utils/helper'
@@ -17,6 +17,27 @@ import { ContentObject } from '../list-header/list-header'
 import { StartsInComponentNGE } from '../starts-in/starts-in'
 import { makeStyles } from './details-top-container.styles'
 import { useStores } from '@models'
+
+interface ILateRegClosedTagProps {
+  isLateRegistrationActive: boolean
+  tournamentStatus: TOURNEY_LIST_STATUS
+  lateRegistrationEndingTimeStamp: number
+}
+
+const LateRegClosedTag: FC<ILateRegClosedTagProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const { isLateRegistrationActive, tournamentStatus, lateRegistrationEndingTimeStamp } = props
+
+  if (isLateRegistrationActive || tournamentStatus !== TOURNEY_LIST_STATUS.STARTED || lateRegistrationEndingTimeStamp > Date.now()) {
+    return null
+  }
+
+  return (
+    <CustomFastText style={styles.LateRegClosedText}>• Late Reg Closed</CustomFastText>
+  )
+}
 
 interface IDetailsTopContainerProps {
   tourneyDetails: TTourneyDetailsV2Type
@@ -39,6 +60,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
   const {
     tournamentStatus = 0,
     currentBlindLevel = DEFAULT_BLIND_LEVEL,
+    nextBlindLevel = DEFAULT_BLIND_LEVEL,
     isTourneyOnBreak = false,
     isLateRegistrationActive,
     lateRegistrationEndingTimeStamp = 0,
@@ -105,7 +127,15 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
   const { currentLevelLabel, currentLevelSmallBlind, currentLevelBigBlind, currentLevelNumber } = getCurrentLevel(
     tournamentStatus,
     currentBlindLevel,
-    stakeDetails
+    stakeDetails,
+    false
+  )
+
+  const { currentLevelLabel: nextLevelLabel, currentLevelSmallBlind: nextLevelSmallBlind, currentLevelBigBlind: nextLevelBigBlind, currentLevelNumber: nextLevelNumber } = getCurrentLevel(
+    tournamentStatus,
+    nextBlindLevel,
+    stakeDetails,
+    true
   )
 
   const entrantsText: string = useMemo(() => {
@@ -153,7 +183,8 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
   const onBuyinInfoPress = (): void => {
     onPressInfo(BuyinBreakup, false, 'Buy-in')
   }
-  const openAicBuyinModal = (): void => {
+
+  const openAicBuyinModal = useCallback((): void => {
     if (isAICMember) return
     store.ToasterStore.showBottomSheetDialog({
       id: 'AicBuyinModal',
@@ -164,7 +195,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_LOBBY_AIC_INFO_CLICKED, store.AuthStore, {
       tournament_name: tournamentName
     })
-  }
+  }, [isAICMember, subscribedMemberBuyin, totalBuyin, tournamentName])
 
   const buyInContent: ContentObject[] = [
     {
@@ -194,7 +225,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     <>
       <CustomShadowedView style={styles.Container}>
         <View style={[styles.TopGradient, { backgroundColor: timeContainerTag.backgroundColor }]} />
-        <CustomImageBackground source={timeContainerTag.imageSource} style={styles.TimeContainerTagImage}>
+        <CustomImageBackground source={timeContainerTag.imageSource} style={styles.TimeContainerTagImage} resizeMode={'contain'}>
           <View style={[styles.HeadingTimeTitleContainer, { backgroundColor: timeContainerTag.color }]}>
             <CustomFastText style={styles.HeadingTimeTitle}>{getTimeHeading(tournamentStatus)}</CustomFastText>
           </View>
@@ -208,6 +239,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
             color={timeContainerTag.color}
           />
         </CustomImageBackground>
+        <LateRegClosedTag tournamentStatus={tournamentStatus} isLateRegistrationActive={isLateRegistrationActive} lateRegistrationEndingTimeStamp={lateRegistrationEndingTimeStamp} />
         <View style={styles.TimeTextContainer}>
           {timeTitleSecondary && timeTitleValueSecondary
             ? (
@@ -252,16 +284,28 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
                 <CustomFastText style={styles.TextMinion}>Blinds Up</CustomFastText>
               </View>
               <View style={styles.TimeSecondItem}>
-                <View style={styles.TimeSecondItemRight}>
-                  <LateRegComponentNGE
-                    lateRegAvailable={isLateRegistrationActive}
-                    lateRegEndTime={lateRegistrationEndingTimeStamp}
-                    status={tournamentStatus}
-                    isTourneyOnBreak={isTourneyOnBreak}
-                    tourneyStartTime={tourneyStartTimestamp || 0}
-                  />
-                  <CustomFastText style={styles.TextMinion}>Late Reg</CustomFastText>
-                </View>
+                {[TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.LATE_REG].includes(tournamentStatus)
+                  ? (
+                    <View style={styles.TimeSecondItemRight}>
+                      <CustomFastText style={styles.TextParagraph}>{`${nextLevelSmallBlind}/${nextLevelBigBlind}`}</CustomFastText>
+                      <CustomFastText style={styles.TextMinion}>
+                        {`${nextLevelLabel}`}
+                        {nextLevelNumber > 0 ? <CustomFastText style={styles.ActiveLevel}>{` ${nextLevelNumber}`}</CustomFastText> : null}
+                      </CustomFastText>
+                    </View>
+                  )
+                  : (
+                    <View style={styles.TimeSecondItemRight}>
+                      <LateRegComponentNGE
+                        lateRegAvailable={isLateRegistrationActive}
+                        lateRegEndTime={lateRegistrationEndingTimeStamp}
+                        status={tournamentStatus}
+                        isTourneyOnBreak={isTourneyOnBreak}
+                        tourneyStartTime={tourneyStartTimestamp || 0}
+                      />
+                      <CustomFastText style={styles.TextMinion}>Late Reg</CustomFastText>
+                    </View>
+                  )}
               </View>
             </View>
           )

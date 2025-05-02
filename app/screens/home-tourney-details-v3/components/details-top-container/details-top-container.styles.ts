@@ -1,12 +1,12 @@
-import { fonts } from '@theme'
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { createStyleSheet, fonts } from '@theme'
+import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
 
 const BORDER_RADIUS = 16
 const IMAGE_ASPECT_RATIO = 238 / 52
 const IMAGE_HEIGHT = 52
 const IMAGE_WIDTH = IMAGE_HEIGHT * IMAGE_ASPECT_RATIO
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = createStyleSheet((colors, isDark) => ({
   Container: {
     borderRadius: BORDER_RADIUS,
     backgroundColor: colors.cardViewBackgroundColor,
@@ -78,6 +78,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TimeSubTitle: {
     color: colors.palette.grey45
+  } as TextStyle,
+
+  LateRegClosedText: {
+    marginTop: 6,
+    fontSize: 12,
+    textAlign: 'center',
+    fontFamily: fonts.medium,
+    color: colors.palette.red515
   } as TextStyle,
 
   LevelContainer: {
@@ -278,4 +286,4 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 12,
     marginBottom: 8
   } as ImageStyle
-})
+}))

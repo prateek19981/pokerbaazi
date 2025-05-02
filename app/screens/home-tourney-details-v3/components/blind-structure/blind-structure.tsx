@@ -13,11 +13,11 @@ import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 import React, { FC, JSX, useCallback, useMemo, useRef } from 'react'
 import { View } from 'react-native'
-import { getCurrentLevel } from '../../../home-tourney-details-v2/utils/helper.ts'
-import { ContentObject, ListHeader } from '../list-header/list-header.tsx'
-import { TabScreenProps } from '../tab-screen.props.ts'
+import { getCurrentLevel } from '../../utils/helper'
+import { ContentObject, ListHeader } from '../list-header/list-header'
+import { TabScreenProps } from '../tab-screen.props'
 
-import { CURRENT_LEVEL_COLORS, ITEM_HEIGHT, LEVEL_COLORS, makeStyles, REBUY_LEVEL_COLORS } from './blind-structure.styles.ts'
+import { CURRENT_LEVEL_COLORS, ITEM_HEIGHT, LEVEL_COLORS, makeStyles, REBUY_LEVEL_COLORS } from './blind-structure.styles'
 
 const TableHeader = (): JSX.Element => {
   const { colors, isDark } = useTheme()
@@ -82,7 +82,8 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
   const { currentLevelLabel, currentLevelSmallBlind, currentLevelBigBlind, currentLevelNumber } = getCurrentLevel(
     tournamentStatus,
     currentBlindLevel,
-    stakeDetails
+    stakeDetails,
+    false
   )
 
   const currentLevelDetailsIndex: number = stakeDetails?.findIndex(

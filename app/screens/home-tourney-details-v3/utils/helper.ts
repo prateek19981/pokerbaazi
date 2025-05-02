@@ -38,9 +38,10 @@ export type TGetCurrentLevel = {
 export const getCurrentLevel = (
   status: number,
   currentLevel: IDynamicLobbyBlindLevel,
-  stakeDetails: IBlindStructureData[]
+  stakeDetails: IBlindStructureData[],
+  isNextLevel: boolean
 ): TGetCurrentLevel => {
-  const currentLevelLabel = [TOURNEY_LIST_STATUS.ANNOUNCED, TOURNEY_LIST_STATUS.REGISTERING].includes(status) ? 'Starting Level' : 'Level'
+  const currentLevelLabel = [TOURNEY_LIST_STATUS.ANNOUNCED, TOURNEY_LIST_STATUS.REGISTERING].includes(status) ? 'Starting Level' : isNextLevel ? 'Next Level' : 'Level'
   let currentLevelSmallBlind: number | string = ''
   let currentLevelBigBlind: number | string = ''
   let currentLevelNumber: number = -1
@@ -52,7 +53,9 @@ export const getCurrentLevel = (
   } else if (currentLevel && currentLevel.smallBlind && currentLevel.bigBlind) {
     currentLevelSmallBlind = convertNumberToCommasKLC(currentLevel.smallBlind, true, false, true)
     currentLevelBigBlind = convertNumberToCommasKLC(currentLevel.bigBlind, true, false, true)
-    currentLevelNumber = currentLevel.tournamentLevel
+    if (!isNextLevel) {
+      currentLevelNumber = currentLevel.tournamentLevel
+    }
   }
 
   return { currentLevelLabel, currentLevelSmallBlind, currentLevelBigBlind, currentLevelNumber }
