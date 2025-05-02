@@ -9,7 +9,7 @@ import { colors } from '@theme'
 
 import { styles } from './poker-modal-settings-basic-options.styles'
 
-type SettingsMenuItemType  = {
+type SettingsMenuItemType = {
   key: BASIC_SETTINGS_OPTIONS
   title: string
   desc?: string
@@ -124,7 +124,7 @@ export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOpt
   }
 
   return (
-    <ScrollView>
+    <ScrollView showsVerticalScrollIndicator={false}>
       <View style={styles.ContentContainer}>
         {basicSettingsMenu.map((setting) =>
           setting.isVisible ? <BasicSettingItem key={setting.key} item={setting} onToggle={onToggle} isSelected={settingOptions[setting.key]} /> : null

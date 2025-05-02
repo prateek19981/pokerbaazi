@@ -69,8 +69,8 @@ const CountDown = ({ endTime }) => {
         const diffInSeconds = Math.round(diffInMillis / 1000)
         const diffInMinutes = Math.floor(diffInSeconds / 60)
         const diffInHours = Math.floor(diffInMinutes / 60)
-        setTimeLeft(`${String(diffInHours).padStart(2, '0')}:${String(diffInMinutes - (60 * diffInHours)).padStart(2, '0')}:${String(Math.floor(diffInSeconds - (60 * diffInMinutes) )).padStart(2, '0')}`)
-        timeoutRef.current = setTimeout(startCountDown, 1000 )
+        setTimeLeft(`${String(diffInHours).padStart(2, '0')}:${String(diffInMinutes - (60 * diffInHours)).padStart(2, '0')}:${String(Math.floor(diffInSeconds - (60 * diffInMinutes))).padStart(2, '0')}`)
+        timeoutRef.current = setTimeout(startCountDown, 1000)
       } else {
         setTimeLeft('00:00:00')
       }
@@ -90,7 +90,7 @@ const CountDown = ({ endTime }) => {
 
   return (
     <View style={styles.TimeContainer}>
-      <Icon name={'watch'} color={colors.palette.white} size={8}/>
+      <Icon name={'watch'} color={colors.palette.white} size={8} />
       <CustomFastText style={styles.TimeLabel}>Ends In</CustomFastText>
       <CustomFastText style={styles.TimeValue}>{timeLeft}</CustomFastText>
     </View>
@@ -109,7 +109,7 @@ const UserItem = (props: unknown): React.JSX.Element => {
               rankUp
                 ? <Icon name={'profit'} size={8} color={colors.palette.green036} />
                 : rankDown
-                  ? <Icon name={'loss'} size={8} color={colors.palette.red}/>
+                  ? <Icon name={'loss'} size={8} color={colors.palette.red} />
                   : <CustomFastText style={styles.RankStatus}>-</CustomFastText>
             }
           </View>
@@ -130,7 +130,7 @@ const UserItem = (props: unknown): React.JSX.Element => {
 
 const LeaderboardInfo = (props: any) => {
 
-  const { data, showTabs, isLoading, isCurrentSelected, onCurrentPress, onPreviousPress, onRetryPress, onLeaderboardPress } = props
+  const { data, showTabs, isLoading, isCurrentSelected, onCurrentPress, onPreviousPress, onRetryPress, onLeaderboardPress, onViewAllLeaderboardPress } = props
   const { promotionName, stakesGroup, currentUserData, endTime, userList, prizePool, paidPlaces, smallBlind, bigBlind } = data || {}
 
   const scrollRef = useRef<FlashList<any>>(null)
@@ -144,7 +144,7 @@ const LeaderboardInfo = (props: any) => {
   }))
 
   const checkFloatingVisibility = useCallback(() => {
-    if (currentUserIndex && containerHeight.current > LIST_ITEM_HEIGHT * (currentUserIndex + 1)){
+    if (currentUserIndex && containerHeight.current > LIST_ITEM_HEIGHT * (currentUserIndex + 1)) {
       floatingAnimatedValue.value = 0
     } else {
       floatingAnimatedValue.value = 1
@@ -157,7 +157,7 @@ const LeaderboardInfo = (props: any) => {
   }, [currentUserIndex])
 
   const onListLoad = useCallback(() => {
-    isCurrentSelected && currentUserIndex && scrollRef.current?.scrollToIndex({ animated: true,  index: currentUserIndex })
+    isCurrentSelected && currentUserIndex && scrollRef.current?.scrollToIndex({ animated: true, index: currentUserIndex })
   }, [currentUserIndex])
 
   const onScroll = useCallback(({ nativeEvent }) => {
@@ -179,16 +179,10 @@ const LeaderboardInfo = (props: any) => {
               <CustomImage source={getImage('podium_star')} style={styles.HeaderImage} />
               <CustomFastText style={styles.HeaderTitleText}>Leaderboard</CustomFastText>
             </View>
-            {isCurrentSelected
-              ? (
-                <View style={styles.LeaderboardTagContainer}>
-                  <View style={styles.TagDot}>
-                    <View style={styles.TagDotInner} />
-                  </View>
-                  <CustomFastText style={styles.TagText}>Live</CustomFastText>
-                </View>
-              )
-              : null}
+            <CustomTouchableOpacity activeOpacity={0.8} onPress={onViewAllLeaderboardPress} style={styles.LeaderboardTagContainer}>
+              <CustomFastText style={styles.TagText}>View all</CustomFastText>
+              <Icon size={9} name={'more-arrow'} color={colors.palette.white} />
+            </CustomTouchableOpacity>
           </View>
         )
         : null}
@@ -450,6 +444,17 @@ export const PokerModalLeaderboard = forwardRef((_props: PokerModalLeaderboardPr
     }
   }
 
+  const onViewAllLeaderboardPress = () => {
+    if (data) {
+      if (data?.isTourney) {
+        navigation.navigate('TournamentLeaderboard', { listType: 'TournamentLeaderboard' })
+      } else {
+        navigation.navigate('Leaderboards', { goBackRoute: null, goBackRouteParams: null })
+      }
+      hide()
+    }
+  }
+
   const onModalHide = useRef(() => {
     setIsVisible(false)
     setCurrentData(null)
@@ -495,6 +500,7 @@ export const PokerModalLeaderboard = forwardRef((_props: PokerModalLeaderboardPr
               onPreviousPress={onPreviousPress}
               onRetryPress={onRetryPress}
               onLeaderboardPress={onLeaderboardPress}
+              onViewAllLeaderboardPress={onViewAllLeaderboardPress}
               showTabs={previousLeaderboardId.current}
             />
           )
@@ -509,6 +515,7 @@ export const PokerModalLeaderboard = forwardRef((_props: PokerModalLeaderboardPr
               onPreviousPress={onPreviousPress}
               onRetryPress={onRetryPress}
               onLeaderboardPress={onLeaderboardPress}
+              onViewAllLeaderboardPress={onViewAllLeaderboardPress}
               showTabs={previousLeaderboardId.current}
             />
           )

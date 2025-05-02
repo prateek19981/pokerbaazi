@@ -69,27 +69,12 @@ export const styles = StyleSheet.create({
     borderRadius: 20
   } as ViewStyle,
 
-  TagDot: {
-    height: 8,
-    width: 8,
-    backgroundColor: colors.palette.green2CB_28,
-    borderRadius: 5,
-    alignItems: 'center',
-    justifyContent: 'center'
-  } as ViewStyle,
-
-  TagDotInner: {
-    height: 4,
-    width: 4,
-    backgroundColor: colors.palette.green2CB,
-    borderRadius: 5
-  } as ViewStyle,
-
   TagText: {
     fontSize: 10,
     marginHorizontal: 2,
-    color: colors.palette.white
-  } as ViewStyle,
+    color: colors.palette.white,
+    fontFamily: fonts.medium
+  } as TextStyle,
 
   TabsContainer: {
     flexDirection: 'row',
