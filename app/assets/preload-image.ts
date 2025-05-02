@@ -68,7 +68,6 @@ export const APP_LAUNCH_PRELOAD_REMOTE_IMAGES: { [s: string]: ImageType[] } = {
     'image_rit_action_background',
     'image_rit_badge',
     'image_rit_plus_one_badge',
-    'image_rit_message_time_background',
     'icon_interactive_rit_disabled',
     'icon_turbo',
     'icon_turbo_disabled',
@@ -90,6 +89,10 @@ export const APP_LAUNCH_PRELOAD_REMOTE_IMAGES: { [s: string]: ImageType[] } = {
     'ev_cashout_action_background',
     'image_aof_action_all_in',
     'image_aof_action_fold',
-    'ev_rejected_background'
+    'ev_rejected_background',
+    'image_action_orange',
+    'image_action_red',
+    'image_action_green',
+    'image_interactive_timer_background',
   ]
 }

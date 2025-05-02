@@ -132,15 +132,9 @@ export const AllImages = [
   'rit_interactive',
   'rit',
   'rit_plus_one',
-  'image_run_it_once',
-  'image_run_it_twice',
-  'image_run_it_thrice',
   'image_rit_action_background',
-  'image_rit_accept',
-  'image_rit_reject',
   'image_rit_badge',
   'image_rit_plus_one_badge',
-  'image_rit_message_time_background',
 
   // Table list common icons
   'icon_interactive_rit_disabled',
@@ -1034,10 +1028,10 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'range_slider_thumb_disabled': return getSource(require('./poker-table/range-slider-thumb-disabled.webp'))
     case 'hand_rankings_chart': return getSource(require('./poker-table/hand-rankings-chart.webp'))
     case 'modal_error_try_again': return getSource(require('./poker-table/modal-error/modal-error-try-again.webp'))
-    case 'modal_error_override_topup':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/modal-error/modal-error-override-topup.webp`)
-    case 'modal_error_already_seated':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/modal-error/modal-error-already-seated.webp`)
-    case 'modal_error_insufficient_fund':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/modal-error/modal-error-insufficient-fund.webp`)
-    case 'modal_error_maximum_balance':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/modal-error/modal-error-maximum-balance.webp`)
+    case 'modal_error_override_topup': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/modal-error/modal-error-override-topup.webp`)
+    case 'modal_error_already_seated': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/modal-error/modal-error-already-seated.webp`)
+    case 'modal_error_insufficient_fund': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/modal-error/modal-error-insufficient-fund.webp`)
+    case 'modal_error_maximum_balance': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/modal-error/modal-error-maximum-balance.webp`)
     case 'modal_error_something_went_wrong': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/modal-error/modal-error-something-went-wrong.webp`)
 
     case 'blinds_up_container': return getSource(require('./poker-table/blinds-up-container.webp'))
@@ -1077,13 +1071,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'rit_plus_one': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/rit-plus-one.webp`)
     case 'image_rit_badge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/run-it-twice-badge.webp`)
     case 'image_rit_plus_one_badge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/run-it-twice-plus-one-badge.webp`)
-    case 'image_run_it_once': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/run-it-once.webp`)
-    case 'image_run_it_twice': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/run-it-twice.webp`)
-    case 'image_run_it_thrice': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/run-it-thrice.webp`)
     case 'image_rit_action_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/rit-action-background.webp`)
-    case 'image_rit_accept': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/image-accept.webp`)
-    case 'image_rit_reject': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/image-reject.webp`)
-    case 'image_rit_message_time_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/rit-message-time-background.webp`)
 
     // Table list common icons
     case 'icon_interactive_rit_disabled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-interactive-rit-disabled.webp`)
@@ -1115,7 +1103,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'image_action_green': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/action-green.webp`)
     case 'image_interactive_timer_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/interactive-timer-background.webp`)
 
-    case 'outs_drawing_dead_icon':return getSource(require('./poker-table/outs-drawing-dead-icon.webp'))
+    case 'outs_drawing_dead_icon': return getSource(require('./poker-table/outs-drawing-dead-icon.webp'))
 
     case 'splash_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/splash-icon.webp`)
     case 'splashed_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/splash-the-pot/splashed-icon.webp`)
@@ -1245,15 +1233,15 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'skill_card_versus_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-versus-icon.webp`)
     case 'skill_score_label_multi_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-score-label-multi-bg.webp`)
     case 'skill_score_label_single_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-score-label-single-bg.webp`)
-    case 'skill_card_header_bg_dark':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-header-bg-dark.webp`)
-    case 'skill_card_header_self_bg_dark':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-header-self-bg-dark.webp`)
-    case 'skill_card_versus_icon_light':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-versus-icon-light.webp`)
-    case 'skill_card_versus_icon_dark':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-versus-icon-dark.webp`)
-    case 'skill_score_self_score_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-score-self-score-bg.webp`)
-    case 'skill_score_leaderboard_header_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-score-leaderboard-header-bg.webp`)
-    case 'skill_card_ahead_crown':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-ahead-crown.webp`)
-    case 'skill_card_rank_red_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-rank-red-bg.webp`)
-    case 'skill_card_rank_blue_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-rank-blue-bg.webp`)
+    case 'skill_card_header_bg_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-header-bg-dark.webp`)
+    case 'skill_card_header_self_bg_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-header-self-bg-dark.webp`)
+    case 'skill_card_versus_icon_light': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-versus-icon-light.webp`)
+    case 'skill_card_versus_icon_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-versus-icon-dark.webp`)
+    case 'skill_score_self_score_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-score-self-score-bg.webp`)
+    case 'skill_score_leaderboard_header_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-score-leaderboard-header-bg.webp`)
+    case 'skill_card_ahead_crown': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-ahead-crown.webp`)
+    case 'skill_card_rank_red_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-rank-red-bg.webp`)
+    case 'skill_card_rank_blue_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/skill-card-rank-blue-bg.webp`)
 
     case 'instant_withdraw_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/instant-withdraw-background.webp`)
     case 'deposit_code_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/deposit-code-background.webp`)
@@ -1435,8 +1423,8 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'check_box': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/check-box.webp`)
     case 'check_box_selected': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/check-box-selected.webp`)
     case 'deposit_limit_info_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/responsible-gaming/deposit-limit-info.webp`)
-    case 'npc_ring' : return getSource(require('./npc/npc-ring.webp'))
-    case 'npc_badge' : return getSource(require('./npc/npc-header.webp'))
+    case 'npc_ring': return getSource(require('./npc/npc-ring.webp'))
+    case 'npc_badge': return getSource(require('./npc/npc-header.webp'))
     case 'npc_trophy': return getSource(require('./npc/npc-trophy.webp'))
 
     case 'image_double_arrow': return getSource(require('./poker-table/double-arrow.webp'))
@@ -1513,16 +1501,16 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'image_hint': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/hint.webp`)
     case 'image_rank': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank.webp`)
     case 'image_points': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/points.webp`)
-    case 'image_sparkle':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/sparkle.webp`)
-    case 'image_rank_no_change_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-no-change-bg.webp`)
-    case 'image_rank_orange_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-orange-bg.webp`)
-    case 'image_rank_no_change':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-no-change.webp`)
-    case 'image_rank_down':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-down.webp`)
-    case 'image_rank_down_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-down-bg.webp`)
-    case 'image_rank_red_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-red-bg.webp`)
-    case 'image_rank_up':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-up.webp`)
-    case 'image_rank_up_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-up-bg.webp`)
-    case 'image_rank_green_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-green-bg.webp`)
+    case 'image_sparkle': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/sparkle.webp`)
+    case 'image_rank_no_change_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-no-change-bg.webp`)
+    case 'image_rank_orange_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-orange-bg.webp`)
+    case 'image_rank_no_change': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-no-change.webp`)
+    case 'image_rank_down': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-down.webp`)
+    case 'image_rank_down_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-down-bg.webp`)
+    case 'image_rank_red_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-red-bg.webp`)
+    case 'image_rank_up': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-up.webp`)
+    case 'image_rank_up_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-up-bg.webp`)
+    case 'image_rank_green_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/rank-green-bg.webp`)
     case 'image_poy_home_tile_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/poy-home-tile.webp`)
     case 'image_header_gradient_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/header-gradient-bg.webp`)
     case 'image_coin_star': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/coin-star.webp`)
@@ -1557,14 +1545,14 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'image_red_clock': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/kyc/red-clock.webp`)
 
     case 'warning-white-border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/warning-white-border.webp`)
-    case 'poy-image' : return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/poy-image.webp`)
+    case 'poy-image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/poy-image.webp`)
 
     // NPS
     case 'image_nps_rank_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/rank.webp`)
     case 'image_nps_terms_conditions': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-terms-conditions.webp`)
-    case 'image_nps_bottom_icon_dark':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-bottom-tab-dark.webp`)
-    case 'image_nps_bottom_icon_light':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-bottom-tab-light.webp`)
-    case 'image_nps_video_thumbnail':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-video-section-thumbnail_new.webp`)
+    case 'image_nps_bottom_icon_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-bottom-tab-dark.webp`)
+    case 'image_nps_bottom_icon_light': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-bottom-tab-light.webp`)
+    case 'image_nps_video_thumbnail': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-video-section-thumbnail_new.webp`)
     case 'nps_daily_winner_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-daily-winners-background.webp`)
     case 'nps_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-logo.webp`)
     case 'winners_gradient_text': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/winners-gradient-text.webp`)
@@ -1669,24 +1657,24 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'image_npc_medal_silver': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medal-silver.webp`)
     case 'image_npc_arrow_down': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-arrow-down.webp`)
     case 'image_npc_list_plane_badge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/list-plane-badge.webp`)
-    case 'image_gold_medal':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medal-gold.webp`)
-    case 'image_silver_medal':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medal-silver.webp`)
-    case 'image_bronze_medal':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medal-bronze.webp`)
-    case 'image_npc_medals':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-medals.webp`)
-    case 'image_npc_freeroll_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-free-roll.webp`)
-    case 'image_npc_cash_golden':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/cash-golden.webp`)
-    case 'image_npc_cash_silver':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/cash-silver.webp`)
-    case 'image_npc_medals_golden':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medals-golden.webp`)
-    case 'image_npc_medals_silver':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medals-silver.webp`)
-    case 'image_npc_header_bg':    return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/image-npc-state-leaderboard-bg.webp`)
-    case 'image_npc_all_state_lb_header':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-all-state-lb-header.webp`)
-    case 'image_npc_gold_info':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/gold-info.webp`)
-    case 'image_npc_golden_star':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/golden-star.webp`)
-    case 'image_npc_silver_star':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/silver-star.webp`)
-    case 'image_npc_medal_bg':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-medal-bg.webp`)
-    case 'image_npc_header_silver':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-header-silver.webp`)
-    case 'image_npc_header_golden':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-header-golden.webp`)
-    case 'image_npc_ticket':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-ticket.webp`)
+    case 'image_gold_medal': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medal-gold.webp`)
+    case 'image_silver_medal': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medal-silver.webp`)
+    case 'image_bronze_medal': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medal-bronze.webp`)
+    case 'image_npc_medals': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-medals.webp`)
+    case 'image_npc_freeroll_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-free-roll.webp`)
+    case 'image_npc_cash_golden': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/cash-golden.webp`)
+    case 'image_npc_cash_silver': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/cash-silver.webp`)
+    case 'image_npc_medals_golden': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medals-golden.webp`)
+    case 'image_npc_medals_silver': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/medals-silver.webp`)
+    case 'image_npc_header_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/image-npc-state-leaderboard-bg.webp`)
+    case 'image_npc_all_state_lb_header': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-all-state-lb-header.webp`)
+    case 'image_npc_gold_info': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/gold-info.webp`)
+    case 'image_npc_golden_star': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/golden-star.webp`)
+    case 'image_npc_silver_star': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/silver-star.webp`)
+    case 'image_npc_medal_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-medal-bg.webp`)
+    case 'image_npc_header_silver': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-header-silver.webp`)
+    case 'image_npc_header_golden': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-header-golden.webp`)
+    case 'image_npc_ticket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-ticket.webp`)
     case 'npc_share_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/share-icon.webp`)
     case 'npc_player_golden_avatar': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-player-golden-avatar.webp`)
     case 'npc_player_silver_avatar': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/npc/npc-player-silver-avatar.webp`)
@@ -1775,7 +1763,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'image_nps_during_right_arrow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-during-right-arrow.webp`)
     case 'image_nps_medals': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-medals.webp`)
     case 'image_nps_skill_card_header_bg_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-skill-card-header-bg-dark.webp`)
-    case 'image_nps_skill_card_header_self_bg_dark':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-skill-card-header-self-bg-dark.webp`)
+    case 'image_nps_skill_card_header_self_bg_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-skill-card-header-self-bg-dark.webp`)
     case 'image_nps_timer_rectangle': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-timer-rectangle.webp`)
     case 'image_nps_medal_gold': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-medal-gold.webp`)
     case 'image_nps_medal_silver': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-nps-medal-silver.webp`)
@@ -1881,7 +1869,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
   }
 }
 
-export const remoteImageMap: Record<string, { uri: string } | null>  = {
+export const remoteImageMap: Record<string, { uri: string } | null> = {
   // Common Assets
   'image_games_tournament_prize': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/others/tournament-prize-icon.webp`),
   'image_games_tournament_entry': getImageResource('image_games_tournament_entry'), // Reused
