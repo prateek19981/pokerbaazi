@@ -571,7 +571,7 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
       // FIXME - Join room request resolved value issue
       // eslint-disable-next-line no-async-promise-executor
       const joinZoomLobby = new Promise(async (resolve) => {
-        const backupJoinZoomLobby = setTimeout((_) => {
+        const backupJoinZoomLobby = setTimeout(() => {
           resolve(store.PokerTables.joinZoomLobby(zoomGameSelected.current?.roomName, zoomGameSelected.current.serverAddress))
           Logger.log('Backup joinZoomLobby being called')
         }, 3000)
@@ -639,7 +639,11 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
     })
   }
 
-  const onBuyInPress = async (buyInAmount) => {
+  const onBuyInPress = async (buyInAmt) => {
+    let buyInAmount =  buyInAmt
+    if (buyInData?.maxBuyIn){
+      buyInAmount = Math.min(Math.max(buyInData.minBuyIn, buyInAmount), buyInData.maxBuyIn)
+    }
     setDisplayLoader(true)
     store.PokerTables.setCashGamesRecentlyPlayedFrequency(
       zoomGameSelected?.current?.gameId || 0,
