@@ -1,3 +1,4 @@
+import { InfoType } from '../../poker-table-main/utils'
 import { TABLE_SPECIFICATION_STATUS, TableSpecificationInterface, POKER_TABLE_SPECIFICATIONS_KEY, RIT_TYPE } from './components'
 import { State } from './components'
 
@@ -32,15 +33,15 @@ export const getTableSpecifications = (
         !state.isInteractiveRitEnabled
           ? state.gameRitAllowed
           : (!state.ngeGameConfig?.isRunItOnce
-          || state.ngeGameConfig?.isRit
-          || !!state.ngeGameConfig?.isRit2
+            || state.ngeGameConfig?.isRit
+            || !!state.ngeGameConfig?.isRit2
           )
-        && !state?.ngeGameConfig?.isDoubleBoard
-        && !(
-          state?.ngeGameConfig.handsInBombpot === 1 &&
+          && !state?.ngeGameConfig?.isDoubleBoard
+          && !(
+            state?.ngeGameConfig.handsInBombpot === 1 &&
             state?.ngeGameConfig.isFixedHandBombpot &&
             state?.ngeGameConfig.bombpotInducesDoubleBoard
-        )
+          )
       )
       if (updatedTableFeature.extraInfo && state.isInteractiveRitEnabled) {
         updatedTableFeature.extraInfo.TABLE_TYPE.value = state?.ngeGameConfig.isRit2
@@ -48,6 +49,13 @@ export const getTableSpecifications = (
           : state?.ngeGameConfig.isRit
             ? RIT_TYPE.RIT
             : RIT_TYPE.INTERACTIVE
+        if (updatedTableFeature.knowMore) {
+          updatedTableFeature.knowMore.key = state.isInteractiveRitEnabled
+            ? (state?.ngeGameConfig.isRit2 || state?.ngeGameConfig.isRit || state.ngeGameConfig?.isRunItOnce)
+              ? InfoType.RUN_IT_MULTIPLE_TIMES
+              : InfoType.INTERACTIVE_RUN_IT_TWICE
+            : '' as InfoType
+        }
       }
       break
 
@@ -74,11 +82,11 @@ export const getTableSpecifications = (
           ? `Every ${state?.gameBombPotFixedFrequency === 1 ? 'hand' : `${state?.gameBombPotFixedFrequency} hands`}`
           : 'Random'
         updatedTableFeature.extraInfo.BOMB_POT_ANTE.value =
-            state?.gameBombPotMinAnte || state?.gameBombPotMaxAnte
-              ? state?.gameBombPotMinAnte !== state?.gameBombPotMaxAnte
-                ? `${state?.gameBombPotMinAnte}-${state?.gameBombPotMaxAnte} BB`
-                : `${state?.gameBombPotMaxAnte} BB`
-              : ''
+          state?.gameBombPotMinAnte || state?.gameBombPotMaxAnte
+            ? state?.gameBombPotMinAnte !== state?.gameBombPotMaxAnte
+              ? `${state?.gameBombPotMinAnte}-${state?.gameBombPotMaxAnte} BB`
+              : `${state?.gameBombPotMaxAnte} BB`
+            : ''
       }
       break
   }

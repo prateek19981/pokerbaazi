@@ -144,6 +144,18 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.semibold,
     color: colors.palette.greyF2
+  } as TextStyle,
+
+  SectionKnowMoreContainer: {
+    paddingBottom: 6,
+    alignItems: 'flex-end'
+  } as ViewStyle,
+
+  KnowMoreText: {
+    color: colors.palette.blue4A,
+    fontSize: 11,
+    lineHeight: 14,
+    fontFamily: fonts.semibold
   } as TextStyle
 
 })

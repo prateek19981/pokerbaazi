@@ -1,4 +1,6 @@
 import { GameState } from '@services'
+import { InfoType } from '../../../../poker-table-main/utils'
+import { SharedComponentsRef } from '../../../../poker-table-main/import/use-game-shared-components'
 
 export enum POKER_TABLE_SPECIFICATIONS_KEY {
   ANTI_BANKING = 'table_feature_ANTI_BANKING',
@@ -108,6 +110,10 @@ interface ExtraInfo {
   }
 }
 
+interface KnowMore {
+  key: InfoType
+}
+
 export interface TableSpecificationInterface {
   key: string
   title: string
@@ -118,6 +124,7 @@ export interface TableSpecificationInterface {
   contents?: Content[]
   status?: string
   extraInfo: ExtraInfo | null
+  knowMore?: KnowMore
 }
 
 export interface LobbyFeatureSpecificationsInterface {
@@ -147,6 +154,7 @@ export interface State extends GameState {
 
 export interface TableSpecificationsProps {
   onAntiBankingInfoIconPress: () => void
+  sharedComponents: SharedComponentsRef
 }
 
 export enum RIT_TYPE {

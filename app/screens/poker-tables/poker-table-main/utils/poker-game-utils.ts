@@ -525,7 +525,7 @@ export const PokerGameUtils = {
     return modalConfig
   },
 
-  showInfoPopup: (sharedComponents: SharedComponentsRef, modals: Modals, table: PokerTableType, infoModalType?: InfoType): void => {
+  showInfoPopup: (sharedComponents: SharedComponentsRef, modals: Modals | null, table: PokerTableType, infoModalType?: InfoType): void => {
     const tableInfoModalConfig = StoreRef.store?.AppStaticConfigStore?.tableInfoModalConfig ?? ({} as TableInfoModalConfig)
     if (!tableInfoModalConfig) return
 

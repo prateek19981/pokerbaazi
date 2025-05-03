@@ -28,6 +28,9 @@ export const pokerTableSpecifications = [
         key: 'Winnings Transfer Limit',
         value: ''
       }
+    },
+    knowMore: {
+      key: 'chipsOffload'
     }
   },
   {
@@ -38,7 +41,10 @@ export const pokerTableSpecifications = [
     iconWidth: 12,
     content: 'Splash the pot feature drops money directly onto your cash game tables randomly in real time.',
     status: 'Inactive',
-    extraInfo: null
+    extraInfo: null,
+    knowMore: {
+      key: 'splashThePot'
+    }
   },
   {
     key: 'table_feature_RUN_IT_MULTIPLE_TIMES',
@@ -69,6 +75,9 @@ export const pokerTableSpecifications = [
         key: 'Table Type',
         value: ''
       }
+    },
+    knowMore: {
+      key: 'runItMultipleTimes'
     }
   },
   {
@@ -79,7 +88,10 @@ export const pokerTableSpecifications = [
     iconWidth: 12,
     content: 'EV Cashout is your assurance for your share of the pot and gives you complete control in all-in situations',
     status: 'Inactive',
-    extraInfo: null
+    extraInfo: null,
+    knowMore: {
+      key: 'evCashout'
+    }
   },
   {
     key: 'table_feature_STRADDLE',
@@ -130,6 +142,9 @@ export const pokerTableSpecifications = [
         key: 'Bomb Pot Ante',
         value: ''
       }
+    },
+    knowMore: {
+      key: 'bombPotDoubleBoard'
     }
   }
 ]

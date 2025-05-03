@@ -1,5 +1,5 @@
 import React, { FC, memo, useCallback, useRef, useState } from 'react'
-import { CustomFastText, CustomImage, CustomView, Icon } from '@components'
+import { CustomFastText, CustomImage, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { styles } from './poker-modal-stats-table-specifications.styles'
 import { colors } from '@theme'
 import { PokerTableType, useStores } from '@models'
@@ -14,6 +14,7 @@ import {
 } from './poker-modal-stats-table-specifications.props'
 import { getTableSpecifications } from '../../poker-modal-stats-utils'
 import { ImageType, getImage } from '@assets'
+import { InfoType, PokerGameUtils } from '../../../../poker-table-main/utils'
 
 const ExtraInfo: FC<ExtraInfoProps> = (props) => {
   const { extraInfoData } = props
@@ -30,7 +31,9 @@ const ExtraInfo: FC<ExtraInfoProps> = (props) => {
   )
 }
 
-export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = memo(() => {
+export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = memo((props) => {
+  const { sharedComponents } = props
+
   const [activeSections, setActiveSections] = useState<Array<number>>([])
   const store = useStores()
   const table = store.PokerTables.activeTable as PokerTableType
@@ -42,6 +45,13 @@ export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = 
   const state = { ...gameState, chipsOffloadEnabled, isInteractiveRitEnabled, isEvCashoutEnabled } as State
 
   const data = useRef(getTableSpecifications(pokerTableSpecifications, state)).current
+
+  const handlePressKnowMore = useCallback((key?: InfoType) => {
+    if (key) {
+      sharedComponents.stats?.current?.hide()
+      PokerGameUtils.showInfoPopup(sharedComponents, null, table, key)
+    }
+  }, [table])
 
   const renderHeader = useCallback(
     (section: TableSpecificationInterface, index: number, isActive: boolean) => {
@@ -128,6 +138,15 @@ export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = 
               </CustomView>
             )
             : null}
+          {section?.knowMore ? (
+            <CustomTouchableOpacity
+              activeOpacity={0.8}
+              onPress={() => handlePressKnowMore(section.knowMore?.key)}
+              style={styles.SectionKnowMoreContainer}
+            >
+              <CustomFastText style={styles.KnowMoreText}>Know More</CustomFastText>
+            </CustomTouchableOpacity>
+          ) : null}
         </CustomView>
       </CustomView>
     ),

@@ -176,7 +176,10 @@ export const PokerModalStats = memo(
                 )
                 : selectedTab === TAB_ITEMS.TABLE_SPECIFICATIONS
                   ? (
-                    <PokerModalStatsTableSpecifications onAntiBankingInfoIconPress={onAntiBankingInfoIconPress} />
+                    <PokerModalStatsTableSpecifications
+                      onAntiBankingInfoIconPress={onAntiBankingInfoIconPress}
+                      sharedComponents={props.componentsRef}
+                    />
                   )
                   : null}
             </View>
