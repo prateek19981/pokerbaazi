@@ -1415,7 +1415,6 @@
 				B75093E22A3247BE0020800E /* h1d21_en.mp3 in Resources */,
 				2459E9A329A24F81009CFC5E /* winner_aof.mp3 in Resources */,
 				79C9DF802DB7E83E00D26FA5 /* aic_ofp_self_power_up.lottie in Resources */,
-				8474A30225C01FE600F49131 /* PokerBaaziSplash.storyboard in Resources */,
 				B75093F32A3247BE0020800E /* h2d5_hi.mp3 in Resources */,
 				BB0568162BAC02F700E586FE /* kyc_encash_winning.lottie in Resources */,
 				2480DD372BA02C6C00E4E1EE /* winner.lottie in Resources */,
