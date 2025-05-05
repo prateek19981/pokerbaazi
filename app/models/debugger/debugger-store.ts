@@ -1,7 +1,8 @@
-import { types } from 'mobx-state-tree'
-import { startNetworkLogging } from '@services'
+import { flow, types } from 'mobx-state-tree'
+import { startNetworkLogging, UpdaterCodePush } from '@services'
 import { TABS_TYPE } from '@components'
 import { Device, Logger } from '@utils'
+import { SoftUpdateStatus } from './debug-store.types'
 
 export const DebuggerModel = types
   .model('DebuggerModel')
@@ -18,7 +19,8 @@ export const DebuggerModel = types
     segmentsMenuVisible: false,
     customMenuVisible: false,
     cashGameEnvMenuVisible: false,
-    tourneyEnvMenuVisible: false
+    tourneyEnvMenuVisible: false,
+    softUpdateStatus: SoftUpdateStatus.IDLE
   })
   .volatile(() => ({
     showNetworkLogs: false,
@@ -97,6 +99,40 @@ export const DebuggerModel = types
       } else {
         self.selectedTabsType = TABS_TYPE.REANIMATED_GESTURE
       }
-    }
+    },
+
+    checkForSoftUpdate: flow(function* () {
+      try {
+        if (self.softUpdateStatus === SoftUpdateStatus.DOWNLOADING) return
+
+        if (self.softUpdateStatus?.toLowerCase()?.includes('install')) {
+          self.softUpdateStatus = SoftUpdateStatus.DOWNLOADING
+          yield UpdaterCodePush.sync()
+          yield UpdaterCodePush.restart()
+          self.softUpdateStatus = SoftUpdateStatus.IDLE
+          return
+        }
+
+        self.softUpdateStatus = SoftUpdateStatus.CHECKING
+
+        const isAvailable = yield UpdaterCodePush.checkForUpdate()
+
+        if (!isAvailable) {
+          yield new Promise((resolve) => { setTimeout(resolve, 1000) })
+        }
+
+        if (isAvailable) {
+          const metaData = yield UpdaterCodePush.getCurrentUpdateMetadata()
+          const version = metaData?.extra?.expoClient?.version || 'latest'
+          self.softUpdateStatus = SoftUpdateStatus.DOWNLOAD_AVAILABLE(version)
+        } else {
+          self.softUpdateStatus = SoftUpdateStatus.NO_UPDATE
+        }
+
+      } catch (error) {
+        self.softUpdateStatus = SoftUpdateStatus.ERROR
+        Logger.error('checkForSoftUpdate failed', error)
+      }
+    })
 
   }))

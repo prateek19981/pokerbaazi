@@ -11,7 +11,7 @@ import { CustomFastText, CustomImage, CustomPressable, CustomTextInput, CustomTo
 import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE, Device, debugNotificationPermissionGranted, PACK_VERSION, BUILD_VERSION, EXPO_RUNTIME } from '@utils'
 import { APP_ICONS, SnackbarStatus } from '@constants'
 import { useStores } from '@models'
-import { CleverTap, Logger, RNChangeIconService, UpdateAppIcon } from '@services'
+import { CleverTap, Logger } from '@services'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 
@@ -151,8 +151,6 @@ export const AppDebug = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { setDefaultIcon, setNewIcon } = UpdateAppIcon
-  const [imageChanged, setImageChanged] = useState(false)
   const [activeTab, setActiveTab] = useState(DebugTabsType.SETTINGS)
   const [nativeData, setNativeData] = useState<CTUserSegment | null>(null)
 
@@ -175,7 +173,8 @@ export const AppDebug = observer(() => {
     segmentsMenuVisible,
     customMenuVisible,
     cashGameEnvMenuVisible,
-    tourneyEnvMenuVisible
+    tourneyEnvMenuVisible,
+    softUpdateStatus
   } = store.DebuggerStore
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
@@ -328,6 +327,12 @@ export const AppDebug = observer(() => {
       type: DebugMenuItem.TEXT,
       title: 'App Version',
       value: `${PACK_VERSION} (${BUILD_VERSION})`
+    },
+    {
+      key: 'soft-update',
+      type: DebugMenuItem.TEXT,
+      title: softUpdateStatus,
+      onPress: store.DebuggerStore.checkForSoftUpdate
     },
     {
       key: 'toggle',
