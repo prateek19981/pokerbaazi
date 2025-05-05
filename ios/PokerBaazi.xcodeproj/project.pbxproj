@@ -18,6 +18,7 @@
 		069752C52D535AD600227BA6 /* trophy_winner_confetti.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 069752C42D535AD600227BA6 /* trophy_winner_confetti.lottie */; };
 		06A679672D60E311003F0716 /* nps_winner_bottom_sheet.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 06A679662D60E311003F0716 /* nps_winner_bottom_sheet.lottie */; };
 		06BFD2232CBAC04E0063B83A /* goat_winners_bottom_sheet.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 06BFD2222CBAC04E0063B83A /* goat_winners_bottom_sheet.lottie */; };
+		0E21EAF22DC8AE19004B2C19 /* chips_offload.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 7939C6C32CC9D86600F520E0 /* chips_offload.lottie */; };
 		10B984893DF3465DA692415D /* Inter-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 91AB868F9A934888A4EA1FAD /* Inter-Bold.ttf */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
@@ -1409,6 +1410,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0E21EAF22DC8AE19004B2C19 /* chips_offload.lottie in Resources */,
 				275C12C32C760AA6001F41AE /* ipm_bottom_sheet.lottie in Resources */,
 				BB8D9AC12DAFE61800D457C6 /* blast.mp3 in Resources */,
 				2480DD112BA02C6C00E4E1EE /* footer_cashier_light.lottie in Resources */,
