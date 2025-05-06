@@ -1,6 +1,6 @@
 import { CareerStatsInterface, PlayerTrophyListData } from '@baazi-games/js-api-services'
 import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
-import { ModalType, onPressAvatarChange, onPressSkillScoreInfo, SwipeModal } from '@components'
+import { createLazyLoadedModal, ILazyLoadedModalChildProps, ILazyLoadedModalWrapperRef, ModalType, onPressAvatarChange, onPressSkillScoreInfo, SwipeModal } from '@components'
 import { GameVariants, TABLE_PLAYER_STATS_TAB_ITEMS } from '@constants'
 import { DefaultCareerData, IAICMemberData, IAICMultipleMemberData, PokerTableType, useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
@@ -45,7 +45,11 @@ let PlayerNotesEdit: FC<PlayerNotesEditProps> | null = null
 let CareerSkillCard: FC<ICareerSkillCardProps> | null = null
 let CareerSkillBoard: FC<ICareerSkillBoardProps> | null = null
 
-export const PokerModalUserInfo = forwardRef(({ componentsRef }: { componentsRef: SharedComponentsRef }, ref: ForwardedRef<PokerModalUserInfoRef>) => {
+interface PokerModalUserInfoProps extends ILazyLoadedModalChildProps {
+  componentsRef: SharedComponentsRef
+}
+
+const PokerModalUserInfoCom = forwardRef(({ componentsRef, onModalUnmount }:  PokerModalUserInfoProps, ref: ForwardedRef<PokerModalUserInfoRef>) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -199,6 +203,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }: { componentsRef
     currentTable.current = null
     playerInfoModalDataRef.current = null
     setTrophyList([])
+    onModalUnmount()
   }).current
 
   const hide = useRef(() => {
@@ -303,7 +308,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }: { componentsRef
         trackCustomEventFirebase(TRACK_EVENTS.COLOR_TAGGED, store.AuthStore.userTypeInfo, {
           color_code: color,
           clicked_item_text: color ? 'select' : 'unselect',
-          table_id: store.PokerTables.activeTable?.roomId,
+          table_id: table?.roomId,
           listType: getGameListType(gameState),
           gameType: GameVariants[gameState?.gameId],
           isSuccess
@@ -328,7 +333,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }: { componentsRef
     store.PokerTables.setThrowableFrequency(objectId)
     hide()
     const userSeatId = gameState?.userSeatId
-    store.PokerTables.activeTable?.c?.throwObject(userSeatId, playerInfoModalCurrentData?.seatId, objectId)
+    currentTable?.current?.c?.throwObject(userSeatId, playerInfoModalCurrentData?.seatId, objectId)
   }).current
 
   const onEmojiPress = useRef((emojiId: number) => {
@@ -405,6 +410,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }: { componentsRef
           onSkillScorePress={onSkillScorePress}
           onRunMeterPress={onRunMeterPress}
           playerInfoModalData={playerInfoModalData}
+          table={currentTable?.current}
         />
       )
     }
@@ -439,6 +445,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }: { componentsRef
             isAnimShown={isAnimShown}
             onViewSkillCard={onViewSkillCard}
             onTabChange={handleTabChange}
+            table={currentTable?.current}
           />
         )
       }
@@ -473,7 +480,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }: { componentsRef
       PlayerTrophies = require('./components/player-trophies/player-trophies').PlayerTrophies
     }
     if (PlayerTrophies) {
-      return <PlayerTrophies trophyList={trophyList} componentsRef={componentsRef} isOpponent={isOpponent} />
+      return <PlayerTrophies trophyList={trophyList} componentsRef={componentsRef} isOpponent={isOpponent} table={currentTable?.current} />
     }
     return null
   }, [trophyList, shouldShowPlayerTrophies, isOpponent, userSeated])
@@ -597,5 +604,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }: { componentsRef
     </>
   )
 })
+
+export const PokerModalUserInfo = createLazyLoadedModal<PokerModalUserInfoProps, ILazyLoadedModalWrapperRef>(PokerModalUserInfoCom, true)
 
 PokerModalUserInfo.displayName = 'PokerModalUserInfo'

@@ -1423,7 +1423,7 @@
     "cashFTCBETMessage": "The % to fold when facing opponent’s C-Bet on the flop",
     "cashSTEALHeader": "Steal",
     "cashSTEALMessage": "The % to raise from the CO (Cut-off, one position before Dealer Button), BTN (Dealer Button) or SB (Small Blind) pre-flop when the pot is unopened",
-    "cashCRHeader": "Check Raise",
+    "cashCRHeader": "Check/Raise",
     "cashCRMessage": "The % to check and then raise on the flop when a player in later position bets",
     "aofALLINHeader": "All-In",
     "aofALLINMessage": "Number of times a player went **‘ALL-IN’** when they had an option to do so",

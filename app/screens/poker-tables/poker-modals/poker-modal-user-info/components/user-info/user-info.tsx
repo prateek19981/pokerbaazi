@@ -100,10 +100,11 @@ export interface UserInfoProps {
   onSkillScorePress: () => void
   playerInfoModalData: PlayerInfoData
   aicData: IAICMemberData | null
+  table: PokerTableType | null
 }
 
 export const UserInfo = memo((props: UserInfoProps) => {
-  const { onEditAvatar, onRunMeterPress, playerInfoModalData, aicData } = props
+  const { onEditAvatar, onRunMeterPress, playerInfoModalData, aicData, table } = props
 
   const {
     isOpponent = false,
@@ -179,7 +180,6 @@ export const UserInfo = memo((props: UserInfoProps) => {
     onPressAICGameInfo(true, isPowerUp, isLoggedUserAICMember, '', message, message2)
 
     // Log Event
-    const table = store.PokerTables.activeTable as PokerTableType
     const gameState = table?.c?.gameState
     trackEventCleverTap(
       isPowerUp ? TRACK_EVENTS.TABLE_HUD_POWERUP_INFO_CLICKED : TRACK_EVENTS.TABLE_HUD_AIC_INFO_CLICKED,

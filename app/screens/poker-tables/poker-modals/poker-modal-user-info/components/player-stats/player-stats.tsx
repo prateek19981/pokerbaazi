@@ -1,6 +1,6 @@
 import { CustomFastText, CustomTouchableOpacity, PulsatingDot } from '@components'
 import { DEFAULT_STATS_FILTER, GameVariants, TABLE_CAREER_FILTERS, TABLE_PLAYER_STATS_TAB_ITEMS } from '@constants'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { ShotsGameStatsInterface, ShotsOFPGameStatsInterface, UserCareerStatsData } from '@services'
 import { colors } from '@theme'
 import React, { FC, ForwardedRef, forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
@@ -42,6 +42,7 @@ export interface PlayerStatsProps {
   gameStatsFilters: StatsFilterInterface[]
   onViewSkillCard: () => void
   onTabChange: (tab: TABLE_PLAYER_STATS_TAB_ITEMS) => void
+  table: PokerTableType | null
 }
 
 const DefaultBBCFilter: StatsFilterInterface = { title: '10 Showdowns', key: '10-showdowns', value: 10, selected: true, desc: '' }
@@ -68,7 +69,8 @@ export const PlayerStats = memo(
       setIsAnimShown,
       isAnimShown = false,
       onViewSkillCard,
-      onTabChange
+      onTabChange,
+      table
     } = props
 
     const {
@@ -248,7 +250,6 @@ export const PlayerStats = memo(
     ])
 
     useEffect(() => {
-      const table = store.PokerTables.activeTable
       const gameState = table?.c?.gameState
       trackEventCleverTap(TRACK_EVENTS.TABLE_AVATAR_CLICK, store.AuthStore, {
         table_id: table?.id,

@@ -1,5 +1,5 @@
 import { CustomFastText, CustomHorizontalList, CustomImage, CustomImageBackground, CustomTouchableOpacity, CustomView, Icon } from '@components'
-import { StoreRef, useStores } from '@models'
+import { PokerTableType, StoreRef, useStores } from '@models'
 import { PlayerTrophyListData } from '@services'
 import React, { useCallback, JSX } from 'react'
 import { USER_INFO_EMOJI_CONTAINER_HEIGHT, USER_INFO_NOTES_CONTAINER_HEIGHT } from '../../../constants'
@@ -13,11 +13,11 @@ export interface PlayerTrophiesProps {
   trophyList: PlayerTrophyListData[]
   componentsRef: SharedComponentsRef
   isOpponent: boolean
+  table: PokerTableType | null
 }
 
-export const PlayerTrophies = ({ trophyList, componentsRef, isOpponent }: PlayerTrophiesProps): JSX.Element | null => {
+export const PlayerTrophies = ({ trophyList, componentsRef, isOpponent, table }: PlayerTrophiesProps): JSX.Element | null => {
   const store = useStores()
-  const table = store.PokerTables.activeTable
   const trophyInfoPop = store.AppStaticConfigStore?.trophyCabinetConfig?.careerStatsPopupInfo
   const containerHeight = isOpponent ? USER_INFO_NOTES_CONTAINER_HEIGHT : USER_INFO_EMOJI_CONTAINER_HEIGHT
   const backgroundHeight = isOpponent ? 126 : 160
