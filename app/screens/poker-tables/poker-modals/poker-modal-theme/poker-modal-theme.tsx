@@ -3,6 +3,7 @@ import { Image, ImageSourcePropType } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 
 import {
+  createLazyLoadedModal,
   CustomFastText,
   CustomImage,
   CustomImageSource,
@@ -10,6 +11,8 @@ import {
   CustomText,
   CustomView,
   IconCard,
+  ILazyLoadedModalChildProps,
+  ILazyLoadedModalWrapperRef,
   SwipeModal
 } from '@components'
 import { useStores } from '@models'
@@ -68,6 +71,10 @@ interface ThemeData extends ThemeConfigData {
 export interface PokerModalThemeRef {
   show: (themeConfig: ThemeConfigData) => void
   hide: () => void
+}
+
+interface PokerModalThemeProps extends ILazyLoadedModalChildProps {
+  componentsRef: SharedComponentsRef
 }
 
 const InitialThemeModalData: ThemeData = {
@@ -153,7 +160,7 @@ interface PokerModalThemeProps {
   componentsRef: SharedComponentsRef
 }
 
-export const PokerModalTheme = forwardRef((_props: PokerModalThemeProps, ref: Ref<PokerModalThemeRef>) => {
+const PokerModalThemeCom = forwardRef(({ onModalUnmount }: PokerModalThemeProps, ref: Ref<PokerModalThemeRef>) => {
   const store = useStores()
 
   const themeTabItems = store.AppAssetsConfigStore.themeTabItems
@@ -418,6 +425,7 @@ export const PokerModalTheme = forwardRef((_props: PokerModalThemeProps, ref: Re
   const onModalHide = useRef(async () => {
     await delay(500)
     setThemeModalData(InitialThemeModalData)
+    onModalUnmount()
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
@@ -452,5 +460,6 @@ export const PokerModalTheme = forwardRef((_props: PokerModalThemeProps, ref: Re
     </SwipeModal>
   )
 })
+export const PokerModalTheme = createLazyLoadedModal<PokerModalThemeProps, ILazyLoadedModalWrapperRef>(PokerModalThemeCom, true)
 
 PokerModalTheme.displayName = 'PokerModalTheme'
