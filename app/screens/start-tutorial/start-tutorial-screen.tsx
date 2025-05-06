@@ -1,6 +1,6 @@
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import React, { useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useRef } from 'react'
 import { Alert, BackHandler, Keyboard, View } from 'react-native'
 
 import {
@@ -44,12 +44,15 @@ export const TutorialStartScreen = observer(() => {
     return true
   }
 
+  useFocusEffect(useCallback(() => {
+      buttonAnimationRef.current?.animateButton()
+  }, []))
+
   useEffect(() => {
     // Preloading tutorial table theme beforehand
     CustomImagePreload([images.image_background_tutorial_1.uri, images.image_desk_tutorial_1.uri])
     // keyboard dismiss added in a particular case of signup -> auto read otp -> redirected to new user flow journey
     Keyboard.dismiss()
-    buttonAnimationRef.current?.animateButton()
     const backHandler = BackHandler.addEventListener('hardwareBackPress', hide)
     // pause audio player if already playing
     pauseThemeAudio(true)

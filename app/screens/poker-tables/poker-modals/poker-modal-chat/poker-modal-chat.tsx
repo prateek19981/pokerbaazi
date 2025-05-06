@@ -244,7 +244,7 @@ export const PokerModalChat = memo(
       setIsVisible(false)
       setData(InitialChatData)
       Keyboard.dismiss()
-      StatusBar.setHidden(true)
+      // StatusBar.setHidden(true)
       await AudioRecorderPlayer.stopRecorder()
       await AudioRecorderPlayer.stopPlayer()
     }).current
@@ -303,14 +303,14 @@ export const PokerModalChat = memo(
     )
 
     const show = useCallback(() => {
-      StatusBar.setHidden(false)
+      // StatusBar.setHidden(false)
       chatHeaderRef.current?.setTipMessage(getTipMessages())
       setIsVisible(true)
     }, [])
 
     const hide = useRef(() => {
       chatModalRef.current?.hide()
-      StatusBar.setHidden(true)
+      // StatusBar.setHidden(true)
     }).current
 
     const addMessage = useCallback(() => {

@@ -302,6 +302,7 @@ export const CashierMain: React.FC = observer(() => {
             contentContainerStyle={styles.BottomSheetListContentContainerStyle}
             renderItem={renderItem}
             data={isLoading && !isRefreshing ? CASHIER_LOADING_SECTIONS : CASHIER_SECTIONS}
+            scrollEnabled={true}
           />
         </BottomSheet>
         {isWithdrawDataLoading && <LoadProgress visible={true} containerStyle={styles.LoaderContainer} />}

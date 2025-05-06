@@ -1,4 +1,4 @@
-import Razorpay from 'react-native-customui'
+import Razorpay from 'react-native-razorpay'
 import { Logger } from '@services'
 import { Device } from '@utils'
 
@@ -29,9 +29,7 @@ export const RazorpayPayment = {
     RazorpayPayment.key = Device.razorpayKey
   },
 
-  initSDK: async () => {
-    return Razorpay.initRazorpay(RazorpayPayment.key)
-  },
+  initSDK: () => Razorpay.initRazorpay(RazorpayPayment.key),
 
   setAdditionalInfo: (customerDetails, orderDetails) => {
     RazorpayPayment.customerDetails = customerDetails
@@ -64,13 +62,13 @@ export const RazorpayPayment = {
       } catch (err) {
         errorMessage = e
       }
-      const description = errorMessage?.error?.description || "Something went wrong"
+      const description = errorMessage?.error?.description || 'Something went wrong'
       let aborted = false
       let customError: string
-      if (e?.code === 1 || description === "Payment processing cancelled by user") {
+      if (e?.code === 1 || description === 'Payment processing cancelled by user') {
         aborted = true
         customError = 'You have aborted the transaction'
-      } else if (method === RazorpayPaymentMethods.Card && errorMessage?.error?.reason === "input_validation_failed") {
+      } else if (method === RazorpayPaymentMethods.Card && errorMessage?.error?.reason === 'input_validation_failed') {
         customError = 'Invalid card details'
       } else {
         customError = description
@@ -90,7 +88,7 @@ export const RazorpayPayment = {
     }
   },
 
-  netBanking: async (orderId, bank) => {
+  netBanking: (orderId, bank) => {
     const payload = {
       order_id: orderId,
       bank,
@@ -98,7 +96,7 @@ export const RazorpayPayment = {
     return RazorpayPayment.process(RazorpayPaymentMethods.NetBanking, payload)
   },
 
-  wallet: async (orderId, wallet) => {
+  wallet: (orderId, wallet) => {
     const payload = {
       order_id: orderId,
       wallet,
@@ -106,7 +104,7 @@ export const RazorpayPayment = {
     return RazorpayPayment.process(RazorpayPaymentMethods.Wallet, payload)
   },
 
-  card: async (orderId, cvv, savedCardToken) => {
+  card: (orderId, cvv, savedCardToken) => {
     const payload = {
       order_id: orderId,
       card: {
@@ -117,8 +115,8 @@ export const RazorpayPayment = {
     return RazorpayPayment.process(RazorpayPaymentMethods.Card, payload)
   },
 
-  addNewCard: async (orderId, cvv, cardNo, expiryDate, save = true) => {
-    const [expiryMonth, expiryYear] = expiryDate.split("/")
+  addNewCard: (orderId, cvv, cardNo, expiryDate, save = true) => {
+    const [expiryMonth, expiryYear] = expiryDate.split('/')
     const payload = {
       order_id: orderId,
       customer_id: RazorpayPayment.customerDetails.id,
@@ -133,11 +131,11 @@ export const RazorpayPayment = {
     return RazorpayPayment.process(RazorpayPaymentMethods.Card, payload)
   },
 
-  upiIntent: async (orderId, app) => {
+  upiIntent: (orderId, app) => {
     const payload = {
       order_id: orderId,
       upi_app_package_name: app,
-      "_[flow]": "intent"
+      '_[flow]': 'intent'
     }
     return RazorpayPayment.process(RazorpayPaymentMethods.UPI, payload)
   }

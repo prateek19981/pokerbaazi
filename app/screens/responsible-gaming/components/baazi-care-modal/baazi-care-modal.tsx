@@ -1,5 +1,6 @@
 import { CustomButton, CustomText, CustomView } from '@components'
 import { useStores } from '@models'
+import { colors } from '@theme'
 import { observer } from 'mobx-react-lite'
 import React from 'react'
 import { TextInput } from 'react-native'
@@ -25,6 +26,7 @@ export const BaaziCareModal: React.FC<BaaziCareModalProps> = observer((props: Ba
           multiline={true}
           numberOfLines={10}
           placeholder={'Start typing...'}
+          placeholderTextColor={colors.palette.grey5D}
           autoCorrect={false}
           autoComplete={'off'}
         />

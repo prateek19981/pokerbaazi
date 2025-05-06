@@ -1,0 +1,17 @@
+diff --git a/node_modules/react-native-progress-webview/lib/webview.js b/node_modules/react-native-progress-webview/lib/webview.js
+index d021c47..0dc004e 100644
+--- a/node_modules/react-native-progress-webview/lib/webview.js
++++ b/node_modules/react-native-progress-webview/lib/webview.js
+@@ -33,6 +33,12 @@ class ProgressBarWebView extends React.PureComponent {
+ 	_onLoadProgress = (syntheticEvent) => {
+ 		this.setState({ percent: syntheticEvent.nativeEvent.progress });
+ 		const { onLoadProgress } = this.props;
++		const { onLoadEnd, disappearDuration } = this.props;
++		if(syntheticEvent.nativeEvent.progress === 1) {
++			this.timer = setTimeout(() => {
++			this.setState({ visible: false });
++			}, disappearDuration);
++		}
+ 		onLoadProgress && onLoadProgress(syntheticEvent);
+ 	};
+ 

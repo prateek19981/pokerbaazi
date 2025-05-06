@@ -28,9 +28,9 @@ export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = ()
   }, [navigation])
 
   useEffect(() => {
-    BackHandler.addEventListener('hardwareBackPress', handleBackPress)
+    const subscription = BackHandler.addEventListener('hardwareBackPress', handleBackPress)
     return (): void => {
-      BackHandler.removeEventListener('hardwareBackPress', handleBackPress)
+      subscription?.remove?.()
     }
   }, [handleBackPress])
 

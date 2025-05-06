@@ -346,10 +346,10 @@ export const PokerSchoolHome: FunctionComponent<React.PropsWithChildren<object>>
         return true
       }
 
-      BackHandler.addEventListener('hardwareBackPress', onBackPress)
+      const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress)
 
       return () =>
-        BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+        subscription?.remove?.()
     }, [])
   )
 

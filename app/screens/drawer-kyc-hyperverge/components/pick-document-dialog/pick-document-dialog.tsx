@@ -8,6 +8,7 @@ import { useTheme } from '@theme'
 import { makeStyles } from './pick-document-dialog.styles'
 import { Device } from '@baazi-games/rn-utils-device'
 import { getImage } from '@assets'
+import { types } from '@react-native-documents/picker'
 
 interface BannedStateDialogProps {
   isVisible: boolean
@@ -49,7 +50,7 @@ export const PickDocumentDialog: React.FunctionComponent<BannedStateDialogProps>
             <CustomText style={styles.ButtonText}>{Device.isIOS ? 'Photos' : 'Gallery'}</CustomText>
           </CustomImagePicker>
           <CustomFilePicker
-            type={[DocumentPicker.types.images, DocumentPicker.types.pdf]}
+            type={[types.images, types.pdf]}
             pickedFile={fileHandler}
             isDisabled={false}
             style={styles.ButtonStyle}

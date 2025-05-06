@@ -28,9 +28,11 @@ export const AppLaunchMaintenance = (props: AppLaunchMaintenanceProps) => {
     useCallback(() => {
       const onBackPress = () => true // Prevent back button press
 
-      BackHandler.addEventListener('hardwareBackPress', onBackPress)
+      const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress)
 
-      return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+      return () => {
+        subscription?.remove?.()
+      }
     }, [])
   )
 

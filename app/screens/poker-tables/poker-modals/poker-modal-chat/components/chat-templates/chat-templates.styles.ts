@@ -12,7 +12,6 @@ export const CHAT_PHRASES_EXPAND_BUTTON_HEIGHT = 24
 export const HEIGHT_SNAP_POINTS = [-300, 0]
 
 export const styles = StyleSheet.create({
-
   BackDrop: {
     width: '100%',
     height: Device.screenHeight,
@@ -77,6 +76,7 @@ export const styles = StyleSheet.create({
   ChatItemText: {
     color: colors.palette.white,
     fontSize: 14,
+    letterSpacing: 0.5,
     fontFamily: fonts.medium
   } as TextStyle
 })

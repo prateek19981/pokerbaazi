@@ -191,6 +191,7 @@ const GameStatsInfoPopup = memo((props: IOFPGameStatsInfoProps) => {
           contentContainerStyle={styles.ContentContainer}
           onScrollToIndexFailed={onScrollToIndexFailed}
           ItemSeparatorComponent={<StatsItemSeparator isDark={isDark}/> as any}
+          scrollEnabled={true}
         />
       </View>
     </View>

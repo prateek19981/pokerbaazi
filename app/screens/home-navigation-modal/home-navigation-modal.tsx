@@ -28,11 +28,13 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
     return true
   }).current
 
+  const subscriptionRef = useRef(null)
+
   useEffect(() => {
     if (showAllGamesModal) {
-      BackHandler.addEventListener('hardwareBackPress', onBackPress)
+      subscriptionRef.current = BackHandler.addEventListener('hardwareBackPress', onBackPress)
     } else {
-      BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+      subscriptionRef.current?.remove?.()
     }
   }, [showAllGamesModal])
 

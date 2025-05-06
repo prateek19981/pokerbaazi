@@ -1,0 +1,28 @@
+diff --git a/node_modules/expo-updates/android/src/main/java/expo/modules/updates/errorrecovery/ErrorRecovery.kt b/node_modules/expo-updates/android/src/main/java/expo/modules/updates/errorrecovery/ErrorRecovery.kt
+index d87a9ff..c2dc95b 100644
+--- a/node_modules/expo-updates/android/src/main/java/expo/modules/updates/errorrecovery/ErrorRecovery.kt
++++ b/node_modules/expo-updates/android/src/main/java/expo/modules/updates/errorrecovery/ErrorRecovery.kt
+@@ -118,11 +118,18 @@ class ErrorRecovery(
+     val defaultJSExceptionHandler = JSExceptionHandler { e -> this@ErrorRecovery.handleException(e) }
+ 
+     val devSupportManagerClass = devSupportManager.javaClass
+-    previousExceptionHandler = devSupportManagerClass.getDeclaredField("defaultJSExceptionHandler").let { field ->
+-      field.isAccessible = true
+-      val previousValue = field[devSupportManager]
+-      field[devSupportManager] = defaultJSExceptionHandler
+-      return@let previousValue as DefaultJSExceptionHandler
++    try {
++        val field = devSupportManagerClass.getDeclaredField("defaultJSExceptionHandler")
++        field.isAccessible = true
++        val previousValue = field[devSupportManager]
++        field[devSupportManager] = defaultJSExceptionHandler
++        previousExceptionHandler = previousValue as DefaultJSExceptionHandler
++    } catch (e: NoSuchFieldException) {
++        logger.error(
++            "ErrorRecovery: 'defaultJSExceptionHandler' not found on DevSupportManager (likely RN >= 0.78). Skipping error handler setup.",
++            e,
++            UpdatesErrorCode.Unknown
++        )
+     }
+     weakDevSupportManager = WeakReference(devSupportManager)
+   }

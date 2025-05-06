@@ -1,0 +1,51 @@
+diff --git a/node_modules/@baazi-games/poker-rush/app/hooks/use-back-handler.tsx b/node_modules/@baazi-games/poker-rush/app/hooks/use-back-handler.tsx
+index 598c675..d01a8ed 100644
+--- a/node_modules/@baazi-games/poker-rush/app/hooks/use-back-handler.tsx
++++ b/node_modules/@baazi-games/poker-rush/app/hooks/use-back-handler.tsx
+@@ -15,10 +15,11 @@ const useNavigationBackHandler = ({
+ 
+   useFocusEffect(
+     useCallback(() => {
+-      BackHandler.addEventListener('hardwareBackPress', handleGoBack)
++      const listener = BackHandler.addEventListener('hardwareBackPress', handleGoBack)
+ 
+-      return () =>
+-        BackHandler.removeEventListener('hardwareBackPress', handleGoBack)
++      return () => {
++        listener?.remove?.()
++      }
+     }, [handleGoBack]),
+   )
+ }
+diff --git a/node_modules/@baazi-games/poker-rush/app/modal/tutorial-modal/tutorial-modal.tsx b/node_modules/@baazi-games/poker-rush/app/modal/tutorial-modal/tutorial-modal.tsx
+index 5baebc5..d9d8d86 100644
+--- a/node_modules/@baazi-games/poker-rush/app/modal/tutorial-modal/tutorial-modal.tsx
++++ b/node_modules/@baazi-games/poker-rush/app/modal/tutorial-modal/tutorial-modal.tsx
+@@ -233,9 +233,9 @@ export const TutorialModal: React.FC<TutorialModalProps> = memo((props: Tutorial
+         return true
+       }
+ 
+-      BackHandler.addEventListener('hardwareBackPress', onBackPress)
++      const listener = BackHandler.addEventListener('hardwareBackPress', onBackPress)
+       return () => {
+-        BackHandler.removeEventListener("hardwareBackPress", onBackPress)
++        listener?.remove?.()
+       }
+     }, [])
+   )
+diff --git a/node_modules/@baazi-games/poker-rush/app/screens/game-lobby/game-lobby.tsx b/node_modules/@baazi-games/poker-rush/app/screens/game-lobby/game-lobby.tsx
+index 625ef39..a6f4224 100644
+--- a/node_modules/@baazi-games/poker-rush/app/screens/game-lobby/game-lobby.tsx
++++ b/node_modules/@baazi-games/poker-rush/app/screens/game-lobby/game-lobby.tsx
+@@ -105,9 +105,9 @@ export const GameLobby: React.FC<GameLobbyProps> = memo((props: GameLobbyProps)
+ 
+   useFocusEffect(
+     React.useCallback(() => {
+-      BackHandler.addEventListener('hardwareBackPress', onExit)
++      const listener = BackHandler.addEventListener('hardwareBackPress', onExit)
+       return () => {
+-        BackHandler.removeEventListener("hardwareBackPress", onExit)
++        listener?.remove?.()
+       }
+     }, [tableState.turn])
+   )

@@ -82,6 +82,7 @@ export const MissionsDailyTaskModal = observer(() => {
               showsVerticalScrollIndicator={false}
               style={styles.MissionFlatList}
               bounces={false}
+              scrollEnabled={true}
             />
           </CustomView>
         </CustomView>

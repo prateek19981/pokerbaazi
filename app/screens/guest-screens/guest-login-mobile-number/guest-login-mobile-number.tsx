@@ -1,6 +1,6 @@
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, EmitterSubscription, Keyboard, View } from 'react-native'
+import { ActivityIndicator, Alert, EmitterSubscription, Keyboard, StatusBar, View } from 'react-native'
 import Reanimated, { FadeInLeft, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 import { useIsFocused } from '@react-navigation/native'
@@ -336,7 +336,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<GuestLoginMobileNum
 
   return (
     <View style={styles.BackgroundImageContainer}>
-      <Container style={styles.KeyboardContainer} behavior={'padding'}>
+      <Container style={styles.KeyboardContainer} behavior={'padding'} keyboardVerticalOffset={-StatusBar?.currentHeight || 0}>
         <ScreenHeader containerStyle={styles.ScreenHeader} centerComponent={<></>} />
         <View style={styles.Container}>
           {ImageComponent}

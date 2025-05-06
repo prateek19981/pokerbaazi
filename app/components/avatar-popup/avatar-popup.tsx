@@ -294,9 +294,9 @@ const AvatarPopup = observer((props: IAvatarPopupProps) => {
     }
   }, [currentSelectedAvatarId, onAvatarChange, store.AuthStore.avatarId])
 
-  return (
-    <CustomView style={styles.ParentContainer}>
-      <CustomView style={styles.HeaderContainer}>
+  const ListHeaderComponent = () => {
+    return <CustomView style={styles.ListHeaderContainer}>
+    <CustomView style={styles.HeaderContainer}>
         <CustomFastText style={styles.StatsHeader}>{'Choose Your Avatar'}</CustomFastText>
       </CustomView>
       <IconAvatar
@@ -305,16 +305,27 @@ const AvatarPopup = observer((props: IAvatarPopupProps) => {
         icon={getAvatarIcon(currentSelectedAvatarId)}
         activeAvatar={ACTIVE_AVATAR.INTERNAL}
       />
-      <BottomSheetFlatList
+    </CustomView>
+  }
+
+  return (
+    <>
+     <BottomSheetFlatList
         data={transformedAvatarList}
         renderItem={renderItem}
         style={styles.ListContainer}
         contentContainerStyle={styles.ListContentContainer}
         horizontal={false}
+        scrollEnabled={true}
+        stickyHeaderIndices={[0]}
+        ListHeaderComponent={ListHeaderComponent}
         showsVerticalScrollIndicator={false}
       />
-      <Footer isLoading={isUpdatingProfileDetails} disabled={disabledFooter} onChangePress={onChangePress} isDark={isDark} />
-    </CustomView>
+      <CustomView style={styles.ParentContainer}>
+        <Footer isLoading={isUpdatingProfileDetails} disabled={disabledFooter} onChangePress={onChangePress} isDark={isDark} />
+      </CustomView>
+    </>
+
   )
 })
 

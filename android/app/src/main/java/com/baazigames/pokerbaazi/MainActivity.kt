@@ -18,8 +18,6 @@ import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnable
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 import com.truecaller.android.sdk.oAuth.TcSdk
 import expo.modules.ReactActivityDelegateWrapper
-import expo.modules.splashscreen.SplashScreenImageResizeMode
-import expo.modules.splashscreen.singletons.SplashScreen
 import io.branch.rnbranch.RNBranchModule
 import kotlin.math.abs
 
@@ -92,7 +90,7 @@ class MainActivity : ReactActivity() {
     RNBranchModule.initSession(intent?.data, this)
   }
 
-  override fun onNewIntent(intent: Intent?) {
+  override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
     if (intent != null && intent.data?.toString() == POKER_BAAZI_URL) {
       return // Exit early without updating the intent

@@ -126,10 +126,11 @@ export const BlockCard = forwardRef((props: BlockCardProps, ref: ForwardedRef<Bl
       }
       : {
         opacity,
-        translateX,
-        translateY,
-        scaleX: scale,
-        scaleY: scale
+        transform: [
+          { translateX },
+          { translateY },
+          { scale }
+        ]
       }
   })
 

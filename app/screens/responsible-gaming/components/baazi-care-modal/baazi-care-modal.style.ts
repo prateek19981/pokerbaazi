@@ -53,7 +53,6 @@ export const styles = StyleSheet.create({
   InputContainer: {
     borderColor: colors.palette.white,
     padding: 12,
-    height: 120,
     borderRadius: 6,
     backgroundColor: colors.palette.greyF2
 
@@ -62,7 +61,8 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.palette.gre7A7,
     textAlignVertical: 'top',
-    padding: 0
+    padding: 0,
+    height: 120,
   },
   CrossContainer: {
     position: 'absolute',

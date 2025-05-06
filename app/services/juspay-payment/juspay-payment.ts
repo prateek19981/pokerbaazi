@@ -23,6 +23,7 @@ const JuspayCore = {
   requests: [],
   errorListener: null,
   successListener: null,
+  backPressListener: null,
 
   init: (errorListener?: FunctionType, successListener?: FunctionType) => {
     if (!JuspayCore.isInitialised) {
@@ -30,7 +31,7 @@ const JuspayCore = {
 
       JuspayCore.config = { ...config.JUSPAY_CONFIG, clientId: `${config.JUSPAY_CONFIG.merchantId}_${Platform.OS}` }
       JuspayCore.hyperSdkEventListener = HyperSdkEventEmitter.addListener('HyperEvent', JuspayCore.eventListener)
-      BackHandler.addEventListener('hardwareBackPress', onBackPress)
+      JuspayCore.backPressListener = BackHandler.addEventListener('hardwareBackPress', onBackPress)
       HyperSdkReact.preFetch(JSON.stringify({
         service: JuspayCore.config.service,
         betaAssets: false,
@@ -118,7 +119,7 @@ const JuspayCore = {
   terminate: () => {
     HyperSdkReact.terminate()
     JuspayCore.hyperSdkEventListener?.remove()
-    BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+    JuspayCore.backPressListener?.remove()
     JuspayCore.isInitialised = false
   }
 

@@ -1,10 +1,11 @@
-import { DocumentPickerOptions, DocumentPickerResponse as DocumentPickerResponseType } from 'react-native-document-picker'
+import { DocumentPickerResponse as DPR } from '@react-native-documents/picker'
+import React from 'react'
 
-export interface CustomFilePickerProps extends DocumentPickerOptions<any> {
-  children?: any
-  pickedFile?: (response) => void
+export interface CustomFilePickerProps {
+  children?: React.ReactNode
+  pickedFile?: (response: DocumentPickerResponse) => void
   style?: object
   isDisabled?: boolean
 }
 
-export interface DocumentPickerResponse extends DocumentPickerResponseType {}
+export interface DocumentPickerResponse extends DPR { }

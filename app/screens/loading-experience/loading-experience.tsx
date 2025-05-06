@@ -52,8 +52,8 @@ export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = obse
         // CustomImagePreload(images.image_start_tutorial_background.uri)
       }
       animateTiming(progress, 1, { duration: 5000 }).then(() => {
-        store.AuthStore.setTutorialShow(false)
         navigation.navigate(isProPlayer ? 'LobbyNavigator' : 'TutorialStartScreen')
+        store.AuthStore.setTutorialShow(false)
       })
       for (const listItem in achievementsConfig) {
         await new Promise((resolve) => {
@@ -71,10 +71,10 @@ export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = obse
   useFocusEffect(
     useCallback(() => {
       const onBackPress = () => true
-      BackHandler.addEventListener('hardwareBackPress', onBackPress)
+      const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress)
 
       return () => {
-        BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+        subscription?.remove?.()
       }
     }, [])
   )

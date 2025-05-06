@@ -88,6 +88,7 @@ const CashGamesFeaturesInfoPopup = memo(() => {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.ContentContainer}
           ItemSeparatorComponent={StatsItemSeparator}
+          scrollEnabled={true}
         />
       </View>
     </View>

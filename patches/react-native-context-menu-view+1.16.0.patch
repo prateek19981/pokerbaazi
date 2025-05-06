@@ -1,15 +1,15 @@
 diff --git a/node_modules/react-native-context-menu-view/android/src/main/java/com/mpiannucci/reactnativecontextmenu/ContextMenuView.java b/node_modules/react-native-context-menu-view/android/src/main/java/com/mpiannucci/reactnativecontextmenu/ContextMenuView.java
-index 4d8e51a..a13307d 100644
+index 4d8e51a..c9712a8 100644
 --- a/node_modules/react-native-context-menu-view/android/src/main/java/com/mpiannucci/reactnativecontextmenu/ContextMenuView.java
 +++ b/node_modules/react-native-context-menu-view/android/src/main/java/com/mpiannucci/reactnativecontextmenu/ContextMenuView.java
-@@ -9,6 +9,7 @@ import android.os.Build;
- import android.text.SpannableString;
- import android.text.Spanned;
- import android.text.style.ForegroundColorSpan;
+@@ -15,6 +15,7 @@ import android.view.MenuItem;
+ import android.view.MotionEvent;
+ import android.view.View;
+ import android.view.ContextMenu;
 +import android.util.Log;
- import android.view.GestureDetector;
- import android.view.Menu;
- import android.view.MenuItem;
+ 
+ import androidx.annotation.NonNull;
+ import androidx.core.content.res.ResourcesCompat;
 @@ -53,7 +54,15 @@ public class ContextMenuView extends ReactViewGroup implements View.OnCreateCont
              public boolean onSingleTapConfirmed(MotionEvent e) {
                  if (dropdownMenuMode && !disabled) {

@@ -1,9 +1,25 @@
-# Resolve react_native_pods.rb with node to allow for hoisting
-require Pod::Executable.execute_command('node', ['-p', 'require.resolve( "react-native/scripts/react_native_pods.rb", {paths: [process.argv[1]]}, )', __dir__]).strip
-require_relative '../node_modules/react-native-permissions/scripts/setup'
 require_relative '../node_modules/expo/scripts/autolinking'
+require File.join(File.dirname(`node --print "require.resolve('expo/package.json')"`), "scripts/autolinking")
 
-platform :ios, 15.5
+def node_require(script)
+  # Resolve script with node to allow for hoisting
+  require Pod::Executable.execute_command('node', ['-p',
+    "require.resolve(
+      '#{script}',
+      {paths: [process.argv[1]]},
+    )", __dir__]).strip
+end
+# Use it to require both react-native's and this package's scripts:
+node_require('react-native/scripts/react_native_pods.rb')
+node_require('react-native-permissions/scripts/setup.rb')
+
+podfile_properties = JSON.parse(File.read(File.join(__dir__, 'Podfile.properties.json'))) rescue {}
+ENV['RCT_NEW_ARCH_ENABLED'] = podfile_properties['newArchEnabled'] == 'true' ? '1' : '0'
+
+platform :ios, podfile_properties['ios.deploymentTarget'] ||'15.5'
+
+install! 'cocoapods',
+  :deterministic_uuids => false
 prepare_react_native_project!
 
 def node_require(script)
@@ -25,6 +41,7 @@ if linkage != nil
   use_frameworks! :linkage => linkage.to_sym
 end
 
+
 project 'PokerBaazi', {
   'DebugTest' => :debug,
   'DebugProd' => :debug,
@@ -34,9 +51,13 @@ project 'PokerBaazi', {
 }
 
 target 'PokerBaazi' do
-
   use_expo_modules!
   post_integrate do |installer|
+    begin
+      expo_patch_react_imports!(installer)
+    rescue => e
+      Pod::UI.warn e
+    end
     begin
       expo_patch_react_imports!(installer)
     rescue => e
@@ -46,6 +67,8 @@ target 'PokerBaazi' do
 
   config = use_native_modules!
 
+  use_frameworks! :linkage => :static
+  $RNFirebaseAsStaticFramework = true
   use_react_native!(
     :path => config[:reactNativePath],
     # An absolute path to your application root.
@@ -63,21 +86,10 @@ target 'PokerBaazi' do
 
   pod 'TrueSDK'
   pod 'HPWebKit'
-  pod 'nanopb', :modular_headers => true
-  pod 'GoogleUtilities', :modular_headers => true
-  pod 'GoogleDataTransport', :modular_headers => true
-  pod 'Firebase', :modular_headers => true
-  pod 'FirebaseCore', :modular_headers => true
-  pod 'FirebaseCoreExtension', :modular_headers => true
-  pod 'FirebaseCoreInternal', :modular_headers => true
-  pod 'FirebaseInstallations', :modular_headers => true
-  pod 'FirebaseRemoteConfig', :modular_headers => true
-  pod 'FirebaseABTesting', :modular_headers => true
-  pod 'FirebasePerformance', :modular_headers => true
 
   dynamic_frameworks = ['TrueSDK','SSZipArchive','HyperKYC', 'HyperSnapSDK', 'MaterialComponents', 'MDFInternationalization'] # <- swift libraries names
 
-#  Set linkage & packaging methods for the dynamic_frameworks
+  #  Set linkage & packaging methods for the dynamic_frameworks
   pre_install do |installer|
     installer.pod_targets.each do |pod|
       if dynamic_frameworks.include?(pod.name)
@@ -94,11 +106,11 @@ target 'PokerBaazi' do
     react_native_post_install(
       installer,
       config[:reactNativePath],
-      # Set `mac_catalyst_enabled` to `true` in order to apply patches
-      # necessary for Mac Catalyst builds
-      :mac_catalyst_enabled => true      # :ccache_enabled => true
+      :mac_catalyst_enabled => false,
+      :ccache_enabled => podfile_properties['apple.ccacheEnabled'] == 'true',
       # :ccache_enabled => true
     )
+    
     fuse_path = "./Pods/HyperSDK/Fuse.rb"
     clean_assets = false # Pass true to re-download all the assets
     if File.exist?(fuse_path)
@@ -107,10 +119,9 @@ target 'PokerBaazi' do
     end
 
     # Added to fix razorpay unsupported swift architecture issue
-    installer.pods_project.build_configurations.each do |config|
-      config.build_settings["EXCLUDED_ARCHS[sdk=iphonesimulator*]"] = "arm64"
-    end
-
+    # installer.pods_project.build_configurations.each do |config|
+    #   config.build_settings["EXCLUDED_ARCHS[sdk=iphonesimulator*]"] = "arm64"
+    # end
     installer.pods_project.targets.each do |target|
       target.build_configurations.each do |config|
         config.build_settings['APPLICATION_EXTENSION_API_ONLY'] = 'No'

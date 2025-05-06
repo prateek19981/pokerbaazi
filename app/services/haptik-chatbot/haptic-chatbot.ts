@@ -18,7 +18,7 @@ export const ChatBot = {
   },
 
   startChatGuest: () => {
-    HaptikChatBot.startChatGuest()
+    // HaptikChatBot.startChatGuest()
   },
 
   logout: () => {

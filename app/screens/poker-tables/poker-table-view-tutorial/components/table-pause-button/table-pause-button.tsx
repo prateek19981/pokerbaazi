@@ -50,7 +50,7 @@ export const TablePauseButton = observer((props: TablePauseButtonProps) => {
 
     if (isAppMinimized) {
       table?.toggleTutorialPlay?.(false)
-    } else if (activeTable.initialized && !isAppMinimized && !activeTable?.tutorialModalOpened && !activeTable.pausedManually) {
+    } else if (activeTable?.initialized && !isAppMinimized && !activeTable?.tutorialModalOpened && !activeTable.pausedManually) {
       /** !isAppMinimized - to check if app is maximized again
        *  !tutorialModalOpened - to check if any other modal is opened or not (we have already paused the gameplay while opening that modal)
        *  pausedManually - this check is added to confirm if pause button is clicked by user or not       */

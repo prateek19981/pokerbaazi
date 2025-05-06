@@ -215,12 +215,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         GameLobbyUtils.showMaxTableLimitExceedAlert()
       }
       if (openTableIds.length) {
-        const tables = openTableIds.map((tableId) => store.PokerTables.openTable(tableId)).filter((table) => !!table)
-        const activeTable = tables[tables.length - 1]
-        store.PokerTables.setActiveTable(activeTable)
-        handleOpenTable(activeTable)
+        requestAnimationFrame(() => {
+          const tables = openTableIds.map((tableId) => store.PokerTables.openTable(tableId)).filter((table) => !!table)
+          const activeTable = tables[tables.length - 1]
+          store.PokerTables.setActiveTable(activeTable)
+          handleOpenTable(activeTable)
+
+          store.PokerTables.setOpenTablesInProgress(false)
+        })
+      } else {
+        store.PokerTables.setOpenTablesInProgress(false)
       }
-      store.PokerTables.setOpenTablesInProgress(false)
 
       return (): void => {
         store.AudioPlayerStore.setForcePause(false)

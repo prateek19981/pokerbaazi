@@ -45,9 +45,10 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
     return true
   }
 
+  const subscriptionRef = useRef(null)
   useEffect(() => {
     (async () => {
-      BackHandler.addEventListener('hardwareBackPress', onHardwareBackPress)
+      subscriptionRef.current = BackHandler.addEventListener('hardwareBackPress', onHardwareBackPress)
       trackEventCleverTap(TRACK_EVENTS.FANTASY_CLICK, store.AuthStore)
       setLoading(true)
       const success = await store.FantasyGameStore.fetchGameUrl()
@@ -55,7 +56,7 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
     })()
     return () => {
       store.FantasyGameStore.clearGameUrl()
-      BackHandler.removeEventListener('hardwareBackPress', onHardwareBackPress)
+      subscriptionRef.current?.remove?.()
     }
   }, [])
 

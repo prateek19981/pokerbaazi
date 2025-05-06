@@ -5,7 +5,8 @@ import { POPUP_MARGIN_HORIZONTAL, POPUP_WIDTH } from '../../screens/poker-tables
 
 export const styles = StyleSheet.create({
   ParentContainer: {
-    flex: 1
+    flex: 1,
+    maxHeight: 540
   } as ViewStyle,
 
   Container: {

@@ -9,7 +9,7 @@
 	<key>EXUpdatesRequestHeaders</key>
 	<dict>
 		<key>expo-channel-name</key>
-		<string>debugtest</string>
+		<string>debugprod</string>
 	</dict>
 	<key>EXUpdatesRuntimeVersion</key>
 	<string>4.163.0</string>

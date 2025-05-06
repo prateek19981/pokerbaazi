@@ -4,9 +4,9 @@ import { Logger } from '@utils'
 
 export type ShieldDeviceResultType = {
   device_intelligence?:
-    {
-      device_score?: number
-    }
+  {
+    device_score?: number
+  }
 } | null
 
 export const Shield = {

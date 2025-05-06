@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useReducer, useRef, useState } from 'react'
-import { ActivityIndicator, BackHandler, Keyboard, View } from 'react-native'
+import { ActivityIndicator, BackHandler, Keyboard, StatusBar, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomFastText, CustomPressable, CustomText, CustomTextInput, RangeSlider, SliderType, SwipeModal, StateRestrictNudge } from '@components'
@@ -694,8 +694,10 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
 
   // listener for back button (ANDROID only)
   useEffect(() => {
-    BackHandler.addEventListener('hardwareBackPress', hideModalOnBackPress)
-    return () => BackHandler.removeEventListener('hardwareBackPress', hideModalOnBackPress)
+    const subscription = BackHandler.addEventListener('hardwareBackPress', hideModalOnBackPress)
+    return () => {
+      subscription?.remove?.()
+    }
   }, [])
 
   return (
@@ -714,7 +716,7 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
       modalLoaderContainerRef={modalLoaderContainerRef}
       displayLoader={displayLoader}
       handleBuyInData={handleBuyInData}
-      keyboardVerticalOffset={props.keyboardVerticalOffset || 0}
+      keyboardVerticalOffset={props.keyboardVerticalOffset || (-StatusBar.currentHeight || 0)}
     />
   )
 })

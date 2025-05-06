@@ -1,0 +1,51 @@
+diff --git a/node_modules/react-native-reanimated/android/src/main/java/com/swmansion/reanimated/layoutReanimation/TabNavigatorObserver.java b/node_modules/react-native-reanimated/android/src/main/java/com/swmansion/reanimated/layoutReanimation/TabNavigatorObserver.java
+index d818b79..0545b72 100644
+--- a/node_modules/react-native-reanimated/android/src/main/java/com/swmansion/reanimated/layoutReanimation/TabNavigatorObserver.java
++++ b/node_modules/react-native-reanimated/android/src/main/java/com/swmansion/reanimated/layoutReanimation/TabNavigatorObserver.java
+@@ -95,25 +95,31 @@ public class TabNavigatorObserver {
+         return;
+       }
+       try {
+-        View screen = (View) getScreen.invoke(fragment);
+-        if (getActivityState.invoke(screen) == null) {
+-          return;
+-        }
+-        addScreenListener(screen);
++        if (getScreen != null) {
++          View screen = (View) getScreen.invoke(fragment);
++          if (getActivityState.invoke(screen) == null) {
++            return;
++          }
+ 
+-        if (firstScreen == null) {
+-          firstScreen = screen;
+-          return;
+-        }
++          addScreenListener(screen);
++
++          if (firstScreen == null) {
++            firstScreen = screen;
++            return;
++          }
+ 
+-        if (isAttaching) {
+-          nextTransition.add(firstScreen);
+-          nextTransition.add(screen);
++          if (isAttaching) {
++            nextTransition.add(firstScreen);
++            nextTransition.add(screen);
++          } else {
++            nextTransition.add(screen);
++            nextTransition.add(firstScreen);
++          }
++          firstScreen = null;
+         } else {
+-          nextTransition.add(screen);
+-          nextTransition.add(firstScreen);
++          return;
+         }
+-        firstScreen = null;
++
+       } catch (IllegalAccessException | InvocationTargetException e) {
+         String message = e.getMessage() != null ? e.getMessage() : "Unable to get screen view";
+         Log.e("[Reanimated]", message);

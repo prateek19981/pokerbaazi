@@ -40,15 +40,10 @@ export const BlockUserChip = forwardRef((props: BlockUserChipProps, ref: Ref<Blo
     const coords = getPointCoordinates(params.value, seatShiftTimeline)
     const translateX = coords.translateX
     const translateY = coords.translateY
-
-    return Device.isIOS || blocksNotInitialized.value
-      ? {
-        transform: [{ translateX }, { translateY }]
-      }
-      : {
-        translateX,
-        translateY
-      }
+  
+    return {
+      transform: [{ translateX }, { translateY }]
+    }
   })
 
   const setAmount = useRef((amount: string) => {

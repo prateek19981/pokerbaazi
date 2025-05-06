@@ -313,7 +313,6 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
                 maxLength={CODE_LENGTH.max}
                 returnKeyType={'done'}
                 secureTextEntry={true}
-                keyboardType={'email-address'}
                 isError={formState.inputValidities.confirmPassword}
                 errorText={formState.inputValidities.confirmPassword}
                 onChangeText={textChangeHandler.bind(null, 'confirmPassword')}

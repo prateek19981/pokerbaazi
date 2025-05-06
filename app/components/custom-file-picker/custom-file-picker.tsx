@@ -1,18 +1,17 @@
 import React, { memo } from 'react'
-import DocumentsPicker, { DocumentPickerOptions } from 'react-native-document-picker'
+import { pick } from '@react-native-documents/picker'
 import { debounce } from '@utils'
 
 import { CustomTouchableOpacity } from '../custom-native-components'
-
 import { CustomFilePickerProps } from './custom-file-picker.props'
-export const CustomFilePicker = memo((props: CustomFilePickerProps) => {
 
+export const CustomFilePicker = memo((props: CustomFilePickerProps) => {
   const pickerHandler = async () => {
-    const fileOptions: DocumentPickerOptions<any> = {
+    const fileOptions = {
       type: props.type,
       allowMultiSelection: false,
     }
-    const res = await DocumentsPicker.pick(fileOptions)
+    const res = await pick(fileOptions)
     props.pickedFile(res)
   }
 
@@ -24,4 +23,3 @@ export const CustomFilePicker = memo((props: CustomFilePickerProps) => {
     </CustomTouchableOpacity>
   )
 })
-export const DocumentPicker = DocumentsPicker

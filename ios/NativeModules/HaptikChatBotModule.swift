@@ -12,13 +12,11 @@ class HaptikChatBotModule : NSObject {
   @objc
   func startChatGuest() -> Void {
     do{
-
-      let appDelegate = UIApplication.shared.delegate as? AppDelegate
-      let launchController = appDelegate?.reactNativeViewController
-      try HPKit.sharedSDK.loadGuestConversation(launchController: launchController!, customData: nil)
-
+//    let appDelegate = UIApplication.shared.delegate as? AppDelegate
+//    let launchController = appDelegate?.reactNativeViewController
+//    try HPKit.sharedSDK.loadGuestConversation(launchController: launchController!, customData: nil)
     } catch {
-      print("Haptik Error : \(error)")
+      // print("Haptik Error : \(error)")
 
     }
   }

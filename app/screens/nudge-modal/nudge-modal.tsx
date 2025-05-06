@@ -52,11 +52,12 @@ export const NudgeModal: React.FunctionComponent = observer(() => {
     return true
   }).current
 
+  const subscriptionRef = useRef(null)
   useEffect(() => {
     if (showNudgeModal) {
-      BackHandler.addEventListener('hardwareBackPress', onBackPress)
+      subscriptionRef.current = BackHandler.addEventListener('hardwareBackPress', onBackPress)
     } else {
-      BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+      subscriptionRef.current?.remove?.()
     }
   }, [showNudgeModal])
 

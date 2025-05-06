@@ -167,7 +167,7 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpComponentProp
   }).current
 
   const hide = useRef(() => {
-    StatusBar.setHidden(true)
+    // StatusBar.setHidden(true)
     topUpRef.current?.hide()
     Keyboard.dismiss()
   }).current
@@ -523,7 +523,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
       store.AppStateStore.showRGModal(true, undefined, gameSmallBlind, gameBigBlind, gameId)
       return
     }
-    StatusBar.setHidden(false)
+    // StatusBar.setHidden(false)
     topUpModalRef.current.setIsLoading(true)
 
     topUpModalRef?.current && topUpModalRef.current.show()

@@ -32,6 +32,8 @@ import com.facebook.soloader.SoLoader
 import expo.modules.ApplicationLifecycleDispatcher
 import io.branch.rnbranch.RNBranchModule
 import org.json.JSONObject
+import com.facebook.react.soloader.OpenSourceMergedSoMapping
+
 
 
 class MainApplication : MultiDexApplication(), ReactApplication, CTPushNotificationListener {
@@ -64,7 +66,7 @@ class MainApplication : MultiDexApplication(), ReactApplication, CTPushNotificat
     })
 
   override val reactHost: ReactHost
-    get() = getDefaultReactHost(applicationContext, reactNativeHost)
+    get() = ReactNativeHostWrapper.createReactHost(applicationContext, reactNativeHost)
 
   override fun onCreate() {
     // To enable branch logging uncomment this
@@ -73,7 +75,7 @@ class MainApplication : MultiDexApplication(), ReactApplication, CTPushNotificat
     ActivityLifecycleCallback.register(this)
     super.onCreate()
     AppPerformanceModule.startAppLoadTrace()
-    SoLoader.init(this, false)
+    SoLoader.init(this, OpenSourceMergedSoMapping)
     if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
       // If you opted-in for the New Architecture, we load the native entry point for this app.
       load()

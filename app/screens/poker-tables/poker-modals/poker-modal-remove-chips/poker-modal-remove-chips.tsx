@@ -68,13 +68,13 @@ export const PokerModalRemoveChips = memo(
       if (!gameState.isAllInFold) {
         return
       }
-      StatusBar.setHidden(false)
+      // StatusBar.setHidden(false)
       updateData()
       setIsVisible(true)
     }).current
 
     const hide = useRef(() => {
-      StatusBar.setHidden(true)
+      // StatusBar.setHidden(true)
       Keyboard.dismiss()
       removeChipsModalRef.current?.hide()
     }).current

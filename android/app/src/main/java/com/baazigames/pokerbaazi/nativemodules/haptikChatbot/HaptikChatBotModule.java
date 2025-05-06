@@ -89,7 +89,7 @@ public class HaptikChatBotModule extends ReactContextBaseJavaModule {
 
   @ReactMethod
   public void startChatGuest() {
-    HaptikSDK.INSTANCE.loadGuestConversation(response -> null);
+    // HaptikSDK.INSTANCE.loadGuestConversation(response -> null);
   }
 
   @ReactMethod

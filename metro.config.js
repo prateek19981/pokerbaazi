@@ -26,7 +26,8 @@ const config = {
     resolverMainFields: ['react-native', 'browser', 'module', 'main'],
     extraNodeModules: {
       '@tanstack/react-query': require.resolve('@tanstack/react-query')
-    }
+    },
+    unstable_enablePackageExports: false
   }
 }
 

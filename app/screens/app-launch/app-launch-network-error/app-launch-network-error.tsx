@@ -19,7 +19,7 @@ export const AppLaunchNetworkError: FunctionComponent<AppLaunchMainProps> = () =
   }
 
   useEffect(() => {
-    StatusBar.setHidden(false)
+    // StatusBar.setHidden(false)
     StatusBar.setBarStyle('light-content', true)
   }, [])
 

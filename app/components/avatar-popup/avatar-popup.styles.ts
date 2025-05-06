@@ -30,6 +30,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
+  ListHeaderContainer: {
+    backgroundColor: colors.sideDrawerBackgroundColorV2
+  },
+
   HeaderContainer: {
     flexDirection: 'row',
     alignItems: 'flex-end',

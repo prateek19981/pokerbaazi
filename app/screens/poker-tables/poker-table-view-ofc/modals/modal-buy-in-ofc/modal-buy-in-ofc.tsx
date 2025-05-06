@@ -734,7 +734,7 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
 
       gameState.setState({ isBuyInOpen: true })
       // sharedComponents.tableTabs?.current?.setTabTimer(tableIndex, '!')
-      StatusBar.setHidden(false)
+      // StatusBar.setHidden(false)
       currGameState.current = gameState
       const { gameId, pointValue } = gameState
 
@@ -810,7 +810,7 @@ export const ModalBuyInOFC = forwardRef((props: ModalBuyInOFCProps, ref: Ref<Mod
     if (tableIndex >= 0) {
       sharedComponents.tableTabs.current?.hideTabTimer(tableIndex)
     }
-    StatusBar.setHidden(true)
+    // StatusBar.setHidden(true)
     Keyboard.dismiss()
     buyInModalRef.current?.hide()
   }).current

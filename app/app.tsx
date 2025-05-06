@@ -182,7 +182,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }
 
   useEffect(() => {
-    ;(async (): Promise<void> => {
+    ; (async (): Promise<void> => {
       activateKeepAwakeAsync('PokerBaazi')
       // Very basic app initialization, preloads fonts, icons, sounds, images and services
       await appInitialize()

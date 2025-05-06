@@ -55,8 +55,10 @@ export const VideoBanner: React.FC<IVideoBanner> = observer((props) => {
         }
         return false
       }
-      BackHandler.addEventListener('hardwareBackPress', onBackPress)
-      return (): void => BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+      const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress)
+      return (): void => {
+        subscription?.remove?.()
+      }
     }, [onModalHide])
   )
 
