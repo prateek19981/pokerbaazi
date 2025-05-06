@@ -214,11 +214,11 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   }
   const cardHeight = useMemo((): number => {
     if (showBottomContainer) {
-      return isDiscounted ? TOURNEY_MEMEBER_CARD_HEIGHT : TOURNEY_CARD_HEIGHT
+      return isAICDiscounted || isNonAICDiscounted ? TOURNEY_MEMEBER_CARD_HEIGHT : TOURNEY_CARD_HEIGHT
     } else {
-      return isDiscounted ? TOURNEY_MEMBER_CARD_TOP_HEIGHT : TOURNEY_CARD_TOP_HEIGHT
+      return isAICDiscounted || isNonAICDiscounted ? TOURNEY_MEMBER_CARD_TOP_HEIGHT : TOURNEY_CARD_TOP_HEIGHT
     }
-  }, [showBottomContainer, isDiscounted])
+  }, [showBottomContainer, isAICDiscounted, isNonAICDiscounted])
 
   const onTourneyPress = useCallback((initialTabName: TourneyDetailsTabName | undefined = undefined): void => {
     onPress(tourney, initialTabName)
