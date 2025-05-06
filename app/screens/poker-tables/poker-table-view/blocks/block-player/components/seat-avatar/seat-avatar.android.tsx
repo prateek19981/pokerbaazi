@@ -36,7 +36,7 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
   const setLbRank = useRef((lbRank: number) => {
     const lbRankImage = images[getAvatarRing(lbRank)]
     lbRankRef.current = lbRank
-    lbRank && setSeatFrame(lbRankImage)
+    setSeatFrame(lbRankImage)
   }).current
 
   const getLbRank = useRef(() => lbRankRef.current).current
