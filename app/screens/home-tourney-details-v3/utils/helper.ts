@@ -66,9 +66,12 @@ export type TGetRebuyLevel = {
 export const getRebuyLevel = (rebuyEndLevel: number, stakeDetails: IBlindStructureData[]): TGetRebuyLevel => {
   let sb: string = ''
   let bb: string = ''
-  if (rebuyEndLevel && stakeDetails?.length && stakeDetails[rebuyEndLevel + 1]) {
-    sb = `${convertNumberToCommasKLC(Number(stakeDetails[rebuyEndLevel + 1].smallBlind), true, false, true)}`
-    bb = `${convertNumberToCommasKLC(Number(stakeDetails[rebuyEndLevel + 1].bigBlind), true, false, true)}`
+  if (rebuyEndLevel && stakeDetails?.length) {
+    const stake = stakeDetails.find((stake) => stake.level === rebuyEndLevel)
+    if (stake) {
+      sb = `${convertNumberToCommasKLC(Number(stake.smallBlind), true, false, true)}`
+      bb = `${convertNumberToCommasKLC(Number(stake.bigBlind), true, false, true)}`
+    }
   }
 
   return { sb, bb }
