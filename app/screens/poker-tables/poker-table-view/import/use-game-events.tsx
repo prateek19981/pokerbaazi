@@ -210,7 +210,10 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         playerStatus.showPlayerTurn(false)
       }
 
-      if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForBlinds', 'waitingForRebuy', 'none'].includes(status)) {
+      if (table?.isTourney && table?.newGameEngine && ['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb'].includes(status)) {
+        // In case of tournaments, folded & sitout user should have both sitout badge and fold tag
+        // Do Nothing
+      } else if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForBlinds', 'waitingForRebuy', 'none'].includes(status)) {
         playerStatus.showBadge(false)
       }
       if ((['sitOut'].includes(status) || isSitOut) && player.getVisibility()) {
