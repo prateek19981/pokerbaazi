@@ -97,6 +97,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const actionContainerPosition = useSharedValue(HIDE_ACTION_POSITION, true)
   // const [isVisible, setIsVisible] = useState<boolean>(false)
   const isVisible = useRef<boolean>(false)
+  const prevAdvancedCallAmount = useRef<number | null>(null)
 
   const actionButtonPositionStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: actionContainerPosition.value }]
@@ -110,7 +111,20 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     const requestedKey = action.key === selectedKey ? -1 : action.key
     setSelectedKey(requestedKey)
     table.c.setUserAdvanceAction(requestedKey, action.amount)
+    if (action.key  === ACTION_ID.Call) {
+      prevAdvancedCallAmount.current = action.amount
+    }
   }, [selectedKey])
+
+  // Clears the earlier agreed Advance "Auto-Call" Action if the bet was increased during the active hand.
+  const validateAction = useRef((advanceBet: number) => {
+    setSelectedKey((selectedKey: number) => {
+      if (selectedKey === ACTION_ID.Call && prevAdvancedCallAmount.current != advanceBet) {
+        return -1
+      }
+      return selectedKey
+    })
+  }).current
 
   const setData = useRef(actionData => {
     const { advanceBet, userTurnOptions = {}, selectedAdvanceAction = null } = actionData
@@ -142,6 +156,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
       setSelectedKey(selectedAdvanceAction)
     }
     setButtonsData(buttons)
+    validateAction(advanceBet)
   }).current
 
   const show = useRef((data) => {
