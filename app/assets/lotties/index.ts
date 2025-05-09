@@ -87,6 +87,7 @@ export const Throwables = {
   Emoji2002: { uri: 'emoji_lottie_2002.lottie' },
   Emoji2003: { uri: 'emoji_lottie_2003.lottie' },
   Emoji2004: { uri: 'emoji_lottie_2004.lottie' },
+  Emoji2005: { uri: 'emoji_lottie_2005.lottie' },
 
   // Testing
   Emoji200: { uri: 'emoji_lottie_200.lottie' },

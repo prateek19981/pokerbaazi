@@ -31,7 +31,6 @@
 		240356212DA53F6D003C0DE5 /* emoji_lottie_1001.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356102DA53F6D003C0DE5 /* emoji_lottie_1001.lottie */; };
 		240356222DA53F6D003C0DE5 /* emoji_lottie_1003.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356122DA53F6D003C0DE5 /* emoji_lottie_1003.lottie */; };
 		240356262DA53F6D003C0DE5 /* emoji_lottie_1005.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356142DA53F6D003C0DE5 /* emoji_lottie_1005.lottie */; };
-		240356272DA53F6D003C0DE5 /* emoji_lottie_2002.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356172DA53F6D003C0DE5 /* emoji_lottie_2002.lottie */; };
 		2403562A2DA53F6D003C0DE5 /* emoji_lottie_2001.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356162DA53F6D003C0DE5 /* emoji_lottie_2001.lottie */; };
 		2403562B2DA53F6D003C0DE5 /* emoji_lottie_2004.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356192DA53F6D003C0DE5 /* emoji_lottie_2004.lottie */; };
 		2403562F2DA53F6D003C0DE5 /* aic_self_power_up_drop.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 240356032DA53F6D003C0DE5 /* aic_self_power_up_drop.lottie */; };
@@ -198,6 +197,8 @@
 		277921B82BFF4596008BFD3D /* shahid1.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 277921B72BFF4596008BFD3D /* shahid1.mp3 */; };
 		2B3781362108468A81573C62 /* Inter-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5A2A338135834F30986F4C58 /* Inter-Medium.ttf */; };
 		398A34A11A634F5391B97C3E /* Inter-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3392A536C2494861A17C55B2 /* Inter-SemiBold.ttf */; };
+		536F9ADA2DCB97D5001202F3 /* emoji_lottie_2005.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 536F9AD92DCB97D5001202F3 /* emoji_lottie_2005.lottie */; };
+		536F9AE22DCCA784001202F3 /* emoji_lottie_2002.lottie in Resources */ = {isa = PBXBuildFile; fileRef = 536F9AE12DCCA784001202F3 /* emoji_lottie_2002.lottie */; };
 		5426A1A1285B866D00645145 /* HaptikChatBotModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 5426A1A0285B866D00645145 /* HaptikChatBotModule.m */; };
 		546903F0E6C0687BAD092545 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B6EAB59BD2D87851137D221 /* ExpoModulesProvider.swift */; };
 		5494BAEF26B198ED00A262D5 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5494BAEE26B198ED00A262D5 /* NotificationService.swift */; };
@@ -435,7 +436,6 @@
 		240356142DA53F6D003C0DE5 /* emoji_lottie_1005.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_1005.lottie; sourceTree = "<group>"; };
 		240356152DA53F6D003C0DE5 /* emoji_lottie_1006.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_1006.lottie; sourceTree = "<group>"; };
 		240356162DA53F6D003C0DE5 /* emoji_lottie_2001.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_2001.lottie; sourceTree = "<group>"; };
-		240356172DA53F6D003C0DE5 /* emoji_lottie_2002.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_2002.lottie; sourceTree = "<group>"; };
 		240356182DA53F6D003C0DE5 /* emoji_lottie_2003.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_2003.lottie; sourceTree = "<group>"; };
 		240356192DA53F6D003C0DE5 /* emoji_lottie_2004.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_2004.lottie; sourceTree = "<group>"; };
 		240356382DA53F84003C0DE5 /* aic_opponent_power_up_sound.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = aic_opponent_power_up_sound.mp3; sourceTree = "<group>"; };
@@ -602,6 +602,8 @@
 		37C2D2E1E8F2A347E8481AF4 /* Pods-PokerBaazi-CleverTapNotification.stagingtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.stagingtest.xcconfig"; path = "Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.stagingtest.xcconfig"; sourceTree = "<group>"; };
 		44FD93D2143261E5A7D93DE3 /* Pods-PokerBaazi.stagingtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.stagingtest.xcconfig"; path = "Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.stagingtest.xcconfig"; sourceTree = "<group>"; };
 		458CB9FB752337F8E02D9C4B /* Pods-PokerBaazi-CleverTapNotification.stagingprod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.stagingprod.xcconfig"; path = "Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.stagingprod.xcconfig"; sourceTree = "<group>"; };
+		536F9AD92DCB97D5001202F3 /* emoji_lottie_2005.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_2005.lottie; sourceTree = "<group>"; };
+		536F9AE12DCCA784001202F3 /* emoji_lottie_2002.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = emoji_lottie_2002.lottie; sourceTree = "<group>"; };
 		5426A1A0285B866D00645145 /* HaptikChatBotModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HaptikChatBotModule.m; sourceTree = "<group>"; };
 		54914A6728D1CF4800DBBC4C /* hermes.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = hermes.xcframework; path = "Pods/hermes-engine/destroot/Library/Frameworks/universal/hermes.xcframework"; sourceTree = "<group>"; };
 		5494BAEC26B198ED00A262D5 /* CleverTapNotification.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CleverTapNotification.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -977,6 +979,8 @@
 		2480DCCF2BA02C6C00E4E1EE /* Lotties */ = {
 			isa = PBXGroup;
 			children = (
+				536F9AE12DCCA784001202F3 /* emoji_lottie_2002.lottie */,
+				536F9AD92DCB97D5001202F3 /* emoji_lottie_2005.lottie */,
 				79C9DF7F2DB7E83E00D26FA5 /* aic_ofp_self_power_up.lottie */,
 				2454F9112DA6A9E60054B0A9 /* button_rocket.lottie */,
 				D92811452DA583A400C1444D /* circle_icon_alert.lottie */,
@@ -1108,7 +1112,6 @@
 				240356142DA53F6D003C0DE5 /* emoji_lottie_1005.lottie */,
 				240356152DA53F6D003C0DE5 /* emoji_lottie_1006.lottie */,
 				240356162DA53F6D003C0DE5 /* emoji_lottie_2001.lottie */,
-				240356172DA53F6D003C0DE5 /* emoji_lottie_2002.lottie */,
 				240356182DA53F6D003C0DE5 /* emoji_lottie_2003.lottie */,
 				240356192DA53F6D003C0DE5 /* emoji_lottie_2004.lottie */,
 				2480DCA72BA02C6C00E4E1EE /* footer_cashier_dark.lottie */,
@@ -1433,6 +1436,7 @@
 				2480DCEA2BA02C6C00E4E1EE /* emoji_lottie_14.lottie in Resources */,
 				B70CDA952A69415F00F931B3 /* h1d15_en.mp3 in Resources */,
 				B75093E72A3247BE0020800E /* h1d23_en.mp3 in Resources */,
+				536F9ADA2DCB97D5001202F3 /* emoji_lottie_2005.lottie in Resources */,
 				2480DD042BA02C6C00E4E1EE /* emoji_lottie_102.lottie in Resources */,
 				9A9CD47A2D7B116500F96D98 /* tourney_shuffled_up_deal.mp3 in Resources */,
 				2480DD0E2BA02C6C00E4E1EE /* emoji_lottie_112.lottie in Resources */,
@@ -1471,6 +1475,7 @@
 				2459E98A29A24F81009CFC5E /* table_open_zoom.mp3 in Resources */,
 				BB99C9902BCA524D00D189CE /* winner_new.lottie in Resources */,
 				B75093B42A3247BE0020800E /* h2d11_hi.mp3 in Resources */,
+				536F9AE22DCCA784001202F3 /* emoji_lottie_2002.lottie in Resources */,
 				BC3CC8132CEB5B0500DAE7E8 /* splash_shuffle.lottie in Resources */,
 				BC3CC8142CEB5B0500DAE7E8 /* mega_splash_shuffle.lottie in Resources */,
 				2459E97B29A24F81009CFC5E /* player_action_check.mp3 in Resources */,
@@ -1711,7 +1716,6 @@
 				240356212DA53F6D003C0DE5 /* emoji_lottie_1001.lottie in Resources */,
 				240356222DA53F6D003C0DE5 /* emoji_lottie_1003.lottie in Resources */,
 				240356262DA53F6D003C0DE5 /* emoji_lottie_1005.lottie in Resources */,
-				240356272DA53F6D003C0DE5 /* emoji_lottie_2002.lottie in Resources */,
 				2403562A2DA53F6D003C0DE5 /* emoji_lottie_2001.lottie in Resources */,
 				2403562B2DA53F6D003C0DE5 /* emoji_lottie_2004.lottie in Resources */,
 				244A91CE2DC1153E0012F1BB /* splash_pot_winner_v2.lottie in Resources */,
