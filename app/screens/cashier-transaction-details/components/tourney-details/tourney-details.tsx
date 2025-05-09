@@ -1,15 +1,16 @@
-import React, { JSX } from 'react'
+import React, { JSX, useState } from 'react'
 
-import { CardView, CashierTransactionListItem, CustomLottieView, CustomScrollView, CustomText, CustomTouchableOpacity, CustomView } from '@components'
+import { CardView, CashierTransactionListItem, CustomImage, CustomLottieView, CustomScrollView, CustomText, CustomTouchableOpacity, CustomView } from '@components'
 import { useTheme } from '@theme'
 import { PRIZE_TYPES, TOURNAMENT_BUY_IN_KEYS, TOURNAMENT_SUB_TYPES, TransactionType } from '@constants'
-import { Lotties, SVGS } from '@assets'
+import { getImage, Lotties, SVGS } from '@assets'
 import { convertNumberToCommasKLC } from '@utils'
 
 import { TransactionStatusBreakup } from '../../../cashier-transactions-v2/components/transaction-status-breakup/transaction-status-breakup'
 import { TransactionId } from '../transaction-id'
 import { makeStyles } from './tourney-details.styles'
 import { AicSavingStrip } from '../../../cashier-transactions-v2/components/aic-saving-strip'
+import RgInfoModal from '../../../responsible-gaming/components/rg-info-modal/rg-info-modal'
 
 export const TourneyDetails = (props) => {
   const { colors } = useTheme()
@@ -27,7 +28,9 @@ export const TourneyDetails = (props) => {
     tournamentTotalBuyInCount,
     tournamentTicketSource,
     amount,
-    prizePool
+    prizePool,
+    promoDeduction,
+    actualWin
   } = transactionDetails
 
   const isTourneyRefund =
@@ -36,6 +39,11 @@ export const TourneyDetails = (props) => {
   const isTournamentBuyIn = TOURNAMENT_BUY_IN_KEYS.find((value) => transType === value) !== undefined // transType === 'buy_in' || transType === 'rebuy_in'
 
   const tournamentDisplayEndTime = new Date(transactionDetails.displayEndTime)
+  const [isInfoModalVisible, setIsInfoModalVisible] = useState(false)
+
+  const openRgInfoModal = (): void => {
+    setIsInfoModalVisible(true)
+  }
 
   const renderTournamentRankBadge = (rank: number): JSX.Element | null => {
     if (rank > 3 || rank < 1) return null
@@ -45,6 +53,8 @@ export const TourneyDetails = (props) => {
       </CustomView>
     )
   }
+
+  const isBubbleRefund = transaction?.transType === TOURNAMENT_SUB_TYPES.BUBBLE_REFUND
 
   return (
     <CustomView style={styles.Container}>
@@ -56,6 +66,7 @@ export const TourneyDetails = (props) => {
           amountSubText={cashierTransactionListItemData.amountSubText}
           amountType={cashierTransactionListItemData.amountType}
           amountBeforeDiscount={transactionDetails.buyInSaved ? +cashierTransactionListItemData.amountText + transaction.buyInSaved : 0}
+          transaction={transaction}
         />
 
         {!!transactionDetails.buyInSaved && <AicSavingStrip primartText={'ALL-IN CLUB'} secondaryText={'Buy-In Saved:'} amount={transactionDetails.buyInSaved} showNotch={false} containerStyle={styles.AicStripStyle}/>}
@@ -111,21 +122,63 @@ export const TourneyDetails = (props) => {
                 )}
               </CustomView>
             )}
-            {!isTournamentBuyIn && (
-              <CustomView style={styles.MyWinningsContainer}>
-                <SVGS.CashierMoney />
-                <CustomView style={styles.MyWinningDetails}>
-                  <CustomText style={styles.TourneyDetailsValue}>
-                    {'₹'}
-                    {amount}
-                  </CustomText>
-                  <CustomText style={styles.TourneyDetailsHeading}>
-                    {isTourneyWin ? (isReward ? 'My Rewards' : 'My Winnings') : 'Refund Amount'}
-                  </CustomText>
+            {!isTournamentBuyIn && !isBubbleRefund && (
+              <CustomView style={[styles.MyWinningsContainer, (!transactionDetails.promoDeduction && styles.MyWinningsContainerNoPromo)]}>
+                <CustomView style={styles.MyWinningsSubContainer}>
+                  <SVGS.CashierMoney />
+                  <CustomView style={styles.MyWinningDetails}>
+                    <CustomText style={styles.TourneyDetailsValue}>
+                      {'₹'}
+                      {+transactionDetails.promoDeduction > 0 ? actualWin : amount}
+                    </CustomText>
+                    <CustomText style={styles.TourneyDetailsHeading}>
+                      {isTourneyWin ? (isReward ? 'My Rewards' : 'My Winnings') : 'Refund Amount'}
+                    </CustomText>
+                  </CustomView>
                 </CustomView>
+                {!!transactionDetails.promoDeduction && (
+                  <>
+                    <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.DottedLine}>
+                      ------------------------------------------------------------------------------------------------------------------------------
+                    </CustomText>
+                    <CustomView style={styles.BottomContainer}>
+                      <CustomView style={styles.TotalWinningContainer}>
+                        <CustomText style={styles.TotalWinningText}>Total Winning</CustomText>
+                        <CustomText style={styles.TotalWinningVal}>{'₹'}{amount}</CustomText>
+                      </CustomView>
+                      <CustomView style={styles.PromoBuyInDeductionContainer}>
+                        <CustomView style={styles.MiddleContainer}>
+                          <CustomText style={styles.TotalWinningText}>AIC Discount/Free Ticket Deduction</CustomText>
+                          <CustomTouchableOpacity onPress={openRgInfoModal} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                            <CustomImage style={styles.DayLimitInfoIcon} source={getImage('rg_info_icon')} tintColor={colors.palette.grey646} />
+                          </CustomTouchableOpacity>
+
+                        </CustomView>
+                        <CustomText style={styles.TotalWinningVal}>-{'₹'}{promoDeduction}</CustomText>
+                      </CustomView>
+                      <CustomView style={styles.NetWinningContainer}>
+                        <CustomText style={styles.NetWinningText}>Net Winning</CustomText>
+                        <CustomText style={styles.NetWinningText}>{'₹'}{actualWin}</CustomText>
+                      </CustomView>
+                    </CustomView>
+                  </>
+                )}
               </CustomView>
             )}
-            {!!tournamentTotalEntries && !!tournamentRank && !!prizePool && (
+
+            {isBubbleRefund && !!tournamentRank && (
+              <CustomView style={styles.MyRankContainer}>
+                <SVGS.Rank />
+                <CustomView style={styles.MyRankDetails}>
+                  <CustomText style={styles.TourneyDetailsValue}>
+                    {'#'}
+                    {tournamentRank}
+                  </CustomText>
+                  <CustomText style={styles.TourneyDetailsHeading}>{'My Rank'}</CustomText>
+                </CustomView>
+              </CustomView>)}
+
+            {!!tournamentTotalEntries && !!tournamentRank && !!prizePool && !isBubbleRefund && (
               <CustomView style={styles.TourneyItemsContainer}>
                 <CustomView style={[styles.TourneyItems, styles.TotalEntries]}>
                   <SVGS.IcPlayer style={[styles.TourneyItemsIcon, styles.marginImage]} />
@@ -171,6 +224,12 @@ export const TourneyDetails = (props) => {
           }
         </CardView>
       )}
+      <RgInfoModal
+        title="Discount/Free Ticket Deduction"
+        subTitle="The value of discounted or free ticket used to enter the tournament will be deducted from the total winnings to show actual payout."
+        isVisible={isInfoModalVisible}
+        onModalHide={() => setIsInfoModalVisible(false)}
+      />
     </CustomView>
   )
 }

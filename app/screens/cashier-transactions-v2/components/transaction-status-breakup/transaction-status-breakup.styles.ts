@@ -22,7 +22,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   BoldText: {
     color: colors.palette.black80,
-    fontFamily: fonts.medium
+    fontFamily: fonts.semibold
   },
 
   TourneyCongratsText: {

@@ -1,4 +1,4 @@
-import { CashierTransactionListItem, CustomScrollView, CustomText, CustomView } from '@components'
+import { CashierTransactionListItem, CustomScrollView, CustomText, CustomView, GameplayListItemHeader } from '@components'
 import { BONUS_REWARD_SUB_TYPES, PRIZE_TYPES, TransactionType } from '@constants'
 import { useTheme } from '@theme'
 import { addCommasToNumber } from '@utils'
@@ -17,6 +17,7 @@ export const BonusRewardDetails = (props) => {
   const source = transaction.bonusSource || transactionDetails.subType
   const depositAmount = transactionDetails.depositAmount
   const { userName, bonusPercentage, rafType } = transactionDetails
+  const isInstantSplash = transaction?.transType === BONUS_REWARD_SUB_TYPES.SPLASH_PAYOUT
 
   const getDetails = () => {
     if (subTypeKey === BONUS_REWARD_SUB_TYPES.PERSONAL) {
@@ -27,7 +28,7 @@ export const BonusRewardDetails = (props) => {
       return {
         title: 'Applied Promo code',
         value: source,
-        extra: { title: 'Deposited amount', value: '\u20B9' + addCommasToNumber(depositAmount) },
+        extra: { title: 'Deposited amount', value: '\u20B9' + addCommasToNumber(depositAmount) }
       }
     }
     return null
@@ -38,16 +39,18 @@ export const BonusRewardDetails = (props) => {
   return (
     <CustomView style={styles.Container}>
       <CustomScrollView>
+        {isInstantSplash && <GameplayListItemHeader transaction={transaction} />}
         <CashierTransactionListItem
           title={cashierTransactionListItemData.title}
           transactionTime={cashierTransactionListItemData.time}
           amountText={cashierTransactionListItemData.amountText}
           amountSubText={cashierTransactionListItemData.amountSubText}
           amountType={cashierTransactionListItemData.amountType}
+          detailContainerStyle={isInstantSplash ? styles.DetailContainerStyle : null}
         />
         {!!rafType && !!bonusPercentage && <>
           <CustomView style={[styles.BonusRewardDetailsContainer, styles.BonusRewardDetails]}>
-            <CustomText style={styles.RAFDetails}>{transactionType === TransactionType.BONUS ? 'Bonus' : 'Reward'}{rafType === 'weekly' ? ` received at __BONUS_PERCENTAGE__% reward criteria from @__USER_NAME__ last week's gameplay`.replace('__BONUS_PERCENTAGE__', bonusPercentage).replace('__USER_NAME__', userName) : ' received at __BONUS_PERCENTAGE__% reward criteria'.replace('__BONUS_PERCENTAGE__', bonusPercentage)}</CustomText>
+            <CustomText style={styles.RAFDetails}>{transactionType === TransactionType.BONUS ? 'Bonus' : 'Reward'}{rafType === 'weekly' ? ' received at __BONUS_PERCENTAGE__% reward criteria from @__USER_NAME__ last week\'s gameplay'.replace('__BONUS_PERCENTAGE__', bonusPercentage).replace('__USER_NAME__', userName) : ' received at __BONUS_PERCENTAGE__% reward criteria'.replace('__BONUS_PERCENTAGE__', bonusPercentage)}</CustomText>
           </CustomView>
           <CustomView style={styles.Separator} />
         </>}

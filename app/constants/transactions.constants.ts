@@ -288,6 +288,12 @@ const TourneyWinRefundConfig = {
         transType: 'buy_in'
       },
       {
+        label: 'Bubble Refund',
+        subLabel: 'Tournament name __TOURNAMENT__',
+        active: true,
+        transType: 'bubble_refund'
+      },
+      {
         label: 'Re-buy/Re-entry',
         subLabel: 'Tournament name __TOURNAMENT__',
         active: true,
@@ -333,7 +339,8 @@ export enum TOURNAMENT_SUB_TYPES {
   BUY_IN_FEE = 'buy_in_fee',
   REBUY_FEE = 'rebuy_fee',
   BOUNTY = 'bounty',
-  BOUNTY_FEE = 'bounty_fee'
+  BOUNTY_FEE = 'bounty_fee',
+  BUBBLE_REFUND = 'bubble_refund'
 }
 
 export const TOURNAMENT_BUY_IN_KEYS = ['buy_in', 'buy_in_fee', 'rebuy_in', 'rebuy_fee', 'bounty', 'bounty_fee']
@@ -344,7 +351,8 @@ export enum BONUS_REWARD_SUB_TYPES {
   PERSONAL = 'personal',
   VOUCHER = 'voucher',
   TOURNAMENT = 'tournament',
-  AIC_RAKEBACK = 'aic_rakeback'
+  AIC_RAKEBACK = 'aic_rakeback',
+  SPLASH_PAYOUT= 'splash_payout'
 }
 
 const BonusConfig = {
@@ -589,7 +597,7 @@ export const TransactionsConfig = {
     // requestSubType: 'membership',
     amountType: '-',
     ...DefaultConfig
-  },
+  }
 }
 
 export const getTransactionStatusConfig = (type: TransactionType, status: string, transType: string) => {

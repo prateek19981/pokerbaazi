@@ -19,13 +19,15 @@ interface CashierTransactionListItemProps {
   subTypeKey?: string
   amountBeforeDiscount?: number
   customImage?: ImageType
+  detailContainerStyle?: ObjectType
+
 }
 
 export const CashierTransactionListItem = React.memo((props: CashierTransactionListItemProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { title, transactionTime, amountText, amountSubText, CustomIcon, containerStyle, isReward, amountType, leaderboardDetails, subTypeKey = '', amountBeforeDiscount = 0, customImage } = props
+  const { title, transactionTime, amountText, amountSubText, CustomIcon, containerStyle, isReward, amountType, leaderboardDetails, subTypeKey = '', amountBeforeDiscount = 0, customImage, detailContainerStyle } = props
 
   const isAicRakeback = subTypeKey === BONUS_REWARD_SUB_TYPES.AIC_RAKEBACK
 
@@ -51,8 +53,8 @@ export const CashierTransactionListItem = React.memo((props: CashierTransactionL
 
   return (
     <CustomView style={containerStyle}>
-      <CustomView style={styles.DetailsContainer}>
-        {customImage ? <CustomImage source={getImage(customImage)} resizeMode="contain" style={styles.AicIconLarge} /> : (!!CustomIcon && <CustomIcon style={styles.CustomIcon} />) }
+      <CustomView style={[styles.DetailsContainer, detailContainerStyle]}>
+        {customImage ? <CustomImage source={getImage(customImage)} resizeMode="contain" style={styles.IconLarge} /> : (!!CustomIcon && <CustomIcon style={styles.CustomIcon} />) }
         <CustomView style={styles.Flex1}>
           <CustomView style={styles.Heading}>
             <CustomText style={styles.HeadingText}>{title}</CustomText>

@@ -4,7 +4,7 @@ import React from 'react'
 import { makeStyles } from './cashier-transaction-gameplay-list-item.styles'
 
 import { DATE_FORMAT, getFormattedDate, images, isNumber } from '@utils'
-import { GAME_ID, GameVariantColorPresets, GameVariants } from '@constants'
+import { BONUS_REWARD_SUB_TYPES, GAME_ID, GameVariantColorPresets, GameVariants } from '@constants'
 import BuyInIcon from './assets/buyin_icon.svg'
 import BuyOutIcon from './assets/buyout_icon.svg'
 
@@ -86,6 +86,7 @@ export const GameplayListItemHeader = React.memo((props: { transaction }) => {
   const { subTypeKey, fantasyGroup } = transaction || {}
 
   const fantasyGroupContainerStyle = ofcGameTypeConfig[fantasyGroup]
+  const isInstantSplash = transaction?.transType === BONUS_REWARD_SUB_TYPES.SPLASH_PAYOUT
 
   return (
     <CustomView>
@@ -122,12 +123,14 @@ export const GameplayListItemHeader = React.memo((props: { transaction }) => {
                   : null}
           </CustomView>
         </CustomView>
-        <CustomView style={styles.RowCenter}>
-          <CustomImage source={getImage('blinds_icon')} style={styles.GameBlindsIcon} />
-          <CustomText style={styles.GameBlinds}>{transaction.stakes}</CustomText>
-        </CustomView>
+        {!!transaction.stakes && (
+          <CustomView style={styles.RowCenter}>
+            <CustomImage source={getImage('blinds_icon')} style={styles.GameBlindsIcon} />
+            <CustomText style={styles.GameBlinds}>{transaction.stakes}</CustomText>
+          </CustomView>
+        )}
       </CustomView>
-      {transaction.gameProgressStatus === 'ended'
+      {transaction.gameProgressStatus === 'ended' || isInstantSplash
         ? (
           <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.GameDottedLine}>
             ------------------------------------------------------------------------------------------------------------------------------

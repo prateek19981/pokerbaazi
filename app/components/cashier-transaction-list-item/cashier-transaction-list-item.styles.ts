@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native'
 import { fonts } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: any) => StyleSheet.create({
   Container: {
     marginVertical: 8,
     marginHorizontal: 16,
@@ -21,7 +21,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CustomIcon: {
     marginRight: 8
   },
-  AicIconLarge: {
+  IconLarge: {
     height: 32,
     width: 28.417,
     marginRight: 8

@@ -6,7 +6,7 @@ import { makeStyles } from './rg-info-modal.styles.ts'
 interface IRgInfoModal {
   isVisible: boolean
   onModalHide: FunctionType
-  headerImage: CustomImageSource
+  headerImage?: CustomImageSource
   title: string
   subTitle: string
 }

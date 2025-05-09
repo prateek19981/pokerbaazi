@@ -1711,5 +1711,6 @@ export const palette = {
   yellowCB: '#CBC5A3',
   yellowCC: '#CCB483',
   yellowB7: '#B7AD75',
-  yellowFEE: '#FEEF75'
+  yellowFEE: '#FEEF75',
+  gray5B: '#5B5B5B'
 }

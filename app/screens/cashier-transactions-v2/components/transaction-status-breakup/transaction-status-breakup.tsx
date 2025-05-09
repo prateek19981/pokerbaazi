@@ -68,9 +68,23 @@ export const TransactionStatusBreakup = (props: ViewStatusProps) => {
           data.dropDownList.map((item, index) => {
             const subLabel = item.subLabel?.replace('__TOURNAMENT__', transaction.tournament || 'tournament').replace('__SOURCE__', transaction.ticketSource || 'Source').replace('__BOUNS_SOURCE__', transaction.bonusSource) || ''
             return (
-              <CustomView key={`${item.transType}-${index}`} style={[styles.ItemContainer, isReward && styles.RewardBg, isTourneyWin && styles.TourneyWinBg, isAicTourny && styles.YellowBackground]}>
+              <CustomView
+                key={`${item.transType}-${index}`}
+                style={[
+                  styles.ItemContainer,
+                  isReward && styles.RewardBg,
+                  isTourneyWin && styles.TourneyWinBg,
+                  isAicTourny && styles.YellowBackground
+                ]}
+              >
                 <CustomText style={[styles.SubLabelText, StatusTextStyle]}>
-                  <BoldedText text={subLabel} shouldBeBold={transaction.tournament ? (isTourneyWin ? 'Congratulations!' : transaction.tournament) : transaction.bonusSource} BoldStyle={isTourneyWin ? styles.TourneyCongratsText : styles.BoldText} />
+                  <BoldedText
+                    text={subLabel}
+                    shouldBeBold={
+                      transaction.tournament ? (isTourneyWin ? 'Congratulations!' : transaction.tournament) : transaction.bonusSource || 'tournament'
+                    }
+                    BoldStyle={isTourneyWin ? styles.TourneyCongratsText : styles.BoldText}
+                  />
                 </CustomText>
               </CustomView>
             )

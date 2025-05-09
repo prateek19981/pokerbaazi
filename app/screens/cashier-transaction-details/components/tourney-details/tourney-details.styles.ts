@@ -80,10 +80,13 @@ export const makeStyles = (colors: any) =>
       borderColor: colors.palette.greyF2,
       borderWidth: 1,
       marginTop: 16,
-      paddingVertical: 22,
-      paddingHorizontal: 20,
+      paddingVertical: 16,
+      paddingHorizontal: 16
+    },
+    MyWinningsSubContainer: {
       flexDirection: 'row',
-      alignItems: 'center'
+      alignItems: 'center',
+      marginBottom: 7
     },
 
     MyWinningDetails: {
@@ -291,5 +294,74 @@ export const makeStyles = (colors: any) =>
     },
     AicStripStyle: {
       marginHorizontal: 16
+    },
+    DottedLine: {
+      color: colors.palette.greyD0,
+      fontSize: 20,
+      opacity: 0.5
+    },
+    BottomContainer: {
+      gap: 12,
+      marginTop: 7
+    },
+    TotalWinningContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center'
+    },
+    TotalWinningText: {
+      color: colors.palette.gray5B,
+      fontSize: 12,
+      lineHeight: 16
+    },
+    TotalWinningVal: {
+      color: colors.palette.gray5B,
+      fontSize: 12,
+      lineHeight: 16,
+      fontFamily: fonts.medium
+    },
+    PromoBuyInDeductionContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center'
+    },
+    NetWinningContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center'
+    },
+    NetWinningText: {
+      color: colors.palette.black00,
+      fontFamily: fonts.bold,
+      fontSize: 12,
+      lineHeight: 16
+    },
+    DayLimitInfoIcon: {
+      height: 12,
+      width: 12
+    },
+    MiddleContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+      justifyContent: 'center'
+    },
+    MyWinningsContainerNoPromo: {
+      paddingVertical: 20
+    },
+    MyRankContainer: {
+      backgroundColor: colors.palette.blueF4,
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginTop: 16,
+      paddingVertical: 16,
+      paddingHorizontal: 16,
+      borderRadius: 8,
+      borderColor: colors.palette.greyF2,
+      borderWidth: 1
+    },
+    MyRankDetails: {
+      marginLeft: 7
     }
+
   })
