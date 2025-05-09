@@ -37,6 +37,7 @@ export type FirestoreUserDataType = {
     user_rank: number
     winnings: number
   }[]
+  trophiesTutorialCount: number
   npc_freeroll_prize?: {
     tournament_id: number
     tournament_name: string

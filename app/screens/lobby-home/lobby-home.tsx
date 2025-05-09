@@ -264,6 +264,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     if (isFocused) {
       store.AppStateStore.fetchGlobalGameData()
       store.AppInboxStore.clearStore()
+      store.TrophyCabinetStore.fetchAwardsAvailable(store.AuthStore.userId)
       getRequiredDetails(isInitialDataFetched.current)
       isInitialDataFetched.current = true
       hardwareBackListener.current = BackHandler.addEventListener('hardwareBackPress', onBackPress)

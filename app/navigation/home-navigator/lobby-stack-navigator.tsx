@@ -574,7 +574,7 @@ export const LobbyStackNavigator = !Device.isFull
 
           {/* Trophy and Cabinet */}
           <LobbyStack.Screen name="TrophyAndCabinet" getComponent={() => getScreen('TrophyAndCabinet')} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="TrophyEvents" getComponent={() => Screens.TrophyEvents} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="TrophyEvents" getComponent={() => getScreen('TrophyEvents')} options={styles.mainScreenConfig} />
 
           {/* NPC */}
           <LobbyStack.Screen name="NpcAllStateLeaderboard" getComponent={() => Screens.AllStateLeaderboard} options={styles.mainScreenConfig} />

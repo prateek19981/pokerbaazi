@@ -1,4 +1,6 @@
 import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData, TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services'
+import { getImage } from '@assets'
+import { useNavigation } from '@react-navigation/native'
 import { CustomFastText, CustomImage, CustomTouchableOpacity, onPressInfo } from '@components'
 import { GameVariants, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT, TOURNEY_LIST_STATUS, HEADER_HEIGHT } from '@constants'
 import { useStores } from '@models'
@@ -10,6 +12,7 @@ import { ImageStyle, ScrollView, StyleSheet, TextStyle, View, ViewStyle } from '
 import Reanimated, { Extrapolation, interpolate, SharedValue, useAnimatedStyle } from 'react-native-reanimated'
 import { TTourneyDetailsV2Type } from '../../../models/home-tourney-v2'
 import { PokerGameUtils } from '../../../screens/poker-tables/poker-table-main/utils'
+import { MSITE_PAGES } from '../../../screens/m-site/m-site-pages'
 
 const styles = StyleSheet.create({
   TournamentNameOuter: {
@@ -71,7 +74,8 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 8
+    paddingHorizontal: 8,
+    flexDirection: 'row'
   } as ViewStyle,
 
   TagText: {
@@ -79,6 +83,12 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.palette.white
   } as TextStyle,
+
+  InfoIcon: {
+    width: 12,
+    height: 12,
+    marginLeft: 4
+  } as ImageStyle,
 
   DealMakingContainer: {
     width: '100%'
@@ -96,25 +106,34 @@ const styles = StyleSheet.create({
 interface ITournamentTagProps {
   label: string
   onPress?: () => void
+  showInfoIcon?: boolean
 }
 
-const TournamentTag: FC<ITournamentTagProps> = ({ label, onPress }): JSX.Element => (
+const TournamentTag: FC<ITournamentTagProps> = ({ label, onPress, showInfoIcon }): JSX.Element => (
   <CustomTouchableOpacity style={styles.TagContainer} onPress={onPress} disabled={!onPress}>
     <CustomFastText style={styles.TagText}>{label}</CustomFastText>
+    {showInfoIcon ? <CustomImage style={styles.InfoIcon} source={getImage('image_info')} /> : null}
   </CustomTouchableOpacity>
 )
 
 interface ITrophyTagProps {
   tourney: TourneyType
+  navigation: any
 }
 
 const TrophyTag = (props: ITrophyTagProps): JSX.Element | null => {
   const store = useStores()
   const isTrophyCabinetEnabled = store.AppStaticConfigStore?.trophyCabinetConfig?.enabled
 
-  const { tourney } = props
+  const { tourney, navigation } = props
 
   const [trophyIcon, setTrophyIcon] = useState(tourney?.trophyIcon)
+
+  const onPress = (): void => {
+    navigation.navigate('MSite', {
+      mSiteFileName: MSITE_PAGES.TROPHY_CABINET
+    })
+  }
 
   const updateTrophyIcon = async (): Promise<void> => {
     const _trophyIcon = await store.TrophyCabinetStore.fetchTourneyDetailsTrophyIcon(tourney?.tourneyId)
@@ -129,7 +148,7 @@ const TrophyTag = (props: ITrophyTagProps): JSX.Element | null => {
 
   if (!isTrophyCabinetEnabled || !trophyIcon) return null
 
-  return <TournamentTag label={'Trophy Event'} />
+  return <TournamentTag label={'Trophy/Medal Event'} onPress={onPress} showInfoIcon={true} />
 }
 
 const getSeatsLabel = (numberOfSeats: number): string => {
@@ -154,6 +173,7 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
   const { scrollY, tourney, tourneyDetails, showBubbleProtectionModal } = props
   const { tourneyName = '', tourneyShortName = '' } = props?.tourney || {}
   const store = useStores()
+  const navigation = useNavigation()
 
   const { specialTourneyData } = store.AppStaticConfigStore?.tournamentConfig || {}
   const isTrophyCabinetEnabled = store.AppStaticConfigStore?.trophyCabinetConfig?.enabled
@@ -218,8 +238,8 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
           style={styles.TagScrollContainer}
           contentContainerStyle={styles.TagScrollContentContainer}
         >
+          <TrophyTag tourney={tourney} navigation={navigation} />
           {isDealVisible ? <TournamentTag label={dealDone ? 'Deal Agreed' : 'Deal'} onPress={onDealPress} /> : null}
-          <TrophyTag tourney={tourney} />
           {isBubbleProtectionAllowed ? <TournamentTag label={'Bubble Protection'} onPress={showBubbleProtectionModal} /> : null}
           {isTournamentPrizePoolOverlay && !isPSLTourney ? <TournamentTag label={'Overlay'} /> : null}
           {seatsLabel ? <TournamentTag label={seatsLabel} /> : null}

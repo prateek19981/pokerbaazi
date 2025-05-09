@@ -292,6 +292,7 @@ export const palette = {
   blackT30: 'rgba(0, 0, 0, 0.30)',
   black35: 'rgba(0, 0, 0, 0.35)',
   black42: 'rgba(0, 0, 0, 0.42)',
+  black040: 'rgba(0, 0, 0, 0.40)',
   black50: 'rgba(0, 0, 0, 0.50)',
   black55: 'rgba(0, 0, 0, 0.55)',
   black60: 'rgba(0, 0, 0, 0.60)',
@@ -1434,6 +1435,7 @@ export const palette = {
   yellow25108: 'rgba(251, 169, 40, 0.08)',
   yellowE6: '#FEF9E6',
   yellowF7: '#F7D955',
+  yellowF714: '#f7d95514',
   yellowF729: '#F7D95529',
   yellowFBE: '#FBEDCD',
   yellowFFE1: '#FFE182',
@@ -1481,6 +1483,7 @@ export const palette = {
   yellowAE7F: '#AE7F1E',
   yellowFBE2: '#FBE27D',
   yellowEC: '#ECB22D',
+  yellowE73: '#E7C3B8',
 
   blue041B: '#041b6714',
   cyan2C: '#2C98FF',

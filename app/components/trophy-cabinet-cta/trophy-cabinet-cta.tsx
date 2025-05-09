@@ -13,12 +13,13 @@ import { styles } from './trophy-cabinet-cta.styles'
 interface TrophyCabinetCTAProps {
   isSelf?: boolean
   userId?: number
+  userName?: string
 }
 
 export const TrophyCabinetCTA = observer((props: TrophyCabinetCTAProps) => {
   const store = useStores()
   const navigation = useNavigation()
-  const { isSelf, userId = store.AuthStore.userId } = props
+  const { isSelf, userName, userId = store.AuthStore.userId  } = props
 
   const fetchData = async (): Promise<void> => {
     await store.TrophyCabinetStore.fetchAwardsAvailable(userId)
@@ -31,7 +32,7 @@ export const TrophyCabinetCTA = observer((props: TrophyCabinetCTAProps) => {
 
   const isTrophyAvailable = store.TrophyCabinetStore.isTrophyAvailable
   const hasArrangedTrophies = store.TrophyCabinetStore.hasArrangedTrophies
-  const exploreText = isSelf ? (isTrophyAvailable ? 'Your Collection, Your Glory' : 'Explore Your Cabinet') : 'Checkout Their Cabinet'
+  const exploreText = isSelf ? (isTrophyAvailable ? 'Your Collection, Your Glory' : 'Explore Your Cabinet') : `${userName} Cabinet`
   const subText = isSelf
     ? isTrophyAvailable
       ? 'Checkout & Customize Your Cabinet'
@@ -45,8 +46,8 @@ export const TrophyCabinetCTA = observer((props: TrophyCabinetCTAProps) => {
         ? getImage('mini_cabinet_cta_empty')
         : getImage('trophy_cta')
 
-  const onPressNavigate = (screen: string, userId: number) => {
-    screen && navigation.navigate(screen, { userId })
+  const onPressNavigate = (screen: string, userId: number, userName: string) => {
+    screen && navigation.navigate(screen, { userId, userName })
   }
 
   return !isSelf && !isTrophyAvailable
@@ -59,14 +60,13 @@ export const TrophyCabinetCTA = observer((props: TrophyCabinetCTAProps) => {
         >
           <CustomView style={styles.ContainerWrapper}>
             <CustomView style={styles.TitleTextContainer}>
-              <Text style={styles.MainTextStyle}>{exploreText}</Text>
-              <CustomPressable
-                onPress={() => {
-                  navigation.navigate('MSite', {
-                    mSiteFileName: MSITE_PAGES.TROPHY_CABINET
-                  })
-                }}
-                style={styles.IconWrapper}
+              <Text style={styles.MainTextStyle} numberOfLines={1}>{exploreText}</Text>
+              <CustomPressable onPress={() => {
+                navigation.navigate('MSite', {
+                  mSiteFileName: MSITE_PAGES.TROPHY_CABINET
+                })
+              }}
+              style={styles.IconWrapper}
               >
                 <Icon name="tool-tip-ofc" size={16} color={colors.palette.white} />
               </CustomPressable>
@@ -78,7 +78,7 @@ export const TrophyCabinetCTA = observer((props: TrophyCabinetCTAProps) => {
                 trackEventCleverTap(TRACK_EVENTS.TROPHIES_GO_TO_CABINET_BANNER_CLICKED, StoreRef.store?.AuthStore, {
                   state: isSelf
                 })
-                onPressNavigate('TrophyAndCabinet', userId)
+                onPressNavigate('TrophyAndCabinet', userId, userName )
               }}
             >
               <Text style={styles.ButtonText}>{buttonText}</Text>
@@ -97,7 +97,7 @@ export const TrophyCabinetCTA = observer((props: TrophyCabinetCTAProps) => {
             }`}
             style={styles.TrophyImageContainer}
           >
-            <CustomImage resizeMode="contain" source={imageSource} style={styles.CabinetImageStyle} />
+            <CustomImage resizeMode="cover" source={imageSource} style={styles.CabinetImageStyle} />
           </CustomView>
         </CustomImageBackground>
       </CustomView>

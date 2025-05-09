@@ -27,6 +27,7 @@ interface TrophyAndCabinetProps {
   route: {
     params: {
       userId?: number
+      userName?: number
     }
   }
 }

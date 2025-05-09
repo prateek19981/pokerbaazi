@@ -457,9 +457,9 @@ const getScreenResource = (key: ScreenType): JSX.Element | null => {
     case 'NPSNewUpdates':
       return require('./nps-new-updates/nps-new-updates').NPSNewUpdates
     case 'TrophyAndCabinet':
-      return require('./trophy-and-cabinets/trophy-and-cabinet').TrophyAndCabinet
+      return require('./trophy-and-cabinets/trophy-and-cabinet-wrapper').TrophyCabinetWrapper
     case 'TrophyEvents':
-      return require('./trophy-events/trophy-events').TrophyEvents
+      return require('./trophy-events/trophy-events-wrapper').TrophyEventsWrapper
     case 'AicCongratulations':
       return require('./aic-congratulations/aic-congratulations-screen').AicCongratulations
     case 'PokerTvCategories':

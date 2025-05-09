@@ -50,8 +50,6 @@ export const styles = StyleSheet.create({
   },
 
   DropZone: {
-    // justifyContent: 'space-between'
-    // alignItems: 'center'
   },
 
   CarouselContainer: { marginBottom: Device.isIOS ? Device.horizontalScale(90) : Device.horizontalScale(85), zIndex: 1 },
@@ -226,5 +224,12 @@ export const styles = StyleSheet.create({
 
   ActivityIndicator: { marginBottom: 25 },
 
-  LoaderText: { fontSize: 16, fontFamily: fonts.medium, opacity: 0.32, color: palette.white }
+  LoaderText: { fontSize: 16, fontFamily: fonts.medium, opacity: 0.32, color: palette.white },
+
+  CabinetSectionContainer: {
+    paddingHorizontal: Device.horizontalScale(9),
+    paddingBottom: Device.horizontalScale(1),
+    paddingTop: Device.horizontalScale(9),
+    height: Device.horizontalScale(Device.screenHeight / 2.0)
+  }
 })

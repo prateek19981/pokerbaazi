@@ -83,6 +83,8 @@ type ExtraParamsType = {
   goBackRoute?: string | null
   goBackRouteParams?: string | null
   mSiteFileName?: string
+  userId?: number
+  userName?: string
 }
 
 type RedirectionParamsType = {

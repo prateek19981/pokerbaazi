@@ -20,7 +20,7 @@ import {
 } from './cabinet-utils'
 import { DraggableTrophy } from './draggable-trophy'
 import { DropZone } from './drop-zone-component'
-import { ArrowLottiePlayer, HandLottiePlayer, IntroComponent, TutorialOverlay } from '../components'
+import { HandLottiePlayer, IntroComponent, TutorialOverlay } from '../components'
 import { getImage } from '@assets'
 import { ShareOptions } from 'react-native-share'
 
@@ -142,7 +142,7 @@ export const MainComponent = observer((props: MainComponentProps) => {
   }
 
   const onPressShare = (): void => {
-    trackEventCleverTap(TRACK_EVENTS.TROPHY_CABINET_SHARED, StoreRef.store?.AuthStore, {cabinet: true, trophy: false})
+    trackEventCleverTap(TRACK_EVENTS.TROPHY_CABINET_SHARED, StoreRef.store?.AuthStore, { cabinet: true, trophy: false })
     setIsShareModalOpen(true)
     setTimeout(captureScreenAndShare, 100)
   }
@@ -251,7 +251,7 @@ export const MainComponent = observer((props: MainComponentProps) => {
             <ViewShot ref={viewShotRef} options={{ format: 'jpg', quality: 0.8 }}>
               {isShareModalOpen && <CustomImage source={getImage('trophy_background_image_new')} style={styles.BackGroundImage} />}
               <CustomImage source={getImage('trophy_empty_cabinet_shelf')} style={styles.SelfImage} resizeMode={'cover'} />
-              <CustomView style={{paddingHorizontal: Device.horizontalScale(9), paddingBottom: Device.horizontalScale(1), paddingTop: Device.horizontalScale(9), height: Device.horizontalScale(Device.screenHeight / 2.0)}}>
+              <CustomView style={styles.CabinetSectionContainer}>
                 <CustomView style={styles.CabinetDropSection}>
                   {dragItem.map((item, index) => (
                     <CustomView

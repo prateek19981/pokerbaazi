@@ -51,7 +51,6 @@ export const PoyLeaderboardDrawerTile: FC<IPoyLeaderboardDrawerTileProps> = obse
   return (
     Device.isFull ?
       <>
-        <CustomPlotlineWidget testID={'lobby_drawer_poy_top'} />
         <CustomView style={[styles.PoyLeaderboardRankContainer, isAicMember && styles.TransparentBackground]}>
           <CustomView style={[styles.PoyLeaderboardContainer, isAicMember && styles.TransparentBackground]}>
             {rank
@@ -97,7 +96,6 @@ export const PoyLeaderboardDrawerTile: FC<IPoyLeaderboardDrawerTileProps> = obse
           </CustomView>
           {!rank ? <CustomFastText style={styles.NoRankDesc}>{entryPoints?.noRankMessage}</CustomFastText> : null}
         </CustomView>
-        <CustomPlotlineWidget testID={'lobby_drawer_poy_bottom'} />
       </>
       : null
   )

@@ -84,7 +84,15 @@ export const makeStyles = createStyleSheet((colors, _isDark) => ({
     height: 78,
     position: 'absolute',
     bottom: -26,
-    right: '30%'
-  } as ImageStyle
+    right: '30%',
+    zIndex: 0
+  } as ImageStyle,
+
+  bannerContainer: {
+    flexGrow: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    zIndex: 1
+  } as ViewStyle
 
 }))

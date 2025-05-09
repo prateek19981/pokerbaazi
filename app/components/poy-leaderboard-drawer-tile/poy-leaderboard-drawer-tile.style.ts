@@ -5,6 +5,7 @@ export const makeStyles = createStyleSheet((colors) => ({
   PoyLeaderboardRankContainer: {
     borderRadius: 8
   },
+
   PoyLeaderboardContainer: {
     borderWidth: 0.5,
     borderColor: colors.palette.grey08,
@@ -12,6 +13,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     borderRadius: 8,
     paddingVertical: 8
   },
+
   TopContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -39,6 +41,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     flexDirection: 'row',
     alignItems: 'center'
   },
+
   RankContainer: {
     justifyContent: 'center',
     overflow: 'hidden',
@@ -46,12 +49,14 @@ export const makeStyles = createStyleSheet((colors) => ({
     paddingVertical: 6,
     paddingHorizontal: 8
   },
+
   RankChangeValue: {
     textAlign: 'center',
     fontSize: 12,
     color: colors.palette.white,
     fontFamily: fonts.semibold
   } as TextStyle,
+
   RankText: {
     textAlign: 'center',
     fontSize: 10,
@@ -76,16 +81,19 @@ export const makeStyles = createStyleSheet((colors) => ({
     width: 12,
     height: 12
   },
+
   Circle: {
     backgroundColor: colors.palette.white004,
     borderRadius: 8,
     padding: 4,
     marginLeft: 4
   },
+
   RankBottomContainer: {
     paddingLeft: 8,
     paddingRight: 4
   },
+
   NoRankContainer: {
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -111,6 +119,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     padding: 5,
     marginLeft: 4
   },
+
   TransparentBackground: {
     borderColor: colors.palette.grey08,
     borderWidth: 1

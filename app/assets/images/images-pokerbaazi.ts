@@ -650,6 +650,7 @@ export const AllImages = [
   'poy_leaderboard_career_tile',
   'image_poy_money',
   'poy-image',
+  'poy-text-25',
   // ReKyc
   'image_orange_warning',
   'image_red_warning',
@@ -813,6 +814,8 @@ export const AllImages = [
   'mini_cabinet_cta_empty',
   'mini_cabinet_cta_full',
   'trophy_cta',
+  'trophy_cabinet_text',
+  'trophy_cabinet_drawer_ingress',
 
   // NPS Career
   'image_nps_skill_card_header_bg_dark',
@@ -1702,6 +1705,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
 
     case 'warning-white-border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/warning-white-border.webp`)
     case 'poy-image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/poy-image.webp`)
+    case 'poy-text-25': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poy-leaderboard/poy-text.webp`)
 
     // NPS
     case 'image_nps_rank_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/rank.webp`)
@@ -1909,10 +1913,12 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'trophy_cabinet_msite': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/trophy-cabinet-msite.webp`)
 
     // trophy cta
-    case 'mini_cabinet_cta_empty': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/mini-cabinet-cta-empty.webp`)
-    case 'mini_cabinet_cta_full': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/mini-cabinet-cta-full.webp`)
-    case 'trophy_cta': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/trophy-cta.webp`)
+    case 'mini_cabinet_cta_empty': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/mini-cabinet-cta-empty-new.webp`)
+    case 'mini_cabinet_cta_full': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/mini-cabinet-cta-full-new.webp`)
+    case 'trophy_cta': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/trophy-cta-new.webp`)
     case 'explore_trophies_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/explore-trophies-bg.webp`)
+    case 'trophy_cabinet_text': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/trophy-cabinet-text.webp`)
+    case 'trophy_cabinet_drawer_ingress': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/digital-cabinet/drawer-header-cabinet-ingress.webp`)
 
     // NPS Career
     case 'image_2025': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/game-career/image-2025.webp`)

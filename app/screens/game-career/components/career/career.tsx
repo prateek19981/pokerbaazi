@@ -95,7 +95,7 @@ const CareerComponent: FC<ICareerProps> = (props) => {
 
   return (
     <Reanimated.View style={styles.Container} entering={enteringEffect}>
-      {(enabled && selectedTopFilter === CareerStatsFilterType.ALL_TIME) ? <TrophyCabinetCTA isSelf={isSelf} userId={userId} /> : null}
+      {(enabled && selectedTopFilter === CareerStatsFilterType.ALL_TIME) ? <TrophyCabinetCTA isSelf={isSelf} userId={userId} userName={careerData?.userName} /> : null}
       {!!currentUser?.rank && isSelf && (selectedTopFilter === CareerStatsFilterType.POY25) &&  <PoyLeaderboardHomeTile
         userName={currentUser?.username}
         state={currentUser?.location}

@@ -4,7 +4,7 @@ import { StyleSheet, ViewStyle, ImageStyle, TextStyle } from 'react-native'
 
 export const WIDTH = Device.screenWidth
 export const HEIGHT = Device.screenHeight
-export const HEIGHT_SCALE  = Device.windowHeight / 780
+export const HEIGHT_SCALE = Device.windowHeight / 780
 export const WIDTH_SCALE = Device.windowWidth / 360
 
 export const styles = StyleSheet.create({
@@ -14,27 +14,33 @@ export const styles = StyleSheet.create({
     borderRadius: 20,
     overflow: 'hidden'
   } as ViewStyle,
+
   BackgroundImage: {
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 16
+    paddingLeft: 16,
+    paddingTop: 16
   } as ImageStyle,
+
   BackgroundImageStyle: {
     borderRadius: 20
   } as ImageStyle,
+
   MainTextStyle: {
     fontSize: 14,
     fontFamily: fonts.bold,
     color: colors.palette.white,
     lineHeight: 20
   } as TextStyle,
+
   SubTextStyle: {
     fontSize: 11,
     fontFamily: fonts.regular,
     color: colors.palette.greyD3D,
     marginTop: 4
   } as TextStyle,
+
   ButtonStyle: {
     backgroundColor: colors.palette.white,
     borderRadius: 8,
@@ -46,6 +52,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignSelf: 'flex-start'
   } as ViewStyle,
+
   ButtonText: {
     fontSize: 12,
     fontFamily: fonts.semibold,
@@ -53,38 +60,44 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 4,
     lineHeight: 24
   } as TextStyle,
+
   CabinetImageContainer: {
-    flexGrow: 1,
-    width: 96 * WIDTH_SCALE,
+    width: 100 * WIDTH_SCALE,
     height: 100 * WIDTH_SCALE,
-    maxWidth: 96 * WIDTH_SCALE,
+    maxWidth: 100 * WIDTH_SCALE,
     maxHeight: 100 * WIDTH_SCALE
   } as ViewStyle,
+
   TrophyImageContainer: {
-    height: Device.horizontalScale(90),
-    width: Device.horizontalScale(88),
-    alignSelf: 'flex-end'
+    width: 88 * WIDTH_SCALE,
+    height: 88 * WIDTH_SCALE,
+    maxWidth: 88 * WIDTH_SCALE,
+    maxHeight: 88 * WIDTH_SCALE
   } as ViewStyle,
+
   TrophyImageStyle: {
     width: '100%',
     height: '100%',
     position: 'absolute'
   } as ImageStyle,
+
   CabinetImageStyle: {
     width: '100%',
     height: '100%'
   } as ImageStyle,
+
   TitleTextContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'flex-start',
     width: '90%'
   } as ViewStyle,
+
   IconWrapper: {
-    marginLeft: 2,
-    marginTop: 2
+    marginLeft: 4
   } as ViewStyle,
+
   ContainerWrapper: {
-    flex: 1,
-    marginTop: 16
+    flex: 1
   }
 })

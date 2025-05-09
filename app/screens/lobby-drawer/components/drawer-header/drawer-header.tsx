@@ -7,6 +7,7 @@ import {
   CustomImage,
   CustomImageBackground,
   CustomLinearGradient,
+  CustomPlotlineWidget,
   CustomTouchableOpacity,
   CustomView,
   Icon,
@@ -14,11 +15,13 @@ import {
   PoyLeaderboardDrawerTile
 } from '@components'
 import { getImage } from '@assets'
-import { useStores } from '@models'
+import { StoreRef, useStores } from '@models'
 import { colors, useTheme } from '@theme'
 import { images } from '@utils'
 
 import { makeStyles } from './drawer-header.styles'
+import { TrophyCabinetDrawerTileSmall } from '../../../../components/trophy-cabinet-drawer-tile'
+import { PoyLeaderboardDrawerTileSmall } from '../../../../components/poy-leaderboard-drawer-tile-small'
 
 interface DrawerHeaderProps {
   section: LobbyDrawerSectionType
@@ -30,20 +33,34 @@ const AIC_GRADIENT_COLORS = [colors.palette.brown200, colors.palette.orange61]
 
 export const DrawerHeader: FC<DrawerHeaderProps> = observer(({ onPressNavigateToScreen, closeDrawer }) => {
   const store = useStores()
-
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const { avatarImage, userNickname, activeAvatar, avatarExternalImage } = store.AuthStore
   const { isUsernameChangeAllowed, reKycStatus } = store.UserStore
+  const { hasArrangedTrophies, isTrophyAvailable } = store.TrophyCabinetStore
 
   const aicMemberData = store.AICStore.aicMemberData
   const isAicActiveMember = aicMemberData?.aicActiveMember
   const WrapperComponent = isAicActiveMember ? CustomLinearGradient : CustomView
 
-  const onAvatarPress = useRef(() => onPressNavigateToScreen({ redirectionType: 'SCREEN', redirectionParams: { redirectionUrl: 'DrawerMyInfo' } })).current
+  const onAvatarPress = useRef(() =>
+    onPressNavigateToScreen({ redirectionType: 'SCREEN', redirectionParams: { redirectionUrl: 'DrawerMyInfo' } })
+  ).current
 
-  const onEditIconPress = useRef(() => onPressNavigateToScreen({ redirectionType: 'SCREEN', redirectionParams: { redirectionUrl: 'DrawerMyInfo' } })).current
+  const onCabinetPress = useRef(() =>
+    onPressNavigateToScreen({
+      redirectionType: 'SCREEN',
+      redirectionParams: {
+        redirectionUrl: 'TrophyAndCabinet',
+        extraParams: { userId: StoreRef.store?.AuthStore.userId, userName: StoreRef.store?.AuthStore.userNickname }
+      }
+    })
+  ).current
+
+  const onEditIconPress = useRef(() =>
+    onPressNavigateToScreen({ redirectionType: 'SCREEN', redirectionParams: { redirectionUrl: 'DrawerMyInfo' } })
+  ).current
 
   return (
     <WrapperComponent
@@ -91,7 +108,22 @@ export const DrawerHeader: FC<DrawerHeaderProps> = observer(({ onPressNavigateTo
             <Icon name={'more-arrow'} size={16} color={colors.palette.white} />
           </View>
         </CustomTouchableOpacity>
-        <PoyLeaderboardDrawerTile onNavigateToScreen={closeDrawer} />
+        <CustomPlotlineWidget testID={'lobby_drawer_poy_top'} />
+        {!isTrophyAvailable
+          ? (
+            <PoyLeaderboardDrawerTile onNavigateToScreen={closeDrawer} />
+          )
+          : (
+            <View style={styles.bannerContainer}>
+              <PoyLeaderboardDrawerTileSmall onNavigateToScreen={closeDrawer} />
+              <TrophyCabinetDrawerTileSmall
+                hasArrangedTrophies={hasArrangedTrophies}
+                isAicMember={aicMemberData?.aicActiveMember}
+                onPressCabinet={onCabinetPress}
+              />
+            </View>
+          )}
+        <CustomPlotlineWidget testID={'lobby_drawer_poy_bottom'} />
         {isAicActiveMember && <CustomImage source={getImage('image_aic_transparent')} style={styles.AicTransparentImage} />}
       </CustomImageBackground>
     </WrapperComponent>
