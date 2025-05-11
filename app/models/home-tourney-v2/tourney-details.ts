@@ -462,42 +462,16 @@ const tourneyDetailsActions = (self) => ({
     }
   }),
 
-  getTourneyTickets: flow(function *(forceFetch: boolean = false) {
+  getTourneyTickets: flow(function *() {
     Logger.info(`TourneyDetailsV2::getTourneyTickets - connectorConnected: ${self.connector?.connected}`)
     try {
       yield self.joinTourneyLobby({ from: 'getTourneyTickets', timestamp: Date.now() })
       Logger.info(`TourneyDetailsV2::getTourneyTickets - getTourneyTickets: ${self.room?.getTourneyTickets}`)
       if (self.room?.getTourneyTickets) {
-        const shouldRequest: boolean =
-          forceFetch ||
-          !self.tourneyTickets ||
-          Date.now() > self.lastFetchedTimestampTourneyTickets + TOURNEY_REQUESTS_CACHE_DURATION[TOURNEY_REQUESTS.TOURNEY_TICKETS]
-        Logger.info(
-          '\nTourneyDetailsV2::getTourneyTickets - CACHE_CHECK',
-          JSON.stringify(
-            {
-              lastFetchedTimestamp: self.lastFetchedTimestampTourneyTickets,
-              currentTime: Date.now(),
-              cacheDuration: `${TOURNEY_REQUESTS_CACHE_DURATION[TOURNEY_REQUESTS.TOURNEY_TICKETS]}ms`,
-              timeElapsed: `${Date.now() - self.lastFetchedTimestampTourneyTickets}ms`,
-              shouldRequest,
-              forceFetch
-            },
-            null,
-            2
-          )
-        )
-
-        if (shouldRequest) {
-          Logger.info('TourneyDetailsV2::getTourneyTickets - FETCHING_NEW')
-          const result = yield self.room.getTourneyTickets({ user_id: self.rootStore.AuthStore.userId })
-          if (result?.tickets) {
-            self.lastFetchedTimestampTourneyTickets = Date.now()
-            return result.tickets as ITicketsData[]
-          }
-        } else {
-          Logger.info('TourneyDetailsV2::getTourneyTickets - RETURN_FROM_CACHE')
-          return self.tourneyTickets as ITicketsData[]
+        Logger.info('TourneyDetailsV2::getTourneyTickets - FETCHING_NEW')
+        const result = yield self.room.getTourneyTickets({ user_id: self.rootStore.AuthStore.userId })
+        if (result?.tickets) {
+          return result.tickets as ITicketsData[]
         }
       }
     } catch (error) {
