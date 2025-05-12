@@ -837,13 +837,9 @@ const tourneyDetailsActions = (self) => ({
   openTableWithUserId: flow(function *(userId: number) {
     Logger.info(`TourneyDetailsV2::openTableWithUserId - connectorConnected: ${self.connector?.connected} - userId: ${userId}`)
     try {
-      if (!userId) {
-        self.showSnackbarError('Unable to locate user')
-        return
-      }
       self.rootStore?.setIsTableOpening(true)
       yield self.joinTourneyLobby({ from: 'openTableWithUserId', timestamp: Date.now() })
-      if (self.room?.observeTableRequest && userId) {
+      if (self.room?.observeTableRequest) {
         const result: IObserveTable = yield self.room.observeTableRequest({ userId })
         if (result?.isSuccess && result?.tableId && result?.serverAddress && result?.roomName) {
           const isOpenTable = self.rootStore.PokerTables.openTablesRoomIds.includes(result.roomName)
@@ -872,7 +868,7 @@ const tourneyDetailsActions = (self) => ({
         }
       }
     } catch (error) {
-      Logger.error('TourneyDetailsV2::openTableWithUserId - error:', error)
+      Logger.error(`TourneyDetailsV2::openTableWithUserId - userId: ${userId} - error:`, error)
     }
 
     // Showing error as something has gone wrong if reached here

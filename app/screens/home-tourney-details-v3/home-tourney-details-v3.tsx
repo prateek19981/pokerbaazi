@@ -209,7 +209,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     tourneyDetails?.openTableWithRoomId(roomId)
   }).current
 
-  const openTableWithUserId = useRef(async (userId: number): Promise<void> => {
+  const openTableWithUserId = useRef(async (userId: number = 0): Promise<void> => {
     await tourneyDetails?.openTableWithUserId(userId)
   }).current
 
@@ -249,7 +249,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
         break
       }
       case TOURNEY_DETAILS_STATUS.OBSERVE_TABLE: {
-        openTableWithRoomId()
+        openTableWithUserId()
         break
       }
       case TOURNEY_DETAILS_STATUS.BUY_CHIPS: {
