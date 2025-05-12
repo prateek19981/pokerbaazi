@@ -1,5 +1,5 @@
 import { SVGS } from '@assets'
-import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData, ITicketsData, IUserTourneyStatus } from '@baazi-games/connector-services'
+import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData, ITicketsData, IUserTourneyStatus, translate as cTranslate } from '@baazi-games/connector-services'
 import {
   CustomFastText,
   CustomPressable,
@@ -24,7 +24,7 @@ import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/n
 import { Logger } from '@services'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { deeplinkNavigate, images, REDIRECTION_TYPE, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { deeplinkNavigate, images, RootNavigation, REDIRECTION_TYPE, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FunctionComponent, JSX, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { InteractionManager, Pressable, View } from 'react-native'
@@ -32,7 +32,7 @@ import { ICreateTourneyNGE, TTourneyDetailsV2Type } from '../../models/home-tour
 import { TOURNEY_REQUESTS, TTourneyRequestsReturnType } from '../../models/home-tourney-v2/tourney-details'
 import { HomeTourneyDetailsTopNavigatorV2 } from '../../navigation/home-tourney-details-navigator-v2'
 import { HomeTourneyDetailsWrapperProps } from '../home-tourney-details/home-tourney-details-wrapper.props'
-import { useParentSattyListGraphQL } from '../home-tourney/use-tourney-list'
+import { useGetTourneyMetaFromId, useParentSattyListGraphQL } from '../home-tourney/use-tourney-list'
 
 import { PokerModalCommon, PokerModalCommonRef } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
 import { Footer, Loader, TourneyRegistrationModal, TourneyRegistrationModalRef } from './components'
@@ -138,14 +138,16 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
 
   const screenId = useMemo(() => `tourney-details-v2-screen-${Date.now()}`, [])
 
-  const tourneyDetails: TTourneyDetailsV2Type = useMemo(
-    (): TTourneyDetailsV2Type =>
-      store.HomeTourneyDetailsV2.createTourney(screenId, {
-        serverUrl: tourney.serverUrl || '',
-        lobbyName: tourney.lobbyName || ''
-      } as ICreateTourneyNGE),
-    [tourney.serverUrl, tourney.lobbyName, screenId]
-  )
+  const metaDetailPresent = !!(tourney.serverUrl && tourney.lobbyName)
+  const { fetchingMeta, metaError, fetchMetaData, tournament } = useGetTourneyMetaFromId(tourney?.tourneyId, metaDetailPresent)
+
+  const tourneyDetails: TTourneyDetailsV2Type | null = useMemo((): TTourneyDetailsV2Type | null => {
+    if (!tourney?.serverUrl) return null
+    return store.HomeTourneyDetailsV2.createTourney(screenId, {
+      serverUrl: tourney.serverUrl || '',
+      lobbyName: tourney.lobbyName || ''
+    } as ICreateTourneyNGE)
+  }, [tourney.serverUrl, tourney.lobbyName, screenId])
 
   const { isSuccess, regMessage = '' } = tourneyDetails || ({} as TTourneyDetailsV2Type)
 
@@ -196,7 +198,7 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
 
   const buttonDetails = TourneyDetailsPresets[userTournamentStatus]
 
-  const getTourneyDetails = useRef(async (requests: TOURNEY_REQUESTS[] = [TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA, TOURNEY_REQUESTS.USER_TOURNEY_STATUS], forceFetch: boolean = false) => {
+  const getTourneyDetails = useCallback(async (requests: TOURNEY_REQUESTS[] = [TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA, TOURNEY_REQUESTS.USER_TOURNEY_STATUS], forceFetch: boolean = false) => {
     Logger.info('REQUESTS ====>', { requests })
     if (requests?.length) {
       const promiseRequests: TTourneyRequestsReturnType = []
@@ -218,7 +220,7 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
       await Promise.all(promiseRequests)
       setFetching(false)
     }
-  }).current
+  }, [tourneyDetails])
 
   const onGraphQLQueryError = useRef(() => {
     Logger.error('HomeTourneyDetailsV2::onGraphQLQueryError', new Error('Error in fetching tourney listing from tourney details'))
@@ -228,19 +230,27 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
 
   useFocusEffect(
     useCallback(() => {
-      getTourneyDetails()
-      tourneyDetails?.getTourneyTickets?.()
-      fetchParentSattyData()
+      if (tourneyDetails?.serverUrl) {
+        getTourneyDetails()
+        tourneyDetails?.getTourneyTickets?.()
+        fetchParentSattyData()
+      }
       return (): void => {
         unsubscribeBalance.current?.()
       }
-    }, [])
+    }, [tourneyDetails?.serverUrl])
   )
 
-  const closeCommonModal = useRef((): void => {
+  useEffect(() => {
+    if (tournament?.serverUrl) {
+      RootNavigation.setParams({tourney: {...tourney, ...tournament }} as never)
+    }
+  }, [tournament])
+
+  const closeCommonModal = useCallback((): void => {
     tourneyDetails?.resetRegMessage()
     commonModal.current?.hide()
-  }).current
+  }, [tourneyDetails])
 
   const [regFeedback, setRegFeedback] = useState<IRegFeedback>({
     buttons: [{ label: 'Okay', handler: closeCommonModal }],
@@ -265,13 +275,13 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
     tourneyDetailsModalRef.current?.show()
   }
 
-  const openTableWithRoomId = useRef((roomId?: string): void => {
+  const openTableWithRoomId = useCallback((roomId?: string): void => {
     tourneyDetails?.openTableWithRoomId(roomId)
-  }).current
+  }, [tourneyDetails])
 
-  const openTableWithUserId = useRef(async (userId: number): Promise<void> => {
+  const openTableWithUserId = useCallback(async (userId: number): Promise<void> => {
     await tourneyDetails?.openTableWithUserId(userId)
-  }).current
+  }, [tourneyDetails])
 
   const onBackButtonPress = useRef(() => {
     if (goBackRoute) {
@@ -316,7 +326,7 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
         break
       }
     }
-  }, [userTournamentStatus])
+  }, [userTournamentStatus, tourneyDetails])
 
   useEffect(
     () => (): void => {
@@ -358,6 +368,7 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
 
   const onRetryPress = useRef(async () => {
     setFetching(true)
+    await fetchMetaData()
     await getTourneyDetails([TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA, TOURNEY_REQUESTS.USER_TOURNEY_STATUS], true)
     setFetching(false)
   }).current
@@ -370,6 +381,10 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
 
   const onChatPress = useRef(() => {
     deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })
+  }).current
+
+  const returnToLobby = useRef(() => {
+    navigation.dispatch(StackActions.replace('HomeTourney'))
   }).current
 
   return (
@@ -387,77 +402,78 @@ export const HomeTourneyDetailsV2: React.FunctionComponent<HomeTourneyDetailsWra
           }
           onBackButtonPress={onBackButtonPress}
         />
-        {fetching
-          ? (
-            <Loader />
-          )
-          : isSuccess
-            ? (
+        {metaError ? (
+          <GenericErrorLottie
+            title={cTranslate('tourney.tourneyMetaNA')}
+            lottieSource={images.image_no_results}
+            actionText={cTranslate('tourney.tourneyMetaNaCta')}
+            onPress={returnToLobby}
+            isLottie={false}
+            isImage={true}
+          />
+        ) : fetching || fetchingMeta ? (
+          <Loader />
+        ) : isSuccess ? (
+          <>
+            <HomeTourneyDetailsTopNavigatorV2
+              showMainSatelliteNudge={showMainSatelliteNudge}
+              tourneyDetails={tourneyDetails}
+              openTableWithRoomId={openTableWithRoomId}
+              openTableWithUserId={openTableWithUserId}
+              onTabPress={onTabPress}
+              {...props}
+            />
+            {store?.AppStateStore?.isPokerBreakEnabled || store?.AppStateStore?.isAccountBlocked ? (
               <>
-                <HomeTourneyDetailsTopNavigatorV2
-                  showMainSatelliteNudge={showMainSatelliteNudge}
-                  tourneyDetails={tourneyDetails}
-                  openTableWithRoomId={openTableWithRoomId}
-                  openTableWithUserId={openTableWithUserId}
-                  onTabPress={onTabPress}
-                  {...props}
-                />
-                {store?.AppStateStore?.isPokerBreakEnabled || store?.AppStateStore?.isAccountBlocked
-                  ? (
-                    <>
-                      {store?.AppStateStore?.isAccountBlocked
-                        ? (
-                          <Pressable style={styles.PokerBreakContainer} onPress={onChatPress}>
-                            <View style={styles.FlexRow}>
-                              <SVGS.AccountBlockSmall />
-                              <CustomText style={styles.PokerBreakTagline}>Your Account is blocked. </CustomText>
-                            </View>
-                            <View style={styles.FlexRow}>
-                              <CustomText style={styles.PokerBreakTime}>Get Help</CustomText>
-                              <SVGS.RightIcon />
-                            </View>
-                          </Pressable>
-                        )
-                        : (
-                          <Pressable style={styles.PokerBreakContainer} onPress={onRevertPokerBreak}>
-                            <View style={styles.FlexRow}>
-                              <SVGS.PokerBreakSmall />
-                              <CustomText style={styles.PokerBreakTagline}>Poker Break ends in</CustomText>
-                            </View>
-                            <View style={styles.FlexRow}>
-                              <CustomText style={styles.PokerBreakTime}>{store?.AppStateStore?.pokerBreakDate}</CustomText>
-                              <SVGS.RightIcon />
-                            </View>
-                          </Pressable>
-                        )}
-                    </>
-                  )
-                  : null}
-                <Footer
-                  shouldShowTicketAvailability={shouldShowTicketAvailability}
-                  buttonDetails={buttonDetails}
-                  onButtonPress={onButtonPress}
-                  buttonDisabled={buttonDisabled}
-                  canUserRegister={canUserRegister}
-                  isUserError={store?.AppStateStore?.isPokerBreakEnabled || store?.AppStateStore?.isAccountBlocked}
-                  isBonusChipsAllowed={isPromoBalanceAllowed}
-                  isBreak={isTourneyOnBreak}
-                  buyIn={totalBuyin}
-                  showMainSatelliteNudge={showMainSatelliteNudge}
-                  isTicketOnly={registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET}
-                />
+                {store?.AppStateStore?.isAccountBlocked ? (
+                  <Pressable style={styles.PokerBreakContainer} onPress={onChatPress}>
+                    <View style={styles.FlexRow}>
+                      <SVGS.AccountBlockSmall />
+                      <CustomText style={styles.PokerBreakTagline}>Your Account is blocked. </CustomText>
+                    </View>
+                    <View style={styles.FlexRow}>
+                      <CustomText style={styles.PokerBreakTime}>Get Help</CustomText>
+                      <SVGS.RightIcon />
+                    </View>
+                  </Pressable>
+                ) : (
+                  <Pressable style={styles.PokerBreakContainer} onPress={onRevertPokerBreak}>
+                    <View style={styles.FlexRow}>
+                      <SVGS.PokerBreakSmall />
+                      <CustomText style={styles.PokerBreakTagline}>Poker Break ends in</CustomText>
+                    </View>
+                    <View style={styles.FlexRow}>
+                      <CustomText style={styles.PokerBreakTime}>{store?.AppStateStore?.pokerBreakDate}</CustomText>
+                      <SVGS.RightIcon />
+                    </View>
+                  </Pressable>
+                )}
               </>
-            )
-            : (
-              <GenericErrorLottie
-                title={translate('pokerTable.miniTourneyFailed')}
-                lottieSource={images.image_no_results}
-                actionText={'Retry'}
-                onPress={onRetryPress}
-                isLottie={false}
-                isImage={true}
-              />
-            )}
+            ) : null}
+            <Footer
+              shouldShowTicketAvailability={shouldShowTicketAvailability}
+              buttonDetails={buttonDetails}
+              onButtonPress={onButtonPress}
+              buttonDisabled={buttonDisabled}
+              canUserRegister={canUserRegister}
+              isUserError={store?.AppStateStore?.isPokerBreakEnabled || store?.AppStateStore?.isAccountBlocked}
+              isBonusChipsAllowed={isPromoBalanceAllowed}
+              isBreak={isTourneyOnBreak}
+              buyIn={totalBuyin}
+              showMainSatelliteNudge={showMainSatelliteNudge}
+              isTicketOnly={registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET}
+            />
+          </>
+        ) : (
+          <GenericErrorLottie
+            title={translate('pokerTable.miniTourneyFailed')}
+            lottieSource={images.image_no_results}
+            actionText={'Retry'}
+            onPress={onRetryPress}
+            isLottie={false}
+            isImage={true}
+          />
+        )}
         <PokerModalCommon ref={commonModal} />
       </View>
     </>

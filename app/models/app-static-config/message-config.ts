@@ -34,7 +34,9 @@ export const messageConfig = {
     viewFinishedTour: 'VIEW ALL FINISHED TOURNAMENTS',
     viewFinishedSNG: 'VIEW ALL FINISHED SIT & GO\'S',
     freeroll: 'Free Entry Tournaments',
-    somethingWentWrong: 'Something went wrong. Please try again later.'
+    somethingWentWrong: 'Something went wrong. Please try again later.',
+    tourneyMetaNaCta: 'Back to Lobby',
+    tourneyMetaNA: 'We couldn\'t find this tournament. It might have concluded or expired.'
   },
   tableTourneyMessages: {
     normalBlindsUp: 'Blinds Up',

@@ -3,7 +3,8 @@ import {
   IDynamicLobbyData,
   ITicketsData,
   ITourneySubscriptionData,
-  IUserTourneyStatus
+  IUserTourneyStatus,
+  translate as cTranslate
 } from '@baazi-games/connector-services'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { CustomFastText, CustomTouchableOpacity, GenericErrorLottie, IconHeader, onPressInfo, ScreenHeader } from '@components'
@@ -21,7 +22,7 @@ import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { images, RootNavigation, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FC, JSX, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { InteractionManager, View } from 'react-native'
@@ -33,7 +34,7 @@ import {
   TourneyDetailsTabs
 } from '../../navigation/home-tourney-details-navigator-v3'
 import { HomeTourneyDetailsWrapperProps } from '../home-tourney-details/home-tourney-details-wrapper.props'
-import { useParentSattyListGraphQL } from '../home-tourney/use-tourney-list'
+import { useGetTourneyMetaFromId, useParentSattyListGraphQL } from '../home-tourney/use-tourney-list'
 import { MSITE_PAGES } from '../m-site/m-site-pages'
 
 import { PokerModalCommon, PokerModalCommonRef } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
@@ -103,21 +104,23 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
   const [initialTab, setInitialTab] = useState<TourneyDetailsTabName | null>(null)
   const [tabs, setTabs] = useState<ITourneyDetailsV3Tabs[]>([...TourneyDetailsTabs])
 
-  const tourneyDetails: TTourneyDetailsV2Type = useMemo(
-    (): TTourneyDetailsV2Type =>
-      store.HomeTourneyDetailsV2.createTourney(screenId, {
-        serverUrl: tourney.serverUrl || '',
-        lobbyName: tourney.lobbyName || ''
-      } as ICreateTourneyNGE),
-    [tourney.serverUrl, tourney.lobbyName, screenId]
-  )
+  const metaDetailPresent = !!(tourney.serverUrl && tourney.lobbyName)
+  const { fetchingMeta, metaError, fetchMetaData, tournament } = useGetTourneyMetaFromId(tourney?.tourneyId, metaDetailPresent)
+
+  const tourneyDetails: TTourneyDetailsV2Type | null = useMemo((): TTourneyDetailsV2Type | null => {
+    if (!tourney?.serverUrl) return null
+    return store.HomeTourneyDetailsV2.createTourney(screenId, {
+      serverUrl: tourney.serverUrl || '',
+      lobbyName: tourney.lobbyName || ''
+    } as ICreateTourneyNGE)
+  }, [tourney.serverUrl, tourney.lobbyName, screenId])
 
   const { isSuccess, regMessage = '', userTourneyStatusLoading, userTourneyStatusError } = tourneyDetails || ({} as TTourneyDetailsV2Type)
 
-  const closeCommonModal = useRef((): void => {
+  const closeCommonModal = useCallback((): void => {
     tourneyDetails?.resetRegMessage()
     commonModal.current?.hide()
-  }).current
+  }, [tourneyDetails])
 
   const [regFeedback, setRegFeedback] = useState<IRegFeedback>({
     buttons: [{ label: 'Okay', handler: closeCommonModal }],
@@ -205,13 +208,13 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     tourneyDetailsModalRef.current?.show()
   }
 
-  const openTableWithRoomId = useRef((roomId?: string): void => {
+  const openTableWithRoomId = useCallback((roomId?: string): void => {
     tourneyDetails?.openTableWithRoomId(roomId)
-  }).current
+  }, [tourneyDetails])
 
-  const openTableWithUserId = useRef(async (userId: number = 0): Promise<void> => {
+  const openTableWithUserId = useCallback(async (userId: number = 0): Promise<void> => {
     await tourneyDetails?.openTableWithUserId(userId)
-  }).current
+  }, [tourneyDetails])
 
   const onBackButtonPress = useRef(() => {
     if (goBackRoute) {
@@ -260,9 +263,9 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
         break
       }
     }
-  }, [userTournamentStatus, userTourneyStatusError])
+  }, [userTournamentStatus, tourneyDetails, userTourneyStatusError])
 
-  const getTourneyDetails = useRef(
+  const getTourneyDetails = useCallback(
     async (
       requests: TOURNEY_REQUESTS[] = [TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA],
       forceFetch: boolean = false
@@ -294,8 +297,8 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
         }
       }
       Logger.log('REQUESTS ====>', Date.now(), { timeTaken: Date.now() - startTimeStamp })
-    }
-  ).current
+    }, [tourneyDetails]
+  )
 
   const onTabPress = useRef((tabName: TourneyDetailsTabName) => {
     Logger.info(`HomeTourneyDetailsV3::onTabPress - tabName - ${tabName}`)
@@ -310,15 +313,23 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
 
   useFocusEffect(
     useCallback(() => {
-      getTourneyDetails()
-      getTourneyDetails([TOURNEY_REQUESTS.USER_TOURNEY_STATUS, TOURNEY_REQUESTS.TOURNAMENT_SUBSCRIPTION_DATA])
-      tourneyDetails?.getTourneyTickets?.()
-      fetchParentSattyData()
+      if (tourneyDetails?.serverUrl) {
+        getTourneyDetails()
+        getTourneyDetails([TOURNEY_REQUESTS.USER_TOURNEY_STATUS, TOURNEY_REQUESTS.TOURNAMENT_SUBSCRIPTION_DATA])
+        tourneyDetails?.getTourneyTickets?.()
+        fetchParentSattyData()
+      }
       return (): void => {
         unsubscribeBalance.current?.()
       }
-    }, [])
+    }, [tourneyDetails])
   )
+
+  useEffect(() => {
+    if (tournament?.serverUrl) {
+      RootNavigation.setParams({tourney: {...tourney, ...tournament }} as never)
+    }
+  }, [tournament])
 
   useEffect(() => {
     if (regMessage) {
@@ -356,11 +367,16 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
 
   const onRetryPress = useRef(async () => {
     setFetching(true)
+    await fetchMetaData()
     await getTourneyDetails(
       [TOURNEY_REQUESTS.USER_TOURNEY_STATUS, TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA, TOURNEY_REQUESTS.TOURNAMENT_SUBSCRIPTION_DATA],
       true
     )
     setFetching(false)
+  }).current
+
+  const returnToLobby = useRef(() => {
+    navigation.dispatch(StackActions.replace('HomeTourney'))
   }).current
 
   return (
@@ -372,57 +388,63 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
           containerStyle={styles.HeaderContainer}
           leftComponent={<HeaderLeftComponent onBackButtonPress={onBackButtonPress} />}
         />
-        {fetching
-          ? (
-            <Loader />
-          )
-          : (isSuccess && initialTab)
-            ? (
-              <>
-                <HomeTourneyDetailsTopNavigatorV3
-                  tourneyDetails={tourneyDetails}
-                  openTableWithRoomId={openTableWithRoomId}
-                  openTableWithUserId={openTableWithUserId}
-                  onTabPress={onTabPress}
-                  tabs={tabs}
-                  initialTab={initialTab}
-                  getTourneyDetails={getTourneyDetails}
-                  headerLeftComponent={<HeaderLeftComponent onBackButtonPress={onBackButtonPress} />}
-                  showBubbleProtectionModal={showBubbleProtectionModal}
-                  showBubbleRefundModal={showBubbleRefundModal}
-                  {...props}
-                />
-                <PokerBreakContainer />
-                <Footer
-                  tournamentStatus={tournamentStatus}
-                  showBubbleProtectionModal={showBubbleProtectionModal}
-                  isBubbleProtectionAllowed={isBubbleProtectionAllowed}
-                  shouldShowTicketAvailability={shouldShowTicketAvailability}
-                  buttonDetails={buttonDetails}
-                  onButtonPress={onButtonPress}
-                  buttonDisabled={buttonDisabled}
-                  canUserRegister={canUserRegister}
-                  isUserError={store?.AppStateStore?.isPokerBreakEnabled || store?.AppStateStore?.isAccountBlocked}
-                  isBonusChipsAllowed={isPromoBalanceAllowed}
-                  isBreak={isTourneyOnBreak}
-                  buyIn={finalBuyin}
-                  isTicketOnly={registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET}
-                  isLoading={userTourneyStatusLoading}
-                  hasStatusError={userTourneyStatusError}
-                />
-              </>
-            )
-            : (
-              <GenericErrorLottie
-                title={translate('pokerTable.miniTourneyFailed')}
-                lottieSource={images.image_no_results}
-                actionText={'Retry'}
-                containerStyle={styles.ErrorStyle}
-                onPress={onRetryPress}
-                isLottie={false}
-                isImage={true}
-              />
-            )}
+        {metaError ? (
+          <GenericErrorLottie
+            title={cTranslate('tourney.tourneyMetaNA')}
+            lottieSource={images.image_no_results}
+            actionText={cTranslate('tourney.tourneyMetaNaCta')}
+            containerStyle={styles.ErrorStyle}
+            onPress={returnToLobby}
+            isLottie={false}
+            isImage={true}
+          />
+        ) : fetching || fetchingMeta ? (
+          <Loader />
+        ) : isSuccess && initialTab ? (
+          <>
+            <HomeTourneyDetailsTopNavigatorV3
+              tourneyDetails={tourneyDetails}
+              openTableWithRoomId={openTableWithRoomId}
+              openTableWithUserId={openTableWithUserId}
+              onTabPress={onTabPress}
+              tabs={tabs}
+              initialTab={initialTab}
+              getTourneyDetails={getTourneyDetails}
+              headerLeftComponent={<HeaderLeftComponent onBackButtonPress={onBackButtonPress} />}
+              showBubbleProtectionModal={showBubbleProtectionModal}
+              showBubbleRefundModal={showBubbleRefundModal}
+              {...props}
+            />
+            <PokerBreakContainer />
+            <Footer
+              tournamentStatus={tournamentStatus}
+              showBubbleProtectionModal={showBubbleProtectionModal}
+              isBubbleProtectionAllowed={isBubbleProtectionAllowed}
+              shouldShowTicketAvailability={shouldShowTicketAvailability}
+              buttonDetails={buttonDetails}
+              onButtonPress={onButtonPress}
+              buttonDisabled={buttonDisabled}
+              canUserRegister={canUserRegister}
+              isUserError={store?.AppStateStore?.isPokerBreakEnabled || store?.AppStateStore?.isAccountBlocked}
+              isBonusChipsAllowed={isPromoBalanceAllowed}
+              isBreak={isTourneyOnBreak}
+              buyIn={finalBuyin}
+              isTicketOnly={registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET}
+              isLoading={userTourneyStatusLoading}
+              hasStatusError={userTourneyStatusError}
+            />
+          </>
+        ) : (
+          <GenericErrorLottie
+            title={translate('pokerTable.miniTourneyFailed')}
+            lottieSource={images.image_no_results}
+            actionText={'Retry'}
+            containerStyle={styles.ErrorStyle}
+            onPress={onRetryPress}
+            isLottie={false}
+            isImage={true}
+          />
+        )}
         <PokerModalCommon ref={commonModal} />
       </View>
     </>

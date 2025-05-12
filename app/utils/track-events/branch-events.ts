@@ -20,6 +20,7 @@ export const handleBranchDeeplink = (params: RNBranch.BranchParams) => {
         redirectionUrl: '',
         browserRedirection: '',
         tournamentId: '',
+        isNGE: false,
         tournamentServerId: '',
         tournamentServerUrl: '',
         tournamentName: '',
@@ -37,6 +38,7 @@ export const handleBranchDeeplink = (params: RNBranch.BranchParams) => {
     branchDeepLinkItem.redirectionParams.browserRedirection = params.external_url === '0' ? 'internal' : 'external'
     branchDeepLinkItem.redirectionParams.tournamentName = params.tournament_name || 'Tournament'
     branchDeepLinkItem.redirectionParams.tournamentId = params.tournament_id || ''
+    branchDeepLinkItem.redirectionParams.isNGE = params.is_nge === '1'
     branchDeepLinkItem.redirectionParams.tournamentServerId = params.server_id || ''
     branchDeepLinkItem.redirectionParams.tournamentServerUrl = params.server_url || ''
     branchDeepLinkItem.redirectionParams.gameType = params.game_type || 'CASH'

@@ -239,7 +239,7 @@ interface UseParentSattyListGraphQLType {
   fetchParentSattyData: () => Promise<ApolloQueryResult<TournamentListData>>
 }
 
-export const useParentSattyListGraphQL = (tourneyId: number, tourneyDetails: TTourneyDetailsV2Type, onError: FunctionType): UseParentSattyListGraphQLType => {
+export const useParentSattyListGraphQL = (tourneyId: number, tourneyDetails: TTourneyDetailsV2Type | null, onError: FunctionType): UseParentSattyListGraphQLType => {
   const { data, error, refetch } = useQuery(QUERY_MAP[LobbyType.TOURNAMENT], {
     variables: { Tab: TourneyTab.ALL_NO_FILTER },
     errorPolicy: 'ignore',
@@ -286,7 +286,7 @@ export const useParentSattyListGraphQL = (tourneyId: number, tourneyDetails: TTo
         }
 
       })
-      tourneyDetails.setData({ parentTourney: parentTourneyLocal, satelliteList: satelliteListLocal })
+      tourneyDetails?.setData({ parentTourney: parentTourneyLocal, satelliteList: satelliteListLocal })
       setParentTourney(parentTourneyLocal)
       setSatelliteList(satelliteListLocal)
     }
@@ -300,4 +300,43 @@ export const useParentSattyListGraphQL = (tourneyId: number, tourneyDetails: TTo
   }, [error, onError])
 
   return { parentTourney, fetchParentSattyData, satelliteList }
+}
+
+type TourneyMetaDataType = Pick<TourneyType, 'tourneyId' | 'serverUrl' | 'serverId' | 'lobbyName' | 'tourneyName'>
+interface IUseTourneyMetaDetailFromIdType {
+  tournamentDetails: {
+    tournaments: TourneyMetaDataType[]
+  }
+}
+
+export const useGetTourneyMetaFromId = (tourneyId: number, skip = false) => {
+  const [fetchingMeta, setFetchingMeta] = useState(false)
+  const [metaError, setMetaError] = useState(false)
+
+  const { data, refetch } = useQuery<IUseTourneyMetaDetailFromIdType>(Queries.GET_TOURNEY_META_DETAILS, {
+    variables: { tournamentIds: [Number(tourneyId)] },
+    fetchPolicy: 'no-cache',
+    errorPolicy: 'all',
+    skip,
+    onError: () => setMetaError(true)
+  })
+
+  const fetchMetaData =  useRef(async () => {
+    if (!skip) {
+      setMetaError(false)
+      setFetchingMeta(true)
+      const resp = await refetch({ tournamentIds: [Number(tourneyId)] })
+      if (!resp?.data?.tournamentDetails?.tournaments?.length) {
+        setMetaError(true)
+      }
+      setFetchingMeta(false)
+    }
+  }).current
+
+  return {
+    fetchingMeta,
+    metaError,
+    fetchMetaData,
+    tournament: data?.tournamentDetails?.tournaments?.[0],
+  }
 }

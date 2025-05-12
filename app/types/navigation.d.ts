@@ -98,6 +98,8 @@ type RedirectionParamsType = {
   browserHeaderName?: string
   showHeader?: '0' | '1' | boolean
   isNGE?: boolean
+  /** @param isNGETournament - different keyName associated with BO params*/
+  isNGETournament?: boolean
   extraParams?: ExtraParamsType
   data?: string | ObjectType
 }

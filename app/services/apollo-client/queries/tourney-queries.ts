@@ -63,3 +63,18 @@ export const GET_REGISTERED_FREEROLL_LIST = gql`
     listTournamentsV2(params: { tab: $Tab, lobbyType: FREE_ROLL, buildType: $buildType })
   }
 `
+
+export const GET_TOURNEY_META_DETAILS = gql`
+  query TournamentDetails($tournamentIds: [Int!]!) {
+    tournamentDetails(tournamentIds: $tournamentIds) {
+      tournaments {
+        tourneyId,
+        serverUrl,
+        serverId,
+        lobbyName,
+        gameId,
+        tourneyName
+      }
+    }
+  }
+`
