@@ -87,8 +87,7 @@ export const NpsPostChampion: React.FunctionComponent<INpsPostChampion> = observ
   }, [isFocused])
 
   const handleViewDetail = (): void => {
-    const { tournamentDetails } = congratulationsData
-    navigation.navigate(tournamentDetails?.isNGE ? 'HomeTourneyDetailsV2' : 'HomeTourneyDetails', {
+    navigation.navigate('HomeTourneyDetails', {
       tourney: congratulationsData.tournamentDetails
     })
   }

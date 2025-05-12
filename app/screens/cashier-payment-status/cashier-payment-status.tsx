@@ -64,6 +64,8 @@ const Tickets = observer<any>(({ data, ticketRedirection }) => {
         serverUrl={item.serverUrl}
         serverId={item.serverId}
         tourneyId={item.tourneyId}
+        lobbyName={item.lobbyName}
+        isNGE={item.isNGE}
         name={item.name}
         time={item.startDate}
         containerStyle={style}
