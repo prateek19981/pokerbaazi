@@ -95,5 +95,14 @@ export const styles = StyleSheet.create({
   MarginZero: { marginTop: 0 } as ViewStyle,
   MarginTop: { marginTop: 16 } as ViewStyle,
 
-  PaddingTop: { paddingTop: -16 } as ViewStyle
+  PaddingTop: { paddingTop: -16 } as ViewStyle,
+
+  ShimmerWrapper: {
+    backgroundColor: palette.grey08
+  } as ViewStyle,
+
+  Shimmer: {
+    height: 298,
+    width: '100%'
+  } as ViewStyle
 })

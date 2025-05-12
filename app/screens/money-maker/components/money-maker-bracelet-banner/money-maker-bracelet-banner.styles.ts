@@ -1,4 +1,4 @@
-import { colors, fonts } from '@theme'
+import { colors, fonts, palette } from '@theme'
 import { Device } from '@utils'
 import { StyleSheet } from 'react-native'
 
@@ -8,19 +8,32 @@ export const HEIGHT_SCALE  = Device.windowHeight / 780
 export const WIDTH_SCALE = Device.windowWidth / 360
 
 export const styles = StyleSheet.create({
+  ContainerWrapper: {
+    backgroundColor: palette.blueE1E,
+    marginHorizontal: 16,
+    paddingBottom: 5,
+    marginBottom: 25,
+    borderRadius: 16
+  },
   Container: {
     height: 100,
     borderRadius: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    marginHorizontal: 16,
-    paddingBottom: 5,
     paddingHorizontal: 16,
-    marginBottom: 25,
+    alignItems: 'center',
     borderColor: colors.palette.grey313,
     borderWidth: 0.6,
     overflow: 'hidden'
+  },
+
+  ContainerBottomText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    textAlign: 'center',
+    color: palette.grey9D,
+    marginTop: 8,
+    marginBottom: 4
   },
 
   BgImage: {
@@ -41,17 +54,17 @@ export const styles = StyleSheet.create({
   },
 
   TitleText: {
-    fontSize: 20,
+    fontSize: 12,
     color: colors.palette.goldFF,
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.regular,
     alignSelf: 'flex-start'
   },
 
   SubText: {
-    fontSize: 12,
-    color: colors.palette.white,
+    fontSize: 14,
+    color: colors.palette.goldFF,
     marginTop: 4,
-    fontFamily: fonts.medium
+    fontFamily: fonts.semibold
   },
 
   BraceletImage: { height: '100%', width: '100%' }

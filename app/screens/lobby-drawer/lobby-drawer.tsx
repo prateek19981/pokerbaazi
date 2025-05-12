@@ -119,7 +119,7 @@ export const LobbyDrawer = observer((props: LobbyDrawerProps) => {
 
   const onMoneyMakerPress = useRef(() => {
     trackCustomEventFirebase(TRACK_EVENTS.MONEY_MAKER_DRAWER_CLICKED, store.AuthStore)
-    onPressNavigateToScreen('MoneyMaker')
+    onPressNavigateToScreen('MoneyMaker', { showBackButton: true })
   }).current
 
   const onPressHowToPlay = useRef(() => navigation.navigate('TutorialStartScreen')).current

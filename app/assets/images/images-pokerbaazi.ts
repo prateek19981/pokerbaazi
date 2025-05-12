@@ -2514,7 +2514,7 @@ export const remoteImageMap: Record<string, { uri: string } | null> = {
 
   'image_the_moneymaker_bracelet_banner_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/bracelet-banner-bg.webp`),
   'image_the_moneymaker_final_table_star': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-final-table-star.webp`),
-  'image_the_moneymaker_daily_tournament_winners': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/daily-tournament-winners.webp`),
+  'image_the_moneymaker_daily_tournament_winners': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-winners.webp`),
   'image_the_moneymaker_rank_one': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-rank-one.webp`),
   'image_the_moneymaker_rank_three': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-rank-three.webp`),
   'image_the_moneymaker_final_table': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/final-table.webp`),

@@ -152,6 +152,21 @@ export const FooterTabsMain: TabItemsData = {
       top: -0.5
     }
   },
+  MoneyMaker: {
+    iconActive: 'money-maker',
+    iconInactive: 'money-maker',
+    key: 'nps-home',
+    label: 'MoneyMaker',
+    isDark: true,
+    isLottie: true,
+    lottieLight: Lotties.MoneyMakerUnSelected,
+    lottieDark: Lotties.MoneyMakerSelected,
+    lottieSpeed: 1,
+    lottieStyle: {
+      height: 20,
+      width: 20
+    }
+  },
   NpsHomeScreen: {
     iconActive: 'footer-nps-active',
     iconInactive: 'footer-nps-inactive',

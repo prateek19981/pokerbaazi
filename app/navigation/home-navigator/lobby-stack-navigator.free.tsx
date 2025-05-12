@@ -39,7 +39,7 @@ const LobbyFreeTabsNavigator = !Device.isFree
   ? null
   : observer((props) => {
     const store = useStores()
-    const homeBottomTabsFree = store.AppStaticConfigStore.bottomTabsConfigV2.tabsFree || DEFAULT_TABS_FREE
+    const homeBottomTabsFree = store.AppStaticConfigStore.bottomTabsConfigV4.tabsFree || DEFAULT_TABS_FREE
 
     return (
       <>

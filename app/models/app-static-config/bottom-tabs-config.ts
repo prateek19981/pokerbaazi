@@ -13,3 +13,19 @@ export const bottomTabsConfigV2 = {
     { name: 'More' }
   ]
 }
+
+export const bottomTabsConfigV4 = {
+  tabs: [
+    { name: 'Home' },
+    { name: 'PokerTV' },
+    { name: 'MoneyMaker' },
+    { name: 'Cashier' },
+    { name: 'More' }
+  ],
+  tabsFree: [
+    { name: 'Home' },
+    { name: 'LearnPoker' },
+    { name: 'Cashier' },
+    { name: 'More' }
+  ]
+}

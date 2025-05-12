@@ -160,6 +160,17 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore): JSX.Element =
         />
       )
     }
+    case 'MoneyMaker': {
+      return (
+        <LobbyTabs.Screen
+          key={tabItem.name}
+          name="MoneyMaker"
+          getComponent={() => getScreen('MoneyMaker')}
+          options={{ ...getTabOptions(FooterTabsMain.MoneyMaker, null), ...(tabItem.options || {}) }}
+          listeners={mainTabBarListeners}
+        />
+      )
+    }
 
     default: {
       return (
@@ -180,7 +191,7 @@ const LobbyTabsNavigator = !Device.isFull
   : observer((props) => {
     const store = useStores()
 
-    const homeBottomTabs = store.AppStaticConfigStore.bottomTabsConfigV2?.tabs || DEFAULT_TABS
+    const homeBottomTabs = store.AppStaticConfigStore.bottomTabsConfigV4?.tabs || DEFAULT_TABS
 
     return (
       <LobbyTabs.Navigator

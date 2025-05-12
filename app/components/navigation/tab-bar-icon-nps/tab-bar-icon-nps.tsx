@@ -42,7 +42,7 @@ export const TabBarIconNps: FunctionComponent<NpsTabBarIconProps> = observer((pr
         ref={medalLottieRef}
         style={styles.MedalAnimation}
         source={lottieIcon}
-        resizeMode={'contain'}
+        resizeMode={'cover'}
         loop={false}
         autoPlay={autoPlay}
       />

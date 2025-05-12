@@ -2,18 +2,20 @@ import { getImage } from '@assets'
 import { Logger } from '@baazi-games/rn-services-logger'
 import {
   CustomImage,
+  CustomShimmerPlaceholder,
   CustomText,
   CustomView,
   ReanimatedFlatList,
   ScreenHeaderScrollable,
   ScreenHeaderScrollableOverflow,
-  ShimmerLoader
+  ShimmerLoader,
+  ShimmerType
 } from '@components'
 import { TOURNEY_LISTING_STATUS } from '@constants'
 import { useStores } from '@models'
 import { useFocusEffect } from '@react-navigation/native'
 import { Api } from '@services'
-import { colors } from '@theme'
+import { colors, palette } from '@theme'
 import { observer } from 'mobx-react-lite'
 import React, { ReactElement, useCallback, useEffect, useRef, useState } from 'react'
 import { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
@@ -29,7 +31,7 @@ import { styles } from './money-maker.styles'
 
 type MoneyMakerProps = object
 
-export const MoneyMaker: React.FunctionComponent<MoneyMakerProps> = observer(() => {
+export const MoneyMaker: React.FunctionComponent<MoneyMakerProps> = observer((props) => {
   const store = useStores()
   const { isLobbyConnected } = useStores()
   const { moneyMakerConfig } = store.AppStaticConfigStore
@@ -41,7 +43,11 @@ export const MoneyMaker: React.FunctionComponent<MoneyMakerProps> = observer(() 
   const [braceletCount, setBraceletCount] = useState(0)
   const onError = () => {console.log('error in fetch tourneys')}
   const { data, fetchTourneys } = useFeaturedTourneyListGraphQL(LobbyType.TOURNAMENT, onError)
-  const [featuredTournament, setFeaturedTournament] = useState<any[]>([])
+  const [featuredTournament, setFeaturedTournament] = useState<any>(null)
+
+  const {
+    showBackButton = false
+  } = props?.route?.params || {}
 
   const onScrollListener = useAnimatedScrollHandler(({ contentOffset: { y } }) => {
     scrollY.value = y
@@ -170,7 +176,18 @@ export const MoneyMaker: React.FunctionComponent<MoneyMakerProps> = observer(() 
                 />
               )}
             {braceletCount > 0 ? <MoneyMakerBraceletsBanner QuantityLeft={braceletCount}/> : null}
-            {featuredTournament?.length > 0 ? (<MoneyMakerFeaturedTournament tournamentData={featuredTournament} sectionTitle={'Upcoming MoneyMaker'} />) : null }
+            {featuredTournament == null ?
+              <CustomView style={styles.ShimmerWrapper}>
+                <CustomShimmerPlaceholder
+                  style={styles.Shimmer}
+                  shimmerColors={[palette.black2A2AD, palette.grey313, palette.black2A2AD]}
+                  count={1}
+                  shimmerType={ShimmerType.SHIMMER}/>
+              </CustomView> :
+              featuredTournament?.length > 0
+                ? (<MoneyMakerFeaturedTournament tournamentData={featuredTournament} sectionTitle={'Upcoming MoneyMaker'} />)
+                : null
+            }
 
             <CustomImage source={getImage('image_the_moneymaker_daily_tournament_winners')} style={styles.ListHeaderBanner} resizeMode="cover" />
           </>
@@ -208,7 +225,9 @@ export const MoneyMaker: React.FunctionComponent<MoneyMakerProps> = observer(() 
       <ScreenHeaderScrollable
         scrollY={scrollY}
         dividerOffset={120}
-        title={''}
+        title={'The MoneyMaker'}
+        fadeTitleOnScroll={true}
+        showBackButton={showBackButton}
         scrollableHeaderBackgroundStyle={styles.ScrollableHeaderStyle}
         titleStyle={styles.HeaderTitle}
       />

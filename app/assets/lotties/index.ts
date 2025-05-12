@@ -282,7 +282,10 @@ export const Lotties = {
   AicPowerUpParticles: { uri: 'aic_power_up_particles.lottie' },
   AicSelfPowerUpDrop: { uri: 'aic_self_power_up_drop.lottie' },
   ButtonRocket: { uri: 'button_rocket.lottie' },
-  GoldenConfetti: require('./json/golden_confetti.json')
+  GoldenConfetti: require('./json/golden_confetti.json'),
+
+  MoneyMakerSelected: { uri: 'money_maker_selected.lottie' },
+  MoneyMakerUnSelected: { uri: 'money_maker_unselected.lottie' }
 }
 
 export const getEmojiSource = (lottieId: number, required = false): { uri: string } =>
