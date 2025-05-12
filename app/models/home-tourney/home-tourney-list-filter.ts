@@ -133,7 +133,13 @@ export const HomeTourneyFilterModel = types
       )
     },
     getSearchFilteredResult(item: TourneyType): boolean {
-      return self.searchText !== '' && item.tourneyShortName.toLowerCase().includes(self.searchText.toLowerCase())
+      if (self.searchText === '') {
+        return true
+      }
+      return (
+        item.tourneyShortName.toLowerCase().includes(self.searchText.toLowerCase()) ||
+        String(item.tourneyId) === self.searchText
+      )
     },
     get isSearchFilterEnabled(): boolean {
       return self.searchText !== ''
