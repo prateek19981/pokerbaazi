@@ -9,10 +9,10 @@ import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
 import com.facebook.react.bridge.WritableMap;
-import com.kaspersky.kfp.mobile_kit.KfpActivateResult;
-import com.kaspersky.kfp.mobile_kit.KfpLoginResult;
-import com.kaspersky.kfp.mobile_kit.KfpMobileKit;
-import com.kaspersky.kfp.mobile_kit.KfpService;
+import com.fraud.prevention.mobile_kit.KfpActivateResult;
+import com.fraud.prevention.mobile_kit.KfpLoginResult;
+import com.fraud.prevention.mobile_kit.KfpMobileKit;
+import com.fraud.prevention.mobile_kit.KfpService;
 import javax.annotation.Nonnull;
 
 public class KasperskyModule extends ReactContextBaseJavaModule {

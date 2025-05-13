@@ -60,8 +60,8 @@ react {
 
 }
 
-def kasperskyProdSDK = 'com.kaspersky.kfp:mobile-kit-android-baazigames_prod:5.4.5.4'
-def kasperskyDefaultSDK = 'com.kaspersky.kfp:mobile-kit-android-baazigames_test:5.4.5.5'
+def kasperskyProdSDK = 'com.fraud.prevention:mobile-kit-android-baazigames_prod:5.5.6'
+def kasperskyDefaultSDK = 'com.fraud.prevention:mobile-kit-android-baazigames_test:5.5.6'
 
 /**
  * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
@@ -422,9 +422,13 @@ dependencies {
 
  // Assign dependencies based on flavor
   if (gradle.startParameter.taskNames.any { it.toLowerCase().contains("prod") || it.toLowerCase().contains("release") }) {
-    implementation kasperskyProdSDK
+    implementation(kasperskyProdSDK) {
+        exclude group: 'org.slf4j'
+    }
   } else {
-    implementation kasperskyDefaultSDK
+    implementation(kasperskyDefaultSDK) {
+        exclude group: 'org.slf4j'
+    }
   }
 
   if (hermesEnabled.toBoolean()) {
