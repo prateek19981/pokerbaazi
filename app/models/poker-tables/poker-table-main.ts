@@ -1,4 +1,4 @@
-import { Instance, detach, flow, types } from 'mobx-state-tree'
+import { Instance, detach, flow, isAlive, types } from 'mobx-state-tree'
 
 import { AppHaptics, GameLobbyUtils } from '@utils'
 import { ACTIVE_AVATAR, GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, SnackbarDuration, ToasterPriority } from '@constants'
@@ -276,7 +276,7 @@ const pokerTableMainActions = (self) => ({
   exitTable: (openTable?: PokerTableType, quitTable = true) => {
     if (!openTable) openTable = self.activeTable
     self.setActiveTable(self.getNextActiveTable(openTable))
-    if (openTable) {
+    if (openTable && isAlive(openTable)) {
       if (quitTable) openTable.exit()
       openTable.setWillDestroy(true)
       detach(openTable)
@@ -288,7 +288,7 @@ const pokerTableMainActions = (self) => ({
     if (openTable) {
       // Logger.error('Removing Table : ' + JSON.stringify(openTable))
       self.setActiveTable(self.getNextActiveTable(openTable))
-      detach(openTable)
+      isAlive(openTable) && detach(openTable)
     }
   },
 
@@ -304,7 +304,7 @@ const pokerTableMainActions = (self) => ({
       if (quitTable) {
         self.openTables.map((table: PokerTableType) => table.exit())
       }
-      self.openTables.forEach((table: PokerTableType) => detach(table))
+      self.openTables.forEach((table: PokerTableType) => isAlive(table) && detach(table))
       self.openTables.forEach((table: PokerTableType) => table.setWillDestroy(true))
     }
     return null

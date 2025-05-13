@@ -311,18 +311,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const exitTableHandler = (): void => {
     commonModalRef.current?.hide()
-    if (table === store.PokerTables.activeTable) {
-      table?.setTableExiting(true)
-
-      if (store.PokerTables.openTables?.length <= 1) {
-        goBack()
-      }
-
-      // Added setTimeout so that we navigate first and then exit the table
-      setTimeout(() => {
-        store.PokerTables.exitTable(table, true)
-      }, 60)
+    table?.setTableExiting(true)
+    if (store.PokerTables.openTables?.length <= 1) {
+      goBack()
     }
+    // Added setTimeout so that we navigate first and then exit the table
+    setTimeout(() => {
+      store.PokerTables.exitTable(table, true)
+    }, 60)
   }
 
   const onLeaveSeatPress = async (): Promise<void> => {
