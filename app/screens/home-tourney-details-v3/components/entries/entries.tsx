@@ -1,14 +1,5 @@
 import { getImage } from '@assets'
-import {
-  DEFAULT_BLIND_LEVEL,
-  DEFAULT_DYNAMIC_DATA,
-  IBlindStructureData,
-  ICombinedPrizeListData,
-  IDynamicLobbyData,
-  IPrizeListData,
-  IRankListData,
-  IWinnerListData
-} from '@baazi-games/connector-services'
+import { DEFAULT_BLIND_LEVEL, DEFAULT_DYNAMIC_DATA, IBlindStructureData, ICombinedPrizeListData, IDynamicLobbyData, IPrizeListData, IRankListData, IWinnerListData } from '@baazi-games/connector-services'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
 import { CustomFastText, CustomFlashList, CustomTouchableOpacity, FilterSearchInput, GenericErrorLottie, Switch } from '@components'
@@ -46,10 +37,19 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [prizeListData, setPrizeListData] = useState<IPrizeListData[]>([])
   const [winnerListData, setWinnerListData] = useState<IWinnerListData[]>([])
+  const [searchInput, setSearchInput] = useState('')
 
-  const rankListData: IRankListData[] = tourneyDetails?.playerEntriesList?.length
-    ? (tourneyDetails.playerEntriesList as IRankListData[])
-    : ([] as IRankListData[])
+  const [rankListData, currentUser, isPlayerEntriesListEmpty]: [IRankListData[], ICustomRankListData | undefined, boolean] = useMemo(() => {
+
+    const rankList = (tourneyDetails?.playerEntriesList?.length ? tourneyDetails.playerEntriesList : []) as IRankListData[]
+
+    const currentUser: ICustomRankListData | undefined = rankList?.find(
+      (item: IRankListData) => item.userId === Number(store.AuthStore.userId)
+    )
+    return [rankList, currentUser, rankList.length === 0]
+  }, [tourneyDetails?.playerEntriesList, store.AuthStore.userId])
+
+  const playerEntriesFilteredList: IRankListData[] = useMemo(() => rankListData.filter((item: IRankListData) => (item.userName || '').toLowerCase().startsWith(searchInput.toLowerCase())) || [], [searchInput, rankListData])
 
   const stakeDetails: IBlindStructureData[] = useMemo(() => (tourneyDetails?.stakeDetails || []) as IBlindStructureData[], [tourneyDetails?.stakeDetails])
 
@@ -101,16 +101,9 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
   const paidPlacesCount = convertNumberToCommasKLC(paidPlaces || '-', false, true, true, false)
   contents.push({ value: String(paidPlacesCount), label: 'Places Paid', image: getImage('paid_icon_v2') })
 
-  const [searchInput, setSearchInput] = useState('')
-  const currentUser: ICustomRankListData | undefined = rankListData?.find(
-    (item: IRankListData) => item.userId === Number(store.AuthStore.userId)
-  )
   const showPrize =
     Number(tournamentStatus) === TOURNEY_LIST_STATUS.FINISHED || (!isLateRegistrationActive && remainingPlayerCount <= prizeListData?.length)
 
-  const playerEntriesFilteredList: IRankListData[] =
-    rankListData?.filter((item: IRankListData) => (item.userName || '').toLowerCase().startsWith(searchInput.toLowerCase())) || []
-  const isPlayerEntriesListEmpty = rankListData?.length === 0
   const isFilterListAndEmpty = !isPlayerEntriesListEmpty && playerEntriesFilteredList.length === 0
   const isSearchTappedOnce = useRef(false)
 
