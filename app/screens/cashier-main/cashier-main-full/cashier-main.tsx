@@ -27,6 +27,7 @@ import { LoaderOthers } from '../components/loader/loader-others'
 import { CASHIER_LOADING_SECTIONS, CASHIER_SECTIONS } from '../constants'
 import { getImage } from '@assets'
 import { ReKycNudge } from '../components/re-kyc-nudge/re-kyc-nudge'
+import { CashbackSavingsNudge } from '../components/cashback-savings-nudge/cashback-savings-nudge'
 
 export const CashierMain: React.FC = observer(() => {
   const store = useStores()
@@ -38,6 +39,8 @@ export const CashierMain: React.FC = observer(() => {
   const { cashierBanners } = store.AppConfigStore
   const { totalBalance, commission, winAmount } = store.CashierStore
   const aicMember = store.AICStore.aicMemberData?.aicMember
+  const totalCashbackSavingsConfig = store.AppStaticConfigStore.cashierConfig?.totalCashbackSavings
+  const isTotalCashbackSavingsNudgeEnabled = !!totalCashbackSavingsConfig?.isTotalCashbackSavingsEnabled
 
   const showFtdTile = !ftdBonus.ftdStatus && store.AppStaticConfigStore.cashierConfig.showFTDBanner
 
@@ -61,6 +64,9 @@ export const CashierMain: React.FC = observer(() => {
   const initCashierInfo = useCallback(async () => {
     await store.UserStore.getCashierRelatedData()
     await store.CashierStore.getCashierData(false)
+    if (isTotalCashbackSavingsNudgeEnabled) {
+      await store.CashierStore.fetchTotalCashbackSavings()
+    }
     if (store.AppStaticConfigStore.cashierConfig.showFTDBanner) {
       store.UserStore.getProfileDetails('Cashier', ['ftd_details'])
     }
@@ -221,6 +227,10 @@ export const CashierMain: React.FC = observer(() => {
           )
         case 'PENDING_BONUS':
           return <PendingBonusSection />
+        case 'CASHBACK_SAVINGS':
+          return (
+            <CashbackSavingsNudge />
+          )
         case 'OTHER_BALANCE':
           return (
             <OtherBalanceSection

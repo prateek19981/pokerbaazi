@@ -103,6 +103,7 @@ export const OTHER_SECTION_ITEMS = [
 export const CASHIER_SECTIONS = [
   'RE_KYC',
   'TDS_APPLICABLE',
+  'CASHBACK_SAVINGS',
   'BANNERS',
   'FTD',
   'PENDING_BONUS',

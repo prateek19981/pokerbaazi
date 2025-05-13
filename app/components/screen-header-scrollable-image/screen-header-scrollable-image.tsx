@@ -21,6 +21,7 @@ export interface ScreenHeaderScrollableProps extends ScreenHeaderProps {
   fadeTitleOnScroll?: boolean
   stickyTabs?: React.ReactNode
   tabsThreshold?: number
+  isFromTCS?: boolean
 }
 
 const ScreenHeaderScrollableComponent = (props: ScreenHeaderScrollableProps) => {
@@ -34,7 +35,8 @@ const ScreenHeaderScrollableComponent = (props: ScreenHeaderScrollableProps) => 
     dividerOffset = 162,
     fadeTitleOnScroll = false,
     stickyTabs,
-    tabsThreshold = dividerOffset
+    tabsThreshold = dividerOffset,
+    isFromTCS = false
   } = props
 
   const headerAnimatedStyle = useAnimatedStyle(() => {
@@ -63,9 +65,11 @@ const ScreenHeaderScrollableComponent = (props: ScreenHeaderScrollableProps) => 
     [tabsThreshold]
   )
 
+  const containerBgColorWithScroll = isFromTCS ? colors.palette.blue04 : colors.palette.black00
+
   const containerBackgroundStyle = useAnimatedStyle(
     () => ({
-      backgroundColor: scrollY.value > 0 ? colors.palette.black00 : colors.palette.transparent
+      backgroundColor: scrollY.value > 0 ? containerBgColorWithScroll : colors.palette.transparent
     }),
     []
   )

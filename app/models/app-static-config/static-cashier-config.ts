@@ -160,5 +160,97 @@ export const cashierConfig = {
     subHeader: 'Enjoy __WITHDRAW_COUNT__ TDS-Free withdrawals up to ₹__MAX_WINNING__'
   },
   withdrawInfoTdsText: 'TDS, if applicable, applies to the net withdrawal after fees.',
-  withdrawFlowStandardCountExhaustedText: 'Free withdrawal next available from 1st __NEXT_MONTH__'
+  withdrawFlowStandardCountExhaustedText: 'Free withdrawal next available from 1st __NEXT_MONTH__',
+  totalCashbackSavings: {
+    isTotalCashbackSavingsEnabled: true,
+    savingsText: 'Total Giveaway in __FINANCIAL_YEAR__',
+    nudgeImageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/cashback-savings.webp',
+    breakdown: {
+      header: 'Total Giveaway',
+      description: 'Track your cumulative benefits of this financial year.',
+      imageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/total-savings-gradient.webp',
+      column1Name: 'Sources',
+      column2Name: 'Amount',
+      items: [
+        {
+          imageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/gst-bonus.webp',
+          label: 'GST Bonus',
+          key: 'gstBonus'
+        },
+        {
+          imageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/tds-bonus.webp',
+          label: 'TDS Bonus',
+          key: 'tdsBonus'
+        },
+        {
+          imageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/allin-club-savings.webp',
+          label: 'ALL-IN Club Savings',
+          key: 'aicSavings'
+        },
+        {
+          imageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/leaderboard-winnings.webp',
+          label: 'Leaderboard Winnings',
+          key: 'leaderboardAndPromotionalWinnings'
+        },
+        {
+          imageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/task-rewards.webp',
+          label: 'Task Rewards',
+          key: 'taskRewards'
+        },
+        {
+          imageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/ofp-rewards.webp',
+          label: 'OFP Rewards',
+          key: 'ofpRewards'
+        },
+        {
+          imageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/fixed-rakeback.webp',
+          label: 'Fixed Rakeback',
+          key: 'fixedRakeback'
+        },
+        {
+          imageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/bonus-via-personalised-targets.webp',
+          label: 'Bonus via Missions',
+          key: 'personalisedTargetAmount'
+        },
+        {
+          imageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/tickets-via-personalised-targets.webp',
+          label: 'Tickets via Missions',
+          key: 'personalisedTargetTournamentTicketIssued'
+        },
+        {
+          imageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/freeroll-winnings.webp',
+          label: 'Freeroll Winnings',
+          key: 'freerollWinnings'
+        },
+        {
+          imageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/free-tickets-issued.webp',
+          label: 'Free Tickets Issued',
+          key: 'freeTicketsIssued'
+        },
+        {
+          label: 'Manual Rakeback',
+          key: 'manualRakeback',
+          imageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/manual-rakeback.webp'
+        },
+        {
+          imageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/tickets-via-deposit-codes.webp',
+          label: 'Tickets via Deposit Codes',
+          key: 'ticketsViaDepositCode'
+        },
+        {
+          imageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/bonus-via-deposit-codes.webp',
+          label: 'Bonus via Deposit Codes',
+          key: 'bonusViaDepositCode'
+        },
+        {
+          label: 'Total Giveaway',
+          key: 'totalSavings'
+        }
+      ]
+    },
+    modal: {
+      title: 'What is Total Giveaway?',
+      subTitle: 'Your Total Giveaway is the combined value of all rewards, bonuses, and promotional benefits you’ve received on PokerBaazi in the financial year. This includes rakeback, bonuses, leaderboard winnings, free tickets, and more — all in one place for easy tracking.'
+    }
+  }
 }

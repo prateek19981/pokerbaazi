@@ -1,5 +1,4 @@
 import { JSX } from 'react'
-import { TournamentWinnersFinalTable } from './tournament-winners-final-table'
 
 export * from './drawer-my-info/drawer-my-info'
 export * from './drawer-my-info-modal/drawer-my-info-modal'
@@ -42,6 +41,7 @@ export * from './cashier-add-cash/cashier-add-cash'
 export * from './cashier-transactions-v2/cashier-transactions'
 export * from './cashier-transaction-details'
 export * from './cashier-withdraw-funds-v2'
+export * from './cashier-total-savings'
 export * from './withdraw-payment-mode'
 export * from './edit-payment-mode'
 export * from './account-ledger'

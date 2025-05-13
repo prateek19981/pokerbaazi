@@ -604,6 +604,10 @@ export const AllImages = [
   'image_red_warning',
   'image_red_clock',
 
+  // Total Cashback Savings
+  'image_tcs_bg_big',
+  'image_total_savings',
+
   // NPS
   'image_nps_rank_bg',
   'image_nps_terms_conditions',
@@ -1611,6 +1615,10 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'image_nps_featured_medal': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/nps-featured-medal.webp`)
     case 'image_nps_more-section-arrow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/more-section-arrow.webp`)
     case 'image_nps_more-section-instagram': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/nps/more-section-instagram.webp`)
+
+    // Total Cashback Savings
+    case 'image_tcs_bg_big': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/tcs-bg-big.webp`)
+    case 'image_total_savings': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/total-savings.webp`)
 
     // Personalised Target
     case 'personalized_targets': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/personalized-targets.webp`)

@@ -56,8 +56,8 @@ export const CashierModel = types
     fyTdsSettlementSummary: null,
     tdsDeductionDetailsFetched: false,
     txnNudgesFetched: false,
-    isPromoAllowedInAic: false
-
+    isPromoAllowedInAic: false,
+    totalCashbackSavings: {}
   }))
   .actions((self) => ({
     updateDepositTransactionIds: (ids) => {
@@ -255,7 +255,14 @@ export const CashierModel = types
       self.depositTransactionData = {}
       self.tdsDeductionDetailsFetched = false
       self.txnNudgesFetched = false
+      self.totalCashbackSavings = {}
     },
+
+    setTotalCashbackSavings: (data) => {
+      self.totalCashbackSavings = {
+        ...data
+      }
+    }
   }))
   .actions((self) => ({
 
@@ -325,6 +332,18 @@ export const CashierModel = types
         Logger.log(`Get bonus data failed: ${error}`)
       }
     }),
+
+    fetchTotalCashbackSavings: flow(function* () {
+      try {
+        self.isLoading = true
+        const { msg } = yield Api.getTotalCashbackSavings()
+        self.setTotalCashbackSavings(msg)
+        self.isLoading = false
+      } catch (error) {
+        self.isLoading = false
+        Logger.error('Failed to fetch total cashback savings', error)
+      }
+    })
   }))
   .actions((self) => ({
     claimPracticeChips: flow(function* (showDialog = true) {
@@ -432,6 +451,7 @@ export const CashierModel = types
           self.withdrawTransactionData = withdrawTransaction
         }
 
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       } catch (error) {
         // self.rootStore.onApiError({ error, defaultError: 'fetchPaymentStatusFailed', sentryLogText: 'getPaymentStatus' })
       }
@@ -466,6 +486,9 @@ export const CashierModel = types
       }
     }),
 
+    clearTotalCashbackSavings: () => {
+      self.totalCashbackSavings = {}
+    }
   }))
   .views((self) => ({
     get getWalletBalance(): number {

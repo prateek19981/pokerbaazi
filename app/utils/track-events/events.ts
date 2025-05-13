@@ -220,6 +220,11 @@ const AIC_EVENTS = {
   AIC_MEMBERSHIP_PAGE_JOIN_CLICKED: 'aic_membership_page_join_clicked'
 }
 
+export const TOTAL_CASHBACK_SAVINGS_EVENTS = {
+  TOTAL_GIVEAWAY_WIDGET_CLICKED: 'total_giveaway_widget_clicked',
+  TOTAL_GIVEAWAY_INFO_CLICKED: 'total_giveaway_info_clicked',
+}
+
 export const TRACK_EVENTS = {
   RAF_INVITE_AND_EARN: 'raf_invite_and_earn',
   RAF_MORE_OPTIONS: 'raf_more_options',
@@ -734,7 +739,8 @@ export const TRACK_EVENTS = {
   ...INTERACTIVE_RUN_IT_TWICE_EVENTS,
   ...NGE_TOURNAMENT_EVENTS,
   ...EV_CASHOUT_EVENTS,
-  ...AIC_EVENTS
+  ...AIC_EVENTS,
+  ...TOTAL_CASHBACK_SAVINGS_EVENTS
 }
 
 export const EVENT_INITIATIONS = {
