@@ -1,13 +1,12 @@
-import React, { memo, useMemo } from 'react'
-import { StyleProp, View, ViewStyle } from 'react-native'
+import React, { FC, memo, useMemo } from 'react'
+import { ColorValue, ImageStyle, StyleProp, View, ViewStyle } from 'react-native'
 import Reanimated, { Extrapolation, interpolate, SharedValue, useAnimatedStyle } from 'react-native-reanimated'
 
 import { useTheme } from '@theme'
 import { Device } from '@utils'
 import { HEADER_HEIGHT } from '@constants'
 
-import { CustomFastText, CustomImage } from '../custom-native-components'
-import { ResizeMode } from '../custom-native-components/custom-image'
+import { CustomFastText, CustomImage, CustomImageSource, ResizeMode } from '../custom-native-components'
 import { ScreenHeader, ScreenHeaderProps } from '../screen-header'
 
 import { makeStyles } from './screen-header-scrollable-image.styles'
@@ -21,10 +20,10 @@ export interface ScreenHeaderScrollableProps extends ScreenHeaderProps {
   fadeTitleOnScroll?: boolean
   stickyTabs?: React.ReactNode
   tabsThreshold?: number
-  isFromTCS?: boolean
+  containerBackgroundColor?: ColorValue
 }
 
-const ScreenHeaderScrollableComponent = (props: ScreenHeaderScrollableProps) => {
+const ScreenHeaderScrollableComponent: FC<ScreenHeaderScrollableProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -36,7 +35,7 @@ const ScreenHeaderScrollableComponent = (props: ScreenHeaderScrollableProps) => 
     fadeTitleOnScroll = false,
     stickyTabs,
     tabsThreshold = dividerOffset,
-    isFromTCS = false
+    containerBackgroundColor = colors.palette.black00
   } = props
 
   const headerAnimatedStyle = useAnimatedStyle(() => {
@@ -65,36 +64,27 @@ const ScreenHeaderScrollableComponent = (props: ScreenHeaderScrollableProps) => 
     [tabsThreshold]
   )
 
-  const containerBgColorWithScroll = isFromTCS ? colors.palette.blue04 : colors.palette.black00
-
   const containerBackgroundStyle = useAnimatedStyle(
     () => ({
-      backgroundColor: scrollY.value > 0 ? containerBgColorWithScroll : colors.palette.transparent
-    }),
-    []
-  )
+      backgroundColor: scrollY.value > 0 ? containerBackgroundColor : colors.palette.transparent
+    }), [])
 
-  const containerStyle = useMemo(() => ({ ...styles.HeaderContainer }) as StyleProp<ViewStyle>, [])
-
-  const TitleComponent = useMemo(
-    () =>
-      fadeTitleOnScroll && props?.title?.length !== undefined && props?.title?.length > 0
-        ? (
-          <Reanimated.View style={[styles.CenterComponent, titleContainerStyle]}>
-            <CustomFastText style={styles.CenterComponentText}>{props.title}</CustomFastText>
-          </Reanimated.View>
-        )
-        : (
-          props?.centerComponent
-        ),
-    [fadeTitleOnScroll, props?.title]
-  )
+  const TitleComponent = useMemo(() =>
+    fadeTitleOnScroll && props.title?.length !== undefined && props.title?.length > 0
+      ? (
+        <Reanimated.View style={[styles.CenterComponent, titleContainerStyle]}>
+          <CustomFastText style={styles.CenterComponentText}>{props.title}</CustomFastText>
+        </Reanimated.View>
+      )
+      : (
+        props.centerComponent
+      ), [fadeTitleOnScroll, props.title])
 
   return (
     <View style={[styles.HeaderBackgroundContainer, scrollableHeaderContainerStyle]}>
       <Reanimated.View style={[styles.HeaderBackground, scrollableHeaderBackgroundStyle, headerAnimatedStyle]} />
       <Reanimated.View style={containerBackgroundStyle}>
-        <ScreenHeader containerStyle={containerStyle} {...props} centerComponent={TitleComponent} />
+        <ScreenHeader containerStyle={styles.HeaderContainer} {...props} centerComponent={TitleComponent} />
       </Reanimated.View>
       {stickyTabs && <Reanimated.View style={tabsAnimatedStyle}>{stickyTabs}</Reanimated.View>}
     </View>
@@ -103,7 +93,7 @@ const ScreenHeaderScrollableComponent = (props: ScreenHeaderScrollableProps) => 
 
 export const ScreenHeaderScrollable = memo(ScreenHeaderScrollableComponent)
 
-export const ScreenHeaderScrollableOverflow = (props: ScreenHeaderScrollableProps) => {
+export const ScreenHeaderScrollableOverflow: FC<ScreenHeaderScrollableProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -119,13 +109,13 @@ export const ScreenHeaderScrollableOverflow = (props: ScreenHeaderScrollableProp
 export interface ScreenHeaderScrollableImageProps {
   scrollY: SharedValue<number>
   imageRatio: number
-  imageSource: any
-  imageStyle?: StyleProp<any>
+  imageSource: CustomImageSource
+  imageStyle?: StyleProp<ImageStyle>
   imageContainerStyle?: StyleProp<ViewStyle>
   contentFit?: ResizeMode
 }
 
-const ScreenHeaderScrollableImageComponent = (props: ScreenHeaderScrollableImageProps) => {
+const ScreenHeaderScrollableImageComponent: FC<ScreenHeaderScrollableImageProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 

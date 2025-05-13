@@ -24,15 +24,15 @@ export interface ScreenHeaderProps extends HeaderProps {
   titleStyle?: StyleProp<TextStyle>
   showBackButton?: boolean
   onBackButtonPress?: () => void
-  avatarImage: AvatarImageType
+  avatarImage?: AvatarImageType
   activeAvatar?: ACTIVE_AVATAR
   avatarExternalImage?: string
-  showUsername: boolean
+  showUsername?: boolean
   onUserAvatarPress?: () => void
   showTitleDropDown?: boolean
   backButtonColor?: string
   titleColor?: string
-  isModal: boolean
+  isModal?: boolean
   isLinearGradient?: boolean
   linearGradientProps?: object
   titleIcon?: string
@@ -51,7 +51,7 @@ const DefaultStatusBarProps: StatusBarProps = {
 interface BackButtonComponentProps {
   backButtonColor: string
   onBackButtonPress: () => void
-  isModal: boolean
+  isModal?: boolean
 }
 
 const BackButtonComponent: FC<BackButtonComponentProps> = (props) => {
@@ -73,7 +73,7 @@ const BackButtonComponent: FC<BackButtonComponentProps> = (props) => {
 interface FreeUserAvatarComponentProps {
   onAvatarPress: () => void
   isUsernameChangeAllowed: boolean
-  avatarImage: AvatarImageType
+  avatarImage?: AvatarImageType
   activeAvatar?: ACTIVE_AVATAR
   avatarExternalImage?: string
 }
@@ -112,7 +112,7 @@ const FreeUserAvatarComponent: FC<FreeUserAvatarComponentProps> = observer((prop
   return (
     <View style={styles.FreeAvatar}>
       <CustomTouchableOpacity style={styles.UserAvatarComponentContainer} onPress={onAvatarPress}>
-        <IconAvatar icon={avatarImage} style={styles.IconAvatar} activeAvatar = {activeAvatar} avatarExternalImage={avatarExternalImage} />
+        {avatarImage ? <IconAvatar icon={avatarImage} style={styles.IconAvatar} activeAvatar = {activeAvatar} avatarExternalImage={avatarExternalImage} /> : null}
         {isUsernameChangeAllowed && <View style={styles.UpdateUsernameNudge} />}
       </CustomTouchableOpacity>
       {Device.isAndroid && headerButton.enabled && <CustomTouchableOpacity testID={'upgrade_pro_free'} style={styles.VipContainer} onPress={onPressJoinVip}>
@@ -125,8 +125,8 @@ const FreeUserAvatarComponent: FC<FreeUserAvatarComponentProps> = observer((prop
 interface UserAvatarComponentProps {
   onAvatarPress: () => void
   isUsernameChangeAllowed: boolean
-  avatarImage: AvatarImageType
-  showUsername: boolean
+  avatarImage?: AvatarImageType
+  showUsername?: boolean
   activeAvatar?: ACTIVE_AVATAR
   avatarExternalImage?: string
   leftContainerStyle?: ViewStyle
@@ -150,7 +150,7 @@ const UserAvatarComponent: FC<UserAvatarComponentProps> = observer((props) => {
   const showDot = (store.UserStore.isUserAvatarDotVisible || reKycStatus )
   return (
     <CustomTouchableOpacity testID='left-drawer-avatar' style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>
-      <IconAvatar icon={avatarImage} style={[styles.IconAvatar, aicMemberData?.aicActiveMember && styles.IconAvatarAic]} activeAvatar = {activeAvatar} avatarExternalImage={avatarExternalImage} showAic={aicMemberData?.aicActiveMember}/>
+      {avatarImage ? <IconAvatar icon={avatarImage} style={[styles.IconAvatar, aicMemberData?.aicActiveMember && styles.IconAvatarAic]} activeAvatar = {activeAvatar} avatarExternalImage={avatarExternalImage} showAic={aicMemberData?.aicActiveMember}/> : null}
       {(isUsernameChangeAllowed || showDot) && <View style={styles.UpdateUsernameNudge} />}
       {showUsername &&
         <View style={styles.UserNameContainer}>
@@ -172,9 +172,9 @@ const UserAvatarComponent: FC<UserAvatarComponentProps> = observer((props) => {
 })
 
 interface HeaderLeftComponentProps {
-  avatarImage: AvatarImageType
-  showUsername: boolean
-  isModal: boolean
+  avatarImage?: AvatarImageType
+  showUsername?: boolean
+  isModal?: boolean
   showBackButton?: boolean
   backButtonColor?: string
   onBackButtonPress?: () => void

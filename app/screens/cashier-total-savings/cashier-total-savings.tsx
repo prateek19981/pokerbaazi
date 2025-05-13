@@ -1,25 +1,18 @@
-import { getImage } from '@assets'
-import {
-  CustomImage,
-  CustomText,
-  CustomTouchableOpacity,
-  CustomView,
-  Icon,
-  ReanimatedScrollView,
-  ScreenHeaderScrollable,
-  ScreenHeaderScrollableOverflow
-} from '@components'
-import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
-import { useTheme } from '@theme'
-import { observer } from 'mobx-react-lite'
 import React, { ReactElement, useState } from 'react'
+import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
 import Reanimated, { useAnimatedRef, useScrollViewOffset } from 'react-native-reanimated'
-import { makeStyles } from './cashier-total-saving.style'
-import { HeaderSection } from './components/header-section/header-section'
-import { convertNumberToCommasKLC } from '@services'
-import TcsInfoModal from './components/tcs-info-modal/tcs-info-modal'
+
+import { CustomImage, CustomText, CustomTouchableOpacity, CustomView, Icon, ReanimatedScrollView, ScreenHeaderScrollable, ScreenHeaderScrollableOverflow } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC } from '@services'
+import { getImage } from '@assets'
+import { useStores } from '@models'
+import { useTheme } from '@theme'
+
+import { HeaderSection } from './components/header-section/header-section'
+import TcsInfoModal from './components/tcs-info-modal/tcs-info-modal'
+import { makeStyles } from './cashier-total-saving.style'
 
 export const CashierTotalSavings: React.FC = observer(() => {
   const { colors } = useTheme()
@@ -75,7 +68,6 @@ export const CashierTotalSavings: React.FC = observer(() => {
     <CustomView style={styles.MainContainer}>
       <ScreenHeaderScrollableOverflow scrollY={scrollOffset} />
       <ScreenHeaderScrollable
-        isFromTCS
         scrollY={scrollOffset}
         titleStyle={null}
         title={breakdownHeader}
@@ -83,6 +75,7 @@ export const CashierTotalSavings: React.FC = observer(() => {
         rightComponent={rightComponent()}
         onBackButtonPress={onBackButtonPress}
         fadeTitleOnScroll={true}
+        containerBackgroundColor={colors.palette.blue04}
       />
       <ReanimatedScrollView ref={scrollRef} scrollEventThrottle={16}>
         <HeaderSection
