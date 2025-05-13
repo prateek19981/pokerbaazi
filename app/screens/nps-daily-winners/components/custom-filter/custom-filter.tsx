@@ -1,12 +1,6 @@
 import React, { useState } from 'react'
-import { CustomFastText, CustomLinearGradient, CustomTouchableOpacity, CustomView, Icon, RNDateTimePickerModal } from '@components'
-import {
-  FILTER_DISABLED_COLOR,
-  FILTER_NOT_SELECTED_COLOR,
-  FILTER_SELECTED_COLOR,
-  YESTERDAY_GRADIENT_COLORS,
-  styles
-} from './custom-filter.styles'
+import { CustomFastText, CustomTouchableOpacity, CustomView, Icon, RNDateTimePickerModal } from '@components'
+import { FILTER_DISABLED_COLOR, FILTER_NOT_SELECTED_COLOR, FILTER_SELECTED_COLOR, styles } from './custom-filter.styles'
 
 import {
   checkIsBefore,
@@ -47,7 +41,7 @@ const FilterItem: React.FC<FilterItemProps> = (props) => {
 
   return (
     <CustomTouchableOpacity disabled={isDisabled} onPress={onPress} style={containerStyle}>
-      {!!isCalendar && <Icon name="calendar-icon" color={iconColor} size={12} />}
+      {isCalendar ? <Icon name={'calendar-icon'} color={iconColor} size={12} /> : null}
       <CustomFastText style={filterTextStyle}>{filterName}</CustomFastText>
     </CustomTouchableOpacity>
   )
@@ -55,7 +49,7 @@ const FilterItem: React.FC<FilterItemProps> = (props) => {
 
 export const CustomFilter: React.FC<CustomFilterProps> = (props) => {
   const store = useStores()
-  const {selectedDate, setSelectedDate, npsStartDate = yesterday } = props
+  const { selectedDate, setSelectedDate, npsStartDate = yesterday } = props
   const [isCalendarVisible, setIsCalendarVisible] = useState(false)
   const isNpsStartedDayBeforeYesterday = npsStartDate === dayBeforeYesterday
   const isCustomDateSelected = checkIsBefore(selectedDate, subtractFromDate(null, 2, TIME_HANDS.DAYS, DATE_FORMAT.YYYY_MM_DD))
@@ -117,22 +111,24 @@ export const CustomFilter: React.FC<CustomFilterProps> = (props) => {
   return (
     <>
       <CustomView style={styles.AbsoluteCalendar}>
-        {!isNpsStartedDayBeforeYesterday && <RNDateTimePickerModal
-          // type prop does not exists in library but getting type error, if not used.
-          type=""
-          date={parseDateFromFormat(selectedDate, DATE_FORMAT.YYYY_MM_DD)}
-          customCancelButtonIOS={() => null}
-          pickerContainerStyleIOS={styles.PickerContainer}
-          modalStyleIOS={styles.PickerModal}
-          isVisible={!!isCalendarVisible}
-          mode="date"
-          headerTextIOS={translate('nps.npsDailyWinners.selectDate')}
-          display={Device.isIOS ? 'inline' : 'default'}
-          minimumDate={parseDateFromFormat(npsStartDate, DATE_FORMAT.YYYY_MM_DD)}
-          maximumDate={parseDateFromFormat(twoDaysBeforeYesterday, DATE_FORMAT.YYYY_MM_DD)}
-          onConfirm={onDateSelect}
-          onCancel={hideCalendar}
-        />}
+        {!isNpsStartedDayBeforeYesterday && (
+          <RNDateTimePickerModal
+            // type prop does not exist in a library but getting type error, if not used.
+            type=""
+            date={parseDateFromFormat(selectedDate, DATE_FORMAT.YYYY_MM_DD)}
+            customCancelButtonIOS={() => null}
+            pickerContainerStyleIOS={styles.PickerContainer}
+            modalStyleIOS={styles.PickerModal}
+            isVisible={isCalendarVisible}
+            mode={'date'}
+            headerTextIOS={translate('nps.npsDailyWinners.selectDate')}
+            display={Device.isIOS ? 'inline' : 'default'}
+            minimumDate={parseDateFromFormat(npsStartDate, DATE_FORMAT.YYYY_MM_DD)}
+            maximumDate={parseDateFromFormat(twoDaysBeforeYesterday, DATE_FORMAT.YYYY_MM_DD)}
+            onConfirm={onDateSelect}
+            onCancel={hideCalendar}
+          />
+        )}
       </CustomView>
       <CustomView style={styles.FilterGroup}>
         <FilterItem
@@ -154,7 +150,9 @@ export const CustomFilter: React.FC<CustomFilterProps> = (props) => {
         <FilterItem
           isCalendar
           isDisabled={isSelectCalendarDisabled}
-          filterName={isCustomDateSelected ? formatDate(selectedDate, DATE_FORMAT.DD_Mmm_YYYY) : translate('nps.npsDailyWinners.selectDate')}
+          filterName={
+            isCustomDateSelected ? formatDate(selectedDate, DATE_FORMAT.DD_Mmm_YYYY) : translate('nps.npsDailyWinners.selectDate')
+          }
           isSelected={isCustomDateSelected}
           onPress={handleCalendarPress}
         />

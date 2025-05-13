@@ -968,7 +968,7 @@ export const AllImages = [
   'image_discounted_tickets_top_bg',
   'image_aic_banner_bg',
   'image_aic_transaction_icon',
-  'image_aic_drawer_icon',
+  'image_aic_drawer_banner',
   'image_aic_filter_icon',
   'image_aic_enter_icon',
   'image_aic_gradient_traingle',
@@ -1932,7 +1932,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'image_discounted_tickets_top_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/discounted-tickets-top-bg.webp`)
     case 'image_aic_banner_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-banner-bg.webp`)
     case 'image_aic_transaction_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-cashier-icon.webp`)
-    case 'image_aic_drawer_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-drawer-icon.webp`)
+    case 'image_aic_drawer_banner': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-drawer-banner.webp`)
     case 'image_aic_filter_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-filter-icon.webp`)
     case 'image_aic_enter_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-enter-icon.webp`)
     case 'image_aic_gradient_traingle': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-gradient-triangle.webp`)

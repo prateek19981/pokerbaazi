@@ -231,7 +231,7 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
             {transaction?.processType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus)
               ? (
                 <CustomView style={[styles.TdsApplicable, transaction?.tdsBonus?.isApplied && styles.MarginTopNone]}>
-                  <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} />
+                  <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} color={colors.palette.greyA2} />
                   <CustomText style={styles.TdsText}>
                     TDS will be calculated as per your tax ledger at the time of processing your request
                   </CustomText>

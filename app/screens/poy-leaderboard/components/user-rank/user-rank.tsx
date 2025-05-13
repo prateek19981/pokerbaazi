@@ -48,7 +48,7 @@ export const UserRank = (props: UserRankProps) => {
                       {userListScreen?.tieCaseBadgeMessage?.replace('__PLAYERS__', `${sameScoreCount} player${sameScoreCount > 1 ? 's' : ''}`)}
                     </CustomFastText>
                     <CustomTouchableOpacity onPress={() => setIsTiedInfoModalOpen(true)} hitSlop={{ top: 8, left: 8, right: 8, bottom: 8 }}>
-                      <Icon name={'info-icon-cashier'} size={12} style={styles.InfoPointsIcon} />
+                      <Icon name={'info-icon-cashier'} size={12} style={styles.InfoPointsIcon} color={colors.palette.greyA2}  />
                     </CustomTouchableOpacity>
                   </>
                 )

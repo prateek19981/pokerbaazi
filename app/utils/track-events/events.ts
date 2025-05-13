@@ -693,6 +693,7 @@ export const TRACK_EVENTS = {
   MONEYMAKER_FT_CLICKED: 'moneymaker_ft_clicked',
   MONEYMAKER_USER_CLICKED: 'moneymaker_user_clicked',
   MONEYMAKER_TOURNAMENT_LOBBY_CLICKED: 'moneymaker_tournament_lobby_clicked',
+  MONEY_MAKER_DRAWER_CLICKED: 'moneymaker_drawer_clicked',
 
   // Birthday Task
   BIRTHDAY_NUDGE_EXPLORE_BUTTON_CLICKED: 'birthday_nudge_explore_button_clicked',

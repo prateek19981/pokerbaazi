@@ -1,1 +1,1 @@
-export * from './profile-drawer-tile-v2'
+export * from './personalised-targets-profile-drawer-tile-v2'

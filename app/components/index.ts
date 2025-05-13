@@ -253,6 +253,7 @@ export * from './ev-dynamic-listing'
 export * from './horizontal-pagination'
 
 export * from './aic-game'
+export * from './aic-drawer-tile'
 export * from './aic-benefits-card'
 export * from './all-in-club-invitation'
 export * from './aic-benefits-info-modal'

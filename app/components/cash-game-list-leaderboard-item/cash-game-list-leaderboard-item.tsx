@@ -11,6 +11,7 @@ import { translate } from '@translate'
 import { getImage } from '@assets'
 
 import { styles } from './cash-game-list-leaderboard-item.styles'
+import { colors } from '@theme'
 
 interface CashGameListLeaderboardItemProps {
   cashGame?: CashGameGroupType
@@ -118,7 +119,7 @@ const LeaderboardTimerComponent = ({ leaderboardData }: { leaderboardData: Leade
 
   return (
     <View style={styles.LeaderboardTimerContainer}>
-      <Icon name={'watch'} size={10}/>
+      <Icon name={'watch'} size={10} color={colors.palette.greyB3} />
       <CustomReanimatedFastText style={[styles.TimeText, animatedTimingStyle]} numberOfLines={1} ellipsizeMode={Device.isIOS ? 'clip' : 'tail'}>{timerText}</CustomReanimatedFastText>
     </View>
   )

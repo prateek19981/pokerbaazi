@@ -184,7 +184,7 @@ export const WithdrawHeader = observer((props: WithdrawHeaderProps) => {
           <View style={styles.WithdrawalAvailableBalance}>
             <CustomText style={styles.WithdrawalAvailableBalanceText3}>Withdrawable Balance</CustomText>
             <CustomTouchableOpacity onPress={openBalanceSummary}>
-              <Icon name={'info-icon-cashier'} size={16} style={styles.InfoIcon} />
+              <Icon name={'info-icon-cashier'} size={16} style={styles.InfoIcon} color={colors.palette.greyA2}  />
             </CustomTouchableOpacity>
           </View>
           <CustomText style={styles.WithdrawableBalance}>₹{convertNumberToCommasKLC(withdrawableAmount, false, true)}</CustomText>

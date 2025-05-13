@@ -222,7 +222,7 @@ export const TopUpIcon = memo(forwardRef((props: TableTopUpIconProps, ref: Ref<T
           )
           : null}
         <Reanimated.View style={[styles.TopUpIcon, topUpIconAnimatedStyle]}>
-          <Icon name="topup" size={22 * Device.tableScale} color={colors.palette.whiteFF} />
+          <Icon name={'topup'} size={22 * Device.tableScale} color={colors.palette.whiteFF} />
           <TopupOffloadIcon isOffload={isOffload} />
         </Reanimated.View>
         {showOffloadAnimation ? <Reanimated.View style={[styles.TopUpIconBorder, topUpIconBorderAnimatedStyle]} /> : null}

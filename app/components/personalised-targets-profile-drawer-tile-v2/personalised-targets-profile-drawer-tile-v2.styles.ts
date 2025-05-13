@@ -1,11 +1,10 @@
-import { StyleSheet } from 'react-native'
-import { fonts } from '@theme'
+import { TextStyle } from 'react-native'
+import { createStyleSheet, fonts } from '@theme'
 
-export const makeStyles = (colors: any) => StyleSheet.create({
+export const makeStyles = createStyleSheet((colors) => ({
   PersonalisedTileContainer: {
     borderRadius: 8,
-    margin: 5,
-    marginLeft: 22
+    marginTop: 12
   },
   PersonalisedTileBackground: {
     flexDirection: 'row',
@@ -26,20 +25,18 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
   HeaderText: {
     color: colors.palette.white,
-    fontFamily: fonts.bold,
-    fontSize: 12,
-    marginBottom: 4
-  },
+    fontFamily: fonts.semibold,
+    fontSize: 12
+  } as TextStyle,
   DescriptionText: {
+    marginTop: 4,
     color: colors.palette.greyE9E,
-    fontSize: 10
+    fontSize: 11,
+    fontFamily: fonts.medium
   },
   TextContainer: {
-    marginLeft: 8
-  },
-  RowCenter: {
-    flexDirection: 'row',
-    alignItems: 'center'
+    marginLeft: 8,
+    flex: 1
   },
 
   RightIcon: {
@@ -53,4 +50,4 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     right: 4,
     bottom: 3
   }
-})
+}))

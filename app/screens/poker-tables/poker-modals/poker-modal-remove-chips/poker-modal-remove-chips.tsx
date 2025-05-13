@@ -181,8 +181,8 @@ export const PokerModalRemoveChips = memo(
             <CustomTouchableOpacity activeOpacity={1} onPress={Keyboard.dismiss}>
               <View style={styles.Header}>
                 <View style={styles.TopUpIcon}>
-                  <Icon name="topup" size={24} color={colors.palette.whiteFF} />
-                  <Icon name="topup-down-arrow" style={styles.TopUpArrow} size={8} color={colors.palette.orange1F} />
+                  <Icon name={'topup'} size={24} color={colors.palette.whiteFF} />
+                  <Icon name={'topup-down-arrow'} style={styles.TopUpArrow} size={8} color={colors.palette.orange1F} />
                 </View>
                 <CustomFastText style={styles.HeaderText}>{'Off-load Chips'}</CustomFastText>
               </View>
@@ -207,7 +207,9 @@ export const PokerModalRemoveChips = memo(
                 </View>
                 <View style={styles.DisplayTextContainer}>
                   {displayText
-                    ? <CustomText style={styles.DisplayText}>{displayText}</CustomText>
+                    ? (
+                      <CustomText style={styles.DisplayText}>{displayText}</CustomText>
+                    )
                     : (
                       <RangeSlider
                         ref={sliderRef}

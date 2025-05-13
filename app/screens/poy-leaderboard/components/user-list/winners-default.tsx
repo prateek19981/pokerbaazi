@@ -123,7 +123,7 @@ export const WinnersDefault: React.FunctionComponent<WinnersDefaultProps> = obse
               <CustomView style={styles.RowStyle}>
                 <CustomFastText style={styles.PoyInfoTitle}>{userListScreen?.tablePointsTitle}</CustomFastText>
                 <CustomTouchableOpacity onPress={onSkillScoreHelperPress} hitSlop={{ top: 8, left: 8, right: 8, bottom: 8 }}>
-                  <Icon name={'info-icon-cashier'} size={14} style={styles.InfoPointsIcon} />
+                  <Icon name={'info-icon-cashier'} size={14} style={styles.InfoPointsIcon} color={colors.palette.greyA2}  />
                 </CustomTouchableOpacity>
               </CustomView>
               <CustomView style={styles.RowStyle}>
@@ -141,7 +141,7 @@ export const WinnersDefault: React.FunctionComponent<WinnersDefaultProps> = obse
               <CustomView style={styles.RowStyle}>
                 <CustomFastText style={styles.PoyInfoTitle}>{userListScreen?.tablePrizeTitle}</CustomFastText>
                 <CustomTouchableOpacity onPress={setIsInfoModalOpen} hitSlop={{ top: 8, left: 8, right: 8, bottom: 8 }}>
-                  <Icon name={'info-icon-cashier'} size={14} style={styles.InfoPointsIcon} />
+                  <Icon name={'info-icon-cashier'} size={14} style={styles.InfoPointsIcon} color={colors.palette.greyA2}  />
                 </CustomTouchableOpacity>
               </CustomView>
               <CustomView style={styles.RowStyle}>

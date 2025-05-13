@@ -294,7 +294,9 @@ export const MissionsModel = types
   .actions(missionsActions)
   .views(missionsViews)
   .volatile(() => ({
-    activeMissions: {},
+    activeMissions: {
+      isMissionAssignedInLifetime: false
+    },
     birthdayMission: {},
     rewardsWon: {},
     showDailyTaskModal: false,

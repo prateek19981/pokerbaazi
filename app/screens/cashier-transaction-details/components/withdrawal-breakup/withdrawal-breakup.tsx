@@ -3,7 +3,7 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 import React, { Fragment } from 'react'
 import { makeStyles } from './withdrawal-breakup.styles'
-import { DIALOG_STATE, FEE_SAVED_REASON, WithdrawalType, isTdsDeducted, isTransactionSuccess} from '@constants'
+import { DIALOG_STATE, FEE_SAVED_REASON, WithdrawalType, isTdsDeducted, isTransactionSuccess } from '@constants'
 import { addCommasToNumber, fixedToDecimal } from '@baazi-games/js-common-utils'
 import { getImage } from '@assets'
 import { AicSavingStrip } from '../../../cashier-transactions-v2/components/aic-saving-strip'
@@ -103,7 +103,7 @@ export const WithdrawalBreakup = ({ transaction }) => {
         {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus)
           ? (
             <CustomView style={styles.TdsApplicable}>
-              <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} />
+              <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} color={colors.palette.greyA2}  />
               <CustomText style={styles.TdsText}>
                 TDS will be calculated as per your tax ledger at the time of processing your request
               </CustomText>

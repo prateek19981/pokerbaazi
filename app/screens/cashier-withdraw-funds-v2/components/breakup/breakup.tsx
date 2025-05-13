@@ -107,7 +107,7 @@ export const Breakup = ({ withdrawalAmount, mode, taxes, onPressTaxes, isTaxColl
         {mode === WithdrawalType.NORMAL
           ? (
             <CustomView style={styles.TdsApplicable}>
-              <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} />
+              <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} color={colors.palette.greyA2}  />
               <CustomText style={styles.TdsText}>
                 TDS will be calculated as per your tax ledger at the time of processing your request
               </CustomText>

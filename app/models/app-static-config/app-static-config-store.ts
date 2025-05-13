@@ -110,6 +110,7 @@ import { moneyMakerConfig } from './money-maker-config'
 import { messageConfig } from './message-config.ts'
 import { pbUpgradeConfig } from './pb-upgrade-config.ts'
 import { splashThePotV2Config } from './splash-the-pot-v2-config.ts'
+import { lobbyDrawerConfig } from './static-lobby-drawer-config'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -220,7 +221,8 @@ export const AppStaticConfigData = {
   lobbyFeatureSpecifications,
   ticketRefundConfig,
   messageConfig,
-  pbUpgradeConfig
+  pbUpgradeConfig,
+  lobbyDrawerConfig
 }
 
 export enum AppTheme {
@@ -501,7 +503,8 @@ export const AppStaticConfigModel = types
     pokerTableSpecifications: types.frozen(AppStaticConfigData.pokerTableSpecifications),
     ticketRefundConfig: types.frozen(AppStaticConfigData.ticketRefundConfig),
     messageConfig: types.frozen(AppStaticConfigData.messageConfig),
-    pbUpgradeConfig: types.frozen(AppStaticConfigData.pbUpgradeConfig)
+    pbUpgradeConfig: types.frozen(AppStaticConfigData.pbUpgradeConfig),
+    lobbyDrawerConfig: types.frozen(AppStaticConfigData.lobbyDrawerConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,
@@ -617,7 +620,7 @@ export const AppStaticConfigModel = types
     get voiceMaxDuration(): number {
       return self.chatConfig?.voiceMaxDuration || AppStaticConfigData.chatConfig.voiceMaxDuration
     },
-    get socialMedia(): ObjectType[] {
+    get socialMedia(): SocialMediaNavigationType[] {
       return self.socialMediaConfig
     },
     get allAvatars(): TAvatarGroups {

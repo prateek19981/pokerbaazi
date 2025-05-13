@@ -6,6 +6,7 @@ import { LEADERBOARD_INFO_COLOR_CONFIG, StakeType } from '@constants'
 import { images } from '@utils'
 
 import { styles } from './leaderboard-date-container.styles'
+import { colors } from '@theme'
 
 interface DateContainerProps {
   date: string
@@ -38,7 +39,7 @@ export const LeaderboardDateContainer = (props: DateContainerProps) => {
       <CustomTouchableOpacity onPress={onPress} style={[styles.DateContainer, backgroundDateStyle]} activeOpacity={0.9} disabled={!onPress}>
         <CustomText style={styles.title}>{`${!onPress ? '' : 'SELECT '}DATE`}</CustomText>
         <CustomText style={styles.values}>
-          <Icon name="edit-calendar" /> {date}
+          <Icon name="edit-calendar" color={colors.palette.white}/> {date}
         </CustomText>
       </CustomTouchableOpacity>
 
@@ -56,7 +57,7 @@ export const LeaderboardDateContainer = (props: DateContainerProps) => {
             <>
               <CustomText style={styles.title}>{`${!onTimePress ? '' : 'SELECT '}TIME SLOT`}</CustomText>
               <CustomText style={styles.values}>
-                <Icon name="edit-time" /> {time}
+                <Icon name="edit-time" color={colors.palette.white}/> {time}
               </CustomText>
             </>
           )

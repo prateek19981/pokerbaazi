@@ -98,7 +98,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
               <CustomImage source={getImage('image_refund_ticket')} style={styles.ImageRefundTicket} />
               <CustomText style={styles.RefundNowText}>{ticketRefundConfig.refundNow}</CustomText>
               <CustomTouchableOpacity onPress={() => openRefundModal()} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-                <Icon name={'info-icon-cashier'} size={14} style={styles.InfoIcon} />
+                <Icon name={'info-icon-cashier'} size={14} style={styles.InfoIcon} color={colors.palette.greyA2}  />
               </CustomTouchableOpacity>
             </CustomView>
             <Icon name={'ios-arrow-forward'} size={12} />

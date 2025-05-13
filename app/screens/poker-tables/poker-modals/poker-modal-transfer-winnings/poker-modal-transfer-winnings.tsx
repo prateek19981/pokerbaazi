@@ -155,8 +155,8 @@ export const PokerModalTransferWinnings = forwardRef((_props: PokerModalTransfer
       <CustomView style={styles.Container}>
         <CustomView style={styles.Header}>
           <CustomView style={styles.TopUpIcon}>
-            <Icon name="topup" size={24} color={colors.palette.whiteFF} />
-            <Icon name="topup-down-arrow" style={styles.TopUpArrow} size={8} color={colors.palette.orange1F} />
+            <Icon name={'topup'} size={24} color={colors.palette.whiteFF} />
+            <Icon name={'topup-down-arrow'} style={styles.TopUpArrow} size={8} color={colors.palette.orange1F} />
           </CustomView>
           <CustomFastText style={styles.HeaderText}>{'Off-load Chips'}</CustomFastText>
         </CustomView>

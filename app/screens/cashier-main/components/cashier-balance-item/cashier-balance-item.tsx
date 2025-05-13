@@ -43,7 +43,7 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
           </CustomText>
           <CustomTouchableOpacity style={styles.Title} onPress={onInfoIconPress} >
             <CustomText numberOfLines={1} style={styles.TitleText}>{title}</CustomText>
-            <Icon name={'info-icon-cashier'} size={16} style={styles.InfoIcon} />
+            <Icon name={'info-icon-cashier'} size={16} style={styles.InfoIcon} color={colors.palette.greyA2} />
           </CustomTouchableOpacity>
 
         </View>

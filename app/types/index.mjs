@@ -43,6 +43,8 @@ const CustomTypes = {
   SectionRedirectionType: 'readonly',
   HomeSectionType: 'readonly',
   RouteParamsType: 'readonly',
+  SocialMediaNavigationType: 'readonly',
+  LobbyDrawerSectionType: 'readonly',
 
   /* open table types */
   OpenTableType: 'readonly',

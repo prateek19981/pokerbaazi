@@ -41,7 +41,8 @@ export const REDIRECTION_TYPE = {
   GAMELISTING: 'GAMELISTING',
   TOURNAMENT: 'TOURNAMENT',
   HAND_REPLAYER: 'HAND_REPLAYER',
-  EXIT: 'EXIT'
+  EXIT: 'EXIT',
+  LOGOUT: 'LOGOUT'
 }
 
 const SCREEN_MAPPING = {
@@ -362,5 +363,7 @@ export const deeplinkNavigate = async (item: DeeplinkNavigationDataType, source 
       handData,
       isInteractiveRitEnabled: StoreRef.store?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled
     })
+  } else if (item.redirectionType === REDIRECTION_TYPE.LOGOUT) {
+    StoreRef.store?.AuthStore.logout()
   }
 }

@@ -1,38 +1,40 @@
 import { createStyleSheet, fonts } from '@theme'
+import { TextStyle, ViewStyle } from 'react-native'
 
 export const makeStyles = createStyleSheet((colors) => ({
   PoyLeaderboardRankContainer: {
-    backgroundColor: colors.palette.balck723,
-    margin: 16,
     borderRadius: 8
   },
   PoyLeaderboardContainer: {
     borderWidth: 0.5,
     borderColor: colors.palette.grey08,
-    backgroundColor: colors.palette.black151,
-    padding: 12,
-    borderRadius: 8
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    paddingVertical: 8
   },
   TopContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center'
   },
+
   HeaderText: {
     fontSize: 14,
-    lineHeight: 16,
+    fontFamily: fonts.medium,
     color: colors.palette.white
-  },
+  } as TextStyle,
+
   BottomContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
     backgroundColor: colors.palette.white004,
     borderRadius: 118,
-    marginTop: 12
-  },
+    marginTop: 8
+  } as ViewStyle,
+
   FlexRow: {
     flexDirection: 'row',
     alignItems: 'center'
@@ -41,39 +43,35 @@ export const makeStyles = createStyleSheet((colors) => ({
     justifyContent: 'center',
     overflow: 'hidden',
     alignItems: 'center',
-    padding: 2,
-    minWidth: 48
+    paddingVertical: 6,
+    paddingHorizontal: 8
   },
   RankChangeValue: {
     textAlign: 'center',
     fontSize: 12,
-    lineHeight: 16,
     color: colors.palette.white,
     fontFamily: fonts.semibold
-  },
+  } as TextStyle,
   RankText: {
     textAlign: 'center',
     fontSize: 10,
+    marginTop: 2,
     color: colors.palette.greyA6A,
     fontFamily: fonts.medium
-  },
+  } as TextStyle,
+
   PointsText: {
     fontSize: 12,
-    lineHeight: 20,
-    color: colors.palette.greyD3D,
-    padding: 4
-  },
+    fontFamily: fonts.medium,
+    color: colors.palette.greyD3D
+  } as TextStyle,
+
   PointsValue: {
     fontSize: 12,
-    lineHeight: 20,
     color: colors.palette.white,
-    fontFamily: fonts.medium
+    fontFamily: fonts.semibold
   },
-  ViewDetail: {
-    fontSize: 10,
-    lineHeight: 16,
-    color: colors.palette.white
-  },
+
   ArrowIconSmall: {
     width: 12,
     height: 12
@@ -93,18 +91,20 @@ export const makeStyles = createStyleSheet((colors) => ({
     justifyContent: 'space-between',
     flexDirection: 'row'
   },
+
   NoRankImage: {
     height: 46,
     width: 48
   },
 
   NoRankDesc: {
+    fontFamily: fonts.medium,
     color: colors.palette.yellowF7,
     textAlign: 'center',
     fontSize: 10,
-    lineHeight: 16,
-    padding: 4
-  },
+    marginVertical: 8
+  } as TextStyle,
+
   BackCircle: {
     backgroundColor: colors.palette.white004,
     borderRadius: 8,
@@ -112,8 +112,7 @@ export const makeStyles = createStyleSheet((colors) => ({
     marginLeft: 4
   },
   TransparentBackground: {
-    backgroundColor: colors.palette.transparent,
     borderColor: colors.palette.grey08,
-    borderWidth: 0.5
+    borderWidth: 1
   }
 }))

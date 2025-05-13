@@ -79,6 +79,10 @@ type ExtraParamsType = {
   shortsItem?: ObjectType
   TARGET_ID?: number
   MILESTONE_ID?: number
+  from?: string
+  goBackRoute?: string | null
+  goBackRouteParams?: string | null
+  mSiteFileName?: string
 }
 
 type RedirectionParamsType = {
@@ -132,6 +136,8 @@ type DeeplinkNavigationDataType = {
   minVersion?: string
   maxVersion?: string
   wzrk_dl?: string
+  disabled?: boolean
+  count?: number
 }
 
 type NavigationType = {
@@ -221,4 +227,16 @@ interface HomeSectionType {
   paginationActiveDotStyle?: ObjectType
   paginationInActiveDotStyle?: ObjectType
   items?: HomeSectionType[]
+}
+
+interface LobbyDrawerSectionType {
+  key?: string
+  items?: DeeplinkNavigationDataType[]
+}
+
+type SocialMediaNavigationType = {
+  key: string
+  title: string
+  imageUrl: string
+  redirectionUrl: string
 }
