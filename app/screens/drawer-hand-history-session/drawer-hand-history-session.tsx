@@ -1,40 +1,23 @@
-import { CustomFlashList, CustomScrollView, CustomView, FilterButton, IFilterButtonRef, ScreenHeader } from '@components'
-import { API_GAME_TYPES, HAND_HISTORY_FILTER_TYPES, HAND_SESSION_ITEM_HEIGHT } from '@constants'
-import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
-import { useTheme } from '@theme'
-import { AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { observer } from 'mobx-react-lite'
 import React, { useCallback, useEffect, useMemo, useRef, useState, JSX } from 'react'
 import { ImageStyle, TextStyle, View, ViewStyle } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
+import { CustomFlashList, CustomScrollView, CustomView, FilterButton, IFilterButtonRef, ScreenHeader } from '@components'
+import { API_GAME_TYPES, HAND_HISTORY_FILTER_TYPES, HAND_SESSION_ITEM_HEIGHT } from '@constants'
+import { AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { ImageType, getImage } from '@assets'
+import { useStores } from '@models'
+import { useTheme } from '@theme'
+
 import { GAME_HISTORY_LOADER_VARIANT, GameHistoryLoader, WinningsFilter } from '../drawer-hand-history/components'
 import { ListFooterComponent } from '../drawer-hand-history/components/list-footer/list-footer-loader'
 import { HandItemCard } from './components'
 import { SessionHeader } from './components/hand-history-session-header'
 
 import { makeStyles } from './drawer-hand-history-session.styles'
-import { ImageType, getImage, CardType } from '@assets'
 
 const keyExtractor = (item: { handId: string }): string => item.handId
-
-export interface HandItemInterface {
-  handId: string
-  startDateTime: string
-  playerCards: CardType[]
-  tableRit: number
-  tableCards: CardType[]
-  tableRitCards: CardType[]
-  tableRit2Cards: CardType[]
-  doubleBoardCards: CardType[]
-  winLoss: number
-  bigBlind: number
-  splashAmount: number
-  megaSplashDropped: boolean
-  bombAnte: number
-  isBombPot: boolean
-  isInteractive: boolean
-  evUsed: boolean
-}
 
 interface NavigationItem {
   internalRef: string
@@ -73,7 +56,7 @@ interface HandHistoryFilterItemInterface {
   icon: ImageType
 }
 
-export const HAND_HISTORY_SESSION_FILTERS: HandHistoryFilterItemInterface[] = [
+const HAND_HISTORY_SESSION_FILTERS: HandHistoryFilterItemInterface[] = [
   {
     title: HAND_HISTORY_SESSION_FILTERS_TITLE.BOMB_POT,
     key: HAND_HISTORY_SESSION_FILTERS_KEY.BOMB_POT,
@@ -134,14 +117,16 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
   const { internalRef, gameType, totalNoOfHands, totalNoOfEntries } = props?.route?.params?.item || {}
 
   const { sessionData, sessionSelectedFilters } = store.GamingHistoryStore
-  const { miniGamesTypeId, hands, bigBlind, totalRecords, tableId, gameVariant } = sessionData[internalRef] || {}
+  const { miniGamesTypeId, hands, bigBlind, totalRecords, tableId, gameVariant, gameName } = sessionData[internalRef] || {}
   const { isEvCashoutEnabled } = store?.AppStaticConfigStore.evCashoutConfig || {}
+
+  const isAllInFold = gameName === 'all_in_fold'
 
   const filteredHands = useMemo(() => {
     const activeFilterEntries = Object.keys(activeFilters)
     if (!hands || !hands.length || !activeFilterEntries.length) return hands || []
 
-    return hands.filter((handItem) => activeFilterEntries.every((filterKey) => {
+    return hands.filter((handItem: HandType) => activeFilterEntries.every((filterKey) => {
       switch (filterKey) {
         case HAND_HISTORY_SESSION_FILTERS_KEY.SPLASH:
           return handItem.splashDropped
@@ -159,7 +144,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
     }))
   }, [hands, activeFilters])
 
-  const onHandItemPress = (handData: HandItemInterface, index: number): void => {
+  const onHandItemPress = (handData: HandType, index: number): void => {
     trackCustomEventFirebase(TRACK_EVENTS.HAND_HISTORY_SESSION_HAND_CLICKED, store.AuthStore, {
       big_blind: bigBlind,
       list_type: gameType,
@@ -199,26 +184,20 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
     })()
   }, [internalRef, sessionSelectedFilters])
 
-  useEffect(
-    () => (): void => {
-      store.GamingHistoryStore.resetSessionFilter(gameType)
-    },
-    []
-  )
+  useEffect(() => (): void => {
+    store.GamingHistoryStore.resetSessionFilter(gameType)
+  }, [])
 
   const showHandPlayIcon: boolean = store.AppStaticConfigStore?.handReplayerConfig?.enabledForAPI
 
-  const renderItem = useCallback(
-    ({ item, index }: { item: HandItemInterface; index: number }): JSX.Element => (
-      <HandItemCard
-        data={item}
-        showHandPlayIcon={showHandPlayIcon}
-        onItemPress={() => onHandItemPress(item, index)}
-        onHandPlayPress={() => onHandPlayPress(index)}
-      />
-    ),
-    [filteredHands, showHandPlayIcon]
-  )
+  const renderItem = useCallback(({ item, index }: { item: HandType; index: number }): JSX.Element => (
+    <HandItemCard
+      data={item}
+      showHandPlayIcon={showHandPlayIcon}
+      onItemPress={() => onHandItemPress(item, index)}
+      onHandPlayPress={() => onHandPlayPress(index)}
+    />
+  ), [filteredHands, showHandPlayIcon])
 
   const onWinningsFilterChange = (filterValue: boolean): void => {
     store.GamingHistoryStore.setSessionFilter(gameType, HAND_HISTORY_FILTER_TYPES.SORT_BY, filterValue)
@@ -253,7 +232,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
                 internalRef={internalRef}
                 gameType={gameType}
               />
-              {isEvCashoutEnabled ? <FilterComponent styles={styles} onFilterItemPress={onFilterItemPress} filterButtonsRef={filterButtonsRef}/> : null}
+              {isEvCashoutEnabled && gameType === API_GAME_TYPES.CASH && !isAllInFold ? <FilterComponent styles={styles} onFilterItemPress={onFilterItemPress} filterButtonsRef={filterButtonsRef}/> : null}
               {gameType === API_GAME_TYPES.CASH && filteredHands?.length
                 ? (
                   <WinningsFilter
@@ -261,9 +240,8 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
                     onValueChange={onWinningsFilterChange}
                   />
                 )
-                : (
-                  <></>
-                )}
+                : null
+              }
             </CustomView>
             <CustomView style={styles.FlashListStyle}>
               <CustomFlashList

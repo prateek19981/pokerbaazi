@@ -1,50 +1,22 @@
 import React, { JSX } from 'react'
-import { useStores } from '@models'
+import { GestureResponderEvent } from 'react-native'
 import Clipboard from '@react-native-clipboard/clipboard'
+
+import { CustomFastText, CustomImage, CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView, DoubleDeckerCard, Icon, OverlapCardHolder } from '@components'
 import { CARD_DIMENSIONS, HAND_HISTORY_HIT_SLOP, MINI_GAME_ID_MAPPING, TOASTER_DATA, TOASTER_OPTIONS } from '@constants'
-import {
-  CustomFastText,
-  CustomImage,
-  CustomLinearGradient,
-  CustomText,
-  CustomTouchableOpacity,
-  CustomView,
-  DoubleDeckerCard,
-  Icon,
-  OverlapCardHolder
-} from '@components'
-import { colors } from '@theme'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
+import { translate } from '@translate'
+import { colors } from '@theme'
+import { useStores } from '@models'
+import { getImage } from '@assets'
+
 import { HorizontalItemInfo } from '../../../../screens/drawer-hand-history/components/horizontal-item-info'
-import { styles } from './hand-item-card.styles'
 import { VerticalItemInfo } from '../../../../screens/drawer-hand-history/components/vertical-item-info'
 import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
-import { translate } from '@translate'
-import { CardType, getImage } from '@assets'
-import { GestureResponderEvent } from 'react-native'
+import { styles } from './hand-item-card.styles'
 
 interface IHandItemCard {
-  data: {
-    handId: string
-    startDateTime: string
-    playerCards: CardType[]
-    tableRit: number
-    tableCards: CardType[]
-    tableRitCards: CardType[]
-    tableRit2Cards: CardType[]
-    doubleBoardCards: CardType[]
-    winLoss: number
-    miniGameType: number
-    smallBlind: number
-    bigBlind: number
-    evAmount: number
-    splashAmount: number
-    megaSplashDropped: boolean
-    bombAnte: number
-    isBombPot: boolean
-    isInteractive: boolean
-    evUsed: boolean
-  }
+  data: HandType
   onItemPress?: () => void
   fromMSite?: boolean
   onHandPlayPress: (event: GestureResponderEvent) => void

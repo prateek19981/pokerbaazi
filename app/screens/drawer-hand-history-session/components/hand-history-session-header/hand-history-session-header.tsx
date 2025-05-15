@@ -1,10 +1,17 @@
-import React from 'react'
+import React, { FC } from 'react'
 import { useStores } from '@models'
 import { styles } from './hand-history-session-header.styles'
 import { CashGameItem, TournamentListItem } from '../../../drawer-hand-history/components'
 import { API_GAME_TYPES } from '@constants'
 
-export const SessionHeader = ({ internalRef, gameType, totalNoOfHands, totalNoOfEntries }) => {
+interface SessionHeaderProps {
+  internalRef: string
+  gameType: string
+  totalNoOfHands: number
+  totalNoOfEntries: number
+}
+
+export const SessionHeader: FC<SessionHeaderProps> = ({ internalRef, gameType, totalNoOfHands, totalNoOfEntries }) => {
   const store = useStores()
   const { sessionData } = store.GamingHistoryStore
   const sessionItems = sessionData[internalRef]
@@ -18,4 +25,5 @@ export const SessionHeader = ({ internalRef, gameType, totalNoOfHands, totalNoOf
       <TournamentListItem {...sessionItems} totalNoOfEntries={totalNoOfEntries} startGameTime={sessionItems?.startDateTime} customStyles={styles.CustomStyles} mainInfoStyles={styles.MainInfoStyles} isHeader = {isHeader} />
     )
   }
+  return null
 }

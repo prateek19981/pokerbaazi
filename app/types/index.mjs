@@ -57,6 +57,9 @@ const CustomTypes = {
   TableBettingBetSettingMenuType: 'readonly',
   BetOptionsConfigType: 'readonly',
 
+  /* table hand history types */
+  HandType: 'readonly',
+
   /* ofc types */
   OpenFaceItemType: 'readonly',
   OFCGameGroupType: 'readonly',

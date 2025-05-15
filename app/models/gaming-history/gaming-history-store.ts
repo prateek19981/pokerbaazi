@@ -48,7 +48,9 @@ export const GamingHistoryModel = types
       [API_GAME_TYPES.OFP]: { date: 'lastSevenDays' }
     },
     sessionSelectedFilters: {
-      [API_GAME_TYPES.CASH]: {}
+      [API_GAME_TYPES.CASH]: {
+        sessionSortByWinningsHighToLow: false
+      }
     },
     handsData: {},
     filters: {
@@ -162,7 +164,7 @@ export const GamingHistoryModel = types
       }
     }),
 
-    setFilter: (gameType: string, filterType: HAND_HISTORY_FILTER_TYPES, filterValue: string | string[] | boolean | undefined) => {
+    setFilter: (gameType: string, filterType: HAND_HISTORY_FILTER_TYPES, filterValue: string | string[] | boolean | undefined): void => {
       const existingFilters = self.selectedFilters[gameType]
       switch (filterType) {
         // For Days Filter
@@ -189,7 +191,7 @@ export const GamingHistoryModel = types
       }
     },
 
-    setSessionFilter: (gameType: string, filterType: HAND_HISTORY_FILTER_TYPES, filterValue: string | Array<string> | boolean) => {
+    setSessionFilter: (gameType: string, filterType: HAND_HISTORY_FILTER_TYPES, filterValue: boolean): void => {
       const existingFilters = self.sessionSelectedFilters[gameType]
       switch (filterType) {
         case HAND_HISTORY_FILTER_TYPES.SORT_BY:
@@ -200,12 +202,12 @@ export const GamingHistoryModel = types
       }
     },
 
-    resetFilter: (gameType: string) => {
+    resetFilter: (gameType: string): void => {
       self.selectedFilters[gameType] = { date: 'lastSevenDays' }
     },
 
-    resetSessionFilter: (gameType: string) => {
-      self.sessionSelectedFilters[gameType] = {}
+    resetSessionFilter: (gameType: string): void => {
+      self.sessionSelectedFilters[gameType] = { sessionSortByWinningsHighToLow: false }
     }
   }))
   .actions((self) => ({
@@ -294,7 +296,7 @@ export const GamingHistoryModel = types
       }
     })
   }))
-  .actions((self) => ({
+  .actions(() => ({
     getTaggedHands: flow(function *(handIdList: Array<string>, handType: string) {
       try {
         const payload: { hand_ids: Array<string>; hand_type: string } = { hand_ids: handIdList, hand_type: handType }
