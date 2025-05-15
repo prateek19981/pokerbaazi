@@ -61,7 +61,7 @@ const NumberElement: FC<INumberElementProps> = (props) => {
   }, [startAnimation])
 
   return (
-    <Reanimated.View style={animatedStyle}>
+    <Reanimated.View style={[animatedStyle, styles.AlignItemsCenter]}>
       {numbers.map((number) => (
         <CustomFastText key={`${number}`} style={[styles.NumberText, numberStyle, { height }]}>
           {number}

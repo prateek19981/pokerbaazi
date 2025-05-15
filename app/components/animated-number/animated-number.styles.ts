@@ -22,6 +22,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.inverseWhiteBlackColor,
     height: '100%',
     left: -2,
-  } as TextStyle
+  } as TextStyle,
+
+  AlignItemsCenter: {
+    alignItems: 'center'
+  }
 
 })
