@@ -125,7 +125,14 @@ const NormalScreens = [
   'AICBenefitsScreen',
   'AICMain',
   'MoneyMaker',
-  'MoneyMakerWinnersFinalTable'
+  'MoneyMakerWinnersFinalTable',
+  'ResponsibleGaming',
+  'DepositLimits',
+  'PokerBreak',
+  'RgGameLimits',
+  'Cash Game Limit',
+  'OFP Game Limit',
+  'BaaziCare'
 ]
 
 const MinimisedScreens = [
@@ -185,7 +192,14 @@ const MinimisedScreens = [
   'AICDiscountedTickets',
   'AICActionHistory',
   'AICBenefitsScreen',
-  'AICMain'
+  'AICMain',
+  'ResponsibleGaming',
+  'DepositLimits',
+  'PokerBreak',
+  'RgGameLimits',
+  'Cash Game Limit',
+  'OFP Game Limit',
+  'BaaziCare'
 ]
 
 const ScreensWithCustomBottomSpace = {
