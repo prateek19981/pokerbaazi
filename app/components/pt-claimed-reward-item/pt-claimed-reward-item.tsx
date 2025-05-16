@@ -76,18 +76,19 @@ export const PTClaimedRewardItem = (props: PersonalisedTargetSummaryActiveTarget
   return (
     <CustomView style={styles.ItemContainer}>
       <CustomView style={styles.TopItemContainer}>
-        <CustomView style={styles.RowCenter}>
+        {!!cashback && <CustomView style={styles.RowCenter}>
           <CustomImage style={styles.CashMoneyIcon} source={getImage('image_cash_money_icon')} resizeMode={'contain'} />
           <CustomText style={styles.CashbackText}>
             <CustomText style={styles.CashbackValue}>{'₹'}{cashback}</CustomText>
             {' Cashback'}
           </CustomText>
           <CustomView style={styles.Flex1} />
-        </CustomView>
+        </CustomView>}
+        {!!cashback && tickets.length > 0 && <CustomView style={styles.Height4} />}
         {tickets.length > 0 && (
           <CustomView style={styles.TicketContainer}>
             <CustomImage style={styles.TicketsIcon} source={getImage('image_tickets_icon')} resizeMode={'contain'} />
-            <CustomTouchableOpacity disabled={tickets.length !== 1} hitSlop={hitSlop} onPress={() => onClickTournament(tickets[0])}>
+            <CustomTouchableOpacity style={styles.RowCenter} disabled={tickets.length !== 1} hitSlop={hitSlop} onPress={() => onClickTournament(tickets[0])}>
               <CustomText numberOfLines={1} style={[styles.CashbackText, tickets.length === 1 && styles.TextDecoration]}>
                 {tickets[0].tournamentName}
               </CustomText>

@@ -59,9 +59,11 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     fontFamily: fonts.bold
   },
   TicketContainer: {
-    marginTop: 4,
     flexDirection: 'row',
     alignItems: 'center'
+  },
+  Height4: {
+    height: 4
   },
   CashMoneyIcon: {
     width: 20,
