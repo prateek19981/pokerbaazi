@@ -384,7 +384,7 @@ export const PokerModalSplashStats = memo(forwardRef((_: PokerModalSplashStatsPr
               onPress={() => handleOnPress(SPLASH_HAND_SECTION_TABS.faqs.name, TRACK_EVENTS.STP_WHAT_IS_SPLASH_CLICKED)}
               style={styles.HowItWorksContainer}
             >
-              <CustomFastText style={styles.HowItWorksText}>What is Splash The Pot ?</CustomFastText>
+              <CustomFastText style={styles.HowItWorksText}>What is Splash 2.0?</CustomFastText>
               <IconHeader icon={'header-back'} color={colors.palette.white} size={16} style={styles.RedirectionIcon} />
             </CustomTouchableOpacity>
             <CustomTouchableOpacity

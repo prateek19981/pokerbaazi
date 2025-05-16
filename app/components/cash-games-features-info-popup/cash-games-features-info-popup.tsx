@@ -17,7 +17,7 @@ const FeatureRow = memo((props: IFeatureRowProps) => {
   const { feature } = props
   const isInteractiveRitEnabled = StoreRef.store?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled
   const { isEvCashoutEnabled } = StoreRef.store?.AppStaticConfigStore?.evCashoutConfig || {}
-  const { isSplashV2Enabled, splashSharedAmountPercentage } = StoreRef.store?.AppStaticConfigStore?.splashThePotV2Config || {}
+  const { isSplashV2Enabled } = StoreRef.store?.AppStaticConfigStore?.splashThePotV2Config || {}
 
   if (!isInteractiveRitEnabled && feature.key === LOBBY_TABLE_SPECIFICATIONS_KEY.RUN_IT_MULTIPLE_TIMES) {
     feature.title = 'Run It Twice'
@@ -27,9 +27,9 @@ const FeatureRow = memo((props: IFeatureRowProps) => {
   }
 
   if (isSplashV2Enabled && feature.key === LOBBY_TABLE_SPECIFICATIONS_KEY.SPLASH) {
-    feature.title = 'Splash the Pot 2.0'
-    feature.icon = 'splash_v2_icon',
-    feature.content = `Splash the pot feature drops money directly onto your cash game tables randomly in real time. ${Number(splashSharedAmountPercentage)}% of the amount will be divided amongst all the active players before the action even starts. Players will compete for the rest of the ${100 - Number(splashSharedAmountPercentage)}% of the amount.`
+    feature.title = 'Splash 2.0'
+    feature.icon = 'splash_v2_stats_icon'
+    feature.content = 'Splash feature drops money directly onto your cash game tables randomly in real time. A specific percentage will be divided amongst all the active players before the action even starts.'
   }
 
   if (!isEvCashoutEnabled && feature.key === LOBBY_TABLE_SPECIFICATIONS_KEY.EV_CASHOUT) return null

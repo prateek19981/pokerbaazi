@@ -6,6 +6,7 @@ import { MSITE_SECTIONS } from '../m-site-section'
 import { MSiteSectionImage } from '../m-site-section-image'
 import { MSiteSectionTable } from '../m-site-section-table'
 import { MSiteSectionTrophiesInfo } from '../m-site-section-trophies-info'
+import { MSiteTerms } from '../m-site-terms'
 
 export interface MSiteSectionBodyProps {
   section: any
@@ -27,6 +28,8 @@ const MSiteSectionBodyComponent: FunctionComponent<MSiteSectionBodyProps> = (pro
         return <MSiteSectionTable section={section} navigateTo={navigateTo} />
       case MSITE_SECTIONS.FAQ:
         return <MSiteFaq section={section} body={section?.body} />
+      case MSITE_SECTIONS.TERMS:
+        return <MSiteTerms section={section} body={section?.body} />
       case MSITE_SECTIONS.TROPHIES_INFO:
         return <MSiteSectionTrophiesInfo section={section} />
       default:

@@ -45,7 +45,7 @@
       },
       "imageResizeMode": "cover",
       "activeOpacity": 1,
-      "headerBannerUri": "https://devbaazi.alphabetabox.com/banner/images/01302024131703638t.webp",
+      "headerBannerUri": "https://mobile.pokerbaazi.com/config/assets/ev-cashout/ev-m-site-banner.webp",
       "headerBannerRatio": 0.8,
       "sectionRedirection": {
         "redirectionType": "SCREEN",
@@ -61,7 +61,7 @@
         "backgroundColor": "#ffffff"
       },
       "body": {
-        "bodyText": "EV CASHOUT allows you to claim your equity when you go all-in before River. Equity is your deserved share of the pot calculated on the basis of your current chance of winning the hand.\n\n When you opt for EV CASHOUT, you receive your equity share of the pot and exit the hand. The hand continues as usual for the other all-in players, with the winner taking the whole pot. So take stress-free decisions to go all-in with EV CASHOUT and safeguard your deserved equity. For better visualisation, watch the video below!",
+        "bodyText": "EV Cashout allows you to claim your equity when you go all-in before the river. Equity is your deserved share of the pot, calculated on the basis of your current chance of winning the hand. When you opt for EV Cashout, you receive your equity share of the pot and exit the hand. The hand continues as usual for the other all-in players, with the winner taking the whole pot. So take stress-free all-in decisions with EV Cashout and secure your deserved equity. For better visualisation, watch the video!",
         "bodyImage": null,
         "bodyTextContainerStyle": {},
         "bodyTextStyle": {},
@@ -74,7 +74,7 @@
     },
     {
       "key": "VIDEO_TAB",
-      "thumbnailUrl": "https://mobile.alphabetabox.com/config/assets/ofc/ofc-htp-video-thumb.webp",
+      "thumbnailUrl": "https://mobile.pokerbaazi.com/config/assets/ev-cashout/ev-m-site-thumbnail.webp",
       "videoStyle": {
         "container": {
           "backgroundColor": "#ffffff",
@@ -153,6 +153,7 @@
           "itemText": "Instantly claim your share of the pot that you deserve",
           "itemLeftComponent": {
             "imageSection": {
+              "imageUrl": "https://mobile.pokerbaazi.com/config/assets/ev-cashout/info-coins-icon.webp",
               "imageStyle": {
                 "height": 44,
                 "width": 44
@@ -178,9 +179,10 @@
         },
         {
           "key": "INFO_TAB_2",
-          "itemText": "Stay protected against potential bad beats",
+          "itemText": "Leverage real-time equity to minimize variance",
           "itemLeftComponent": {
             "imageSection": {
+              "imageUrl": "https://mobile.pokerbaazi.com/config/assets/ev-cashout/info-meter-icon.webp",
               "imageStyle": {
                 "height": 44,
                 "width": 44
@@ -209,6 +211,7 @@
           "itemText": "Take control of your game with Lesser variance",
           "itemLeftComponent": {
             "imageSection": {
+              "imageUrl":"https://mobile.pokerbaazi.com/config/assets/ev-cashout/info-shield-icon.webp",
               "imageStyle": {
                 "height": 44,
                 "width": 44
@@ -237,6 +240,7 @@
           "itemText": "Play more hands with more confidence",
           "itemLeftComponent": {
             "imageSection": {
+              "imageUrl":"https://mobile.pokerbaazi.com/config/assets/ev-cashout/info-thumb-icon.webp",
               "imageStyle": {
                 "height": 44,
                 "width": 44
@@ -272,38 +276,38 @@
         "faq": [
           {
             "id": 1,
-            "title": "What is Equity Payout?",
-            "content": "Equity Payout is a feature that lets you claim your share of the pot before River card is revealed, so you don’t have to rely on the outcome at showdown. \n\nE.g.: Let’s say, you go all-in at Flop and opt for Equity Payout. Your opponent calls, your equity shows 90% and you end up losing the hand. Your opponent will win 100% of the pot and you will win 90% of the pot (pre-deduction) since you’ll be covered under Equity Payout."
+            "title": "What is EV Cashout?",
+            "content": "EV Cashout is a feature that lets you claim your share\nof the pot before the river card is revealed, so you don’t\nhave to rely on the outcome at showdown. \n\nE.g: Let’s say, you go all-in on the flop and opt for EV Cashout. Your opponent calls, your equity shows 90% \nand you end up losing the hand. Your opponent will win 100% of the pot and you will win 90% of the pot (pre-deduction) since you’ll be covered under EV Cashout."
           },
           {
             "id": 2,
-            "title": "What are the qualifying criteria for using Equity Payout?",
-            "content": "Equity Payout is available for all players on all Cash Game tables. To avail the feature, you must be all-in at any time before River. \n\nPlease Note: Equity Payout is not available on compulsory RIT (Run It Twice) tables."
+            "title": "What are the qualifying criteria for using EV Cashout?",
+            "content": "EV Cashout is available for all players on all Cash Game tables. To avail the feature, you must be all-in at any time before the river. \n\nPlease Note: EV Cashout is not available on compulsory RIT (Run It Twice) tables"
           },
           {
             "id": 3,
-            "title": "How will the payout happen when I opt for Equity Payout?",
-            "content": "Consider the following situation where you are all-in and you opt for Equity Payout- \n\nPot size = ₹1000 pot \nYour equity = 90% = 900 \nTable rake = 5% = 50 \nEquity Payout Premium % = 3% \nPayout = [(Pot size - Total Rake) x Equity] x (100 – Equity Payout Premium) % \n\nYou will get ₹837.9 as winnings."
+            "title": "How will the Cashout happen when I opt for EV Cashout?",
+            "content": "Consider this scenario where you are all-in and you opt \nfor EV Cashout-\n\nPot size = ₹1000 pot \n\nYour equity = 90%  \n\nTable rake = 5% \n\nEV Cashout Fees % = 3% \n\nCashout = [(Pot size - Total Rake) x Equity] x (100 – EV Cashout Premium) % \n\nYou will get ₹829.35 as winnings."
           },
           {
             "id": 4,
-            "title": "Why do poker players use features like Equity Payout?",
-            "content": "Poker players often use features like Equity Payout to protect their all-in equity and reduce losses due to variance or potential bad beats. \n\nPoker players use Equity Payout feature to- \n\nInstantly claim their fair share of the pot: You can go all-in at any time before River and opt for Equity Payout to instantly claim your current expected share of the pot instead of waiting for the hand to end and go with the actual outcome at showdown. \n \nStay protected against potential bad beats: You can choose to opt for Equity Payout to safeguard your share against rare, inevitable situations of bad beats. \n  \nPlay more hands with more confidence: It is good practice to play selective hands in poker, however with Equity Payout, you can leverage playing more hands. \n \nTake control of the game with reduced variance: Poker is a game of probability and variance. Features like Equity Payout help secure your equity against such variance and swings."
+            "title": "Why do poker players use features like EV Cashout?",
+            "content": "Poker players often use features like EV Cashout to protect their all-in equity and reduce losses due to variance or potential bad beats. \nPoker players use EV Cashout feature to: \n\n1. Instantly claim their fair share of the pot: You can go all-in at any time before River and opt for Equity Cashout to instantly claim your current expected share of the pot instead of waiting for the hand to end and go with the actual outcome at showdown. \n\n2. Stay protected against potential bad beats: You can choose to opt for EV Cashout to safeguard your share against rare, inevitable situations of bad beats.\n\n3. Play more hands with more confidence: It is good practice to play selective hands in poker, however with EV Cashout, you can leverage playing more hands. \n\n4. Take control of the game with reduced variance: Poker is a game of probability and variance. Features like EV Cashout help secure your equity against such variance and swings."
           },
           {
             "id": 5,
-            "title": " What happens when all players on the table go all-in and opt for Equity Payout?",
-            "content": "In that case, all players exit the hand and receive their share of the pot based on their respective current equities at the time of going all-in before River.\n\n Although the hand continues as usual, the outcome at showdown has no impact on individual player winnings in this case."
+            "title": "What happens when all players on the table go all-in and opt for EV Cashout?",
+            "content": "In that case, all players exit the hand and receive their share of the pot based on their respective current equities at the time of going all-in before River.  \nThough the hand continues, the showdown outcome does not affect player winnings."
           },
           {
             "id": 6,
-            "title": "How to find & understand the details of Equity Payout in hand history?",
-            "content": "Click on the Hand History icon at the bottom left of the game table.\n\nClick on the feature name to see the detailed Hand History."
+            "title": "How to find & understand the details of EV Cashout in hand history?",
+            "content": "1. Click on the Hand History icon at the bottom left of the game table. \n2. If you opt for EV Cashout, it will be shown in the Hand History section against the hand where you have opted for EV Cashout."
           },
           {
             "id": 7,
-            "title": "How to temporarily switch off Equity Payout option from table settings?",
-            "content": "Click on the hamburger icon (☰) on the top left corner of the game table. \nClick on Table Settings. \nUnder Basic, turn off the toggle icon beside Equity Payout to temporarily switch the feature off "
+            "title": "How to temporarily switch off EV Cashout option from table settings?",
+            "content": "1. Click on the settings icon on the top right corner of the game window. \n2. Click on Table Settings.\n3.Under Game settings, scroll to \"EV Cashout\" turn off the toggle icon beside EV Cashout to temporarily switch the feature off."
           },
           {
             "id": 8,
@@ -314,6 +318,58 @@
       },
       "body": {
         "headerText": "Frequently Asked Questions",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {},
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "TERMS",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "termsConfig": {
+        "terms": [
+          {
+            "id": 1,
+            "title": "Usage of EV Cashout",
+            "content": "EV Cashout is applicable exclusively in situation where there is no side pot and pot is greater than 10Big Blinds. \n\nWhen players are all-in in a pot, and neither holds an equity of 100%, all participants in the all-in scenario can opt for EV Cashout. By paying an EV Cashout fee, players can receive a Cashout equivalent to their respective equities."
+          },
+          {
+            "id": 2,
+            "title": "How does the EV fee work?",
+            "content": "Example: Consider the situation where if a player is all-in in a ₹1000 pot, possesses an equity of 90%, and the table has a total rake of 5% and EV Cashout Fee % is 3%, the following deductions apply: \n\nFirst, a rake of ₹50 will be subtracted.Subsequently, a fee of ₹25.65 (3% of the player's share of the pot) will be levied.The player will be awarded ₹829.35 as winnings upon opting for EV Cashout."
+          },
+          {
+            "id": 3,
+            "title": "EV Cashout Calculation",
+            "content": "EV Cashout is calculated using the formula Cashout = [(Pot - Total Rake) x Equity] x (100 - EV Cashout Fee) %"
+          },
+          {
+            "id": 4,
+            "title": "Conduct and Fraudulent Activities",
+            "content": "Users engaging in any form of misconduct or fraudulent activities will be subject to immediate blocking, and appropriate actions will be taken against them."
+          },
+          {
+            "id": 5,
+            "title": "Failure to opt for EV Cashout",
+            "content": "If a player fails to click on EV Cashout within the stipulated time, it will be declined by default.In case a user fails to opt for EV Cashout due to disconnection or any other reason, PokerBaazi will not be responsible, and no refund will be provided based on the result of the hand, even if the user intended to opt in."
+          },
+          {
+            "id": 6,
+            "title": "Right to Cancel Promotion",
+            "content": "PokerBaazi retains the right to cancel or remove the EV Cashout promotion at any time without prior notice.\n\nBy participating in the EV Cashout feature, players acknowledge and agree to adhere to these terms and conditions. PokerBaazi reserves the right to update or modify these terms, and it is the responsibility of the players to stay informed about any changes."
+          }
+        ]
+      },
+      "body": {
+        "headerText": "Terms & Conditions",
         "bodyImage": null,
         "bodyTextContainerStyle": {},
         "bodyTextStyle": {},

@@ -35,7 +35,7 @@ export const EVCashoutTag = ({ fromMSite, evAmount }: { fromMSite: boolean; evAm
     return (
       <CustomView style={styles.EVMSiteContainer}>
         <CustomImage source={getImage('ev_cashout')} resizeMode='contain' style={styles.EVMSiteImage} />
-        <CustomFastText style={styles.EVMSiteTitle}>{`EV Cashout ₹ ${PokerGameUtils.getFormattedGameBalance(evAmount, 0, false, true, true)}`}</CustomFastText>
+        <CustomFastText style={styles.EVMSiteTitle}>{`EV Cashout ₹ ${convertNumberToCommasKLC(evAmount, true, false, false)}`}</CustomFastText>
       </CustomView>
     )
   }

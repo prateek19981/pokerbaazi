@@ -170,6 +170,7 @@ type AppStateViewsType = {
   showBombPotDoubleBoardInfoPopUp: boolean
   showInteractiveRitInfoPopup: boolean
   showRIMultipleTimesInfoPopup: boolean
+  showRunItTwiceInfoPopup: boolean
   showEvCashoutInfoPopup: boolean
   bombPotDoubleBoardInfoPopUpCount: number
   showAicInfoPopUp: boolean
@@ -184,6 +185,7 @@ type AppStateViewsType = {
   leaderboardWinnings: ObjectType[]
   chipsOffloadInfoPopUpCount: number
   interactiveRitInfoPopupCount: number
+  runItTwicePopupCount: number
   rIMultipleTimesInfoPopupCount: number
   evCashoutInfoPopupCount: number
   ofcTipAutomaticPlacementCount: number
@@ -254,6 +256,8 @@ type AppStateActionsType = ModelActions & {
   setBombPotDoubleBoardInfoPopUpCount: (value: number) => void
   updateInteractiveRitInfoPopupCount: () => void
   setInteractiveRitInfoPopupCount: (value: number) => void
+  setRuntItTwicePopupCount: (value: number) => void
+  updateRuntItTwicePopupCount: () => void
   updateRIMultipleTimesInfoPopupCount: () => void
   setRIMultipleTimesInfoPopupCount: (value: number) => void
   updateEVCashoutInfoPopupCount: () => void
@@ -673,6 +677,17 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
 
   updateRIMultipleTimesInfoPopupCount: (): void => {
     self.setRIMultipleTimesInfoPopupCount(self.rIMultipleTimesInfoPopupCount + 1)
+  },
+
+  setRuntItTwicePopupCount: (value: number): void => {
+    try {
+      self.updateUserFireStoreData({ runItTwiceInfoPopupCount: value })
+    } catch (error) {
+      Logger.error(`AppStateStore::setRuntItTwicePopupCount - error: ${error}`, error)
+    }
+  },
+  updateRuntItTwicePopupCount: (): void => {
+    self.setRuntItTwicePopupCount(self.runItTwicePopupCount + 1)
   },
 
   setEVCashoutInfoPopupCount: (value: number): void => {
@@ -1179,6 +1194,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled && self.interactiveRitInfoPopupCount < (self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.maxInteractiveRitInfoPopUpCount ?? 0)
   },
 
+  get showRunItTwiceInfoPopup(): boolean {
+    return self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled && self.runItTwicePopupCount < (self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.maxRunItTwicePopupCount ?? 0)
+  },
+
   get showRIMultipleTimesInfoPopup(): boolean {
     return self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled && self.rIMultipleTimesInfoPopupCount < (self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.maxRIMultipleTimesInfoPopUpCount ?? 0)
   },
@@ -1256,6 +1275,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get rIMultipleTimesInfoPopupCount(): number {
     return self.fsUserData?.rIMultipleTimesInfoPopupCount || 0
+  },
+
+  get runItTwicePopupCount(): number {
+    return self.fsUserData?.runItTwiceInfoPopupCount || 0
   },
 
   get evCashoutInfoPopupCount(): number {

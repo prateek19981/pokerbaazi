@@ -22,15 +22,7 @@ import { ViewStyle } from 'react-native'
 import { getStyles } from '../hand-summary/hand-summary'
 import { StyleType } from '../../poker-modal-hand-history.props'
 
-interface PlayerSplashDetailsInterface {
-  splashDropAmount: number
-  splashCollectionAmount: number
-  nonSplashAmount: number
-  isEvChopSplash: boolean
-}
-
 interface PotDetailsComponentInterface {
-  splashDropAmount: number
   equity: {
     potId: number
     equityPotDetails: {
@@ -42,8 +34,8 @@ interface PotDetailsComponentInterface {
   potDetailsListRef: Ref<Animated.View>
   evBigBlind: number
   isEvChopSplash: boolean
-  playerSplashDetails: PlayerSplashDetailsInterface
   splashContestedAmount: number
+  evSplashContestedAmount: number
 }
 
 interface PlayerDetailsInterface {
@@ -101,23 +93,22 @@ const OverViewCard: React.FC<{
   const hitSlop = { top: 10, bottom: 10, left: 10, right: 10 }
 
   const PotDetailsComponent = ({
-    splashDropAmount,
     equity,
     potDetailsListRef,
     evBigBlind,
     isEvChopSplash,
-    playerSplashDetails,
-    splashContestedAmount
+    splashContestedAmount,
+    evSplashContestedAmount
   }: PotDetailsComponentInterface): JSX.Element => (
     <Animated.View style={styles.EVExpandedContainer} ref={potDetailsListRef} key={Math.random()}>
       {equity.map((potItem, potIndex) => {
         const { equityPotDetails, evAmountWon } = potItem || {}
         const { potAmount } = equityPotDetails || {}
 
-        const evTotalAmount = potIndex === 0 && splashDropAmount ? (potAmount || 0) + splashDropAmount : potAmount || 0
+        const evTotalAmount = potIndex === 0 && splashContestedAmount ? (potAmount + splashContestedAmount || 0) : potAmount || 0
 
         const winningAmount =
-          potIndex === 0 && isEvChopSplash ? (evAmountWon || 0) + (playerSplashDetails?.splashDropAmount || 0) : evAmountWon || 0
+          potIndex === 0 && isEvChopSplash ? (evAmountWon || 0) + (evSplashContestedAmount || 0) : evAmountWon || 0
         return (
           <CustomView key={potIndex} style={[styles.EVPotRowContainer, potIndex !== equity?.length - 1 ? styles.EVPotRowBottomBorder : {}]}>
             <CustomView style={styles.EVStatsRow}>
@@ -234,11 +225,8 @@ const OverViewCard: React.FC<{
             ? (
               <Animated.View style={potDetailsHeightAnimatedStyles}>
                 <PotDetailsComponent
-                  splashDropAmount={splashInfo?.splashDropAmount ?? 0}
                   splashContestedAmount={contestedAmount}
-                  playerSplashDetails={
-                    item?.splashDetails ?? { splashDropAmount: 0, splashCollectionAmount: 0, nonSplashAmount: 0, isEvChopSplash: false }
-                  }
+                  evSplashContestedAmount = {item?.splashDetails?.splashContestedAmount ?? 0}
                   equity={item.evChopDetails.evChopDetails}
                   isEvChopSplash={item?.splashDetails?.isEvChopSplash ?? false}
                   potDetailsListRef={potDetailsListRef}

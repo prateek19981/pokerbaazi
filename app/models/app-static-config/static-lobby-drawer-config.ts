@@ -126,7 +126,7 @@ export const lobbyDrawerConfig = Device.isFull
             icon: 'icon-line-ev',
             label: 'EV Cashout',
             redirectionType: 'SCREEN',
-            redirectionParams: { redirectionUrl: 'MSite', extraParams: { mSiteFileName: 'ev-cashout-new-user-m-site.json'  } },
+            redirectionParams: { redirectionUrl: 'MSite', extraParams: { mSiteFileName: 'ev-cashout-new-user-m-site.json', showEV: true  } },
             disabled: true
           },
           {

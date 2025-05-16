@@ -82,6 +82,7 @@ export enum InfoType {
   BOMB_POT_DOUBLE_BOARD = 'bombPotDoubleBoard',
   INTERACTIVE_RUN_IT_TWICE = 'interactiveRit',
   RUN_IT_MULTIPLE_TIMES = 'runItMultipleTimes',
+  RUN_IT_TWICE = 'runItTwice',
   EV_CASHOUT = 'evCashout',
   SPLASH_THE_POT_V2 = 'splashThePotV2',
 }
@@ -390,6 +391,16 @@ export const PokerGameUtils = {
           !table.isTourney &&
           gameState.ngeGameConfig.isRit2 &&
           store?.AppStateStore?.showInteractiveRitInfoPopup
+        ) {
+          return true
+        } else if (
+          infoType === InfoType.RUN_IT_TWICE &&
+          table.newGameEngine &&
+          !table.isPrivateTable &&
+          !table.isPracticeTable &&
+          !table.isTourney &&
+          gameState.ngeGameConfig.isRit &&
+          store?.AppStateStore?.showRunItTwiceInfoPopup
         ) {
           return true
         } else if (

@@ -9,7 +9,29 @@
     },
     "backButtonColor": "#FFFFFF",
     "fadeTitleOnScroll": true,
-    "headerTitle": "Skill Score"
+    "headerTitle": "Interactive Run It Twice",
+    "floatingButton": {
+      "title": "Cash Lobby",
+      "iconName": "header-back",
+      "iconSize": 24,
+      "iconColor": "#1C1F62",
+      "floatingButtonContainerStyle": {
+        "backgroundColor": "#1C1F62",
+        "borderColor": "#FFFFFF33"
+      },
+      "floatingButtonTextStyle": {
+        "color": "#FFFAFA"
+      },
+      "floatingButtonIconStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "sectionRedirection": {
+        "redirectionType": "SCREEN",
+        "redirectionParams": {
+          "redirectionUrl": "HomeCashGames"
+        }
+      }
+    }
   },
   "sections": [
     {
@@ -97,12 +119,12 @@
           {
             "id": 2,
             "title": "What is RIT and how’s it different from RIT⁺¹?",
-            "content": "Run It Twice (RIT) is when all players involved in the hand go all-in and agree to run the board twice, the remaining community cards will be dealt in two separate boards. The pot is split between the winners of each board.\n\nIn case of RIT⁺¹, initially, the board will run twice. But if the same player wins both the boards, a third board will be dealt. If different players win the first two boards, the third board will not be dealt."
+            "content": "Run It Twice (RIT) is when all players involved in the hand go all-in and agree to run the board twice and the remaining community cards will be dealt in two separate boards. The pot is split between the winners of each board.\n\nIn case of RIT⁺¹, initially, the board will run twice. But if the same player wins both the boards, a third board will be dealt. If different players win the first two boards, the third board will not be dealt."
           },
           {
             "id": 3,
             "title": "What does Interactive \"Run It Multiple Times\" mean?",
-            "content": "When two players are all-in before the river in interactive \"Run It Multiple Times,\" the player with the highest equity will get the option to run the board once, twice, or RIT⁺¹ times:\n\nIf the player with highest equity chooses:\n\n • 𝙊𝙣𝙘𝙚, the second player has no choice, and the board will be dealt 1 time only.\n\n • 𝙍𝙄𝙏, the second player gets the option to accept or reject it. If they reject it, the board will be dealt once, but if they accept it the board will be dealt twice.\n\n • 𝙍𝙄𝙏⁺¹, the second player gets the option to accept or reject it. If they reject it, the board will be dealt once, but if they accept it the board will be dealt twice. If both the boards are won by the same player, only then, the third board will be dealt."
+            "content": "When two players are all-in before the river in interactive \"Run It Multiple Times,\" the player with the highest equity will get the option to run the board once, twice, or RIT⁺¹ times:\n\nIf the player with the highest equity chooses:\n\n· Once, the second player has no choice, and the board will be dealt once.\n\n· RIT, the second player gets the option to accept or reject it. If they reject it, the board will be dealt once, but if they accept it, the board will be dealt twice.\n\n· RIT⁺¹, the second player gets the option to accept or reject it. If they reject it, the board will be dealt once, but if they accept it, the board will be dealt twice, and a third board is dealt only if the same player wins both previous boards"
           },
           {
             "id": 4,
@@ -116,8 +138,8 @@
           },
           {
             "id": 6,
-            "title": "When will the interactive option appear?",
-            "content": "The interactive option appears after the pot value crosses a certain threshold and both players involved in the hand have gone all-in before the river."
+            "title": "When will the interactive options appear?",
+            "content": "The interactive options appears after the pot value crosses a certain threshold and both players involved in the hand have gone all-in before the river."
           },
           {
             "id": 7,

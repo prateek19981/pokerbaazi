@@ -71,8 +71,8 @@ export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = 
       }
 
       if (isSplashV2Enabled && section.key === POKER_TABLE_SPECIFICATIONS_KEY.SPLASH) {
-        section.title = 'Splash the Pot 2.0'
-        section.icon = 'splash_v2_icon'
+        section.title = 'Splash 2.0'
+        section.icon = 'splash_v2_stats_icon'
         section.extraInfo = {
           SHARED_PERCENTAGE: {
             key: 'Shared Splash',

@@ -25,17 +25,21 @@ const FaqVideoComponent = (props) => {
 
   return (
     <>
-      {onVideoError ? (
-        <View style={styles.VideoErrorContainer}>
-          <View style={styles.VideoError}>
-            <CustomTouchableOpacity style={styles.ButtonContainer} onPress={onVideoReload}>
-              <CustomText style={styles.ButtonText}>Reload</CustomText>
-            </CustomTouchableOpacity>
+      {onVideoError
+        ? (
+          <View style={styles.VideoErrorContainer}>
+            <View style={styles.VideoError}>
+              <CustomTouchableOpacity style={styles.ButtonContainer} onPress={onVideoReload}>
+                <CustomText style={styles.ButtonText}>Reload</CustomText>
+              </CustomTouchableOpacity>
+            </View>
           </View>
-        </View>
-      ) : videoId ? (
-        <CustomYoutubeIframe title={title} videoId={videoId} play={true} mute={true} onErrorCustom={onErrorCustom} />
-      ) : null}
+        )
+        : videoId
+          ? (
+            <CustomYoutubeIframe title={title} videoId={videoId} play={true} mute={true} onErrorCustom={onErrorCustom} />
+          )
+          : null}
     </>
   )
 }
@@ -45,12 +49,13 @@ export const SplashThePotFaq = observer(() => {
   const styles = makeStyles(colors)
   const store = useStores()
   const [activeSections, setActiveSections] = useState<Array<number>>([])
+  const { isSplashV2Enabled } = store.AppStaticConfigStore?.splashThePotV2Config || {}
 
-  const faqConfig = store.AppStaticConfigStore?.splashThePotConfig
+  const faqConfig = isSplashV2Enabled ? store.AppStaticConfigStore?.splashThePotV2Config : store.AppStaticConfigStore?.splashThePotConfig
 
   const videoId = faqConfig.faqVideoId
 
-  const renderHeader = useCallback((section:ObjectType, index: number, isActive: boolean) => {
+  const renderHeader = useCallback((section: ObjectType, index: number, isActive: boolean) => {
     const borderBottomWidth = isActive || index === faqConfig?.faqs?.length - 1 ? 0 : 1
     const transformStyle = { transform: [{ rotate: `${isActive ? -90 : 90}deg` }] }
     return (

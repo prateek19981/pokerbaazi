@@ -50,10 +50,12 @@ export const getTableSpecifications = (
             ? RIT_TYPE.RIT
             : RIT_TYPE.INTERACTIVE
         if (updatedTableFeature.knowMore) {
-          updatedTableFeature.knowMore.key = state.isInteractiveRitEnabled
-            ? (state?.ngeGameConfig.isRit2 || state?.ngeGameConfig.isRit || state.ngeGameConfig?.isRunItOnce)
-              ? InfoType.RUN_IT_MULTIPLE_TIMES
-              : InfoType.INTERACTIVE_RUN_IT_TWICE
+          updatedTableFeature.knowMore.key = state?.isInteractiveRitEnabled
+            ? state?.ngeGameConfig.isRit2
+              ? InfoType.INTERACTIVE_RUN_IT_TWICE
+              : state?.ngeGameConfig.isRit
+                ? InfoType.RUN_IT_TWICE
+                : InfoType.RUN_IT_MULTIPLE_TIMES
             : '' as InfoType
         }
       }

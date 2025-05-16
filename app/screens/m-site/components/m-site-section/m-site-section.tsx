@@ -13,6 +13,7 @@ export interface MSiteSectionProps {
   section: any
   scrollY?: SharedValue<number>
   navigateTo: FunctionType
+  showEV: boolean
 }
 
 export const MSITE_SECTIONS = {
@@ -24,14 +25,15 @@ export const MSITE_SECTIONS = {
   PROMO_IMAGE: 'PROMO_IMAGE',
   INFO_TABLE: 'INFO_TABLE',
   FAQ: 'FAQ',
-  TROPHIES_INFO: 'TROPHIES_INFO'
+  TROPHIES_INFO: 'TROPHIES_INFO',
+  TERMS: 'TERMS'
 }
 
 const MSiteSectionComponent = (props: MSiteSectionProps): JSX.Element | null => {
-  const { section, scrollY, navigateTo } = props
+  const { section, scrollY, navigateTo, showEV } = props
   const store = useStores()
   const { isEvCashoutEnabled, dynamicMSiteEnabled } = store.AppStaticConfigStore?.evCashoutConfig || {}
-  const isExistingUser = store.EVSavingsStore?.evSavings > 0 || false
+  const isExistingUser = store.EVSavingsStore?.evSavings > 0 && showEV || false
 
   const HeaderComponent = useMemo(() => {
     if (section?.header) {
@@ -51,7 +53,7 @@ const MSiteSectionComponent = (props: MSiteSectionProps): JSX.Element | null => 
         return (
           <View style={[styles.Container, section?.containerStyle]}>
             {HeaderComponent}
-            {section?.key === MSITE_SECTIONS.MAIN_TEXT && isEvCashoutEnabled && dynamicMSiteEnabled
+            {section?.key === MSITE_SECTIONS.MAIN_TEXT && isEvCashoutEnabled && dynamicMSiteEnabled && showEV
               ? (
                 <EVDynamicListing />
               )

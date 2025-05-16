@@ -18,6 +18,7 @@ interface MSiteComponentProps {
       onBackButtonPress?: () => void
       goBackRoute?: any
       goBackRouteParams?: any
+      showEV?: boolean
     }
   }
   navigation: any
@@ -25,7 +26,7 @@ interface MSiteComponentProps {
 
 const MSiteComponent: FC<MSiteComponentProps> = (props) => {
   const { route, navigation } = props
-  const { onBackButtonPress, goBackRoute, goBackRouteParams } = route?.params || {}
+  const { onBackButtonPress, goBackRoute, goBackRouteParams, showEV = false } = route?.params || {}
   const store = useStores()
   const { colors } = useTheme()
   const scrollY = useSharedValue(0)
@@ -71,7 +72,7 @@ const MSiteComponent: FC<MSiteComponentProps> = (props) => {
     fetchMSiteData(route?.params?.mSiteFileName)
   }, [])
 
-  const renderItem = useCallback(({ item }) => <MSiteSection section={item} scrollY={scrollY} navigateTo={navigateTo} />, [])
+  const renderItem = useCallback(({ item }) => <MSiteSection section={item} scrollY={scrollY} navigateTo={navigateTo} showEV={showEV}/>, [])
 
   const onHeaderBackPress = (): void => {
     if (onBackButtonPress) {

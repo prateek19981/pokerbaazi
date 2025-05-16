@@ -49,6 +49,7 @@ interface PotDetailsComponentInterface {
   styles: { [key: string]: ImageStyle | ViewStyle | TextStyle }
   splashAmount: number
   splashSharedAmount: number
+  splashContestedAmount: number
   totalSplash: number
   evChopDetails: {
     equityPotDetails: {
@@ -68,16 +69,16 @@ const PotDetailsComponent = ({
   totalSplash,
   evChopDetails,
   bigBlind,
-  splashSharedAmount
+  splashSharedAmount,
+  splashContestedAmount
 }: PotDetailsComponentInterface): JSX.Element => {
 
   const remainingAmount = (totalSplash || 0) - (splashSharedAmount || 0)
-
   return (
     <Animated.View style={styles.PotDetailsContainer} ref={potDetailsListRef}>
       {evChopDetails?.equityPotDetails?.map((potItem, potIndex: number) => {
         const isMainPot = potIndex === 0
-        const evTotalAmount = potItem?.potAmount + (isMainPot && totalSplash ? totalSplash : 0)
+        const evTotalAmount = potItem?.potAmount + (isMainPot && splashContestedAmount ? splashContestedAmount : 0)
         const winningAmount = potItem?.evAmountWon + (isMainPot && evChopDetails?.isAvailed ? splashAmount : 0)
 
         return (
@@ -99,7 +100,7 @@ const PotDetailsComponent = ({
               </CustomView>
               <CustomFastText
                 style={styles.EVPotAmountText}
-              >{`${convertNumberToCommasKLC(winningAmount, true, false, false)}(${PokerGameUtils.getFormattedGameBalance(potItem?.evAmountWon, bigBlind, true)})`}</CustomFastText>
+              >{`${convertNumberToCommasKLC(winningAmount, true, false, false)}(${PokerGameUtils.getFormattedGameBalance(winningAmount, bigBlind, true)})`}</CustomFastText>
             </CustomView>
             {totalSplash > 0 && potIndex === 0
               ? (
@@ -270,6 +271,7 @@ const HandRecord = ({
             <PotDetailsComponent
               splashAmount={splashAmount}
               totalSplash={totalSplash}
+              splashContestedAmount={splashContestedAmount}
               splashSharedAmount={splashSharedAmount}
               potDetailsListRef={potDetailsListRef}
               evChopDetails={evChopDetails}
