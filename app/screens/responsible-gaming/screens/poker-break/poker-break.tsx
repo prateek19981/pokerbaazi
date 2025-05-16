@@ -8,9 +8,9 @@ import {
   CustomPicker,
   CustomText,
   CustomTouchableOpacity,
-  DatePicker,
   Icon,
   LoadProgress,
+  RNDateTimePickerModal,
   ScreenHeader
 } from '@components'
 import { getImage } from '@assets'
@@ -61,9 +61,10 @@ export const PokerBreak = observer(() => {
   const isPokerBreak = pokerBreakStatus
   const items = pokerBreakOptionList.map(({ label, value }) => ({ label, value }))
 
-  const onDatePicked = useRef(() => {
+  const onDatePicked = useRef((date) => {
     setShowDatePicker(false)
     setIsDatePicked(true)
+    updateSelfExclusionDate(date)
   }).current
 
   const onBackDropOrCancelDatePicker = useRef(() => {
@@ -196,14 +197,19 @@ export const PokerBreak = observer(() => {
         )}
 
       <>
-        <DatePicker
-          date={selfExclusionDate || new Date()}
-          showPicker={showDatePicker}
-          onDateChange={updateSelfExclusionDate}
-          onDone={onDatePicked}
-          minDate={minDate}
-          maxDate={maxDate}
-          onBackDropOrCancel={onBackDropOrCancelDatePicker}
+        <RNDateTimePickerModal
+          date={new Date()}
+          customCancelButtonIOS={() => null}
+          pickerContainerStyleIOS={styles.PickerContainer}
+          modalStyleIOS={styles.PickerModal}
+          isVisible={!!showDatePicker}
+          mode='date'
+          headerTextIOS={'Select Date'}
+          display={Device.isIOS ? 'inline' : 'default'}
+          minimumDate={minDate}
+          maximumDate={maxDate}
+          onConfirm={onDatePicked}
+          onCancel={onBackDropOrCancelDatePicker}
         />
         <CustomPicker
           items={items || []}

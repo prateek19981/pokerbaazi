@@ -154,5 +154,14 @@ export const makeStyles = (colors: any) =>
       fontSize: 12,
       lineHeight: 15,
       color: colors.palette.greyFC
+    },
+
+    PickerContainer: {
+      paddingHorizontal: 15,
+      paddingBottom: 0
+    },
+
+    PickerModal: {
+      justifyContent: 'center'
     }
   })
