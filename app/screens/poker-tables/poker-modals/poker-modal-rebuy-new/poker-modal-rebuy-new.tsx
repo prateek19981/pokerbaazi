@@ -12,6 +12,7 @@ import {
   Icon,
   ModalAnimation,
   ModalType,
+  PromoTicketWarning,
   SwipeModal,
   Tooltip
 } from '@components'
@@ -19,7 +20,7 @@ import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { PokerTableType, useStores } from '@models'
 import { colors, pokerTableLightColors } from '@theme'
 import { convertNumberToCommasKLC, Device } from '@utils'
-import React, { JSX, forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { JSX, forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState, Fragment } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
 import { styles } from './poker-modal-rebuy-new.styles'
@@ -244,31 +245,36 @@ const RebuyNew = forwardRef((props: PokerModalRebuyProps, ref: Ref<IPokerModalRe
               <CustomFastText style={styles.TicketTitle}>Tickets ({rebuyTimerData.tickets.length ?? 0} available)</CustomFastText>
               <CustomScrollView>
                 {rebuyTimerData.tickets.map((ticket) => (
-                  <CustomTouchableOpacity
-                    key={ticket.id}
-                    style={[styles.TicketItem, selectedTicket === ticket.id ? styles.TicketItemSelected : {}]}
-                    onPress={() => setSelectedTicket(ticket.id)}
-                  >
-                    <View style={styles.CashMethodContainer}>
-                      <CustomImage source={getImage('tournament_ticket')} style={styles.CashImage} contentFit={'contain'} />
-                      <CustomFastText style={styles.TicketText} numberOfLines={1} ellipsizeMode={Device.isIOS ? 'clip' : 'tail'}>{ticket.name}</CustomFastText>
-                      <Tooltip
-                        skipAndroidStatusBar={true}
-                        containerStyle={styles.DropDownContainer}
-                        backgroundColor={colors.tooltipColor}
-                        overlayColor={colors.palette.transparent}
-                        popover={renderToolTip(ticket.description)}
-                        closeOnlyOnBackdropPress={true}
-                      >
-                        <CustomView style={styles.ToolTipIcon}>
-                          <Icon name={'info-icon-big'} color={pokerTableLightColors.sideDrawerContentTextColorV2} size={16} />
-                        </CustomView>
-                      </Tooltip>
-                    </View>
+                  <Fragment key={ticket.id}>
+                    <CustomTouchableOpacity
+                      key={ticket.id}
+                      style={[styles.TicketItem, selectedTicket === ticket.id ? styles.TicketItemSelected : {}]}
+                      onPress={() => setSelectedTicket(ticket.id)}
+                    >
+                      <View style={styles.CashMethodContainer}>
+                        <CustomImage source={getImage('tournament_ticket')} style={styles.CashImage} contentFit={'contain'} />
+                        <CustomFastText style={styles.TicketText} numberOfLines={1} ellipsizeMode={Device.isIOS ? 'clip' : 'tail'}>{ticket.name}</CustomFastText>
+                        <Tooltip
+                          skipAndroidStatusBar={true}
+                          containerStyle={styles.DropDownContainer}
+                          backgroundColor={colors.tooltipColor}
+                          overlayColor={colors.palette.transparent}
+                          popover={renderToolTip(ticket.description)}
+                          closeOnlyOnBackdropPress={true}
+                        >
+                          <CustomView style={styles.ToolTipIcon}>
+                            <Icon name={'info-icon-big'} color={pokerTableLightColors.sideDrawerContentTextColorV2} size={16} />
+                          </CustomView>
+                        </Tooltip>
+                      </View>
 
-                    {selectedTicket === ticket.id && <CustomFastText style={styles.SelectedRadioButton}>◉</CustomFastText>}
-                    {selectedTicket !== ticket.id && <CustomFastText style={styles.RadioButton}>○</CustomFastText>}
-                  </CustomTouchableOpacity>
+                      {selectedTicket === ticket.id && <CustomFastText style={styles.SelectedRadioButton}>◉</CustomFastText>}
+                      {selectedTicket !== ticket.id && <CustomFastText style={styles.RadioButton}>○</CustomFastText>}
+                    </CustomTouchableOpacity>
+                    {selectedTicket === ticket.id && ticket.name.toLowerCase().includes('promotion') ?
+                      <PromoTicketWarning />
+                      : null}
+                  </Fragment>
                 ))}
               </CustomScrollView>
             </View>

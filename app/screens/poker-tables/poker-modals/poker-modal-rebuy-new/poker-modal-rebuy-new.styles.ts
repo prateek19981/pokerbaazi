@@ -192,7 +192,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TicketItemSelected: {
-    borderColor: colors.palette.white
+    borderColor: colors.palette.white,
+    zIndex: 1,
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2
   } as ViewStyle,
 
   TicketText: {

@@ -643,6 +643,7 @@ export const palette = {
   greyB60A: '#b68e4a0a',
   goldF5E: '#F5EBD9',
   goldC9: 'rgba(201, 147, 18, 0.5)',
+  goldD0: '#FAF0D0',
 
   orangeFFF: '#FFFFCC',
   orangeFF8B: '#FFFF8B',

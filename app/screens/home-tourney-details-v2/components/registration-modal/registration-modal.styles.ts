@@ -103,6 +103,12 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
+  MethodContainerSelected: {
+    borderColor: colors.palette.blue04,
+    zIndex: 1,
+    backgroundColor: colors.palette.blueF4
+  } as ViewStyle,
+
   CashImage: {
     height: 22,
     width: 22
@@ -180,7 +186,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TicketItemSelected: {
-    borderColor: colors.palette.blue04
+    borderColor: colors.palette.blue04,
+    zIndex: 1,
+    backgroundColor: colors.palette.blueF4
   } as ViewStyle,
 
   TicketText: {

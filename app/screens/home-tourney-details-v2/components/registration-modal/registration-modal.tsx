@@ -19,7 +19,8 @@ import {
   ModalType, onPressInfo,
   SwipeModal,
   createLazyLoadedModal,
-  ILazyLoadedModalChildProps
+  ILazyLoadedModalChildProps,
+  PromoTicketWarning
 } from '@components'
 import { COIN_TYPE, GAME_ID, GameVariants, REGISTER_ACTION, TOURNEY_DETAILS_STATUS, TOURNEY_LIST_STATUS } from '@constants'
 import { useStores } from '@models'
@@ -28,7 +29,7 @@ import { colors, pokerTableLightColors } from '@theme'
 import { translate } from '@translate'
 import { convertNumberToCommasKLC, Device, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase } from '@utils'
 import { observer } from 'mobx-react-lite'
-import React, { forwardRef, JSX, useEffect, useMemo, useState } from 'react'
+import React, { forwardRef, Fragment, JSX, useEffect, useMemo, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { styles } from './registration-modal.styles'
@@ -238,7 +239,7 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
             <>
               <CustomFastText style={styles.SectionTitle}>Select Method</CustomFastText>
               <CustomTouchableOpacity
-                style={styles.MethodContainer}
+                style={[styles.MethodContainer, selectedMethod === CHIP_NAME.CASH ? styles.MethodContainerSelected : {}]}
                 onPress={() => {
                   setSelectedTicket(undefined)
                   setSelectedMethod(CHIP_NAME.CASH)
@@ -270,27 +271,32 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
               <CustomFastText style={styles.TicketTitle}>{`Tickets (${tourneyTickets.length} available)`}</CustomFastText>
               <CustomScrollView>
                 {tourneyTickets.map((ticket: ITicketsData) => (
-                  <CustomTouchableOpacity
-                    key={ticket.id}
-                    style={[styles.TicketItem, selectedTicket === ticket.id ? styles.TicketItemSelected : {}]}
-                    onPress={() => {
-                      setSelectedMethod(CHIP_NAME.TICKET)
-                      setSelectedTicket(ticket.id)
-                    }}
-                  >
-                    <View style={styles.CashMethodContainer}>
-                      <CustomImage source={getImage('tournament_ticket')} style={styles.CashImage} contentFit={'contain'} />
-                      <CustomFastText style={styles.TicketText} numberOfLines={1} ellipsizeMode={Device.isIOS ? 'clip' : 'tail'}>
-                        {ticket.name}
-                      </CustomFastText>
-                      <CustomTouchableOpacity onPress={() => showTicketDescription(ticket.name, ticket.description)}>
-                        <Icon name={'info-icon-big'} color={pokerTableLightColors.sideDrawerContentTextColorV2} size={16} />
-                      </CustomTouchableOpacity>
-                    </View>
+                  <Fragment key={ticket.id}>
+                    <CustomTouchableOpacity
+                      key={ticket.id}
+                      style={[styles.TicketItem, selectedTicket === ticket.id ? styles.TicketItemSelected : {}]}
+                      onPress={() => {
+                        setSelectedMethod(CHIP_NAME.TICKET)
+                        setSelectedTicket(ticket.id)
+                      }}
+                    >
+                      <View style={styles.CashMethodContainer}>
+                        <CustomImage source={getImage('tournament_ticket')} style={styles.CashImage} contentFit={'contain'} />
+                        <CustomFastText style={styles.TicketText} numberOfLines={1} ellipsizeMode={Device.isIOS ? 'clip' : 'tail'}>
+                          {ticket.name}
+                        </CustomFastText>
+                        <CustomTouchableOpacity onPress={() => showTicketDescription(ticket.name, ticket.description)}>
+                          <Icon name={'info-icon-big'} color={pokerTableLightColors.sideDrawerContentTextColorV2} size={16} />
+                        </CustomTouchableOpacity>
+                      </View>
 
-                    {selectedTicket === ticket.id && <CustomFastText style={styles.SelectedRadioButton}>⦿</CustomFastText>}
-                    {selectedTicket !== ticket.id && <CustomFastText style={styles.RadioButton}>○</CustomFastText>}
-                  </CustomTouchableOpacity>
+                      {selectedTicket === ticket.id && <CustomFastText style={styles.SelectedRadioButton}>⦿</CustomFastText>}
+                      {selectedTicket !== ticket.id && <CustomFastText style={styles.RadioButton}>○</CustomFastText>}
+                    </CustomTouchableOpacity>
+                    {selectedTicket === ticket.id && ticket.name.toLowerCase().includes('promotion') ?
+                      <PromoTicketWarning />
+                      : null}
+                  </Fragment>
                 ))}
               </CustomScrollView>
             </View>

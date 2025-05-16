@@ -270,3 +270,5 @@ export * from './aic-join-button'
 export * from './aic-buying-modal'
 export * from './lazy-loaded-swipe-modal-wrapper'
 export * from './pb-upgrade-msite'
+
+export * from './promo-ticket-warning'
