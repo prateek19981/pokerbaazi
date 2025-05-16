@@ -100,7 +100,7 @@ export const PokerModalWinnerPopupUtils = {
           subject: fileName,
           type: uri ? 'image/jpeg' : undefined
         }
-        await RNShare.open(shareData)
+        RNShare.open(shareData)
       }
     } catch (e) {
       console.log('error in sharing', e)
