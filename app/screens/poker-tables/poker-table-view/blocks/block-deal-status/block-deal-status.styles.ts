@@ -3,7 +3,7 @@ import { colors, fonts } from '@theme'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
-export const DEAL_IMAGE_SIZE = 36 * Device.tableScale
+export const DEAL_IMAGE_SIZE = 22 * Device.tableScale
 
 export const styles = StyleSheet.create({
   DealContainer: {
@@ -20,11 +20,11 @@ export const styles = StyleSheet.create({
 
   Message: {
     position: 'absolute',
-    color: colors.palette.black00,
-    top: 7.5 * Device.tableScale,
-    left: 8.5 * Device.tableScale,
-    fontSize: 8.5 * Device.tableScale,
-    fontFamily: fonts.semibold,
+    color: colors.palette.yellowF08,
+    top: 1.5 * Device.tableScale,
+    left: 8 * Device.tableScale,
+    fontSize: 10 * Device.tableScale,
+    fontFamily: fonts.bold,
     textAlign: 'center'
   } as TextStyle
 })

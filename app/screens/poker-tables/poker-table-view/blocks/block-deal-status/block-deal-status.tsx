@@ -17,8 +17,9 @@ interface BlockDealStatusProps {
   point: AnimatedPoint
 }
 
-const DEAL_TEXT = 'DEAL'
-const OFFSET_Y = 40 * Device.tableScale
+const DEAL_TEXT = 'D'
+const OFFSET_Y = 30 * Device.tableScale
+const OFFSET_X = 28 * Device.tableScale
 
 const customEntering = (targetValues: EntryAnimationsValues): LayoutAnimation => {
   'worklet'
@@ -42,7 +43,7 @@ const BlockDealStatus = forwardRef((props: BlockDealStatusProps, ref: ForwardedR
 
   const containerStyle = useAnimatedStyle(() => {
     const coords = getPointCoordinates(params.value, seatShiftTimeline)
-    const offsetX = (coords.translateX <= 0 ? 1 : -1) * 32 * Device.tableScale
+    const offsetX = (coords.translateX <= 0 ? 1 : -1) * OFFSET_X
     const translateX = coords.translateX + offsetX
     const translateY = coords.translateY - OFFSET_Y
     const rotateY = `${coords.translateX <= 0 ? 0 : 180}deg`
