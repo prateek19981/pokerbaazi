@@ -12,7 +12,8 @@ import {
   IUserTourneyStatus,
   IWinnerListData,
   NGE_GENERIC_ERROR_CODES,
-  ITourneySubscriptionData
+  ITourneySubscriptionData,
+  TOURNAMENT_STAGE
 } from '@baazi-games/connector-services'
 import {
   COIN_TYPE,
@@ -199,11 +200,12 @@ const tourneyDetailsActions = (self) => ({
           }
         }
         // Check for Chips leader
-        else if (newTopRank?.playerName !== oldTopRank?.playerName) {
-          Logger.info(`TourneyDetailsV2:: CHIP_LEADER_CHANGED lateRegistrationEndingTimeStamp: ${data.lateRegistrationEndingTimeStamp} now: ${Date.now()}`)
+        else if (oldTopRank?.playerName && newTopRank?.playerName !== oldTopRank?.playerName) {
+          const currentStage: TOURNAMENT_STAGE = table?.currentStage || TOURNAMENT_STAGE.UNKNOWN
+          Logger.info(`TourneyDetailsV2:: CHIP_LEADER_CHANGED isLateRegistrationActive: ${data.isLateRegistrationActive} - currentStage: ${currentStage}`)
 
-          // show CHIP_LEADER_CHANGED post late reg
-          if (data.lateRegistrationEndingTimeStamp < Date.now()) {
+          // show CHIP_LEADER_CHANGED post late reg and IT or Final Table
+          if ([TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage) && !data.isLateRegistrationActive) {
             params.type = TourneyMicroNotificationType.CHIP_LEADER_CHANGED
             params.data = {
               avatarId: newTopRank?.avatarId,
