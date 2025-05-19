@@ -232,7 +232,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
       id: 'AicBuyinModal',
       children: <AICBuyinModal originalPrice={tourney.buyIn} discountedPrice={subscribedMemberBuyin} />,
       handleComponent: null,
-      snapPoints: [600]
+      snapPoints: [570]
     })
     trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_LOBBY_AIC_INFO_CLICKED, store.AuthStore, {
       tournament_name: tourney.tourneyName

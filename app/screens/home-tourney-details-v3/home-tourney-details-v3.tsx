@@ -140,7 +140,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     ? (tourneyDetails.userTourneyStatusData as IUserTourneyStatus)
     : ({} as unknown as IUserTourneyStatus)
 
-  const { userTournamentStatus = -1 } = userTournamentStatusData
+  const { userTournamentStatus = -1, isAicDiscountApplicable = false } = userTournamentStatusData
 
   const {
     isPromoBalanceAllowed = false,
@@ -179,7 +179,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
 
   const isAICEnabledForTourney = store.AppStaticConfigStore?.aicConfig?.tourney?.enabled
   const isAICMember = store.AICStore?.aicMemberData?.aicActiveMember
-  const isDiscounted = isAICEnabledForTourney && isAICMember && isSubscriptionEnabled
+  const isDiscounted = isAICEnabledForTourney && isAICMember && isSubscriptionEnabled && isAicDiscountApplicable
   const finalBuyin = isDiscounted ? subscribedMemberBuyin : totalBuyin
 
   const onBubbleViewMore = useRef((): void => {

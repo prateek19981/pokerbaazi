@@ -1,6 +1,6 @@
 import { getImage } from '@assets'
 import { DEFAULT_BLIND_LEVEL, DEFAULT_DYNAMIC_DATA, IBlindStructureData, IDynamicLobbyData } from '@baazi-games/connector-services'
-import { EBuyinBreakupTypes, IBuyinBreakupData, ITourneySubscriptionData } from '@baazi-games/connector-services/connector-sfs/constants.ts'
+import { EBuyinBreakupTypes, IBuyinBreakupData, ITourneySubscriptionData, IUserTourneyStatus } from '@baazi-games/connector-services/connector-sfs/constants.ts'
 import { AICBuyinModal, AicDiscountChip, CustomFastText, CustomImage, CustomImageBackground, CustomShadowedView, CustomText, CustomTouchableOpacity, CustomView, Icon, onPressInfo } from '@components'
 import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
@@ -57,6 +57,11 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
   const dynamicLobbyData: IDynamicLobbyData = tourneyDetails?.dynamicLobbyData
     ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
     : DEFAULT_DYNAMIC_DATA
+  const userTournamentStatusData: IUserTourneyStatus = tourneyDetails?.userTourneyStatusData
+    ? (tourneyDetails.userTourneyStatusData as IUserTourneyStatus)
+    : ({} as unknown as IUserTourneyStatus)
+  const { isAicDiscountApplicable = false } = userTournamentStatusData
+
   const {
     tournamentStatus = 0,
     currentBlindLevel = DEFAULT_BLIND_LEVEL,
@@ -87,7 +92,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
   const { discountChipNonAIC, discountChipAIC } = store?.AppStaticConfigStore?.aicConfig?.tourney || {}
   const isAICEnabledForTourney = store.AppStaticConfigStore?.aicConfig?.tourney?.enabled
   const isAICMember = store.AICStore?.aicMemberData?.aicActiveMember
-  const isDiscounted = isAICEnabledForTourney && isAICMember && isSubscriptionEnabled
+  const isDiscounted = isAICEnabledForTourney && isAICMember && isSubscriptionEnabled && isAicDiscountApplicable
   const isNonAICDiscounted = isAICEnabledForTourney && isSubscriptionEnabled && !isAICMember
 
   const getTimeValues = useMemo(() => {
@@ -190,7 +195,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
       id: 'AicBuyinModal',
       children: <AICBuyinModal originalPrice={totalBuyin} discountedPrice={subscribedMemberBuyin} />,
       handleComponent: null,
-      snapPoints: [600]
+      snapPoints: [580]
     })
     trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_LOBBY_AIC_INFO_CLICKED, store.AuthStore, {
       tournament_name: tournamentName

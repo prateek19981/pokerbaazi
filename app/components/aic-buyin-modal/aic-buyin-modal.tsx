@@ -14,7 +14,7 @@ interface IAicBuyinModalProps {
 export const AICBuyinModal = (props: IAicBuyinModalProps): React.JSX.Element => {
   const store = useStores()
   const { discountedPrice, originalPrice } = props
-  const { aicBuyinBenefits, aicJoinButtonText, aicBuyinModalHeading, aicJoinViewMoreText, aicBuyinModalSubHeading1, aicBuyinModalSubHeading2, aicBuyinModalFooterText  } = store.AppStaticConfigStore?.aicConfig?.tourney || {}
+  const { aicBuyinBenefits, aicJoinButtonText, aicBuyinModalHeading, aicJoinViewMoreText, aicBuyinModalSubHeading1, aicBuyinModalSubHeading2 } = store.AppStaticConfigStore?.aicConfig?.tourney || {}
 
   const onPress = (): void => {
     store.ToasterStore.removeBottomSheetDialog('AicBuyinModal')
@@ -67,10 +67,10 @@ export const AICBuyinModal = (props: IAicBuyinModalProps): React.JSX.Element => 
             <CustomText style={styles.TextBtnText}>{aicJoinViewMoreText}</CustomText>
           </CustomPressable>
         </CustomView>
-        <CustomView style={styles.Tandc}>
+        {/* <CustomView style={styles.Tandc}>
           <CustomImage source={getImage('lock_icon')} style={styles.LockIcon} />
           <CustomText style={styles.PriceText}>{aicBuyinModalFooterText}</CustomText>
-        </CustomView>
+        </CustomView> */}
         <CustomPressable style={styles.JoinButton} onPress={onPress}>
           <CustomText style={styles.JoinText}>{aicJoinButtonText}</CustomText>
         </CustomPressable>

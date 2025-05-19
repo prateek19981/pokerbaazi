@@ -156,7 +156,7 @@ export const ActivatePowerUpPopUp = ({ handleProceed, onCancel, powerUpHours }) 
         <CustomFastText style={styles.ButtonText}>Cancel</CustomFastText>
       </CustomTouchableOpacity>
       <CustomTouchableOpacity style={[styles.ConfirmButton, styles.Proceed]} onPress={handleProceed}>
-        <CustomFastText style={styles.ButtonText}>Confirm</CustomFastText>
+        <CustomFastText style={styles.ButtonText}>Activate</CustomFastText>
       </CustomTouchableOpacity>
     </View>
   </View>

@@ -1,7 +1,7 @@
 import { FlatList } from '@utils'
 import React, { memo, useRef } from 'react'
 import { useStores } from '@models'
-import { AICMemberTag, CustomImage, CustomTouchableOpacity } from '@components'
+import { AICMemberTag, AICTagTypes, CustomImage, CustomTouchableOpacity } from '@components'
 import { styles } from './throwing-objects.styles'
 import { View } from 'react-native'
 import { EmojiPreset as UserInfoEmojiPreset, getEmojiImage } from '@assets'
@@ -54,7 +54,7 @@ export const ThrowingObjects = memo((props: ThrowingObjectsProps) => {
       <CustomTouchableOpacity disabled={isBasicMember} activeOpacity={1} onPress={() => onThrowingObjectPress(item.id)}>
         <CustomImage style={[styles.ThrowObjectIcon, isBasicMember && styles.DisabledThrowIcon]} source={getEmojiImage(item.image)} />
         {showNewTag ? <CustomImage style={styles.ThrowObjectNewIcon} source={getEmojiImage('emoji_image_new_tag')} /> : null}
-        {isPremiumEmoji && <AICMemberTag isDark={true} isAICMember={isSelfUserAICMember} />}
+        {isPremiumEmoji && <AICMemberTag isDark={true} isAICMember={isSelfUserAICMember} type={AICTagTypes.Throwable} />}
       </CustomTouchableOpacity>
     )
   }).current

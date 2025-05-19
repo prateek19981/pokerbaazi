@@ -21,7 +21,7 @@ import { Device, getGameListType, getSuperScript, images, TRACK_EVENTS, trackEve
 import React, { FC, memo, useMemo } from 'react'
 import { View } from 'react-native'
 import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
-import { FadeIn, FadeInLeft, FlipInXUp, ZoomIn } from 'react-native-reanimated'
+import Animated, { FadeIn, FadeInLeft, FlipInXUp, ZoomIn } from 'react-native-reanimated'
 
 import { getAvatarRingImageName } from '../../../../poker-table-view/blocks/block-player/components'
 import { PlayerInfoData } from '../../poker-modal-user-info.props'
@@ -62,24 +62,16 @@ interface IAllInClubMemberContainerProps {
   handleAICInfoModal: (isPowerUp?: boolean) => void
 }
 
-const AllInClubMemberContainer: FC<IAllInClubMemberContainerProps> = (props) => {
-  const { handleAICInfoModal } = props
-  return (
-    <CustomPressable
-      animationType={AnimationType.OPACITY}
-      animated={true}
-      useRn={false}
-      style={styles.AllInClubContainer}
-      onPress={() => handleAICInfoModal()}
-      entering={FadeIn}
-    >
-      <CustomImage source={getImage('aic_member_background')} contentFit={'contain'} style={styles.AllInClubBackground} />
-      <CustomImage source={getImage('aic_member_icon')} contentFit={'contain'} style={styles.AllInClubIcon} />
-      <CustomFastText style={styles.AllInClubText}>All-In Club</CustomFastText>
-      <Icon name={'info-icon-big'} color={colors.palette.greyA6A} size={10} />
-    </CustomPressable>
-  )
-}
+const AllInClubMemberContainer: FC<IAllInClubMemberContainerProps> = () => (
+  <Animated.View
+    style={styles.AllInClubContainer}
+    entering={FadeIn}
+  >
+    <CustomImage source={getImage('aic_member_background')} contentFit={'contain'} style={styles.AllInClubBackground} />
+    <CustomImage source={getImage('aic_member_icon')} contentFit={'contain'} style={styles.AllInClubIcon} />
+    <CustomFastText style={styles.AllInClubText}>All-In Club</CustomFastText>
+  </Animated.View>
+)
 
 interface IPowerUpActiveContainerProps {
   handleAICInfoModal: (isPowerUp?: boolean) => void

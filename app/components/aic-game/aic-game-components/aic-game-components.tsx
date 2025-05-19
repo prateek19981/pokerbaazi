@@ -141,10 +141,11 @@ export const onPressAICGameInfo = (isDark: boolean, isPowerUp: boolean, isAicMem
 export enum AICTagTypes {
   Emoji,
   Theme,
-  Avatar
+  Avatar,
+  Throwable
 }
 
-const AIC_TAGS = ['Emojis', 'Themes', 'Avatars']
+const AIC_TAGS = ['Emojis', 'Themes', 'Avatars', 'Throwables']
 
 interface IAICMemberTagProps {
   isAICMember: boolean
@@ -159,11 +160,12 @@ export const AICMemberTag: FC<IAICMemberTagProps> = memo(({ isAICMember, type = 
 
   const isThemeTag = type === AICTagTypes.Theme
   const isAvatarTag = type === AICTagTypes.Avatar
-  const tagType: AICTagTypes = isThemeTag ? AICTagTypes.Theme : isAvatarTag ? AICTagTypes.Avatar : AICTagTypes.Emoji
+  const isThrowableTag = type === AICTagTypes.Throwable
+  const tagType: AICTagTypes = isThemeTag ? AICTagTypes.Theme : isAvatarTag ? AICTagTypes.Avatar : isThrowableTag ? AICTagTypes.Throwable : AICTagTypes.Emoji
 
   const handleAICInfoModal = (localType = AICTagTypes.Emoji): void => {
     const title = `ALL-IN CLUB ${AIC_TAGS[localType]}`
-    const message = `Become an ALL-IN Club member to use this exclusive ${String(AIC_TAGS[localType]).toLowerCase()}`
+    const message = `Become an ALL-IN Club member to use this exclusive ${String(AIC_TAGS[localType]).toLowerCase().slice(0, -1)}`
     onPressAICGameInfo(isDark, false, isAICMember, title, message, '', onPress)
   }
 

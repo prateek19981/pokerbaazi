@@ -106,7 +106,7 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
   const {
     userTournamentStatus = TOURNEY_DETAILS_STATUS.REGISTER,
     isUserRegistered = false,
-    isUserBurstOut = false
+    isAicDiscountApplicable = false
   } = userTournamentStatusData
 
   const {
@@ -175,9 +175,10 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
   const { discountAvailedJoinMsg, discountAvailedMsg, discountExcludeMsg, refundInfo } = store?.AppStaticConfigStore?.aicConfig?.tourney || {}
   const isAICEnabledForTourney = store.AppStaticConfigStore?.aicConfig?.tourney?.enabled
   const isAICMember = store.AICStore?.aicMemberData?.aicActiveMember
-  const isDiscounted = isAICEnabledForTourney && isAICMember && isSubscriptionEnabled
+  const showAicWarning = isAICEnabledForTourney && isAICMember && isSubscriptionEnabled
+  const isDiscounted = isAICEnabledForTourney && isAICMember && isSubscriptionEnabled && isAicDiscountApplicable
   const isDiscountAvailed = isAICEnabledForTourney && isAICMember && discountAlreadyAvailed
-  const showRegisterWarning = regInlineError.show || (isUserBurstOut && isDiscountAvailed)
+  const showRegisterWarning = regInlineError.show || !isAicDiscountApplicable
 
   const finalBuyin = isDiscounted && !isDiscountAvailed ? subscribedMemberBuyin : totalBuyin
 
@@ -270,8 +271,8 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
           <CustomFastText style={styles.BalanceAmount}>₹{convertNumberToCommasKLC(myBalance || 0, false, true, true)}</CustomFastText>
         </View>
 
-        {showRegisterWarning && <RegistrationMessage message={regInlineError.show ? regInlineError.message : discountAvailedMsg } buyIn={totalBuyin} discountedBuyin={subscribedMemberBuyin} joinMessage={discountAvailedJoinMsg} />}
-        {!showRegisterWarning && <ContainerComponent isDiscounted={isDiscounted} warningMsg={canRegister ? discountExcludeMsg : refundInfo}>
+        {showRegisterWarning && <RegistrationMessage message={regInlineError.show ? regInlineError.message : (isDiscountAvailed ? discountAvailedMsg : discountExcludeMsg) } buyIn={totalBuyin} discountedBuyin={totalBuyin} joinMessage={discountAvailedJoinMsg} />}
+        {!showRegisterWarning && <ContainerComponent isDiscounted={showAicWarning} warningMsg={canRegister ? discountExcludeMsg : refundInfo}>
           <CustomFastText style={styles.InfoText}>Buy-In</CustomFastText>
           <CustomView style={styles.buyinRightContainer}>
             {isDiscounted && <CustomImage source={getImage('aic_member_icon')} style={styles.MemberIcon} resizeMode={'contain'} />}
