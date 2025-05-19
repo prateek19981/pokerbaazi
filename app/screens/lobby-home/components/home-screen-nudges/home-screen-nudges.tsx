@@ -34,7 +34,7 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
 
   const [nudgeList, setNudgeList] = useState<{ nudgeType: string; txnid?: string }[]>([])
 
-  const { isMissionNudgeActive, isBirthdayTaskNudgeActive } = store.MissionsStore
+  const { isMissionNudgeActive, isBirthdayTaskNudgeActive, missionsCount } = store.MissionsStore
   const { updateNudgeVisible, setUpdateNudgeVisible, showUpdateNudge } = store.AppUpdateStore
   const { pokerBreakStatus, pokerBreakEndTime, setRgStatus } = store.ResponsibleGamingStore.PokerBreakStore
   const { isAccountBlocked } = store.AppStateStore
@@ -81,14 +81,14 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
 
       const missionNudgeExists = homeNudge.some((item) => item.nudgeType === NUDGE_TYPES.MISSION_NUDGE)
 
-      if (isMissionNudgeActive && !missionNudgeExists) {
+      if (missionsCount > 0 && isMissionNudgeActive && !missionNudgeExists) {
         homeNudge.push({ nudgeType: NUDGE_TYPES.MISSION_NUDGE })
-      } else if (!isMissionNudgeActive && missionNudgeExists) {
+      } else if ((!isMissionNudgeActive || missionsCount === 0) && missionNudgeExists) {
         homeNudge = homeNudge.filter((item) => item.nudgeType !== NUDGE_TYPES.MISSION_NUDGE)
       }
       return sortList(homeNudge)
     })
-  }, [isMissionNudgeActive])
+  }, [isMissionNudgeActive, missionsCount])
 
   useEffect(() => {
     setNudgeList((prevNudgeList) => {
