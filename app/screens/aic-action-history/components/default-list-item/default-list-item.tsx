@@ -20,7 +20,7 @@ const actionHistoryListConfig = {
     }
   },
   [ActionHistoryListType.DISCOUNTED_TICKETS]: {
-    title: 'Discounted Tickets',
+    title: 'Discounted Tournaments',
     image: 'images_tickets_icon',
     iconStyle: {
       width: 22,

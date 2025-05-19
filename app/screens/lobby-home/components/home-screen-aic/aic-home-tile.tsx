@@ -37,7 +37,7 @@ export const AicHomeTile: React.FC = observer(() => {
           }
           <CustomView style={styles.Row}>
             <CustomText style={styles.PrimaryText}>
-              {aicMemberData?.aicMember ? 'ALL-IN CLUB savings' : 'Check out ALL-IN CLUB' }
+              {aicMemberData?.aicMember ? 'Your ALL-IN CLUB savings' : 'Check out ALL-IN CLUB' }
             </CustomText>
             <Icon name={'more-arrow'} size={8} />
           </CustomView>

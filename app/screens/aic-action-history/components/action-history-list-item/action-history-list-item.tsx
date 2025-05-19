@@ -54,7 +54,7 @@ export const ActionHistoryListItem = observer((props: ActionHistoryListItemProps
           </CustomText>
         </CustomView>}
         {!!totalWithdrawlAmount && <CustomView style={styles.WithdrawAmountContainer}>
-          <CustomText style={styles.WithdrawAmountText}>{'Total Withdrawal Amount'}</CustomText>
+          <CustomText style={styles.WithdrawAmountText}>{'Total Amount Withdrawn'}</CustomText>
           <CustomText style={styles.WithdrawAmountValue}>{'₹'}{totalWithdrawlAmount}</CustomText>
         </CustomView>}
         {type === ActionHistoryListType.RAKEBACK && <CustomView style={styles.RakebackContainer}>

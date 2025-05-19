@@ -54,7 +54,7 @@ export const WithdrawLimitTable = observer((props: WithdrawLimitTableProps) => {
         <CustomView style={styles.AicFeeRowStyle}>
           <CustomText style={styles.LimitFeeText}>
             {aicAvailableCount > 0
-              ? 'Valid untill'
+              ? 'Valid until'
               : isLastMonth
                 ? `You’ve used all ${aicMonthlyCount} AIC FREE standard withdrawals`
                 : 'Renews on'}{' '}

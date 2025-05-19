@@ -35,11 +35,11 @@ export const AICActionHistoryConfig = {
     requestType: 'powerup'
   },
   [AICActionHistoryType.WITHDRAWALS]: {
-    title: 'Withdrawals',
+    title: 'Free Withdrawals',
     requestType: 'withdrawal'
   },
   [AICActionHistoryType.DISCOUNTED_TICKETS]: {
-    title: 'Discounted Tickets',
+    title: 'Discounted Tournaments',
     requestType: 'discounted_tickets'
   },
   [AICActionHistoryType.RAKEBACK]: {

@@ -17,7 +17,7 @@ const aicBenefitsMapping = {
   [AicBenefitsModalType.POWER_UP]: {
     title: 'Power-Ups',
     subTitle: '__RAKEBACK_POWERUP_RATIO__X Cashback',
-    info: 'Get __POWER_UP_COUNT__ Power-ups & boost Cashback upto __POWERUP_RAKEBACK_PERCENTAGE__%',
+    info: 'Get __POWER_UP_COUNT__ Power-Ups & Boost Cashback up to __POWERUP_RAKEBACK_PERCENTAGE__%',
     bgIconSource: 'images_power_up_card_bg',
     absoluteIcon: 'image_boost_icon'
   },
@@ -30,7 +30,7 @@ const aicBenefitsMapping = {
   [AicBenefitsModalType.WITHDRAWALS]: {
     title: 'FREE',
     subTitle: 'Withdrawals',
-    info: 'No Fees on Your Wins',
+    info: 'No fees on your wins',
     icon: 'image_withdraw_icon'
   },
   [AicBenefitsModalType.RAKEBACK]: {
@@ -42,7 +42,7 @@ const aicBenefitsMapping = {
   [AicBenefitsModalType.SUPPORT]: {
     title: 'Premium',
     subTitle: 'Support',
-    info: 'Priority support\nat all times.',
+    info: 'Priority support\nat all times',
     icon: 'images_support_icon'
   }
 }

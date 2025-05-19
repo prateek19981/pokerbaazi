@@ -63,7 +63,7 @@ export const AICWithdrawCountModal: React.FunctionComponent<IAICBenefitsInfoModa
             </CustomView>
             <CustomText style={styles.InfoSubText}>
               {isAicCountAvailable
-                ? 'Valid untill'
+                ? 'Valid until'
                 : isLastMonth
                   ? `You’ve used all ${aicTotalWithdrawCount} AIC FREE standard withdrawals`
                   : 'Renews on'}{' '}

@@ -305,7 +305,7 @@ export const AicBanners: FC = observer(() => {
 
   return (
     <CustomView style={styles.AicBanners}>
-      <HeaderRow title={'PRIVILEGES'} />
+      <HeaderRow title={'GAME TABLE PRIVILEGES'} />
       <ReanimatedCarousel
         onSnapToItem={(i) => setActiveIndex(i)}
         height={AIC_BANNERS_CAROUSAL_HEIGHT}

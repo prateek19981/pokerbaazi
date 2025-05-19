@@ -36,7 +36,7 @@ export const AICActionHistoryListItem = React.memo((props: IAICActionHistoryList
         }
         <CustomView style={styles.Heading}>
           <CustomText style={styles.HeadingText}>{title}</CustomText>
-          {!!transactionTimeLeft && <CustomText style={styles.TransactionTimeText}>{transactionTimeLeft}</CustomText>}
+          {!!transactionTimeLeft && <CustomText style={styles.TransactionTimeText}>{getFormattedDate(transactionTimeLeft, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>}
         </CustomView>
         {!!titleSubText && (
           <CustomView>

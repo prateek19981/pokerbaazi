@@ -35,9 +35,9 @@ const aicBenefitsModalConfig: TAicBenefitsModalConfig = {
   },
   [AicBenefitsModalType.DISCOUNTED_TICKETS]: {
     title: 'Discounted Tournaments',
-    info: 'Play featured tournaments at discounted buy-ins. Discounts are pre-set at the time of tournament creation. Play more, while spending less.',
+    info: 'Avail exclusive discounts and join select tournaments at discounted prices. Discounts are pre-set at the time of tournament creation.',
     image: 'images_tickets_icon',
-    shouldBeBold: 'discounted buy-ins.'
+    shouldBeBold: 'discounted prices'
   },
   [AicBenefitsModalType.WITHDRAWALS]: {
     title: 'FREE Withdrawals',
@@ -59,8 +59,8 @@ const aicBenefitsModalConfig: TAicBenefitsModalConfig = {
   },
   [AicBenefitsModalType.ACTIVATE_POWER_UP]: {
     title: 'Activate Power-Up',
-    question: 'Are You Ready to Power-Up?',
-    info: 'Confirm to activate Power-Up and enjoy Boosted Cashback for the next __POWER_UP_DURATION__ hours',
+    question: 'Are you ready to Power-Up?',
+    info: 'Confirm to activate Power-Up and enjoy Boosted Cashback for the next __POWER_UP_DURATION__ hours.',
     image: 'image_aic_power_up_icon',
     actionCta: true,
     shouldBeBold: 'Are You Ready to Power-Up?'
@@ -169,7 +169,7 @@ export const AICBenefitsInfoModal: React.FunctionComponent<IAICBenefitsInfoModal
                   onPress={onCancel ? onCancel : onModalHide}
                 />
                 <CustomButton
-                  title={'Confirm'}
+                  title={'Activate'}
                   type="solid"
                   style={styles.ProceedButtonStyle}
                   titleStyle={styles.ButtonTextStyle}
