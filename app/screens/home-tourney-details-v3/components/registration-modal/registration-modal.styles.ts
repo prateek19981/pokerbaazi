@@ -96,7 +96,6 @@ export const styles = StyleSheet.create({
     padding: 15,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 15,
     borderColor: pokerTableLightColors.sideDrawerSeparatorColorV2,
     borderWidth: 1,
     borderRadius: 12,
@@ -162,14 +161,14 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 12,
     padding: 8,
-    maxHeight: 230
+    maxHeight: 230,
+    marginTop: 15
   } as ViewStyle,
 
   TicketTitle: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: pokerTableLightColors.sideDrawerSecondaryContentTextColorV2,
-    marginBottom: 4
+    color: pokerTableLightColors.sideDrawerSecondaryContentTextColorV2
   } as TextStyle,
 
   TicketItem: {
@@ -182,7 +181,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingLeft: 4,
     paddingRight: 6,
-    marginVertical: 4
+    marginTop: 8
   } as ViewStyle,
 
   TicketItemSelected: {

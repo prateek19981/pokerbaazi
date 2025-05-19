@@ -2,11 +2,11 @@ import { colors, fonts } from '@theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
-  PromoticketWrap: {
+  PromoTicketWrap: {
     paddingHorizontal: 7,
     paddingBottom: 7,
     paddingTop: 15,
-    marginTop: -15,
+    marginTop: -10,
     borderBottomLeftRadius: 7,
     borderBottomRightRadius: 7,
     zIndex: -1,
@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.goldD0
   } as ViewStyle,
 
-  PromoticketText: {
+  PromoTicketText: {
     fontSize: 10,
     fontFamily: fonts.regular
   } as TextStyle

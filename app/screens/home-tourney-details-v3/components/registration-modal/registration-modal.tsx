@@ -327,6 +327,7 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
                     <CustomFastText style={styles.RadioButton}>○</CustomFastText>
                   )}
               </CustomTouchableOpacity>
+              {selectedMethod === CHIP_NAME.CASH && finalBuyin !== totalBuyin ? <PromoTicketWarning /> : null}
             </>
           )
           : null}
@@ -358,9 +359,7 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
                       {selectedTicket === ticket.id && <CustomFastText style={styles.SelectedRadioButton}>⦿</CustomFastText>}
                       {selectedTicket !== ticket.id && <CustomFastText style={styles.RadioButton}>○</CustomFastText>}
                     </CustomTouchableOpacity>
-                    {selectedTicket === ticket.id && ticket.name.toLowerCase().includes('promotion') ?
-                      <PromoTicketWarning />
-                      : null}
+                    {selectedTicket === ticket.id && ticket.isPromotional ? <PromoTicketWarning /> : null}
                   </Fragment>
                 ))}
               </CustomScrollView>

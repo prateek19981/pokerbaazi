@@ -36,7 +36,8 @@ export const messageConfig = {
     freeroll: 'Free Entry Tournaments',
     somethingWentWrong: 'Something went wrong. Please try again later.',
     tourneyMetaNaCta: 'Back to Lobby',
-    tourneyMetaNA: 'We couldn\'t find this tournament. It might have concluded or expired.'
+    tourneyMetaNA: 'We couldn\'t find this tournament. It might have concluded or expired.',
+    tournamentPromoDeductionMessage: 'Discount/Promo ticket value will be deducted from winnings, except on rebuy with cash or satty tickets'
   },
   tableTourneyMessages: {
     normalBlindsUp: 'Blinds Up',

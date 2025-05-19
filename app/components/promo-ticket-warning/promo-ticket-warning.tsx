@@ -1,10 +1,20 @@
-import React from 'react'
+import React, { JSX } from 'react'
 import Reanimated, { FadeInUp } from 'react-native-reanimated'
+
+import { useStores } from '@models'
 import { CustomFastText } from '../custom-native-components'
 import { styles } from './promo-ticket-warning.styles'
 
-export const PromoTicketWarning = (): React.JSX.Element => (
-  <Reanimated.View style={styles.PromoticketWrap} entering={FadeInUp.damping(200).stiffness(80)}>
-    <CustomFastText style={styles.PromoticketText}>{'Promotional / Free ticket worth will be deducted from tournament winnings'}</CustomFastText>
-  </Reanimated.View>
-)
+export const PromoTicketWarning = (): JSX.Element => {
+
+  const store =  useStores()
+
+  const message =  store.AppStaticConfigStore.messageConfig?.tourney?.tournamentPromoDeductionMessage
+    || 'Discount/Promo ticket value will be deducted from winnings, except on rebuy with cash or satty tickets'
+
+  return (
+    <Reanimated.View style={styles.PromoTicketWrap} entering={FadeInUp.damping(200).stiffness(80)}>
+      <CustomFastText style={styles.PromoTicketText}>{message}</CustomFastText>
+    </Reanimated.View>
+  )
+}
