@@ -73,6 +73,8 @@ const getPaidPlacesTexts = (
   }
 }
 
+const NO_RANK_TEXT = '-'
+
 export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) => {
   const { tourneyDetails, table } = props
   Logger.log(`TourneyHeader::render - tourneyDetails: ${JSON.stringify(tourneyDetails)}`)
@@ -146,14 +148,15 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
   }, [isFinished, nextBlindLevel?.smallBlind, nextBlindLevel?.bigBlind])
 
   const myRankText = useMemo(() => {
-    let text: string = '-'
+    let text: string = NO_RANK_TEXT
+    let subText: string = ''
     if (myRank) {
       text = String(myRank)
       if (!isUserBurstout && remainingPlayerCount) {
-        text += `/${remainingPlayerCount}`
+        subText = `/${remainingPlayerCount}`
       }
     }
-    return text
+    return { text, subText }
   }, [myRank, isUserBurstout, remainingPlayerCount])
 
   const entrantsText = useMemo(() => {
@@ -298,7 +301,12 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
           <View style={styles.InnerContainer}>
             <View style={styles.ParticipantsRowContainer}>
               <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.myRank}</CustomFastText>
-              <CustomFastText style={styles.Contents}>{myRankText}</CustomFastText>
+              <CustomFastText style={styles.Contents}>
+                <CustomFastText style={[styles.Contents, myRankText.text !== NO_RANK_TEXT ? styles.ContentsMyRank : {}]}>
+                  {myRankText.text}
+                </CustomFastText>
+                {myRankText.subText}
+              </CustomFastText>
             </View>
             <View style={styles.ParticipantsRowContainer}>
               <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.entrants}</CustomFastText>

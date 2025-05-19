@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
     width: 10,
     height: 10,
     marginRight: 4,
-    tintColor: colors.palette.white,
+    tintColor: colors.palette.white
   },
 
   TourneyNameText: {
@@ -171,6 +171,10 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     marginTop: 4,
     textAlign: 'center'
+  } as TextStyle,
+
+  ContentsMyRank: {
+    color: BlindsUpColorNGE
   } as TextStyle,
 
   Prize: {
