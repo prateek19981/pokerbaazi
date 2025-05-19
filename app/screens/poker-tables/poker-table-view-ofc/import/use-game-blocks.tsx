@@ -372,7 +372,7 @@ export const useGameBlocks = (table: PokerTableViewOFC, points: UseGamePoints, m
         <GameFantasyBadges ref={blocks.fantasyBadges} points={points} />
         <GamePopupMessage ref={blocks.popupMessage} />
         <GameChatsBubble ref={blocks.chatBubble} points={points} blocksNotInitialized={blocksNotInitialized}/>
-        <GameEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized}/>
+        <GameEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized} table={table}/>
         {!enableCardTrackerClient && enableCardTracker ? <GameCardTracker ref={blocks.cardTracker} table={table}/> : null}
         {enableCardTrackerClient ? <GameCardTrackerClient ref={blocks.cardTrackerClient} /> : null}
         <BlockAllInClub ref={blocks.allInClub} table={table} />

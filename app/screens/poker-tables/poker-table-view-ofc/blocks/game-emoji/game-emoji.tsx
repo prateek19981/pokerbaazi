@@ -1,15 +1,29 @@
-import React, { forwardRef, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import Animated, { interpolate, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import React, { FC, forwardRef, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import Animated, { interpolate, runOnJS, SharedValue, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
-import { Device } from '@utils'
+import { AudioPlayer, Device } from '@utils'
 import { CustomLottieView, CustomLottieViewRef } from '@components'
 import { useStores } from '@models'
-
-import { styles } from './game-emoji.styles'
 import { getEmojiSource } from '@assets'
+
 import { DURATION_BLOCKS } from '../../../../../screens/poker-tables/poker-table-view/poker-table-view.config'
 import { UseGamePoints } from '../../import/use-game-points'
 import { GamePoint } from '../common/common'
+import { PokerTableViewOFC } from '../../../../../models/poker-tables/poker-table-view-ofc'
+
+import { styles } from './game-emoji.styles'
+
+enum EMOJI_SCALE {
+  SELF_EMOJI,
+  OPPONENT_EMOJI,
+  THROWABLE,
+}
+
+interface DefaultEmojiInterface {
+  emojiId: number
+  type: EMOJI_SCALE
+  loop?: boolean
+}
 
 export interface GameEmojiRef {
   reset: () => void
@@ -18,19 +32,14 @@ export interface GameEmojiRef {
 }
 
 export interface GameEmojiProps {
-  points: GamePoint[][]
   ref?: Ref<GameEmojiRef>
+  points: GamePoint[][]
   seatId: number
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>
+  table: PokerTableViewOFC
 }
 
-enum EMOJI_SCALE {
-  'SELF_EMOJI',
-  'OPPONENT_EMOJI',
-  'THROWABLE'
-}
-
-const getEmojiScale = (emojiScale: EMOJI_SCALE) => {
+const getEmojiScale = (emojiScale: EMOJI_SCALE): number => {
   'worklet'
 
   switch (emojiScale) {
@@ -50,10 +59,11 @@ const TimelineConstants = {
   ThrowTravel: DURATION_BLOCKS.THROW_OBJECT_SHOW + DURATION_BLOCKS.THROW_OBJECT_TRAVEL,
   ThrowPlay: DURATION_BLOCKS.THROW_OBJECT_SHOW + DURATION_BLOCKS.THROW_OBJECT_TRAVEL + DURATION_BLOCKS.THROW_OBJECT_ANIMATION,
   ThrowHide: DURATION_BLOCKS.THROW_OBJECT_SHOW + DURATION_BLOCKS.THROW_OBJECT_TRAVEL + DURATION_BLOCKS.THROW_OBJECT_ANIMATION + DURATION_BLOCKS.THROW_OBJECT_HIDE,
+
   EmojiStart: 0,
   EmojiShow: DURATION_BLOCKS.EMOJI_SHOW,
   EmojiPlay: DURATION_BLOCKS.EMOJI_SHOW + DURATION_BLOCKS.EMOJI_ANIMATION,
-  EmojiHide: DURATION_BLOCKS.EMOJI_SHOW + DURATION_BLOCKS.EMOJI_ANIMATION + DURATION_BLOCKS.EMOJI_HIDE,
+  EmojiHide: DURATION_BLOCKS.EMOJI_SHOW + DURATION_BLOCKS.EMOJI_ANIMATION + DURATION_BLOCKS.EMOJI_HIDE
 }
 
 const EmojiRange = [
@@ -71,25 +81,24 @@ const ThrowRange = [
   TimelineConstants.ThrowHide
 ]
 
-interface DefaultEmojiInterface {
-  emojiId: number
-  type: EMOJI_SCALE
-}
+const DefaultEmojiData: DefaultEmojiInterface = { emojiId: -1, type: EMOJI_SCALE.OPPONENT_EMOJI, loop: false }
 
-const DefaultEmojiData: DefaultEmojiInterface = { emojiId: null, type: null }
+export const GameEmoji: FC<GameEmojiProps> = forwardRef((props, ref: Ref<GameEmojiRef>) => {
 
-export const GameEmoji: React.FunctionComponent<GameEmojiProps> = forwardRef((props, ref: Ref<GameEmojiRef>) => {
-
-  const { points, seatId, blocksNotInitialized } = props
+  const { table, points, seatId, blocksNotInitialized } = props
 
   const store = useStores()
 
   const emojiLottieRef = useRef<CustomLottieViewRef>(null)
   const [emojiData, setEmojiData] = useState<DefaultEmojiInterface>(DefaultEmojiData)
 
+  const throwableToSeatId = useRef<number | null>(null)
+
   const visibility = useSharedValue(0, true)
   const large = useSharedValue(EMOJI_SCALE.SELF_EMOJI, true)
-  const coordinates = useSharedValue<any>(null, true)
+  const coordinates = useSharedValue<{ pointX1: number; pointX2?: number; pointY1: number; pointY2?: number; type: string } | null>(null, true)
+
+  const isAdvanceThrowable = useMemo(() => store.AppStaticConfigStore.throwableConfig.advanceThrowableMapping?.[emojiData.emojiId], [emojiData.emojiId])
 
   const containerStyle = useAnimatedStyle(() => {
 
@@ -113,8 +122,7 @@ export const GameEmoji: React.FunctionComponent<GameEmojiProps> = forwardRef((pr
       translateX = interpolate(visibility.value, ThrowRange, [translateX1, translateX1, translateX2, translateX2, translateX2])
       translateY = interpolate(visibility.value, ThrowRange, [translateY1, translateY1, translateY2, translateY2, translateY2])
 
-    }
-    else if (coordinates?.value?.type === 'static') {
+    } else if (coordinates?.value?.type === 'static') {
       opacity = interpolate(visibility.value, EmojiRange, [0, 1, 1, 0])
       translateX = coordinates.value?.pointX1 || 0
       translateY = coordinates.value?.pointY1 || 0
@@ -123,34 +131,41 @@ export const GameEmoji: React.FunctionComponent<GameEmojiProps> = forwardRef((pr
     const emojiScale = getEmojiScale(large.value)
     const scale = opacity * emojiScale
 
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity,
-      transform: [
-        { translateX },
-        { translateY },
-        { scale }
-      ],
-    } : {
-      opacity,
-      translateX,
-      translateY,
-      scaleX: scale,
-      scaleY: scale,
-    }
+    return Device.isIOS || blocksNotInitialized.value
+      ? {
+        opacity,
+        transform: [
+          { translateX },
+          { translateY },
+          { scale }
+        ]
+      }
+      : {
+        opacity,
+        translateX,
+        translateY,
+        scaleX: scale,
+        scaleY: scale
+      }
   })
 
-  const playLottie = useRef(() => {
+  const playLottie = useCallback(() => {
     emojiLottieRef.current?.play()
-  }).current
+    const { emojiSoundMapping } = store.AppStaticConfigStore.emojiConfig
+    if (table.isAudible && !store.isAppMinimized && emojiSoundMapping[emojiData.emojiId]) {
+      AudioPlayer.playSound(emojiSoundMapping[emojiData.emojiId], true)
+    }
+  }, [emojiData])
 
   const reset = useRef(() => {
     setEmojiData(DefaultEmojiData)
     visibility.value = 0
+    throwableToSeatId.current = null
   }).current
 
   const showEmoji = useRef((emojiId: number, selfEmoji = false) => {
     const emojiConfig = store.AppStaticConfigStore.emojiConfig
-    if (!emojiConfig.sections[0]?.emojis?.includes(emojiId) && !emojiConfig.aicPremium?.includes(emojiId)) return null
+    if (!emojiConfig.sections[0]?.emojis?.includes(emojiId) && !emojiConfig.aicPremium?.includes(emojiId)) return
 
     reset()
     large.value = selfEmoji ? EMOJI_SCALE.SELF_EMOJI : EMOJI_SCALE.OPPONENT_EMOJI
@@ -159,16 +174,20 @@ export const GameEmoji: React.FunctionComponent<GameEmojiProps> = forwardRef((pr
     coordinates.value = {
       type: 'static',
       pointX1: coords.x,
-      pointY1: coords.y,
+      pointY1: coords.y
     }
 
     setEmojiData({
       emojiId,
-      type: selfEmoji ? EMOJI_SCALE.SELF_EMOJI : EMOJI_SCALE.OPPONENT_EMOJI
+      type: selfEmoji ? EMOJI_SCALE.SELF_EMOJI : EMOJI_SCALE.OPPONENT_EMOJI,
+      loop: !emojiConfig.loopDisabled?.includes(emojiId)
     })
   }).current
 
   const throwEmoji = useRef((toSeatId: number, emojiId: number) => {
+    const throwableConfig = store.AppStaticConfigStore.throwableConfig
+    if (!throwableConfig.throwables?.includes(emojiId)) return
+
     reset()
     large.value = EMOJI_SCALE.THROWABLE
 
@@ -180,15 +199,29 @@ export const GameEmoji: React.FunctionComponent<GameEmojiProps> = forwardRef((pr
       pointX1: coords.x,
       pointX2: coordsTarget.x,
       pointY1: coords.y,
-      pointY2: coordsTarget.y,
+      pointY2: coordsTarget.y
     }
 
+    throwableToSeatId.current = toSeatId
     setEmojiData({
       emojiId,
-      type: EMOJI_SCALE.THROWABLE
+      type: EMOJI_SCALE.THROWABLE,
+      loop: !throwableConfig.loopDisabled?.includes(emojiId)
     })
 
   }).current
+
+  const hideEmoji = useCallback(() => {
+    if ([EMOJI_SCALE.OPPONENT_EMOJI, EMOJI_SCALE.SELF_EMOJI].includes(emojiData.type)) {
+      visibility.value = withTiming(TimelineConstants.EmojiHide, { duration: TimelineConstants.EmojiHide - TimelineConstants.EmojiShow }, (finished) => {
+        finished && runOnJS(reset)()
+      })
+    } else if (emojiData.type === EMOJI_SCALE.THROWABLE) {
+      visibility.value = withTiming(TimelineConstants.ThrowHide, { duration: TimelineConstants.ThrowHide - TimelineConstants.ThrowTravel }, (finished) => {
+        finished && runOnJS(reset)()
+      })
+    }
+  }, [emojiData.type])
 
   const onEmojiLoaded = useCallback(() => {
     if (emojiData.emojiId === null) {
@@ -198,36 +231,74 @@ export const GameEmoji: React.FunctionComponent<GameEmojiProps> = forwardRef((pr
       visibility.value = withTiming(TimelineConstants.EmojiShow, { duration: TimelineConstants.EmojiShow }, (finished) => {
         if (finished) {
           runOnJS(playLottie)()
-          visibility.value = withTiming(TimelineConstants.EmojiHide, { duration: TimelineConstants.EmojiHide - TimelineConstants.EmojiShow }, (finished) => {
-            finished && runOnJS(reset)()
-          })
+          emojiData.loop && runOnJS(hideEmoji)()
         }
       })
     } else if (emojiData.type === EMOJI_SCALE.THROWABLE) {
-      visibility.value = withTiming(TimelineConstants.ThrowTravel, { duration: TimelineConstants.ThrowTravel }, () => {
-        runOnJS(playLottie)()
-        visibility.value = withTiming(TimelineConstants.ThrowHide, { duration: TimelineConstants.ThrowHide - TimelineConstants.ThrowTravel }, (finished) => {
+      if (isAdvanceThrowable) {
+        visibility.value = withTiming(TimelineConstants.ThrowTravel, { duration: TimelineConstants.ThrowTravel }, () => {
+          runOnJS(playLottie)()
+          emojiData.loop && runOnJS(hideEmoji)()
+        })
+      } else {
+        visibility.value = withTiming(TimelineConstants.ThrowTravel, { duration: TimelineConstants.ThrowTravel }, () => {
+          runOnJS(playLottie)()
+          visibility.value = withTiming(TimelineConstants.ThrowHide, { duration: TimelineConstants.ThrowHide - TimelineConstants.ThrowTravel }, (finished) => {
+            finished && runOnJS(reset)()
+          })
+        })
+      }
+
+    }
+  }, [emojiData.type, emojiData.emojiId, emojiData.loop, isAdvanceThrowable])
+
+  const onEmojiFinished = useCallback(() => {
+    if (!emojiData.loop) {
+      if ([EMOJI_SCALE.OPPONENT_EMOJI, EMOJI_SCALE.SELF_EMOJI].includes(emojiData.type)) {
+        visibility.value = TimelineConstants.EmojiPlay
+        visibility.value = withTiming(TimelineConstants.EmojiHide, { duration: TimelineConstants.EmojiHide - TimelineConstants.EmojiPlay }, (finished) => {
           finished && runOnJS(reset)()
         })
-      })
+      } else if (emojiData.type === EMOJI_SCALE.THROWABLE) {
+        visibility.value = TimelineConstants.ThrowPlay
+        visibility.value = withTiming(TimelineConstants.ThrowHide, { duration: TimelineConstants.ThrowHide - TimelineConstants.ThrowPlay }, (finished) => {
+          finished && runOnJS(reset)()
+        })
+      }
     }
+  }, [emojiData, isAdvanceThrowable])
+
+  const onAnimationFinish = useCallback(() => {
+    emojiLottieRef.current?.reset()
+    setEmojiData({
+      emojiId: store.AppStaticConfigStore.throwableConfig.advanceThrowableMapping?.[emojiData.emojiId],
+      type: EMOJI_SCALE.THROWABLE
+    })
   }, [emojiData])
 
-  useImperativeHandle(ref, () => ({ reset, showEmoji, throwEmoji }))
+  useImperativeHandle(ref, () => ({
+    reset,
+    showEmoji,
+    throwEmoji,
+    activeEmoji: emojiData,
+    throwableFromSeatId: throwableToSeatId.current
+  }))
 
-  if (emojiData.emojiId === null) {
+  if (emojiData.emojiId === -1) {
     return null
   }
 
   return (
     <Animated.View style={[styles.Container, containerStyle]} pointerEvents={'none'}>
       <CustomLottieView
-        loop={true}
+        loop={emojiData.loop}
         ref={emojiLottieRef}
         source={getEmojiSource(emojiData.emojiId, true)}
         autoPlay={false}
         style={styles.EmojiStyle}
         onAnimationLoaded={onEmojiLoaded}
+        onAnimationFinish={isAdvanceThrowable ? onAnimationFinish : onEmojiFinished}
+        resizeMode={'contain'}
       />
     </Animated.View>
   )
@@ -235,33 +306,33 @@ export const GameEmoji: React.FunctionComponent<GameEmojiProps> = forwardRef((pr
 })
 
 export interface GameEmojisRef {
-  getByIndex: (index: number) => GameEmojiRef
-  getAll: () => GameEmojiRef[]
+  getByIndex: (index: number) => GameEmojiRef | null
+  getAll: () => (GameEmojiRef | null)[]
   reposition: () => void
 }
 
 export interface GameEmojisProps {
   ref?: Ref<GameEmojisRef>
   points: UseGamePoints
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>
+  table: PokerTableViewOFC
 }
 
-export const GameEmojis: React.FunctionComponent<GameEmojisProps> = forwardRef((props, ref: Ref<GameEmojisRef>) => {
+export const GameEmojis: FC<GameEmojisProps> = forwardRef((props, ref) => {
 
-  const { points, blocksNotInitialized } = props
+  const { table, points, blocksNotInitialized } = props
 
-  const emojisRefs = useRef<GameEmojiRef[]>([])
+  const emojisRefs = useRef<(GameEmojiRef | null)[]>([])
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_, setRender] = useState(Date.now())
 
   useImperativeHandle(ref, () => ({
 
-    getByIndex: (index: number) => emojisRefs.current[index],
+    getByIndex: (index: number): GameEmojiRef | null => emojisRefs.current[index],
 
-    getAll: () => [...emojisRefs.current],
+    getAll: (): (GameEmojiRef | null)[] => [...emojisRefs.current],
 
-    reposition: () => {
+    reposition: (): void => {
       setRender(Date.now())
     }
   }))
@@ -270,11 +341,12 @@ export const GameEmojis: React.FunctionComponent<GameEmojisProps> = forwardRef((
     <>
       {points.players.map((point, seatId) => (
         <GameEmoji
-          ref={ref => { emojisRefs.current[seatId] = ref }}
-          seatId={seatId}
-          key={`player-emoji-${seatId}`}
-          points={points.players}
           blocksNotInitialized={blocksNotInitialized}
+          ref={ref => { emojisRefs.current[seatId] = ref }}
+          key={`player-emoji-${seatId}`}
+          seatId={seatId}
+          points={points.players}
+          table={table}
         />
       ))}
     </>
