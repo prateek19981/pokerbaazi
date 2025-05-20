@@ -654,6 +654,7 @@ export const AllImages = [
   // Total Cashback Savings
   'image_tcs_bg_big',
   'image_total_savings',
+  'image_tcs_bg',
 
   // NPS
   'image_nps_rank_bg',
@@ -1708,6 +1709,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     // Total Cashback Savings
     case 'image_tcs_bg_big': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/tcs-bg-big.webp`)
     case 'image_total_savings': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/total-savings.webp`)
+    case 'image_tcs_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/cashier/tcs-bg.webp`)
 
     // Personalised Target
     case 'personalized_targets': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/personalised-target/personalized-targets.webp`)

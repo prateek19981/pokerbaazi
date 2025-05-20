@@ -2,12 +2,14 @@ import { observer } from 'mobx-react-lite'
 import React from 'react'
 import {
   CustomImage,
+  CustomImageBackground,
   CustomReanimatedShadowedView,
   CustomText,
   CustomTouchable,
   CustomTouchableOpacity,
   CustomView,
-  Icon
+  Icon,
+  PtShimmer
 } from '@components'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
@@ -15,6 +17,7 @@ import { colors } from '@theme'
 import { convertNumberToCommasKLC, Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { FadeInUp } from 'react-native-reanimated'
 import { makeStyles } from './cashback-savings.nudge.style'
+import { getImage } from '@assets'
 
 const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
 
@@ -40,28 +43,30 @@ export const CashbackSavingsNudge = observer(() => {
   if (!shouldShowNudge) return null
 
   return (
-    <CustomReanimatedShadowedView entering={FadeInUp.springify()} style={styles.NudgeContainer}>
-      <Container
-        useRn={true}
-        onPress={() => {
-          trackEventCleverTap(TRACK_EVENTS.TOTAL_GIVEAWAY_WIDGET_CLICKED, store?.AuthStore, {
-            source: store.NavigationState.currentRouteName
-          })
-          navigation.navigate('CashierTotalSavings')
-        }}
-        style={styles.Container}
-      >
-        <CustomImage source={{ uri: nudgeImage }} style={styles.Image} />
-        <CustomView style={styles.Content}>
-          <CustomView style={styles.Row}>
-            <CustomText style={styles.Text}>{totalSavingsText}</CustomText>
+    <Container
+      useRn={true}
+      onPress={() => {
+        trackEventCleverTap(TRACK_EVENTS.TOTAL_GIVEAWAY_WIDGET_CLICKED, store?.AuthStore, {
+          source: store.NavigationState.currentRouteName
+        })
+        navigation.navigate('CashierTotalSavings')
+      }}
+    >
+      <CustomReanimatedShadowedView entering={FadeInUp.springify()} style={styles.ShadowContainer}>
+        <CustomImageBackground source={getImage('image_tcs_bg')} resizeMode='stretch' style={styles.ImageBackground}>
+          <CustomView style={styles.ImageContainer}>
+            <PtShimmer shimmerStyle={styles.SlideAnimation} />
+            <CustomImage source={{ uri: nudgeImage }} style={styles.Image} />
+            <CustomView style={styles.Content}>
+              <CustomText style={styles.Text}>{totalSavingsText}</CustomText>
+              <CustomText style={styles.SubText}>{nudgeText}</CustomText>
+            </CustomView>
             <CustomTouchableOpacity style={styles.InfoIcon}>
               <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.blackOO} />
             </CustomTouchableOpacity>
           </CustomView>
-          <CustomText style={styles.SubText}>{nudgeText}</CustomText>
-        </CustomView>
-      </Container>
-    </CustomReanimatedShadowedView>
+        </CustomImageBackground>
+      </CustomReanimatedShadowedView>
+    </Container>
   )
 })

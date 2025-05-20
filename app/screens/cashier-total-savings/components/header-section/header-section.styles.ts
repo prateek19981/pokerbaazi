@@ -1,20 +1,21 @@
 import { StyleSheet } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
-import { HEADER_HEIGHT } from '@constants'
 
 export const styles = StyleSheet.create({
   MainContainer: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'flex-end',
-    height: 240,
+    height: 'auto',
     width: Device.screenWidth
   },
   BodyStyle: {
-    marginTop: HEADER_HEIGHT,
+    display: 'flex',
+    flexDirection: 'column',
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'flex-end',
+    marginBottom: 24
   },
   Image: {
     width: 74,

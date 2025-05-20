@@ -162,9 +162,9 @@ export const cashierConfig = {
   withdrawInfoTdsText: 'TDS, if applicable, applies to the net withdrawal after fees.',
   withdrawFlowStandardCountExhaustedText: 'Free withdrawal next available from 1st __NEXT_MONTH__',
   totalCashbackSavings: {
-    isTotalCashbackSavingsEnabled: true,
+    isTotalCashbackSavingsEnabled: false,
     savingsText: 'Total Giveaway in __FINANCIAL_YEAR__',
-    nudgeImageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/cashback-savings.webp',
+    nudgeImageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/cashback-savings-new.webp',
     breakdown: {
       header: 'Total Giveaway',
       description: 'Track your cumulative benefits of this financial year.',

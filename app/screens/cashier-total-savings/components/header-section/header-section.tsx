@@ -26,12 +26,10 @@ export const HeaderSection: React.FC<HeaderSectionProps> = (props) => {
 
   return (
     <CustomImageBackground source={getImage('image_tcs_bg_big')} style={styles.MainContainer} resizeMode={'stretch'}>
-      <Reanimated.View style={containerStyle}>
-        <CustomView style={styles.BodyStyle}>
-          <CustomImage source={image} style={styles.Image}/>
-          <CustomText style={styles.Heading}>{heading}</CustomText>
-          <CustomText style={styles.Description}>{description}</CustomText>
-        </CustomView>
+      <Reanimated.View style={[containerStyle, styles.BodyStyle]}>
+        <CustomImage source={image} style={styles.Image} />
+        <CustomText style={styles.Heading}>{heading}</CustomText>
+        <CustomText style={styles.Description}>{description}</CustomText>
       </Reanimated.View>
     </CustomImageBackground>
   )
