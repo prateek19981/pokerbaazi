@@ -3,6 +3,7 @@ export const tournamentConfig = {
   timeHelperTemplate: '',
   tourneyThemeCount: 100,
   timeHelperTemplateReplaceKey: '__TIME_DURATION__',
+  fetchTableHandHistoryFromAPI: false,
   tourneyGraphQLEnabled: false,
   ngeTourneyEnabled: false,
   chatAudioEnabled: false,
