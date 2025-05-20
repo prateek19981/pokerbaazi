@@ -152,7 +152,7 @@ const MAX_RETRIES = 5
 const RETRY_DURATION = 5000
 
 const pokerTableMainActions = (self) => ({
-  fetchAutoOpenTables: flow(function *() {
+  fetchAutoOpenTables: flow(function* () {
     try {
       ErrorHandler.addBreadcrumb('PokerTableMain::fetchAutoOpenTables')
       yield Environment.lobbyConnector?.getUserOpenTableList(1)
@@ -161,7 +161,7 @@ const pokerTableMainActions = (self) => ({
     }
   }),
 
-  fetchAutoOpenOFCTables: flow(function *() {
+  fetchAutoOpenOFCTables: flow(function* () {
     try {
       ErrorHandler.addBreadcrumb('PokerTableMain::fetchAutoOpenOFCTables')
       yield Environment.lobbyConnectorOFC?.getUserOpenTableList(1)
@@ -170,7 +170,7 @@ const pokerTableMainActions = (self) => ({
     }
   }),
 
-  joinZoomLobbies: flow(function *(userJoinedLobbies: string[]) {
+  joinZoomLobbies: flow(function* (userJoinedLobbies: string[]) {
     try {
       ErrorHandler.addBreadcrumb(`PokerTableMain::joinZoomLobbies - userJoinedLobbies: ${JSON.stringify(userJoinedLobbies)}`)
       if (userJoinedLobbies && Object.keys(userJoinedLobbies)?.length) {
@@ -187,7 +187,7 @@ const pokerTableMainActions = (self) => ({
     }
   }),
 
-  getUserJoinedRooms: flow(function *(reconnectSwitchTables: boolean = false, retryCount: number = 0) {
+  getUserJoinedRooms: flow(function* (reconnectSwitchTables: boolean = false, retryCount: number = 0) {
     try {
       ErrorHandler.addBreadcrumb(`PokerTableMain::getUserJoinedRooms - userJoinedLobbies: ${reconnectSwitchTables}, retryCount:${retryCount}`)
       const response = yield Api.getUserJoinedRooms()
@@ -248,7 +248,7 @@ const pokerTableMainActions = (self) => ({
     }
   },
 
-  joinTable: flow(function *() {
+  joinTable: flow(function* () {
     if (!self.canJoinTables) return null
     if (!self.activeTable) return null
     const lobbyConnector = self.activeTable.isOFC ? Environment.lobbyConnectorOFC : Environment.lobbyConnector
@@ -527,15 +527,12 @@ const pokerTableModalProps = {
   throwableUsed: types.frozen({}),
   recentlyPlayedCashGames: types.array(RecentlyPlayedCashGamesModel),
   rabbitTapEmoji: types.optional(types.boolean, true),
-  preflopExtraTimerInfoCount: types.optional(types.number, 0),
-  preflopExtraTimerSheetCount: types.optional(types.number, 0),
-  splashThePotInfoSheetCount: types.optional(types.number, 0),
-  splashThePotV2InfoSheetCount: types.optional(types.number, 0)
+  preflopExtraTimerInfoCount: types.optional(types.number, 0)
 }
 
 const pokerTableSettingsActions = (self) => ({
 
-  postUserSettings: flow(function *(params) {
+  postUserSettings: flow(function* (params) {
 
     const settingsPayload = {
       userId: self.rootStore.AuthStore.userId,
@@ -655,30 +652,6 @@ const pokerTableSettingsActions = (self) => ({
     self.preflopExtraTimerInfoCount = 0
   },
 
-  incrementPreflopExtraTimerSheetCount: (): void => {
-    self.preflopExtraTimerSheetCount += 1
-  },
-
-  resetPreflopExtraTimerSheetCount: (): void => {
-    self.preflopExtraTimerSheetCount = 0
-  },
-
-  incrementSplashThePotInfoSheetCount: (): void => {
-    self.splashThePotInfoSheetCount += 1
-  },
-
-  incrementsplashThePotV2InfoSheetCount: (): void => {
-    self.splashThePotV2InfoSheetCount += 1
-  },
-
-  resetsplashThePotV2InfoSheetCount: (): void => {
-    self.splashThePotV2InfoSheetCount = 0
-  },
-
-  resetSplashThePotInfoSheetCount: (): void => {
-    self.splashThePotInfoSheetCount = 0
-  },
-
   showNewTagOnThrowable: (id: number): boolean => {
     const throwableConfig = self.rootStore.AppStaticConfigStore.throwableConfig
     return throwableConfig?.newTag?.includes(id) && (self.throwableUsed[`emojiId-${id}`] || 0) < throwableConfig.newTagCount
@@ -755,7 +728,7 @@ const newServerTableMainActions = (self) => ({
     self.zoomLobbyName = name
   },
 
-  joinZoomLobbyServer: flow(function *(zoomLobbyAddress) {
+  joinZoomLobbyServer: flow(function* (zoomLobbyAddress) {
     const ngeLobbyConnector = Environment.getSfsConnector(zoomLobbyAddress)
     self.rootStore.setNgeLobbyConnector(ngeLobbyConnector, zoomLobbyAddress)
     yield ngeLobbyConnector.makeConnectionToServer(
@@ -765,7 +738,7 @@ const newServerTableMainActions = (self) => ({
     return ngeLobbyConnector
   }),
 
-  joinZoomLobby: flow(function *(zoomLobbyName, zoomLobbyAddress) {
+  joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
     Logger.info('going to call joinZoomLobbyServer')
     const lobbyConnector = yield self.joinZoomLobbyServer(zoomLobbyAddress)
     Logger.info('joinZoomLobbyServer joined')
@@ -776,7 +749,7 @@ const newServerTableMainActions = (self) => ({
     return { lobbyConnector, joinRoomResponse }
   }),
 
-  leaveZoomLobby: flow(function *() {
+  leaveZoomLobby: flow(function* () {
     const roomJoined = Environment.sfsConnectors[self.zoomLobbyAddress]?.sfs.getRoomByName(self.zoomLobbyName)
     if (roomJoined) {
       yield Environment.sfsConnectors[self.zoomLobbyAddress].leaveRoomRequest(self.zoomLobbyName)
@@ -784,7 +757,7 @@ const newServerTableMainActions = (self) => ({
     self.setZoomLobby('', '')
   }),
 
-  joinZoomGameRequest: flow(function *(data) {
+  joinZoomGameRequest: flow(function* (data) {
     try {
       const {
         buyInAmount,
@@ -835,7 +808,7 @@ const newServerTableMainActions = (self) => ({
     }
   }),
 
-  joinGameRequest: flow(function *(
+  joinGameRequest: flow(function* (
     configId,
     buyInAmount: number,
     gameType: GAME_TYPE,
@@ -852,12 +825,12 @@ const newServerTableMainActions = (self) => ({
     }
   }),
 
-  getUserBalance: flow(function *() {
+  getUserBalance: flow(function* () {
     const response: CashierBalanceResponse = yield self.rootStore.CashierStore.getCashierBalance()
     return response
   }),
 
-  joinPrivateTable: flow(function *(inviteCode) {
+  joinPrivateTable: flow(function* (inviteCode) {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
     const { table, error } = yield sfsConnector.joinPrivateTable(inviteCode)
     if (error?.errorCode) {
@@ -866,7 +839,7 @@ const newServerTableMainActions = (self) => ({
     return table
   }),
 
-  getPlayerNotes: flow(function *(userIds: number[], force: boolean = false) {
+  getPlayerNotes: flow(function* (userIds: number[], force: boolean = false) {
     const filteredUserIds = force
       ? userIds
       : userIds.filter((userId) => !self.playerNotes[userId] && userId !== self.rootStore.AuthStore.userId && userId !== 0)
@@ -883,7 +856,7 @@ const newServerTableMainActions = (self) => ({
     })
     return self.playerNotes
   }),
-  updatePlayerNotes: flow(function *(userId: number = 0, note: string = '', color: string = '') {
+  updatePlayerNotes: flow(function* (userId: number = 0, note: string = '', color: string = '') {
     try {
       const data: any = { userId, note, color }
       const response = yield Api.putPlayerNotes(data)

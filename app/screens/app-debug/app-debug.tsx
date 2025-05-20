@@ -96,12 +96,8 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.OFP_TIP_GT,
   ResetCountType.OFP_TIP_EF,
   ResetCountType.OFP_TIP_RF,
-  ResetCountType.RIT_M,
-  ResetCountType.RIT_PLUS_ONE,
   ResetCountType.EV_CASHOUT,
-  ResetCountType.BOMB_INFO,
   ResetCountType.AIC_INFO,
-  ResetCountType.CHIPS_INFO,
   ResetCountType.ML_TIP_SELF_ROW,
   ResetCountType.OFP_TIP_AP,
   ResetCountType.OFP_TIP_CT,
@@ -533,20 +529,6 @@ export const AppDebug = observer(() => {
       value: isM0M3User
     },
     {
-      key: ResetCountType.STP_INFO_SHEET,
-      type: DebugMenuItem.TOGGLE,
-      title: 'Splash The Pot Sheet',
-      onPress: onPressMoM3,
-      value: isM0M3User
-    },
-    {
-      key: ResetCountType.STP_TWO_SHEET,
-      type: DebugMenuItem.TOGGLE,
-      title: 'Splash the Pot 2 Sheet',
-      onPress: onPressMoM3,
-      value: isM0M3User
-    },
-    {
       key: ResetCountType.RABBIT_TAP,
       type: DebugMenuItem.TOGGLE,
       title: 'Rabbit Tap Count',
@@ -561,27 +543,6 @@ export const AppDebug = observer(() => {
       value: isM0M3User
     },
     {
-      key: ResetCountType.PF_ET_SHEET,
-      type: DebugMenuItem.TOGGLE,
-      title: 'Preflop Extra Timer Sheet',
-      onPress: onPressMoM3,
-      value: isM0M3User
-    },
-    {
-      key: ResetCountType.RIT_M,
-      type: DebugMenuItem.TOGGLE,
-      title: 'Reset RIT Popup',
-      onPress: onPressMoM3,
-      value: isM0M3User
-    },
-    {
-      key: ResetCountType.RIT_PLUS_ONE,
-      type: DebugMenuItem.TOGGLE,
-      title: 'Reset RIT+1 Popup',
-      onPress: onPressMoM3,
-      value: isM0M3User
-    },
-    {
       key: ResetCountType.EV_CASHOUT,
       type: DebugMenuItem.TOGGLE,
       title: 'Reset EV Cashout Popup',
@@ -592,20 +553,6 @@ export const AppDebug = observer(() => {
       key: ResetCountType.AIC_INFO,
       type: DebugMenuItem.TOGGLE,
       title: 'Reset AIC Popup',
-      onPress: onPressMoM3,
-      value: isM0M3User
-    },
-    {
-      key: ResetCountType.BOMB_INFO,
-      type: DebugMenuItem.TOGGLE,
-      title: 'Reset Bomb Pot Popup',
-      onPress: onPressMoM3,
-      value: isM0M3User
-    },
-    {
-      key: ResetCountType.CHIPS_INFO,
-      type: DebugMenuItem.TOGGLE,
-      title: 'Reset Chips Offload Popup',
       onPress: onPressMoM3,
       value: isM0M3User
     },
@@ -1000,24 +947,8 @@ export const AppDebug = observer(() => {
     store.AppStaticConfigStore.fetchAppStaticConfig(true, store.AppStateStore.userSessionType, store.AppStateStore.userSessionType)
   }
 
-  const resetBombPopUpCount = (): void => {
-    store.AppStateStore.setBombPotDoubleBoardInfoPopUpCount(0)
-  }
-
   const resetAicPopUpCount = (): void => {
     store.AppStateStore.setAicInfoPopUpCount(0)
-  }
-
-  const resetChipsOffloadPopUpCount = (): void => {
-    store.AppStateStore.setChipsOffloadInfoPopUpCount(0)
-  }
-
-  const resetRunItMultipleTimesSheet = (): void => {
-    store.AppStateStore.setRIMultipleTimesInfoPopupCount(0)
-  }
-
-  const resetRunItTwicePlusOneSheet = (): void => {
-    store.AppStateStore.setInteractiveRitInfoPopupCount(0)
   }
 
   const resetEvCashoutSheet = (): void => {
@@ -1101,60 +1032,20 @@ export const AppDebug = observer(() => {
     store?.PokerTables?.showRabbitTapEmoji()
   }
 
-  const resetPreflopExtraTimerInfo = (): void => {
-    store?.PokerTables?.resetPreflopExtraTimerInfoCount()
-  }
-
-  const resetPreflopExtraTimerSheet = (): void => {
-    store?.PokerTables?.resetPreflopExtraTimerSheetCount()
-  }
-
-  const resetSplashThePotInfoSheet = (): void => {
-    store?.PokerTables?.resetSplashThePotInfoSheetCount()
-  }
-
-  const resetsplashThePotV2InfoSheetCount = (): void => {
-    store?.PokerTables?.resetsplashThePotV2InfoSheetCount()
-  }
-
   const ResetContent: FC<IResetContentProps> = (props) => {
     let onPress: FunctionType | null = null
     switch (props.type) {
-      case ResetCountType.PF_ET:
-        onPress = resetPreflopExtraTimerInfo
-        break
-      case ResetCountType.PF_ET_SHEET:
-        onPress = resetPreflopExtraTimerSheet
-        break
-      case ResetCountType.RIT_M:
-        onPress = resetRunItMultipleTimesSheet
-        break
-      case ResetCountType.RIT_PLUS_ONE:
-        onPress = resetRunItTwicePlusOneSheet
-        break
       case ResetCountType.EV_CASHOUT:
         onPress = resetEvCashoutSheet
-        break
-      case ResetCountType.BOMB_INFO:
-        onPress = resetBombPopUpCount
         break
       case ResetCountType.AIC_INFO:
         onPress = resetAicPopUpCount
         break
-      case ResetCountType.CHIPS_INFO:
-        onPress = resetChipsOffloadPopUpCount
-        break
       case ResetCountType.RABBIT_TAP:
         onPress = resetRabbitTapEmoji
         break
-      case ResetCountType.STP_INFO_SHEET:
-        onPress = resetSplashThePotInfoSheet
-        break
       case ResetCountType.ML_TIP_SELF_ROW:
         onPress = resetMiniLobbySelfRowTip
-        break
-      case ResetCountType.STP_TWO_SHEET:
-        onPress = resetsplashThePotV2InfoSheetCount
         break
       case ResetCountType.OFP_TIP_RF:
         onPress = resetOFCTipReFantasyCount

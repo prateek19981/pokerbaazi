@@ -7,12 +7,7 @@ export type FirestoreUserDataType = {
   appSessionCount?: number
   aofBuyInCount?: number
   wptWinnerModalSeenCount?: number
-  chipsOffloadInfoPopUpCount?: number
-  interactiveRitInfoPopupCount?: number
-  rIMultipleTimesInfoPopupCount?: number
-  runItTwiceInfoPopupCount?: number
   evCashoutInfoPopupCount?: number
-  bombPotDoubleBoardInfoPopUpCount?: number
   aicInfoPopUpCount?: number
   ofcRewardViewCount?: number
   ofcTipEnterFantasyCount?: number
@@ -139,7 +134,7 @@ export const Firestore = {
   /**
    *  This method can be used to fetch user-specific data from the firestore.
    */
-  getUserData: (onResult: (value: FirestoreUserDataType) => void): (() => void) | null  => {
+  getUserData: (onResult: (value: FirestoreUserDataType) => void): (() => void) | null => {
     try {
       const userDoc = firestore().collection('user').doc(String(StoreRef.store?.AuthStore.userId))
       const onResultHandler = (documentSnapshot: FirebaseFirestoreTypes.DocumentSnapshot): void => {
@@ -168,7 +163,7 @@ export const Firestore = {
   /**
    *  This method can be used to fetch global app config data, which is common for all users from the firestore.
    */
-  getGlobalAppConfigData: (onResult: (value: FirestoreGlobalAppConfigType) => void): (() => void) | null  => {
+  getGlobalAppConfigData: (onResult: (value: FirestoreGlobalAppConfigType) => void): (() => void) | null => {
     try {
       const onResultHandler = (documentSnapshot: FirebaseFirestoreTypes.DocumentSnapshot): void => {
         const globalAppConfigData = documentSnapshot?.exists && documentSnapshot?.data()
@@ -226,7 +221,7 @@ export const Firestore = {
   /**
    *  This method can be used to fetch global data, which is common for all users from the firestore.
    */
-  getGlobalGameData: (onResult: (value: FirestoreGlobalGameType) => void): (() => void) | null  => {
+  getGlobalGameData: (onResult: (value: FirestoreGlobalGameType) => void): (() => void) | null => {
 
     try {
       const onResultHandler = (documentSnapshot: FirebaseFirestoreTypes.DocumentSnapshot): void => {
@@ -251,7 +246,7 @@ export const Firestore = {
   /**
    *  This method can be used to fetch global data for cash tables, which is common for all users from the firestore.
    */
-  getGlobalGameDataCash: (onResult: (value: FirestoreGlobalGameCashType) => void): (() => void) | null  => {
+  getGlobalGameDataCash: (onResult: (value: FirestoreGlobalGameCashType) => void): (() => void) | null => {
     // TODO: To be removed after server code is deployed on cash server.
     try {
       const onResultHandler = (documentSnapshot: FirebaseFirestoreTypes.DocumentSnapshot): void => {
@@ -273,7 +268,7 @@ export const Firestore = {
     return null
   },
 
-  getOutageData: (onResult: (value: FirestoreOutageDataType) => void): (() => void) | null  => {
+  getOutageData: (onResult: (value: FirestoreOutageDataType) => void): (() => void) | null => {
     try {
       const onResultHandler = (documentSnapshot: FirebaseFirestoreTypes.DocumentSnapshot): void => {
         const outageData = documentSnapshot?.exists && documentSnapshot?.data()
@@ -288,7 +283,7 @@ export const Firestore = {
       const onError = (error: Error): void => Logger.log(`Firestore::getOutageData - error: ${error}`)
 
       return firestore().collection('outages').doc('mobile').onSnapshot(onResultHandler, onError)
-    } catch (error){
+    } catch (error) {
       Logger.error(`Firestore::getOutageData - error: ${error}`, error)
     }
     return null

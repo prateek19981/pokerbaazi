@@ -58,7 +58,7 @@ if (!Device.isRelease) {
   storesToBackup.push('DebuggerStore')
 }
 
-export const initStore = async(): Promise<RootStore> => {
+export const initStore = async (): Promise<RootStore> => {
   if (!StoreRef.store) {
     try {
       let dataFromStorage: object = {}
@@ -110,9 +110,7 @@ export const initStore = async(): Promise<RootStore> => {
             throwableUsed: snapshot.throwableUsed,
             recentlyPlayedCashGames: snapshot.recentlyPlayedCashGames,
             rabbitTapEmoji: snapshot.rabbitTapEmoji,
-            preflopExtraTimerInfoCount: snapshot.preflopExtraTimerInfoCount,
-            preflopExtraTimerSheetCount: snapshot.preflopExtraTimerSheetCount,
-            splashThePotInfoSheetCount: snapshot.splashThePotInfoSheetCount
+            preflopExtraTimerInfoCount: snapshot.preflopExtraTimerInfoCount
           }
         }
         Storage.save(`${ROOT_STATE_STORAGE_KEY}.${store}`, save, false)

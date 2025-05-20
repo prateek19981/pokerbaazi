@@ -32,6 +32,7 @@ import { SharedComponentsRef } from '../import/use-game-shared-components'
 import { RefObject } from 'react'
 import { PokerTableUserSeatModel } from '../poker-table-main-state.props'
 import { CustomImageSource } from '@components'
+import { RedirectionData } from '../../../../components/toaster/component'
 
 const ofcReadySnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: false }
 const ofcGameStartingSnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: true, duration: 3000 }
@@ -52,7 +53,7 @@ const ofcNotificationData = {
   messageId: '',
   numberOfLinesDescription: 12,
   duration: 10000,
-  redirectionData: {}
+  redirectionData: {} as RedirectionData
 }
 
 const ofcTipReFantasyNotificationData = {
@@ -386,87 +387,6 @@ export const PokerGameUtils = {
           store?.AppStateStore?.showEvCashoutInfoPopup
         ) {
           return true
-        } else if (
-          infoType === InfoType.INTERACTIVE_RUN_IT_TWICE &&
-          table.newGameEngine &&
-          !table.isPrivateTable &&
-          !table.isPracticeTable &&
-          !table.isTourney &&
-          gameState?.ngeGameConfig?.isRit2 &&
-          store?.AppStateStore?.showInteractiveRitInfoPopup
-        ) {
-          return true
-        } else if (
-          infoType === InfoType.RUN_IT_TWICE &&
-          table.newGameEngine &&
-          !table.isPrivateTable &&
-          !table.isPracticeTable &&
-          !table.isTourney &&
-          gameState?.ngeGameConfig?.isRit &&
-          store?.AppStateStore?.showRunItTwiceInfoPopup
-        ) {
-          return true
-        } else if (
-          infoType === InfoType.RUN_IT_MULTIPLE_TIMES &&
-          table.newGameEngine &&
-          !table.isPrivateTable &&
-          !table.isPracticeTable &&
-          !table.isTourney &&
-          store?.AppStateStore?.showRIMultipleTimesInfoPopup
-        ) {
-          return true
-        } else if (
-          infoType === InfoType.TIME_BANK &&
-          table.newGameEngine &&
-          !table.isPrivateTable &&
-          !table.isTourney &&
-          !(table.isPLO && table.isTableAllInFold) &&
-          (store?.PokerTables?.preflopExtraTimerSheetCount ?? 0) <
-          (store?.AppStaticConfigStore?.gameTableConfig?.preflopExtraTimerMaxSheetCount ?? 3)
-        ) {
-          return true
-        } else if (
-          infoType === InfoType.CHIPS_OFFLOADING &&
-          table.newGameEngine &&
-          !table.isPrivateTable &&
-          !table.isTourney &&
-          !table.isTableAllInFold &&
-          gameState?.gameTransferLimit > 0 &&
-          store?.AppStateStore?.showChipsOffloadInfoPopUp
-        ) {
-          return true
-        } else if (
-          infoType === InfoType.SPLASH_THE_POT &&
-          table.newGameEngine &&
-          !table.isPrivateTable &&
-          !table.isPracticeTable &&
-          !table.isTourney &&
-          store?.AppStaticConfigStore?.splashThePotConfig?.isSplashEnabled &&
-          (store?.PokerTables?.splashThePotInfoSheetCount ?? 0) <
-          (store?.AppStaticConfigStore?.splashThePotConfig?.splashThePotMaxInfoSheetCount ?? 3)
-        ) {
-          return true
-        } else if (
-          infoType === InfoType.BOMB_POT_DOUBLE_BOARD &&
-          table.newGameEngine &&
-          !table.isPrivateTable &&
-          !table.isPracticeTable &&
-          !table.isTourney &&
-          store?.AppStateStore?.showBombPotDoubleBoardInfoPopUp
-        ) {
-          return true
-        }
-        else if (
-          infoType === InfoType.SPLASH_THE_POT_V2 &&
-          table.newGameEngine &&
-          !table.isPrivateTable &&
-          !table.isPracticeTable &&
-          !table.isTourney &&
-          store?.AppStaticConfigStore?.splashThePotV2Config?.isSplashV2Enabled &&
-          (store?.PokerTables?.splashThePotV2InfoSheetCount ?? 0) <
-          (store?.AppStaticConfigStore?.splashThePotV2Config?.splashThePotV2MaxInfoSheetCount ?? 3)
-        ) {
-          return true
         } else {
           return false
         }
@@ -544,24 +464,8 @@ export const PokerGameUtils = {
       }))
     }
 
-    if (!infoModalType) {
-      if (popupInfoType === InfoType.TIME_BANK) {
-        store?.PokerTables?.incrementPreflopExtraTimerSheetCount()
-      } else if (popupInfoType === InfoType.CHIPS_OFFLOADING) {
-        store?.AppStateStore?.updateChipsOffloadInfoPopUpCount()
-      } else if (popupInfoType === InfoType.SPLASH_THE_POT) {
-        store?.PokerTables?.incrementSplashThePotInfoSheetCount()
-      } else if (popupInfoType === InfoType.BOMB_POT_DOUBLE_BOARD) {
-        store?.AppStateStore?.updateBombPotDoubleBoardInfoPopUpCount()
-      } else if (popupInfoType === InfoType.INTERACTIVE_RUN_IT_TWICE) {
-        store?.AppStateStore?.updateInteractiveRitInfoPopupCount()
-      } else if (popupInfoType === InfoType.RUN_IT_MULTIPLE_TIMES) {
-        store?.AppStateStore?.updateRIMultipleTimesInfoPopupCount()
-      } else if (popupInfoType === InfoType.EV_CASHOUT) {
-        store?.AppStateStore?.updateEVCashoutInfoPopupCount()
-      } else if (popupInfoType === InfoType.SPLASH_THE_POT_V2) {
-        store?.PokerTables?.incrementsplashThePotV2InfoSheetCount()
-      }
+    if (!infoModalType && popupInfoType === InfoType.EV_CASHOUT) {
+      store?.AppStateStore?.updateEVCashoutInfoPopupCount()
     }
 
     return modalConfig

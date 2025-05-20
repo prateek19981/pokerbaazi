@@ -166,13 +166,7 @@ type AppStateViewsType = {
   isAppLanguageEnglish: boolean
   isM0M3User: boolean
   userSessionType: string | undefined
-  showChipsOffloadInfoPopUp: boolean
-  showBombPotDoubleBoardInfoPopUp: boolean
-  showInteractiveRitInfoPopup: boolean
-  showRIMultipleTimesInfoPopup: boolean
-  showRunItTwiceInfoPopup: boolean
   showEvCashoutInfoPopup: boolean
-  bombPotDoubleBoardInfoPopUpCount: number
   showAicInfoPopUp: boolean
   aicInfoPopUpCount: number
   showChipsOffloadInfoTooltip: boolean
@@ -183,10 +177,6 @@ type AppStateViewsType = {
   showOFCTipAutomaticPlacement: boolean
   showFestivities: boolean
   leaderboardWinnings: ObjectType[]
-  chipsOffloadInfoPopUpCount: number
-  interactiveRitInfoPopupCount: number
-  runItTwicePopupCount: number
-  rIMultipleTimesInfoPopupCount: number
   evCashoutInfoPopupCount: number
   ofcTipAutomaticPlacementCount: number
   aofBuyInCount: number
@@ -252,19 +242,9 @@ type AppStateActionsType = ModelActions & {
   shouldShowRGModal: () => boolean
   isRgErrorCode: (error: number) => boolean
   setAoFBuyInCount: (value: number) => void
-  updateBombPotDoubleBoardInfoPopUpCount: () => void
-  setBombPotDoubleBoardInfoPopUpCount: (value: number) => void
-  updateInteractiveRitInfoPopupCount: () => void
-  setInteractiveRitInfoPopupCount: (value: number) => void
-  setRuntItTwicePopupCount: (value: number) => void
-  updateRuntItTwicePopupCount: () => void
-  updateRIMultipleTimesInfoPopupCount: () => void
-  setRIMultipleTimesInfoPopupCount: (value: number) => void
   updateEVCashoutInfoPopupCount: () => void
   setEVCashoutInfoPopupCount: (value: number) => void
   setAicInfoPopUpCount: (value: number) => void
-  updateChipsOffloadInfoPopUpCount: () => void
-  setChipsOffloadInfoPopUpCount: (value: number) => void
   updateOFCTipEnterFantasyCount: () => void
   setOFCTipEnterFantasyCount: (value: number) => void
   updateOFCTipReFantasyCount: () => void
@@ -623,71 +603,12 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.festivitiesLastDisplayTime = value
   },
 
-  setBombPotDoubleBoardInfoPopUpCount: (value: number): void => {
-    try {
-      self.updateUserFireStoreData({ bombPotDoubleBoardInfoPopUpCount: value })
-    } catch (error) {
-      Logger.error(`AppStateStore::setBombPotDoubleBoardInfoPopUpCount - error: ${error}`, error)
-    }
-  },
-
-  updateBombPotDoubleBoardInfoPopUpCount: (): void => {
-    self.setBombPotDoubleBoardInfoPopUpCount(self.bombPotDoubleBoardInfoPopUpCount + 1)
-  },
-
   setAicInfoPopUpCount: (value: number): void => {
     try {
       self.updateUserFireStoreData({ aicInfoPopUpCount: value })
     } catch (error) {
       Logger.error(`AppStateStore::setAicInfoPopUpCount - error: ${error}`, error)
     }
-  },
-
-  updateChipsOffloadInfoPopUpCount: (): void => {
-    self.setChipsOffloadInfoPopUpCount(self.chipsOffloadInfoPopUpCount + 1)
-  },
-
-  setChipsOffloadInfoPopUpCount: (value: number): void => {
-    try {
-      self.updateUserFireStoreData({ chipsOffloadInfoPopUpCount: value })
-    } catch (error) {
-      Logger.error(`AppStateStore::setChipsOffloadInfoPopUpCount - error: ${error}`, error)
-    }
-  },
-
-  setInteractiveRitInfoPopupCount: (value: number): void => {
-    try {
-      self.updateUserFireStoreData({ interactiveRitInfoPopupCount: value })
-    } catch (error) {
-      Logger.error(`AppStateStore::setInteractiveRitInfoPopupCount - error: ${error}`, error)
-    }
-  },
-
-  updateInteractiveRitInfoPopupCount: (): void => {
-    self.setInteractiveRitInfoPopupCount(self.interactiveRitInfoPopupCount + 1)
-  },
-
-  setRIMultipleTimesInfoPopupCount: (value: number): void => {
-    try {
-      self.updateUserFireStoreData({ rIMultipleTimesInfoPopupCount: value })
-    } catch (error) {
-      Logger.error(`AppStateStore::setRIMultipleTimesInfoPopupCount - error: ${error}`, error)
-    }
-  },
-
-  updateRIMultipleTimesInfoPopupCount: (): void => {
-    self.setRIMultipleTimesInfoPopupCount(self.rIMultipleTimesInfoPopupCount + 1)
-  },
-
-  setRuntItTwicePopupCount: (value: number): void => {
-    try {
-      self.updateUserFireStoreData({ runItTwiceInfoPopupCount: value })
-    } catch (error) {
-      Logger.error(`AppStateStore::setRuntItTwicePopupCount - error: ${error}`, error)
-    }
-  },
-  updateRuntItTwicePopupCount: (): void => {
-    self.setRuntItTwicePopupCount(self.runItTwicePopupCount + 1)
   },
 
   setEVCashoutInfoPopupCount: (value: number): void => {
@@ -1178,28 +1099,8 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return DEFAULT_SEGMENT_KEY
   },
 
-  get showBombPotDoubleBoardInfoPopUp(): boolean {
-    return self.bombPotDoubleBoardInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.bombPotConfig?.maxInfoPopUpCount ?? 3)
-  },
-
   get showAicInfoPopUp(): boolean {
     return self.rootStore?.AppStaticConfigStore?.aicConfig?.table?.enabled && self.aicInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.aicConfig?.aicInfoPopUpMaxCount ?? 1)
-  },
-
-  get showChipsOffloadInfoPopUp(): boolean {
-    return self.chipsOffloadInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.cashGameConfig?.maxInfoPopUpCount ?? 0)
-  },
-
-  get showInteractiveRitInfoPopup(): boolean {
-    return self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled && self.interactiveRitInfoPopupCount < (self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.maxInteractiveRitInfoPopUpCount ?? 0)
-  },
-
-  get showRunItTwiceInfoPopup(): boolean {
-    return self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled && self.runItTwicePopupCount < (self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.maxRunItTwicePopupCount ?? 0)
-  },
-
-  get showRIMultipleTimesInfoPopup(): boolean {
-    return self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled && self.rIMultipleTimesInfoPopupCount < (self.rootStore?.AppStaticConfigStore?.interactiveRitConfig?.maxRIMultipleTimesInfoPopUpCount ?? 0)
   },
 
   get showEvCashoutInfoPopup(): boolean {
@@ -1257,28 +1158,8 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return false
   },
 
-  get bombPotDoubleBoardInfoPopUpCount(): number {
-    return self.fsUserData?.bombPotDoubleBoardInfoPopUpCount ?? 0
-  },
-
   get aicInfoPopUpCount(): number {
     return self.fsUserData?.aicInfoPopUpCount ?? 0
-  },
-
-  get chipsOffloadInfoPopUpCount(): number {
-    return self.fsUserData?.chipsOffloadInfoPopUpCount || 0
-  },
-
-  get interactiveRitInfoPopupCount(): number {
-    return self.fsUserData?.interactiveRitInfoPopupCount || 0
-  },
-
-  get rIMultipleTimesInfoPopupCount(): number {
-    return self.fsUserData?.rIMultipleTimesInfoPopupCount || 0
-  },
-
-  get runItTwicePopupCount(): number {
-    return self.fsUserData?.runItTwiceInfoPopupCount || 0
   },
 
   get evCashoutInfoPopupCount(): number {

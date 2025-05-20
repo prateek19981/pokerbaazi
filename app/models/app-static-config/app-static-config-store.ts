@@ -104,6 +104,7 @@ import { headerUpgradeButtonConfig } from './header-upgrade-button-config.ts'
 import { stateRestrictionConfig } from './state-restriction-config'
 import { pokershotConfig } from './poker-shot-config'
 import { pokerTableSpecifications } from './table-specifications-config'
+import { pokerTableSpecificationsV2 } from './table-specifications-config-v2'
 import { lobbyFeatureSpecifications } from './lobby-feature-specifications-config'
 import { ticketRefundConfig } from './ticket-refund-config.ts'
 import { moneyMakerConfig } from './money-maker-config'
@@ -218,6 +219,7 @@ export const AppStaticConfigData = {
   pokershotConfig,
   // shuffledConfig,
   pokerTableSpecifications,
+  pokerTableSpecificationsV2,
   lobbyFeatureSpecifications,
   ticketRefundConfig,
   messageConfig,
@@ -501,6 +503,7 @@ export const AppStaticConfigModel = types
     // shuffledConfig: types.frozen(AppStaticConfigData.shuffledConfig),
     lobbyFeatureSpecifications: types.frozen(AppStaticConfigData.lobbyFeatureSpecifications),
     pokerTableSpecifications: types.frozen(AppStaticConfigData.pokerTableSpecifications),
+    pokerTableSpecificationsV2: types.frozen(AppStaticConfigData.pokerTableSpecificationsV2),
     ticketRefundConfig: types.frozen(AppStaticConfigData.ticketRefundConfig),
     messageConfig: types.frozen(AppStaticConfigData.messageConfig),
     pbUpgradeConfig: types.frozen(AppStaticConfigData.pbUpgradeConfig),
