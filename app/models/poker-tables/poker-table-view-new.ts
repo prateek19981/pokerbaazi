@@ -1483,6 +1483,17 @@ const pokerTableViews = (self) => ({
     ) // Should ONLY play sounds if sound is selected in settings modal
   },
 
+  get isEmojiAudible(): boolean {
+    return (
+      isAlive(self) &&
+      config.ENABLE_AUDIO && // Sound not play any sounds if config is disabled
+      self.rootStore.PokerTables.isReady && // Sound not play any sounds if at least one table is loading
+      self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g. on lobby)
+      self.rootStore.PokerTables.activeTable === self && // Should ONLY play sounds for an active table
+      self.rootStore.PokerTables.isEmojiSoundSelected
+    ) // Should ONLY play emoji sounds if sound is selected in settings modal
+  },
+
   get isSoundAllowed(): boolean {
     return (
       isAlive(self) &&

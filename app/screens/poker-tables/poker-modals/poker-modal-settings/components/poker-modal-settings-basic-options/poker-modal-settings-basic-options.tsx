@@ -74,7 +74,8 @@ export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOpt
   const basicSettingsMenu = table?.isOFC
     ? [
       { key: BASIC_SETTINGS_OPTIONS.SOUNDS, title: 'Sounds', isVisible: true },
-      { key: BASIC_SETTINGS_OPTIONS.VIBRATION, title: 'Vibration', isVisible: true }
+      { key: BASIC_SETTINGS_OPTIONS.VIBRATION, title: 'Vibration', isVisible: true },
+      { key: BASIC_SETTINGS_OPTIONS.EMOJI_SOUNDS, title: 'Emoji Sounds', isVisible: true }
     ]
     : [
       { key: BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH, title: 'Show Hand Strength', isVisible: true },
@@ -83,6 +84,7 @@ export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOpt
         : { key: BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_CASH, title: 'Show Stack in BB', isVisible: true, desc: 'Hint: You can turn your stack in BB by clicking on the pot amount on the table or by long pressing your stack' },
       { key: BASIC_SETTINGS_OPTIONS.AUTO_MUCK, title: 'Muck Hand', isVisible: true },
       { key: BASIC_SETTINGS_OPTIONS.SOUNDS, title: 'Sounds', isVisible: true },
+      { key: BASIC_SETTINGS_OPTIONS.EMOJI_SOUNDS, title: 'Emoji Sounds', isVisible: true },
       { key: BASIC_SETTINGS_OPTIONS.DEALER_VOICE, title: 'Dealer Voice', isVisible: true },
       { key: BASIC_SETTINGS_OPTIONS.VIBRATION, title: 'Vibration', isVisible: true },
       { key: BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES, title: 'Run It Multiple Times', onStateDesc: 'Turning this off will run the board once', offStateDesc: 'Turning this on will give you option to run the board once, twice or twice⁺¹ if you are ahead', isDisabled: isRitmMDisabledForTable, isVisible: isInteractiveRitEnabled },

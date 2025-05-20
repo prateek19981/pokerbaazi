@@ -1,7 +1,6 @@
 import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
 import { config } from '@config'
 import { ACTIVE_AVATAR, COIN_TYPE, CONNECT_STATUS, GAME_ID, GameVariantsCards, LOBBY_ID, SEAT_SHIFT_PROGRESS } from '@constants'
-import { IAICMemberData, IAICMultipleMemberData } from '@models'
 
 import { ErrorHandler, getPokerStatsKey, Logger, TableConnector, TOURNAMENT_STAGE } from '@services'
 import { Device } from '@utils'
@@ -84,11 +83,11 @@ const pokerTableLeaderboardState = () => ({
 })
 
 const pokerTableModelHooks = (self) => ({
-  afterAttach: () => {
+  afterAttach: (): void => {
     self.initializeConnector()
   },
 
-  beforeDetach: () => {
+  beforeDetach: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}`)
     self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
     self.c.removeAllListeners('error')
@@ -101,7 +100,7 @@ const pokerTableModelHooks = (self) => ({
     self.isDetached = true
   },
 
-  initializeConnector: () => {
+  initializeConnector: (): void => {
     ErrorHandler.addBreadcrumb(`TableStore::initializeConnector - roomId: ${self.serverUrl}|${self.roomId}`)
 
     self.connector = Environment.getTableConnector(
@@ -114,7 +113,7 @@ const pokerTableModelHooks = (self) => ({
       self.serverUrl
     )
 
-    self.connector.on('connected', () => {
+    self.connector.on('connected', (): void => {
       ErrorHandler.addBreadcrumb(`TableStore::connected - roomId: ${self.serverUrl}|${self.roomId}`)
       if (isAlive(self)) {
         self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
@@ -123,7 +122,7 @@ const pokerTableModelHooks = (self) => ({
       }
     })
 
-    self.connector.on('disconnect', (data) => {
+    self.connector.on('disconnect', (data): void => {
       ErrorHandler.addBreadcrumb(`TableStore::disconnect - roomId: ${self.serverUrl}|${self.roomId}, data: ${data}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
@@ -134,14 +133,14 @@ const pokerTableModelHooks = (self) => ({
       }
     })
 
-    self.connector.on('reconnect_attempt', () => {
+    self.connector.on('reconnect_attempt', (): void => {
       ErrorHandler.addBreadcrumb(`TableStore::reconnect_attempt - roomId: ${self.serverUrl}|${self.roomId}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.RECONNECTING)
       }
     })
 
-    self.connector.on('reconnect_failed', () => {
+    self.connector.on('reconnect_failed', (): void => {
       ErrorHandler.addBreadcrumb(`TableStore::reconnect_failed - roomId: ${self.serverUrl}|${self.roomId}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.CANNOT_CONNECT)
@@ -176,7 +175,9 @@ const pokerTableModelHooks = (self) => ({
   connect: flow(function *() {
     try {
       yield self.connector.connect()
-    } catch {}
+    } catch (error) {
+      Logger.error(`TableStore::connect - error: ${error}`, error)
+    }
 
     // Flags are set in socket handlers.
     // See error, connected, disconnect.
@@ -228,7 +229,7 @@ const pokerTableModelHooks = (self) => ({
     }
   }),
 
-  getGameAICStatus: flow(function *(users: StatsUsersInterface[], showPowerUpAnimation: boolean, powerUpAnimationEnded: boolean) {
+  getGameAICStatus: flow(function *(_users: StatsUsersInterface[], _showPowerUpAnimation: boolean, _powerUpAnimationEnded: boolean) {
     // Dummy Function
   }),
 
@@ -285,83 +286,83 @@ const pokerTableModelHooks = (self) => ({
 })
 
 const pokerTableSetActions = (self) => ({
-  setConnectStatus: (value: number) => {
+  setConnectStatus: (value: number): void => {
     if (self.connectStatus !== value) self.connectStatus = value
     self.setConnected(value === CONNECT_STATUS.CONNECTED)
   },
 
-  setInitialized: (value: boolean) => {
+  setInitialized: (value: boolean): void => {
     if (self.initialized !== value) self.initialized = value
   },
 
-  setPointsReady: (value: boolean) => {
+  setPointsReady: (value: boolean): void => {
     if (self.pointsReady !== value) self.pointsReady = value
   },
 
-  setBlocksReady: (value: boolean) => {
+  setBlocksReady: (value: boolean): void => {
     if (self.blocksReady !== value) self.blocksReady = value
   },
 
-  setBlocksVisible: (value: boolean) => {
+  setBlocksVisible: (value: boolean): void => {
     if (self.blocksVisible !== value) self.blocksVisible = value
   },
 
-  setHideBlocker: (value: boolean) => {
+  setHideBlocker: (value: boolean): void => {
     if (self.hideBlocker !== value) self.hideBlocker = value
   },
 
-  setWillDestroy: (value: boolean) => {
+  setWillDestroy: (value: boolean): void => {
     if (value !== self.willDestroy) self.willDestroy = value
   },
 
-  setForceActive: (value: boolean) => {
+  setForceActive: (value: boolean): void => {
     if (value !== self.forceActive) self.forceActive = value
   },
 
-  setReplacingTable: (value: boolean) => {
+  setReplacingTable: (value: boolean): void => {
     if (value !== self.isReplacingTable) self.isReplacingTable = value
   },
 
-  setUserSeated(value: boolean) {
+  setUserSeated(value: boolean): void {
     if (value !== self.userSeated) self.userSeated = value
   },
 
-  setUserAvatar(avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) {
+  setUserAvatar(avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string): void {
     self.eventQueueManager.emit('model', 'table-set-user-avatar', { avatarId, activeAvatar, avatarExternalImage })
   },
 
-  setConnected(value: boolean) {
+  setConnected(value: boolean): void {
     if (value !== self.connected) self.connected = value
   },
 
-  setTableTabTimer(value: boolean) {
+  setTableTabTimer(value: boolean): void {
     self.userTabTimer = value
   },
 
-  setTableClosed(value: boolean) {
+  setTableClosed(value: boolean): void {
     if (value !== self.isTableClosed) self.isTableClosed = value
   },
 
-  setTableExiting(value: boolean) {
+  setTableExiting(value: boolean): void {
     if (value !== self.isTableExiting) self.isTableExiting = value
   },
 
-  setPingDisconnect(value: boolean) {
+  setPingDisconnect(value: boolean): void {
     if (value !== self.pingDisconnect) self.pingDisconnect = value
   }
 })
 
 const pokerTableEventActions = (self) => ({
-  setShiftSeats: (value: number) => {
+  setShiftSeats: (value: number): void => {
     self.shiftSeatsProgress = value
   },
 
-  closeTableBuyIn() {
+  closeTableBuyIn(): void {
     const timestamp = null
     self.eventQueueManager.emit('model', 'table-buy-in-hide', { timestamp })
   },
 
-  unReserveSeat(seatId: number) {
+  unReserveSeat(seatId: number): void {
     const unReserveSeatState = {
       seatId: Number(seatId),
       status: 'none',
@@ -370,17 +371,27 @@ const pokerTableEventActions = (self) => ({
     self.eventQueueManager.emit('model', 'table-player-status', unReserveSeatState)
   },
 
-  async reJoinTable() {},
+  reJoinTable(): Promise<void> {
+    return new Promise((resolve) => {
+      Logger.log('PokerTableView::reJoinTable - Not handled')
+      resolve()
+    })
+  },
 
-  async joinSimilarTable() {},
+  joinSimilarTable(): Promise<void> {
+    return new Promise((resolve) => {
+      Logger.log('PokerTableView::joinSimilarTable - Not handled')
+      resolve()
+    })
+  },
 
-  quitLobby(seatId) {
+  quitLobby(seatId: number): void {
     self.c.leaveSeat(seatId)
   }
 })
 
 const pokerTableViews = (self) => ({
-  get tableIndex() {
+  get tableIndex(): number {
     return self.rootStore.PokerTables?.openTables?.findIndex((table) => table.roomId === self.roomId)
   },
 
@@ -437,6 +448,17 @@ const pokerTableViews = (self) => ({
     ) // Should ONLY play sounds if sound is selected in settings modal
   },
 
+  get isEmojiAudible(): boolean {
+    return (
+      isAlive(self) &&
+      config.ENABLE_AUDIO && // Sound not play any sounds if config is disabled
+      self.rootStore.PokerTables.isReady && // Sound not play any sounds if at least one table is loading
+      self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g. on lobby)
+      self.rootStore.PokerTables.activeTable === self && // Should ONLY play sounds for an active table
+      self.rootStore.PokerTables.isEmojiSoundSelected
+    ) // Should ONLY play emoji sounds if sound is selected in settings modal
+  },
+
   get isSoundAllowed(): boolean {
     return isAlive(self) &&
       self.rootStore.PokerTables.isSoundSelected // Should ONLY play sounds if sound is selected in settings modal
@@ -457,43 +479,43 @@ const pokerTableViews = (self) => ({
       self.rootStore.PokerTables.isVibrationSelected // Should ONLY vibrate if vibration is selected in settings modal
   },
 
-  get numberOfCards() {
+  get numberOfCards(): number {
     return GameVariantsCards[self.gameId]
   },
 
-  get isPracticeTable() {
+  get isPracticeTable(): boolean {
     return self.coinTypeId === COIN_TYPE.PRACTICE
   },
 
-  get isTourney() {
+  get isTourney(): boolean {
     return ![LOBBY_ID.RING_GAME, LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD].includes(self.lobbyId)
   },
 
-  get isZoom() {
+  get isZoom(): boolean {
     return LOBBY_ID.ZOOM_GAME === self.lobbyId
   },
 
-  get isPrivateTable() {
+  get isPrivateTable(): boolean {
     return self.lobbyId === LOBBY_ID.PRIVATE_TABLE
   },
 
-  get isOFC() {
+  get isOFC(): boolean {
     return self.lobbyId === LOBBY_ID.OPEN_FACE
   },
 
-  get isTableAllInFold() {
+  get isTableAllInFold(): boolean {
     return self.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
   },
 
-  get isTutorial() {
+  get isTutorial(): boolean {
     return LOBBY_ID.TUTORIAL === self.lobbyId
   },
 
-  get isSuperHoldem() {
+  get isSuperHoldem(): boolean {
     return self.gameId === GAME_ID.SUPER_HOLD_EM
   },
 
-  get isPLO() {
+  get isPLO(): boolean {
     return [GAME_ID.PLO_4, GAME_ID.PLO_5, GAME_ID.PLO_6].includes(self.gameId)
   },
 
@@ -504,7 +526,7 @@ const pokerTableViews = (self) => ({
       (pokerTables?.isBBCashGameSelected && !self.isTourney)
     )
   },
-  get isLeaderboardEnabled() {
+  get isLeaderboardEnabled(): boolean {
     return Device.isFull && !self.isTourney && !self.isTableClosed && !self.isTutorial && !self.isPracticeTable && !self.isPrivateTable
   },
 
@@ -554,15 +576,15 @@ const pokerTableViews = (self) => ({
 })
 
 const pokerTableLeaderboardActions = (self) => ({
-  setLbCurrentRank: (value: number) => {
+  setLbCurrentRank: (value: number): void => {
     self.lbCurrentRank = value
   },
 
-  setLbWinnerData: (value: LeaderboardEventDataType) => {
+  setLbWinnerData: (value: LeaderboardEventDataType): void => {
     self.lbWinnerData = value
   },
 
-  setLeaderboardData: (value: LeaderboardDataType) => {
+  setLeaderboardData: (value: LeaderboardDataType): void => {
     self.leaderboardData = value
   }
 })

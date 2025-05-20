@@ -157,7 +157,7 @@ export const BlockEmoji: FC<BlockEmojiProps> = forwardRef((props, ref) => {
   const playLottie = useCallback(() => {
     emojiLottieRef.current?.play()
     const { emojiSoundMapping } = store.AppStaticConfigStore.emojiConfig
-    if (table.isAudible && !store.isAppMinimized && emojiSoundMapping[emojiData.emojiId]) {
+    if (table.isEmojiAudible && !store.isAppMinimized && emojiSoundMapping[emojiData.emojiId]) {
       AudioPlayer.playSound(emojiSoundMapping[emojiData.emojiId], true)
     }
   }, [emojiData])

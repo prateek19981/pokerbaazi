@@ -152,7 +152,7 @@ export const GameEmoji: FC<GameEmojiProps> = forwardRef((props, ref: Ref<GameEmo
   const playLottie = useCallback(() => {
     emojiLottieRef.current?.play()
     const { emojiSoundMapping } = store.AppStaticConfigStore.emojiConfig
-    if (table.isAudible && !store.isAppMinimized && emojiSoundMapping[emojiData.emojiId]) {
+    if (table.isEmojiAudible && !store.isAppMinimized && emojiSoundMapping[emojiData.emojiId]) {
       AudioPlayer.playSound(emojiSoundMapping[emojiData.emojiId], true)
     }
   }, [emojiData])

@@ -181,7 +181,7 @@ const pokerTableModelHooks = (self) => ({
     }
   },
 
-  connect: flow(function* () {
+  connect: flow(function *() {
     ErrorHandler.addBreadcrumb(`OFCTableStore::connect - roomId: ${self.serverUrl}|${self.roomId}`)
     try {
       yield self.connector?.connect()
@@ -193,19 +193,19 @@ const pokerTableModelHooks = (self) => ({
     // See error, connected, disconnect.
   }),
 
-  initialize: flow(function* () {
+  initialize: flow(function *() {
     yield self.connector?.init(self.isReplacingTable, self.shouldShiftSeats)
     self.setReplacingTable(false)
     self.setShouldShiftSeats(true)
   }),
 
-  getGamePlayerStats: flow(function* (users: StatsUsersInterface[]) {
+  getGamePlayerStats: flow(function *(users: StatsUsersInterface[]) {
     yield delay(10)
     ErrorHandler.addBreadcrumb(`OFCTableStore::getGamePlayerStats - users: ${JSON.stringify(users)}`)
     // Not Handled
   }),
 
-  getGameAICStatus: flow(function* (users: StatsUsersInterface[], showPowerUpAnimation: boolean, powerUpAnimationEnded: boolean) {
+  getGameAICStatus: flow(function *(users: StatsUsersInterface[], showPowerUpAnimation: boolean, powerUpAnimationEnded: boolean) {
     try {
       if (!users?.length) {
         return
@@ -243,7 +243,7 @@ const pokerTableModelHooks = (self) => ({
     }
   }),
 
-  replaceTable: flow(function* (roomId: number) {
+  replaceTable: flow(function *(roomId: number) {
     if (self.roomId !== roomId) {
       self.setReplacingTable(true)
       const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === roomId)
@@ -258,7 +258,7 @@ const pokerTableModelHooks = (self) => ({
     }
   }),
 
-  reconnectTable: flow(function* () {
+  reconnectTable: flow(function *() {
     self.setInitialized(false)
     self.connectStatus = -1
     self.destroyConnector()
@@ -269,7 +269,7 @@ const pokerTableModelHooks = (self) => ({
   exit: (): void => {
 
     // Tell server player is leaving, but only
-    // if player is sitting at the game table.
+    // if the player is sitting at the game table.
     // if (self.userSeated || self.userInGame)
     // Note that table quit request is returning a corrupt JSON,
     // so we need to wrap this into a try/catch. Issue has been
@@ -298,27 +298,27 @@ const pokerTableModelHooks = (self) => ({
     self.c.destroy()
   },
 
-  quit(isExit = true, isExitNextHand = false) {
+  quit(isExit = true, isExitNextHand = false): void {
     self.connector?.quit(isExit, isExitNextHand)
   },
 
-  joinWaiting(add?: boolean) {
+  joinWaiting(add?: boolean): void {
     self.connector?.joinWaitingList(add)
   },
 
-  joinSeat(seatId: number, buyInAmount: number) {
+  joinSeat(seatId: number, buyInAmount: number): void {
     self.connector?.joinSeat(seatId, buyInAmount)
   },
 
-  reserveSeat(seatId: number, reserve?: boolean) {
+  reserveSeat(seatId: number, reserve?: boolean): void {
     self.connector?.reserveSeat(seatId, reserve)
   },
 
-  sitOut(seatId: number, sitOut?: boolean) {
+  sitOut(seatId: number, sitOut?: boolean): void {
     self.connector?.sitOut(seatId, sitOut)
   },
 
-  ready(seatId: number, isReady?: boolean) {
+  ready(seatId: number, isReady?: boolean): void {
     self.connector?.readyButton(seatId, isReady)
   },
 
@@ -335,7 +335,7 @@ const pokerTableModelHooks = (self) => ({
     self.connector?.cardArrange(options.cards, options.resetRound, options.resetHand)
   },
 
-  cardConfirm(options: { backhand: Array<string>; middlehand: Array<string>; fronthand: Array<string>; discard: Array<string> }) {
+  cardConfirm(options: { backhand: Array<string>; middlehand: Array<string>; fronthand: Array<string>; discard: Array<string> }): void {
     self.connector?.cardArrangeConfirm(options.backhand, options.middlehand, options.fronthand, options.discard)
   },
 
@@ -346,93 +346,93 @@ const pokerTableModelHooks = (self) => ({
 
 const pokerTableSetActions = (self) => ({
 
-  setConnectStatus: (value: number) => {
+  setConnectStatus: (value: number): void => {
     if (self.connectStatus !== value) self.connectStatus = value
     self.setConnected(value === CONNECT_STATUS.CONNECTED)
   },
 
-  setInitialized: (value: boolean) => {
+  setInitialized: (value: boolean): void => {
     if (self.initialized !== value) self.initialized = value
   },
 
-  setPointsReady: (value: boolean) => {
+  setPointsReady: (value: boolean): void => {
     if (self.pointsReady !== value) self.pointsReady = value
   },
 
-  setBlocksReady: (value: boolean) => {
+  setBlocksReady: (value: boolean): void => {
     if (self.blocksReady !== value) self.blocksReady = value
   },
 
-  setBlocksVisible: (value: boolean) => {
+  setBlocksVisible: (value: boolean): void => {
     if (self.blocksVisible !== value) self.blocksVisible = value
   },
 
-  setHideBlocker: (value: boolean) => {
+  setHideBlocker: (value: boolean): void => {
     if (self.hideBlocker !== value) self.hideBlocker = value
   },
 
-  setWillDestroy: (value: boolean) => {
+  setWillDestroy: (value: boolean): void => {
     if (value !== self.willDestroy) self.willDestroy = value
   },
 
-  setForceActive: (value: boolean) => {
+  setForceActive: (value: boolean): void => {
     if (value !== self.forceActive) self.forceActive = value
   },
 
-  setReplacingTable: (value: boolean) => {
+  setReplacingTable: (value: boolean): void => {
     if (value !== self.isReplacingTable) self.isReplacingTable = value
   },
 
-  setUserSeated(value: boolean) {
+  setUserSeated(value: boolean): void {
     if (value !== self.userSeated) self.userSeated = value
   },
 
-  setUserAvatar(avatarId: number) {
+  setUserAvatar(avatarId: number): void {
     self.eventQueueManager.emit('model', OpenFaceEvents.SetUserAvatar, avatarId)
   },
 
-  setConnected(value: boolean) {
+  setConnected(value: boolean): void {
     if (value !== self.connected) self.connected = value
   },
 
-  setTableTabTimer(value: boolean) {
+  setTableTabTimer(value: boolean): void {
     self.userTabTimer = value
   },
 
-  setTableExiting(value: boolean) {
+  setTableExiting(value: boolean): void {
     if (value !== self.isTableExiting) self.isTableExiting = value
   },
 
-  setIsFantasyHand(value: boolean) {
+  setIsFantasyHand(value: boolean): void {
     if (value !== self.isFantasyHand) self.isFantasyHand = value
   },
 
-  setTableClosed(value: boolean) {
+  setTableClosed(value: boolean): void {
     if (value !== self.isTableClosed) self.isTableClosed = value
   },
 
-  setPingDisconnect(value: boolean) {
+  setPingDisconnect(value: boolean): void {
     if (value !== self.pingDisconnect) self.pingDisconnect = value
   }
 
 })
 
 const pokerTableEventActions = (self) => ({
-  setShiftSeats: (value: number) => {
+  setShiftSeats: (value: number): void => {
     self.shiftSeatsProgress = value
   },
 
-  setShouldShiftSeats: (value: boolean) => {
+  setShouldShiftSeats: (value: boolean): void => {
     if (value !== self.shouldShiftSeats) {
       self.shouldShiftSeats = value
     }
   },
 
-  closeTableBuyIn() {
+  closeTableBuyIn(): void {
     self.eventQueueManager.emit('model', OpenFaceEvents.OpenBuyInModal, { show: false })
   },
 
-  unReserveSeat(seatId: number) {
+  unReserveSeat(seatId: number): void {
     const unReserveSeatState: Reserved = {
       seatId: Number(seatId),
       reserve: false
@@ -440,19 +440,19 @@ const pokerTableEventActions = (self) => ({
     self.eventQueueManager.emit('model', OpenFaceEvents.Reserve, unReserveSeatState)
   },
 
-  setFantasyGroupId(fantasyGroupId: number) {
+  setFantasyGroupId(fantasyGroupId: number): void {
     if (self.fantasyGroupId !== fantasyGroupId) {
       self.fantasyGroupId = fantasyGroupId
     }
   },
 
-  setPointValue(pointValue: number) {
+  setPointValue(pointValue: number): void {
     if (self.pointValue !== pointValue) {
       self.pointValue = pointValue
     }
   },
 
-  setCoinType(coinType: number) {
+  setCoinType(coinType: number): void {
     if (self.coinType !== coinType) {
       self.coinType = coinType
     }
@@ -464,23 +464,23 @@ const pokerTableViews = (self) => ({
     return self.connector
   },
 
-  get isReconnecting() {
+  get isReconnecting(): boolean {
     return self.connectStatus === CONNECT_STATUS.RECONNECTING || self.connectStatus === CONNECT_STATUS.DISCONNECT || self.connectStatus === CONNECT_STATUS.ERROR
   },
 
-  get isCannotConnect() {
+  get isCannotConnect(): boolean {
     return self.connectStatus === CONNECT_STATUS.CANNOT_CONNECT
   },
 
-  get isAnimationShiftSeats() {
+  get isAnimationShiftSeats(): boolean {
     return self.shiftSeatsProgress === SEAT_SHIFT_PROGRESS.IN_PROGRESS
   },
 
-  get isAnimationShiftSeatsFinished() {
+  get isAnimationShiftSeatsFinished(): boolean {
     return self.shiftSeatsProgress === SEAT_SHIFT_PROGRESS.COMPLETED
   },
 
-  get tableIndex() {
+  get tableIndex(): number {
     return self.rootStore.PokerTables?.openTables?.findIndex((table) => table.roomId === self.roomId)
   },
 
@@ -488,16 +488,16 @@ const pokerTableViews = (self) => ({
   //   return self.connectStatus === CONNECT_STATUS.CONNECTED
   // },
 
-  get isReady() {
+  get isReady(): boolean {
     return self.isTableClosed || (isAlive(self) && self.connected && self.initialized && self.pointsReady && self.hideBlocker)
   },
 
-  get isAlive() {
+  get isAlive(): boolean {
     return isAlive(self) && !self.isDetached
   },
 
-  get isActive() {
-    return isAlive(self) && self.rootStore.PokerTables.isFocused && // If we want to force game table to be active, this flag takes over
+  get isActive(): boolean {
+    return isAlive(self) && self.rootStore.PokerTables.isFocused && // If we want to force the game table to be active, this flag takes over
       (
         self.forceActive ||
         // Otherwise, we only have one active table, which deactivates when PokerTableMain blurs
@@ -505,36 +505,47 @@ const pokerTableViews = (self) => ({
       )
   },
 
-  get isAudible() {
+  get isAudible(): boolean {
     return isAlive(self) &&
       config.ENABLE_AUDIO && // Sound not play any sounds if config is disabled
       self.rootStore.PokerTables.isReady && // Sound not play any sounds if at least one table is loading
-      self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g. on lobby)
+      self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g., on a lobby)
       self.rootStore.PokerTables.activeTable === self && // Should ONLY play sounds for an active table
       self.rootStore.PokerTables.isSoundSelected // Should ONLY play sounds if sound is selected in settings modal
   },
 
-  get canVibrate() {
+  get isEmojiAudible(): boolean {
+    return (
+      isAlive(self) &&
+      config.ENABLE_AUDIO && // Sound not play any sounds if config is disabled
+      self.rootStore.PokerTables.isReady && // Sound not play any sounds if at least one table is loading
+      self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g., on a lobby)
+      self.rootStore.PokerTables.activeTable === self && // Should ONLY play sounds for an active table
+      self.rootStore.PokerTables.isEmojiSoundSelected
+    ) // Should ONLY play emoji sounds if sound is selected in settings modal
+  },
+
+  get canVibrate(): boolean {
     return isAlive(self) &&
       self.rootStore.PokerTables.isReady && // Sound not vibrate if at least one table is loading
-      self.rootStore.PokerTables.isFocused && // Should not vibrate if we're not at PokerTableMain (e.g. on lobby)
+      self.rootStore.PokerTables.isFocused && // Should not vibrate if we're not at PokerTableMain (e.g., on a lobby)
       self.rootStore.PokerTables.activeTable === self && // Should ONLY vibrate for an active table
       self.rootStore.PokerTables.isVibrationSelected // Should ONLY vibrate if vibration is selected in settings modal
   },
 
-  get isEventQueueEnabled() {
+  get isEventQueueEnabled(): boolean {
     return self.rootStore.PokerTables.isEventQueueEnabled
   },
 
-  get isOFC() {
+  get isOFC(): boolean {
     return self.lobbyId === LOBBY_ID.OPEN_FACE
   },
 
-  get configId() {
+  get configId(): string {
     return self.roomId
   },
 
-  get isLeaderboardEnabled() {
+  get isLeaderboardEnabled(): boolean {
     return false
   },
 
@@ -553,15 +564,15 @@ const pokerTableViews = (self) => ({
 
 const pokerTableLeaderboardActions = (self) => ({
 
-  setLbCurrentRank: (value: number) => {
+  setLbCurrentRank: (value: number): void => {
     self.lbCurrentRank = value
   },
 
-  setLbWinnerData: (value: ObjectType | null) => {
+  setLbWinnerData: (value: ObjectType | null): void => {
     self.lbWinnerData = value
   },
 
-  setLeaderboardData: (value: ObjectType | null) => {
+  setLeaderboardData: (value: ObjectType | null): void => {
     self.leaderboardData = value
   }
 

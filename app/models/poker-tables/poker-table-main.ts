@@ -38,6 +38,7 @@ export enum BASIC_SETTINGS_OPTIONS {
   SHOW_STACK_IN_BB_TOURNEY = 'showStackInBBTourney',
   AUTO_MUCK = 'autoMuck',
   SOUNDS = 'sounds',
+  EMOJI_SOUNDS = 'emojiSounds',
   DEALER_VOICE = 'dealerVoice',
   VIBRATION = 'vibration',
   RUN_IT_MULTIPLE_TIMES = 'runItMultipleTimes',
@@ -52,6 +53,7 @@ export const tableBasicSettings = {
   [BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_TOURNEY]: false,
   [BASIC_SETTINGS_OPTIONS.AUTO_MUCK]: false,
   [BASIC_SETTINGS_OPTIONS.SOUNDS]: true,
+  [BASIC_SETTINGS_OPTIONS.EMOJI_SOUNDS]: true,
   [BASIC_SETTINGS_OPTIONS.DEALER_VOICE]: true,
   [BASIC_SETTINGS_OPTIONS.VIBRATION]: true,
   [BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES]: true,
@@ -298,7 +300,7 @@ const pokerTableMainActions = (self) => ({
     })
   },
 
-  exitAllTables: (quitTable = false) => {
+  exitAllTables: (quitTable = false): void => {
     if (self.openTables.length) {
       self.setActiveTable(null)
       if (quitTable) {
@@ -307,7 +309,6 @@ const pokerTableMainActions = (self) => ({
       self.openTables.forEach((table: PokerTableType) => isAlive(table) && detach(table))
       self.openTables.forEach((table: PokerTableType) => table.setWillDestroy(true))
     }
-    return null
   },
 
   getNextActiveTable: (currentlyActiveTable: PokerTableType): PokerTableType | null => {
@@ -453,6 +454,10 @@ const pokerTableMainViews = (self) => ({
 
   get isSoundSelected(): boolean {
     return self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SOUNDS]
+  },
+
+  get isEmojiSoundSelected(): boolean {
+    return self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.EMOJI_SOUNDS]
   },
 
   get isDealerVoiceSelected(): boolean {
@@ -898,7 +903,8 @@ const newServerTableMainActions = (self) => ({
       return { err, success: false }
     }
   }),
-  clearPlayerNotes: function () {
+
+  clearPlayerNotes: (): void => {
     self.playerNotes = {}
   }
 })
