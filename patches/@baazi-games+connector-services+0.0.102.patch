@@ -1,0 +1,108 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts b/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts
+index 8ed528a..3afffae 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts
+@@ -348,6 +348,56 @@ export const DEFAULT_META_DATA: IDynamicLobbyMetaData = {
+   desktopTournamentLobbyIcon: ''
+ }
+ 
++export enum TOURNAMENT_PRIZE_TYPE {
++  MONEY = 'MONEY',
++  POINTS = 'POINTS'
++}
++
++export enum TOURNAMENT_TYPE_MAP {
++  DEFAULT = 'DEFAULT',
++  MTT_FREEZEOUT_FREEROLLS = 'MTT_FREEZEOUT_FREEROLLS',
++  MTT_FREEZEOUT = 'MTT_FREEZEOUT',
++  MTT_REBUY = 'MTT_REBUY',
++  MTT_REBUY_AND_ADD_ON = 'MTT_REBUY_AND_ADD_ON',
++  MTT_KNOCK_OUT = 'MTT_KNOCK_OUT',
++  MTT_PROGRESSIVE_KNOCK_OUT = 'MTT_PROGRESSIVE_KNOCK_OUT',
++  MTT_MULTI_DAY = 'MTT_MULTI_DAY',
++  MTT_SATTELITE = 'MTT_SATTELITE',
++  SNG_FREEZEOUT = 'SNG_FREEZEOUT',
++  SNG_REBUY = 'SNG_REBUY',
++  SNG_REBUY_AND_ADD_ON = 'SNG_REBUY_AND_ADD_ON',
++  SNG_KNOCK_OUT = 'SNG_KNOCK_OUT',
++  SNG_PROGRESSIVE_KNOCK_OUT = 'SNG_PROGRESSIVE_KNOCK_OUT',
++  SNG_SATTELITE = 'SNG_SATTELITE',
++  MTT_REBUY_FREEROLLS = 'MTT_REBUY_FREEROLLS',
++  MTT_FREEZEOUT_WIN_THE_BUTTON = 'MTT_FREEZEOUT_WIN_THE_BUTTON',
++  MTT_REBUY_WIN_THE_BUTTON = 'MTT_REBUY_WIN_THE_BUTTON',
++  MTT_MYSTERY_BOUNTY = 'MTT_MYSTERY_BOUNTY',
++  PSL_FREEZEOUT = 'PSL_FREEZEOUT',
++}
++export const TournamentTypeIdMap = {
++  0: TOURNAMENT_TYPE_MAP.DEFAULT,
++  1: TOURNAMENT_TYPE_MAP.MTT_FREEZEOUT_FREEROLLS,
++  2: TOURNAMENT_TYPE_MAP.MTT_FREEZEOUT,
++  3: TOURNAMENT_TYPE_MAP.MTT_REBUY,
++  4: TOURNAMENT_TYPE_MAP.MTT_REBUY_AND_ADD_ON,
++  5: TOURNAMENT_TYPE_MAP.MTT_KNOCK_OUT,
++  6: TOURNAMENT_TYPE_MAP.MTT_PROGRESSIVE_KNOCK_OUT,
++  7: TOURNAMENT_TYPE_MAP.MTT_MULTI_DAY,
++  8: TOURNAMENT_TYPE_MAP.MTT_SATTELITE,
++  9: TOURNAMENT_TYPE_MAP.SNG_FREEZEOUT,
++  10: TOURNAMENT_TYPE_MAP.SNG_REBUY,
++  11: TOURNAMENT_TYPE_MAP.SNG_REBUY_AND_ADD_ON,
++  12: TOURNAMENT_TYPE_MAP.SNG_KNOCK_OUT,
++  13: TOURNAMENT_TYPE_MAP.SNG_PROGRESSIVE_KNOCK_OUT,
++  14: TOURNAMENT_TYPE_MAP.SNG_SATTELITE,
++  15: TOURNAMENT_TYPE_MAP.MTT_REBUY_FREEROLLS,
++  16: TOURNAMENT_TYPE_MAP.MTT_FREEZEOUT_WIN_THE_BUTTON,
++  17: TOURNAMENT_TYPE_MAP.MTT_REBUY_WIN_THE_BUTTON,
++  18: TOURNAMENT_TYPE_MAP.MTT_MYSTERY_BOUNTY,
++  19: TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT,
++} as const
++
+ export interface IDynamicLobbyData {
+   tournamentName: string
+   tourneyShortName: string
+@@ -404,6 +454,8 @@ export interface IDynamicLobbyData {
+   bubbleProtectedPlaces: number
+   isTournamentPrizePoolOverlay: boolean
+   prizePoolAdjustmentAmount: number
++  tournamentTypeId: TOURNAMENT_TYPE_MAP
++  prizeType: TOURNAMENT_PRIZE_TYPE
+   metaData: IDynamicLobbyMetaData
+ }
+ 
+@@ -471,6 +523,8 @@ export const DEFAULT_DYNAMIC_DATA: IDynamicLobbyData = {
+   bubbleProtectedPlaces: 0,
+   isTournamentPrizePoolOverlay: false,
+   prizePoolAdjustmentAmount: 0,
++  tournamentTypeId: TOURNAMENT_TYPE_MAP.DEFAULT,
++  prizeType: TOURNAMENT_PRIZE_TYPE.MONEY,
+   metaData: DEFAULT_META_DATA
+ }
+ 
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/dynamic-lobby-data.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/dynamic-lobby-data.ts
+index d399ea7..72035d9 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/dynamic-lobby-data.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/dynamic-lobby-data.ts
+@@ -1,6 +1,6 @@
+ import ConnectorService from '../../../connector'
+ import { RoomHandler } from '../../connector'
+-import { DEFAULT_META_DATA, getBuyInBreakUp, getRegisterCoinTypes, IDynamicLobbyData, IDynamicLobbyMetaData, NGETournamentListStatusMapping } from '../../constants'
++import { DEFAULT_META_DATA, getBuyInBreakUp, getRegisterCoinTypes, IDynamicLobbyData, IDynamicLobbyMetaData, NGETournamentListStatusMapping, TOURNAMENT_PRIZE_TYPE, TOURNAMENT_TYPE_MAP, TournamentTypeIdMap } from '../../constants'
+ import { TOURNEY_LOBBY_EVENT } from '../sfs-connector-methods'
+ 
+ function getMetaData(this: RoomHandler) {
+@@ -38,6 +38,7 @@ async function processDetails(this: RoomHandler, response) {
+     const responseData: IDynamicLobbyData = response
+     const tournamentLobbyRoomProperties = this.getSFSVariable(this.room, 'TournamentLobbyRoomProperties')
+     const initialBlindStructureLevelId = this.parseInt(tournamentLobbyRoomProperties?.initialBlindStructureLevelId) || 1
++    const tournamentType = tournamentLobbyRoomProperties?.tournamentTypeId ?? 0
+ 
+     let rebuyFinishLevel = this.parseInt(tournamentLobbyRoomProperties?.rebuyFinishLevel || 0)
+     if (rebuyFinishLevel > 0 && initialBlindStructureLevelId > 1) {
+@@ -103,6 +104,8 @@ async function processDetails(this: RoomHandler, response) {
+       tournamentMaxPlayers: this.parseInt(tournamentLobbyRoomProperties?.maxPlayers || 10000),
+       startingStack: this.parseInt(tournamentLobbyRoomProperties?.tournamentChipAmount || 0),
+       isBubbleProtectionAllowed: this.parseBool(tournamentLobbyRoomProperties?.isBubbleProtectionAllowed),
++      tournamentTypeId: TournamentTypeIdMap[tournamentType] ? TournamentTypeIdMap[tournamentType] : TOURNAMENT_TYPE_MAP.DEFAULT,
++      prizeType: TournamentTypeIdMap[tournamentType] === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT ? TOURNAMENT_PRIZE_TYPE.POINTS : TOURNAMENT_PRIZE_TYPE.MONEY,
+       metaData: getMetaData.call(this)
+     } as IDynamicLobbyData
+     this.fireDataEvent('tourney-dynamic-lobby-data', result)

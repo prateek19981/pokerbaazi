@@ -5,7 +5,7 @@ import { AICBuyinModal, AicDiscountChip, CustomFastText, CustomImage, CustomImag
 import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate, getFormattedPrize, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FC, useCallback, useMemo } from 'react'
 import { View } from 'react-native'
@@ -81,7 +81,8 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     regStartTimestamp = 0,
     buyInDetails = [],
     totalBuyin = 0,
-    tournamentName
+    tournamentName,
+    prizeType
   } = dynamicLobbyData
 
   const discountData: ITourneySubscriptionData = tourneyDetails?.discountData ? tourneyDetails.discountData as ITourneySubscriptionData : ({} as unknown as ITourneySubscriptionData)
@@ -206,14 +207,14 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     {
       label: translate('tourney.buyIn'),
       image: isEntryTicket ? images.image_ticket_icon : getImage('money_icon_v2'),
-      value: isEntryTicket ? `(${translate('tourney.ticket')})` : `${convertNumberToCommasKLC(Number(totalBuyin), true, false, true)}`,
+      value: isEntryTicket ? `(${translate('tourney.ticket')})` : `₹${convertNumberToCommasKLC(Number(totalBuyin), true, false, true)}`,
       showInfoIcon: !isEntryTicket,
       onInfoIconPress: onBuyinInfoPress
     },
     {
       label: translate('tourney.prize'),
       image: getImage('prize_icon_v2'),
-      value: `₹${convertNumberToCommasKLC(totalPrizePool || 0, true, true, true)}`,
+      value: getFormattedPrize(totalPrizePool, prizeType, true),
       imageStyle: styles.PrizeImage,
       valueStyle: styles.PrizeValue
     },
@@ -323,10 +324,10 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
                   <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[0].imageStyle]} source={buyInContent[0].image} />
                   {isDiscounted && !isDiscountAvailed
                     ? <View style={styles.AIColumn}>
-                      <CustomFastText style={[styles.StrikeThrough, buyInContent[0].valueStyle]}>{`₹${convertNumberToCommasKLC(buyInContent[0].value, true, false, true)}`}</CustomFastText>
+                      <CustomFastText style={[styles.StrikeThrough, buyInContent[0].valueStyle]}>{`${convertNumberToCommasKLC(buyInContent[0].value, true, false, true)}`}</CustomFastText>
                       <CustomFastText style={[styles.TextParagraph, buyInContent[0].valueStyle]}>{`₹${convertNumberToCommasKLC(subscribedMemberBuyin, true, false, true)}`}</CustomFastText>
                     </View>
-                    : <CustomFastText style={[styles.TextParagraph, buyInContent[0].valueStyle]}>{`₹${convertNumberToCommasKLC(buyInContent[0].value, true, false, true)}`}</CustomFastText>}
+                    : <CustomFastText style={[styles.TextParagraph, buyInContent[0].valueStyle]}>{`${convertNumberToCommasKLC(buyInContent[0].value, true, false, true)}`}</CustomFastText>}
                 </View>
                 <View style={styles.BuyinLabelContainer}>
                   <CustomFastText style={styles.TextMinion}>{`${buyInContent[0].label}`}</CustomFastText>

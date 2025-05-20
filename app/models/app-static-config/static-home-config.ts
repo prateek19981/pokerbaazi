@@ -121,6 +121,14 @@ export const homeConfig = {
       order: 30
     },
     {
+      key: 'PSL_WIDGET',
+      sectionStyle: {
+        marginVertical: 20,
+        marginHorizontal: 16
+      },
+      order: 44,
+    },
+    {
       force: true,
       isHorizontal: true,
       itemHeight: 100,

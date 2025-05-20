@@ -82,6 +82,7 @@ import { DeleteAccountUserModel } from '../delete-account'
 import { PersonalisedTargetModelV2 } from '../personalised-targets-v2'
 import { AwardsAndTrophiesModel } from '../trophy-cabinet'
 import { AICModel } from '../aic'
+import { PSLModel } from '../psl/psl-store.ts'
 
 const rootStoreProps = {
   VersionStore: types.optional(VersionModel, {}),
@@ -165,7 +166,8 @@ const rootStoreProps = {
   TournamentWinnersStore: types.optional(TournamentWinnersModel, {}),
   NPSStore: types.optional(NPSModel, {}),
   TrophyCabinetStore: types.optional(AwardsAndTrophiesModel, {}),
-  AICStore: types.optional(AICModel, {})
+  AICStore: types.optional(AICModel, {}),
+  PSLStore: types.optional(PSLModel, {})
 
 }
 

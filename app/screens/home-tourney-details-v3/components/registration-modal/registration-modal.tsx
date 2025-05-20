@@ -36,6 +36,7 @@ import { ActivityIndicator, View } from 'react-native'
 import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { styles } from './registration-modal.styles'
 import { RegistrationMessage } from './registartion-message'
+import { TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services/connector-sfs/constants'
 
 export interface TourneyRegistrationModalRef {
   show: () => void
@@ -118,7 +119,8 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
     isPromoBalanceAllowed = true,
     gameId = GAME_ID.HOLD_EM,
     tournamentStatus,
-    totalBuyin = 0
+    totalBuyin = 0,
+    tournamentTypeId
   } = dynamicLobbyData
 
   const discountData: ITourneySubscriptionData = tourneyDetails?.discountData ? tourneyDetails.discountData as ITourneySubscriptionData : ({} as unknown as ITourneySubscriptionData)
@@ -181,6 +183,12 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
   const showRegisterWarning = regInlineError.show || (!isAicDiscountApplicable && showAicWarning)
 
   const finalBuyin = isDiscounted && !isDiscountAvailed ? subscribedMemberBuyin : totalBuyin
+  const isPSLTourney = tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
+  const pslTotalTickets = store.PSLStore.userTickets?.total ?? 0
+  const pslAvailableTickets = store.PSLStore.userTickets?.unused ?? 0
+  const pslBalance = `${pslAvailableTickets}/${pslTotalTickets} Tickets`
+  const balanceText = isPSLTourney ? pslBalance : `₹${convertNumberToCommasKLC(myBalance || 0, false, true, true)}}`
+  const buyInText = isPSLTourney ? 'Tickets' : `₹${convertNumberToCommasKLC(totalBuyin || 0, false, true, true)}`
 
   const register = async (): Promise<void> => {
     let action: REGISTER_ACTION
@@ -211,6 +219,7 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
     try {
       const result = await tourneyDetails?.setTourneyRegistration(action, selectedTicket, finalBuyin)
       await store.AuthStore.getUserBalance()
+      isPSLTourney && await store.PSLStore.getPSLData()
       setRegisterReqPending(false)
       if (!isUserRegistered && result?.success) {
         trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS)
@@ -273,7 +282,7 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
       <CustomView style={styles.InnerContainer}>
         <View style={styles.BalanceContainer}>
           <CustomFastText style={styles.BalanceText}>Balance:</CustomFastText>
-          <CustomFastText style={styles.BalanceAmount}>₹{convertNumberToCommasKLC(myBalance || 0, false, true, true)}</CustomFastText>
+          <CustomFastText style={styles.BalanceAmount}>{balanceText}</CustomFastText>
         </View>
 
         {showRegisterWarning && <RegistrationMessage message={regInlineError.show ? regInlineError.message : (isDiscountAvailed ? discountAvailedMsg : discountExcludeMsg) } buyIn={totalBuyin} discountedBuyin={totalBuyin} joinMessage={discountAvailedJoinMsg} />}
@@ -287,7 +296,7 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
                 <CustomFastText style={styles.InfoAmount}>₹{convertNumberToCommasKLC(subscribedMemberBuyin || 0, false, true, true)}</CustomFastText>
               </>
               :
-              <CustomFastText style={styles.InfoAmount}>₹{convertNumberToCommasKLC(totalBuyin || 0, false, true, true)}</CustomFastText>
+              <CustomFastText style={styles.InfoAmount}>{buyInText}</CustomFastText>
             }
           </CustomView>
         </ContainerComponent>}

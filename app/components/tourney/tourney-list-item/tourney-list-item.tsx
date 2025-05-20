@@ -16,6 +16,7 @@ import { BottomContainerData, FeaturedIcon, NGEDebugInfo } from './components'
 
 import { TourneyListItemProps } from './tourney-list-item.props'
 import { makeStyles, TOURNEY_CARD_TOP_HEIGHT, TOURNEY_CARD_BOTTOM_HEIGHT, AIC_STRIP_HEIGHT, AIC_STRIKE_THROUGH_HEIGHT } from './tourney-list-item.styles'
+import { TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services/connector-sfs/constants'
 
 const Container = Device.isIOS ? CustomPressable : CustomTouchableOpacity
 
@@ -117,7 +118,8 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     isNGE = false,
     satelliteCount = 0,
     isSubscriptionEnabled = false,
-    subscribedMemberBuyin
+    subscribedMemberBuyin,
+    tournamentType
   } = tourney
 
   const STATUS_ENUM = isNewListing ? TOURNEY_LISTING_STATUS : TOURNEY_LIST_STATUS
@@ -132,6 +134,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   const isNonAICDiscounted = isAICEnabledForTourney && isSubscriptionEnabled && !isAICMember
   const TourneyPresets = isNewListing ? TourneyListingPresets : isDark ? TourneyListPresetsDark : TourneyListPresets
   const showSatelliteCount = satelliteCount > 0 && status === STATUS_ENUM.REGISTERING
+  const isPSLTourney = tournamentType === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
 
   const lateRegEndTime = useMemo(() => {
     if (isNGE) {
@@ -192,7 +195,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
       showBottomContainer = showSatelliteCount
     }
   }
-
+  const prizeText = isPrizeTicket && !isMultiDay ? prizeSeats.includes(prize as number) ? `${prize} Seat` :  `${prize} Seats` : isPSLTourney ? `${prize} pts` : `₹${prize}`
   const cardHeight = getCardHeight(tourney, showBottomContainer, isAICMember, isAICEnabledForTourney)
 
   const onTourneyPress = useCallback((initialTabName: TourneyDetailsTabName | undefined = undefined): void => {
@@ -247,7 +250,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
               <View testID={`${testID}-prize`} style={styles.TournamentPrizeContainer}>
                 <CustomImage style={styles.TournamentPrizeIcon} source={images.image_games_tournament_prize} />
                 <CustomFastText style={[styles.TournamentInfoText, styles.TournamentPrizeText]}>
-                  {isPrizeTicket && !isMultiDay ? prizeSeats.includes(prize as number) ? `${prize} Seat` :  `${prize} Seats` : `₹${prize}`}
+                  {prizeText}
                 </CustomFastText>
               </View>
               <View testID={`${testID}-player`} style={styles.TournamentPlayersContainer}>

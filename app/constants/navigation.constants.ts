@@ -4,6 +4,7 @@ import { Device } from '@baazi-games/rn-utils-device'
 import { Lotties } from '@assets'
 import { TabScreenProps } from '../screens/home-tourney-details-v3/components'
 import { RAF_TAB_NAMES } from './refer-a-friend.constants'
+import { PSLTabScreenProps } from '../screens/psl/psl-tab-screen.props'
 
 export const PokerShotsScreens = [
   'CASH_GAME',
@@ -484,10 +485,23 @@ export enum TourneyDetailsTabName {
   TablesTab = 'Tables',
   BlindStructureTab = 'Blind Structure'
 }
-
 export interface ITourneyDetailsV3Tabs {
   name: TourneyDetailsTabName
   component: FC<TabScreenProps>
+  label: string
+}
+
+export enum PSLHomeTabName {
+  About = 'About',
+  Overview = 'Schedule',
+  Qualifiers = 'Qualifiers',
+  Auction = 'Teams',
+  League = 'Matches',
+}
+
+export interface IPSLHomeTabs {
+  name: PSLHomeTabName
+  component: FC<PSLTabScreenProps>
   label: string
 }
 
@@ -499,3 +513,8 @@ export const TOURNEY_DETAILS_SCREENS_PADDING = HEADER_HEIGHT + TOURNEY_DETAILS_T
 export const TOURNEY_DETAILS_DETAILS_PADDING = HEADER_HEIGHT + TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT + TOURNEY_DETAILS_TAB_OUTER_HEIGHT
 export const TOURNEY_DETAILS_IMAGE_CONTAINER_HEIGHT =
   HEADER_HEIGHT + TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT + TOURNEY_DETAILS_TAB_OUTER_HEIGHT
+
+//PSL
+export const PSL_HOME_BANNER_HEIGHT = 260
+export const PSL_HOME_TAB_OUTER_HEIGHT = 56
+export const PSL_HOME_TAB_INNER_HEIGHT = 12

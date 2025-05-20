@@ -7,12 +7,13 @@ import {
   translate as cTranslate
 } from '@baazi-games/connector-services'
 import { Logger } from '@baazi-games/rn-services-logger'
-import { CustomFastText, CustomTouchableOpacity, GenericErrorLottie, IconHeader, onPressInfo, ScreenHeader } from '@components'
+import { CustomFastText, CustomTouchableOpacity, GenericErrorLottie, IconHeader, onPressInfo, PSLClaimModal, ScreenHeader } from '@components'
 import {
   COIN_TYPE,
   GameVariants,
   ITourneyDetailsV3Tabs,
   LOBBY_TYPE,
+  PSLHomeTabName,
   TOURNEY_DETAILS_STATUS,
   TOURNEY_LIST_STATUS,
   TourneyDetailsPresets,
@@ -41,6 +42,7 @@ import { PokerModalCommon, PokerModalCommonRef } from '../poker-tables/poker-mod
 import { Footer, Loader, TourneyRegistrationModal, TourneyRegistrationModalRef } from './components'
 import { PokerBreakContainer } from './components/poker-break-container/poker-break-container'
 import { makeStyles } from './home-tourney-details-v3.styles'
+import { TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services/connector-sfs/constants'
 
 const BUBBLE_PROTECTION_ID = 'BUBBLE_PROTECTION_INFO_POPUP'
 
@@ -147,7 +149,8 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     isTourneyOnBreak = false,
     registerCoinTypes = [],
     totalBuyin = 0,
-    isBubbleProtectionAllowed = false
+    isBubbleProtectionAllowed = false,
+    tournamentTypeId
   } = dynamicLobbyData
 
   const discountData: ITourneySubscriptionData = tourneyDetails?.discountData
@@ -181,6 +184,9 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
   const isAICMember = store.AICStore?.aicMemberData?.aicActiveMember
   const isDiscounted = isAICEnabledForTourney && isAICMember && isSubscriptionEnabled && isAicDiscountApplicable
   const finalBuyin = isDiscounted ? subscribedMemberBuyin : totalBuyin
+  const isPSLTourney = tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
+  const isEligibleForPSL = store.PSLStore.userEligible
+  const isPSLTicketsClaimed = store.PSLStore?.userTickets?.isClaimed
 
   const onBubbleViewMore = useRef((): void => {
     store.ToasterStore?.removeBottomSheetDialog(BUBBLE_PROTECTION_ID)
@@ -227,6 +233,39 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     }
   }).current
 
+  const onClaimPSLTicket = useRef(async () => {
+    await store.PSLStore.getPSLData()
+    store.ToasterStore.removeBottomSheetDialog('PSLClaimTicketModal')
+    sendFirebaseEvent(TRACK_EVENTS.TOUR_REGISTER_CLICK)
+  }).current
+
+  const showPSLClaimSheet = useRef((): void => {
+    store.ToasterStore.showBottomSheetDialog({
+      id: 'PSLClaimTicketModal',
+      children: <PSLClaimModal onSuccess={onClaimPSLTicket} />,
+      handleComponent: null,
+      backgroundStyle: { backgroundColor: 'transparent' },
+      snapPoints: [580]
+    })
+  }).current
+
+  const checkPSLRegistrationValidation = useCallback((): boolean => {
+    // check for PSL eligibility and ticketClaim for PSL Tournaments
+    if (isPSLTourney ) {
+      if (!isEligibleForPSL) {
+        RootNavigation.navigate('PSL', {
+          screen: PSLHomeTabName.Overview
+        })
+        return false
+      }
+      if (!isPSLTicketsClaimed) {
+        showPSLClaimSheet()
+        return false
+      }
+    }
+    return true
+  }, [isPSLTourney, isEligibleForPSL, isPSLTicketsClaimed, showPSLClaimSheet])
+
   const onButtonPress = useCallback(() => {
     if (userTourneyStatusError) {
       getTourneyDetails([TOURNEY_REQUESTS.USER_TOURNEY_STATUS])
@@ -238,6 +277,8 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     switch (userTournamentStatus) {
       case TOURNEY_DETAILS_STATUS.REGISTER:
       case TOURNEY_DETAILS_STATUS.LATE_REG: {
+        const allowRegistration = checkPSLRegistrationValidation()
+        if (!allowRegistration) return
         sendFirebaseEvent(TRACK_EVENTS.TOUR_REGISTER_CLICK)
         break
       }
@@ -263,7 +304,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
         break
       }
     }
-  }, [userTournamentStatus, tourneyDetails, userTourneyStatusError])
+  }, [userTournamentStatus, tourneyDetails, userTourneyStatusError, checkPSLRegistrationValidation])
 
   const getTourneyDetails = useCallback(
     async (

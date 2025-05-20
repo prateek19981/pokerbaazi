@@ -39,6 +39,14 @@ export const lobbyDrawerConfig = Device.isFull
             showNewTag: true
           },
           {
+            key: 'psl',
+            icon: 'psl-icon',
+            label: 'Poker Sports League',
+            redirectionType: 'SCREEN',
+            redirectionParams: { redirectionUrl: 'PSL' },
+            showNewTag: false
+          },
+          {
             key: 'money-maker',
             icon: 'icon-line-moneymaker',
             label: 'The MoneyMaker',

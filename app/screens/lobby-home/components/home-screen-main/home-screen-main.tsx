@@ -27,6 +27,7 @@ import { HomeScreenNudges } from '../home-screen-nudges'
 
 import { makeStyles } from './home-screen-main.styles'
 import { HomeNotificationBell } from '../home-notification-bell'
+import { HomeFloatingPSLButton } from '../home-screen-psl-button'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
@@ -171,12 +172,20 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     }
   }
 
+  const onPSLFloatingButtonPress = useRef((homePSLIndex: number): void => {
+    homeScrollRef.current?.scrollToIndex?.({index: homePSLIndex, viewPosition: 0.5 })
+  }).current
+
+  const checkPSLWidgetFocus = useRef((posY: number, layoutHeight: number) => {
+    store.PSLStore.onHomeScreenScroll(posY, layoutHeight)
+  }).current
+
   const onScrollListener = useAnimatedScrollHandler((nativeEvent) => {
     const height = nativeEvent.contentSize.height
     const layoutHeight = nativeEvent.layoutMeasurement.height
     const positionY = nativeEvent.contentOffset.y
     const offset = height - layoutHeight
-
+    runOnJS(checkPSLWidgetFocus)(positionY, layoutHeight)
     if (positionY >= 0 && positionY <= offset && Math.abs(positionY - scrollY.value) > 50) {
       if (positionY > scrollY.value) {
         runOnJS(setLargeSupportButtonVisible)(false)
@@ -279,6 +288,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
               />
               {showSupportButtonHome ? <ContactSupportMenu isCallEnabled={supportCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible}/> : null}
               <HomeScreenNudges onMissionNudgePress={onMissionNudgePress}/>
+              <HomeFloatingPSLButton onPress={onPSLFloatingButtonPress}/>
             </>
           )
       }

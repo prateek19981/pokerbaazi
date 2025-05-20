@@ -3,7 +3,7 @@ import { GameState, IDynamicLobbyData, IUserDynamicLobbyData, TOURNAMENT_STAGE }
 import { CustomFastText, CustomImage, CustomLottieView } from '@components'
 import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { Logger } from '@services'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, getFormattedPrize } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { useMemo } from 'react'
 import { View } from 'react-native'
@@ -15,6 +15,7 @@ import { BlindsUpComponentNGE } from './blinds-up'
 import { LateRegComponentNGE } from './late-reg'
 import Preset from './tourney-header.presets'
 import { styles } from './tourney-header.styles'
+import { TOURNAMENT_PRIZE_TYPE } from '@baazi-games/connector-services/connector-sfs/constants.ts'
 
 interface GameTableTournamentHeaderProps {
   tourneyDetails: TTourneyDetailsV2Type | null
@@ -42,13 +43,14 @@ const getPaidPlacesTexts = (
   nextPayJumpAmount: number,
   nextPayJumpRank: number,
   nextPayJumpCoinTypeId: number,
-  bubbleProtectedPlaces: number
+  bubbleProtectedPlaces: number,
+  prizeType: TOURNAMENT_PRIZE_TYPE
 ): { headerText: string; valueText: string; subText: string } => {
   if ([TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage)) {
     if (nextPayJumpCoinTypeId === COIN_TYPE.CASH && nextPayJumpAmount) {
       return {
         headerText: HEADER_LABELS.nextPayJump,
-        valueText: `₹${convertNumberToCommasKLC(nextPayJumpAmount, true, false, true)}`,
+        valueText: getFormattedPrize(nextPayJumpAmount, prizeType),
         subText: nextPayJumpRank >= 1 ? `(Rank ${nextPayJumpRank})` : ''
       }
     } else if (nextPayJumpCoinTypeId === COIN_TYPE.TICKET) {
@@ -119,7 +121,8 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
     tournamentStatus,
     nextBreakInSeconds = 0,
     bubbleProtectedPlaces = 0,
-    isBubbleActive = false
+    isBubbleActive = false,
+    prizeType
   } = dynamicLobbyData || {}
 
   const nextBreakInValue = useMemo(() => {
@@ -176,21 +179,21 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
 
   const nextPrizeAmountText = useMemo(() => {
     if (nextPrizeCoinTypeId === COIN_TYPE.CASH && nextPrizeAmount) {
-      return `₹${convertNumberToCommasKLC(nextPrizeAmount, true, false, true)}`
+      return getFormattedPrize(nextPrizeAmount, prizeType)
     } else if (nextPrizeCoinTypeId === COIN_TYPE.TICKET) {
       return 'Ticket'
     }
     return '-'
-  }, [nextPrizeCoinTypeId, nextPrizeAmount])
+  }, [nextPrizeCoinTypeId, nextPrizeAmount, prizeType])
 
   const firstPrizeAmountText = useMemo(() => {
     if (firstPrizeCoinTypeId === COIN_TYPE.CASH && firstPrizeAmount) {
-      return `₹${convertNumberToCommasKLC(firstPrizeAmount, true, false, true)}`
+      return getFormattedPrize(firstPrizeAmount, prizeType)
     } else if (firstPrizeCoinTypeId === COIN_TYPE.TICKET) {
       return 'Ticket'
     }
     return '-'
-  }, [firstPrizeCoinTypeId, firstPrizeAmount])
+  }, [firstPrizeCoinTypeId, firstPrizeAmount, prizeType])
 
   const isBB = table?.isStackBB
   const formattedLargestStake =
@@ -214,7 +217,8 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
     nextPayJumpAmount,
     nextPayJumpRank,
     nextPayJumpCoinTypeId,
-    bubbleProtectedPlaces
+    bubbleProtectedPlaces,
+    prizeType
   )
 
   return (
@@ -286,7 +290,7 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
           <View style={styles.InnerContainer}>
             <View style={styles.PrizeRowContainer}>
               <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.totalPrize}</CustomFastText>
-              <CustomFastText style={[styles.Contents, styles.Prize]}>{`₹${convertNumberToCommasKLC(totalPrizePool, true, false, true)}`}</CustomFastText>
+              <CustomFastText style={[styles.Contents, styles.Prize]}>{getFormattedPrize(totalPrizePool, prizeType)}</CustomFastText>
             </View>
             <View style={styles.PrizeRowContainer}>
               <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.firstPrize}</CustomFastText>

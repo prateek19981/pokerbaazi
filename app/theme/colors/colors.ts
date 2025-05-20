@@ -5,6 +5,10 @@ import { pokerTableColors } from './poker-table/colors.pokertable'
 const colorsSchool = Device.isSchool ? require('./school/colors.school').colors : {}
 const colorsFree = Device.isFree ? require('./free/colors.free').colors : {}
 
+export type ThemeColorType = {
+  palette: typeof palette
+} & Record<string, string>
+
 /**
  * Roles for colors.  Prefer using these over the palette.  It makes it easier
  * to change things.
@@ -14,7 +18,7 @@ const colorsFree = Device.isFree ? require('./free/colors.free').colors : {}
  * If you have a specific use-case, like a spinner color.  It makes more sense to
  * put that in the <Spinner /> assets.
  */
-export const colors = {
+export const colors: ThemeColorType = {
 
   /**
    * The palette is available to use, but prefer using the name.

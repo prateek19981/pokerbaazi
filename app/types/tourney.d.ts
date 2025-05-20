@@ -55,4 +55,5 @@ type TourneyType = {
   tabs?: number[]
   roomName?: string
   trophyIcon?: string
+  tournamentType?: string
 }

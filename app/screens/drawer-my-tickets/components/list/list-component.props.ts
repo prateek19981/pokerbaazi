@@ -10,6 +10,7 @@ interface TicketListProps {
   tickets?: Array<string>
   refundableAmount?: number
   isRefundable?: boolean
+  consumedTotal?: string
 }
 
 export interface ListComponentProps {

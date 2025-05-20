@@ -5,7 +5,7 @@ import { TOURNEY_LIST_STATUS } from '@constants'
 import { useFocusEffect } from '@react-navigation/native'
 import { useTheme } from '@theme'
 
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, getFormattedPrize } from '@utils'
 import React, { FC, useCallback, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { ContentObject, ListHeader } from '../list-header/list-header'
@@ -13,6 +13,7 @@ import { TabLoader } from '../tab-loader/tab-loader'
 import { TabScreenProps } from '../tab-screen.props'
 
 import { ITEM_HEIGHT, makeStyles } from './prize.styles'
+import { TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services/connector-sfs/constants'
 
 export const Prize: FC<TabScreenProps> = (props) => {
   const { colors, isDark } = useTheme()
@@ -35,9 +36,12 @@ export const Prize: FC<TabScreenProps> = (props) => {
     reentryRebuyCount = 0,
     remainingPlayerCount = 0,
     totalPrizePool = 0,
-    tourneyDesc = ''
+    tourneyDesc = '',
+    prizeType,
+    tournamentTypeId
   } = dynamicLobbyData
 
+  const isPSL = tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
   const contents: ContentObject[] = []
   const totalEntries = uniquePlayerCount + reentryRebuyCount
   const totalEntriesFormatted = convertNumberToCommasKLC(totalEntries ||  0, false, true, true, false)
@@ -53,11 +57,33 @@ export const Prize: FC<TabScreenProps> = (props) => {
     contents.push({ value: String(totalEntriesFormatted), label: 'Total Entries', image: getImage('entries_icon_v2') })
   }
 
-  const totalPrizeAmount = convertNumberToCommasKLC(totalPrizePool || '-', true, false, true, false)
+  // const totalPrizeAmount = convertNumberToCommasKLC(totalPrizePool || '-', true, false, true, false)
+  const totalPrizeAmount = getFormattedPrize(totalPrizePool || '-', prizeType, false, true, false)
   contents.push({ value: String(totalPrizeAmount), label: 'Prize Pool', image: getImage('prize_icon_v2') })
 
   const paidPlacesCount = convertNumberToCommasKLC(paidPlaces || '-', false, true, true, false)
   contents.push({ value: String(paidPlacesCount), label: 'Places Paid', image: getImage('paid_icon_v2') })
+
+  const PrizeItemRenderer = useCallback(({ item }): React.JSX.Element => {
+    if (isPSL) {
+      return <CustomFastText style={styles.TextPrimaryBlack}>{getFormattedPrize(
+        +item.amount,
+        prizeType,
+        false,
+        true
+      )}</CustomFastText>
+    } else {
+      return <>
+        <CustomImage style={styles.MoneyIconStyle} source={getImage('money_icon_v2')} contentFit={'contain'} />
+        <CustomFastText style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(
+          +item.amount,
+          true,
+          false,
+          true
+        )}`}</CustomFastText>
+      </>
+    }
+  }, [isPSL, prizeType])
 
   const renderItem = useCallback(({ item }: { item: IClubbedPrizeListData }) => {
     const isPodium = [1, 2, 3].includes(Number(item.rank))
@@ -83,13 +109,7 @@ export const Prize: FC<TabScreenProps> = (props) => {
           )
           : (
             <View style={styles.ThirdItemRowContent}>
-              <CustomImage style={styles.MoneyIconStyle} source={getImage('money_icon_v2')} contentFit={'contain'} />
-              <CustomFastText style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(
-                +item.amount,
-                true,
-                false,
-                true
-              )}`}</CustomFastText>
+              <PrizeItemRenderer item={item} />
             </View>
           )}
       </CustomShadowedView>

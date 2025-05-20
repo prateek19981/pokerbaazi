@@ -10,7 +10,7 @@ import {
 import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, onPressInfo } from '@components'
 import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, getFormattedPrize } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FC, JSX, useCallback, useMemo } from 'react'
 import { View } from 'react-native'
@@ -54,7 +54,8 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     isTournamentPrizePoolOverlay = false,
     prizePoolAdjustmentAmount = 0,
     metaData = DEFAULT_META_DATA,
-    isBubbleProtectionAllowed = false
+    isBubbleProtectionAllowed = false,
+    prizeType
   } = dynamicLobbyData
 
   const clubbedPrizeList: IClubbedPrizeListData[] = tourneyDetails?.clubbedPrizeList?.length
@@ -138,7 +139,7 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
 
   if ((firstPrizeCoinTypeId === COIN_TYPE.TICKET || firstPrizeAmount)) {
     rowContents.push({
-      value: firstPrizeCoinTypeId === COIN_TYPE.TICKET ? 'Ticket' : `₹${convertNumberToCommasKLC(firstPrizeAmount, true, true, true)}`,
+      value: firstPrizeCoinTypeId === COIN_TYPE.TICKET ? 'Ticket' : getFormattedPrize(firstPrizeAmount, prizeType, true),
       label: 'First Prize'
     })
   }
@@ -150,7 +151,7 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
       return (
         <View style={styles.RunTimeModalContainer}>
           {runTimeValues?.map((runTimeValue) => (
-            <View style={styles.RunTimeModalRowContainer}>
+            <View style={styles.RunTimeModalRowContainer} key={runTimeValue.label}>
               <View style={styles.LabelContainer}>
                 <CustomFastText style={styles.Label}>{runTimeValue.label}</CustomFastText>
               </View>

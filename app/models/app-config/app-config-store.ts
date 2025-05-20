@@ -9,7 +9,7 @@ import { withRootStore } from '../extensions'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 export const DEFAULT_SEGMENT_KEY = Device.isFull ? 'base' : 'free'
-
+const pslBannersKeys = ['psls1', 'pslS1', 'psls2', 'psls3', 'psls4', 'psls5', 'psls6']
 export const getActiveBanners = (banners: DeeplinkNavigationDataType[]): DeeplinkNavigationDataType[] => banners.filter((banner) => {
 
   try {
@@ -43,6 +43,17 @@ export const getActiveBanners = (banners: DeeplinkNavigationDataType[]): Deeplin
   }
   return false
 })
+
+const parsePslBanners = (data): object => {
+  const result = {}
+  pslBannersKeys.forEach((bannerKey) => {
+    if (data[bannerKey]) {
+      const season = bannerKey.slice(-2).toUpperCase()
+      result[season] = getActiveBanners(data[bannerKey])?.map(item => item?.imageUri)
+    }
+  })
+  return result
+}
 
 const appStaticActions = (self: any) => ({
   fetchConfig: flow(function *(segmentKey = DEFAULT_SEGMENT_KEY) {
@@ -162,7 +173,7 @@ const appStaticActions = (self: any) => ({
         }
 
         self.homeBanners = homeBanners
-
+        self.pslBanners = parsePslBanners(data)
       }
     } catch (err) {
       Logger.error(`Fetch app config: ${err}`, err)
@@ -266,7 +277,8 @@ export const AppConfigData = {
   npsRankBanner: [],
   npsLeaderboard: [],
   npsBannerSpace: [],
-  npsVideoBanner: []
+  npsVideoBanner: [],
+  pslBanners: {}
 }
 
 export const AppConfigModel = types
@@ -312,7 +324,8 @@ export const AppConfigModel = types
     npsRankBanner: types.maybe(types.frozen()),
     npsLeaderboard: types.maybe(types.frozen()),
     npsBannerSpace: types.maybe(types.frozen()),
-    npsVideoBanner: types.maybe(types.frozen())
+    npsVideoBanner: types.maybe(types.frozen()),
+    pslBanners: types.maybe(types.frozen())
   })
   .actions(appStaticActions)
   .extend(withRootStore)

@@ -135,9 +135,8 @@ export * from './trophy-and-cabinets/trophy-and-cabinet.styles.ts'
 export * from './poker-tv-categories'
 export * from './trophy-events'
 export * from './aic-congratulations'
-
 export * from './datadog-wrapper/datadog-wrapper'
-
+export * from './psl'
 export const AllScreens = [
   // App Launch Screens
   'AppLaunchMain',

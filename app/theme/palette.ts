@@ -213,6 +213,8 @@ export const palette = {
   grey09: 'rgba(233, 233, 233, 0.09)',
   grey040: 'rgba(233, 233, 233, 0.40)',
   grey004: 'rgba(250, 230, 143, 0.04)',
+  grey5B5: '#5B5B5B',
+  greyDA: '#DADADA',
 
   whiteF2F: '#F2F6FF',
   whiteF6F: '#F6F6EF',
@@ -858,6 +860,7 @@ export const palette = {
   green137: '#284137',
   green366: '#36696A',
   green12: 'rgba(34, 195, 71, 0.12)',
+  green3F8: '#3F8765',
 
   blue546: 'rgba(54, 67, 107, 0)',
   blue52: 'rgba(52, 91, 221, 0)',
@@ -1154,6 +1157,10 @@ export const palette = {
   blueC8: '#C8D3EE',
   blueF3: '#F3F5FF',
   blue1013: '#101329',
+  blue044: '#04438D',
+  blueB5D: '#B5D4F9',
+  blueC6D: '#C6DCE9',
+  blue253: '#25395B33',
 
   red213: 'rgba(213, 54, 73, 0.08)',
   red254: 'rgba(254, 106, 141, 0.16)',
@@ -1547,6 +1554,8 @@ export const palette = {
   blue47D: '#47D3FF',
   blue3B41: '#3B4145',
   blue0A2: '#0A298F',
+  blue7BB: '#7BB3F5',
+  blue7C8: '#7C88B3',
 
   royalBlue: '#003775',
   silver: '#5D5D5D',
@@ -1662,6 +1671,7 @@ export const palette = {
   redFAD: '#FADFE2',
   red35: '#351803',
   red6A3: '#6A3106',
+  redC16: '#C16448',
   balck723: '#272723',
 
   grey001: 'rgba(255, 255, 255, 0.01)',
@@ -1684,6 +1694,7 @@ export const palette = {
   whiteFB: '#FBF8F1',
   white174: 'rgba(174, 127, 30, 0.1)',
   whiteE8E6: '#E8E6E6',
+  whiteFBFB: '#FBFBFA',
 
   black148: 'rgba(1, 1, 1, 0.48)',
   black024: 'rgba(230, 230, 236, 0.24)',
@@ -1716,5 +1727,30 @@ export const palette = {
   yellowCC: '#CCB483',
   yellowB7: '#B7AD75',
   yellowFEE: '#FEEF75',
-  gray5B: '#5B5B5B'
+  gray5B: '#5B5B5B',
+  blueDE: '#7BA1DE',
+  blue8D: '#04438D',
+  gray3A: '#3A3A3A',
+  hotstarLiteBlue: '#029EFE',
+  hotstarBlue: '#6945E2',
+  hotstarPink: '#E9098E',
+  grayDA: '#DADADA',
+  grayEF: '#EFEFEF',
+  orange48: '#C16448',
+  blueF9: '#B5D4F9',
+  blue7B: '#7BB3F5',
+  blueABC: '#055ABC',
+  blueD5E: '#022D5E',
+  white32: 'rgba(255, 255, 255, 0.32)',
+  yellow71: '#F8DF71',
+  whiteShadow: 'rgba(179, 189, 202, 0.12)',
+  grayB1: '#AAACB1',
+
+  //PSL Rank gradient
+  goldGradient: 'rgba(209, 133, 29, 0.15)',
+  silverGradient: 'rgba(87, 86, 107, 0.15)',
+  bronzeGradient: 'rgba(157, 72, 32, 0.15)',
+  blueGradient: 'rgba(6, 112, 235, 0.15)',
+  whiteGradient: 'rgba(255, 255, 255, 0.00)'
+
 }

@@ -1,7 +1,7 @@
 import { AvatarImageType } from '@assets'
 import { HeaderIcon } from '@rneui/base/dist/Header/components/HeaderIcon'
 import React, { FC, memo, ReactNode, useRef } from 'react'
-import { ColorValue, ImageStyle, StatusBarProps, StyleProp, TextProps, TextStyle, View, ViewStyle } from 'react-native'
+import { ColorValue, ImageStyle, Insets, StatusBarProps, StyleProp, TextProps, TextStyle, View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -52,11 +52,12 @@ interface BackButtonComponentProps {
   backButtonColor: string
   onBackButtonPress: () => void
   isModal?: boolean
+  hitSlop?: Insets | undefined
 }
 
 const BackButtonComponent: FC<BackButtonComponentProps> = (props) => {
 
-  const { backButtonColor, onBackButtonPress, isModal } = props
+  const { backButtonColor, onBackButtonPress, isModal, hitSlop } = props
   const { isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -66,7 +67,7 @@ const BackButtonComponent: FC<BackButtonComponentProps> = (props) => {
     size={34}
     color={backButtonColor}
     style={styles.IconBack}
-    hitSlop={styles.IconBackHitSlop}
+    hitSlop={hitSlop ? hitSlop : styles.IconBackHitSlop}
   />)
 }
 
@@ -179,10 +180,11 @@ interface HeaderLeftComponentProps {
   backButtonColor?: string
   onBackButtonPress?: () => void
   onUserAvatarPress?: () => void
+  hitSlop?: Insets | undefined
 }
 
 const HeaderLeftComponent: FC<HeaderLeftComponentProps> = observer((props) => {
-  const { avatarImage, showBackButton = true, backButtonColor = colors.headerTitleColor, onBackButtonPress, isModal, onUserAvatarPress } = props
+  const { avatarImage, showBackButton = true, backButtonColor = colors.headerTitleColor, onBackButtonPress, isModal, onUserAvatarPress, hitSlop } = props
   const navigation = useNavigation()
   const store = useStores()
 
@@ -202,7 +204,7 @@ const HeaderLeftComponent: FC<HeaderLeftComponentProps> = observer((props) => {
   return (
     ((avatarImage && !Device.isFull) && <FreeUserAvatarComponent onAvatarPress={onAvatarPress} isUsernameChangeAllowed={isUsernameChangeAllowed} {...props} />) ||
     (avatarImage && <UserAvatarComponent onAvatarPress={onAvatarPress} isUsernameChangeAllowed={isUsernameChangeAllowed} {...props} />) ||
-    (showBackButton && <BackButtonComponent backButtonColor={backButtonColor} onBackButtonPress={onBackButtonPress || navigation.goBack} isModal={isModal}/>)
+    (showBackButton && <BackButtonComponent hitSlop={props.hitSlop} backButtonColor={backButtonColor} onBackButtonPress={onBackButtonPress || navigation.goBack} isModal={isModal}/>)
   )
 })
 

@@ -9,7 +9,7 @@ import { useNavigation } from '@react-navigation/core'
 import { useFocusEffect } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { getFormattedPrize, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FC, useCallback, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
@@ -66,7 +66,8 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
     remainingPlayerCount = 0,
     totalPrizePool = 0,
     paidPlaces = 0,
-    startingStack = 0
+    startingStack = 0,
+    prizeType
   } = dynamicLobbyData
 
   const onBBToggle = useRef(() => {
@@ -95,7 +96,7 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
     contents.push({ value: String(totalEntriesFormatted), label: 'Total Entries', image: getImage('entries_icon_v2') })
   }
 
-  const totalPrizeAmount = convertNumberToCommasKLC(totalPrizePool || '-', true, false, true, false)
+  const totalPrizeAmount = getFormattedPrize(totalPrizePool || '-', prizeType, false, true, false)
   contents.push({ value: String(totalPrizeAmount), label: 'Prize Pool', image: getImage('prize_icon_v2') })
 
   const paidPlacesCount = convertNumberToCommasKLC(paidPlaces || '-', false, true, true, false)

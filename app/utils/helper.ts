@@ -79,3 +79,16 @@ export const ellipsizeString = (text: string, maxLength = 10, suffix = '...'): s
   }
   return text
 }
+
+export const getArrayChunk = (inputArray: [], chunkSize = 2) => {
+  const resultArray: [][] = []
+  const result = inputArray.reduce((resultArray, item, index) => {
+    const chunkIndex = Math.floor(index / chunkSize)
+    if (!resultArray[chunkIndex]) {
+      resultArray[chunkIndex] = []
+    }
+    resultArray[chunkIndex].push(item)
+    return resultArray
+  }, resultArray)
+  return result
+}

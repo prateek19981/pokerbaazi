@@ -1,0 +1,311 @@
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-psl-data.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-psl-data.ts
+new file mode 100644
+index 0000000..722c3bb
+--- /dev/null
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-psl-data.ts
+@@ -0,0 +1,28 @@
++import ApiService from '../network/api-service'
++import { API_PATH } from '../network/api-constants'
++import { config } from '../config'
++
++export class GetPSLData implements BaseApiHandler {
++  /**
++   * Function to invoke GET API to fetch data for PSL Tournaments.
++   */
++  async invoke(): Promise<APIResult> {
++    const result = await ApiService.getInstance().get(
++      API_PATH.GET_PSL_DATA,
++      {
++        baseURL: config.API_BASE_URL,
++        transformResponse: GetPSLData.transformResponse
++      }
++    )
++    const { data = {}, kind = '' } = result
++    return { kind, msg: data }
++  }
++
++  static transformResponse(response: GetPSLListingResponse) {
++    const { data } = response?.response ?? {}
++    return {
++      status: response?.status ?? null,
++      data: data?.psl ?? {}
++    }
++  }
++}
+\ No newline at end of file
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-psl-leaderboard.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-psl-leaderboard.ts
+new file mode 100644
+index 0000000..9fde918
+--- /dev/null
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-psl-leaderboard.ts
+@@ -0,0 +1,54 @@
++import ApiService from '../network/api-service'
++import { API_OK, API_PATH } from '../network/api-constants'
++import { getQueryString } from '../utils'
++import { config } from '../config'
++
++export class GetPSLLeaderboard implements BaseApiHandler {
++  /**
++   * @param payload 
++   * @param transformResponse 
++   * @returns 
++   */
++  async invoke(payload: PSLLeaderBoardPayload, transformResponse?: TransformResponseType): Promise<APIResult> {
++    const queryString = getQueryString(payload)
++    const result = await ApiService.getInstance().get(
++      `${API_PATH.GET_PSL_LEADERBOARD_DATA}?${queryString}`,
++      {
++        baseURL: config.API_BASE_URL,
++        transformResponse: transformResponse ? transformResponse : this.transformResponse,
++      },
++    )
++    return {
++      kind: API_OK,
++      msg: result?.data,
++    }
++  }
++
++  transformResponse = ({ response }): PSLLeaderBoardResponse => {
++    let result = {
++      currentUser: {},
++      leaderBoard: []
++    }
++    result.currentUser =  this.leaderBoardItemMapper(response?.data?.current_user ?? {})
++    result.leaderBoard = response?.data?.users?.map((item) => {
++      return this.leaderBoardItemMapper(item ?? {})
++    })
++    return result as PSLLeaderBoardResponse
++  }
++
++  keyMap = {
++    "rank": "rank",
++    "tournaments_played": "noOfGames",
++    "user_id": "userId",
++    "username": "userName",
++    "points": "points",
++  }
++
++  leaderBoardItemMapper = (item): LeaderBoardItem  => {
++    let result = {}
++    Object.keys(this.keyMap).forEach((key) => {
++      result[this.keyMap[key]] = item[key]
++    })
++    return result as LeaderBoardItem
++  }
++}
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-user-tickets.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-user-tickets.ts
+index 04875fb..9529458 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-user-tickets.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-user-tickets.ts
+@@ -43,6 +43,7 @@ export class GetUserTickets implements BaseApiHandler {
+           tickets,
+           is_refundable: isRefundable,
+           refundable_amount: refundableAmount,
++          consumed_total: consumedTotal
+         } = response.data.tournaments[id]
+         const newTickets = tickets.map((item) => ({
+           ticketId: item.ticket_id,
+@@ -61,6 +62,7 @@ export class GetUserTickets implements BaseApiHandler {
+           tickets: newTickets,
+           refundableAmount,
+           isRefundable,
++          consumedTotal
+         }
+       }
+       return { tournamentList, totalRecords: response.data.total_records }
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/post-claim-psl-ticket.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-claim-psl-ticket.ts
+new file mode 100644
+index 0000000..b1d1478
+--- /dev/null
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-claim-psl-ticket.ts
+@@ -0,0 +1,30 @@
++import ApiService from '../network/api-service'
++import { API_PATH } from '../network/api-constants'
++import { config } from "../config";
++
++export class PostClaimPSLTicket implements BaseApiHandler {
++  /**
++   * Function to invoke POST API to claim ticket for PSL Tournaments.
++   */
++  async invoke(): Promise<APIResult> {
++    const result = await ApiService.getInstance().post(
++      API_PATH.POST_CLAIM_PSL_TICKET,
++      null,
++      {
++        baseURL: config.API_BASE_URL,
++        transformResponse: PostClaimPSLTicket.transformResponse,
++      }    
++    )
++    const { data = {}, kind = '' } = result
++    return { kind, msg: data }
++  }
++
++  static transformResponse(response: PostClaimPSLTicketResponse) {
++    const { data } = response ?? {}
++    return {
++      isSuccess: data.success,
++      totalTickets: data.ticketsList?.length ?? 0,
++      message: data.message
++    }
++  }
++}
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+index 749bbb0..4a7377f 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+@@ -341,6 +341,11 @@ export const API_PATH = {
+ 
+   GET_NPS_POST_STATIC_DETAILS: '/custom_json/npc_post_2025.json',
+   POST_TICKET_REFUND: '/user/refundTicket',
++
++  //PSL
++  POST_CLAIM_PSL_TICKET: '/bff/v1/psl/issue-tickets',
++  GET_PSL_DATA: '/bff/v1/psl/listing',
++  GET_PSL_LEADERBOARD_DATA: '/promotion/v3/leaderboard/users'
+ }
+ 
+ // Axios config
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api.ts b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+index c3792c4..7f4c424 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+@@ -296,6 +296,9 @@ import { GetTournamentHandDetails } from '../api-invokes/get-tournament-hand-det
+ import { GetPokerTvHomeDataV2 } from '../api-invokes/get-poker-tv-home-data-v2'
+ import { GetPokerTvFloaterData } from '../api-invokes/get-poker-tv-floater-button'
+ import { GetPokerTvSeriesGroupData } from '../api-invokes/get-poker-tv-series-group-data'
++import { PostClaimPSLTicket } from '@baazi-games/js-api-services/src/api-invokes/post-claim-psl-ticket'
++import { GetPSLData } from '@baazi-games/js-api-services/src/api-invokes/get-psl-data'
++import { GetPSLLeaderboard } from '@baazi-games/js-api-services/src/api-invokes/get-psl-leaderboard'
+ 
+ /**
+  * Manages all requests to the API.
+@@ -2286,4 +2289,24 @@ export class Api {
+   static async getAicPackageList(transformResponse?: TransformResponseType): Promise<APIResult> {
+     return new GetAicPackageList().invoke(transformResponse)
+   }
++
++  /*
++  * Post Claim PSL Tickets 
++  */
++  static async postClaimPSLTickets(): Promise<APIResult> {
++    return new PostClaimPSLTicket().invoke()
++  }
++
++  /*
++  * Get PSL Listing and Eligibility
++  */
++  static async getPSLData(): Promise<APIResult> {
++    return new GetPSLData().invoke()
++  }
++  /*
++  * Get PSL Listing and Eligibility
++  */
++  static async getPSLLeaderboard(payload: PSLLeaderBoardPayload): Promise<APIResult> {
++    return new GetPSLLeaderboard().invoke(payload)
++  }
+ }
+diff --git a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+index 94bf70b..f91cf21 100644
+--- a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
++++ b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+@@ -3871,3 +3871,99 @@ interface UserCabinet {
+   arrangedTrophies: []
+   unArrangedTrophies: []
+ }
++
++interface PSLTicketType {
++  id: number
++  isRefundable: boolean,
++  totalValue: number,
++  ticketName: string,
++  ticketDescription: string,
++  validForTournamentGroupIdsList: number[],
++  validForTournamentIdsList: number[],
++  ticketStatus: number,
++  ticketSource: number,
++  ticketExpiryDate: string,
++  assignedUserId: number,
++  refundableAmount: number,
++  isAutoRegister: boolean,
++  unRegistrationAllowed: boolean,
++  usedForTournamentId: number,
++  updatedBy: string,
++  partnerId: number,
++  uuid: string,
++  createdDate: string,
++  internalReferenceNo: string,
++  ticketType: number, // 3
++  isPromotional: boolean,
++  metainfo: string
++}
++
++type PostClaimPSLTicketResponse = {
++  status: string,
++  data: {
++    success: boolean,
++    message: string,
++    requestId: string,
++    timestamp: string,
++    ticketsList: PSLTicketType[]
++  }
++}
++
++interface PSLQualifier {
++  tourneyId: number
++  isNGE: boolean
++  lateRegEndTime: number
++  lobbyName: string
++  serverUrl: string
++  startTime: number
++  status: string
++  userTournamentStatus: string
++  tourneyName: string
++  tourneyShortName: string
++  serverId: null | number
++  startDate: string // e.g. 5/15/2025, 7:40:18 AM
++  description: string
++}
++
++type GetPSLListingResponse = {
++  status: string,
++  apiVersion: string,
++  apiCode: number,
++  response: {
++    response_id: string
++    data: {
++      psl: {
++        userEligible: boolean,
++        userTickets: {
++          isClaimed: boolean,
++          total: number,
++          completed: number,
++          registered: number,
++          unused: number
++        } | null,
++        qualifiers: PSLQualifier[],
++        userRank: number | null,
++        totalParticipation:number | null,
++        userPoints: number | null,
++        isQualifiedForAuction: boolean
++      }
++    }
++  }
++}
++
++interface PSLLeaderBoardPayload {
++  leaderboard_id: number
++}
++
++interface LeaderBoardItem {
++  rank: number | null
++  userName: string
++  userId: number | string
++  noOfGames: number | null
++  points: number | null
++}
++
++interface PSLLeaderBoardResponse {
++  currentUser: LeaderBoardItem
++  leaderBoard: LeaderBoardItem[]
++}
+\ No newline at end of file

@@ -46,6 +46,7 @@ import { colors } from '@theme'
 import { getScreen } from '@screens'
 import { TdsDeductionModal } from '../../screens/tax-ledger-reset/components/tds-deduction-modal/tds-deduction-modal'
 import { getPokerShotStack } from '@baazi-games/poker-shots/app/navigation/app-navigator'
+import { PSLTopNav } from '../psl-navigator'
 
 const LobbyStack = createNativeStackNavigator()
 const LobbyTabs = createBottomTabNavigator()
@@ -520,6 +521,11 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="OfcPromotionScreen" component={Screens.OfcPromotionScreen} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="AllOfcPromotions" component={Screens.AllOfcScreen} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="MSite" component={Screens.LobbyMSite} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PSL" component={PSLTopNav} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PSLLeaderBoard" component={Screens.PSLLeaderboard} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PSLFaqs" component={Screens.PSLFaqs} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PSLTerms" component={Screens.PSLTerms} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PSLAuctionInfo" component={Screens.PSLAuctionInfo} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="RaiseABug" getComponent={() => getScreen('RaiseABug')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="SplashHandSection" component={Screens.SplashHandSection} options={styles.mainScreenConfig} />
 

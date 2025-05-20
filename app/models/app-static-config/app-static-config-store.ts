@@ -112,6 +112,7 @@ import { pbUpgradeConfig } from './pb-upgrade-config.ts'
 import { splashThePotV2Config } from './splash-the-pot-v2-config.ts'
 import { lobbyDrawerConfig } from './static-lobby-drawer-config'
 import { tableThemeConfig } from './table-theme-config.ts'
+import { pslConfig } from './psl-config.ts'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -224,7 +225,8 @@ export const AppStaticConfigData = {
   ticketRefundConfig,
   messageConfig,
   pbUpgradeConfig,
-  lobbyDrawerConfig
+  lobbyDrawerConfig,
+  pslConfig
 }
 
 export enum AppTheme {
@@ -507,7 +509,8 @@ export const AppStaticConfigModel = types
     messageConfig: types.frozen(AppStaticConfigData.messageConfig),
     pbUpgradeConfig: types.frozen(AppStaticConfigData.pbUpgradeConfig),
     lobbyDrawerConfig: types.frozen(AppStaticConfigData.lobbyDrawerConfig),
-    tableThemeConfig: types.frozen(AppStaticConfigData.tableThemeConfig)
+    tableThemeConfig: types.frozen(AppStaticConfigData.tableThemeConfig),
+    pslConfig: types.frozen(AppStaticConfigData.pslConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

@@ -79,7 +79,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
                   <View style={styles.Arrow} hitSlop={styles.ArrowPosition} />
                 </View>
                 <View style={styles.TicketRemainingContainer}>
-                  <CustomText style={styles.TicketRemaining}>{item.tickets && item.tickets.length} available</CustomText>
+                  <CustomText style={styles.TicketRemaining}>{item?.consumedTotal  ? item.consumedTotal : item.tickets && item.tickets.length} available</CustomText>
                 </View>
               </>
             )}

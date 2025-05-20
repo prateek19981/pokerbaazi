@@ -1,7 +1,7 @@
 import React, { FC, memo, useMemo } from 'react'
 import { View } from 'react-native'
 
-import { CustomPlotlineWidget, MissionsHomeProgressCard, PersonalisedTargetsHomeScreenTileV2, RecentlyPlayedGames, SngListCompact, UpdateUsernameBanner } from '@components'
+import { CustomPlotlineWidget, MissionsHomeProgressCard, PersonalisedTargetsHomeScreenTileV2, PSLWidget, RecentlyPlayedGames, SngListCompact, UpdateUsernameBanner } from '@components'
 import { HOME_SECTIONS } from '@constants'
 
 import { HomeScreenSectionBody } from '../home-screen-section-body'
@@ -212,6 +212,9 @@ const HomeScreenSectionComponent: FC<HomeScreenSectionProps> = (props) => {
             PlotlineWidgetBottom={PlotlineWidgetBottom}
           />
         )
+
+      case HOME_SECTIONS.PSL_WIDGET:
+        return <PSLWidget isPSLHome={false} containerStyle={section.sectionStyle}/>
 
       default:
         if (homeBanners[section.itemsKey]?.length || section.force) {

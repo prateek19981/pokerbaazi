@@ -1014,7 +1014,50 @@ export const AllImages = [
   'image_the_moneymaker_rupee_icon',
   'image_the_moneymaker_cash_icon',
   'image_the_moneymaker_winners_empty_list',
-  'image_the_moneymaker_deal'
+  'image_the_moneymaker_deal',
+
+  // PSL 2025
+  'psl_logo',
+  'psl_auction_stream',
+  'psl_down_rank',
+  'psl_golden_ticket',
+  'psl_gradient_title',
+  'psl_leaderboard_badge',
+  'psl_pillar',
+  'psl_same_rank',
+  'psl_ticket',
+  'psl_timeline_auction',
+  'psl_timeline_qualifier',
+  'psl_timeline_ticket',
+  'psl_timeline_trophy',
+  'psl_trophy',
+  'psl_up_rank',
+  'psl_widget_bg_image1',
+  'psl_widget_bg_image2',
+  'psl_star_badge',
+  'psl_main_banner',
+  'psl_qualifier_bg',
+  'psl_floating_button',
+  'psl_claim_modal_ticket',
+  'psl_claim_season',
+  'psl_claim_bg_image',
+  'psl_team_locked_bg',
+  'psl_team_lock',
+  'psl_banner_s101',
+  'psl_team_logo_bg',
+  'psl_about_auction',
+  'psl_free_pass',
+  'psl_league',
+  'psl_teams',
+  'psl_virtual_matches',
+  'psl_bengaluru',
+  'psl_deccan',
+  'psl_mumbai',
+  'psl_lucknow',
+  'psl_gujarat',
+  'psl_kolkata',
+  'psl_jiostar',
+  'avatar_placeholder'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -1980,6 +2023,49 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'learn_tab_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/learn-tab-icon.webp`)
     case 'learn_tab_icon_focused': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/learn-tab-icon-focused.webp`)
     case 'learn_widget_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-tv/learn-widget-image.webp`)
+
+    //PSL 2025
+    case 'psl_auction_stream': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-auction-stream.webp`)
+    case 'psl_down_rank': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-down-rank.webp`)
+    case 'psl_golden_ticket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-golden-ticket.webp`)
+    case 'psl_gradient_title':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-gradient-title.webp`)
+    case 'psl_leaderboard_badge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-leaderboard-badge.webp`)
+    case 'psl_pillar': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-pillar.webp`)
+    case 'psl_same_rank': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-same-rank.webp`)
+    case 'psl_ticket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-ticket.webp`)
+    case 'psl_timeline_auction': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-timeline-auction.webp`)
+    case 'psl_timeline_qualifier': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-timeline-qualifier.webp`)
+    case 'psl_timeline_ticket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-timeline-ticket.webp`)
+    case 'psl_timeline_trophy': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-timeline-trophy.webp`)
+    case 'psl_trophy': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-trophy.webp`)
+    case 'psl_up_rank': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-up-rank.webp`)
+    case 'psl_widget_bg_image1': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-widget-bg-image1.webp`)
+    case 'psl_widget_bg_image2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-widget-bg-image2.webp`)
+    case 'psl_star_badge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-star-badge.webp`)
+    case 'psl_main_banner': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-main-banner.webp`)
+    case 'psl_qualifier_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-qualifier-bg.webp`)
+    case 'psl_floating_button': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-floating-button.webp`)
+    case 'psl_claim_modal_ticket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-claim-modal-ticket.webp`)
+    case 'psl_claim_season': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-claim-season.webp`)
+    case 'psl_claim_bg_image': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-claim-bg-image.webp`)
+    case 'psl_team_locked_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-team-locked-bg.webp`)
+    case 'psl_team_lock': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-lock.webp`)
+    case 'psl_banner_s101': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-banner-s101.webp`)
+    case 'psl_team_logo_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-team-logo-bg.webp`)
+    case 'avatar_placeholder': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/avatar-placeholder.webp`)
+    case 'psl_logo': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-logo.webp`)
+    case 'psl_about_auction': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-about-auction.webp`)
+    case 'psl_free_pass': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-free-pass.webp`)
+    case 'psl_league': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-league.webp`)
+    case 'psl_teams': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-teams.webp`)
+    case 'psl_virtual_matches': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-virtual-matches.webp`)
+    case 'psl_bengaluru':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-bengaluru.webp`)
+    case 'psl_deccan':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-deccan.webp`)
+    case 'psl_mumbai':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-mumbai.webp`)
+    case 'psl_lucknow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-lucknow.webp`)
+    case 'psl_gujarat': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-gujarat.webp`)
+    case 'psl_kolkata': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-kolkata.webp`)
+    case 'psl_jiostar': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-jiostar.webp`)
 
     default: return null
   }

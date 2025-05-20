@@ -13,6 +13,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler'
 
 import { CustomFastText, CustomImage } from '../../../../custom-native-components'
 import { makeStyles } from '../../tourney-list-item.styles'
+import { TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services/connector-sfs/constants'
 
 interface IFirstPrizeTicketProps {
   prize: number | string | boolean
@@ -46,7 +47,7 @@ const FirstPrizeTicket: FC<IFirstPrizeTicketProps> = (props) => {
   )
 }
 
-const FirstPrizeAmount = ({ firstRankPrize }): JSX.Element | null => {
+const FirstPrizeAmount = ({ firstRankPrize, isPoints }): JSX.Element | null => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   if (!firstRankPrize) return null
@@ -54,7 +55,7 @@ const FirstPrizeAmount = ({ firstRankPrize }): JSX.Element | null => {
   return (
     <>
       <CustomImage style={styles.FirstPrizeIcon} source={getImage('first_rank_icon_yellow_fill')} />
-      <CustomFastText style={styles.FirstPrizeText}>{`₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`}</CustomFastText>
+      <CustomFastText style={styles.FirstPrizeText}>{`${isPoints ? '' : '₹'}${convertNumberToCommasKLC(firstRankPrize, false, true, true)}${isPoints ? ' pts' : ''}`}</CustomFastText>
     </>
   )
 }
@@ -185,13 +186,14 @@ const BottomContainerDataComponent: FC<BottomContainerDataProps> = (props) => {
     isRightTextAllowed && satelliteCount > 0 ? `${satelliteCount} ${isFinalDay ? 'qualifier' : 'satellite'}${satelliteCount > 1 ? 's' : ''}` : ''
 
   const timeHelperText = isRightTextAllowed ? getTimeHelperText(Number(completionTime || 0), timeHelperTemplate, timeHelperTemplateReplaceKey) : ''
+  const isPSLTourney = tourney?.tournamentType === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
 
   return (
     <View style={styles.CardBottomContainer}>
       <View testID={`${testID}-footer-left`} style={styles.CardBottomFirstPrize}>
         {isPrizeTicket
           ? <FirstPrizeTicket prize={prize} isMultiDay={isMultiDay} />
-          : <FirstPrizeAmount firstRankPrize={firstRankPrize} />
+          : <FirstPrizeAmount firstRankPrize={firstRankPrize} isPoints={isPSLTourney}/>
         }
       </View>
       <View testID={`${testID}-footer-right`} style={styles.CardBottomRightContainer}>
