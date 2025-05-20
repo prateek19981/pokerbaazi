@@ -9,6 +9,7 @@ const __dirname = path.dirname('./') + '/pokerbaazi-mobile-app'
 const packageFile = path.resolve(__dirname, '../package.json')
 const packageLock = path.resolve(__dirname, '../package-lock.json')
 const historyFile = path.resolve(__dirname, '../app/config/history.json')
+const historyFreeFile = path.resolve(__dirname, '../app/config/history-free.json')
 const deployFile = path.resolve(__dirname, '../app/config/deploy.json')
 const deployScript = path.resolve(__dirname, '../bin/deploy.mjs')
 const buildGradleFile = path.resolve(__dirname, '../android/app/build.gradle')
@@ -20,6 +21,8 @@ const expoPlistPath = path.resolve(__dirname, '../ios/Supporting/Expo.plist')
 const COMMIT_MSG = 'BUILD: $VERSION$'
 const APK_STAGING_URL = 'https://mobile.alphabetabox.com/sources/$TYPE$/PokerBaazi-$TYPE$-$VERSION$.apk'
 const APK_RELEASE_URL = 'https://mobile.pokerbaazi.com/sources/PokerBaazi-$TYPE$-$VERSION$.apk'
+const FREE_APK_STAGING_URL = 'https://mobile.alphabetabox.com/sources/free/$TYPE$/PokerBaazi-Free-$TYPE$-$VERSION$.apk'
+const FREE_APK_RELEASE_URL = 'https://play.google.com/store/apps/details?id=com.baazigames.pokerbaazi.practice'
 const IPA_TEST_URL = 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793'
 const IPA_PROD_URL = 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104'
 
@@ -238,6 +241,30 @@ const enquireUser = async () => {
     ]
   })
 
+  if (isRelease) {
+    config.createFreeApp = true
+  } else {
+    config.createFreeApp = await inquirer.select({
+      message: 'Do you also want to deploy Free App?',
+      choices: [
+        { value: false, name: 'No - Free App will not be created'},
+        { value: true, name: 'Yes - Free App will also be created'}
+      ]
+    })
+  }
+
+  if (isRelease) {
+    config.onlyFreeApp = false
+  } else if (config.createFreeApp) {
+    config.onlyFreeApp = await inquirer.select({
+      message: 'Do you also want to deploy Pokerbaazi App?',
+      choices: [
+        { value: false, name: 'Yes - Pokerbaazi app will be created'},
+        { value: true, name: 'No - Pokerbaazi app will not be created'}
+      ]
+    })
+  }
+
   config.changes = (
     await inquirer.editor({
       type: 'editor',
@@ -270,6 +297,7 @@ const  saveChanges =  async () => {
     const packageFileJson = JSON.parse(fs.readFileSync(packageFile))
     const packageLockJson = JSON.parse(fs.readFileSync(packageLock))
     const historyFileJson = JSON.parse(fs.readFileSync(historyFile))
+    const historyFreeFileJson = JSON.parse(fs.readFileSync(historyFreeFile))
     const deployJson = JSON.parse(fs.readFileSync(deployFile))
 
     const isRelease = config.type === 'release'
@@ -296,16 +324,36 @@ const  saveChanges =  async () => {
     }
 
     const APK_URL = isRelease ? APK_RELEASE_URL : APK_STAGING_URL
+    const FREE_APK_URL = isRelease ? FREE_APK_RELEASE_URL : FREE_APK_STAGING_URL
     update.ipa_url = config.type === 'staging-test' ? IPA_TEST_URL : IPA_PROD_URL
     update.apk_url = APK_URL.replaceAll('$TYPE$', config.type).replaceAll('$VERSION$', config.version)
 
     if (isRelease) await updateAndroidBuildVersionCode(config.version)
     if (isHard) await updateBuildRuntimeVersion(config.version)
 
-    const updatedHistoryJson = historyFileJson.filter((historyItem) => historyItem.version.includes('release'))
-    updatedHistoryJson.unshift(update)
+    if (config.createFreeApp) {
+      deployJson.createFreeApp = config.createFreeApp
+      deployJson.onlyFreeApp = config.onlyFreeApp
+      const freeHistoryNewData = {
+        time,
+        version: deployedVersion,
+        targetVersion: config.targetVersion,
+        changes: config.changes,
+        apk_url: FREE_APK_URL.replaceAll('$TYPE$', config.type).replaceAll('$VERSION$', config.version)
+      }
+      const updatedFreeHistoryJson = historyFreeFileJson.filter((historyItem) => historyItem.version.includes('release'))
+      updatedFreeHistoryJson.unshift(freeHistoryNewData)
+      await refreshFile(historyFreeFile, updatedFreeHistoryJson)
+    } else {
+      deployJson.createFreeApp = false
+    }
 
-    await refreshFile(historyFile, updatedHistoryJson)
+    if (!config.onlyFreeApp) {
+      const updatedHistoryJson = historyFileJson.filter((historyItem) => historyItem.version.includes('release'))
+      updatedHistoryJson.unshift(update)
+      await refreshFile(historyFile, updatedHistoryJson)
+    }
+
     await refreshFile(packageLock, packageLockJson)
     await refreshFile(packageFile, packageFileJson)
     await refreshFile(deployFile, deployJson)
@@ -313,7 +361,7 @@ const  saveChanges =  async () => {
     const progressFeedback = setInterval(() => process.stdout.write('.'), 1000)
 
     process.stdout.write(chalk.bold('  Working, please wait '))
-    await execCommand(`git add '${historyFile}' '${packageFile}' '${packageLock}' '${deployFile}' '${deployScript}' '${buildGradleFile}' '${appJsonPath}' '${stringsXmlPath}' '${expoPlistPath}'`)
+    await execCommand(`git add '${historyFile}' '${historyFreeFile}' '${packageFile}' '${packageLock}' '${deployFile}' '${deployScript}' '${buildGradleFile}' '${appJsonPath}' '${stringsXmlPath}' '${expoPlistPath}'`)
     await execCommand(`git commit --no-verify -m '${COMMIT_MSG.replace('$VERSION$', deployedVersion)}'`)
     if (isRelease) {
       await execCommand(`git tag -f -a ${deployedVersion} -m ${config.changes.reduce((res, change) => `${res}' * ${change}\n'`, '')}`)
