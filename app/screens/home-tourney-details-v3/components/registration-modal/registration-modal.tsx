@@ -178,7 +178,7 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
   const showAicWarning = isAICEnabledForTourney && isAICMember && isSubscriptionEnabled
   const isDiscounted = isAICEnabledForTourney && isAICMember && isSubscriptionEnabled && isAicDiscountApplicable
   const isDiscountAvailed = isAICEnabledForTourney && isAICMember && discountAlreadyAvailed
-  const showRegisterWarning = regInlineError.show || !isAicDiscountApplicable
+  const showRegisterWarning = regInlineError.show || (!isAicDiscountApplicable && showAicWarning)
 
   const finalBuyin = isDiscounted && !isDiscountAvailed ? subscribedMemberBuyin : totalBuyin
 

@@ -1,11 +1,14 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const TOURNEY_CARD_TOP_HEIGHT = 106
 export const TOURNEY_MEMBER_CARD_TOP_HEIGHT = TOURNEY_CARD_TOP_HEIGHT + 45
 export const TOURNEY_CARD_BOTTOM_HEIGHT = 28
 export const TOURNEY_CARD_HEIGHT = TOURNEY_CARD_TOP_HEIGHT + TOURNEY_CARD_BOTTOM_HEIGHT
 export const TOURNEY_MEMEBER_CARD_HEIGHT = TOURNEY_CARD_HEIGHT + 45
+
+const IS_SCREEN_WIDTH_BELOW_400 = Device.screenWidth < 400
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardContainer: {
@@ -80,7 +83,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   TournamentInfoText: {
-    fontSize: 16,
+    fontSize: IS_SCREEN_WIDTH_BELOW_400 ? 14 : 16,
     fontFamily: fonts.medium,
     color: colors.inverseBlackWhiteColor
   } as TextStyle,
@@ -92,7 +95,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TournamentPrizeIcon: {
     width: 16,
     height: 16,
-    marginRight: 4
+    marginRight: IS_SCREEN_WIDTH_BELOW_400 ? 2 : 4
   } as ImageStyle,
 
   PrizeTicketIcon: {
@@ -112,7 +115,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TournamentPlayersIcon: {
     width: 16,
     height: 16,
-    marginRight: 4
+    marginRight: IS_SCREEN_WIDTH_BELOW_400 ? 2 : 4
   } as ImageStyle,
 
   TournamentPlayersText: {} as TextStyle,
@@ -470,7 +473,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   strikeThrough: {
     textDecorationLine: 'line-through',
     color: colors.palette.grey909,
-    fontSize: 14,
+    fontSize: IS_SCREEN_WIDTH_BELOW_400 ? 12 : 14,
     paddingRight: 2,
     fontFamily: fonts.semibold
   } as TextStyle,
