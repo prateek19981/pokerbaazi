@@ -163,6 +163,7 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
       trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore)
     }
     hide()
+    await store.AuthStore.getUserBalance()
     setRegisterReqPending(false)
   }
 

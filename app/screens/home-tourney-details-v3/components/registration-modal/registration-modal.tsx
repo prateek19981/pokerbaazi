@@ -192,6 +192,7 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
       }
     )
     const result = await tourneyDetails?.setTourneyRegistration(action, selectedTicket, finalBuyin)
+    await store.AuthStore.getUserBalance()
     setRegisterReqPending(false)
     if (!isUserRegistered && result?.success) {
       trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS)
