@@ -442,7 +442,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       if (!store.PokerTables.isReady) {
         ErrorHandler.addBreadcrumb('PokerTableMain::BLOCK')
         if (store.PokerTables.isReplacingTable) {
-          showScreenBlocker('Shifting to new table...')
+          showScreenBlocker('Shifting to a new table...')
         } else if (store.PokerTables.isCannotConnect) {
           showScreenBlocker('Cannot connect...')
         } else if (store.PokerTables.isReconnecting) {
