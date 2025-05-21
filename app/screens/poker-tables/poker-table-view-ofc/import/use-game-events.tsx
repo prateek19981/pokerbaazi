@@ -307,7 +307,7 @@ export const useGameEvents = (
               const selfTimer = table?.connector?.gameState.userSeatId === param?.seatId
               if (selfTimer) {
                 vibrate()
-                play('playerTurn').then(() => {})
+                play('playerTurn')
               }
               if (param.isExtraTimer) {
                 blocks.players.current?.getByIndex(param.seatId)?.getStatus()?.updateBadge(PlayerStatusType.ExtraTime)
@@ -315,7 +315,7 @@ export const useGameEvents = (
               const callback = (currentTime): void => {
                 if (selfTimer) {
                   if (currentTime === 5) {
-                    play('timeEnding', true).then(() => {})
+                    play('timeEnding', true)
                   }
                   sharedComponents?.tableTabs?.current?.setTabTimer(table.tableIndex, currentTime)
                   if (param.isExtraTimer) {
