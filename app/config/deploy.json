@@ -3,5 +3,7 @@
     "release": true,
     "staging-test": false,
     "staging-prod": false
-  }
+  },
+  "createFreeApp": true,
+  "onlyFreeApp": false
 }

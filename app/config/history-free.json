@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "time": "2025-05-21T13:20:58.562Z",
+    "version": "4.141.0+release.soft",
+    "changes": [
+      "♣️ Introducing ALL-IN CLUB – An exclusive club for the elites of poker",
+      "🏆 Tournament experience re-imagined – Powered by Kingmaker for smoother and larger-scale tourneys",
+      "💸 New Cash Game Features Alert – Try out EV Cashout, Interactive RIT, and Splash 2.0 for a more dynamic gameplay experience",
+      "📈 Revamped Pokershots 2.0 – Take your poker analysis to the next level with powerful new tools",
+      "📺 Fresh new look for Poker TV – Improved content discovery based on your favourite players and #tags",
+      "💻 New Desktop App is Live – Designed to deliver an enhanced and seamless poker playing experience"
+    ],
+    "apk_url": "https://play.google.com/store/apps/details?id=com.baazigames.pokerbaazi.practice"
+  }
+]
