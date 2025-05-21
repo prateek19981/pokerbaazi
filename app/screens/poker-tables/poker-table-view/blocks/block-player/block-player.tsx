@@ -51,6 +51,7 @@ export interface BlockPlayerRef {
   setEvCashoutType: (type: EvCashout) => void
   setAICData: (aicData: IAICMemberData | undefined | null) => void
   showSplashWinner: () => void
+  resetSplashWinner: () => void
   showSplashSharedLottie: (amount: number, isCurrentUser: boolean) => void
   showSplashSharedAmount: (amount: number) => void
   hideSplashSharedAnimation: () => void
@@ -215,6 +216,10 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     showSplashWinner: (): void => {
       playerSeatRef.current?.showSplashWinner()
+    },
+
+    resetSplashWinner: (): void => {
+      playerSeatRef.current?.resetSplashWinner()
     },
 
     showSplashSharedLottie: showSplashSharedAnimation,

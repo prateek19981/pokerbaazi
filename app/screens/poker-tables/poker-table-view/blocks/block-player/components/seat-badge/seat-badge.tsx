@@ -19,6 +19,7 @@ export interface SeatBadgeRef {
   updateBorder: (color?: ColorValue | null) => void
   setIsAICMember: (aicData?: IAICMemberData | undefined | null) => void
   showSplashWinner: () => void
+  resetSplashWinner: () => void
 }
 
 const getBorderColor = (isUserAICMember: boolean, currentBorderColor: string): string => {
@@ -112,6 +113,10 @@ const SeatBadgeComponent = forwardRef((_, ref: Ref<SeatBadgeRef>) => {
     splashWinnerBadgeRef.current?.show()
   }).current
 
+  const resetSplashWinner = useRef(() => {
+    splashWinnerBadgeRef.current?.reset()
+  }).current
+
   const getUsername = useRef(() => badgeDataRef.badgeUsername).current
 
   const getBalance = useRef(() => badgeDataRef.badgeBalance.balance).current
@@ -123,28 +128,21 @@ const SeatBadgeComponent = forwardRef((_, ref: Ref<SeatBadgeRef>) => {
     setBalance,
     updateBorder,
     setIsAICMember,
-    showSplashWinner
+    showSplashWinner,
+    resetSplashWinner
   }))
 
   return (
     <View style={[styles.Badge, { borderColor: finalBorderColor, backgroundColor: finalBackgroundColor }]} pointerEvents="none">
-      <CustomFastText style={[styles.CommonBadgeText, styles.Username]} numberOfLines={1}>
-        {badgeUsername}
-      </CustomFastText>
+      <CustomFastText style={[styles.CommonBadgeText, styles.Username]} numberOfLines={1}>{badgeUsername}</CustomFastText>
       <CustomImage source={SeatDividerImage} style={styles.Divider} />
       <CustomFastText style={[styles.CommonBadgeText, styles.Balance]} numberOfLines={1}>
         {badgeBalance.balance}
-        {badgeBalance.isBB
-          ? (
-            <CustomFastText style={[styles.CommonBadgeText, styles.Balance, styles.AmountBB]}>
-              BB
-            </CustomFastText>
-          )
-          : null}
+        {badgeBalance.isBB ? <CustomFastText style={[styles.CommonBadgeText, styles.Balance, styles.AmountBB]}>BB</CustomFastText> : null}
       </CustomFastText>
-      <SplashWinnerBadge ref = {splashWinnerBadgeRef} />
+      <SplashWinnerBadge ref={splashWinnerBadgeRef} />
       <AicPowerUpBadge ref={aicPowerUpBadgeRef} />
-    </View>
+    </View >
   )
 })
 

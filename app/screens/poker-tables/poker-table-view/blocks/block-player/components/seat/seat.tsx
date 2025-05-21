@@ -30,6 +30,7 @@ export interface SeatRef {
   isCrownVisible: () => boolean
   setIsAICMember: (aicData?: IAICMemberData | undefined | null) => void
   showSplashWinner: () => void
+  resetSplashWinner: () => void
 }
 
 export interface SeatProps {
@@ -106,6 +107,10 @@ const SeatComponent = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
 
     showSplashWinner: (): void => {
       seatBadgeRef.current?.showSplashWinner()
+    },
+
+    resetSplashWinner: (): void => {
+      seatBadgeRef.current?.resetSplashWinner()
     }
 
   }))

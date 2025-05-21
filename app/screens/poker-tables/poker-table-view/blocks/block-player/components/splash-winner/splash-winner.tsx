@@ -1,5 +1,5 @@
 import { Lotties } from '@assets'
-import { CustomLottieView } from '@components'
+import { CustomLottieView, CustomLottieViewRef } from '@components'
 import React, {
   forwardRef,
   Ref,
@@ -18,11 +18,13 @@ import { styles } from './splash-winner.styles'
 
 export interface SplashWinnerBadgeRef {
   show: () => void
+  reset: () => void
 }
 
 const SplashWinnerBadge = forwardRef((_, ref: Ref<SplashWinnerBadgeRef>) => {
   const opacity = useSharedValue(0)
   const [visible, setVisible] = useState(false)
+  const splashWinnerRef = useRef<CustomLottieViewRef>(null)
 
   const animatedStyle = useAnimatedStyle(() => ({
     opacity: opacity.value
@@ -31,6 +33,7 @@ const SplashWinnerBadge = forwardRef((_, ref: Ref<SplashWinnerBadgeRef>) => {
   const show = useRef(() => {
     setVisible(true)
     opacity.value = withTiming(1, { duration: 300 })
+    splashWinnerRef.current?.play()
   }).current
 
   const hide = useRef(() => {
@@ -41,26 +44,25 @@ const SplashWinnerBadge = forwardRef((_, ref: Ref<SplashWinnerBadgeRef>) => {
     })
   }).current
 
-  const handleSplashAnimationFinish = useRef(() => {
-    hide()
+  const reset = useRef(() => {
+    splashWinnerRef.current?.pause()
+    splashWinnerRef.current?.reset()
+    setVisible(false)
   }).current
 
-  useImperativeHandle(ref, () => ({
-    show
-  }))
+  useImperativeHandle(ref, () => ({ show, reset }))
 
-  if (!visible) return null
+  if (!visible) {
+    return null
+  }
 
   return (
-    <Animated.View
-      style={[StyleSheet.absoluteFillObject, animatedStyle, styles.Container]}
-      pointerEvents="none"
-    >
+    <Animated.View pointerEvents={'none'} style={[StyleSheet.absoluteFillObject, animatedStyle, styles.Container]}>
       <CustomLottieView
         source={Lotties.SplashPotWinnerText}
-        autoPlay
+        ref={splashWinnerRef}
         loop={false}
-        onAnimationFinish={handleSplashAnimationFinish}
+        onAnimationFinish={hide}
         style={styles.SplashWinnerLottie}
       />
     </Animated.View>

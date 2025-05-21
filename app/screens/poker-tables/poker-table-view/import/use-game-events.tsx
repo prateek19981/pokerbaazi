@@ -643,6 +643,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           status.resetPlayerTurn()
           status.resetBlackout()
           player.handStrength([])
+          player.resetSplashWinner()
           if (table?.isZoom) {
             status.resetNote()
           }
