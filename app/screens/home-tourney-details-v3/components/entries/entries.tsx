@@ -285,6 +285,7 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
               keyboardShouldPersistTaps={'handled'}
               data={playerEntriesFilteredList}
               renderItem={renderItem}
+              extraData={store.PokerTables.isBBTourneySelected}
               estimatedItemSize={ITEM_HEIGHT}
               ListHeaderComponent={HeaderComponent}
               ListEmptyComponent={ListEmptyComponent}
