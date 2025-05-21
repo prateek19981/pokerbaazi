@@ -122,7 +122,7 @@ const FilterButtonComponent = forwardRef((props: IFilterButtonProps, ref: Ref<IF
       style={[styles.ButtonBorder, styles.ButtonBorderNormal, borderColorStyle]}
       onPress={() => !!onPress && onPress(filterKey, animatedValueRef.current)}
     >
-      {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}
+      {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} resizeMode='contain' /> : null}
       <CustomAnimatedText style={[styles.TableButtonTitle, titleColorStyle]}>{title}</CustomAnimatedText>
       {showIcon ?
         <Animated.View style={[styles.IconContainer, iconContainerStyle]}>

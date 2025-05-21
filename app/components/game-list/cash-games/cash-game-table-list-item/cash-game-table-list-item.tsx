@@ -88,7 +88,7 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
             <CustomView style={styles.TableRightContainer}>
               <CustomView style={styles.TableBuyInContainer}>
                 <CustomView style={styles.BuyInIcon}>
-                  <SVGS.Money width={16} height={16} />
+                  <CustomImage source={getImage('icon_cash')} resizeMode='contain' style={styles.CashIcon} />
                 </CustomView>
                 <CustomView style={styles.TableValueContainer}>
                   <CustomFastText style={styles.TableValue}>{minBuyIn && convertNumberToCommasKLC(minBuyIn, true, false, true)}</CustomFastText>

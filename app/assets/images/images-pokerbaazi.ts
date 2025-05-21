@@ -158,6 +158,7 @@ export const AllImages = [
   'icon_bomb_pot_disabled',
   'icon_anonymous',
   'icon_anonymous_disabled',
+  'icon_cash',
 
   // EV Cashout
   'ev_cashout',
@@ -1161,6 +1162,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'icon_bomb_pot_disabled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-bomb-pot-disabled.webp`)
     case 'icon_anonymous': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-anonymous.webp`)
     case 'icon_anonymous_disabled': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-anonymous-disabled.webp`)
+    case 'icon_cash': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/icon-cash.webp`)
 
     // EV Cashout
     case 'ev_cashout': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/ev-cashout/ev-cashout.webp`)

@@ -72,11 +72,15 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
   } as ViewStyle,
 
   BuyInIcon: {
-    backgroundColor: colors.palette.green16,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 3,
     borderRadius: 4
+  } as ImageStyle,
+
+  CashIcon: {
+    width: 24,
+    height: 24
   } as ImageStyle,
 
   CardDivider: {
