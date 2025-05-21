@@ -158,7 +158,7 @@ export const DrawerMenuItems: FC<DrawerMenuItemsProps> = observer(({ section, on
   return (
     <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.ScrollContentContainer}>
       <PersonalisedTargetsProfileDrawerTileV2
-        onPress={() => onPressNavigateToScreen({ redirectionType: 'SCREEN', redirectionParams: { redirectionUrl: 'Cashier' } })}
+        onPress={() => onPressNavigateToScreen({ redirectionType: 'SCREEN', redirectionParams: { redirectionUrl: 'PersonalisedTargetV2' } })}
       />
       <AICDrawerTile
         onPress={() => onPressNavigateToScreen({ redirectionType: 'SCREEN', redirectionParams: { redirectionUrl: 'AICMain' } })}
