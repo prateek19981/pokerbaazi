@@ -1198,7 +1198,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
 
     // Splash the Pot v2
     case 'splash_v2_icon': return getSource(require('./splash-the-pot-v2/splash-v2-icon.webp'))
-    case 'splashed_v2_icon' : return getSource(require('./splash-the-pot-v2/splashed-v2-icon.webp'))
+    case 'splashed_v2_icon': return getSource(require('./splash-the-pot-v2/splashed-v2-icon.webp'))
     case 'splash_v2_stats_icon': return getSource(require('./splash-the-pot-v2/splash-v2-stats-icon.webp'))
     case 'mega_splash_background': return getSource(require('./splash-the-pot-v2/mega-splash-background.webp'))
 
@@ -1458,7 +1458,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'aic_self_power_up_border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-self-power-up-border.webp`)
     case 'aic_power_up_glow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-glow.webp`)
     case 'aic_power_up_rocket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-rocket.webp`)
-    case 'aic_power_up_particles': return getSource(require('./all-in-club/aic-power-up-particles.webp'))
+    case 'aic_power_up_particles': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-particles.webp`)
     case 'aic_membership_pattern': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-membership-pattern.webp`)
     case 'aic_discount_chip_bg_with_pattern': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-discount-chip-bg-with-pattern.webp`)
     case 'aic_discount_chip_bg_reverse': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-discount-chip-bg-reverse.webp`)
