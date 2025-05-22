@@ -1,5 +1,4 @@
-import { observer } from 'mobx-react-lite'
-import React from 'react'
+import { getImage } from '@assets'
 import {
   CustomImage,
   CustomImageBackground,
@@ -15,9 +14,10 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC, Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { observer } from 'mobx-react-lite'
+import React from 'react'
 import { FadeInUp } from 'react-native-reanimated'
 import { makeStyles } from './cashback-savings.nudge.style'
-import { getImage } from '@assets'
 
 const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
 
@@ -54,8 +54,8 @@ export const CashbackSavingsNudge = observer(() => {
     >
       <CustomReanimatedShadowedView entering={FadeInUp.springify()} style={styles.ShadowContainer}>
         <CustomImageBackground source={getImage('image_tcs_bg')} resizeMode='stretch' style={styles.ImageBackground}>
+          <PtShimmer duration={4000}/>
           <CustomView style={styles.ImageContainer}>
-            <PtShimmer shimmerStyle={styles.SlideAnimation} />
             <CustomImage source={{ uri: nudgeImage }} style={styles.Image} />
             <CustomView style={styles.Content}>
               <CustomText style={styles.Text}>{totalSavingsText}</CustomText>

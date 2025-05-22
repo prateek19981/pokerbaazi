@@ -5,32 +5,27 @@ import { StyleSheet } from 'react-native'
 export const makeStyles = () =>
   StyleSheet.create({
     ShadowContainer: {
-      bottom: 0,
+      height: 72,
+      marginHorizontal: 16,
+      backgroundColor: colors.cardViewBackgroundColor,
       borderRadius: 16,
       flexDirection: 'row',
-      justifyContent: 'center',
       alignItems: 'center',
-      marginTop: 16,
-      height: 'auto',
-      width: '100%'
-    },
-    SlideAnimation: {
-      backgroundColor: colors.palette.white,
-      opacity: 0.5
+      marginTop: 16
     },
     ImageContainer: {
       display: 'flex',
       flexDirection: 'row',
       alignItems: 'center',
-      paddingHorizontal: 16,
-      paddingVertical: 24,
+      paddingHorizontal: 12,
+      paddingVertical: 14,
       justifyContent: 'space-between',
       width: '100%'
     },
     ImageBackground: {
-      height: 'auto',
+      height: 72,
       width: '100%',
-      maxWidth: Device.screenWidth - 8,
+      maxWidth: Device.screenWidth - 32,
       borderRadius: 16,
       justifyContent: 'center'
     },
