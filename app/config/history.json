@@ -1,7 +1,17 @@
 [
   {
+    "time": "2025-05-22T13:58:48.861Z",
+    "version": "4.142.0+release.soft",
+    "showUpdateNudge": false,
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.142.0.apk"
+  },
+  {
     "time": "2025-05-21T13:20:58.562Z",
-    "version": "4.141.0+release.soft",
+    "version": "4.141.0+release.hard.force",
     "showUpdateNudge": false,
     "changes": [
       "♣️ Introducing ALL-IN CLUB – An exclusive club for the elites of poker",
@@ -15,76 +25,6 @@
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.141.0.apk"
   },
   {
-    "time": "2025-05-15T10:39:26.738Z",
-    "version": "4.140.0+release.hard",
-    "showUpdateNudge": false,
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.140.0.apk"
-  },
-  {
-    "time": "2025-05-13T11:02:16.081Z",
-    "version": "4.139.0+release.soft",
-    "showUpdateNudge": false,
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.139.0.apk"
-  },
-  {
-    "time": "2025-05-09T13:06:06.693Z",
-    "version": "4.138.0+release.hard",
-    "showUpdateNudge": false,
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.138.0.apk"
-  },
-  {
-    "time": "2025-05-07T10:53:34.165Z",
-    "version": "4.137.0+release.hard",
-    "showUpdateNudge": false,
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.137.0.apk"
-  },
-  {
-    "time": "2025-05-01T15:37:08.325Z",
-    "version": "4.136.0+release.soft",
-    "showUpdateNudge": false,
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.136.0.apk"
-  },
-  {
-    "time": "2025-04-30T13:13:26.351Z",
-    "version": "4.135.0+release.soft",
-    "showUpdateNudge": false,
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.135.0.apk"
-  },
-  {
-    "time": "2025-04-29T18:52:55.666Z",
-    "version": "4.134.0+release.hard",
-    "showUpdateNudge": false,
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.134.0.apk"
-  },
-  {
     "time": "2025-04-10T08:52:14.517Z",
     "version": "4.131.0+release.hard",
     "showUpdateNudge": false,
@@ -94,16 +34,6 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.131.0.apk"
-  },
-  {
-    "time": "2025-03-28T12:37:05.240Z",
-    "version": "4.126.0+release.hard.force",
-    "showUpdateNudge": false,
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.126.0.apk"
   },
   {
     "time": "2025-02-17T14:00:03.817Z",
