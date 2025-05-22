@@ -3,7 +3,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
   HandTagTooltipContainer: {
-    backgroundColor: colors.sideDrawerContentBackgroundColorV2,
+    backgroundColor: colors.palette.white,
     borderColor: colors.palette.white14,
     borderWidth: 0.5,
     borderRadius: 5
@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
   HandTagToolTipText: {
     fontSize: 10,
     fontFamily: fonts.medium,
-    color: colors.palette.greyE6E
+    color: colors.palette.black
   } as TextStyle,
 
   HandTagButton: {

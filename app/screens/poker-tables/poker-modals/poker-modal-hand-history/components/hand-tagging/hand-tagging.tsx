@@ -93,7 +93,7 @@ export const HandTagging = (props: HandTaggingProps) => {
           skipAndroidStatusBar={true}
           containerStyle={styles.HandTagTooltipContainer}
           overlayColor={colors.palette.transparent}
-          pointerColor={colors.sideDrawerContentBackgroundColorV2}
+          pointerColor={colors.palette.white}
           height={46}
           width={200}
           popover={<CustomFastText style={styles.HandTagToolTipText}>{tooltipMessage}</CustomFastText>}
