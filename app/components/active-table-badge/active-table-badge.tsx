@@ -132,7 +132,8 @@ const NormalScreens = [
   'RgGameLimits',
   'Cash Game Limit',
   'OFP Game Limit',
-  'BaaziCare'
+  'BaaziCare',
+  'MoneyMakerWinnersGallery'
 ]
 
 const MinimisedScreens = [

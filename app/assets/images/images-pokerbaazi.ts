@@ -2629,7 +2629,8 @@ export const remoteImageMap: Record<string, { uri: string } | null> = {
   'image_the_moneymaker_rupee_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-rupee-icon.webp`),
   'image_the_moneymaker_cash_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-cash-icon.webp`),
   'image_the_moneymaker_winners_empty_list': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/winners-empty-list.webp`),
-  'image_the_moneymaker_deal': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-deal.webp`)
+  'image_the_moneymaker_deal': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-deal.webp`),
+  'image_the_moneymaker_glory_banner': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-glory-banner.webp`)
 }
 
 export type RemoteImageType = (keyof typeof remoteImageMap)

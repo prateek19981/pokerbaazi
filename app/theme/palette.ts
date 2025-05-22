@@ -212,6 +212,7 @@ export const palette = {
   graybluish57: '#21264A91',
   grey09: 'rgba(233, 233, 233, 0.09)',
   grey040: 'rgba(233, 233, 233, 0.40)',
+  grey004: 'rgba(250, 230, 143, 0.04)',
 
   whiteF2F: '#F2F6FF',
   whiteF6F: '#F6F6EF',
@@ -461,6 +462,7 @@ export const palette = {
   white0A: '#ffffff0a',
 
   grey: '#707070',
+  grey200: '#DADADA',
   grey808: '#80828A',
   greyBA1: '#999BA1',
   grey5657T0: 'rgba(56, 57, 59, 0)',
@@ -1702,6 +1704,7 @@ export const palette = {
   brown1d: '#61471D',
   orangeB01: '#FF6B01',
   brown46: 'rgba(181, 137, 46, 0.10)',
+  brown312: '#312216',
   brown184: 'rgba(251, 236, 184, 0.10)',
   brown462: 'rgba(181, 137, 46, 0.20)',
   brown1842: 'rgba(251, 236, 184, 0.20)',

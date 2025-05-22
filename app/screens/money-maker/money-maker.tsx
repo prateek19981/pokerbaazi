@@ -28,6 +28,7 @@ import { MoneymakerCarousel } from './components/money-maker-carousel'
 import { MoneyMakerFeaturedTournament } from './components/money-maker-featured-tournament/money-maker-featured-tournament'
 import { MoneyMakerVideoCarousel } from './components/money-maker-video-carousel'
 import { styles } from './money-maker.styles'
+import MoneyMakerWinner from './components/money-maker-winners/money-maker-winners.tsx'
 
 type MoneyMakerProps = object
 
@@ -44,6 +45,7 @@ export const MoneyMaker: React.FunctionComponent<MoneyMakerProps> = observer((pr
   const onError = () => {console.log('error in fetch tourneys')}
   const { data, fetchTourneys } = useFeaturedTourneyListGraphQL(LobbyType.TOURNAMENT, onError)
   const [featuredTournament, setFeaturedTournament] = useState<any>(null)
+  const [winnerData, setWinnerData] = useState<any>(null)
 
   const {
     showBackButton = false
@@ -69,6 +71,7 @@ export const MoneyMaker: React.FunctionComponent<MoneyMakerProps> = observer((pr
       const response = await store.TournamentWinnersStore.fetchMoneymakertMarqueeWinners('moneymaker')
       setDataList(response.winners || [])
       setBraceletCount(response.totalrecords || 0)
+      setWinnerData(response.maxbraceletwinners)
       setIsLoading(false)
     } catch (error) {
       Logger.log(error, 'error in fetch data')
@@ -189,6 +192,10 @@ export const MoneyMaker: React.FunctionComponent<MoneyMakerProps> = observer((pr
                 : null
             }
 
+            <CustomImage source={getImage('image_the_moneymaker_glory_banner')} style={styles.GloryBanner} resizeMode="cover" />
+
+            { winnerData?.length > 0 ? <MoneyMakerWinner winners={winnerData} /> : null }
+
             <CustomImage source={getImage('image_the_moneymaker_daily_tournament_winners')} style={styles.ListHeaderBanner} resizeMode="cover" />
           </>
 
@@ -199,7 +206,7 @@ export const MoneyMaker: React.FunctionComponent<MoneyMakerProps> = observer((pr
 
       </>
     )
-  }, [dataList, featuredTournament, braceletCount, homeSectionsBanners])
+  }, [winnerData, dataList, featuredTournament, braceletCount, homeSectionsBanners])
 
   return (
     <CustomView style={styles.Container}>

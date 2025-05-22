@@ -2,6 +2,8 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts, palette } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 
+const WIDTH_SCALE = Device.windowWidth / 360
+
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
@@ -88,7 +90,9 @@ export const styles = StyleSheet.create({
     paddingBottom: 60
   } as ViewStyle,
 
-  ListHeaderBanner: { width: Device.screenWidth, height: 96 },
+  ListHeaderBanner: { width: Device.screenWidth, height: 96 * WIDTH_SCALE },
+
+  GloryBanner: { width: '100%', height: 222 * WIDTH_SCALE, marginTop: 10, marginBottom: 10 },
 
   NoWinnerText: { color: palette.white, bottom: 15, fontSize: 10 } as TextStyle,
 

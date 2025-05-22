@@ -179,6 +179,7 @@ export const AllScreens = [
   'PostSignupBonus',
   'MoneyMaker',
   'MoneyMakerWinnersFinalTable',
+  'MoneyMakerWinnersGallery',
   'GameCareer',
   'GameCareerSkillLeaderboard',
   'GameCareerPlayerRank',
@@ -316,6 +317,8 @@ const getScreenResource = (key: ScreenType): JSX.Element | null => {
       return require('./money-maker/money-maker').MoneyMaker
     case 'MoneyMakerWinnersFinalTable':
       return require('./money-maker/components/money-maker-winners-final-table/money-maker-winners-final-table').MoneyMakerWinnersFinalTable
+    case 'MoneyMakerWinnersGallery':
+      return require('./money-maker/money-maker-winners-gallery/money-maker-winners-gallery').MoneyMakerWinnersGallery
     case 'GameCareer':
       return require('./game-career/game-career').GameCareer
     case 'GameCareerPlayerRank':
