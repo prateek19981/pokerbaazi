@@ -110,6 +110,13 @@ interface ExtraInfo {
   }
 }
 
+interface PotInfo {
+  [key: string]: {
+    key: string
+    value: string
+  }
+}
+
 interface KnowMore {
   key: InfoType
 }
@@ -125,6 +132,7 @@ export interface TableSpecificationInterface {
   status?: string
   extraInfo: ExtraInfo | null
   knowMore?: KnowMore
+  potInfo?: PotInfo | null
 }
 
 export interface LobbyFeatureSpecificationsInterface {

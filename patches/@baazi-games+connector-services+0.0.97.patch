@@ -1,0 +1,28 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts b/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts
+index 0bbeeb8..8ed528a 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/constants.ts
+@@ -178,6 +178,8 @@ export interface INGEGameConfig {
+   bombPotMinAnte?: number
+   bombPotMaxAnte?: number
+   splashSharedPercentage?: number
++  minPotEv?: number
++  minPotRit?: number
+ 
+   // Changes in case of tournaments
+   smallBlind?: number
+diff --git a/node_modules/@baazi-games/connector-services/utils/get-nge-game-config.ts b/node_modules/@baazi-games/connector-services/utils/get-nge-game-config.ts
+index 9a94ba5..e1457f0 100644
+--- a/node_modules/@baazi-games/connector-services/utils/get-nge-game-config.ts
++++ b/node_modules/@baazi-games/connector-services/utils/get-nge-game-config.ts
+@@ -28,7 +28,9 @@ export function getNGEGameConfig(this: RoomHandler): INGEGameConfig {
+     bombPotMinAnte: this.parseFloat(this.roomProperties.minAnte),
+     bombPotMaxAnte: this.parseFloat(this.roomProperties.maxAnte),
+     lobbyId: this.parseInt(this.roomProperties.lobbyId),
+-    splashSharedPercentage: this.parseInt(this.roomProperties.splashSharedBonusPercentage)
++    splashSharedPercentage: this.parseInt(this.roomProperties.splashSharedBonusPercentage),
++    minPotEv: this.parseInt(this.roomProperties.minPotBBEvchop),
++    minPotRit: this.parseInt(this.roomProperties.minPotBBRit),
+   }
+   return result
+ }

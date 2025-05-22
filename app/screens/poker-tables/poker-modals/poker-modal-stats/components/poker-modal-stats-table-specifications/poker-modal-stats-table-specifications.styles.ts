@@ -120,6 +120,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   SectionExtraInfoContainer: {
+    gap: 8,
     paddingVertical: 8,
     borderBottomWidth: 0.5,
     borderBottomColor: colors.palette.white14

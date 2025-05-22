@@ -129,6 +129,11 @@ export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = 
             ? (
               <CustomView style={styles.SectionExtraInfoContainer}>
                 <ExtraInfo extraInfoData={section?.extraInfo} />
+                {section.potInfo
+                  ? (
+                    <ExtraInfo extraInfoData={section.potInfo} />
+                  )
+                  : null}
               </CustomView>
             )
             : null}

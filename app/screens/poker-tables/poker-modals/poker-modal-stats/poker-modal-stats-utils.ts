@@ -49,6 +49,14 @@ export const getTableSpecifications = (
           : state?.ngeGameConfig.isRit
             ? RIT_TYPE.RIT
             : RIT_TYPE.INTERACTIVE
+        if (!state?.ngeGameConfig.isRit2 && !state?.ngeGameConfig.isRit) {
+          updatedTableFeature.potInfo = {
+            MIN_POT: {
+              key: 'Minimum Pot',
+              value: `${state?.ngeGameConfig?.minPotRit ?? 0}BB`
+            }
+          }
+        }
         if (updatedTableFeature.knowMore) {
           updatedTableFeature.knowMore.key = state?.isInteractiveRitEnabled
             ? state?.ngeGameConfig.isRit2
@@ -63,6 +71,14 @@ export const getTableSpecifications = (
 
     case POKER_TABLE_SPECIFICATIONS_KEY.EV_CASHOUT:
       featureStatusChecker(updatedTableFeature, state?.isEvCashoutEnabled && state?.ngeGameConfig?.isEvChop || false)
+      if (state?.ngeGameConfig?.isEvChop) {
+        updatedTableFeature.extraInfo = {
+          MIN_POT: {
+            key: 'Minimum Pot',
+            value: `${state?.ngeGameConfig?.minPotEv ?? 0}BB`
+          }
+        }
+      }
       break
 
     case POKER_TABLE_SPECIFICATIONS_KEY.SPLASH:
