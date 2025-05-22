@@ -1,13 +1,4 @@
-import {
-  AnimationType,
-  CustomFastText,
-  CustomImage,
-  CustomShadowedView,
-  CustomTouchable,
-  getTourneyIcon,
-  ReanimatedScrollView
-} from '@components'
-import { config } from '@config'
+import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, getTourneyIcon, ReanimatedScrollView } from '@components'
 import { TOURNEY_DETAILS_DETAILS_PADDING } from '@constants'
 import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
@@ -16,7 +7,6 @@ import { getDate, getTime } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FC, JSX, useCallback, useRef, useState } from 'react'
 import { RefreshControl, View } from 'react-native'
-import { TouchableOpacity } from 'react-native-gesture-handler'
 import Reanimated, { FadeInDown, FadeInLeft, useAnimatedRef } from 'react-native-reanimated'
 import { TOURNEY_REQUESTS, TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2/tourney-details'
 import { DetailsBottomContainer } from '../details-bottom-container/details-bottom-container'
@@ -62,34 +52,36 @@ const SatelliteToComponent: FC<ISatelliteToComponentProps> = observer((props): J
   }
 
   return (
-    <CustomTouchable useRn={false} animated={true} animationType={AnimationType.OPACITY} entering={FadeInLeft} onPress={openParentTourney}>
-      <CustomShadowedView style={styles.SatelliteToContainer}>
-        <View style={styles.SatelliteTopContainer}>
-          <CustomImage source={getTourneyIcon(parentTourney, specialTourneyData, isTrophyCabinetEnabled)} style={styles.SatelliteToImage} />
-          <View style={styles.SatelliteToNameContainer}>
-            <CustomFastText numberOfLines={1} style={styles.LinkText}>
-              {'Satellite to '}
-              <CustomFastText style={[styles.LinkText, styles.ParentTournamentName]}>
-                {parentTourney?.tourneyShortName || parentTourney?.tourneyName || 'Parent Tournament'}
+    <Reanimated.View entering={FadeInLeft}>
+      <CustomTouchableOpacity onPress={openParentTourney} >
+        <CustomShadowedView style={styles.SatelliteToContainer}>
+          <View style={styles.SatelliteTopContainer}>
+            <CustomImage source={getTourneyIcon(parentTourney, specialTourneyData, isTrophyCabinetEnabled)} style={styles.SatelliteToImage} />
+            <View style={styles.SatelliteToNameContainer}>
+              <CustomFastText numberOfLines={1} style={styles.LinkText}>
+                {'Satellite to '}
+                <CustomFastText style={[styles.LinkText, styles.ParentTournamentName]}>
+                  {parentTourney?.tourneyShortName || parentTourney?.tourneyName || 'Parent Tournament'}
+                </CustomFastText>
               </CustomFastText>
-            </CustomFastText>
-            <CustomFastText numberOfLines={1} style={styles.LinkTimeText}>
-              {'Starts on '}
-              <CustomFastText style={[styles.LinkTimeText, styles.ParentTournamentTime]}>{tourneyStartTime}</CustomFastText>
-            </CustomFastText>
+              <CustomFastText numberOfLines={1} style={styles.LinkTimeText}>
+                {'Starts on '}
+                <CustomFastText style={[styles.LinkTimeText, styles.ParentTournamentTime]}>{tourneyStartTime}</CustomFastText>
+              </CustomFastText>
+            </View>
           </View>
-        </View>
-        <View style={styles.SatelliteBottomContainer}>
-          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} containerStyle={styles.SatelliteFooterContainer} onPress={openSatelliteExplanation}>
-            <CustomFastText style={styles.SatelliteFooterText}>What are Satellites & Flights</CustomFastText>
-          </TouchableOpacity>
-          <View style={styles.SatelliteBottomSeparator} />
-          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} containerStyle={styles.SatelliteFooterContainer} onPress={openParentTourney}>
-            <CustomFastText style={styles.SatelliteFooterText}>View Details</CustomFastText>
-          </TouchableOpacity>
-        </View>
-      </CustomShadowedView>
-    </CustomTouchable>
+          <View style={styles.SatelliteBottomContainer}>
+            <CustomTouchableOpacity style={styles.SatelliteFooterContainer} onPress={openSatelliteExplanation}>
+              <CustomFastText style={styles.SatelliteFooterText}>What are Satellites & Flights</CustomFastText>
+            </CustomTouchableOpacity>
+            <View style={styles.SatelliteBottomSeparator} />
+            <CustomTouchableOpacity style={styles.SatelliteFooterContainer} onPress={openParentTourney}>
+              <CustomFastText style={styles.SatelliteFooterText}>View Details</CustomFastText>
+            </CustomTouchableOpacity>
+          </View>
+        </CustomShadowedView>
+      </CustomTouchableOpacity>
+    </Reanimated.View>
   )
 })
 
