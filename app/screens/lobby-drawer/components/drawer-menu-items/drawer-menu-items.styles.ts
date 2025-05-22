@@ -54,10 +54,10 @@ export const makeStyles = createStyleSheet((colors, _isDark) => ({
 
   MenuItemCountContainer: {
     marginLeft: 4,
-    borderRadius: 10,
+    borderRadius: 32,
     backgroundColor: colors.palette.redD5,
-    padding: 2,
-    minWidth: 16,
+    height: 16,
+    width: 16,
     alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
