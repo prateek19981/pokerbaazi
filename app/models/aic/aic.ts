@@ -31,18 +31,18 @@ export interface IAICMultipleMemberData {
 }
 
 const aicActions = (self) => ({
-  getAppIcon: flow(function *() {
+  getAppIcon: flow(function* () {
     const appIconName = !self.appIconName ? yield RNChangeIconService.getAppIcon() : self.appIconName
     self.appIconName = appIconName
     return appIconName
   }),
 
-  changeAppIcon: flow(function *(icon: AppIconType) {
+  changeAppIcon: flow(function* (icon: AppIconType) {
     const res = yield RNChangeIconService.changeAppIcon(icon)
     if (res) self.appIconName = icon[Device.isAndroid ? 'ANDROID' : 'IOS']
   }),
 
-  checkAppIcon: flow(function *() {
+  checkAppIcon: flow(function* () {
     const appIconName = yield self.getAppIcon()
 
     const isAicIcon = appIconName === APP_ICONS.AIC[Device.isAndroid ? 'ANDROID' : 'IOS']
@@ -50,7 +50,7 @@ const aicActions = (self) => ({
     else if (self.aicMemberData?.aicActiveMember && !isAicIcon) self.setShowAppIconChangeCard(true)
   }),
 
-  postAicInviteData: flow(function *(inviteUser: string) {
+  postAicInviteData: flow(function* (inviteUser: string) {
     try {
       const params = { refer_to: inviteUser }
       const { msg } = yield Api.postAicInvite(params)
@@ -62,7 +62,7 @@ const aicActions = (self) => ({
     }
   }),
 
-  postAicPowerUp: flow(function *() {
+  postAicPowerUp: flow(function* () {
     try {
       const data = yield Api.postAicPowerUp()
       if (data.msg) {
@@ -87,14 +87,14 @@ const aicActions = (self) => ({
       const params = { package_id: packageId, setting_id: settingId }
       const { msg } = yield Api.postAicSubscribe(params)
       return msg
-    } catch (error)  {
+    } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'postAicInviteData', sentryLogText: 'postAicInviteData' })
       Logger.log(`Post aic subscribe: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
       return ''
     }
   }),
 
-  fetchActionHistory: flow(function *(transactionType: string, offset = 0) {
+  fetchActionHistory: flow(function* (transactionType: string, offset = 0) {
     const curTime = Date.now()
     self.latestApiCallTime = curTime
 
@@ -136,7 +136,7 @@ const aicActions = (self) => ({
     }
   }),
 
-  getAicBenefits: flow(function *() {
+  getAicBenefits: flow(function* () {
     try {
       const data = yield Api.getAicBenefits()
       return data.msg
@@ -145,7 +145,7 @@ const aicActions = (self) => ({
     }
   }),
 
-  getAicCardDetails: flow(function *() {
+  getAicCardDetails: flow(function* () {
     try {
       const data = yield Api.getAicCardDetails()
       return data.msg
@@ -154,13 +154,15 @@ const aicActions = (self) => ({
     }
   }),
 
-  fetchUserAICData: flow(function *(userIds: number[]) {
+  fetchUserAICData: flow(function* (userIds: number[]) {
     try {
       if (!userIds?.length) {
         return undefined
       }
       const data = yield Api.getAicMemberDetails(userIds)
-      self.otherAicMemberData = data?.msg
+      userIds.forEach(userId => {
+        self.otherAicMemberData[userId] = data?.msg?.[userId]
+      })
       return data?.msg
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'fetchUserAICData', sentryLogText: 'fetchUserAICData' })
@@ -168,7 +170,7 @@ const aicActions = (self) => ({
     return undefined
   }),
 
-  getAicDiscountedTickets: flow(function *() {
+  getAicDiscountedTickets: flow(function* () {
     try {
       const data = yield Api.getAicDiscountedTickets()
       return data.msg
@@ -194,7 +196,7 @@ const aicActions = (self) => ({
     }
   },
 
-  getAicPackageList: flow(function *(isAicMembershipAdded = false) {
+  getAicPackageList: flow(function* (isAicMembershipAdded = false) {
     try {
       self.aicPackageList = []
       const data = yield Api.getAicPackageList()
@@ -215,10 +217,10 @@ const aicActions = (self) => ({
     }
   }),
 
-  showAicBuyingModal: flow(function *() {
+  showAicBuyingModal: flow(function* () {
     try {
       yield self.getAicPackageList(true)
-      if (self.aicPackageList.length){
+      if (self.aicPackageList.length) {
         const promise = [self.rootStore.CashierStore.getCashierData(false, false)]
         yield Promise.all(promise)
         self.rootStore.PaymentStore.setUseWalletBalanceForAic(true)

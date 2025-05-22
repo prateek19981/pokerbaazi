@@ -33,6 +33,9 @@ export const AicPowerUpBadge = forwardRef((_, ref: Ref<AicPowerUpBadgeRef>) => {
   const [showParticles, setShowParticles] = useState<boolean>(false)
   const [showParticlesImage, setShowParticlesImage] = useState<boolean>(false)
 
+  const particleAnimatedViewRef = useRef(null)
+  const particleImageRef = useRef(null)
+
   useEffect(() => {
     const showPowerUpActiveAnimation = aicMemberData.isPowerActive && !aicMemberData.isTourney
     if (aicMemberData.isOpponent && aicMemberData.showPowerUpAnimation) {
@@ -57,14 +60,12 @@ export const AicPowerUpBadge = forwardRef((_, ref: Ref<AicPowerUpBadgeRef>) => {
     }
   }).current
 
-  const onPowerUpAnimationFinish = useCallback(() => {
+  const onPowerUpAnimationFinish = useRef(() => {
     powerUpLottieRef.current = null
     setShowPowerUpActive(false)
-    if (showPowerText) {
-      setShowPowerText(false)
-      setShowParticles(true)
-    }
-  }, [showPowerText])
+    setShowPowerText(false)
+    setShowParticles(true)
+  }).current
 
   const onPowerUpParticlesAnimationLoaded = useCallback(() => {
     if (showParticles) {
@@ -73,11 +74,11 @@ export const AicPowerUpBadge = forwardRef((_, ref: Ref<AicPowerUpBadgeRef>) => {
   }, [showParticles])
 
   const onPowerUpParticlesAnimationFinish = useRef(() => {
-    setShowParticlesImage(true)
-  }).current
-
-  const onImageLoad = useRef(() => {
     setShowParticles(false)
+    setShowParticlesImage(true)
+    // There is some issue related to zIndex in Android, Using setNative props to update zIndex. Similar issue was found in ReanimatedSwipeModal
+    particleAnimatedViewRef.current?.setNativeProps?.({ zIndex: -1 })
+    particleImageRef.current?.setNativeProps?.({ display: 'flex', zIndex: -1 })
   }).current
 
   useImperativeHandle(ref, () => ({ setAicMemberData }))
@@ -118,7 +119,7 @@ export const AicPowerUpBadge = forwardRef((_, ref: Ref<AicPowerUpBadgeRef>) => {
         </CustomView>
       )}
       {aicMemberData.isPowerActive && (
-        <Reanimated.View style={styles.PowerUpActiveParticles} entering={FadeIn} exiting={FadeOut}>
+        <Reanimated.View ref={particleAnimatedViewRef} style={styles.PowerUpActiveParticles} entering={FadeIn} exiting={FadeOut}>
           {showParticles
             ? (
               <CustomLottieView
@@ -131,16 +132,12 @@ export const AicPowerUpBadge = forwardRef((_, ref: Ref<AicPowerUpBadgeRef>) => {
               />
             )
             : null}
-          {showParticlesImage
-            ? (
-              <CustomImage
-                style={styles.PowerUpActiveParticles as ImageStyle}
-                onFastImageLoad={onImageLoad}
-                contentFit={'contain'}
-                source={getImage('aic_power_up_particles')}
-              />
-            )
-            : null}
+          <CustomImage
+            ref={particleImageRef}
+            style={styles.PowerUpActiveParticlesImage as ImageStyle}
+            contentFit={'contain'}
+            source={getImage('aic_power_up_particles')}
+          />
         </Reanimated.View>
       )}
       {aicMemberData.aicActiveMember && (

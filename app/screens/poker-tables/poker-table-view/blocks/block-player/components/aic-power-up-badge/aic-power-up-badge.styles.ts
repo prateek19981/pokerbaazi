@@ -38,7 +38,15 @@ export const styles = StyleSheet.create({
     height: '100%',
     width: '100%',
     zIndex: -1
-  } as ViewStyle | ImageStyle,
+  } as ViewStyle,
+
+  PowerUpActiveParticlesImage: {
+    position: 'absolute',
+    height: '100%',
+    width: '100%',
+    display: 'none',
+    zIndex: -1
+  } as ImageStyle,
 
   PowerUpActiveContainer: {
     zIndex: Z_INDEX_BLOCKS.PLAYER,
