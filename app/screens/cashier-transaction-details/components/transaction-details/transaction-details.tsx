@@ -74,7 +74,7 @@ export const TransactionDetails = (props) => {
                 ? '-'
                 : isSubTypeWithdrawFeeRefund
                   ? '+'
-                  : TransactionsConfig[transactionType].amountType
+                  : (TransactionsConfig[transactionType]?.amountType || '')
             : ''
     const amountSubText =
       isTransactionSuccess(status) || status === TransactionStatus.REVERTED

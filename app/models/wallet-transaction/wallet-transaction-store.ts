@@ -176,7 +176,7 @@ export const WalletTransactionModel = types
       const transactionConfig = TransactionsConfig[transactionType]
 
       const params = {
-        type: transactionConfig.requestType,
+        type: transactionConfig?.requestType || transactionType,
         subtype: subTypeKey,
         id: txnId,
         date,

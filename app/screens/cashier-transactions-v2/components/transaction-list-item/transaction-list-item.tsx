@@ -83,7 +83,7 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
     const title = transaction.subType
     const time = getFormattedDate(transaction.date, DATE_FORMAT.DD_MMM_H_MM_A)
     const amountText = addIndianLocaleToNumber(amount)
-    const amountType = transaction.amountType === 'debit' ? '-' : transaction.amountType === 'credit' ? '+' : Number(amount) > 0 ? (isTransactionFailed(status) ? '' : ((isTournamentBuyIn) ? '-' : isSubTypeWithdrawFeeRefund ? '+' : TransactionsConfig[transactionType].amountType)) : ''
+    const amountType = transaction.amountType === 'debit' ? '-' : transaction.amountType === 'credit' ? '+' : Number(amount) > 0 ? (isTransactionFailed(status) ? '' : ((isTournamentBuyIn) ? '-' : isSubTypeWithdrawFeeRefund ? '+' : TransactionsConfig[transactionType]?.amountType || '')) : ''
     const amountSubText = isDeposit ? (transaction.gatewayFeeRate ? `${transaction.gatewayFeeRate}% Processing fee` : '') : (isTransactionSuccess(status) || status === TransactionStatus.REVERTED ? hasBoughtAicMembership ? '' : `${isReward ? 'Total Reward' : 'Closing Bal.'} ₹${availableBalance}` : '')
     return { title, time, amountText, amountSubText, amountType, isReward }
   }, [transaction, transactionType])
