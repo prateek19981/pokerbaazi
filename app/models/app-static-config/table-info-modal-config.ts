@@ -1,29 +1,30 @@
 export const tableInfoModalConfig = {
   enabledModals: [
-    'evCashout',
-    'interactiveRit',
-    'runItMultipleTimes',
-    'bombPotDoubleBoard',
-    'chipsOffload',
-    'splashThePot',
-    'timeBank',
-    'superHoldem',
-    'aof',
-    'splashThePotV2'
+    'evCashout'
   ],
   evCashout: {
     description: [
       {
-        image: 'ev_all_in',
-        text: 'EV CASHOUT is your assurance for your share of the pot and gives you complete control in all-in situations'
+        image: 'icon_ev_cashout',
+        imageWidth: 50,
+        imageHeight: 50,
+        text: 'EV Cashout lets you lock in your fair share of the pot when you go all-in anytime before the river.'
       },
       {
-        image: 'ev_accept',
-        text: 'Use it to claim your fair share from the hand and manage poker variance with precision'
+        image: 'icon_ev_equity',
+        imageWidth: 50,
+        imageHeight: 54,
+        text: 'Your share is based on your current equity in the hand. By accepting EV option, you secure the offered amount irrespective of the outcome of the hand.'
+      },
+      {
+        image: 'icon_ev_actions',
+        imageWidth: 50,
+        imageHeight: 60,
+        text: 'Once players are all-in before the river, they will see the EV Cashout option. Players can see the pot they are involved in and the amount they will cashout if they choose to accept. '
       }
     ],
     header: 'EV CASHOUT',
-    note: 'Once you avail the EV CASHOUT option, you will exit the hand',
+    note: 'Note: Once you avail the EV CASHOUT option, you will forfeit the hand eg if player has 62% equity in a 30k pot, he can cashout 18k instantly, independent of the hand outcome.',
     imageWidth: 50,
     imageHeight: 50,
     buttons: [

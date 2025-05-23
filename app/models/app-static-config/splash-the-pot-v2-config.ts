@@ -1,5 +1,5 @@
 export const splashThePotV2Config = {
-  isSplashV2Enabled: true,
+  isSplashV2Enabled: false,
   splashThePotV2MaxInfoSheetCount: 2,
   megaSplashNotificationThresholdBB: 50,
   isSplashThemeEnabled: false,

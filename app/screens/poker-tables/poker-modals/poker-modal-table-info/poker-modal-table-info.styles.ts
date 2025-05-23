@@ -52,7 +52,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ContentText: {
-    color: colors.modalContentAlternateTextColor,
+    color: colors.modalContentTextColor,
     fontFamily: fonts.regular,
     fontSize: 14,
     includeFontPadding: false

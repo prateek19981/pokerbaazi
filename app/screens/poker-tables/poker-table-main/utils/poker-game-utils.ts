@@ -102,6 +102,8 @@ export interface Description {
   image?: string
   text?: string
   header?: string
+  imageHeight?: number
+  imageWidth?: number
 }
 
 interface IButton {
@@ -368,7 +370,7 @@ export const PokerGameUtils = {
     }
   },
 
-  getInfoPopup: (tableInfoModalConfig: TableInfoModalConfig, table: PokerTableType, sharedComponents: SharedComponentsRef, modals: Modals, infoModalType?: InfoType): TableInfoDataInterface => {
+  getInfoPopup: (tableInfoModalConfig: TableInfoModalConfig, table: PokerTableType, sharedComponents: SharedComponentsRef, modals: Modals | null, infoModalType?: InfoType): TableInfoDataInterface => {
     const store = StoreRef.store
     const gameState = table?.c?.gameState
     const popupInfoType =
@@ -380,6 +382,7 @@ export const PokerGameUtils = {
           !table.isPrivateTable &&
           !table.isPracticeTable &&
           !table.isTourney &&
+          gameState?.ngeGameConfig?.isEvChop &&
           store?.AppStateStore?.showEvCashoutInfoPopup
         ) {
           return true
@@ -389,7 +392,7 @@ export const PokerGameUtils = {
           !table.isPrivateTable &&
           !table.isPracticeTable &&
           !table.isTourney &&
-          gameState.ngeGameConfig.isRit2 &&
+          gameState?.ngeGameConfig?.isRit2 &&
           store?.AppStateStore?.showInteractiveRitInfoPopup
         ) {
           return true
@@ -399,7 +402,7 @@ export const PokerGameUtils = {
           !table.isPrivateTable &&
           !table.isPracticeTable &&
           !table.isTourney &&
-          gameState.ngeGameConfig.isRit &&
+          gameState?.ngeGameConfig?.isRit &&
           store?.AppStateStore?.showRunItTwiceInfoPopup
         ) {
           return true
@@ -450,7 +453,7 @@ export const PokerGameUtils = {
           !table.isPracticeTable &&
           !table.isTourney &&
           store?.AppStateStore?.showBombPotDoubleBoardInfoPopUp
-        ){
+        ) {
           return true
         }
         else if (
@@ -482,7 +485,9 @@ export const PokerGameUtils = {
       modalConfig.description = infoTypeConfig.description.map((desc) => ({
         image: desc.image ? images[desc.image] || getImage(desc.image as ImageType) : '',
         text: desc.text || '',
-        header: desc.header || ''
+        header: desc.header || '',
+        imageHeight: desc.imageHeight || 0,
+        imageWidth: desc.imageWidth || 0
       }))
     }
     modalConfig.headerBackground = infoTypeConfig.headerBackground ? images[infoTypeConfig.headerBackground as string] : null

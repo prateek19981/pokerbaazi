@@ -11,6 +11,8 @@ export interface TableInfoDescritptionInterface {
   image?: CustomImageSource | null
   header?: string
   text?: string
+  imageHeight?: number
+  imageWidth?: number
   TextComponent?: () => JSX.Element
 }
 
@@ -128,11 +130,11 @@ export const PokerModalTableInfo = memo(forwardRef((_props, ref: Ref<PokerModalT
   }
 
   const DescriptionComponent = (props: TableInfoDescritptionInterface): JSX.Element => {
-    const { text, image, header, TextComponent } = props
+    const { text, image, imageHeight, imageWidth, header, TextComponent } = props
 
     return (
       <CustomView key={text} style={styles.ContentContainer}>
-        {image ? <CustomImage source={image} style={[styles.Image, { height: modalData.imageHeight, width: modalData.imageWidth }]} contentFit={'contain'} /> : null}
+        {image ? <CustomImage source={image} style={[styles.Image, { height: imageHeight || modalData.imageHeight, width: imageWidth || modalData.imageWidth }]} contentFit={'contain'} /> : null}
         <CustomView style={styles.ContentDescription}>
           {header ? <CustomFastText style={[styles.ContentText, styles.ContentHeader]}>{header}</CustomFastText> : null}
           {TextComponent ? <TextComponent /> : <CustomFastText style={styles.ContentText} >{text}</CustomFastText>}

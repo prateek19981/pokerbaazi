@@ -1,5 +1,5 @@
 export const interactiveRitConfig = {
-  isInteractiveRitEnabled: true,
+  isInteractiveRitEnabled: false,
   maxInteractiveRitInfoPopUpCount: 3,
   maxRIMultipleTimesInfoPopUpCount: 3,
   maxRunItTwicePopupCount: 3

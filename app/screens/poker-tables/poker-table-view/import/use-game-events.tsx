@@ -1,4 +1,4 @@
-import { AllInClubMembershipBenefits, AICGameComponentsStyles } from '@components'
+import { AllInClubMembershipBenefits, aicGameComponentMakeStyles } from '@components'
 import { autorun } from 'mobx'
 import { onSnapshot } from 'mobx-state-tree'
 import { useCallback, useEffect, useRef } from 'react'
@@ -1994,14 +1994,15 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           const isMember = store.AICStore.aicMemberData.aicActiveMember
           const showAicInfoPopUp = table.newGameEngine && !table.isPrivateTable && !table.isTourney && store?.AppStateStore?.showAicInfoPopUp
           if (isMember && showAicInfoPopUp) {
+            const styles = aicGameComponentMakeStyles(colors, true)
             const bottomSheetData = {
               header: '',
               message: '',
               children: <AllInClubMembershipBenefits />,
               snapPoints: [600],
-              backgroundStyle: AICGameComponentsStyles.BottomSheetBackgroundStyle,
+              backgroundStyle: styles.BottomSheetBackgroundStyle,
               animationConfigs: { duration: 300 },
-              containerStyle: AICGameComponentsStyles.BottomSheetContainerStyle,
+              containerStyle: styles.BottomSheetContainerStyle,
               handleComponent: null
             }
             store?.ToasterStore.showBottomSheetDialog(bottomSheetData)
@@ -2013,6 +2014,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
               min_buyin: gameState?.gameMinBuyIn,
               max_buyin: gameState?.gameMaxBuyIn
             })
+          } else {
+            PokerGameUtils.showInfoPopup(sharedComponents, modals, table)
           }
         }
       } else if (event === 'table-update-theme') {
