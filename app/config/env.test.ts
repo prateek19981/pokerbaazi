@@ -22,8 +22,6 @@ export const coreEnv = {
   GAME_LOGIN_URL: 'https://nxtgenapiqa.alphabetabox.com',
   AUTH_LOCATION_CHECK_URL: 'https://wewillhuntyoudown.alphabetabox.com',
 
-  KASPERSKY_BASE_URL: 'https://tool-support-backend.alphabetabox.com',
-
   // Account api end point
   TRANSACTION_API: 'https://nxtgenapiqa.alphabetabox.com/txn',
   ACCOUNT_API: 'https://nxtgenapiqa.alphabetabox.com/msc',

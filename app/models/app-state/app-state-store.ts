@@ -150,7 +150,6 @@ type AppStateVolatileType = {
   outageDismissedScreens: string[]
   completedTxnNudgeModalData: ObjectType[]
   linkingHandled: boolean
-  sendKasperskyEvents: boolean
   npcTopRankers: FirestoreNPCTopRankers | null
   npcSeatedUsers: FirestoreNPCSeatedUsers | null
   fsUserData: FirestoreUserDataType | null
@@ -291,7 +290,6 @@ type AppStateActionsType = ModelActions & {
   setNPCSeatedUsers: (value: FirestoreNPCSeatedUsers) => void
   clearLeaderboardWinnings: () => void
   setLinkingHandled: (value: boolean) => void
-  setSendKasperskyEvents: (value: boolean) => void
   clearAppStateData: () => void
   clearTournamentAwardDetails: () => void
   getUserStateRestrictedInfo: (screen?: StateRestrictionScreen) => StateRestriction
@@ -925,9 +923,6 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.linkingHandled = value
   },
 
-  setSendKasperskyEvents: (value: boolean): void => {
-    self.sendKasperskyEvents = value
-  },
   setNPCTopRankers: (value: FirestoreNPCTopRankers): void => {
     self.npcTopRankers = value
   },
@@ -1381,7 +1376,6 @@ export const AppStateModel = types
     outageDismissedScreens: [],
     completedTxnNudgeModalData: [],
     linkingHandled: false,
-    sendKasperskyEvents: true,
     trophiesTutorialCount: 0,
     npcTopRankers: null,
     npcSeatedUsers: null,

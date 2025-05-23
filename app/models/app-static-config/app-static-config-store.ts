@@ -92,7 +92,6 @@ import { wptTournamentWinnersConfig } from './wpt-tournament-winners.config'
 import { pokerTeamProConfig } from './pokerteampro-config'
 import { npsUserConfig } from './nps-user-config'
 import { personalisedTargetConfig } from './personalised-target-config'
-import { fraudConfig } from './static-fraud-config'
 import { trophyCabinetConfig } from './trophy-cabinet-config'
 import { npcConfig } from './npc-config.ts'
 import { aicConfig } from './aic-config.ts'
@@ -208,7 +207,6 @@ export const AppStaticConfigData = {
   statesConfig,
   tableInfoModalConfig,
   npsUserConfig,
-  fraudConfig,
   trophyCabinetConfig,
   npcConfig,
   aicConfig,
@@ -491,7 +489,6 @@ export const AppStaticConfigModel = types
     tableInfoModalConfig: types.frozen(AppStaticConfigData.tableInfoModalConfig),
     pokerTeamProConfig: types.frozen(AppStaticConfigData.pokerTeamProConfig),
     npsUserConfig: types.frozen(AppStaticConfigData.npsUserConfig),
-    fraudConfig: types.frozen(AppStaticConfigData.fraudConfig),
     trophyCabinetConfig: types.frozen(AppStaticConfigData.trophyCabinetConfig),
     npcConfig: types.frozen(AppStaticConfigData.npcConfig),
     aicConfig: types.frozen(AppStaticConfigData.aicConfig),

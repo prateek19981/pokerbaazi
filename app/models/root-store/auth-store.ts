@@ -14,8 +14,7 @@ import {
   SignInMethods,
   Storage,
   TRACK_EVENTS,
-  trackEventCleverTap,
-  getKasperskyLoginParams
+  trackEventCleverTap
 } from '@utils'
 import { ACTIVE_AVATAR, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import {
@@ -251,64 +250,9 @@ const authSessionActions = (self: any) => ({
     serverUrls.forEach((address: string) => self.joinTourneyCommunicationServer(address, zone, useSSL))
   },
 
-  sendKasperskyEvents: async () => {
-    try {
-      // Kaspersky implementation
-      const fraudConfig = self.rootStore.AppStaticConfigStore?.fraudConfig || {}
-      const { kasperskySessionCount = 10 } = fraudConfig
-      const sendEvents = self.rootStore.AppStateStore.sendKasperskyEvents
-      const appSessionCount = self.rootStore.AppStateStore.appSessionCount
-
-      Logger.log('Kaspersky config:', fraudConfig)
-      Logger.log('Kaspersky send event:', sendEvents)
-      Logger.log('Kaspersky: app session count', appSessionCount)
-
-      if (sendEvents && NativeModules.KasperskyModule && appSessionCount <= kasperskySessionCount) {
-        self.rootStore.AppStateStore.setSendKasperskyEvents(false)
-        const result = await NativeModules.KasperskyModule.activate()
-        Logger.log('Activation result:', result)
-        const checkIfActivated = await NativeModules.KasperskyModule.checkIfActivated()
-        Logger.log('checkIfActivated:', checkIfActivated)
-        if (checkIfActivated?.success) {
-          const sessionId = NativeModules.KasperskyModule.sendSessionId(self.sessionId)
-          Logger.log('Kaspersky sessionId event:', sessionId)
-          const analyzeEnvironment = NativeModules.KasperskyModule.analyzeEnvironment()
-          Logger.log('analyzeEnvironment:', analyzeEnvironment)
-          const sendGeolocation = NativeModules.KasperskyModule.sendGeolocation()
-          Logger.log('sendGeolocation:', sendGeolocation)
-          const loginInfo = await NativeModules.KasperskyModule.getDeviceTag()
-          Logger.log('getDeviceTag', loginInfo)
-
-          // Api call for login event
-          const params = getKasperskyLoginParams(loginInfo?.deviceTag)
-          ErrorHandler.addBreadcrumb('AuthStore::Kaspersky - Sending request for kaspersky login event')
-
-          const response = await Api.kasperskyLoginEvent(params)
-          Logger.log('Kaspersky Api Response', response)
-
-          // [TODO]: Enable it when backend is ready
-          // if (response?.kind === 'ok') {
-          //   const isLocationAllowed = response?.msg?.isLocationAllowed
-          //   const isDeviceParamsAllowed = response?.msg?.isDeviceParamsAllowed
-          //   self.isLocationAllowed = isLocationAllowed
-          //   self.isDeviceParamsAllowed = isDeviceParamsAllowed
-          // } else {
-          //    Logger.log('AuthStore::checkFraudUser - Location check request failed')
-          // }
-
-        }
-      } else {
-        Logger.error('Kaspersky module is not available', '')
-      }
-    } catch (error) {
-      Logger.error('Activation failed:', error)
-    }
-  },
-
   checkFraudUser: flow(function *() {
     try {
       // Shield implementation
-      // Add if condition when kaspersky is fully functional
       const gameLocParams = yield getGameLoginLocationCheckParams(self.sessionId)
       ErrorHandler.addBreadcrumb('AuthStore::checkFraudUser - Sending request for location check')
       const locationResult = yield Api.gameLoginLocationCheck(gameLocParams)
@@ -322,7 +266,6 @@ const authSessionActions = (self: any) => ({
         Logger.log('AuthStore::checkFraudUser - Location check request failed')
       }
 
-      self.sendKasperskyEvents()
     } catch (err) {
       Logger.log('ERROR in checking fraud user', err)
     }
@@ -606,22 +549,7 @@ const authSessionActions = (self: any) => ({
     }
   },
 
-  sendKasperskyLogoutEvent: async() => {
-    const fraudConfig = self.rootStore.AppStaticConfigStore?.fraudConfig || {}
-    const { kasperskySessionCount = 10 } = fraudConfig
-    const { sendKasperskyEvents } = self.rootStore.AppStateStore
-
-    const appSessionCount = self.rootStore.AppStateStore.appSessionCount
-
-    if (!sendKasperskyEvents && appSessionCount <= kasperskySessionCount) {
-      self.rootStore.AppStateStore.setSendKasperskyEvents(true)
-      const sendLogout = await NativeModules.KasperskyModule.sendLogout()
-      Logger.log('Kaspersky sendLogout event', sendLogout)
-    }
-  },
-
   logout: flow(function *() {
-    self.sendKasperskyLogoutEvent()
     ChatBot.logout()
 
     self.clearUserSessionData()

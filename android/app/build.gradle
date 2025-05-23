@@ -60,9 +60,6 @@ react {
 
 }
 
-def kasperskyProdSDK = 'com.fraud.prevention:mobile-kit-android-baazigames_prod:5.5.6'
-def kasperskyDefaultSDK = 'com.fraud.prevention:mobile-kit-android-baazigames_test:5.5.6'
-
 /**
  * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
  */
@@ -419,17 +416,6 @@ dependencies {
   // Required for animated webp support
   implementation 'com.github.zjupure:webpdecoder:2.0.4.13.2'
   implementation 'com.facebook.android:facebook-android-sdk:latest.release'
-
- // Assign dependencies based on flavor
-  if (gradle.startParameter.taskNames.any { it.toLowerCase().contains("prod") || it.toLowerCase().contains("release") }) {
-    implementation(kasperskyProdSDK) {
-        exclude group: 'org.slf4j'
-    }
-  } else {
-    implementation(kasperskyDefaultSDK) {
-        exclude group: 'org.slf4j'
-    }
-  }
 
   if (hermesEnabled.toBoolean()) {
     implementation('com.facebook.react:hermes-android')

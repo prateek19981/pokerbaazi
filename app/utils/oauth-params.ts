@@ -1,6 +1,6 @@
 import { Device } from '@baazi-games/rn-utils-device'
 
-import { BaaziLocationCheck, GameLoginApiRequest, getFirebaseNotificationToken, KasperskyLoginParams, Logger, Shield } from '@services'
+import { BaaziLocationCheck, GameLoginApiRequest, getFirebaseNotificationToken, Logger, Shield } from '@services'
 import ReactNativeIdfaAaid from '@sparkfabrik/react-native-idfa-aaid'
 import { PixelRatio } from 'react-native'
 
@@ -175,24 +175,11 @@ const getGameLoginLocationCheckParams = async (userSession: string): Promise<Baa
   return gameLoginLocationCheckParams
 }
 
-const getKasperskyLoginParams = (deviceTag: string): KasperskyLoginParams => ({
-  cid: Device.isTest ? 12301 : 12302,
-  phase: 'login',
-  action: 'risk_level',
-  device_tag: deviceTag,
-  device_type: 'MOBILE',
-  ksid: '',
-  vn: Device.systemVersion,
-  os: Device.OS,
-  result: 'success'
-})
-
 export {
   getSignInParams,
   getSignUpParams,
   getCommonParams,
   getGameLoginParams,
   getGameLoginLocationCheckParams,
-  getDeviceAdId,
-  getKasperskyLoginParams
+  getDeviceAdId
 }
