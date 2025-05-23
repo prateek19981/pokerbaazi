@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
 
   ItemText: {
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     fontSize: 14,
     marginTop: 4
   } as TextStyle,
@@ -43,10 +43,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ItemDesc: {
-    color: colors.palette.grey,
-    fontFamily: fonts.regular,
+    color: colors.palette.greyBA1,
+    fontFamily: fonts.medium,
     marginTop: 4,
-    fontSize: 10
+    fontSize: 11
   } as TextStyle
 
 })

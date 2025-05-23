@@ -1,4 +1,4 @@
-import React, { JSX, useState } from 'react'
+import React, { JSX, useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -8,6 +8,7 @@ import { getGameListType, ScrollView, TRACK_EVENTS, trackEventCleverTap } from '
 import { colors } from '@theme'
 
 import { styles } from './poker-modal-settings-basic-options.styles'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 type SettingsMenuItemType = {
   key: BASIC_SETTINGS_OPTIONS
@@ -24,6 +25,7 @@ type BasicSettingItemProps = {
   item: SettingsMenuItemType
   isSelected: boolean
   onToggle: (item: SettingsMenuItemType, isSelected: boolean) => void
+  settingVersion: number
 }
 
 type PokerModalSettingsBasicOptionsProps = {
@@ -32,7 +34,10 @@ type PokerModalSettingsBasicOptionsProps = {
 }
 
 const BasicSettingItem = observer((props: BasicSettingItemProps) => {
-  const { item, onToggle } = props
+  const { item, onToggle, settingVersion } = props
+
+  Logger.log(`PokerModalSettings::PokerModalSettingsBasicOptions::BasicSettingItem - settingVersion: ${settingVersion}`)
+
   const [isSelected, setSelected] = useState<boolean>(props.isSelected)
 
   const description = item.desc ?? (item.onStateDesc && isSelected ? item.onStateDesc : item.offStateDesc)
@@ -42,6 +47,10 @@ const BasicSettingItem = observer((props: BasicSettingItemProps) => {
     onToggle(item, newValue)
     setSelected(newValue)
   }
+
+  useEffect(() => {
+    setSelected(props.isSelected)
+  }, [props.isSelected])
 
   return (
     <CustomTouchableOpacity style={styles.ItemContainer} activeOpacity={1} disabled={item.isDisabled} onPress={onItemPress}>
@@ -60,6 +69,8 @@ const BasicSettingItem = observer((props: BasicSettingItemProps) => {
 
 export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOptionsProps): JSX.Element => {
   const { settingOptions, table } = props
+
+  const [settingVersion, setSettingVersion] = useState<number>(0)
 
   const store = useStores()
   const { interactiveRitConfig, gameTableConfig, evCashoutConfig } = store.AppStaticConfigStore
@@ -95,6 +106,14 @@ export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOpt
 
   const onToggle = (settingItem: SettingsMenuItemType, isSelected: boolean): void => {
     settingOptions[settingItem.key] = isSelected
+    if (settingItem.key === BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT && isSelected) {
+      settingOptions[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK] = false
+      setSettingVersion((prev) => prev + 1)
+    } else if (settingItem.key === BASIC_SETTINGS_OPTIONS.SORT_BY_RANK && isSelected) {
+      settingOptions[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT] = false
+      setSettingVersion((prev) => prev + 1)
+    }
+
     if ([BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_CASH, BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_TOURNEY].includes(settingItem.key)) {
       store.PokerTables.formatBalance()
     } else {
@@ -129,7 +148,7 @@ export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOpt
     <ScrollView showsVerticalScrollIndicator={false}>
       <View style={styles.ContentContainer}>
         {basicSettingsMenu.map((setting) =>
-          setting.isVisible ? <BasicSettingItem key={setting.key} item={setting} onToggle={onToggle} isSelected={settingOptions[setting.key]} /> : null
+          setting.isVisible ? <BasicSettingItem key={setting.key} item={setting} onToggle={onToggle} isSelected={settingOptions[setting.key]} settingVersion={settingVersion} /> : null
         )}
       </View>
     </ScrollView>

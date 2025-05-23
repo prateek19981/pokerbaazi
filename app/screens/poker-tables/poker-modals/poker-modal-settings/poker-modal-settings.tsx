@@ -4,7 +4,14 @@ import { ModalAnimation, ModalType, SwipeModalRef } from '@baazi-games/rn-compon
 
 import { CustomPressable, CustomText, SwipeModal, createLazyLoadedModal, ILazyLoadedModalChildProps, ILazyLoadedModalWrapperRef } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { BUY_IN_SETTINGS_OPTIONS, tableBasicSettings, tableBettingSettings, tableBuyInSettings, useStores } from '@models'
+import {
+  BASIC_SETTINGS_OPTIONS,
+  BUY_IN_SETTINGS_OPTIONS,
+  tableBasicSettings,
+  tableBettingSettings,
+  tableBuyInSettings,
+  useStores
+} from '@models'
 import { colors } from '@theme'
 
 import { PokerModalSettingsBasicOptions, PokerModalSettingsBetOptions, PokerModalSettingsBuyInPreference } from './components'
@@ -97,6 +104,10 @@ const PokerModalSettingsComp = forwardRef((props: PokerModalSettingsProps, ref) 
     tableSettingsRef.tableBasicSettings = { ...tableBasicSettings }
     tableSettingsRef.tableBuyInSettings = { ...tableBuyInSettings }
     tableSettingsRef.tableBettingSettings = { ...tableBettingSettings }
+
+    if (tableSettingsRef.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT]) {
+      tableSettingsRef.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK] = false
+    }
 
     const showPreferences = newGameEngine && !isTableAllInFold && !isTourney && (defaultBuyinEnabled || autoTopUpEnabled)
 
