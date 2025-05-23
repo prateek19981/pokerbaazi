@@ -51,6 +51,7 @@ export const makeStyles = createStyleSheet((colors) => ({
   SecondaryText: {
     fontSize: 12,
     lineHeight: 15,
+    fontFamily: fonts.medium,
     color: colors.palette.grey909
   } as TextStyle,
   SemiBold: {

@@ -29,15 +29,14 @@ export const makeStyles = createStyleSheet((colors) => ({
   } as ViewStyle,
   MembershipContainer: {
     borderColor: colors.palette.greyE9E,
-    borderWidth: 0.5,
+    borderWidth: 1,
     borderRadius: 8,
     backgroundColor: colors.palette.white,
     flex: 1
   },
   MembershipCardSelected: {
-    borderWidth: 0.5,
-    borderColor: colors.palette.transparent,
-    backgroundColor: colors.palette.transparent
+    borderColor: colors.palette.yellowB5,
+    borderWidth: 1
   },
   MembershipTouchableContainer: {
     paddingVertical: 12,

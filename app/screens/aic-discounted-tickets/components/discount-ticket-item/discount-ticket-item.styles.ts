@@ -14,18 +14,20 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   TicketValue: {
     color: colors.palette.grey373,
     fontSize: 14,
-    fontFamily: fonts.semibold
+    fontFamily: fonts.semibold,
+    flex: 1
   },
 
   BuyinText: {
     textDecorationLine: 'line-through',
-    fontSize: 11,
+    fontSize: 12,
     color: colors.palette.gre7A7
   },
 
   TicketDate: {
     color: colors.palette.grey909,
-    fontSize: 11,
+    fontSize: 12,
+    fontFamily: fonts.medium,
     marginTop: 4
   },
 

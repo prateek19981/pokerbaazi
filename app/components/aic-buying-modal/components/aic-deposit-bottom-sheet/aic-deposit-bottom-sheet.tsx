@@ -289,6 +289,8 @@ export const AicDepositBottomSheet: React.FC<AicDepositBottomSheetProps> = obser
     setIsDepositLoading(false)
   }
 
+  const showShimmer = isLoading && aicMembershipDepositAmount > 0
+
   return (
     <CustomView style={styles.MainView}>
       {walletBalance > 0 && (
@@ -305,14 +307,14 @@ export const AicDepositBottomSheet: React.FC<AicDepositBottomSheetProps> = obser
                 <CustomText style={styles.TextStyle2}>{`Current Balance - ₹${walletBalance}`}</CustomText>
               </CustomView>
             </CustomView>
-            <CustomText style={styles.TextStyle3}>{`-₹${Math.min(walletBalance, selectedAicPackage?.discountedPrice)}`}</CustomText>
+            <CustomText style={styles.TextStyle3}>{`₹${Math.min(walletBalance, selectedAicPackage?.discountedPrice)}`}</CustomText>
           </CustomView>
         </CustomTouchableOpacity>
       )}
 
-      {isLoading && <CustomShimmerPlaceholder style={styles.Shimmer} shimmerType={ShimmerType.SHIMMER} />}
+      {showShimmer && <CustomShimmerPlaceholder style={styles.Shimmer} shimmerType={ShimmerType.SHIMMER} />}
 
-      {!isLoading && (((aicMembershipDepositAmount <= 0) || !paymentMode)
+      {!showShimmer && (((aicMembershipDepositAmount <= 0) || !paymentMode)
         ? (<CustomView style={styles.BottomContent}>
           <CustomButton
             title={'JOIN NOW'}

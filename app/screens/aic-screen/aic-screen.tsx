@@ -228,7 +228,7 @@ export const AICScreen: React.FC = observer(() => {
               />
             )}
             {!isLoading && videoCompleted && (
-              <Reanimated.View style={styles.BenefitsCardsStyle} entering={FadeIn.delay(1000)}>
+              <Reanimated.View style={styles.BenefitsCardsStyle} entering={FadeIn.delay(250)}>
                 {benefitsData.totalLifetimeBenefitsAmount > 0 && (
                   <AicRenewComponent
                     isAicMember={true}

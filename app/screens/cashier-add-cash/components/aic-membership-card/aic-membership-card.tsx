@@ -20,10 +20,8 @@ const Cards: React.FC<CardsProps> = (props: CardsProps) => {
   const recommendedGradientColor = [colors.palette.goldAE, colors.palette.yellowB8]
   const isPriceDiscounted = price > discountedPrice
   return (
-    <CustomImageBackground
-      source={selectedPackageId === packageId ? getImage('image_aic_highlight_border') : null}
+    <CustomView
       style={[styles.MembershipContainer, selectedPackageId === packageId && styles.MembershipCardSelected]}
-      contentFit={'fill'}
     >
       <CustomTouchableOpacity style={styles.MembershipTouchableContainer} onPress={() => onCardPress(packageData)}>
         <CustomText style={styles.MonthText}>{packageName}</CustomText>
@@ -52,7 +50,7 @@ const Cards: React.FC<CardsProps> = (props: CardsProps) => {
           <CustomText style={styles.RecommendText}>Recommended</CustomText>
         </CustomLinearGradient>
       )}
-    </CustomImageBackground>
+    </CustomView>
   )
 }
 
