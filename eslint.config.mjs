@@ -15,7 +15,7 @@ export default [
     files: ['**/*.{js,mjs,ts,tsx}']
   },
   {
-    ignores: ['ios/*', 'android/*', 'node_modules/*', '**/*.yml']
+    ignores: ['ios/*', 'android/*', 'node_modules/*', '**/*.yml', '**/*.svg.tsx']
   },
   {
     languageOptions: {
