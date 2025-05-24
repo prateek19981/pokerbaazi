@@ -4,7 +4,7 @@ import { ApolloQueryResult } from '@apollo/client'
 
 import { StoreRef, useStores } from '@models'
 import { REGISTERED_TOURNEY_LISTING_STATUS_ORDER } from '@constants'
-import { Queries, useQuery } from '@services'
+import { QUERY_MAP, useQuery } from '@services'
 import { TTourneyDetailsV2Type } from '../../models/home-tourney-v2'
 import { Device } from '@utils'
 
@@ -27,22 +27,16 @@ interface UseTourneyListGraphQLType {
 }
 
 export enum LobbyType {
-  TOURNAMENT= 'TOURNAMENT',
-  FREE_ROLL= 'FREE_ROLL',
+  TOURNAMENT = 'TOURNAMENT',
+  FREE_ROLL = 'FREE_ROLL',
   TOURNAMENT_REGISTERED = 'TOURNAMENT_REGISTERED',
-  FREE_ROLL_REGISTERED='FREE_ROLL_REGISTERED'
+  FREE_ROLL_REGISTERED = 'FREE_ROLL_REGISTERED',
+  META_DETAILS = 'META_DETAILS'
 }
 
 enum BuildType {
   STAGE_PROD = 'STAGE-PROD',
   STAGE_QA = 'QA'
-}
-
-const QUERY_MAP = {
-  TOURNAMENT: Queries.GET_TOURNEY_LIST,
-  TOURNAMENT_REGISTERED: Queries.GET_REGISTERED_TOURNEY_LIST,
-  FREE_ROLL: Queries.GET_FREEROLL_LIST,
-  FREE_ROLL_REGISTERED: Queries.GET_REGISTERED_FREEROLL_LIST
 }
 
 export enum TourneyTab {
@@ -309,11 +303,18 @@ interface IUseTourneyMetaDetailFromIdType {
   }
 }
 
-export const useGetTourneyMetaFromId = (tourneyId: number, skip = false) => {
+interface UseTourneyMetaDetailsGraphQLType {
+  tournament?: TourneyMetaDataType
+  fetchMetaData: () => void
+  fetchingMeta: boolean
+  metaError: boolean
+}
+
+export const useGetTourneyMetaFromId = (tourneyId: number, skip = false): UseTourneyMetaDetailsGraphQLType => {
   const [fetchingMeta, setFetchingMeta] = useState(false)
   const [metaError, setMetaError] = useState(false)
 
-  const { data, refetch } = useQuery<IUseTourneyMetaDetailFromIdType>(Queries.GET_TOURNEY_META_DETAILS, {
+  const { data, refetch } = useQuery<IUseTourneyMetaDetailFromIdType>(QUERY_MAP[LobbyType.META_DETAILS], {
     variables: { tournamentIds: [Number(tourneyId)] },
     fetchPolicy: 'no-cache',
     errorPolicy: 'all',
@@ -337,6 +338,6 @@ export const useGetTourneyMetaFromId = (tourneyId: number, skip = false) => {
     fetchingMeta,
     metaError,
     fetchMetaData,
-    tournament: data?.tournamentDetails?.tournaments?.[0],
+    tournament: data?.tournamentDetails?.tournaments?.[0]
   }
 }
