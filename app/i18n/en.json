@@ -762,7 +762,7 @@
     "winnings": "Withdrawable Balance",
     "withdrawableBalanceInfoMessage": "This represents your winnings as well as the amount converted from unused balance after playing",
     "commissionInfoHeader": "Rewards Balance",
-    "commissionInfoMessage": "This represents the rakeback received in any form including the cash leaderboard prizes. This can be transferred to your withdrawable balance instantly",
+    "commissionInfoMessage": "This represents the cashback received in any form including the cash leaderboard prizes. This can be transferred to your withdrawable balance instantly",
     "practiceChipInfoHeader": "Practice Chips",
     "practiceChipInfoMessage": "Can be used to play on Practice tables and do not have real monetary value. You can log in and claim __DAILY_CLAIM_PRACTICE_CHIPS__ practice chips daily.",
     "lockedAmountInfoHeader": "Locked Balance",
