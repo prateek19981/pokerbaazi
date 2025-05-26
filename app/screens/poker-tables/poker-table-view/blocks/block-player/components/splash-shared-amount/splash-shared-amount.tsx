@@ -28,7 +28,7 @@ const textGradientColors = [colors.palette.yellow533, colors.palette.yellowCB, c
 const CustomReAnimatedView = Reanimated.createAnimatedComponent(CustomView)
 
 const SplashAnimation = (props: SplashAnimationProps): JSX.Element => {
-  const { amount, isCurrentUser, onHide, onLottieFinish } = props
+  const { amount, isCurrentUser, onHide, onLottieFinish, table } = props
   const [showCoins, setShowCoins] = useState<boolean>(false)
   const [showText, setShowText] = useState<boolean>(false)
   const animationValue = useSharedValue(0)
@@ -54,9 +54,14 @@ const SplashAnimation = (props: SplashAnimationProps): JSX.Element => {
   }, [animationValue])
 
   const removeLottie = useCallback((): void => {
+    table?.c?.fireAnimationEvent('table-ripple-offload-animation', { showRipple: false })
     setShowCoins(false)
     onLottieFinish(amount)
   }, [amount])
+
+  const playRippleAnimation = useCallback((): void => {
+    table?.c?.fireAnimationEvent('table-ripple-offload-animation', { showRipple: true })
+  }, [])
 
   useEffect(() => {
     if (isCurrentUser) {
@@ -76,6 +81,7 @@ const SplashAnimation = (props: SplashAnimationProps): JSX.Element => {
           loop={false}
           autoPlay={true}
           onAnimationFinish={removeLottie}
+          onAnimationLoaded={playRippleAnimation}
           style={styles.SplashOffload}
         />
       )}
@@ -98,7 +104,7 @@ const SplashAnimation = (props: SplashAnimationProps): JSX.Element => {
 }
 
 const SplashSharedAmount = forwardRef((props: ISplashSharedAmountProps, ref: Ref<ISplashSharedAmountRef>) => {
-  const { onLottieFinish } = props
+  const { onLottieFinish, table } = props
   const [config, setConfig] = useState<SplashConfig>(InitialConfig)
 
   const show = useRef((amount: number, isCurrentUser: boolean): void => {
@@ -120,7 +126,7 @@ const SplashSharedAmount = forwardRef((props: ISplashSharedAmountProps, ref: Ref
   if (!config.visible) return null
 
   return (
-    <SplashAnimation amount={config.amount} isCurrentUser={config.isCurrentUser} onHide={hide} onLottieFinish={onLottieFinish} />
+    <SplashAnimation amount={config.amount} isCurrentUser={config.isCurrentUser} onHide={hide} onLottieFinish={onLottieFinish} table={table} />
   )
 })
 

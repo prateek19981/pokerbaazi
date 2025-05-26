@@ -86,7 +86,12 @@ export const TableTopUpButton = observer(forwardRef((props: TableTopUpButtonProp
     topUpIconRef.current?.setShowOffloadAnimation(false)
   }).current
 
-  useImperativeHandle(ref, () => ({ topUpSuccess, setArrow, chipsOffloadSuccess }))
+  const showRippleAnimation = useRef(() => {
+    topUpIconRef.current?.setShowOffloadAnimation(true)
+    onAnimationLoaded()
+  }).current
+
+  useImperativeHandle(ref, () => ({ topUpSuccess, setArrow, chipsOffloadSuccess, showRippleAnimation, onAnimationFinish }))
 
   const OffloadChipsAnimation = useMemo(() => {
     if (transferredChips > 0) {

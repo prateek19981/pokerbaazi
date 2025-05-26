@@ -116,7 +116,8 @@ type HandType = {
   handId: string
   startDateTime: string
   playerCards: CardType[]
-  tableRit: number
+  tableRit: boolean
+  tableRit2: boolean
   tableCards: CardType[]
   tableRitCards: CardType[]
   tableRit2Cards: CardType[]

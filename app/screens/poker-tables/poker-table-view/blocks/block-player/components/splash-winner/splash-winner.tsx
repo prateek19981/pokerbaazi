@@ -33,7 +33,6 @@ const SplashWinnerBadge = forwardRef((_, ref: Ref<SplashWinnerBadgeRef>) => {
   const show = useRef(() => {
     setVisible(true)
     opacity.value = withTiming(1, { duration: 300 })
-    splashWinnerRef.current?.play()
   }).current
 
   const hide = useRef(() => {
@@ -61,6 +60,7 @@ const SplashWinnerBadge = forwardRef((_, ref: Ref<SplashWinnerBadgeRef>) => {
       <CustomLottieView
         source={Lotties.SplashPotWinnerText}
         ref={splashWinnerRef}
+        autoPlay
         loop={false}
         onAnimationFinish={hide}
         style={styles.SplashWinnerLottie}

@@ -133,9 +133,9 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
         case HAND_HISTORY_SESSION_FILTERS_KEY.BOMB_POT:
           return handItem.isBombPot
         case HAND_HISTORY_SESSION_FILTERS_KEY.RIT:
-          return handItem.tableRitCards.length
+          return handItem.tableRitCards?.length && !handItem.tableRit2Cards?.length
         case HAND_HISTORY_SESSION_FILTERS_KEY.RIT_PLUS_ONE:
-          return handItem.tableRit2Cards.length
+          return handItem.tableRit2Cards?.length
         case HAND_HISTORY_SESSION_FILTERS_KEY.EV_CASHOUT:
           return handItem.evUsed
         default:

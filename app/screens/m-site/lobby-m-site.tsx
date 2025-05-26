@@ -106,6 +106,7 @@ const MSiteComponent: FC<MSiteComponentProps> = (props) => {
             />
             <ScreenHeaderScrollable
               scrollY={scrollY}
+              containerBackgroundColor={theme?.containerBackgroundColor}
               scrollableHeaderBackgroundStyle={[styles.ScrollableHeaderBackground, theme?.scrollableHeaderBackgroundStyle]}
               backButtonColor={theme?.backButtonColor || colors.palette.whiteFF}
               onBackButtonPress={onHeaderBackPress}

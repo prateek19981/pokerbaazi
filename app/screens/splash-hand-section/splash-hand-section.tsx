@@ -169,7 +169,6 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
       <View style={styles.Container}>
         <ScreenHeader title={translate('splashThePot.splashThePotTitle')} onBackButtonPress={onBackButtonPress} />
         <View style={styles.ListContainer}>
-          {AnimatedFilters}
           <Tab.Navigator
             screenOptions={topTabBarScreenOptions}
             initialLayout={styles.TabBarInitialLayout}
@@ -186,6 +185,7 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
               </Tab.Screen>
             ))}
           </Tab.Navigator>
+          {AnimatedFilters}
         </View>
       </View>
       <SplashDistributionModal ref={splashModalRef} />

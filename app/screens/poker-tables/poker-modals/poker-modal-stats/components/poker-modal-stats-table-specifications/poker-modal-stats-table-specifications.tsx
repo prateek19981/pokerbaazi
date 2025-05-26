@@ -79,7 +79,7 @@ export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = 
             value: `${gameState?.ngeGameConfig?.splashSharedPercentage || 0}%`
           }
         }
-        section.content = 'Splash the pot feature drops money directly onto your cash game tables randomly in real time.'
+        section.content = 'Splash feature drops money directly onto your cash game tables randomly in real time.'
         section.knowMore = {
           key: InfoType.SPLASH_THE_POT_V2
         }

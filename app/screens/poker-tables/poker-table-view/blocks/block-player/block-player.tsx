@@ -245,7 +245,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         <AicPowerUp ref={aicPowerUpParticlesRef} />
         <SeatButton ref={seatRef} />
         <WinType ref={winTypeRef} />
-        <SplashSharedAmount ref={splashSharedAmountRef} onLottieFinish={onSharedLottieFinish} />
+        <SplashSharedAmount ref={splashSharedAmountRef} onLottieFinish={onSharedLottieFinish} table={table} />
         <Seat ref={playerSeatRef} />
         <EvCashoutType ref={evCashoutTypeRef} />
       </AnimatedPress>

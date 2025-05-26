@@ -6,8 +6,8 @@ import { fonts } from '@theme'
 export const FILTERS_CONTAINER_HEIGHT = 48
 export const TAB_BAR_SPLASH_HAND_HEIGHT = 44
 export const TAB_BAR_SPLASH_HAND_WIDTH = 360
-export const LABEL_FONT_WEIGHT_FOCUSSED = "500"
-export const LABEL_FONT_WEIGHT_UNFOCUSSED = "400"
+export const LABEL_FONT_WEIGHT_FOCUSSED = '500'
+export const LABEL_FONT_WEIGHT_UNFOCUSSED = '400'
 
 export const makeStyles = (colors: any) => StyleSheet.create({
   Container: {
@@ -17,7 +17,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   TabBarInitialLayout: {
     width: Device.screenWidth,
-    height: TAB_BAR_SPLASH_HAND_HEIGHT,
+    height: TAB_BAR_SPLASH_HAND_HEIGHT
   },
 
   TabBarSceneContainer: {
@@ -37,7 +37,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     textAlign: 'center',
     fontSize: 14,
     fontFamily: fonts.regular,
-    fontStyle: 'normal',
+    fontStyle: 'normal'
   } as TextStyle,
 
   ListContainer: {
@@ -48,14 +48,13 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     overflow: 'hidden',
     position: 'absolute',
     zIndex: 1,
-    height: FILTERS_CONTAINER_HEIGHT,
-    top: TAB_BAR_DEFAULT_HEIGHT,
+    top: TAB_BAR_DEFAULT_HEIGHT
   } as ViewStyle,
 
   FiltersAnimatedContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
     width: Device.screenWidth,
     zIndex: 1
-  } as ViewStyle,
+  } as ViewStyle
 
 })

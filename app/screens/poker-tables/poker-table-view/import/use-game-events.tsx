@@ -2274,6 +2274,14 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
           player.hideSplashSharedAnimation()
         })
+      } else if (event === 'table-ripple-offload-animation') {
+        if (sharedComponents?.topUpButton?.current?.[table.roomId]) {
+          if (params?.showRipple) {
+            sharedComponents.topUpButton.current[table.roomId].showRippleAnimation()
+          } else {
+            sharedComponents.topUpButton.current[table.roomId].onAnimationFinish()
+          }
+        }
       }
     } catch (e) {
       onCatch(e)

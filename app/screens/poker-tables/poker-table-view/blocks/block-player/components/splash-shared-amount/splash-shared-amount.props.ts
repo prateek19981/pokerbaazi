@@ -1,3 +1,5 @@
+import { PokerTableType } from '@models'
+
 export interface SplashConfig {
   amount: number
   visible: boolean
@@ -11,6 +13,7 @@ export interface ISplashSharedAmountRef {
 
 export interface ISplashSharedAmountProps {
   onLottieFinish: (amount: number) => void
+  table: PokerTableType
 }
 
 export interface SplashAnimationProps {
@@ -18,6 +21,7 @@ export interface SplashAnimationProps {
   onHide: () => void
   isCurrentUser: boolean
   onLottieFinish: (amount: number) => void
+  table: PokerTableType
 }
 
 export interface SharedSplashItem {
