@@ -1,5 +1,6 @@
 export const tournamentConfig = {
   showBanners: false,
+  showBetaTagOnNGE: false,
   timeHelperTemplate: '',
   tourneyThemeCount: 100,
   timeHelperTemplateReplaceKey: '__TIME_DURATION__',

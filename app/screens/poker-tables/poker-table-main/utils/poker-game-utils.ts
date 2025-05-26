@@ -571,5 +571,63 @@ export const PokerGameUtils = {
     } else {
       store.ToasterStore.removeSnackbar(messageId)
     }
+  },
+
+  isSpecialTrophy: (tourney: TourneyType, specialTrophyIdentifiers: string[], matchStartsWith = false): boolean => (
+    !tourney.parentTournamentId && specialTrophyIdentifiers.some(
+      (wptTrophyIdentifier: string) =>
+        wptTrophyIdentifier &&
+        matchStartsWith
+          ? (
+            tourney.tourneyShortName?.toLowerCase()?.startsWith(wptTrophyIdentifier?.toLowerCase() || '') ||
+            tourney.tourneyName?.toLowerCase()?.startsWith(wptTrophyIdentifier?.toLowerCase() || '')
+          )
+          : (
+            tourney.tourneyShortName?.toLowerCase()?.includes(wptTrophyIdentifier?.toLowerCase() || '') ||
+            tourney.tourneyName?.toLowerCase()?.includes(wptTrophyIdentifier?.toLowerCase() || '')
+          )
+    )
+  ),
+
+  isSpecialTourney: (tourney: TourneyType, specialTourneyIdentifier: string, matchStartsWith = false): boolean => {
+    if (!specialTourneyIdentifier) {
+      return false
+    }
+
+    if (matchStartsWith) {
+      return (
+        tourney.tourneyShortName?.toLowerCase()?.startsWith(specialTourneyIdentifier.toLowerCase() || '') ||
+        tourney.tourneyName?.toLowerCase()?.startsWith(specialTourneyIdentifier.toLowerCase() || '')
+      )
+    } else {
+      return (
+        tourney.tourneyShortName?.toLowerCase()?.includes(specialTourneyIdentifier.toLowerCase() || '') ||
+        tourney.tourneyName?.toLowerCase()?.includes(specialTourneyIdentifier.toLowerCase() || '')
+      )
+    }
+  },
+
+  getTourneyIcon: (tourney: TourneyType, specialTourneyData?: { specialTourneyIdentifier?: string; specialTrophyIdentifiers?: string[]; specialTourneyImageUrls?: { [key: string]: string }; matchStartsWith: boolean }, isTrophyCabinetEnabled = false): CustomImageSource => {
+
+    if (isTrophyCabinetEnabled && tourney?.listingImg) return ({ uri: tourney.listingImg })
+
+    const { specialTourneyIdentifier = '', specialTrophyIdentifiers = [], specialTourneyImageUrls = {}, matchStartsWith = false } = specialTourneyData || {}
+
+    const isSpecialTourneyEvent = PokerGameUtils.isSpecialTourney(tourney, specialTourneyIdentifier, matchStartsWith)
+    const isSpecialTrophyEvent = specialTrophyIdentifiers?.length && PokerGameUtils.isSpecialTrophy(tourney, specialTrophyIdentifiers, matchStartsWith)
+    const specialTourneyImages = isSpecialTourneyEvent ? specialTourneyImageUrls : { }
+
+    if (isSpecialTrophyEvent) {
+      return specialTourneyImages.trophy ? { uri: specialTourneyImages.trophy } : getImage('tournament_icon_default')
+    } else if (tourney.isMultiDay && !tourney.isFinalDay) {
+      return specialTourneyImages.multiDayQualifier ? { uri: specialTourneyImages.multiDayQualifier } : getImage('tournament_icon_multi_day')
+    } else if (tourney.bountyTournament) {
+      return specialTourneyImages.bountyKnockout ? { uri: specialTourneyImages.bountyKnockout } : getImage('tournament_icon_bounty')
+    } else if (tourney.timerTournament) {
+      return specialTourneyImages.timer ? { uri: specialTourneyImages.timer } : getImage('tournament_icon_timer')
+    } else if (tourney.parentTournamentId !== 0) {
+      return specialTourneyImages.satellite ? { uri: specialTourneyImages.satellite } : getImage('tournament_icon_satellite')
+    }
+    return specialTourneyImages.default ? { uri: specialTourneyImages.default } : getImage('tournament_icon_default')
   }
 }

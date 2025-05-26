@@ -1,11 +1,5 @@
 import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData } from '@baazi-games/connector-services'
-import {
-  CustomFastText,
-  CustomImage,
-  CustomTouchableOpacity,
-  getTourneyIcon,
-  onPressInfo
-} from '@components'
+import { CustomFastText, CustomImage, CustomTouchableOpacity, onPressInfo } from '@components'
 import { GameVariants, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT, TOURNEY_LIST_STATUS, HEADER_HEIGHT } from '@constants'
 import { useStores } from '@models'
 import { colors, fonts } from '@theme'
@@ -15,6 +9,7 @@ import React, { FC, JSX, useEffect, useRef, useState } from 'react'
 import { ImageStyle, ScrollView, StyleSheet, TextStyle, View, ViewStyle } from 'react-native'
 import Reanimated, { Extrapolation, interpolate, SharedValue, useAnimatedStyle } from 'react-native-reanimated'
 import { TTourneyDetailsV2Type } from '../../../models/home-tourney-v2'
+import { PokerGameUtils } from '../../../screens/poker-tables/poker-table-main/utils'
 
 const styles = StyleSheet.create({
   TournamentNameOuter: {
@@ -207,7 +202,7 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
     <Reanimated.View style={[styles.TournamentNameOuter, opacityStyle]}>
       <View style={styles.TournamentImageContainer}>
         <CustomImage
-          source={getTourneyIcon(tourney, specialTourneyData, isTrophyCabinetEnabled)}
+          source={PokerGameUtils.getTourneyIcon(tourney, specialTourneyData, isTrophyCabinetEnabled)}
           style={styles.TournamentImage}
           resizeMode={'contain'}
         />

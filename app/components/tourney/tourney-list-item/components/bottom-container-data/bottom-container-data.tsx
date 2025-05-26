@@ -174,23 +174,9 @@ const BottomContainerDataComponent: FC<BottomContainerDataProps> = (props) => {
   const store = useStores()
   const { timeHelperTemplate = '', timeHelperTemplateReplaceKey = '' } = store.AppStaticConfigStore.tournamentConfig
 
-  const {
-    prize,
-    testID,
-    isNewListing = false,
-    tourney,
-    onPress
-  } = props
+  const { prize, testID, isNewListing = false, tourney, onPress } = props
 
-  const {
-    status = 0,
-    firstRankPrize,
-    isPrizeTicket,
-    completionTime,
-    isMultiDay = false,
-    satelliteCount = 0,
-    isFinalDay = false
-  } = tourney
+  const { status = 0, firstRankPrize, isPrizeTicket, completionTime, isMultiDay = false, satelliteCount = 0, isFinalDay = false } = tourney
 
   const STATUS_ENUM = isNewListing ? TOURNEY_LISTING_STATUS : TOURNEY_LIST_STATUS
   const isRightTextAllowed = [STATUS_ENUM.ANNOUNCED, STATUS_ENUM.REGISTERING].includes(status)

@@ -1,16 +1,16 @@
-import { fonts } from '@theme'
-import { Device } from '@utils'
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { createStyleSheet, fonts } from '@theme'
+import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
 
-export const TOURNEY_CARD_TOP_HEIGHT = 106
-export const TOURNEY_MEMBER_CARD_TOP_HEIGHT = TOURNEY_CARD_TOP_HEIGHT + 45
+export const ROW_1_HEIGHT = 30
+export const ROW_2_HEIGHT = 24
+export const ROW_3_HEIGHT = 42
+export const TOURNEY_CARD_TOP_HEIGHT = ROW_1_HEIGHT + ROW_2_HEIGHT + ROW_3_HEIGHT + 2
+export const AIC_STRIKE_THROUGH_HEIGHT = 15
+export const AIC_STRIP_HEIGHT = 32
 export const TOURNEY_CARD_BOTTOM_HEIGHT = 28
 export const TOURNEY_CARD_HEIGHT = TOURNEY_CARD_TOP_HEIGHT + TOURNEY_CARD_BOTTOM_HEIGHT
-export const TOURNEY_MEMEBER_CARD_HEIGHT = TOURNEY_CARD_HEIGHT + 45
 
-const IS_SCREEN_WIDTH_BELOW_400 = Device.screenWidth < 400
-
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = createStyleSheet((colors, isDark) => ({
   CardContainer: {
     marginHorizontal: 16,
     marginVertical: 8,
@@ -50,40 +50,49 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardTopRightContainer: {
     flex: 1,
-    paddingLeft: 10,
-    paddingBottom: 8,
-    paddingTop: 10,
-    justifyContent: 'space-between'
+    paddingLeft: 4
   } as ViewStyle,
 
   TournamentNameContainer: {
     justifyContent: 'center'
   } as ViewStyle,
 
+  Row1: {
+    paddingTop: 8,
+    paddingBottom: 4,
+    height: ROW_1_HEIGHT,
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  Row2: {
+    height: ROW_2_HEIGHT,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  Row3: {
+    height: ROW_3_HEIGHT,
+    alignItems: 'center',
+    paddingVertical: 8
+  } as ViewStyle,
+
   TournamentNameText: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.inverseBlackWhiteColor
-  } as ViewStyle,
-
-  TitleAic: {
-    marginBottom: 10
-  },
-
-  TournamentInfoContainer: {
-    justifyContent: 'center',
-    flexDirection: 'row'
+    color: colors.inverseBlackWhiteColor,
+    paddingRight: 8
   } as ViewStyle,
 
   TournamentPrizeContainer: {
     flexDirection: 'row',
-    width: '30%',
+    flex: 1.5,
     justifyContent: 'flex-start',
     alignItems: 'center'
   } as ViewStyle,
 
   TournamentInfoText: {
-    fontSize: IS_SCREEN_WIDTH_BELOW_400 ? 14 : 16,
+    fontSize: 16,
     fontFamily: fonts.medium,
     color: colors.inverseBlackWhiteColor
   } as TextStyle,
@@ -95,7 +104,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TournamentPrizeIcon: {
     width: 16,
     height: 16,
-    marginRight: IS_SCREEN_WIDTH_BELOW_400 ? 2 : 4
+    marginRight: 4
   } as ImageStyle,
 
   PrizeTicketIcon: {
@@ -106,8 +115,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   TournamentPlayersContainer: {
+    flex: 1,
     flexDirection: 'row',
-    width: '30%',
     justifyContent: 'flex-start',
     alignItems: 'center'
   } as ViewStyle,
@@ -115,17 +124,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TournamentPlayersIcon: {
     width: 16,
     height: 16,
-    marginRight: IS_SCREEN_WIDTH_BELOW_400 ? 2 : 4
+    marginRight: 4
   } as ImageStyle,
 
-  TournamentPlayersText: {} as TextStyle,
-
   TournamentEntryContainer: {
+    flex: 1,
+    paddingRight: 16,
+    justifyContent: 'flex-end'
+  } as ViewStyle,
+
+  TournamentEntrySubContainer: {
     flexDirection: 'row',
-    width: '40%',
-    paddingRight: 12,
-    justifyContent: 'flex-end',
-    alignItems: 'center'
+    alignItems: 'center',
+    justifyContent: 'flex-end'
   } as ViewStyle,
 
   TournamentEntryIcon: {
@@ -133,8 +144,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 16,
     marginRight: 4
   } as ImageStyle,
-
-  TournamentEntryText: {} as TextStyle,
 
   TournamentEntryTicketText: {
     fontSize: 14
@@ -147,7 +156,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   TournamentTimeStatusView: {
-    height: 30,
+    flex: 1,
     borderRadius: 6,
     borderCurve: 'continuous',
     borderWidth: 1,
@@ -168,8 +177,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TournamentDateText: {
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
-    fontSize: 10,
-    lineHeight: 15
+    fontSize: 10
+    // lineHeight: 15
   } as TextStyle,
 
   TournamentTimeText: {
@@ -255,14 +264,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   FirstPrizeTicketText: {
     fontSize: 12,
-    lineHeight: 12,
+    // lineHeight: 12,
     fontFamily: fonts.semibold,
     color: isDark ? colors.inverseBlackWhiteColor : colors.palette.grey384
   } as TextStyle,
 
   FirstPrizeTicketSuperScriptText: {
     fontSize: 8,
-    lineHeight: 8,
+    // lineHeight: 8,
     fontFamily: fonts.semibold,
     color: isDark ? colors.inverseBlackWhiteColor : colors.palette.grey384
   } as TextStyle,
@@ -340,7 +349,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     top: 11,
     left: 18,
-    lineHeight: 8,
+    // lineHeight: 8,
     fontFamily: fonts.medium,
     fontSize: 8,
     color: colors.palette.greyF2
@@ -446,23 +455,26 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center'
   } as ViewStyle,
+
   MemberIconContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center'
   },
+
   MemberIcon: {
     width: 24,
     height: 24,
     alignSelf: 'center'
   } as ImageStyle,
+
   MemberShipInfoText: {
     fontSize: 10,
     fontFamily: fonts.semibold,
     color: colors.palette.brown1d
   } as TextStyle,
 
-  membershipPattern: {
+  MembershipPattern: {
     position: 'absolute',
     top: 0,
     height: 87,
@@ -470,16 +482,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     bottom: 0,
     right: 0
   } as ImageStyle,
-  strikeThrough: {
+
+  StrikeThroughContainer: {
+    height: AIC_STRIKE_THROUGH_HEIGHT,
+    justifyContent: 'center',
+    paddingRight: 16
+  } as ViewStyle,
+
+  StrikeThrough: {
     textDecorationLine: 'line-through',
     color: colors.palette.grey909,
-    fontSize: IS_SCREEN_WIDTH_BELOW_400 ? 12 : 14,
-    paddingRight: 2,
-    fontFamily: fonts.semibold
+    fontSize: 12,
+    fontFamily: fonts.semibold,
+    textAlign: 'right'
   } as TextStyle,
 
   DiscountChipWrapperAIC: {
-    marginBottom: 10,
+    height: AIC_STRIP_HEIGHT,
     marginRight: 12
   } as ViewStyle,
 
@@ -491,9 +510,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   infoIcon: {
     color: colors.palette.blackd,
     fontWeight: 'bold'
-  } as TextStyle,
+  } as TextStyle
 
-  TourneyMargin: {
-    marginTop: 10
-  }
-})
+}))

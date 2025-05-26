@@ -209,7 +209,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
     return self.tourneyLobby
   },
 
-  getDynamicLobbyData: flow(function* () {
+  getDynamicLobbyData: flow(function *() {
     Logger.info(`TableStore::getDynamicLobbyData - roomId: ${self.serverAddress}|${self.roomId}`)
     const tourneyLobby = self.getTourneyLobby()
     Logger.info(`TableStore::getDynamicLobbyData - tourneyLobby - ${tourneyLobby}`)
@@ -219,7 +219,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
     return undefined
   }),
 
-  getUserDynamicLobbyData: flow(function* () {
+  getUserDynamicLobbyData: flow(function *() {
     Logger.info(`TableStore::getUserDynamicLobbyData - roomId: ${self.serverAddress}|${self.roomId}`)
     const tourneyLobby = self.getTourneyLobby()
     Logger.info(`TableStore::getUserDynamicLobbyData - tourneyLobby - ${tourneyLobby}`)
@@ -323,7 +323,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
     }
   },
 
-  disconnectedListener: flow(function* (reason: string) {
+  disconnectedListener: flow(function *(reason: string) {
     Logger.log(`TableStore::disconnectedListener - roomId: ${self.serverAddress}|${self.roomId}, reason:${reason}`)
     if (isAlive(self)) {
       try {
@@ -816,7 +816,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
     }
   },
 
-  connect: flow(function* (joinRoom = false) {
+  connect: flow(function *(joinRoom = false) {
     try {
       ErrorHandler.addBreadcrumb(`TableStore::connect - roomId: ${self.serverAddress}|${self.roomId}, joinRoom: ${joinRoom}`)
       if (self.connector.connected && self.connector.sfs?.isConnected) {
@@ -829,7 +829,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
     }
   }),
 
-  initialize: flow(function* () {
+  initialize: flow(function *() {
     ErrorHandler.addBreadcrumb(
       `TableStore::initialize - roomId: ${self.serverAddress}|${self.roomId}, isDummy: ${self.isDummy}, isLoginInProgress: ${self.connector.isLoginInProgress}`
     )
@@ -872,7 +872,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
     }
   }),
 
-  getGamePlayerStats: flow(function* (users: StatsUsersInterface[]) {
+  getGamePlayerStats: flow(function *(users: StatsUsersInterface[]) {
     try {
       if (!users?.length) {
         return
@@ -909,7 +909,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
     }
   }),
 
-  getGameAICStatus: flow(function* (users: StatsUsersInterface[], showPowerUpAnimation: boolean, powerUpAnimationEnded: boolean) {
+  getGameAICStatus: flow(function *(users: StatsUsersInterface[], showPowerUpAnimation: boolean, powerUpAnimationEnded: boolean) {
     try {
       if (!users?.length) {
         return
@@ -960,12 +960,12 @@ const pokerTableModelHooks = (self): ModelActions => ({
     }
   }),
 
-  getUserBalanceInfo: flow(function* () {
+  getUserBalanceInfo: flow(function *() {
     Logger.log(`TableStore::getUserBalanceInfo - roomId: ${self.serverAddress}|${self.roomId}`)
     return yield self.room.getUserBalanceInfo()
   }),
 
-  replaceTable: flow(function* (roomId: number) {
+  replaceTable: flow(function *(roomId: number) {
     // Not applicable for NGE
     yield delay(10)
     ErrorHandler.addBreadcrumb(`TableStore::replaceTable - Not Handled for NGE roomId: ${roomId}`)
@@ -976,7 +976,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
     self.rootStore.PokerTables.exitTable(self, false)
   },
 
-  reconnectTable: flow(function* () {
+  reconnectTable: flow(function *() {
     // Not applicable for zoom
   }),
 

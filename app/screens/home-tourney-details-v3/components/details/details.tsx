@@ -1,4 +1,4 @@
-import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, getTourneyIcon, ReanimatedScrollView } from '@components'
+import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, ReanimatedScrollView } from '@components'
 import { TOURNEY_DETAILS_DETAILS_PADDING } from '@constants'
 import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
@@ -13,6 +13,7 @@ import { DetailsBottomContainer } from '../details-bottom-container/details-bott
 import { DetailsTopContainer } from '../details-top-container/details-top-container'
 import { TabScreenProps } from '../tab-screen.props'
 import { makeStyles } from './details.styles'
+import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
 
 interface ISatelliteToComponentProps {
   tourneyDetails: TTourneyDetailsV2Type
@@ -56,7 +57,7 @@ const SatelliteToComponent: FC<ISatelliteToComponentProps> = observer((props): J
       <CustomTouchableOpacity onPress={openParentTourney} >
         <CustomShadowedView style={styles.SatelliteToContainer}>
           <View style={styles.SatelliteTopContainer}>
-            <CustomImage source={getTourneyIcon(parentTourney, specialTourneyData, isTrophyCabinetEnabled)} style={styles.SatelliteToImage} />
+            <CustomImage source={PokerGameUtils.getTourneyIcon(parentTourney, specialTourneyData, isTrophyCabinetEnabled)} style={styles.SatelliteToImage} />
             <View style={styles.SatelliteToNameContainer}>
               <CustomFastText numberOfLines={1} style={styles.LinkText}>
                 {'Satellite to '}

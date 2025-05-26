@@ -45,7 +45,9 @@ enum ITEM_TYPE {
   STARTING_NEXT = 1,
   STARTING_LATER = 2,
   FINISHED = 3,
-  HIGHLIGHTS = 4
+  HIGHLIGHTS = 4,
+
+  AIC_TOURNEY = 100,
 }
 
 const titleDetails = [
@@ -138,6 +140,13 @@ const titleDetails = [
     }
   }
 ]
+
+const getItemType = (item: TourneyType): number => {
+  if (item.isSubscriptionEnabled) {
+    return ITEM_TYPE.AIC_TOURNEY
+  }
+  return item.itemType || -100
+}
 
 const FooterComponent = ({ lobbyType }: { lobbyType: LOBBY_TYPE }): JSX.Element => {
   const { colors, isDark } = useTheme()
@@ -464,9 +473,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = (props) => {
       return <SngListComponent onHeaderPress={onSngHeaderPress} />
     } else if (item.itemType === ITEM_TYPE.MY_TOURNEY) {
       if (!store.HomeTourneysListStore?.filterDetails?.searchText && registeredTourneyList?.length) {
-        return (
-          <MyRegisteredTourneyListCompact registeredTourneyList={registeredTourneyList} lobbyType={lobbyType} isNewListing={isNewListing} />
-        )
+        return <MyRegisteredTourneyListCompact registeredTourneyList={registeredTourneyList} lobbyType={lobbyType} isNewListing={isNewListing} />
       } else {
         return null
       }
@@ -486,6 +493,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = (props) => {
         data={data}
         estimatedItemSize={TOURNEY_CARD_HEIGHT}
         renderItem={renderItem}
+        getItemType={getItemType}
         refreshControl={
           <RefreshControl
             onRefresh={onRefresh}

@@ -1,11 +1,10 @@
-import { fonts } from '@theme'
-import { Device } from '@utils'
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { createStyleSheet, fonts } from '@theme'
+import { TextStyle, ViewStyle } from 'react-native'
 import { TOURNEY_CARD_HEIGHT } from '../tourney-list-item/tourney-list-item.styles'
+import { Device } from '@baazi-games/rn-utils-device'
 
-const IS_SCREEN_WIDTH_BELOW_400 = Device.screenWidth < 400
+export const makeStyles = createStyleSheet((colors, isDark) => ({
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SectionBannerContainer: {
     flex: 1,
     justifyContent: 'center',
@@ -15,7 +14,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ScrollableView: {
     marginTop: 4,
     flexGrow: 1,
-    flexDirection: 'row'
+    flexDirection: 'row',
+    alignItems: 'center'
   } as ViewStyle,
 
   Shimmer: {
@@ -74,10 +74,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   SectionContainer: {
-    marginTop: 6,
-    marginBottom: 24,
     flex: 1,
-    flexDirection: 'column'
+    marginTop: 6,
+    marginBottom: 24
   } as ViewStyle,
 
   SectionHeader: {
@@ -118,8 +117,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   TourneyStyle: {
-    width: IS_SCREEN_WIDTH_BELOW_400 ? 335 : 350,
+    width: Device.screenWidth * 0.8,
     marginLeft: 16,
     marginRight: 0
   } as ViewStyle
-})
+
+}))
