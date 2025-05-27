@@ -33,6 +33,8 @@ public class BuildConfigModule extends ReactContextBaseJavaModule {
     constants.put("PLOTLINE_API_KEY", BuildConfig.PLOTLINE_API_KEY);
     constants.put("SHIELD_SITE_ID", BuildConfig.SHIELD_SITE_ID);
     constants.put("SHIELD_SECRET_KEY", BuildConfig.SHIELD_SECRET_KEY);
+    constants.put("DATADOG_APPLICATION_ID", BuildConfig.DATADOG_APPLICATION_ID);
+    constants.put("DATADOG_CLIENT_TOKEN", BuildConfig.DATADOG_CLIENT_TOKEN);
     return constants;
   }
 }

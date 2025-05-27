@@ -655,6 +655,35 @@ PODS:
     - CocoaLumberjack/Core (= 3.8.5)
   - CocoaLumberjack/Core (3.8.5)
   - CTNotificationService (0.1.7)
+  - DatadogCore (2.22.1):
+    - DatadogInternal (= 2.22.1)
+  - DatadogCrashReporting (2.22.1):
+    - DatadogInternal (= 2.22.1)
+    - PLCrashReporter (~> 1.11.2)
+  - DatadogInternal (2.22.1)
+  - DatadogLogs (2.22.1):
+    - DatadogInternal (= 2.22.1)
+  - DatadogRUM (2.22.1):
+    - DatadogInternal (= 2.22.1)
+  - DatadogSDKReactNative (2.6.3):
+    - DatadogCore (~> 2.22.0)
+    - DatadogCrashReporting (~> 2.22.0)
+    - DatadogLogs (~> 2.22.0)
+    - DatadogRUM (~> 2.22.0)
+    - DatadogTrace (~> 2.22.0)
+    - DatadogWebViewTracking (~> 2.22.0)
+    - React-Core
+  - DatadogSDKReactNativeSessionReplay (2.6.3):
+    - DatadogSDKReactNative
+    - DatadogSessionReplay (~> 2.22.0)
+    - React-Core
+  - DatadogSessionReplay (2.22.1):
+    - DatadogInternal (= 2.22.1)
+  - DatadogTrace (2.22.1):
+    - DatadogInternal (= 2.22.1)
+    - OpenTelemetrySwiftApi (= 1.6.0)
+  - DatadogWebViewTracking (2.22.1):
+    - DatadogInternal (= 2.22.1)
   - DoubleConversion (1.1.6)
   - EASClient (0.11.2):
     - ExpoModulesCore
@@ -2363,6 +2392,8 @@ DEPENDENCIES:
   - BVLinearGradient (from `../node_modules/react-native-linear-gradient`)
   - clevertap-react-native (from `../node_modules/clevertap-react-native`)
   - CTNotificationService
+  - "DatadogSDKReactNative (from `../node_modules/@datadog/mobile-react-native`)"
+  - "DatadogSDKReactNativeSessionReplay (from `../node_modules/@datadog/mobile-react-native-session-replay`)"
   - DoubleConversion (from `../node_modules/react-native/third-party-podspecs/DoubleConversion.podspec`)
   - EASClient (from `../node_modules/expo-eas-client/ios`)
   - EXAV (from `../node_modules/expo-av/ios`)
@@ -2518,6 +2549,14 @@ SPEC REPOS:
     - CleverTap-iOS-SDK
     - CocoaLumberjack
     - CTNotificationService
+    - DatadogCore
+    - DatadogCrashReporting
+    - DatadogInternal
+    - DatadogLogs
+    - DatadogRUM
+    - DatadogSessionReplay
+    - DatadogTrace
+    - DatadogWebViewTracking
     - FBAEMKit
     - FBSDKCoreKit
     - FBSDKCoreKit_Basics
@@ -2566,6 +2605,8 @@ SPEC REPOS:
     - nanopb
     - NWWebSocket
     - OpenSSL-Universal
+    - OpenTelemetrySwiftApi
+    - PLCrashReporter
     - Plotline
     - PromisesObjC
     - PromisesSwift
@@ -2861,6 +2902,16 @@ SPEC CHECKSUMS:
   clevertap-react-native: 6c0793b5b0705734992c9aa3dd45cab62103188b
   CocoaLumberjack: 6a459bc897d6d80bd1b8c78482ec7ad05dffc3f0
   CTNotificationService: 3eceea27cf0e28a2e14267bb706013363eb620c6
+  DatadogCore: 256ddd8b85b5897b12d4c4a302bd4425f102d0b2
+  DatadogCrashReporting: 1407cd7d4907f5d3b1d34e17bb1bcc7915d7ef59
+  DatadogInternal: a8c76be038445b4f96b5080891784ad5f17b37d2
+  DatadogLogs: 3d1be9c7a049c00c740d2488a1b89f0d6977b689
+  DatadogRUM: a9bd417aadfe4fff9829f6f0083465c7f829e0aa
+  DatadogSDKReactNative: dee85ca9c219d7fa46d8ca22f0e89bf7be0773ef
+  DatadogSDKReactNativeSessionReplay: 2c0319c727f2de79a6205fe7933a58ad4cd9be3a
+  DatadogSessionReplay: 66bd83742d3f7ff2de72152e8576462e8db0d5ce
+  DatadogTrace: ea16b3b5ffb193f27e7740836bc703c10cbec40a
+  DatadogWebViewTracking: e6a738f963df959526000cb76b232df3852c958b
   DoubleConversion: fea03f2699887d960129cc54bba7e52542b6f953
   EASClient: a42ee8bf36c93b3128352faf2ae49405ab4f80bd
   EXAV: e4f6137431ddc4cb025895046bfefa9612025c35

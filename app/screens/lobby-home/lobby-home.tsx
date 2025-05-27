@@ -26,7 +26,7 @@ import {
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { CleverTap, getFirebaseNotificationToken, Logger, PubSubService } from '@services'
+import { CleverTap, Datadog, getFirebaseNotificationToken, Logger, PubSubService } from '@services'
 
 import { AppLanguage } from '../../models/app-state'
 import { HomeScreenMain } from './components'
@@ -181,7 +181,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         trackScreenView('Home')
         subscriptions.current.push(initBranch())
 
-        // To resume clevertap in-app notifications once the app has initialized
+        // To resume clevertap in-app notifications once the app has initialised
         CleverTap.resumeInAppNotification()
         // Get permission for notifications on Android 13 or higher
         pushNotificationPermission()
@@ -203,6 +203,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
         // Init plotline
         initPlotline(navigation, store)
+
+        Datadog.setAttributes({
+          id: `${store.AuthStore.userId}`,
+          name: store.AuthStore.userNickname,
+          email: store.UserStore.personalInformation?.email
+        })
       }
       else setIsHomeAudioPlayed(true)
     })()

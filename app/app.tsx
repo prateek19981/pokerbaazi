@@ -1,5 +1,5 @@
 import 'react-native-reanimated'
-import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, AppStateStatus, LogBox } from 'react-native'
 import { NavigationContainer } from '@react-navigation/native'
 import * as ReactScreens from 'react-native-screens'
@@ -36,15 +36,17 @@ import {
   ErrorHandler,
   ConnectorService,
   getNewFirebaseToken,
-  getDecodedTokenResult
+  getDecodedTokenResult,
+  Datadog
 } from '@services'
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 import * as ExpoFileSystem from 'expo-file-system'
-import { getScreen } from '@screens'
+import { DatadogWrapper, getScreen } from '@screens'
 import ErrorBoundary from './screens/error-boundary/error-boundary'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { colors } from '@theme'
+
 const queryClient = new QueryClient()
 
 ReactScreens.enableScreens()
@@ -172,6 +174,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     ConnectorService.init({ config, Logger, ErrorHandler, FileSystem, Device, getUnixTimeStamp, deepMergeObjects })
 
     setCanRenderApp(true)
+
+    Datadog.init()
   }
 
   useEffect(() => {
@@ -196,6 +200,10 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     return null
   }, [])
 
+  const onReady = useCallback((): void => {
+    Datadog.startTracking(RootNavigation.current)
+  }, [])
+
   return useMemo(() => {
     // Before we show the app, we have to wait for our state to be ready. In the meantime, don't render anything.
     if (!canRenderApp) return null
@@ -206,32 +214,37 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     }
 
     return (
-      <ErrorBoundary>
-        <GestureHandlerRootView style={GestureRootViewStyle}>
-          <ApolloProvider client={apolloClient}>
-            <RootStoreProvider value={StoreRef.store}>
-              {/* Uncomment to support dark theme */}
-              {/* <CustomThemeProvider> */}
-              <QueryClientProvider client={queryClient}>
-                <BottomSheetModalProvider>
-                  <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
-                    <PortalProvider>
-                      <NavigationContainer ref={RootNavigation} onStateChange={StoreRef.store?.onNavStateChange}>
-                        <RootNavigator />
-                      </NavigationContainer>
-                    </PortalProvider>
-                    <Toaster />
-                    {NetworkLogs}
-                    <OutageNudge />
-                    <FloatingVideo />
-                  </CustomSafeAreaAssets.SafeAreaProvider>
-                </BottomSheetModalProvider>
-              </QueryClientProvider>
-              {/* </CustomThemeProvider> */}
-            </RootStoreProvider>
-          </ApolloProvider>
-        </GestureHandlerRootView>
-      </ErrorBoundary>
+      <DatadogWrapper>
+        <ErrorBoundary>
+          <GestureHandlerRootView style={GestureRootViewStyle}>
+            <ApolloProvider client={apolloClient}>
+              <RootStoreProvider value={StoreRef.store}>
+                {/* Uncomment to support dark theme */}
+                {/* <CustomThemeProvider> */}
+                <QueryClientProvider client={queryClient}>
+                  <BottomSheetModalProvider>
+                    <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
+                      <PortalProvider>
+                        <NavigationContainer
+                          ref={RootNavigation}
+                          onStateChange={StoreRef.store?.onNavStateChange}
+                          onReady={onReady}>
+                          <RootNavigator />
+                        </NavigationContainer>
+                      </PortalProvider>
+                      <Toaster />
+                      {NetworkLogs}
+                      <OutageNudge />
+                      <FloatingVideo />
+                    </CustomSafeAreaAssets.SafeAreaProvider>
+                  </BottomSheetModalProvider>
+                </QueryClientProvider>
+                {/* </CustomThemeProvider> */}
+              </RootStoreProvider>
+            </ApolloProvider>
+          </GestureHandlerRootView>
+        </ErrorBoundary>
+      </DatadogWrapper>
     )
   }, [canRenderApp])
 })
