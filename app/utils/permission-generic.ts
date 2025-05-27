@@ -1,6 +1,6 @@
 import { Platform } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
-import { check, checkNotifications, Permission, PERMISSIONS, PermissionStatus, request, RESULTS } from 'react-native-permissions'
+import { check, checkNotifications, Permission, PERMISSIONS, PermissionStatus, request, requestNotifications, RESULTS } from 'react-native-permissions'
 
 import { StoreRef } from '@models'
 import { ErrorHandler, Logger } from '@services'
@@ -65,11 +65,11 @@ export const appTrackingTransparency = async (): Promise<boolean> =>
 
 export const pushNotificationPermission = async (): Promise<boolean> => {
   if (Device.isAndroid && Number(Platform.Version) >= 33) {
-    const result = await check(PERMISSIONS.ANDROID.POST_NOTIFICATIONS)
-    if ([RESULTS.DENIED, RESULTS.LIMITED].includes(result)) {
-      const requestResult = await request(PERMISSIONS.ANDROID.POST_NOTIFICATIONS)
-      StoreRef.store.AuthStore && trackEventCleverTap(TRACK_EVENTS.PUSH_PERMISSION, StoreRef.store.AuthStore, { status: requestResult })
-      return requestResult === RESULTS.GRANTED
+    const result = await checkNotifications()
+    if ([RESULTS.DENIED, RESULTS.LIMITED].includes(result.status)) {
+      const requestResult = await requestNotifications([])
+      StoreRef.store.AuthStore && trackEventCleverTap(TRACK_EVENTS.PUSH_PERMISSION, StoreRef.store.AuthStore, { status: requestResult.status })
+      return requestResult.status === RESULTS.GRANTED
     } else {
       return false
     }
