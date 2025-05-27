@@ -29,6 +29,7 @@ export const HandTagging = (props: HandTaggingProps) => {
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [isTagCreationErrorModalVisible, setIsTagCreationErrorModalVisible] = useState(false)
   const [handTaggedData, setHandTaggedData] = useState<Record<string, boolean>>({})
+  const [errorMessage, setErrorMessage] = useState<string>('')
   const tooltipRef = useRef<TooltipRef>(null)
   const tooltipTimerRef = useRef<Timeout>(null)
   const store = useStores()
@@ -52,7 +53,7 @@ export const HandTagging = (props: HandTaggingProps) => {
     }, 300)
   }, [isCurrentHandTagged])
 
-  const onSavebookMark = useCallback((value: boolean) => {
+  const onSaveBookmark = useCallback((value: boolean) => {
     setHandTaggedData({ ...handTaggedData, [currentHandId]: value })
     setIsTagCreationErrorModalVisible(false)
     if (value) {
@@ -110,9 +111,10 @@ export const HandTagging = (props: HandTaggingProps) => {
             onUpdateIsEditingTag={setShowTaggingModal}
             handId={currentHandId}
             isDarkTheme={true}
-            onSaveBookmark={onSavebookMark}
+            onSaveBookmark={onSaveBookmark}
             isTournament={isTourney}
             onUpdateIsTagCreationErrorModalVisible={setIsTagCreationErrorModalVisible}
+            setErrorMessage={setErrorMessage}
             isRivalHand={!isUserPartOfHand}
           />
         )
@@ -124,6 +126,7 @@ export const HandTagging = (props: HandTaggingProps) => {
             isTagCreationErrorModalVisible={isTagCreationErrorModalVisible}
             selectedGameType={isTourney ? 'tournament' : 'cashgame'}
             isDarkTheme={true}
+            errorMessage={errorMessage}
           />
         )
         : null}
