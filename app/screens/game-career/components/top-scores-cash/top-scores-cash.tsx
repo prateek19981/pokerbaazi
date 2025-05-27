@@ -121,15 +121,15 @@ const TopScoresCashComponent: React.FunctionComponent<ITopScoresCashProps> = (pr
   const [careerData, setCareerData] = useState<UserCareerStatsData>(DefaultCareerData)
   const [isCareerDataLoading, setIsCareerDataLoading] = useState<boolean>(true)
 
-  const getCareerStats = useRef(async () => {
+  const getCareerStats = useCallback(async () => {
     const careerStatsData = await getCashCareerStats()
     setCareerData(careerStatsData)
     setIsCareerDataLoading(false)
-  }).current
+  }, [getCashCareerStats])
 
   useEffect(() => {
     getCareerStats()
-  }, [])
+  }, [getCareerStats])
 
   const renderItem = useCallback(({ item }) => {
     const isRIT = item.isRIT
