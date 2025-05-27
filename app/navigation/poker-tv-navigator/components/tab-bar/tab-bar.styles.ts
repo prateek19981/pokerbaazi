@@ -60,6 +60,11 @@ export const styles = StyleSheet.create({
     borderColor: palette.black00
   } as ViewStyle,
 
+  BackgroundBlurAndroid: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: palette.grey313
+  } as ViewStyle,
+
   BlackBackgroundLayer: {
     position: 'absolute',
     width: TABBAR_WIDTH,

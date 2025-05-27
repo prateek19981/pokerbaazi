@@ -8,6 +8,7 @@ import { darkBlurType } from '@theme'
 import { BlurView } from '@react-native-community/blur'
 import { POKER_TV_TABS } from '@constants'
 import { getImage, SVGS } from '@assets'
+import { Device } from '@utils'
 
 interface TabIconProps {
   focused: boolean
@@ -56,7 +57,11 @@ export const TabBar = ({ state, descriptors, navigation }) => {
       {/* <SearchButton navigation={navigation}/> */}
 
       <CustomView style={styles.BlurContainer}>
-        <BlurView style={StyleSheet.absoluteFillObject} blurAmount={20} blurType={darkBlurType} />
+        {
+          Device.isIOS
+            ? <BlurView style={StyleSheet.absoluteFillObject} blurAmount={20} blurType={darkBlurType} />
+            : <CustomView style={styles.BackgroundBlurAndroid} />
+        }
         <Animated.View style={[ StyleSheet.absoluteFillObject, animatedStyle]}>
           <CustomView style={styles.BlackBackgroundLayer} />
           <Svg height={'100%'} width={TABBAR_WIDTH} style={StyleSheet.absoluteFillObject}>
