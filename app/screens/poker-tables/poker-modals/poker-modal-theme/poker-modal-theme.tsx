@@ -393,9 +393,9 @@ export const PokerModalTheme = forwardRef((_props: PokerModalThemeProps, ref: Re
     let selectedCardBack = 0
     let selectedCards = 0
 
-    const { currentTheme, ofcTheme } = store.PokerTables.pokerTableSettings
-    if (currentTheme) {
-      const { backgroundType, frontCardType, backCardType } = configData.isOFC ? ofcTheme : currentTheme
+    const { tableThemeSettings, tableThemeOfcSettings } = store.PokerTables.pokerTableSettings
+    if (tableThemeSettings) {
+      const { backgroundType, frontCardType, backCardType } = configData.isOFC ? tableThemeOfcSettings : tableThemeSettings
       selectedTheme = tableThemeData.findIndex((item) => item.key === backgroundType) || 0
       selectedCards = cardsThemeData.findIndex((item) => item.key === frontCardType) || 0
       selectedCardBack = cardBackThemeData.findIndex((item) => item.key === (configData.isOFC ? 'fullColor' : backCardType)) || 0

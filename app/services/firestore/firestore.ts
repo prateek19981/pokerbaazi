@@ -84,6 +84,43 @@ export type FirestoreUserDataType = {
     total_power_up_count: number
   }
   isAicScreenSeen?: boolean
+  tableSettingsMobile?: {
+    showStackInBBCash: boolean
+    showStackInBBTourney: boolean
+    sounds: boolean
+    emojiSounds: boolean
+    dealerVoice: boolean
+    vibration: boolean
+    tableBettingSettings: {
+      preFlopFirst: number
+      preFlopSecond: number
+      preFlopThird: number
+      bettingFirst: number
+      bettingFirstNumerator: number
+      bettingFirstDenominator: number
+      bettingSecond: number
+      bettingSecondNumerator: number
+      bettingSecondDenominator: number
+      bettingThird: number
+      bettingThirdNumerator: number
+      bettingThirdDenominator: number
+    }
+    tableThemeSettings: {
+      backgroundType: string
+      backCardType: string
+      frontCardType: string
+    }
+    tableThemeOfcSettings: {
+      backgroundType: string
+      backCardType: string
+      frontCardType: string
+    }
+    chatSettings: {
+      muteSpectator: boolean
+      hideChatBubble: boolean
+      muteAll: boolean
+    }
+  }
 }
 
 export type FirestoreUserDataTypeKeys = keyof FirestoreUserDataType

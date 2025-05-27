@@ -104,8 +104,8 @@ const DetailItem = (props): JSX.Element => {
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
-  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
-  const { frontCardType, backCardType } = currentTheme
+  const tableThemeSettings = store.PokerTables.pokerTableSettings.tableThemeSettings
+  const { frontCardType, backCardType } = tableThemeSettings
 
   const { type, tableCards, usersAction, isLastActionRound, bigBlind, handData, splashData } = props
 

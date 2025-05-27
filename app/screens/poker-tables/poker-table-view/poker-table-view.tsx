@@ -77,7 +77,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   const customDeskRef =  useRef(null)
   const customTableTopUpRef = useRef(null)
 
-  const { backgroundType, deskType } = table?.currentTheme || {}
+  const { backgroundType, deskType } = table?.tableThemeSettings || {}
 
   const handleThemeRefUpdate = (): void => {
     if (sharedComponents.background.current) {

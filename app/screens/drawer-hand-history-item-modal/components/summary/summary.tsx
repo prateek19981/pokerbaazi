@@ -151,8 +151,8 @@ const HandRecord = ({
   const isWinning = winLoss > 0
   const isFolded = Array.isArray(playerCards) ? playerCards.includes('folded') : false
 
-  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
-  const { frontCardType, backCardType } = currentTheme
+  const tableThemeSettings = store.PokerTables.pokerTableSettings.tableThemeSettings
+  const { frontCardType, backCardType } = tableThemeSettings
 
   const getWinType = (): string => {
     if (winType) {
@@ -328,8 +328,8 @@ export const Summary = observer((props: SummaryProps) => {
   } = handData
   const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
   const totalPotAmount = store.GamingHistoryStore.handsData[handId]?.totalPotAmount || 0
-  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
-  const { frontCardType, backCardType } = currentTheme
+  const tableThemeSettings = store.PokerTables.pokerTableSettings.tableThemeSettings
+  const { frontCardType, backCardType } = tableThemeSettings
 
   useFocusEffect(
     useCallback((): void => {

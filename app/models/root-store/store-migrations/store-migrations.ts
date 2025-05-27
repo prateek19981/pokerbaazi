@@ -1,10 +1,12 @@
 import { ErrorHandler } from '@services'
 
 import { STORE_VERSION } from '../version-store'
-import { migrateFromV2toV3 } from './migrate-v2-v3.ts'
+import { migrateFromV2toV3 } from './migrate-v2-v3'
+import { migrateFromV3toV4 } from './migrate-v3-v4'
 
 const migrations: MigrationsType = {
-  v2_v3: migrateFromV2toV3
+  v2_v3: migrateFromV2toV3,
+  v3_v4: migrateFromV3toV4
 }
 
 export const migrateStore: MigrationStoreFunctionType = (data): MigrationResultType => {

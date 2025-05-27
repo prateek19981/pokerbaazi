@@ -588,6 +588,7 @@ const authSessionActions = (self: any) => ({
       self.rootStore.OtpStore.clearOtpData()
       self.rootStore.BiometricsStore.toggleBiometrics(false, false)
       self.rootStore.PokerTables.exitAllTables(false)
+      self.rootStore.PokerTables.resetUserSettings()
       self.rootStore.HomeCashGamesGroupsStore.clearSelectedCashGameFilters()
       self.rootStore.HomeTourneysListStore.clearSelectedTourneyFilter()
       self.rootStore.HomeSitAndGoListStore.clearSelectedSngFilters()

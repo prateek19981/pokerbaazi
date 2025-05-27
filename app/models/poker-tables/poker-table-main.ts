@@ -11,15 +11,17 @@ import { PokerTableViewNew, PokerTableViewNewModel } from './poker-table-view-ne
 import { PokerTableViewTutorialModel } from './poker-table-view-tutorial'
 import { SnackbarData } from '../toaster'
 import { PokerTableModelOFC, PokerTableViewOFC } from './poker-table-view-ofc'
-import { AllDecks } from '@assets'
+import { AllDecks, DeckType } from '@assets'
 
-interface PokerTableThemes {
-  backgroundType: 'classic' | 'modern' | 'futuristic' | 'retro' | 'theme5' | 'theme6'
-  backCardType: 'classic' | 'fullColor' | 'fourColor' | 'bigFoot'
-  frontCardType: 'classic' | 'fullColor' | 'fourColor' | 'bigFoot'
+type BackgroundType = 'classic' | 'modern' | 'futuristic' | 'retro' | 'theme5' | 'theme6'
+
+interface PokerTableThemesType {
+  backgroundType: BackgroundType
+  backCardType: DeckType
+  frontCardType: DeckType
 }
 
-interface PokerTableChatOptions {
+interface PokerTableChatOptionsType {
   muteSpectator: boolean
   hideChatBubble: boolean
   muteAll: boolean
@@ -106,15 +108,46 @@ export const tableBettingSettings = {
   [BETTING_SETTINGS_OPTIONS.BETTING_THIRD_DENOMINATOR]: 1
 }
 
+export enum THEME_SETTINGS_OPTIONS {
+  BACKGROUND_TYPE = 'backgroundType',
+  BACK_CARD_TYPE = 'backCardType',
+  FRONT_CARD_TYPE = 'frontCardType',
+}
+
+export const themeSettings: PokerTableThemesType = {
+  [THEME_SETTINGS_OPTIONS.BACKGROUND_TYPE]: 'classic',
+  [THEME_SETTINGS_OPTIONS.BACK_CARD_TYPE]: 'classic',
+  [THEME_SETTINGS_OPTIONS.FRONT_CARD_TYPE]: 'classic'
+}
+
+export const themeSettingsOfc: PokerTableThemesType = {
+  [THEME_SETTINGS_OPTIONS.BACKGROUND_TYPE]: 'classic',
+  [THEME_SETTINGS_OPTIONS.BACK_CARD_TYPE]: 'fourColor',
+  [THEME_SETTINGS_OPTIONS.FRONT_CARD_TYPE]: 'fourColor'
+}
+
+export enum CHAT_SETTINGS_OPTIONS {
+  MUTE_SPECTATOR = 'muteSpectator',
+  HIDE_CHAT_BUBBLE = 'hideChatBubble',
+  MUTE_ALL = 'muteAll',
+}
+
+export const chatSettings = {
+  [CHAT_SETTINGS_OPTIONS.MUTE_SPECTATOR]: false,
+  [CHAT_SETTINGS_OPTIONS.HIDE_CHAT_BUBBLE]: false,
+  [CHAT_SETTINGS_OPTIONS.MUTE_ALL]: false
+}
+
 const RecentlyPlayedCashGamesModel = types.model({
   gameType: types.number,
   smallBlind: types.optional(types.number, 0),
   bigBlind: types.optional(types.number, 0),
   lobbyId: types.number
 })
+
 export const DeckTypeEnum = types.enumeration('DeckType', AllDecks)
 
-const CurrentThemeModel = types.model({
+const TableThemeModel = types.model({
   backgroundType: 'classic',
   backCardType: DeckTypeEnum,
   frontCardType: DeckTypeEnum
@@ -125,17 +158,10 @@ const PokerTableSettingsModel = types.model({
   tableBuyInSettings: types.frozen(tableBuyInSettings),
   tableBettingSettings: types.frozen(tableBettingSettings),
 
-  currentTheme: types.optional(CurrentThemeModel, { backgroundType: 'classic', backCardType: 'classic', frontCardType: 'classic' }),
-  chatSettings: types.frozen<PokerTableChatOptions>({
-    muteSpectator: false,
-    hideChatBubble: false,
-    muteAll: false
-  }),
-  ofcTheme: types.frozen<PokerTableThemes>({
-    backgroundType: 'classic',
-    backCardType: 'fourColor',
-    frontCardType: 'fourColor'
-  })
+  tableThemeSettings: types.optional(TableThemeModel, themeSettings),
+  tableThemeOfcSettings: types.optional(TableThemeModel, themeSettingsOfc),
+  chatSettings: types.frozen<PokerTableChatOptionsType>(chatSettings)
+
 })
 
 const FORMAT_BALANCE_TOASTER_DATA: SnackbarData = {
@@ -161,7 +187,7 @@ const pokerTableMainActions = (self) => ({
     }
   }),
 
-  fetchAutoOpenOFCTables: flow(function* () {
+  fetchAutoOpenOFCTables: flow(function* (): Generator<PromiseLike<{ success: boolean }> | void, void> {
     try {
       ErrorHandler.addBreadcrumb('PokerTableMain::fetchAutoOpenOFCTables')
       yield Environment.lobbyConnectorOFC?.getUserOpenTableList(1)
@@ -275,7 +301,7 @@ const pokerTableMainActions = (self) => ({
     return null
   }),
 
-  exitTable: (openTable?: PokerTableType, quitTable = true) => {
+  exitTable: (openTable?: PokerTableType, quitTable = true): void => {
     if (!openTable) openTable = self.activeTable
     self.setActiveTable(self.getNextActiveTable(openTable))
     if (openTable && isAlive(openTable)) {
@@ -283,7 +309,6 @@ const pokerTableMainActions = (self) => ({
       openTable.setWillDestroy(true)
       detach(openTable)
     }
-    return null
   },
 
   removeTable: function (openTable: PokerTableType | null): void {
@@ -532,8 +557,67 @@ const pokerTableModalProps = {
 
 const pokerTableSettingsActions = (self) => ({
 
+  setSettingsData: (data: ObjectType): void => {
+
+    const tableBasicSettings = { ...self.pokerTableSettings.tableBasicSettings }
+    const tableBuyInSettings = { ...self.pokerTableSettings.tableBuyInSettings }
+
+    if (data) {
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.AUTO_MUCK] = !!(data[BASIC_SETTINGS_OPTIONS.AUTO_MUCK] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.AUTO_MUCK])
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH] = !!(data[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH])
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK] = !!(data[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK])
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT] = !!(data[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT])
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.EV_CHOP] = !!(data[BASIC_SETTINGS_OPTIONS.EV_CHOP] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.EV_CHOP])
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES] = !!(data.interactiveRit ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES])
+
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_CASH] = !!(data[BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_CASH] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_CASH])
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_TOURNEY] = !!(data[BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_TOURNEY] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_TOURNEY])
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.SOUNDS] = !!(data[BASIC_SETTINGS_OPTIONS.SOUNDS] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.SOUNDS])
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.EMOJI_SOUNDS] = !!(data[BASIC_SETTINGS_OPTIONS.EMOJI_SOUNDS] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.EMOJI_SOUNDS])
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.DEALER_VOICE] = !!(data[BASIC_SETTINGS_OPTIONS.DEALER_VOICE] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.DEALER_VOICE])
+      tableBasicSettings[BASIC_SETTINGS_OPTIONS.VIBRATION] = !!(data[BASIC_SETTINGS_OPTIONS.VIBRATION] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.VIBRATION])
+
+      tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN] = !!(data.isDefaultBuyinAllowed ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN])
+      tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN_PERCENT] = data.defaultBuyInPercentage ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN_PERCENT]
+      tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP] = !!(data.isAutoTopUpAllowed ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP])
+      tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_THRESHOLD_PERCENTAGE] = data.autoTopUpStakeThreshold ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_THRESHOLD_PERCENTAGE]
+      tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_PERCENTAGE] = data.autoTopUpValue ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_PERCENTAGE]
+    }
+
+    self.pokerTableSettings.tableBasicSettings = tableBasicSettings
+    self.pokerTableSettings.tableBuyInSettings = tableBuyInSettings
+
+    self.pokerTableSettings.tableBettingSettings = data.tableBettingSettings ?? self.pokerTableSettings.tableBettingSettings
+    self.pokerTableSettings.tableThemeSettings = data.tableThemeSettings ?? self.pokerTableSettings.tableThemeSettings
+    self.pokerTableSettings.tableThemeOfcSettings = data.tableThemeOfcSettings ?? self.pokerTableSettings.tableThemeOfcSettings
+    self.pokerTableSettings.chatSettings = data.chatSettings ?? self.pokerTableSettings.chatSettings
+
+  },
+
+  postUserSettingsOnFireStore: (params): void => {
+
+    if (params) {
+      const fsSettingsPayload = {
+
+        showStackInBBCash: params[BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_CASH] ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_CASH],
+        showStackInBBTourney: params[BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_TOURNEY] ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_STACK_IN_BB_TOURNEY],
+        sounds: params[BASIC_SETTINGS_OPTIONS.SOUNDS] ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.SOUNDS],
+        emojiSounds: params[BASIC_SETTINGS_OPTIONS.EMOJI_SOUNDS] ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.EMOJI_SOUNDS],
+        dealerVoice: params[BASIC_SETTINGS_OPTIONS.DEALER_VOICE] ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.DEALER_VOICE],
+        vibration: params[BASIC_SETTINGS_OPTIONS.VIBRATION] ?? self.pokerTableSettings.tableBasicSettings[BASIC_SETTINGS_OPTIONS.VIBRATION],
+
+        tableBettingSettings: params.tableBettingSettings ?? self.pokerTableSettings.tableBettingSettings,
+        tableThemeSettings: params.tableThemeSettings ?? self.pokerTableSettings.tableThemeSettings,
+        tableThemeOfcSettings: params.tableThemeOfcSettings ?? self.pokerTableSettings.tableThemeOfcSettings,
+        chatSettings: params.chatSettings ?? self.pokerTableSettings.chatSettings
+      }
+      self.rootStore.AppStateStore.updateUserFireStoreData({ tableSettingsMobile: fsSettingsPayload })
+    }
+  },
+
   postUserSettings: flow(function* (params) {
 
+    self.postUserSettingsOnFireStore(params)
     const settingsPayload = {
       userId: self.rootStore.AuthStore.userId,
 
@@ -586,41 +670,20 @@ const pokerTableSettingsActions = (self) => ({
   },
 
   setThemeSettings: (backgroundType: string, frontCardType: string, backCardType: string): void => {
-    self.pokerTableSettings.currentTheme = { backCardType, backgroundType, frontCardType }
+    self.pokerTableSettings.tableThemeSettings = { backCardType, backgroundType, frontCardType }
+    self.postUserSettingsOnFireStore({ tableThemeSettings: { backCardType, backgroundType, frontCardType } })
   },
 
   setOfcThemeSettings: (backgroundType: string, frontCardType: string, backCardType: string): void => {
-    self.pokerTableSettings.ofcTheme = { backCardType, backgroundType, frontCardType }
+    self.pokerTableSettings.tableThemeOfcSettings = { backCardType, backgroundType, frontCardType }
+    self.postUserSettingsOnFireStore({ tableThemeOfcSettings: { backCardType, backgroundType, frontCardType } })
   },
 
   setChatSettings: (key: string): void => {
     const oldSettings = { ...self.pokerTableSettings.chatSettings }
     const oldValue = self.pokerTableSettings.chatSettings[key]
     self.pokerTableSettings.chatSettings = { ...oldSettings, [key]: !oldValue }
-  },
-
-  setSettingsData: (data: any): void => {
-
-    const tableBasicSettings = { ...self.pokerTableSettings.tableBasicSettings }
-    const tableBuyInSettings = { ...self.pokerTableSettings.tableBuyInSettings }
-
-    if (data) {
-      tableBasicSettings[BASIC_SETTINGS_OPTIONS.AUTO_MUCK] = !!(data[BASIC_SETTINGS_OPTIONS.AUTO_MUCK] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.AUTO_MUCK])
-      tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH] = !!(data[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.SHOW_HAND_STRENGTH])
-      tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK] = !!(data[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_RANK])
-      tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT] = !!(data[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT])
-      tableBasicSettings[BASIC_SETTINGS_OPTIONS.EV_CHOP] = !!(data[BASIC_SETTINGS_OPTIONS.EV_CHOP] ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.EV_CHOP])
-      tableBasicSettings[BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES] = !!(data.interactiveRit ?? tableBasicSettings[BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES])
-
-      tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN] = !!(data.isDefaultBuyinAllowed ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN])
-      tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN_PERCENT] = data.defaultBuyInPercentage ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.DEFAULT_BUY_IN_PERCENT]
-      tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP] = !!(data.isAutoTopUpAllowed ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP])
-      tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_THRESHOLD_PERCENTAGE] = data.autoTopUpStakeThreshold ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_THRESHOLD_PERCENTAGE]
-      tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_PERCENTAGE] = data.autoTopUpValue ?? tableBuyInSettings[BUY_IN_SETTINGS_OPTIONS.AUTO_TOP_UP_PERCENTAGE]
-    }
-
-    self.pokerTableSettings.tableBasicSettings = tableBasicSettings
-    self.pokerTableSettings.tableBuyInSettings = tableBuyInSettings
+    self.postUserSettingsOnFireStore({ chatSettings: self.pokerTableSettings.chatSettings })
   },
 
   setUserAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string): void => {
@@ -719,7 +782,18 @@ const pokerTableSettingsActions = (self) => ({
     } catch (error) {
       Logger.log(`PokerTableMain::toggleStackInBB - isTourney: ${isTourney}, error: ${error}`)
     }
+  },
+
+  resetUserSettings: (): void => {
+    self.pokerTableSettings.tableBasicSettings = { ...tableBasicSettings }
+    self.pokerTableSettings.tableBuyInSettings = { ...tableBuyInSettings }
+    self.pokerTableSettings.tableBettingSettings = { ...tableBettingSettings }
+
+    self.pokerTableSettings.tableThemeSettings = { ...themeSettings }
+    self.pokerTableSettings.tableThemeOfcSettings = { ...themeSettingsOfc }
+    self.pokerTableSettings.chatSettings = { ...chatSettings }
   }
+
 })
 
 const newServerTableMainActions = (self) => ({

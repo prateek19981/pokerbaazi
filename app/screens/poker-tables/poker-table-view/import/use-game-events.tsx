@@ -297,7 +297,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
     const gameState = table?.c?.gameState
 
-    const theme: CurrentTheme = table.currentTheme
+    const theme: CurrentTheme = table.tableThemeSettings
     const sittingUserIds: number[] = []
 
     // Formatting users balances
@@ -453,13 +453,13 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
   const applyTableTheme = () => {
     try {
       const gameState = table?.c?.gameState
-      const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
+      const tableThemeSettings = store.PokerTables.pokerTableSettings.tableThemeSettings
       const isFinalGame = gameState?.isFinalGame
       const tableThemeId = gameState?.tableThemeId
 
-      if (currentTheme) {
-        const { frontCardType, backCardType } = currentTheme
-        const { backgroundType, deskType } = table.currentTheme
+      if (tableThemeSettings) {
+        const { frontCardType, backCardType } = tableThemeSettings
+        const { backgroundType, deskType } = table.tableThemeSettings
 
         if (!isFinalGame && !tableThemeId) {
           table.c.fireAnimationEvent('table-update-theme', { deskType, backgroundType })
@@ -476,7 +476,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
   useEffect(() => {
     applyTableTheme()
-    onSnapshot(store.PokerTables.pokerTableSettings.currentTheme, applyTableTheme)
+    onSnapshot(store.PokerTables.pokerTableSettings.tableThemeSettings, applyTableTheme)
 
     const disposer1 = autorun(() => {
 
@@ -575,7 +575,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     try {
       const gameState: GameState = table?.c?.gameState
 
-      const theme: CurrentTheme = table.currentTheme
+      const theme: CurrentTheme = table.tableThemeSettings
 
       const shouldAnimate: boolean = table.isActive
 
@@ -670,7 +670,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
         // reset table theme in case of splash only
         if (gameState.gameSplashPotAmount) {
-          const { deskType, backgroundType } = table.currentTheme
+          const { deskType, backgroundType } = table.tableThemeSettings
           table.c.fireAnimationEvent('table-update-theme', { deskType, backgroundType })
         }
 
@@ -2022,14 +2022,14 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-update-theme') {
         const { tableThemeId, deskType, backgroundType, isFinalTable, isMegaSplash, duration } = params
 
-        const currentTheme = table.currentTheme
-        let deskTheme = currentTheme.deskType
-        let backgroundTheme = currentTheme.backgroundType
+        const tableThemeSettings = table.tableThemeSettings
+        let deskTheme = tableThemeSettings.deskType
+        let backgroundTheme = tableThemeSettings.backgroundType
 
         if (table.isTourney) {
           if (table.newGameEngine) {
-            deskTheme = tableThemeId ? `tourneyDesk${tableThemeId}` : currentTheme.deskType
-            backgroundTheme = tableThemeId ? `tourneyBackground${tableThemeId}` : currentTheme.backgroundType
+            deskTheme = tableThemeId ? `tourneyDesk${tableThemeId}` : tableThemeSettings.deskType
+            backgroundTheme = tableThemeId ? `tourneyBackground${tableThemeId}` : tableThemeSettings.backgroundType
           } else {
             if (isFinalTable) {
               deskTheme = `tourneyDesk${gameState?.finalTableThemeId || 0}`

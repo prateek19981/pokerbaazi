@@ -81,8 +81,8 @@ export const HandSummary = memo((props: HandSummaryProps) => {
   const communityCardsSecondBoard = isDoubleBoard ? communityCardsDoubleBoard : communityCardsRIT
 
   const table = store.PokerTables.activeTable as PokerTableType
-  // const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
-  // const { frontCardType, backCardType } = currentTheme || {}
+  // const tableThemeSettings = store.PokerTables.pokerTableSettings.tableThemeSettings
+  // const { frontCardType, backCardType } = tableThemeSettings || {}
   const frontCardType: DeckType = 'tabIcons'
   const backCardType: DeckType = 'classic'
 

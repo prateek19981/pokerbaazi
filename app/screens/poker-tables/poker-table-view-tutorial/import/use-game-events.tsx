@@ -35,7 +35,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
   const chipsRef = useRef([])
   const currentUserSeatedRef = useRef<boolean>(false)
 
-  const play = useCallback(async (sound: SoundType, force = false) => {
+  const play = useCallback((sound: SoundType, force = false) => {
     try {
       if (table.isAudible && !store.isAppMinimized) {
         AudioPlayer.playSound(sound, force)
@@ -198,7 +198,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
     const gameState = table?.c?.gameState
 
-    const theme = store.PokerTables.pokerTableSettings.currentTheme
+    const theme = store.PokerTables.pokerTableSettings.tableThemeSettings
 
     // Formatting users balances
     const seats = params.userSeats.map(user => {
@@ -328,15 +328,15 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         try {
           const gameState = table?.c?.gameState
 
-          const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
+          const tableThemeSettings = store.PokerTables.pokerTableSettings.tableThemeSettings
           const isFinalGame = gameState?.isFinalGame
           const tableThemeId = gameState?.tableThemeId
 
-          if (currentTheme) {
+          if (tableThemeSettings) {
 
-            const { frontCardType, backCardType } = currentTheme
+            const { frontCardType, backCardType } = tableThemeSettings
 
-            let { backgroundType } = currentTheme
+            let { backgroundType } = tableThemeSettings
             let deskType = backgroundType
 
             if (table.isZoom) {
@@ -365,7 +365,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         } catch (err) {
           console.log('updateCards ', err)
         }
-      })(`${store.PokerTables.pokerTableSettings.currentTheme}`)
+      })(`${store.PokerTables.pokerTableSettings.tableThemeSettings}`)
     })
 
     const disposer2 = autorun(() => {
@@ -435,7 +435,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     try {
       const gameState = table?.c?.gameState
 
-      const theme = store.PokerTables.pokerTableSettings.currentTheme
+      const theme = store.PokerTables.pokerTableSettings.tableThemeSettings
 
       const shouldAnimate = table.isActive || table.isTutorial
 
@@ -560,7 +560,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
         if (selfTimer) {
           vibrate()
-          play('playerTurn').then(() => {})
+          play('playerTurn')
         }
 
         try {
@@ -575,7 +575,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           const callback = selfTimer
             ? (currentTime: number) => {
               if (currentTime === 5) {
-                play('timeEnding', true).then(() => {})
+                play('timeEnding', true)
               }
               sharedComponents?.tableTabs?.current?.setTabTimer(table.tableIndex, currentTime)
               if (params.isExtraTimer) {
@@ -844,7 +844,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           blocks.player?.current?.getByIndex(seatId)?.setBalance(balance)
         })
       } else if (event === 'table-move-chips-bet-chips') {
-        play('betChips', true).then(() => {})
+        play('betChips', true)
         const currentChipsArr = chipsRef.current
         params.betChipsInfo.forEach(chips => {
           const seatId = chips.seatId
@@ -871,7 +871,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             //   blocks.dealCards?.current.bump(shouldAnimate, params.winnerInfo),
             //   Promise.all(params.winnerInfo.map(({ seatId }) => blocks.player?.current?.getByIndex(seatId)?.bump(shouldAnimate)))
             // ])
-            // await play('chipDistribution', false)
+            // play('chipDistribution', false)
             const isSelfWinner = params.winnerInfo?.find(winner => winner.seatId === gameState?.userSeatId)
             const soundName: SoundType = isSelfWinner
               ? gameState?.isAllInFold ? 'winnerAof' : 'chipDistribution'
@@ -882,7 +882,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           }
         })()
       } else if (event === 'table-move-chips-collect-chips') {
-        play('chipCollection').then(() => {})
+        play('chipCollection')
         Promise.all([
           blocks.userChips?.current?.collectChips(shouldAnimate),
           blocks.bankChips?.current?.collectChips(shouldAnimate, chipsRef.current)
@@ -957,7 +957,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-deal-cards-open-cards') {
         if (flipCardResp.length !== params.userCards.length) {
           flipCardResp = [...params.userCards]
-          play('flipCard').then(() => {})
+          play('flipCard')
         }
 
         const userCards = params.userCards.map(({ seatId, cards }) => ({ seatId, cards: cards.map(normalizeCard) }))
@@ -967,7 +967,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           statusClean(false, false, true)
         ])?.catch(onCatch)
       } else if (event === 'table-deal-cards-deal-cards') {
-        play('cardsDeal').then(() => {})
+        play('cardsDeal')
         const setTableTabCards = () => {
 
         }
@@ -1340,7 +1340,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.gameInfo?.current?.updateHandId(params.message)
       } else if (event === 'table-player-zoom-fold') {
         // TODO: [AVNEET] Remove when tested (moved this logic to play when showing finding opponents modal)
-        // play('zoomFastFold').then(() => {})
+        // play('zoomFastFold')
       } else if (event === 'table-common-message-modal-hide') {
         modals.commonMessage?.current?.hide()
       } else if (event === 'table-details-show-leaderboard-data') {

@@ -24,14 +24,14 @@ export const TableStub: React.FunctionComponent = observer(() => {
     <View style={styles.Container}>
 
       <CustomImage
-        source={assets.Background[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
+        source={assets.Background[store.PokerTables.pokerTableSettings.tableThemeSettings?.backgroundType || 'classic']}
         style={StyleSheet.absoluteFill}
       />
 
       <View style={styles.TableContainer}>
 
         <CustomImage
-          source={assets.Desk[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
+          source={assets.Desk[store.PokerTables.pokerTableSettings.tableThemeSettings?.backgroundType || 'classic']}
           style={styles.TableBackground}
           contentFit={'contain'}
         />

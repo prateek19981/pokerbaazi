@@ -136,20 +136,20 @@ export const useGameEvents = (
 
   useEffect(() => {
     const disposer1 = autorun(() => {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
       ((_): void => {
         try {
-          const currentTheme = store.PokerTables.pokerTableSettings.ofcTheme
+          const tableThemeSettings = store.PokerTables.pokerTableSettings.tableThemeOfcSettings
 
-          if (currentTheme) {
-            const { frontCardType, backCardType } = currentTheme
+          if (tableThemeSettings) {
+            const { frontCardType, backCardType } = tableThemeSettings
             // Updating table and deal cards front and back
             blocks.cards?.current?.updateCards(backCardType, frontCardType)
           }
         } catch (err) {
           Logger.log('Update Cards ', err)
         }
-      })(`${store.PokerTables.pokerTableSettings.currentTheme}`)
+      })(`${store.PokerTables.pokerTableSettings.tableThemeSettings}`)
     })
 
     return (): void => {
@@ -398,8 +398,8 @@ export const useGameEvents = (
 
       else if (event === OpenFaceEvents.Board) {
         if (params?.length) {
-          const currentTheme = store.PokerTables.pokerTableSettings.ofcTheme
-          const { frontCardType, backCardType } = currentTheme
+          const tableThemeOfcSettings = store.PokerTables.pokerTableSettings.tableThemeOfcSettings
+          const { frontCardType, backCardType } = tableThemeOfcSettings
 
           const dealer = blocks?.dealer.current?.getPosition()
           blocks?.cards.current?.board(dealer, params, frontCardType, backCardType)
@@ -414,8 +414,8 @@ export const useGameEvents = (
       }
 
       else if (event === OpenFaceEvents.DealCards) {
-        const currentTheme = store.PokerTables.pokerTableSettings.ofcTheme
-        const { frontCardType, backCardType } = currentTheme
+        const tableThemeOfcSettings = store.PokerTables.pokerTableSettings.tableThemeOfcSettings
+        const { frontCardType, backCardType } = tableThemeOfcSettings
         const currentUser = params.find((param) => param.seatId === table?.connector?.gameState.userSeatId)
         if (currentUser && currentUser.isFantasy) {
           sortFantasyCards(currentUser.cards)

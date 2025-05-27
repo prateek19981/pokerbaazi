@@ -355,6 +355,10 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
         })
       })
     }
+
+    if (data.tableSettingsMobile){
+      self.rootStore.PokerTables.setSettingsData(data.tableSettingsMobile)
+    }
     self.fsUserData = data
   },
 

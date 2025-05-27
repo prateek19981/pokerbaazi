@@ -1427,8 +1427,8 @@ const pokerTableViews = (self) => ({
     return self.connectStatus === CONNECT_STATUS.RECONNECTING || self.connectStatus === CONNECT_STATUS.DISCONNECT
   },
 
-  get currentTheme(): CurrentTheme {
-    const { backCardType, backgroundType, frontCardType } = self.rootStore.PokerTables.pokerTableSettings.currentTheme
+  get tableThemeSettings(): CurrentTheme {
+    const { backCardType, backgroundType, frontCardType } = self.rootStore.PokerTables.pokerTableSettings.tableThemeSettings
     const themeResult: CurrentTheme = {
       backCardType,
       backgroundType,

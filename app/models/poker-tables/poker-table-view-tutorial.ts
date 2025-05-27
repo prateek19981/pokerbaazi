@@ -916,8 +916,8 @@ const pokerTableViews = (self) => ({
     return self.showScreenBlocker
   },
 
-  get currentTheme(): CurrentTheme {
-    const { backCardType, frontCardType } = self.rootStore.PokerTables.pokerTableSettings.currentTheme
+  get tableThemeSettings(): CurrentTheme {
+    const { backCardType, frontCardType } = self.rootStore.PokerTables.pokerTableSettings.tableThemeSettings
     return {
       backgroundType: 'tutorialBackground1',
       deskType: 'tutorialDesk1',

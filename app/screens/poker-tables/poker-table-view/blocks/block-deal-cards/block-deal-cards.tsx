@@ -131,7 +131,7 @@ export const BlockDealCard = forwardRef((props: BlockDealCardProps, ref: Forward
   const store = useStores()
 
   const cardValueRef = useRef<CardType>('CB')
-  const theme = store.PokerTables?.pokerTableSettings?.currentTheme
+  const theme = store.PokerTables?.pokerTableSettings?.tableThemeSettings
   const deckFrontValueRef = useRef<DeckType>(theme?.frontCardType || 'classic')
   const deckBackValueRef = useRef<DeckType>(theme?.backCardType || 'classic')
   const cardImageRef = useRef<any>(null)

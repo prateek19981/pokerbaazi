@@ -530,8 +530,8 @@ const pokerTableViews = (self) => ({
     return Device.isFull && !self.isTourney && !self.isTableClosed && !self.isTutorial && !self.isPracticeTable && !self.isPrivateTable
   },
 
-  get currentTheme(): CurrentTheme {
-    const { backgroundType, backCardType, frontCardType } = self.rootStore.PokerTables.pokerTableSettings.currentTheme
+  get tableThemeSettings(): CurrentTheme {
+    const { backgroundType, backCardType, frontCardType } = self.rootStore.PokerTables.pokerTableSettings.tableThemeSettings
     return { deskType: backgroundType, backgroundType, backCardType, frontCardType }
   },
 

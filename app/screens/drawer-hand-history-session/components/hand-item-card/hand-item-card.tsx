@@ -45,8 +45,8 @@ export const EVCashoutTag = ({ fromMSite, evAmount }: { fromMSite: boolean; evAm
 export const HandItemCard = (props: IHandItemCard): JSX.Element => {
   const store = useStores()
 
-  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
-  const { frontCardType, backCardType } = currentTheme
+  const tableThemeSettings = store.PokerTables.pokerTableSettings.tableThemeSettings
+  const { frontCardType, backCardType } = tableThemeSettings
 
   const { data, onItemPress, onHandPlayPress, showHandPlayIcon, fromMSite = false } = props
 

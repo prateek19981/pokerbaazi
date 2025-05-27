@@ -39,7 +39,7 @@ const MOCK_TABLE: PokerTableViewOFC = {
       setState: (): GameStateOFC => new GameStateOFC(),
       fantasy: {}
     },
-    cardArrange: async (): Promise<boolean> => false
+    cardArrange: () => new Promise<boolean>((resolve) => resolve(false))
   },
   roomId: 1000,
   blocksReady: true,
@@ -52,8 +52,8 @@ export const GameDesk: React.FunctionComponent = () => {
   const modals = useGameModals(MOCK_TABLE, sharedComponents.componentsRef)
   const blocks = useGameBlocks(MOCK_TABLE, points, modals, sharedComponents.componentsRef)
   const store = useStores()
-  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
-  const { frontCardType, backCardType } = currentTheme
+  const tableThemeOfcSettings = store.PokerTables.pokerTableSettings.tableThemeOfcSettings
+  const { frontCardType, backCardType } = tableThemeOfcSettings
 
   const dealCards = (seatId = 0, isFantasy = false): void => {
     const cards = isFantasy ? ['5H', '5D', '2C', 'QD', '6D', 'QC', 'KH', 'KS', 'TH', '7S', 'AD', '3D', '8C', '6H'] : ['2C', 'KS', '8H', '7H', '2S']
