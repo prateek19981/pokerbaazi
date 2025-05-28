@@ -68,6 +68,10 @@ interface StateRestriction {
   }
 }
 
+interface ModalSeenData {
+  ofcDate?: string
+}
+
 type AppStatePropsType = ModelProperties & {
   // Props
   appSessionCount: number
@@ -205,6 +209,7 @@ type AppStateViewsType = {
   tdsPromotionPopupViewCount: number
   isAicScreenSeen?: boolean
   totalPlayers: number
+  modalSeenStatus: ModalSeenData
 }
 
 type AppStateActionsType = ModelActions & {
@@ -598,6 +603,14 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
       self.updateUserFireStoreData({ aofBuyInCount: value })
     } catch (error) {
       Logger.error(`AppStateStore::setAoFBuyInCount - error: ${error}`, error)
+    }
+  },
+
+  setOfcModalSeenData(modalSeenData: ModalSeenData): void {
+    try {
+      self.updateUserFireStoreData({ modalSeenData })
+    } catch (error) {
+      Logger.error(`AppStateStore::setModalSeenData - error: ${error}`, error)
     }
   },
 
@@ -1277,6 +1290,10 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get totalPlayers(): number {
     return (self.totalPlayersOGE || 0) + (self.totalPlayersNGE || 0) + (self.totalPlayersNGECash || 0)
+  },
+
+  get modalSeenStatus(): ModalSeenData {
+    return self.fsUserData?.modalSeenData || {}
   }
 
 })

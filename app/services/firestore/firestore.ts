@@ -121,8 +121,10 @@ export type FirestoreUserDataType = {
       muteAll: boolean
     }
   }
+  modalSeenData?: {
+    ofcDate?: string
+  }
 }
-
 export type FirestoreUserDataTypeKeys = keyof FirestoreUserDataType
 
 export type FirestoreGlobalGameType = {

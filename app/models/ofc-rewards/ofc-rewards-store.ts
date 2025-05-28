@@ -1,16 +1,15 @@
-import { flow, types } from 'mobx-state-tree'
 import { Api } from '@services'
+import { flow, types } from 'mobx-state-tree'
 
-import { withRootStore } from '../../models/extensions/with-root-store'
 import { HOME_SECTIONS } from '@constants'
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const OfcRewardsModel = types
   .model('OfcRewards')
   .extend(withRootStore)
   .props({
     rewardInfoCount: 2,
-    infoToolTipCount: 0,
-    autoClaimDate: types.optional(types.map(types.string), {})
+    infoToolTipCount: 0
   })
   .volatile(() => ({
     showInfoVideoModal: false,
@@ -177,8 +176,8 @@ export const OfcRewardsModel = types
         const { fullHomeConfig } = self.rootStore.AppStaticConfigStore
         const homeSections = fullHomeConfig?.homeConfig?.sections
         self.fetchCoinsProgressiveData = homeSections.findIndex(section => section.key === HOME_SECTIONS.OFC_MISSIONS) !== -1
-        const { userId } = self.rootStore.AuthStore
         const fetchAutoClaimData = self.firstMount || new Date(self.nextAutoClaimDate) < new Date()
+        const modalSeenData = self.rootStore.AppStateStore.modalSeenStatus
         if (self.firstMount) {
           self.firstMount = false
         }
@@ -187,12 +186,16 @@ export const OfcRewardsModel = types
           const resData = yield Api.getOfcPromotionNudges(payload)
           self.nextAutoClaimDate = resData?.msg?.nextAutoClaimDate
           const autoClaimApiResponse = resData?.msg?.autoClaimList
-
-          if (autoClaimApiResponse[0]?.amount && (!self.autoClaimDate.get(userId) || self.autoClaimDate.get(userId) < autoClaimApiResponse[0]?.date)) {
-            self.updateAutoClaimOfcData(autoClaimApiResponse)
-            self.autoClaimDate.set(userId, autoClaimApiResponse[0]?.date)
+          const updatedOfcModalSeenData = {
+            ...modalSeenData,
+            ofcDate: autoClaimApiResponse[0]?.date
           }
-          else {
+
+          if (autoClaimApiResponse[0]?.amount && (!modalSeenData?.ofcDate || modalSeenData?.ofcDate < autoClaimApiResponse[0]?.date)) {
+            self.updateAutoClaimOfcData(autoClaimApiResponse)
+            self.rootStore.AppStateStore.setOfcModalSeenData(updatedOfcModalSeenData)
+
+          } else {
             self.updateAutoClaimOfcData([])
           }
 
