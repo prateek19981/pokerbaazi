@@ -109,17 +109,6 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
     return (
       <>
         <Animated.View ref={actionsContainerRef} style={[styles.Container, { opacity }]}>
-          {!highlight && (
-            <>
-              <View style={[styles.LottieContainer, pointerStyle]}>
-                <CustomLottieView style={styles.PulseLottie} source={pulseLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
-                <CustomLottieView style={styles.PointerLottie} source={pointerLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
-              </View>
-              <View style={[styles.TransparentContainer, pointerStyle]}>
-                <CustomTouchableOpacity style={styles.Transparent} activeOpacity={1} onPress={handleOnPressButton} />
-              </View>
-            </>
-          )}
 
           {actionData?.fold
             ? (
@@ -186,6 +175,18 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
               </View>
             )
             : null}
+
+          {!highlight && (
+            <>
+              <View style={[styles.LottieContainer, pointerStyle]}>
+                <CustomLottieView style={styles.PulseLottie} source={pulseLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
+                <CustomLottieView style={styles.PointerLottie} source={pointerLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
+              </View>
+              <View style={[styles.TransparentContainer, pointerStyle]}>
+                <CustomTouchableOpacity style={styles.Transparent} activeOpacity={1} onPress={handleOnPressButton} />
+              </View>
+            </>
+          )}
         </Animated.View>
       </>
     )
