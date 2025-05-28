@@ -13,6 +13,14 @@ export const aicConfig = {
   startShowRenewDays: 7,
   stopShowRenewDaysHome: 3,
   showAicWidgetValueHome: 10,
+  withdrawSectionInfo: {
+    showInfo: false,
+    title: 'Avail FREE Withdrawals',
+    subTitle: {
+      lessThanMonthPackage: 'Tap info icon above to see the breakdown',
+      available: 'Free withdrawals available for the month'
+    }
+  },
   aicSections: {
     discountedTickets: true,
     changeAppIcon: true,

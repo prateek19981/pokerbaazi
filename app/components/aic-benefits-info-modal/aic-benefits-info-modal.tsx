@@ -24,7 +24,8 @@ const aicBenefitsModalConfig: TAicBenefitsModalConfig = {
   [AicBenefitsModalType.POWER_UP]: {
     title: 'Power-Ups',
     info: 'Get __POWER_UP_COUNT__ Power-Ups every month to enjoy boosted Cashback for __POWER_UP_DURATION__ hours. Activate anytime and maximize your rewards.\n\nCashback accrued will be credited every Monday at 12 AM.',
-    image: 'image_aic_power_up_icon'
+    image: 'image_aic_power_up_icon',
+    shouldBeBold: 'boosted Cashback'
   },
   [AicBenefitsModalType.POWER_UP_MEMBER]: {
     title: 'Power-Ups',
@@ -41,9 +42,9 @@ const aicBenefitsModalConfig: TAicBenefitsModalConfig = {
   },
   [AicBenefitsModalType.WITHDRAWALS]: {
     title: 'FREE Withdrawals',
-    info: 'Enjoy __WITHDRAWALS__ free standard withdrawals every month and withdraw your winnings without processing fees.\n\nSave more while you play more!',
+    info: 'Enjoy __WITHDRAWALS__ free additional standard withdrawals every membership month and withdraw your winnings without processing fees.\n\nSave more while you play more!',
     image: 'image_withdraw_icon',
-    shouldBeBold: '__WITHDRAWALS__ free standard withdrawals'
+    shouldBeBold: '__WITHDRAWALS__ free additional standard withdrawals'
   },
   [AicBenefitsModalType.RAKEBACK]: {
     title: '__RAKEBACK__% Cashback',
