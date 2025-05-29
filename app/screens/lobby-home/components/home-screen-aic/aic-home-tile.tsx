@@ -6,6 +6,7 @@ import { getImage } from '@assets'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
+import { convertNumberToCommasKLC } from '@services'
 
 export const AicHomeTile: React.FC = observer(() => {
   const store = useStores()
@@ -32,7 +33,7 @@ export const AicHomeTile: React.FC = observer(() => {
                   {'Play to start filling it with cashback\nand rewards.'}
                 </CustomText>
               </CustomView>
-              : <CustomText style={styles.SavingText}>{`₹${aicMemberData?.totalBenefits}`}</CustomText>
+              : <CustomText style={styles.SavingText}>{`₹${convertNumberToCommasKLC(aicMemberData?.totalBenefits)}`}</CustomText>
             : <CustomText style={styles.NonMemberText}>{'An Exclusive Club For The\nElites Of Poker'}</CustomText>
           }
           <CustomView style={styles.Row}>

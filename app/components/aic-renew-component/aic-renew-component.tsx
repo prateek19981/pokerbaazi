@@ -5,6 +5,7 @@ import { makeStyles } from './aic-renew-component.styles'
 import { colors } from '@theme'
 import { getImage } from '@assets'
 import { getDifferenceInDays, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC } from '@services'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -33,7 +34,7 @@ export const AicRenewComponent: React.FC<AicRenewComponentProps> = observer((pro
   const daysLeft = !expiryDate ? 0 : Math.ceil(getDifferenceInDays(expiryDate))
   const primaryText = isAicMember ? daysLeft > 0 ? `ALL-IN CLUB Membership Expires ${daysLeft > 1 ? `in ${daysLeft} Days` : 'Today'}` : 'ALL-IN CLUB Membership Expired' : 'Make FREE Withdrawals'
   const secondaryText = isAicMember
-    ? (amountSaved > 0 ? `₹${+(+amountSaved)?.toFixed(2)} saved with ALL-IN CLUB! ` : '') + 'Renew to continue enjoying the privilege'
+    ? (amountSaved > 0 ? `₹${convertNumberToCommasKLC(amountSaved)} saved with ALL-IN CLUB! ` : '') + 'Renew to continue enjoying the privilege'
     : 'Join ALL-IN CLUB and save big on withdrawal processing fees.'
 
   const onRenewPress = async (): Promise<void> => {
@@ -62,7 +63,9 @@ export const AicRenewComponent: React.FC<AicRenewComponentProps> = observer((pro
   )
 
   const renderText = (text: string): React.JSX.Element[] => {
-    const regex = isAicMember ? /(₹\d+\.\d+|₹\d+)/g : /(₹\d+\.\d+|₹\d+|ALL-IN CLUB)/g
+    const regex = isAicMember
+      ? /(₹\d+\.\d+(?:K|L|Cr)?|₹\d+(?:K|L|Cr)?)/g
+      : /(₹\d+\.\d+(?:K|L|Cr)?|₹\d+(?:K|L|Cr)?|ALL-IN CLUB)/g
     const parts = text.split(regex)
     return parts.map((part, index) => {
       if (part?.match(regex)) {

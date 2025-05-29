@@ -25,7 +25,7 @@ import Collapsible from 'react-native-collapsible'
 import Reanimated, { useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { makeStyles } from './aic-dashboard.styles'
 import { AicInviteModal } from './components/aic-invite-modal/aic-invite-modal'
-import { DATE_FORMAT, getFormattedDate } from '@services'
+import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate } from '@services'
 import { AICPowerUpCard } from './components/aic-power-up-card'
 import { AicBenefitsModalType } from '@constants'
 import { observer } from 'mobx-react-lite'
@@ -371,7 +371,7 @@ export const AICDashboard: React.FC = observer(() => {
                         <CustomView style={styles.TotalSavingsContainer}>
                           <CustomText style={styles.TotalSavingsValue}>
                             {'₹'}
-                            {dashboardData?.earnings?.lifetimeBenefits?.totalAmount || 0}
+                            {convertNumberToCommasKLC(dashboardData?.earnings?.lifetimeBenefits?.totalAmount) || 0}
                           </CustomText>
                           <CustomTouchableOpacity style={styles.RowCenter} onPress={() => {
                             navigation.navigate('AICActionHistory')
