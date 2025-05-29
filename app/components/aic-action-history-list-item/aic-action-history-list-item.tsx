@@ -1,12 +1,14 @@
-import { CustomImage, CustomText, CustomView, ImageStyle } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, CustomView, ImageStyle } from '@components'
 import { useTheme } from '@theme'
 import React from 'react'
 import { makeStyles } from './aic-action-history-list-item.styles'
 import { getImage, ImageType } from '@assets'
 import { ViewStyle } from 'react-native'
 import { DATE_FORMAT, getFormattedDate } from '@services'
+import { ActionHistoryListType } from '@constants'
 
 interface IAICActionHistoryListItem {
+  type: ActionHistoryListType
   title: string
   titleSubText?: string
   transactionTimeLeft?: string
@@ -16,13 +18,14 @@ interface IAICActionHistoryListItem {
   titleSubTextColor: string
   iconStyle?: ImageStyle
   iconContainerStyle?: ViewStyle
+  openInfoModal: FunctionType
 }
 
 export const AICActionHistoryListItem = React.memo((props: IAICActionHistoryListItem) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
-  const { title, titleSubText, transactionTimeLeft, transactionTimeRight, image, containerStyle, titleSubTextColor, iconStyle, iconContainerStyle } = props
+  const { type, title, titleSubText, transactionTimeLeft, transactionTimeRight, image, containerStyle, titleSubTextColor, iconStyle, iconContainerStyle, openInfoModal } = props
 
   const titleSubTextStyle = { color: titleSubTextColor }
 
@@ -35,7 +38,12 @@ export const AICActionHistoryListItem = React.memo((props: IAICActionHistoryList
           </CustomView>
         }
         <CustomView style={styles.Heading}>
-          <CustomText style={styles.HeadingText}>{title}</CustomText>
+          <CustomView style={styles.RowCenter}>
+            <CustomText style={styles.HeadingText}>{title}</CustomText>
+            {type === ActionHistoryListType.PROMO_DEDUCT && <CustomTouchableOpacity onPress={openInfoModal} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+              <CustomImage style={styles.InfoIcon} source={getImage('rg_info_icon')} tintColor={colors.palette.grey646} />
+            </CustomTouchableOpacity>}
+          </CustomView>
           {!!transactionTimeLeft && <CustomText style={styles.TransactionTimeText}>{getFormattedDate(transactionTimeLeft, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>}
         </CustomView>
         {!!titleSubText && (

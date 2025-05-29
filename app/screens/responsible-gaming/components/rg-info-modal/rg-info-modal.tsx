@@ -9,12 +9,13 @@ interface IRgInfoModal {
   headerImage?: CustomImageSource
   title: string
   subTitle: string
+  ctaButtonStyle?: ObjectType
 }
 
 const RgInfoModal: React.FunctionComponent<IRgInfoModal> = (props) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
-  const { isVisible, onModalHide, headerImage, title, subTitle } = props
+  const { isVisible, onModalHide, headerImage, title, subTitle, ctaButtonStyle = {} } = props
 
   return (
     <SwipeModal
@@ -34,7 +35,7 @@ const RgInfoModal: React.FunctionComponent<IRgInfoModal> = (props) => {
           <CustomText style={styles.InfoTitle}>{title}</CustomText>
         </CustomView>
         <CustomText style={styles.InfoSubTitle}>{subTitle}</CustomText>
-        <CustomButton title={'Okay'} type="solid" style={styles.ButtonStyle} titleStyle={styles.ButtonTextStyle} onPress={onModalHide} />
+        <CustomButton title={'Okay'} type="solid" style={[styles.ButtonStyle, ctaButtonStyle]} titleStyle={styles.ButtonTextStyle} onPress={onModalHide} />
       </CustomView>
     </SwipeModal>
   )

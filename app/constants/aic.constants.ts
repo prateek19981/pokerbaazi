@@ -12,7 +12,8 @@ export enum ActionHistoryListType {
   POWER_UP = 'powerup',
   DISCOUNTED_TICKETS = 'discounted_tickets',
   WITHDRAWAL = 'withdrawal',
-  RAKEBACK = 'rakeback'
+  RAKEBACK = 'rakeback',
+  PROMO_DEDUCT = 'promo_deduct'
 }
 
 export enum AicBenefitsModalType {

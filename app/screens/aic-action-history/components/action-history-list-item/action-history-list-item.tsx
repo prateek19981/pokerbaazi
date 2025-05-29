@@ -9,30 +9,24 @@ import { makeStyles } from './action-history-list-item.styles'
 interface ActionHistoryListItemProps {
   transaction: any
   transactionType: ActionHistoryListType
+  openInfoModal: FunctionType
 }
 
 export const ActionHistoryListItem = observer((props: ActionHistoryListItemProps) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
-  const { transaction, transactionType } = props
+  const { transaction, transactionType, openInfoModal } = props
 
-  const { type, tournamentName, totalWithdrawlAmount, activated, amount, rakebackAmount, powerUpRakeback, boostedRakeback } = transaction
+  const { type, tournamentName, totalWithdrawlAmount, activated, amount, rakebackAmount, powerUpRakeback, boostedRakeback, amountDesc } = transaction
 
   const commonProps = {
     transaction,
-    transactionType
+    transactionType,
+    openInfoModal
   }
 
-  const bottomInfo = amount > 0
-    ? (type === ActionHistoryListType.DISCOUNTED_TICKETS
-      ? { title: 'Amount Saved', value: amount }
-      : type === ActionHistoryListType.WITHDRAWAL
-        ? { title: 'Fee Saved', value: amount }
-        : null)
-    : (type === ActionHistoryListType.POWER_UP && !activated && boostedRakeback > 0)
-      ? { title: 'Boosted Cashback', value: boostedRakeback }
-      : null
+  const bottomInfo = amountDesc?.value > 0 ? { title: amountDesc.title, value: amountDesc.value, type: amountDesc.type } : null
 
   const renderListItem = () => <DefaultListItem {...commonProps} />
 
@@ -75,9 +69,9 @@ export const ActionHistoryListItem = observer((props: ActionHistoryListItemProps
           </CustomView>
         </CustomView>}
       </CustomLinearGradient>
-      {!!bottomInfo && <CustomView style={styles.BottomInfoContainer}>
+      {!!bottomInfo && <CustomView style={[styles.BottomInfoContainer, bottomInfo.type === 'Debit' && styles.BottomInfoDebit]}>
         <CustomText style={styles.BottomAmountText}>{bottomInfo.title}</CustomText>
-        <CustomText style={styles.BottomAmountValue}>{'₹'}{bottomInfo.value}</CustomText>
+        <CustomText style={[styles.BottomAmountValue, bottomInfo.type === 'Debit' && styles.BottomAmountValueDebit]}>{'₹'}{bottomInfo.value}</CustomText>
       </CustomView>}
     </CustomView>
   )

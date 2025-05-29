@@ -5,6 +5,7 @@ import React from 'react'
 
 interface DefaultTransactionListItemProps {
   transaction: any
+  openInfoModal: FunctionType
 }
 
 const actionHistoryListConfig = {
@@ -64,7 +65,7 @@ const actionHistoryListConfig = {
 
 export const DefaultListItem = React.memo((props: DefaultTransactionListItemProps) => {
 
-  const { transaction } = props
+  const { transaction, openInfoModal } = props
 
   const { displayText, date, type, activated } = transaction
 
@@ -76,14 +77,16 @@ export const DefaultListItem = React.memo((props: DefaultTransactionListItemProp
 
   return (
     <AICActionHistoryListItem
+      type={type}
       title={displayText}
-      transactionTimeLeft={isTransactionTimeLeft ? date : ''}
+      transactionTimeLeft={(isTransactionTimeLeft || !isTransactionTimeRight) ? date : ''}
       transactionTimeRight={isTransactionTimeRight ? date : ''}
       titleSubText={titleSubText}
       titleSubTextColor={activated ? colors.palette.green0F : colors.palette.redA80}
       image={itemConfig?.image}
       iconStyle={itemConfig?.iconStyle}
       iconContainerStyle={itemConfig?.iconContainerStyle}
+      openInfoModal={openInfoModal}
     />
   )
 })

@@ -123,4 +123,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.whiteEA : colors.palette.blue67
   } as TextStyle,
 
+  ModalCtaButton: {
+    backgroundColor: colors.palette.yellowB5
+  }
+
 })

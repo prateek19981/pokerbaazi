@@ -17,6 +17,7 @@ import { TransactionListShimmer } from '../transaction-list-loader'
 
 export interface TransactionListProps{
   transactionType: AICActionHistoryType
+  openInfoModal: FunctionType
 }
 
 export const ActionHistoryList: React.FunctionComponent<TransactionListProps> = observer((props) => {
@@ -26,7 +27,7 @@ export const ActionHistoryList: React.FunctionComponent<TransactionListProps> = 
 
   const { apiError } = store.AICStore
 
-  const { transactionType } = props
+  const { transactionType, openInfoModal } = props
 
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
@@ -89,6 +90,7 @@ export const ActionHistoryList: React.FunctionComponent<TransactionListProps> = 
       <ActionHistoryListItem
         transaction={item}
         transactionType={item.type}
+        openInfoModal={openInfoModal}
       />
     </CustomView>
   )

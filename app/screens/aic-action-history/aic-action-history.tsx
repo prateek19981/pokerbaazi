@@ -19,6 +19,7 @@ import { ActionHistoryFilterButtons } from './components/action-history-filter-b
 import { ActionHistoryFilterModal } from './components/action-history-filter-modal'
 import { ActionHistoryList } from './components/aic-action-history-list'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import RgInfoModal from '../responsible-gaming/components/rg-info-modal/rg-info-modal'
 
 const screenId = 'MyTransaction'
 
@@ -61,6 +62,7 @@ export const AICActionHistory: React.FunctionComponent<AICActionHistoryProps> = 
   const [isDownloadSuccess, setIsDownloadSuccess] = useState(false)
   const [isPageLoading, setIsPageLoading] = useState(true)
   const [isRenderedEmailDialog, setIsRenderedEmailDialog] = useState(false)
+  const [isInfoModalVisible, setIsInfoModalVisible] = useState(false)
 
   const revertDetails = useRef({ transId: '', transactionType: '', type: '' })
   const downloadParams = useRef({ fromDate: '', toDate: '', type: '' })
@@ -161,7 +163,7 @@ export const AICActionHistory: React.FunctionComponent<AICActionHistoryProps> = 
         resetFilters={resetFilters}
         activeFilterValues={filterValues}
       />}
-      {!isPageLoading && <ActionHistoryList transactionType={selectedFilter}/>}
+      {!isPageLoading && <ActionHistoryList transactionType={selectedFilter} openInfoModal={() => setIsInfoModalVisible(true)}/>}
 
       {isVisibleFilterModal && (
         <ActionHistoryFilterModal
@@ -179,6 +181,14 @@ export const AICActionHistory: React.FunctionComponent<AICActionHistoryProps> = 
           resetFilters={resetFilters}
         />
       )}
+
+      <RgInfoModal
+        title="Discount/Free Ticket Deduction"
+        subTitle="The value of discounted or free ticket used to enter the tournament will be deducted from the total winnings to show actual payout."
+        isVisible={isInfoModalVisible}
+        onModalHide={() => setIsInfoModalVisible(false)}
+        ctaButtonStyle={styles.ModalCtaButton}
+      />
     </CustomView>
   )
 })

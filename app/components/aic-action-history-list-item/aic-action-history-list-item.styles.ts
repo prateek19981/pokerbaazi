@@ -68,9 +68,17 @@ export const makeStyles = createStyleSheet((colors) => ({
   },
   HeadingText: {
     color: colors.palette.black212,
-    marginRight: 8,
     fontSize: 14,
     fontFamily: fonts.semibold
+  },
+  InfoIcon: {
+    height: 12,
+    width: 12
+  },
+  RowCenter: {
+    marginRight: 8,
+    flexDirection: 'row',
+    alignItems: 'center'
   },
   TransactionTimeText: {
     fontSize: 10,

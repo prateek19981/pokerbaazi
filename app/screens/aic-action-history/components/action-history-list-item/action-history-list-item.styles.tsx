@@ -87,6 +87,9 @@ export const makeStyles = (colors: any) =>
       flexDirection: 'row',
       alignItems: 'center'
     },
+    BottomInfoDebit: {
+      backgroundColor: colors.palette.red213
+    },
     BottomRadius: {
       borderBottomLeftRadius: 16,
       borderBottomRightRadius: 16
@@ -102,6 +105,9 @@ export const makeStyles = (colors: any) =>
       color: colors.palette.green0F,
       fontSize: 14,
       fontFamily: fonts.semibold
+    },
+    BottomAmountValueDebit: {
+      color: colors.palette.redA80
     },
     RakebackContainer: {
       marginHorizontal: 16,
