@@ -580,7 +580,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       const shouldAnimate: boolean = table.isActive
 
       let syncTable = false
-      const prvHandId = gameState?.gameHandId
+      const prvHandId = params.gameHandId
 
       // const time = params.timestamp ? Date.now() - params.timestamp : null
       // QUEUED EVENTS FROM THE MODEL:

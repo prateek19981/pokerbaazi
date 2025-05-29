@@ -126,10 +126,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
     } else if (type === 'animation') {
 
       if (event === 'table-init') {
-
-        if (!table.newGameEngine) {
-          table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
-        }
+        table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
       }
 
       // Adding all events in eventQueue if it comes before table-init
@@ -236,6 +233,11 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
       }
     } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
       appMinimizeTime.current = Date.now()
+    }
+
+    if (table.newGameEngine && nextAppState === 'background') {
+      Logger.log('PokerTableView::appStateHandler - setInitiaze false')
+      table.setInitialized(false)
     }
 
     appStateRef.current = nextAppState
@@ -450,10 +452,12 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
       ((_) => {
         if (!table.isTableClosed && !store.PokerTables.isScreenBlockerVisible && (table.pingDisconnect || table.isReconnecting)) {
           blockerRef.current?.show('Reconnecting....')
+        } else if (!table.initialized || !table.isReady) {
+          blockerRef.current?.show('Initializing.....')
         } else {
           blockerRef.current?.hide()
         }
-      })(`${table.pingDisconnect}, ${table.isReconnecting}, ${table.isTableClosed}, ${store.PokerTables.isScreenBlockerVisible}`)
+      })(`${table.pingDisconnect}, ${table.isReconnecting}, ${table.isTableClosed}, ${store.PokerTables.isScreenBlockerVisible}, ${table.initialized}, ${table.isReady}`)
 
     })
     return () => {

@@ -5,7 +5,7 @@ import { colors as defaultColors } from '@theme'
 
 import { translate } from '@translate'
 import { Device, images, randomNumberGenerator } from '@utils'
-import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { AppLogo } from '../app-logo'
 
@@ -18,7 +18,7 @@ const MESSAGE_DEBOUNCE = 5000
 type BlockerType = 'cash' | 'tourney' | 'sng'
 
 export interface ScreenBlockerRef {
-  show: (message: string) => void
+  show: (message: string, force?: boolean) => void
   hide: () => void
   showButton: () => void
   hideButton: () => void
@@ -75,10 +75,14 @@ export const ScreenBlockerNew = memo(forwardRef((props: ScreenBlockerProps, ref:
     setIsButtonVisible(false)
   }).current
 
-  const show = useRef((message = 'Initializing...') => {
+  const show = useCallback((message = 'Initializing...', force = false) => {
     !!onOpen && onOpen()
 
-    setBlockerMessage(String(message))
+    // set message only if fisrt time blocker appears or its force
+    if (!isBlockerVisible || force) {
+      setBlockerMessage(String(message))
+    }
+
     hideButton()
 
     if (!timeoutRef.current && timeout && onTimeout) {
@@ -93,7 +97,7 @@ export const ScreenBlockerNew = memo(forwardRef((props: ScreenBlockerProps, ref:
     }
 
     setIsBlockerVisible(true)
-  }).current
+  }, [isBlockerVisible])
 
   const hide = useRef(() => {
     !!onClose && onClose()

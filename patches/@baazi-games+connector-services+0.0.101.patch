@@ -1,0 +1,34 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
+index cd57d4a..20f22d6 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
+@@ -838,9 +838,9 @@ export class RoomHandler extends SfSBaseConnector {
+             return (data1?.initTimeStamp ?? 0) - (data2?.initTimeStamp ?? 0)
+           }
+           this.connectorEvents.sort(comparator)
+-          const initTimeStamp = JSON.parse(evtParams.params.getUtfString('data')).initTimeStamp
++          const initTimeStamp = JSON.parse(evtParams.params.getUtfString('data'))?.initTimeStamp
+           this.connectorEvents.forEach(event => {
+-            const eventTimeStamp = JSON.parse(event.params.getUtfString('data')).initTimeStamp
++            const eventTimeStamp = JSON.parse(event.params.getUtfString('data'))?.initTimeStamp
+             if (eventTimeStamp >= initTimeStamp) {
+               this.handleExtensionResponse(event)
+             }
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+index 344e326..9cf871d 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+@@ -1294,9 +1294,12 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+     // this check ensures to get current snapshot of the table after table reset is executed
+     // gameInitResponseData check ensures that next hand is started
+     // and prevents infinite call to game.game_alldata if next hand is not started for any reason
+-    ConnectorService.Logger?.log(`Table Init lastGameResetHandId - ${params.lastGameResetHandId} gameHandId - ${params.gameHandId}`)
++    ConnectorService.Logger?.log(`Table Init lastGameResetHandId - ${this.gameState.lastGameResetHandId} gameHandId - ${params.gameHandId}`)
+     if (params.gameInitResponseData && this.gameState.lastGameResetHandId && params.gameHandId === this.gameState.lastGameResetHandId) {
+       tableInitRequest.call(this)
++
++      // reset lastGameResetHandId to avoid infinte loop, In some cases (e.g. tournament on break) lastGameResetHandId is same as params.gameHandId
++      this.gameState.setState({ lastGameResetHandId: undefined })
+       return
+     }
+ 

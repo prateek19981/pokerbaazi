@@ -446,7 +446,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           showScreenBlocker('Shifting to a new table...')
         } else if (store.PokerTables.isCannotConnect) {
           showScreenBlocker('Cannot connect...')
-        } else if (store.PokerTables.isReconnecting) {
+        } else if (store.PokerTables.isReconnecting || !store.PokerTables.isInitialized) {
           // TODO [Bhavya] - Confirm if event need to be sent for ping disconnect
           trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.TABLE_DISCONNECTED, store.AuthStore, {
             tables: JSON.stringify(
@@ -474,7 +474,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       store.PokerTables.blocksReady,
       store.PokerTables.isReplacingTable,
       store.PokerTables.openTables.length,
-      store.PokerTables.isJoiningSimilarTable
+      store.PokerTables.isJoiningSimilarTable,
+      store.PokerTables.isInitialized
     ])
   )
 

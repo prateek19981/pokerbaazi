@@ -3,7 +3,7 @@ import { Logger } from '@baazi-games/rn-services-logger'
 import { CustomImage, ReanimatedCustomImage } from '@components'
 import { useStores } from '@models'
 import { colors } from '@theme'
-import { animateTiming, AsyncQueue, Device, images } from '@utils'
+import { animateTiming, AsyncQueueV2, Device, images } from '@utils'
 import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { Pressable } from 'react-native'
 import Reanimated, {
@@ -373,7 +373,7 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
 
   const { points, enableCardFan = true, blocksNotInitialized, onCardPress, duration: DURATION } = props
 
-  const animQueue = new AsyncQueue()
+  const animQueue = new AsyncQueueV2()
 
   const cardRefs = useRef<(BlockDealCardRef | null)[]>([])
   const cardFanRefs = useRef<(BlockCardsFanRef | null)[]>([])

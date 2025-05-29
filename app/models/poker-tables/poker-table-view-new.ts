@@ -1035,6 +1035,7 @@ const pokerTableSetActions = (self) => ({
   },
 
   setInitialized: (value: boolean): void => {
+    Logger.log(`TableStore::setInitialized - roomId ${self.serverAddress}|${self.roomId} - value ${value}`)
     if (self.initialized !== value) self.initialized = value
   },
 

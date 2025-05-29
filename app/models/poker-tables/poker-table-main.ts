@@ -433,6 +433,10 @@ const pokerTableMainViews = (self) => ({
     return result
   },
 
+  get isInitialized(): boolean {
+    return self.openTables.every((table: PokerTableType) => table.initialized)
+  },
+
   get isSwitchTableReconnecting(): boolean {
     let result = false
     self.openTables.filter((table: PokerTableViewNew) => table.lobbyId === LOBBY_ID.ZOOM_GAME).forEach((table: PokerTableViewNew) => {

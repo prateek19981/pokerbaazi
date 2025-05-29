@@ -10,16 +10,12 @@ import { styles } from './custom-tab-view.styles'
 const width = Device.screenWidth
 const swipeVelocityMultiplier = Device.isAndroid ? 2 : 1.5
 
-const TabScreen = React.memo((props:any) => {
+const TabScreen = React.memo((props: any) => {
   const { item, index, isCircular, renderScreen, isFirstTab, isLastTab, currentTabsLength, firstTab, lastTab } = props
 
-  const firstTabAnimatedStyle = useAnimatedStyle(() => {
-    return { transform: [{ translateX: (width * currentTabsLength.value) * firstTab.value }] }
-  }, [])
+  const firstTabAnimatedStyle = useAnimatedStyle(() => ({ transform: [{ translateX: (width * currentTabsLength.value) * firstTab.value }] }), [])
 
-  const lastTabAnimatedStyle = useAnimatedStyle(() => {
-    return { transform: [{ translateX: (-width * currentTabsLength.value) * lastTab.value }] }
-  }, [])
+  const lastTabAnimatedStyle = useAnimatedStyle(() => ({ transform: [{ translateX: (-width * currentTabsLength.value) * lastTab.value }] }), [])
 
   if (isCircular) {
     return (
@@ -69,9 +65,11 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   }).current
 
   const setTabPositionData = useRef((index: number) => {
-    activeIndex.value = index
-    tabPositionData.activeIndex = index
-    onActiveIndexChange?.(tabPositionData.activeIndex)
+    if (tabPositionData.activeIndex != index) {
+      activeIndex.value = index
+      tabPositionData.activeIndex = index
+      onActiveIndexChange?.(tabPositionData.activeIndex)
+    }
   }).current
 
   useEffect(() => {
@@ -112,9 +110,9 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
       }
       scrollX.value = withSpring(finalValue, { velocity: (velocityX * swipeVelocityMultiplier), overshootClamping: true })
       const newIndex = (Math.round(-(finalValue / width)) + currentTabsLength.value) % currentTabsLength.value
-      if (newIndex !== activeIndex.value) {
-        runOnJS(setTabPositionData)(newIndex)
-      }
+
+      activeIndex.value = newIndex
+      runOnJS(setTabPositionData)(newIndex)
     })
   , [isCircularRequired])
 
@@ -146,17 +144,15 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
       }
     }, [isCircularRequired])
 
-  const animatedStyle = useAnimatedStyle(() => {
-    return (
-      {
-        flexDirection: 'row',
-        height: Device.screenHeight,
-        transform: [
-          { translateX: scrollX.value - initialScrollOffset.value },
-        ]
-      }
-    )
-  })
+  const animatedStyle = useAnimatedStyle(() => (
+    {
+      flexDirection: 'row',
+      height: Device.screenHeight,
+      transform: [
+        { translateX: scrollX.value - initialScrollOffset.value },
+      ]
+    }
+  ))
 
   useImperativeHandle(ref, () => ({ setActiveTabIndex }))
 
@@ -169,20 +165,18 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
           <GestureDetector gesture={panGesture}>
             <Animated.View style={animatedStyle}>
               {isCircularRequired ? <View style={styles.EmptyView} /> : null}
-              {tabsData.map((item, index) => {
-                return (
-                  <TabScreen key={`tab-view-${item.id || index}`}
-                    item={item}
-                    index={index}
-                    isCircular={isCircular}
-                    renderScreen={renderScreen}
-                    isFirstTab={index === 0}
-                    isLastTab={index === tabsData.length - 1}
-                    currentTabsLength={currentTabsLength}
-                    firstTab={firstTab}
-                    lastTab={lastTab}
-                  />)
-              })}
+              {tabsData.map((item, index) => (
+                <TabScreen key={`tab-view-${item.id || index}`}
+                  item={item}
+                  index={index}
+                  isCircular={isCircular}
+                  renderScreen={renderScreen}
+                  isFirstTab={index === 0}
+                  isLastTab={index === tabsData.length - 1}
+                  currentTabsLength={currentTabsLength}
+                  firstTab={firstTab}
+                  lastTab={lastTab}
+                />))}
               {isCircularRequired ? <View style={styles.EmptyView} /> : null}
             </Animated.View>
           </GestureDetector>
