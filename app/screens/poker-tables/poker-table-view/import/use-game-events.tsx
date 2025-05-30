@@ -1952,13 +1952,15 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         const table = store.PokerTables.openTables?.find((table) => table.roomId === params.roomId)
         if (!table) {
           const containerStyle = {}
+          const { isSplashV2Enabled } = store.AppStaticConfigStore?.splashThePotV2Config || {}
+          const splashAsset = isSplashV2Enabled ? 'splash_v2_stats_icon' : 'splash_pot_icon'
           const actionButton = store.PokerTables.canJoinTables && 'View Table'
           const actionButtonStyle = {}
 
           store.ToasterStore.showNotification({
             title: String(params?.title),
             description: String(params?.message),
-            imageUrl: getImage('splash_pot_icon').uri,
+            imageUrl: getImage(splashAsset).uri,
             data: '',
             messageId: params.tableId,
             sentTime: 0,
