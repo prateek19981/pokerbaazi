@@ -4,8 +4,10 @@ import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 const CARD_ASPECT_RATIO = 174 / 258
+const CARD_BORDER_RATIO = 22
 export const CARD_WIDTH = 34 * Device.tableScale
 export const CARD_HEIGHT = CARD_WIDTH / CARD_ASPECT_RATIO
+const CARD_BORDER_RADIUS = CARD_BORDER_RATIO / (258 / CARD_HEIGHT)
 
 export const DEAL_CARD_SCALE = 0.4
 export const DEAL_CARD_SCALE_OPEN = 0.85
@@ -31,7 +33,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
-    borderRadius: 2.5 * Device.tableScale,
+    borderRadius: CARD_BORDER_RADIUS,
     margin: 1.75 * Device.tableScale,
     zIndex: Z_INDEX_BLOCKS.DEAL_CARDS,
     aspectRatio: CARD_HEIGHT / CARD_WIDTH,
@@ -65,7 +67,8 @@ export const styles = StyleSheet.create({
   CardDim: {
     position: 'absolute',
     backgroundColor: colors.palette.black50,
-    display: 'none'
+    display: 'none',
+    borderRadius: CARD_BORDER_RADIUS
   } as ViewStyle,
 
   ShowCardDim: {
