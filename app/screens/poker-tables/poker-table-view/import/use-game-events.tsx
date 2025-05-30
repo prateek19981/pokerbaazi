@@ -632,8 +632,6 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           clearAllDealStatus()
         }
 
-        // blocks.openCards?.current?.reset(shouldAnimate)
-
         potsRef.current = []
         chipsRef.current = []
 
@@ -649,6 +647,13 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           }
         })
 
+        blocks.openCards?.current?.reset()
+        blocks.rabbitCards?.current?.reset()
+        if (store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled) {
+          modals.ritBadge?.current?.hide()
+        } else {
+          blocks.rit?.current?.reset()
+        }
         modals.rabbit?.current?.hide()
         modals.straddle?.current.hide()
         modals.gameMessage?.current.hide()
@@ -675,9 +680,6 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
 
         Promise.all([
-          blocks.openCards?.current?.reset(shouldAnimateOnReset),
-          blocks.rabbitCards?.current?.reset(),
-          store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled ? modals.ritBadge?.current?.hide() : blocks.rit?.current?.reset(shouldAnimateOnReset),
           // Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(shouldAnimateOnReset)) || []),
           Promise.all(blocks.winner?.current?.getAll()?.map(async (winner) => {
             await winner.reset(shouldAnimateOnReset)
