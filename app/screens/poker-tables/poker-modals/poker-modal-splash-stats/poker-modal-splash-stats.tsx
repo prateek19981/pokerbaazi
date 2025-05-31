@@ -101,12 +101,12 @@ const StatsHeader = (props: SplashStatsHeaderProps): React.JSX.Element => {
           >{`${stake}${stakeType ? `, ${stakeType}` : ''}`}</CustomFastText>
         </CustomView>
       </CustomView>
-      {showPromotionalBanner ? <CustomLottieView style={styles.LottieAnimation} source={Lotties.SplashPot10thAnniversary} autoPlay={true} /> : null}
+      {showPromotionalBanner ? <CustomLottieView style={styles.LottieAnimation} source={Lotties.SplashModalHeader} autoPlay={true} /> : null}
     </CustomView>
   )
 }
 
-const getTotalDrops = (splashStatsLists: SplashStatsList[]) => {
+const getTotalDrops = (splashStatsLists: SplashStatsList[]): { dropCount: number; dropAmount: number } => {
   let dropCount = 0
   let dropAmount = 0
   if (splashStatsLists?.length) {
@@ -235,7 +235,6 @@ export const PokerModalSplashStats = memo(forwardRef((_: PokerModalSplashStatsPr
 
     const result: SplashStatsResponse = await store.SplashHandLeaderboardStore.fetchTableSplashStats(payload)
     if (result) {
-      console.log('result', result)
       const bigBlind = gameState?.gameBigBlind || 1
       const smallBlind = gameState?.gameSmallBlind || 1
       const splashPool = Object.values(result.splashPoolContributors || []).reduce((poolSum, item) => poolSum + item, 0)
@@ -295,7 +294,7 @@ export const PokerModalSplashStats = memo(forwardRef((_: PokerModalSplashStatsPr
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  const getItemLayout = (_: any, index: number) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })
+  const getItemLayout = (_item: SplashStatsList[], index: number): { length: number; offset: number } => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })
 
   const renderListItem = ({ item, index }): JSX.Element => (
     <CustomView style={[styles.ContentListItem, index === 0 && styles.FirstListItem]}>
@@ -344,7 +343,6 @@ export const PokerModalSplashStats = memo(forwardRef((_: PokerModalSplashStatsPr
       renderContent={true}
       onModalShow={onModalShow}
     >
-      {console.log(statsData)}
       {!statsData.loaded
         ? <Loader />
         : (
@@ -355,7 +353,6 @@ export const PokerModalSplashStats = memo(forwardRef((_: PokerModalSplashStatsPr
               gameId={statsData?.gameId}
             />
             <CustomView style={styles.StatsListContainer}>
-              {console.log(statsData.splashPool)}
               {statsData.splashPool
                 ? (
                   <CustomImageBackground style={styles.SplashPoolContainer} contentFit={'contain'} source={getImage('splash_pool_icon')}>

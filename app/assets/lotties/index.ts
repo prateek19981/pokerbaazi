@@ -1,3 +1,7 @@
+import { config } from '@config'
+
+export const STATIC_LOTTIES_CONFIG_BASE_URL = `${config.STATIC_ASSETS_BASE_URL}/assets/lotties`
+
 export const Emojis = {
   /**  Emoji */
   Emoji0: { uri: 'emoji_lottie_0.lottie' },
@@ -100,7 +104,8 @@ export const SplashLotties = {
   SplashPotMega: { uri: 'splash_pot_mega_mobile_v5.lottie' },
   SplashPotWinner: { uri: 'splash_pot_winner.lottie' },
   SplashPotWinnerPopup: { uri: 'splash_pot_popup.lottie' },
-  SplashPot10thAnniversary: { uri: 'splash_pb_10th_anniversary.lottie' }
+  SplashPot10thAnniversary: { uri: 'splash_pb_10th_anniversary.lottie' },
+  SplashModalHeader: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/splash-stats/splash-modal-header.lottie` }
 }
 
 export const SplashV2Lotties = {
