@@ -1179,6 +1179,7 @@ export const palette = {
   redAE40: '#ae261740',
   redA8: '#A82A21',
   redC2: '#C26C61',
+  redC1: '#C13546',
   redC5: '#C51D23',
   redC5T11: '#C51D2311',
   redC5T20: '#C51D2320',

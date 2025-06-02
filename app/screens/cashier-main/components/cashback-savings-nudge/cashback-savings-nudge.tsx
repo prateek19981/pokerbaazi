@@ -1,7 +1,8 @@
-import { getImage } from '@assets'
+import { getImage, Lotties } from '@assets'
 import {
-  CustomImage,
   CustomImageBackground,
+  CustomLottieView,
+  CustomLottieViewRef,
   CustomReanimatedShadowedView,
   CustomText,
   CustomTouchable,
@@ -15,7 +16,7 @@ import { useNavigation } from '@react-navigation/native'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC, Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { FadeInUp } from 'react-native-reanimated'
 import { makeStyles } from './cashback-savings.nudge.style'
 
@@ -36,11 +37,28 @@ export const CashbackSavingsNudge = observer(() => {
   const period = totalCashbackSavings?.period
 
   const nudgeText = totalCashbackSavingsConfig?.savingsText?.replace('__FINANCIAL_YEAR__', period as string)
-  const nudgeImage = totalCashbackSavingsConfig?.nudgeImageLink
+  const nudgeTitle = totalCashbackSavingsConfig?.nudgeTitle
+  const nudgeTagText = totalCashbackSavingsConfig?.nudgeTagText
 
   const shouldShowNudge = isTotalCashbackSavingsNudgeEnabled && displaySaving
 
   if (!shouldShowNudge) return null
+
+  const lottieRef = useRef<CustomLottieViewRef>(null)
+  const [_playCount, setPlayCount] = useState(0)
+
+  useEffect(() => {
+    setPlayCount(0)
+  }, [shouldShowNudge])
+
+  const handleLottieFinish = (): void => {
+    setPlayCount((prev) => {
+      if (prev < 1) {
+        lottieRef.current?.play?.()
+      }
+      return prev + 1
+    })
+  }
 
   return (
     <Container
@@ -53,12 +71,28 @@ export const CashbackSavingsNudge = observer(() => {
       }}
     >
       <CustomReanimatedShadowedView entering={FadeInUp.springify()} style={styles.ShadowContainer}>
+        {nudgeTagText && nudgeTagText.length > 0 &&
+          <CustomView style={styles.NewTagContainer}>
+            <CustomText style={styles.NewTagText}>{nudgeTagText}</CustomText>
+          </CustomView>
+        }
         <CustomImageBackground source={getImage('image_tcs_bg')} resizeMode='stretch' style={styles.ImageBackground}>
-          <PtShimmer duration={4000}/>
+          <PtShimmer duration={4000} />
           <CustomView style={styles.ImageContainer}>
-            <CustomImage source={{ uri: nudgeImage }} style={styles.Image} />
+            <CustomLottieView
+              ref={lottieRef}
+              style={styles.Image}
+              source={Lotties.POTAnimationOpt}
+              resizeMode={'contain'}
+              loop={false}
+              autoPlay={true}
+              onAnimationFinish={handleLottieFinish}
+            />
             <CustomView style={styles.Content}>
-              <CustomText style={styles.Text}>{totalSavingsText}</CustomText>
+              <CustomView style={styles.Row}>
+                <CustomText style={styles.Text}>{totalSavingsText}</CustomText>
+                <CustomText style={styles.TitleText}>{nudgeTitle}</CustomText>
+              </CustomView>
               <CustomText style={styles.SubText}>{nudgeText}</CustomText>
             </CustomView>
             <CustomTouchableOpacity style={styles.InfoIcon}>

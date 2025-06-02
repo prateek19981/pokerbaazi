@@ -163,7 +163,9 @@ export const cashierConfig = {
   withdrawFlowStandardCountExhaustedText: 'Free withdrawal next available from 1st __NEXT_MONTH__',
   totalCashbackSavings: {
     isTotalCashbackSavingsEnabled: false,
-    savingsText: 'Total Giveaway in __FINANCIAL_YEAR__',
+    savingsText: 'You play, we reward. See what you’ve earned!',
+    nudgeTitle: 'Total Giveaway',
+    nudgeTagText: 'NEW',
     nudgeImageLink: 'https://mobile.alphabetabox.com/config/assets/cashier/cashback-savings-new.webp',
     breakdown: {
       header: 'Total Giveaway',
