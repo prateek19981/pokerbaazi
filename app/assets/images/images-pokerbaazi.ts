@@ -443,13 +443,13 @@ export const AllImages = [
   'aic_gaming_experience_background',
   'aic_premium',
   'aic_locked',
+  'aic_power_up_belt',
   'aic_player_power_up',
   'aic_player_power_down',
   'aic_power_up_avatar_ring',
   'aic_self_power_up_border',
   'aic_power_up_glow',
   'aic_power_up_rocket',
-  'aic_power_up_particles',
 
   //   Leaderboard
   'leaderboard_round',
@@ -1458,13 +1458,13 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'aic_gaming_experience_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-gaming-experience-background.webp`)
     case 'aic_premium': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-premium.webp`)
     case 'aic_locked': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-locked.webp`)
+    case 'aic_power_up_belt': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-belt.webp`)
     case 'aic_player_power_up': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-player-power-up.webp`)
     case 'aic_player_power_down': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-player-power-down.webp`)
     case 'aic_power_up_avatar_ring': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-avatar-ring.webp`)
     case 'aic_self_power_up_border': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-self-power-up-border.webp`)
     case 'aic_power_up_glow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-glow.webp`)
     case 'aic_power_up_rocket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-rocket.webp`)
-    case 'aic_power_up_particles': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-power-up-particles.webp`)
     case 'aic_membership_pattern': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-membership-pattern.webp`)
     case 'aic_discount_chip_bg_with_pattern': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-discount-chip-bg-with-pattern.webp`)
     case 'aic_discount_chip_bg_reverse': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/aic/aic-discount-chip-bg-reverse.webp`)

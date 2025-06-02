@@ -20,19 +20,19 @@ const SeatAvatarComponent = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAva
   const { avatar = 1 } = props
 
   const [seatAvatarImage, setSeatAvatarImage] = useState(getAvatarImage(getAvatarIcon(avatar)))
-  const [isPowerUpActive, setIsPowerUpActive] = useState<boolean>(false)
+  const [isAicActiveMember, setIsAicActiveMember] = useState<boolean>(false)
 
   const setAvatar = useRef((avatarId: number) => {
     const avatarImage = getAvatarImage(getAvatarIcon(avatarId))
     setSeatAvatarImage(avatarImage)
   }).current
 
-  useImperativeHandle(ref, () => ({ setAvatar, updateShouldShowPowerRing: setIsPowerUpActive }))
+  useImperativeHandle(ref, () => ({ setAvatar, updateShouldShowPowerRing: setIsAicActiveMember }))
 
   return (
     <View style={styles.AvatarContainer}>
       <CustomImage style={styles.Avatar} contentFit={'contain'} source={seatAvatarImage} />
-      <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={getImage(getAvatarRingImageName(0, isPowerUpActive))} />
+      <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={getImage(getAvatarRingImageName(0, isAicActiveMember))} />
     </View>
   )
 })

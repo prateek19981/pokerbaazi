@@ -154,12 +154,15 @@ const aicActions = (self) => ({
     }
   }),
 
-  fetchUserAICData: flow(function* (userIds: number[]) {
+  fetchUserAICData: flow(function* (userIds: number[], isTourney?: boolean) {
     try {
       if (!userIds?.length) {
         return undefined
       }
-      const data = yield Api.getAicMemberDetails(userIds)
+      const data = yield Api.getAicMemberDetails({
+        winner_id: userIds,
+        table_type: isTourney ? 'tour' : 'cash'
+      })
       userIds.forEach(userId => {
         self.otherAicMemberData[userId] = data?.msg?.[userId]
       })

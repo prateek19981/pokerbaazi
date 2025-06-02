@@ -4,7 +4,6 @@ import { IAICMemberData } from '@models'
 import React, { forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import Reanimated, { FadeIn, FadeOut } from 'react-native-reanimated'
 import { styles } from './aic-power-up-badge.styles'
-import { ImageStyle } from 'react-native'
 
 export interface AicPowerUpBadgeRef {
   setAicMemberData: (data: IAICMemberData) => void
@@ -31,10 +30,7 @@ export const AicPowerUpBadge = forwardRef((_, ref: Ref<AicPowerUpBadgeRef>) => {
   const [showPowerUpActive, setShowPowerUpActive] = useState<boolean>(false)
   const [showPowerText, setShowPowerText] = useState<boolean>(false)
   const [showParticles, setShowParticles] = useState<boolean>(false)
-  const [showParticlesImage, setShowParticlesImage] = useState<boolean>(false)
-
-  const particleAnimatedViewRef = useRef(null)
-  const particleImageRef = useRef(null)
+  const [isPowerUpStateActive, setIsPowerUpStateActive] = useState<boolean>(false)
 
   useEffect(() => {
     const showPowerUpActiveAnimation = aicMemberData.isPowerActive && !aicMemberData.isTourney
@@ -75,10 +71,7 @@ export const AicPowerUpBadge = forwardRef((_, ref: Ref<AicPowerUpBadgeRef>) => {
 
   const onPowerUpParticlesAnimationFinish = useRef(() => {
     setShowParticles(false)
-    setShowParticlesImage(true)
-    // There is some issue related to zIndex in Android, Using setNative props to update zIndex. Similar issue was found in ReanimatedSwipeModal
-    particleAnimatedViewRef.current?.setNativeProps?.({ zIndex: -1 })
-    particleImageRef.current?.setNativeProps?.({ display: 'flex', zIndex: -1 })
+    setIsPowerUpStateActive(true)
   }).current
 
   useImperativeHandle(ref, () => ({ setAicMemberData }))
@@ -118,36 +111,24 @@ export const AicPowerUpBadge = forwardRef((_, ref: Ref<AicPowerUpBadgeRef>) => {
           />
         </CustomView>
       )}
-      {aicMemberData.isPowerActive && (
-        <Reanimated.View ref={particleAnimatedViewRef} style={styles.PowerUpActiveParticles} entering={FadeIn} exiting={FadeOut}>
-          {showParticles
-            ? (
-              <CustomLottieView
-                ref={powerUpParticlesLottieRef}
-                source={Lotties.AicPowerUpParticles}
-                style={styles.PowerUpActiveParticles}
-                loop={false}
-                onAnimationLoaded={onPowerUpParticlesAnimationLoaded}
-                onAnimationFinish={onPowerUpParticlesAnimationFinish}
-              />
-            )
-            : null}
-          <CustomImage
-            ref={particleImageRef}
-            style={styles.PowerUpActiveParticlesImage as ImageStyle}
-            contentFit={'contain'}
-            source={getImage('aic_power_up_particles')}
+      {aicMemberData.isPowerActive && aicMemberData.showPowerUpAnimation && showParticles && (
+        <Reanimated.View style={styles.PowerUpActiveParticles} entering={FadeIn} exiting={FadeOut}>
+          <CustomLottieView
+            ref={powerUpParticlesLottieRef}
+            source={Lotties.AicPowerUpParticles}
+            style={styles.PowerUpActiveParticles}
+            loop={false}
+            onAnimationLoaded={onPowerUpParticlesAnimationLoaded}
+            onAnimationFinish={onPowerUpParticlesAnimationFinish}
           />
         </Reanimated.View>
       )}
-      {aicMemberData.aicActiveMember && (
+      {aicMemberData.aicActiveMember && aicMemberData.isPowerActive && (showParticles || isPowerUpStateActive) && (
         <CustomImage
           pointerEvents={'none'}
           style={styles.PowerStatus}
           contentFit={'contain'}
-          source={getImage(
-            aicMemberData.isPowerActive && (showParticles || showParticlesImage) ? 'aic_player_power_up' : 'aic_player_power_down'
-          )}
+          source={getImage('aic_power_up_belt')}
         />
       )}
     </>

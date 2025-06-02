@@ -160,7 +160,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
         dropdownMenuMode={true}
         previewBackgroundColor={colors.palette.transparent}
       >
-        <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={getImage(getAvatarRingImageName(lbRank, aicData?.isPowerActive))} />
+        <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={getImage(getAvatarRingImageName(lbRank, aicData?.aicActiveMember))} />
       </ContextMenu>
       {!isOpponent
         ? (

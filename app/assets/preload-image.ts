@@ -108,12 +108,12 @@ export const APP_LAUNCH_PRELOAD_REMOTE_IMAGES: { [s: string]: ImageType[] } = {
     'aic_gaming_experience_background',
     'aic_premium',
     'aic_locked',
+    'aic_power_up_belt',
     'aic_player_power_up',
     'aic_player_power_down',
     'aic_power_up_avatar_ring',
     'aic_self_power_up_border',
     'aic_power_up_glow',
-    'aic_power_up_rocket',
-    'aic_power_up_particles',
+    'aic_power_up_rocket'
   ]
 }

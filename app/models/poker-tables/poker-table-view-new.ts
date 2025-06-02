@@ -934,7 +934,7 @@ const pokerTableModelHooks = (self): ModelActions => ({
         return
       }
 
-      const usersAICData: IAICMultipleMemberData | undefined = yield self.rootStore.AICStore.fetchUserAICData(userIds)
+      const usersAICData: IAICMultipleMemberData | undefined = yield self.rootStore.AICStore.fetchUserAICData(userIds, self.isTourney)
       if (!usersAICData) {
         return
       }

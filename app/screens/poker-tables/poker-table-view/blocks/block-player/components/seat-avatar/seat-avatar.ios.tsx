@@ -14,7 +14,7 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
   const flipProgress = useSharedValue(0, true)
 
   const [leaderboardRank, setLeaderboardRank] = useState<number>(0)
-  const [isPowerUpActive, setIsPowerUpActive] = useState<boolean>(false)
+  const [isAicActiveMember, setIsAicActiveMember] = useState<boolean>(false)
   const [seatAvatarImage, setSeatAvatarImage] = useState(getAvatarImage(getAvatarIcon(avatar)))
   const avatarIdRef = useRef<number>(0)
 
@@ -49,14 +49,14 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
     })
   }).current
 
-  useImperativeHandle(ref, () => ({ flip, setAvatar, setLbRank: setLeaderboardRank, getLbRank, updateShouldShowPowerRing: setIsPowerUpActive }))
+  useImperativeHandle(ref, () => ({ flip, setAvatar, setLbRank: setLeaderboardRank, getLbRank, updateShouldShowPowerRing: setIsAicActiveMember }))
 
   return (
     <Animated.View style={[styles.AvatarContainer, avatarStyle]}>
       <CustomView style={styles.AvatarRoundContainer}>
         <CustomImage style={styles.Avatar} contentFit={'contain'} source={seatAvatarImage} onError={onImageLoadError} />
       </CustomView>
-      <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={getImage(getAvatarRingImageName(leaderboardRank, isPowerUpActive))} />
+      <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={getImage(getAvatarRingImageName(leaderboardRank, isAicActiveMember))} />
     </Animated.View>
   )
 })

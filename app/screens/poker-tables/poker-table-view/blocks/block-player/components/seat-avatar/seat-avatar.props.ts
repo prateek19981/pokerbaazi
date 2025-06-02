@@ -13,7 +13,7 @@ export interface SeatAvatarProps {
   avatar?: number
 }
 
-export const getAvatarRingImageName = (lbRank = 0, isPowerUpActive = false): ImageType => {
+export const getAvatarRingImageName = (lbRank = 0, isAicMember = false): ImageType => {
   switch (lbRank) {
     case 1:
       return 'image_frame_avatar_lb_1'
@@ -22,6 +22,6 @@ export const getAvatarRingImageName = (lbRank = 0, isPowerUpActive = false): Ima
     case 3:
       return 'image_frame_avatar_lb_3'
     default:
-      return isPowerUpActive ? 'aic_power_up_avatar_ring' : 'image_frame_avatar'
+      return isAicMember ? 'aic_power_up_avatar_ring' : 'image_frame_avatar'
   }
 }

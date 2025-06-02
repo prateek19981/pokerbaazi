@@ -4,13 +4,15 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { BADGE_HEIGHT, PLAYER_HEIGHT, PLAYER_WIDTH } from '../../block-player.styles'
 import { colors, fonts } from '@theme'
 
+const POWER_UP_BELT_HEIGHT = 10 * Device.tableScale
+
 export const styles = StyleSheet.create({
 
   PowerStatus: {
-    bottom: -13 * Device.tableScale,
+    bottom: -POWER_UP_BELT_HEIGHT / 2,
     zIndex: Z_INDEX_BLOCKS.COMMON_MODAL,
-    height: 18 * Device.tableScale,
-    width: 70 * Device.tableScale,
+    height: POWER_UP_BELT_HEIGHT,
+    width: '100%',
     position: 'absolute',
     justifyContent: 'center',
     alignItems: 'center'
@@ -32,21 +34,6 @@ export const styles = StyleSheet.create({
     width: '110%',
     bottom: -PLAYER_HEIGHT / 5,
   } as ViewStyle,
-
-  PowerUpActiveParticles: {
-    position: 'absolute',
-    height: '100%',
-    width: '100%',
-    zIndex: -1
-  } as ViewStyle,
-
-  PowerUpActiveParticlesImage: {
-    position: 'absolute',
-    height: '100%',
-    width: '100%',
-    display: 'none',
-    zIndex: -1
-  } as ImageStyle,
 
   PowerUpActiveContainer: {
     zIndex: Z_INDEX_BLOCKS.PLAYER,
@@ -72,6 +59,13 @@ export const styles = StyleSheet.create({
 
   PowerUpActiveText: {
     color: colors.palette.yellowEC
-  } as TextStyle
+  } as TextStyle,
+
+  PowerUpActiveParticles: {
+    position: 'absolute',
+    height: '100%',
+    width: '100%',
+    zIndex: -1
+  } as ViewStyle
 
 })

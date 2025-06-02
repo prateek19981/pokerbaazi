@@ -45,7 +45,7 @@ let PlayerNotesEdit: FC<PlayerNotesEditProps> | null = null
 let CareerSkillCard: FC<ICareerSkillCardProps> | null = null
 let CareerSkillBoard: FC<ICareerSkillBoardProps> | null = null
 
-export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRef: SharedComponentsRef }, ref: ForwardedRef<PokerModalUserInfoRef>) => {
+export const PokerModalUserInfo = forwardRef(({ componentsRef }: { componentsRef: SharedComponentsRef }, ref: ForwardedRef<PokerModalUserInfoRef>) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -178,7 +178,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
     }
 
     if (userId) {
-      const allInClubData: IAICMultipleMemberData | undefined = await store.AICStore.fetchUserAICData([userId])
+      const allInClubData: IAICMultipleMemberData | undefined = await store.AICStore.fetchUserAICData([userId], playerInfoModalDataRef.current?.isTourney)
       if (allInClubData && allInClubData[userId]) {
         setAicData(allInClubData[userId])
       }
@@ -465,7 +465,7 @@ export const PokerModalUserInfo = forwardRef(({ componentsRef }:  { componentsRe
   const isTrophyCabinetEnabled = store.AppStaticConfigStore?.trophyCabinetConfig?.enabled
 
   const shouldShowPlayerTrophies =
-   isTrophyCabinetEnabled && activeTab === TABLE_PLAYER_STATS_TAB_ITEMS.CAREER_STATS && hasTrophyList && playerInfoModalDataRef.current?.isTourney
+    isTrophyCabinetEnabled && activeTab === TABLE_PLAYER_STATS_TAB_ITEMS.CAREER_STATS && hasTrophyList && playerInfoModalDataRef.current?.isTourney
 
   const PlayerTrophiesComponent = useMemo(() => {
     if (!shouldShowPlayerTrophies) return null

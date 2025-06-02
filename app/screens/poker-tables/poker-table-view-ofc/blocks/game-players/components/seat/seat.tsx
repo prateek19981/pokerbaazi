@@ -38,7 +38,7 @@ const SeatComponent = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
 
   const setIsAICMember = useRef((aicData?: IAICMemberData | undefined | null) => {
     seatBadgeRef.current?.setIsAICMember(aicData)
-    seatAvatarRef.current?.updateShouldShowPowerRing((parseBool(aicData?.isPowerActive) || parseBool(aicData?.showPowerUpAnimation)) && !parseBool(aicData?.isOpponent))
+    seatAvatarRef.current?.updateShouldShowPowerRing(parseBool(aicData?.aicActiveMember))
   }).current
 
   useImperativeHandle(ref, () => ({

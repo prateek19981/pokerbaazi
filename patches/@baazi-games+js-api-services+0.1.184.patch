@@ -1,0 +1,23 @@
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-aic-member-details.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-aic-member-details.ts
+index 505d5d4..b7b389e 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-aic-member-details.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-aic-member-details.ts
+@@ -1,15 +1,16 @@
+ import ApiService from '../network/api-service'
+ import { API_PATH } from '../network/api-constants'
+ import { config } from '../config'
++import { getQueryString } from '../utils'
+ 
+ export class GetAicMemberDetails implements BaseApiHandler {
+   /**
+    * Function to invoke GET API to fetch AIC member details
+    */
+   async invoke(payload, transformResponse?: TransformResponseType): Promise<APIResult> {
+-    const payloadString = payload.join(',')
++    const payloadString = getQueryString(payload)
+     const result = await ApiService.getInstance().get(
+-      `${API_PATH.GET_AIC_MEMBER_DETAILS}?winner_id=${payloadString}`,
++      `${API_PATH.GET_AIC_MEMBER_DETAILS}?${payloadString}`,
+       {
+         transformResponse: transformResponse ? transformResponse : this.transformResponse,
+         baseURL: config.POKERSHOTS_BASE_URL

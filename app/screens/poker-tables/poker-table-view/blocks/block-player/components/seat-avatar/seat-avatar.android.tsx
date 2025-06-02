@@ -13,7 +13,7 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
   const { avatar = 1 } = props
 
   const [leaderboardRank, setLeaderboardRank] = useState<number>(0)
-  const [isPowerUpActive, setIsPowerUpActive] = useState<boolean>(false)
+  const [isAicActiveMember, setIsAicActiveMember] = useState<boolean>(false)
   const [seatAvatarImage, setSeatAvatarImage] = useState(getAvatarImage(getAvatarIcon(avatar)))
   const avatarIdRef = useRef<number>(0)
 
@@ -39,14 +39,14 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
     Logger.log('avatar flip is not supported on android')
   }).current
 
-  useImperativeHandle(ref, () => ({ flip, setAvatar, setLbRank: setLeaderboardRank, getLbRank, updateShouldShowPowerRing: setIsPowerUpActive }))
+  useImperativeHandle(ref, () => ({ flip, setAvatar, setLbRank: setLeaderboardRank, getLbRank, updateShouldShowPowerRing: setIsAicActiveMember }))
 
   return (
     <View style={styles.AvatarContainer}>
       <CustomView style={styles.AvatarRoundContainer}>
         <CustomImage style={styles.Avatar} contentFit={'contain'} source={seatAvatarImage} onError={onImageLoadError} />
       </CustomView>
-      <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={getImage(getAvatarRingImageName(leaderboardRank, isPowerUpActive))} />
+      <CustomImage style={styles.AvatarRing} contentFit={'contain'} source={getImage(getAvatarRingImageName(leaderboardRank, isAicActiveMember))} />
     </View>
   )
 })
