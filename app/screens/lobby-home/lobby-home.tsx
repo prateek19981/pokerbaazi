@@ -231,12 +231,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isBiometricVerified, store.AuthStore?.avatarId, Boolean(store.AppStateStore.fsUserData)])
 
   useEffect(() => {
-    if ((store.AppStateStore.tourneyGraphQLEnabled || store.AppStateStore.freerollGraphQLEnabled) && store.AuthStore.userNickname && !store.isAppMinimized) {
-      store.AuthStore.joinAllTourneyCommunicationServers()
-    }
-  }, [store.AppStateStore.tourneyGraphQLEnabled && store.AppStateStore.freerollGraphQLEnabled, store.AuthStore.userNickname, store.isAppMinimized])
-
-  useEffect(() => {
     if (isFocused) {
       store.AppStateStore.fetchGlobalGameData()
       store.AppInboxStore.clearStore()

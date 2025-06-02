@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { LOBBY_TYPE, TOURNEY_LIST_STATUS, TOURNEY_VARIANT } from '@constants'
+import { LOBBY_TYPE, TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS, TOURNEY_VARIANT } from '@constants'
 import { Api } from '@services'
 import { settleAllPromises } from '@utils'
 import { Environment } from '../environment'
@@ -144,6 +144,25 @@ export const HomeTourneyListModel = types
 
     setRegisteredTourneyList: (list: TourneyType[]): void => {
       self.registeredTourneyList = list
+      if (list?.length) {
+        const uniqueNGEServerUrls = new Set<string>()
+
+        list.forEach((tourney) => {
+          if (
+            tourney?.isNGE && tourney.serverUrl &&
+            ![
+              TOURNEY_LISTING_STATUS.FINISHED,
+              TOURNEY_LISTING_STATUS.CANCELLED
+            ].includes(tourney.status as TOURNEY_LISTING_STATUS)
+          ) {
+            const url = String(tourney.serverUrl)?.split(';')[0]
+            if (url) {
+              uniqueNGEServerUrls.add(url)
+            }
+          }
+        })
+        self.rootStore.AuthStore.joinAllTourneyCommunicationServers(Array.from(uniqueNGEServerUrls))
+      }
     },
 
     clearList: (): void  => {

@@ -174,7 +174,7 @@ export const useTourneyListGraphQL = (lobbyType: LobbyType, onError: FunctionTyp
   return { data, fetchTourneys }
 }
 
-export const useRegisteredTourneyGraphQL = (lobbyType: LobbyType, onError: FunctionType): UseTourneyListGraphQLType => {
+export const useRegisteredTourneyGraphQL = (lobbyType: LobbyType, onError?: FunctionType): UseTourneyListGraphQLType => {
   const store = useStores()
 
   const { data, error, refetch } = useQuery(QUERY_MAP[lobbyType], {

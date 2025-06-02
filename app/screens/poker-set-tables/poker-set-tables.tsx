@@ -8,6 +8,7 @@ import { translate } from '@translate'
 import { GameVariants, GAME_LIST_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority, SnackbarDuration } from '@constants'
 import { Logger } from '@services'
 import { Environment } from '../../models/environment.ts'
+import { LobbyType, useRegisteredTourneyGraphQL } from '../home-tourney/use-tourney-list'
 
 const ERROR_TOASTER_OPTIONS: SnackbarOptions = {
   priority: ToasterPriority.HIGH,
@@ -18,6 +19,9 @@ const ERROR_TOASTER_OPTIONS: SnackbarOptions = {
 export const PokerSetTables = observer(() => {
   const store = useStores()
   const tourneyTables = useRef(null)
+
+  const { fetchTourneys: fetchRegisteredTourneys } = useRegisteredTourneyGraphQL(LobbyType.TOURNAMENT_REGISTERED)
+  const { fetchTourneys: fetchRegisteredFreerolls } = useRegisteredTourneyGraphQL(LobbyType.FREE_ROLL_REGISTERED)
 
   const openPokerTable = useRef(table => {
     Logger.log('openPokerTable', table)
@@ -227,6 +231,13 @@ export const PokerSetTables = observer(() => {
       }
     }
   }, [store.isLobbyOfcConnected])
+
+  useEffect(() => {
+    if ((store.AppStateStore.tourneyGraphQLEnabled || store.AppStateStore.freerollGraphQLEnabled) && store.AuthStore.userNickname && !store.isAppMinimized) {
+      fetchRegisteredTourneys()
+      fetchRegisteredFreerolls()
+    }
+  }, [store.AppStateStore.tourneyGraphQLEnabled && store.AppStateStore.freerollGraphQLEnabled, store.AuthStore.userNickname, store.isAppMinimized])
 
   return null
 })

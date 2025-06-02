@@ -248,10 +248,17 @@ const authSessionActions = (self: any) => ({
     }
   }),
 
-  joinAllTourneyCommunicationServers: (): void => {
+  joinAllTourneyCommunicationServers: (registeredNGEServerUrls: string[] = []): void => {
     const { serverUrls, zone, useSSL } = self.rootStore.AppStateStore.ngeEnvironmentTourney
+    Logger.log(`AuthStore::joinAllTourneyCommunicationServers  - registeredNGEServerUrls: ${registeredNGEServerUrls} - serverUrls: ${serverUrls}`)
     ConnectorService.updateConfig({ SFS_TOURNEY_LOBBY_ADDRESSES: serverUrls })
-    serverUrls.forEach((address: string) => self.joinTourneyCommunicationServer(address, zone, useSSL))
+    if (registeredNGEServerUrls?.length) {
+      registeredNGEServerUrls.forEach((address: string) => {
+        if (serverUrls?.includes(address)) {
+          self.joinTourneyCommunicationServer(address, zone, useSSL)
+        }
+      })
+    }
   },
 
   checkFraudUser: flow(function *() {
