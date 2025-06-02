@@ -1,11 +1,11 @@
 import { getImage } from '@assets'
 
-import { CustomFastText, CustomImage, CustomImageBackground, CustomTouchableOpacity } from '@components'
-import { images } from '@utils'
+import { AnimationType, CustomImage, CustomPressable } from '@components'
 import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { Modals } from '../../poker-table-view/import/use-game-modals'
 
 import { styles } from './poker-modal-deal-action-new.styles'
+import { ZoomIn } from 'react-native-reanimated'
 
 export interface PokerModalDealActionNewRef {
   show: () => void
@@ -39,12 +39,16 @@ export const PokerModalDealActionNew = memo(forwardRef((props: PokerModalDealAct
   }
 
   return (
-    <CustomTouchableOpacity style={styles.ButtonDeal} onPress={handleDealModal}>
-      <CustomImageBackground style={styles.ButtonDealGlowImage} source={getImage('button_light_blue')} contentFit={'contain'}>
-        <CustomImage style={styles.HandShakeIconContainer} source={images.image_deal_icon} contentFit={'contain'} />
-        <CustomFastText style={styles.DealText}>DEAL</CustomFastText>
-      </CustomImageBackground>
-    </CustomTouchableOpacity>
+    <CustomPressable
+      useRn={false}
+      animated={true}
+      entering={ZoomIn.springify()}
+      animationType={AnimationType.OPACITY}
+      style={styles.ButtonDeal}
+      onPress={handleDealModal}
+    >
+      <CustomImage style={styles.ButtonDealImage} source={getImage('deal_action_button')} contentFit={'contain'} />
+    </CustomPressable>
   )
 }))
 

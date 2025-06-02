@@ -7,6 +7,7 @@ import { TOP_UP_MARGIN, TOP_UP_SIZE } from '../../components/table-top-up-button
 
 const EXTRA_TIME_ICON_SIZE = 28 * Device.tableScale
 const EXTRA_TIME_ICON_MARGIN = TOP_UP_MARGIN + TOP_UP_SIZE + (6 * Device.tableScale)
+const EXTRA_TIME_ICON_MARGIN_TOURNEY = (6 * Device.tableScale)
 const TURN_EXTRA_TIME_WIDTH = 52 * Device.tableScale
 const TURN_EXTRA_TIME_HEIGHT = 28 * Device.tableScale
 
@@ -20,6 +21,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: Z_INDEX_BLOCKS.TIMING_EXTRA_TIMER
+  } as ViewStyle,
+
+  ContainerTourney: {
+    left: -Device.tableShiftHorizontal + Device.screenWidth / 2 - PLAYER_WIDTH / 2 - EXTRA_TIME_ICON_SIZE - EXTRA_TIME_ICON_MARGIN_TOURNEY
   } as ViewStyle,
 
   TooltipContainer: {

@@ -1,41 +1,26 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 
-const HEIGHT = 34
-const WIDTH = 80
-const MARGIN_LEFT = 14
+const HEIGHT = 26 * Device.tableScale
+const WIDTH = HEIGHT * (248 / 112)
+
+const CONTAINER_MARGIN_TOP = (Device.tableShift + Device.tableHeight) - 44
 
 export const styles = StyleSheet.create({
 
   ButtonDeal: {
-    position: 'relative',
-    bottom: 70 * Device.tableScale,
+    position: 'absolute',
+    top: CONTAINER_MARGIN_TOP,
+    left: Device.tableShiftHorizontal + (6 * Device.tableScale) + 44 + (4 * Device.tableScale),
     zIndex: Z_INDEX_MODALS.DEAL_ACTION,
-    width: WIDTH,
-    height: HEIGHT,
-    left: Device.screenWidth - WIDTH + MARGIN_LEFT
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
-  ButtonDealGlowImage: {
+  ButtonDealImage: {
     width: WIDTH,
-    height: HEIGHT,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'row',
-    paddingRight: MARGIN_LEFT
-  } as ImageStyle,
-
-  HandShakeIconContainer: {
-    width: 16,
-    height: 16,
-    marginRight: 6
-  } as ImageStyle,
-
-  DealText: {
-    fontSize: 12,
-    fontFamily: fonts.medium,
-    color: colors.palette.white
-  } as TextStyle
+    height: HEIGHT
+  } as ImageStyle
 })

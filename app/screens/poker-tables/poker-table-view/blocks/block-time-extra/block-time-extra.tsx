@@ -26,7 +26,7 @@ export interface BlockTimeExtraProps {
 }
 
 export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<BlockTimeExtraRef>) => {
-  const { table = {}, blocksNotInitialized } = props
+  const { table = {} as unknown as PokerTableType, blocksNotInitialized } = props
 
   const store = useStores()
 
@@ -148,7 +148,7 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
       {
         isExtraTimeVisible
           ? (
-            <Reanimated.View style={[styles.Container, style]} pointerEvents={'none'}>
+            <Reanimated.View style={[styles.Container, table?.isTourney ? styles.ContainerTourney : {}, style]} pointerEvents={'none'}>
               <CustomImageBackground style={styles.ClockIcon} contentFit={'contain'} source={images.image_extra_time}>
                 <CustomFastText style={styles.ClockText}>{clockValue}</CustomFastText>
               </CustomImageBackground>

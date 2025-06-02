@@ -1,7 +1,7 @@
 import { getImage } from '@assets'
-import { CustomImage, CustomReanimatedFastText } from '@components'
+import { CustomImageBackground, CustomReanimatedFastText } from '@components'
 import { Device } from '@utils'
-import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
+import React, { FC, ForwardedRef, forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
 import Reanimated, { EntryAnimationsValues, LayoutAnimation, useAnimatedStyle, withSpring } from 'react-native-reanimated'
 import { StyleProps as ReanimatedStyleProps } from 'react-native-reanimated/lib/typescript/reanimated2/commonTypes'
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
@@ -19,7 +19,7 @@ interface BlockDealStatusProps {
 
 const DEAL_TEXT = 'D'
 const OFFSET_Y = 30 * Device.tableScale
-const OFFSET_X = 28 * Device.tableScale
+const OFFSET_X = 26 * Device.tableScale
 
 const customEntering = (targetValues: EntryAnimationsValues): LayoutAnimation => {
   'worklet'
@@ -33,10 +33,8 @@ const customEntering = (targetValues: EntryAnimationsValues): LayoutAnimation =>
   }
 }
 
-const BlockDealStatus = forwardRef((props: BlockDealStatusProps, ref: ForwardedRef<BlockDealStatusRef>) => {
+const DealImageComponent: FC<BlockDealStatusProps> = (props) => {
   const { point } = props
-
-  const [dealStatus, setDealStatus] = useState<boolean>(false)
 
   const params = point.params
   const seatShiftTimeline = point.seatShiftTimeline
@@ -59,6 +57,20 @@ const BlockDealStatus = forwardRef((props: BlockDealStatusProps, ref: ForwardedR
     }
   })
 
+  return (
+    <Reanimated.View style={[styles.DealContainer, containerStyle]} entering={customEntering}>
+      <CustomImageBackground source={getImage('deal_flag')} style={styles.DealFlagImage}>
+        <CustomReanimatedFastText style={[styles.Message, messageStyle]}>{DEAL_TEXT}</CustomReanimatedFastText>
+      </CustomImageBackground>
+    </Reanimated.View>
+  )
+}
+
+const BlockDealStatus = forwardRef((props: BlockDealStatusProps, ref: ForwardedRef<BlockDealStatusRef>) => {
+  const { point } = props
+
+  const [dealStatus, setDealStatus] = useState<boolean>(false)
+
   useImperativeHandle(ref, () => ({ setDealStatus }))
 
   if (!dealStatus) {
@@ -66,10 +78,7 @@ const BlockDealStatus = forwardRef((props: BlockDealStatusProps, ref: ForwardedR
   }
 
   return (
-    <Reanimated.View style={[styles.DealContainer, containerStyle]} entering={customEntering}>
-      <CustomImage source={getImage('deal_flag')} style={styles.DealFlagImage} />
-      <CustomReanimatedFastText style={[styles.Message, messageStyle]}>{DEAL_TEXT}</CustomReanimatedFastText>
-    </Reanimated.View>
+    <DealImageComponent point={point} />
   )
 })
 

@@ -65,9 +65,6 @@ export const PokerModalTourneyBubble = memo(forwardRef((props: PokerModalBubbleP
     return null
   }
 
-  // returning null until designs are ready
-  // return null
-
   return (
     <CustomTouchableOpacity onPress={onBubblePress} style={styles.Container}>
       <BubbleImage />
