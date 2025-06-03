@@ -208,18 +208,23 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
         is_late_reg: tournamentStatus === TOURNEY_LIST_STATUS.LATE_REG
       }
     )
-    const result = await tourneyDetails?.setTourneyRegistration(action, selectedTicket, finalBuyin)
-    await store.AuthStore.getUserBalance()
-    setRegisterReqPending(false)
-    if (!isUserRegistered && result?.success) {
-      trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS)
+    try {
+      const result = await tourneyDetails?.setTourneyRegistration(action, selectedTicket, finalBuyin)
+      await store.AuthStore.getUserBalance()
+      setRegisterReqPending(false)
+      if (!isUserRegistered && result?.success) {
+        trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS)
+      }
+      if (!isUserRegistered && result?.errorcode === 6001) {
+        setRegInlineError({ show: true, message: result.message })
+        tourneyDetails.processTourneySubscriptionData({ ...discountData, isSubscriptionEnabled: false })
+        return
+      }
+    } catch (error) {
+      Logger.error('HomeTourneyDetailsV2::TourneyRegistration - error', JSON.stringify(error))
+    } finally {
+      onModalHide()
     }
-    if (!isUserRegistered && result?.errorcode === 6001) {
-      setRegInlineError({ show: true, message: result.message })
-      tourneyDetails.processTourneySubscriptionData({ ...discountData, isSubscriptionEnabled: false })
-      return
-    }
-    onModalHide()
   }
 
   const showTicketDescription = (name: string, description: string): void => {

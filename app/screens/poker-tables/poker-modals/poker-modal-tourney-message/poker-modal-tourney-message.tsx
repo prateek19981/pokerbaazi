@@ -106,7 +106,7 @@ const PokerModalTourneyMessageComponent = forwardRef((_props, ref: ForwardedRef<
   }).current
 
   const hide = useRef((forceHide = false) => {
-    const shouldReset = (forceHide || tourneyMessageDataRef.current?.messageId !== TOURNEY_MESSAGES.HAND_FOR_HAND) && tourneyMessageDataRef.current?.isVisible
+    const shouldReset = (forceHide || ![TOURNEY_MESSAGES.HAND_FOR_HAND, TOURNEY_MESSAGES.BLINDS_UP].includes(tourneyMessageDataRef.current?.messageId)) && tourneyMessageDataRef.current?.isVisible
     if (shouldReset) {
       reset()
     }
@@ -130,7 +130,7 @@ const PokerModalTourneyMessageComponent = forwardRef((_props, ref: ForwardedRef<
     if (tourneyMessageDataRef.current?.hideMessage && tourneyMessageDataRef.current?.time) {
       clearTimeout(autoHideRef.current)
       autoHideRef.current = setTimeout(() => {
-        const tableShifted = tourneyMessageDataRef.current?.messageId === TOURNEY_MESSAGES.BLINDS_UP && tourneyMessageDataRef.current?.title === 'Info'
+        const tableShifted = tourneyMessageDataRef.current?.messageId === TOURNEY_MESSAGES.BLINDS_UP
         hide(tableShifted)
       }, tourneyMessageDataRef.current.time)
     }
