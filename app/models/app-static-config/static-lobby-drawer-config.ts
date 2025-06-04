@@ -187,7 +187,13 @@ export const lobbyDrawerConfig = Device.isFull
         ]
       },
       {
-        key: 'FOOTER'
+        key: 'FOOTER',
+        items: [
+          { key: 'divider' },
+          { key: 'social-media' },
+          { key: 'divider' },
+          { key: 'app-info', showSupport: true, showAppInfo: true }
+        ]
       }
     ]
   }

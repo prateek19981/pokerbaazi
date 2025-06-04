@@ -3,7 +3,7 @@ import { createStyleSheet, fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 import { MenuItemColor } from '../drawer-menu-items/drawer-menu-items.styles'
 
-export const makeStyles = createStyleSheet((colors, isDark) => ({
+export const makeStyles = createStyleSheet((colors, _isDark) => ({
 
   FooterContainer: {
     paddingBottom: Device.insetBottom || 10
@@ -16,24 +16,11 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
   } as ViewStyle,
 
   BottomFooter: {
-    marginTop: isDark ? 4 : 4,
+    marginTop: 4,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16
-  } as ViewStyle,
-
-  FooterItemContainer: {
-    borderRadius: 8,
-    height: 70,
-    paddingHorizontal: 16,
-    justifyContent: 'center'
-  } as ViewStyle,
-
-  HelpContainer: {
-  } as ViewStyle,
-
-  AppVersionContainer: {
+    paddingHorizontal: 32
   } as ViewStyle,
 
   IconContainer: {

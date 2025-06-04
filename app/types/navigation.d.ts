@@ -138,6 +138,8 @@ type DeeplinkNavigationDataType = {
   wzrk_dl?: string
   disabled?: boolean
   count?: number
+  showSupport?: boolean
+  showAppInfo?: boolean
 }
 
 type NavigationType = {

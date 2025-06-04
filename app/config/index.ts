@@ -6,7 +6,7 @@ import baseEnvCore from './env'
 import baseEnvFree from './env.free'
 import baseEnvSchool from './env.school'
 
-const isFree = NativeModules.BuildConfig.APP_TYPE === 'free'
+const isFree = NativeModules.BuildConfig.APP_TYPE !== 'free'
 const isSchool = NativeModules.BuildConfig.APP_TYPE === 'school'
 
 const isProd = NativeModules.BuildConfig.MODE === 'prod'
@@ -18,7 +18,7 @@ const { envSchool } = isProd ? require('./env.school.prod') : require('./env.sch
 let appConfig = {
   ...baseEnvCore,
   ...coreEnv,
-  VERSION_ROW: packageJson.version,
+  VERSION_ROW: packageJson.version
 }
 
 if (isFree) {
