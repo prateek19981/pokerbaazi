@@ -6,6 +6,7 @@ import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { GAME_ID, GameVariants, MISSIONS_TABLE_CARD_TYPES } from '@constants'
+import { IDynamicLobbyData } from '@baazi-games/connector-services'
 
 interface TableMissionsProgressButtonProps {
   table: any
@@ -77,33 +78,35 @@ const TableMissionsProgressButtonComponent = observer((props: any) => {
     }, 100)
   }
 
-  /* issue getting the tournament buyin amount in table, gettting here instead */
-  const getTourneyBuyInAmount = async () => {
-    let tournamentBuyInAmount = 0
+  const getTourneyBuyInAmount = async (): Promise<number> => {
     try {
-      if (table?.c?.gameState?.isSng || table?.c?.gameState?.isTourney) {
-        // get data from NGE tourney lobby
-        if (table.newGameEngine) {
-          // const tourneyLobby = table.getTourneyLobby()
-          // const data = await tourneyLobby?.getTableMiniTourneyDetails()
-          // tournamentBuyInAmount = data?.tourneyDetails?.tournamentBuyInAmount || 0
-          // if (!table?.c?.gameState.gameName) {
-          //   const gameName = data?.data?.tourneyDetails?.tourneyName
-          //   table?.c?.fireAnimationEvent('table-details-set-config', { gameName })
-          //   table?.c?.gameState.setState({ gameName })
-          // }
-          // TODO: handle this case in tourney refactor
-          return 0
-        } else {
-          const data = await table?.c?.getTourneyDetails(table?.tourneyId, table?.gameType)
-          tournamentBuyInAmount = data?.data?.tourneyDetails?.tournamentBuyInAmount || 0
+      if (!(table?.c?.gameState?.isSng || table?.c?.gameState?.isTourney)) return 0
+
+      if (table.newGameEngine) {
+        const tourneyLobby = table.getTourneyLobby()
+        const MAX_ATTEMPTS = 5
+        const RETRY_DELAY_MS = 200
+
+        for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+          const dynamicLobbyData: IDynamicLobbyData | undefined = await tourneyLobby?.dynamicLobbyData
+          const totalBuyIn = dynamicLobbyData?.totalBuyin
+          if (totalBuyIn !== undefined) {
+            return totalBuyIn
+          }
+          await new Promise((res) => setTimeout(res, RETRY_DELAY_MS))
         }
+
+        return 0
       }
-      return tournamentBuyInAmount
+
+      // Fallback to legacy path
+      const data = await table?.c?.getTourneyDetails(table?.tourneyId, table?.gameType)
+      return data?.data?.tourneyDetails?.tournamentBuyInAmount || 0
     } catch (e) {
-      return tournamentBuyInAmount
+      return 0
     }
   }
+
   const calculateAndRenderMission = async (nextMission: boolean = false) => {
     if (!missionsEnabled || !table.userSeated || store.UserStore.getActiveTargetOnTable(table?.roomId)) {
       setShowButton(false)
