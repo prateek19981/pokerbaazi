@@ -141,6 +141,16 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
     backgroundColor: colors.palette.blueEDF
   } as ViewStyle,
 
+  AICBuyinPrizeInfoContainer: {
+    paddingHorizontal: 16,
+    paddingBottom: 16,
+    paddingTop: 30,
+    width: '100%',
+    borderBottomLeftRadius: BORDER_RADIUS,
+    borderBottomRightRadius: BORDER_RADIUS,
+    backgroundColor: colors.palette.blueEDF
+  } as ViewStyle,
+
   BuyinPrizeInfoInnerContainer: {
     flexDirection: 'row',
     alignItems: 'center'
@@ -229,7 +239,10 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
     textDecorationLine: 'line-through',
     color: colors.palette.grey909,
     fontSize: 12,
-    fontFamily: fonts.semibold
+    fontFamily: fonts.semibold,
+    position: 'absolute',
+    top: -15,
+    paddingLeft: 4
   } as TextStyle,
 
   MemberIcon: {
@@ -285,5 +298,9 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
     height: 12,
     width: 12,
     marginBottom: 8
-  } as ImageStyle
+  } as ImageStyle,
+
+  AIColumn: {
+    flexDirection: 'column'
+  } as ViewStyle
 }))

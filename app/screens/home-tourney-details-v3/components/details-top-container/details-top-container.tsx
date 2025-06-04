@@ -315,17 +315,17 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
             </View>
           )
           : null}
-        <View style={styles.BuyinPrizeInfoContainer}>
+        <View style={isDiscounted ? styles.AICBuyinPrizeInfoContainer : styles.BuyinPrizeInfoContainer}>
           <CustomView style={styles.RowContainer}>
             <CustomTouchableOpacity onPress={onBuyinInfoPress} disabled={isEntryTicket} style={styles.TimeSecondItem}>
               <View style={styles.TimeSecondItemLeft}>
                 <View style={isDiscounted ? styles.AICBuyinPrizeInfoInnerContainer : styles.BuyinPrizeInfoInnerContainer}>
                   <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[0].imageStyle]} source={buyInContent[0].image} />
                   {isDiscounted && !isDiscountAvailed
-                    ? <>
+                    ? <View style={styles.AIColumn}>
                       <CustomFastText style={[styles.StrikeThrough, buyInContent[0].valueStyle]}>{`₹${convertNumberToCommasKLC(buyInContent[0].value, true, false, true)}`}</CustomFastText>
                       <CustomFastText style={[styles.TextParagraph, buyInContent[0].valueStyle]}>{`₹${convertNumberToCommasKLC(subscribedMemberBuyin, true, false, true)}`}</CustomFastText>
-                    </>
+                    </View>
                     : <CustomFastText style={[styles.TextParagraph, buyInContent[0].valueStyle]}>{`₹${convertNumberToCommasKLC(buyInContent[0].value, true, false, true)}`}</CustomFastText>}
                 </View>
                 <View style={styles.BuyinLabelContainer}>
