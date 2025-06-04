@@ -160,7 +160,7 @@ export const MissionsDailyTaskCard = (props: MissionCardProps) => {
         <CustomView style={styles.FooterContainer}>
           <CustomView style={styles.FooterSubContainer}>
             <CustomLottieView source={Lotties.CoinRupee} style={styles.CoinRupeeLottie} autoPlay={true} loop={true} />
-            <CustomView>
+            <CustomView style={styles.PrizeTextContainer}>
               <CustomFastText style={styles.PrizeLabelText}>{description}</CustomFastText>
               <CustomFastText style={styles.PrizeValueText}>
                 {translate('common.rupee')}{convertNumberToCommasKLC(rewardAmount)}

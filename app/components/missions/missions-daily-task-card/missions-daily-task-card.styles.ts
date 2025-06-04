@@ -113,18 +113,24 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderBottomStartRadius: 16,
-    borderBottomEndRadius: 16
+    borderBottomEndRadius: 16,
+    gap: 1
   } as ViewStyle,
 
   FooterSubContainer: {
     flexDirection: 'row',
-    flex: 1
+    flexShrink: 1,
+    alignItems: 'center'
   } as ViewStyle,
 
   CoinRupeeLottie: {
     height: 40,
     width: 40,
     marginRight: 10
+  } as ViewStyle,
+
+  PrizeTextContainer: {
+    flexShrink: 1
   } as ViewStyle,
 
   PrizeLabelText: {
