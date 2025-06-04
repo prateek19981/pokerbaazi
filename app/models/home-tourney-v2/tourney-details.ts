@@ -374,7 +374,7 @@ const tourneyDetailsActions = (self) => ({
   },
 
   handleLobbyEvent: (_type: string, event: string, params: any): void => {
-    Logger.info(`TourneyDetailsV2::handleLobbyEvent - event: ${event}, params: ${JSON.stringify(params)}`)
+    Logger.log(`TourneyDetailsV2::handleLobbyEvent - event: ${event}, params: ${JSON.stringify(params)}`)
     try {
       if (event === 'tourney-tickets') {
         self.processTourneyTicketsData(params)
@@ -409,10 +409,10 @@ const tourneyDetailsActions = (self) => ({
     try {
       if (!self.connector?.connected) {
         self.address = self.serverUrl.split(';')[0]
-        Logger.info(`TourneyDetailsV2::joinTourneyLobby - address: ${self.address} roomName: ${self.roomName}`)
+        Logger.log(`TourneyDetailsV2::joinTourneyLobby - address: ${self.address} roomName: ${self.roomName}`)
         const { zone, useSSL } = self.rootStore.AppStateStore.ngeEnvironmentTourney ?? {}
         self.connector = yield self.rootStore.AuthStore.joinTourneyCommunicationServer(self.address, zone, useSSL)
-        Logger.info(`TourneyDetailsV2::joinTourneyLobby - connected, address: ${self.address} roomName: ${self.roomName}`)
+        Logger.log(`TourneyDetailsV2::joinTourneyLobby - connected, address: ${self.address} roomName: ${self.roomName}`)
       }
 
       // TODO: Verify if below is resolving all room join requests one by one
@@ -441,21 +441,21 @@ const tourneyDetailsActions = (self) => ({
     Logger.info('TourneyDetailsV2::roomJoinRequest - requestIdentifier', requestIdentifier)
     try {
       const roomObject = self.connector?.sfs?.getRoomByName(self.roomName)
-      Logger.info(`TourneyDetailsV2::roomJoinRequest - roomObject: ${roomObject} - requestIdentifier`, requestIdentifier)
+      Logger.log(`TourneyDetailsV2::roomJoinRequest - roomObject: ${roomObject} - requestIdentifier`, requestIdentifier)
       if (!roomObject?.containsUser(self.connector?.sfs?.mySelf)) {
         Logger.info('TourneyDetailsV2::roomJoinRequest - room not joined, will send room join request - requestIdentifier', requestIdentifier)
         const roomId = self.roomName
         const result = yield self.connector.joinRoomRequest(roomId)
         const success = result?.success
-        Logger.info('TourneyDetailsV2::roomJoinRequest - success - ', success, ' requestIdentifier - ', requestIdentifier, ' getRoomByName - ', !!self.connector?.sfs.getRoomByName(roomId), ' result - ', result)
+        Logger.log('TourneyDetailsV2::roomJoinRequest - success - ', success, ' requestIdentifier - ', requestIdentifier, ' getRoomByName - ', !!self.connector?.sfs.getRoomByName(roomId), ' result - ', result)
         if (success || (result.errorCode === ROOM_JOIN_ERROR.ALREADY_JOINED && !self.room)) { // In case room already joined and self.room object not assigned
           self.setRoomData(roomId)
         }
       } else {
-        Logger.info('TourneyDetailsV2::roomJoinRequest - Room already joined, roomName', self.roomName)
+        Logger.log('TourneyDetailsV2::roomJoinRequest - Room already joined, roomName', self.roomName)
 
         if (!self.room) {
-          Logger.info('TourneyDetailsV2::roomJoinRequest - Room already joined and self.room not assigned', self.roomName)
+          Logger.log('TourneyDetailsV2::roomJoinRequest - Room already joined and self.room not assigned', self.roomName)
           self.setRoomData(self.roomName)
         }
       }
@@ -827,7 +827,7 @@ const tourneyDetailsActions = (self) => ({
   },
 
   joinMyTable: flow(function *() {
-    Logger.info('TourneyDetailsV2::joinMyTable')
+    Logger.log('TourneyDetailsV2::joinMyTable')
     try {
       yield self.joinTourneyLobby()
       self.room.joinMyTable(self.roomName)
@@ -837,7 +837,7 @@ const tourneyDetailsActions = (self) => ({
   }),
 
   openTableWithUserId: flow(function *(userId: number) {
-    Logger.info(`TourneyDetailsV2::openTableWithUserId - connectorConnected: ${self.connector?.connected} - userId: ${userId}`)
+    Logger.log(`TourneyDetailsV2::openTableWithUserId - connectorConnected: ${self.connector?.connected} - userId: ${userId}`)
     try {
       self.rootStore?.setIsTableOpening(true)
       yield self.joinTourneyLobby({ from: 'openTableWithUserId', timestamp: Date.now() })
@@ -879,7 +879,7 @@ const tourneyDetailsActions = (self) => ({
   }),
 
   openTableWithRoomId: flow(function *(roomId?: string) {
-    Logger.info(`TourneyDetailsV2::openTableWithRoomId - roomId: ${roomId}`)
+    Logger.log(`TourneyDetailsV2::openTableWithRoomId - roomId: ${roomId}`)
     try {
       const isOpenTable = self.rootStore.PokerTables.openTablesRoomIds.includes(roomId)
       if (!self.rootStore?.PokerTables?.canJoinTables && !isOpenTable) {

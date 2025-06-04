@@ -220,8 +220,10 @@ const authSessionActions = (self: any) => ({
     const sfsConnector = Environment.getSfsLobbyConnector(address, zone, useSSL)
     self.rootStore.setSfsMainLobbyConnector(sfsConnector)
     try {
+      Logger.log(`AuthStore::joinMainLobby - address: ${address}`)
       yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
       if (sfsConnector.listeners('lobby-auto-logout').length === 0) {
+        Logger.log(`AuthStore::joinMainLobby - lobby-auto-logout: ${address}`)
         sfsConnector.on('lobby-auto-logout', self.eject)
       }
       return sfsConnector
@@ -233,9 +235,11 @@ const authSessionActions = (self: any) => ({
   joinTourneyCommunicationServer: flow(function *(address: string,  zone?: string, useSSL?: boolean) {
     const sfsTourConnector = Environment.getSfsConnector(address, zone, useSSL)
     try {
+      Logger.log(`AuthStore::joinTourneyCommunicationServer - address: ${address}`)
       self.rootStore.setSfsTourCommLobbyConnector(address, sfsTourConnector)
       yield sfsTourConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
       if (sfsTourConnector.listeners('lobby-auto-logout').length === 0) {
+        Logger.log(`AuthStore::joinTourneyCommunicationServer - lobby-auto-logout: ${address}`)
         sfsTourConnector.on('lobby-auto-logout', self.eject)
       }
       return sfsTourConnector
