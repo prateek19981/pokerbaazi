@@ -16,7 +16,7 @@ import { useNavigation } from '@react-navigation/native'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC, Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { FadeInUp } from 'react-native-reanimated'
 import { makeStyles } from './cashback-savings.nudge.style'
 
@@ -26,49 +26,55 @@ export const CashbackSavingsNudge = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
 
-  const totalCashbackSavings: Record<string, unknown> = store.CashierStore.totalCashbackSavings || {}
-  const totalCashbackSavingsConfig = store.AppStaticConfigStore.cashierConfig?.totalCashbackSavings
+  const lottieRef = useRef<CustomLottieViewRef>(null)
+  const [_playCount, setPlayCount] = useState(0)
+
+  const totalCashbackSavings: Record<string, unknown> = store?.CashierStore?.totalCashbackSavings || {}
+  const totalCashbackSavingsConfig = store?.AppStaticConfigStore?.cashierConfig?.totalCashbackSavings
   const isTotalCashbackSavingsNudgeEnabled = !!totalCashbackSavingsConfig?.isTotalCashbackSavingsEnabled
   const styles = makeStyles()
 
   const totalSavings = totalCashbackSavings?.totalSavings || 0
   const displaySaving = !!totalCashbackSavings?.displaySavings
   const totalSavingsText = `₹${convertNumberToCommasKLC(Number(totalSavings))}`
-  const period = totalCashbackSavings?.period
+  const period = totalCashbackSavings?.period || ''
 
-  const nudgeText = totalCashbackSavingsConfig?.savingsText?.replace('__FINANCIAL_YEAR__', period as string)
-  const nudgeTitle = totalCashbackSavingsConfig?.nudgeTitle
-  const nudgeTagText = totalCashbackSavingsConfig?.nudgeTagText
+  const nudgeText = totalCashbackSavingsConfig?.savingsText?.replace('__FINANCIAL_YEAR__', period as string) || ''
+  const nudgeTitle = totalCashbackSavingsConfig?.nudgeTitle || ''
+  const nudgeTagText = totalCashbackSavingsConfig?.nudgeTagText || ''
 
   const shouldShowNudge = isTotalCashbackSavingsNudgeEnabled && displaySaving
 
   if (!shouldShowNudge) return null
 
-  const lottieRef = useRef<CustomLottieViewRef>(null)
-  const [_playCount, setPlayCount] = useState(0)
-
-  useEffect(() => {
-    setPlayCount(0)
-  }, [shouldShowNudge])
-
   const handleLottieFinish = (): void => {
-    setPlayCount((prev) => {
-      if (prev < 1) {
-        lottieRef.current?.play?.()
-      }
-      return prev + 1
-    })
+    try {
+      setPlayCount((prev) => {
+        if (prev < 1) {
+          lottieRef.current?.play?.()
+        }
+        return prev + 1
+      })
+    } catch (error) {
+      console.warn('Error in handleLottieFinish:', error)
+    }
+  }
+
+  const handlePress = (): void => {
+    try {
+      trackEventCleverTap(TRACK_EVENTS.TOTAL_GIVEAWAY_WIDGET_CLICKED, store?.AuthStore, {
+        source: store?.NavigationState?.currentRouteName
+      })
+      navigation.navigate('CashierTotalSavings')
+    } catch (error) {
+      console.warn('Error in handlePress:', error)
+    }
   }
 
   return (
     <Container
       useRn={true}
-      onPress={() => {
-        trackEventCleverTap(TRACK_EVENTS.TOTAL_GIVEAWAY_WIDGET_CLICKED, store?.AuthStore, {
-          source: store.NavigationState.currentRouteName
-        })
-        navigation.navigate('CashierTotalSavings')
-      }}
+      onPress={handlePress}
     >
       <CustomReanimatedShadowedView entering={FadeInUp.springify()} style={styles.ShadowContainer}>
         {nudgeTagText && nudgeTagText.length > 0 &&
