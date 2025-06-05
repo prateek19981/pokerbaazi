@@ -24,8 +24,8 @@ export const badBeatCounterConfig = {
     }
   ],
   badBeatGuideModalMaxCount: 2,
-  myBadBeatBackgroundVideoUri: 'https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/bad-beat-bg-2.mp4',
-  badBeatFiltersVideoUri: 'https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/bad-beat-bg-1.mp4',
+  myBadBeatBackgroundVideoUri: 'https://mobile.pokerbaazi.com/config/assets/videos/bad-beat-bg-2.mp4',
+  badBeatFiltersVideoUri: 'https://mobile.pokerbaazi.com/config/assets/videos/bad-beat-bg-1.mp4',
   badBeatGuide: {
     bbGivenDescription: 'Hands in which you WON despite being less than 20% favourite',
     bbReceivedDescription: 'Hands in which you LOST despite your opponent being less than 20% favourite',

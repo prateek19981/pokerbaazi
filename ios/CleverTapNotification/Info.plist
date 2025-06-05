@@ -55,6 +55,7 @@
 		<string>popclubapp</string>
 		<string>super</string>
 		<string>postpe</string>
+		<string>jupiter</string>
 	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>

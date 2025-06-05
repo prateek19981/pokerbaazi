@@ -60,7 +60,7 @@ export const ofcGameConfig = {
     },
     videoImageUri: 'https://mobile.pokerbaazi.com/config/assets/ofc/ofc-htp-video-thumb-v2.webp'
   },
-  ofcHowToPlayVideoUrl: 'https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/ofp-tutorial.mp4',
+  ofcHowToPlayVideoUrl: 'https://mobile.pokerbaazi.com/config/assets/videos/ofp-tutorial.mp4',
   ofcRules: {
     advancedPlay: {
       rules: [

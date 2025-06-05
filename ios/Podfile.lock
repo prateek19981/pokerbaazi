@@ -1119,6 +1119,8 @@ PODS:
   - nanopb/encode (2.30909.1)
   - NWWebSocket (0.5.4)
   - OpenSSL-Universal (3.3.3001)
+  - OpenTelemetrySwiftApi (1.6.0)
+  - PLCrashReporter (1.11.3)
   - Plotline (4.2.6)
   - plotline-engage (4.7.8):
     - Plotline
@@ -2631,6 +2633,10 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-linear-gradient"
   clevertap-react-native:
     :path: "../node_modules/clevertap-react-native"
+  DatadogSDKReactNative:
+    :path: "../node_modules/@datadog/mobile-react-native"
+  DatadogSDKReactNativeSessionReplay:
+    :path: "../node_modules/@datadog/mobile-react-native-session-replay"
   DoubleConversion:
     :podspec: "../node_modules/react-native/third-party-podspecs/DoubleConversion.podspec"
   EASClient:
@@ -2988,6 +2994,8 @@ SPEC CHECKSUMS:
   nanopb: d4d75c12cd1316f4a64e3c6963f879ecd4b5e0d5
   NWWebSocket: 040d22f23438cc09aaeabf537beff67699c3c76d
   OpenSSL-Universal: 6082b0bf950e5636fe0d78def171184e2b3899c2
+  OpenTelemetrySwiftApi: 657da8071c2908caecce11548e006f779924ff9c
+  PLCrashReporter: 97cef386c199b54662e744d1a62c19f7bfe08e90
   Plotline: 383662365b14181c12f3660ab0fa928c91dcc159
   plotline-engage: 8d253d5646b99febd88b61b52bf559580532331f
   PromisesObjC: f5707f49cb48b9636751c5b2e7d227e43fba9f47
