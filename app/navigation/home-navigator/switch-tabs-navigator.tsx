@@ -110,6 +110,7 @@ export const SwitchTabsNavigator = observer((props) => {
   return (
     <>
       <MainTabs.Navigator
+        key={store.AuthStore.isLoggedIn ? 'private-tabs' : 'public-tabs'}
         screenOptions={MainTabsScreenOptions}
         backBehavior={'history'}
         tabBar={() => null}
