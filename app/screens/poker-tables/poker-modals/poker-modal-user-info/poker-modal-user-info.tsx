@@ -333,7 +333,7 @@ const PokerModalUserInfoCom = forwardRef(({ componentsRef, onModalUnmount }:  Po
     store.PokerTables.setThrowableFrequency(objectId)
     hide()
     const userSeatId = gameState?.userSeatId
-    currentTable?.current?.c?.throwObject(userSeatId, playerInfoModalCurrentData?.seatId, objectId)
+    table?.c?.throwObject(userSeatId, playerInfoModalCurrentData?.seatId, objectId)
   }).current
 
   const onEmojiPress = useRef((emojiId: number) => {
@@ -341,7 +341,7 @@ const PokerModalUserInfoCom = forwardRef(({ componentsRef, onModalUnmount }:  Po
     trackCustomEventFirebase(TRACK_EVENTS.GAME_EMOJI_CLICKED, store.AuthStore.userTypeInfo, { emojiId })
     store.PokerTables.setEmojiFrequency(emojiId)
     hide()
-    table?.c.sendEmoji(emojiId)
+    table?.c?.sendEmoji(emojiId)
   }).current
 
   const onSavePress = useCallback(async (newNote: string) => {

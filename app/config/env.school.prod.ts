@@ -3,18 +3,18 @@ export const envSchool = {
   APP_REMOTE_MAINTENANCE: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/',
     maintenanceFileName: 'app-maintenance-school.json',
-    timeout: 5000,
+    timeout: 5000
   },
 
   APP_REMOTE_BANNERS: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/',
-    maxTimesBannerShouldShow: 10,
+    maxTimesBannerShouldShow: 10
   },
 
   APP_STATIC_CONFIG: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/',
     configFileName: 'app-static-config-school.json',
-    timeout: 5000,
+    timeout: 5000
   },
 
   NOTIFICATION_CHANNEL_ID: 'POKERBAAZI_SCHOOL',
@@ -27,6 +27,6 @@ export const envSchool = {
   APP_REMOTE_CONFIG: {
     baseUrl: 'https://resources.pokerbaazi.com/prod/pokerSchoolAllApps/',
     configFileName: 'miniBanner.json',
-    timeout: 5000,
-  },
+    timeout: 5000
+  }
 }
