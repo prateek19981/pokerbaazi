@@ -10,8 +10,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     marginRight: 5,
-    paddingHorizontal: 5,
-    minWidth: 100,
+    paddingHorizontal: 5
   } as ViewStyle,
 
   FreeContainer: {
@@ -19,7 +18,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     backgroundColor: colors.palette.red,
     justifyContent: 'space-between',
     alignItems: 'center',
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   WalletImage: {
@@ -27,18 +26,18 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     width: 20,
     marginTop: -2,
     marginLeft: 2,
-    marginRight: 5,
+    marginRight: 5
   } as ImageStyle,
 
   AmountContainer: {
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as TextStyle,
 
   AmountText: {
     color: colors.palette.white,
     fontSize: 12,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   AddIconWrapper: {
@@ -46,14 +45,14 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     backgroundColor: colors.palette.white,
     justifyContent: 'center',
     alignItems: 'center',
-    marginHorizontal: 4,
+    marginHorizontal: 4
   } as ViewStyle,
 
   ChipIcon: {
     width: 20,
     height: 20,
     padding: 4
-  } as ViewStyle,
+  } as ImageStyle,
 
   TableRoundButton: {
     justifyContent: 'center',
@@ -61,7 +60,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     height: 32,
     width: 24,
     marginRight: 20,
-    marginLeft: 18,
+    marginLeft: 18
   } as ViewStyle,
   ChipIconContainer: {
     height: 24,

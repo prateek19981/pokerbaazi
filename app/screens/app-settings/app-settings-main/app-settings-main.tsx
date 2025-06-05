@@ -59,18 +59,22 @@ const RightComponent = observer(({ item }: MenuComponentType) => {
     case 'app-updates':
       return (
         <View style={styles.TabBarNudgeContainer}>
-          {parseBool(store.AppUpdateStore.showUpdateNudge) && isFocused ? (
-            <PulsatingDot dotColor={colors.palette.red4E} pulseColor={colors.palette.red4E} containerStyle={styles.TabBarNudge} />
-          ) : null}
+          {parseBool(store.AppUpdateStore.showUpdateNudge) && isFocused
+            ? (
+              <PulsatingDot dotColor={colors.palette.red4E} pulseColor={colors.palette.red4E} containerStyle={styles.TabBarNudge} />
+            )
+            : null}
           <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2} />
         </View>
       )
     case 'biometrics':
       return (
         <View style={styles.TabBarNudgeContainer}>
-          {isBiometricsEnabled && !hasUserEnrolledForBiometrics && isFocused ? (
-            <PulsatingDot dotColor={colors.palette.red4E} pulseColor={colors.palette.red4E} containerStyle={styles.TabBarNudge} />
-          ) : null}
+          {isBiometricsEnabled && !hasUserEnrolledForBiometrics && isFocused
+            ? (
+              <PulsatingDot dotColor={colors.palette.red4E} pulseColor={colors.palette.red4E} containerStyle={styles.TabBarNudge} />
+            )
+            : null}
           <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2} />
         </View>
       )
@@ -140,7 +144,7 @@ const ProfileSection = observer(({ menuSection, handleNavigate }: MenuComponentT
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const {aicMemberData} = store.AICStore
+  const { aicMemberData } = store.AICStore
 
   const { avatarImage, userNickname, activeAvatar, avatarExternalImage } = store.AuthStore
 
@@ -249,11 +253,13 @@ export const AppSettingsMain = observer(() => {
         avatarExternalImage={store.AuthStore.avatarExternalImage}
         containerStyle={Device.isFull ? styles.HeaderContainer : styles.HeaderContainerFree}
         rightComponent={
-          Device.isFull ? (
-            <HeaderAddCashButton />
-          ) : (
-            <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
-          )
+          Device.isFull
+            ? (
+              <HeaderAddCashButton />
+            )
+            : (
+              <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree}/>
+            )
         }
         centerComponent={<></>}
       />

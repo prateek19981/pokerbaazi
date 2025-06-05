@@ -1,5 +1,5 @@
 import React from 'react'
-import { ActivityIndicator, View } from 'react-native'
+import { ActivityIndicator, ImageStyle, TextStyle, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -12,14 +12,15 @@ import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-nativ
 import { Icon } from '../icon'
 
 import { makeStyles } from './header-add-cash-button.style'
+import { ViewStyle } from 'react-native'
 
 interface HeaderAddCashButtonProps {
   showBalance?: boolean
-  addChipsButtonStyle?: any
-  amountTextStyle?: any
-  addCashTextStyle?: any
-  amountContainerStyle?: any
-  addIconWrapper?: any
+  addChipsButtonStyle?: ViewStyle
+  amountTextStyle?: TextStyle
+  addCashTextStyle?: TextStyle
+  amountContainerStyle?: ViewStyle
+  addIconWrapper?: ViewStyle
   addIconSize?: number
   showWalletIcon?: boolean
   onPressAddCash?: FunctionType
@@ -35,11 +36,12 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
     amountContainerStyle = {},
     amountTextStyle = {},
     addCashTextStyle = {},
-    onPressAddCash = () => {
+    addIconSize = 14,
+    onPressAddCash = (): void => {
       AudioPlayer.playClickSound()
       navigation.navigate('CashierAddCash')
     },
-    addPracticeChips = () => {
+    addPracticeChips = (): void => {
       store.CashierStore.claimPracticeChips()
     },
     showWalletIcon = true
@@ -77,7 +79,7 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
           }
         </View>
         <View style={styles.AddIconWrapper}>
-          <Icon name={'addition'} color={colors.palette.black} size={15}/>
+          <Icon name={'addition'} color={colors.palette.black} size={addIconSize}/>
         </View>
       </CustomTouchableOpacity>
     )
@@ -85,7 +87,7 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
     return (
       <CustomTouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.FreeContainer, addChipsButtonStyle]} onPress={addPracticeChips}>
         <View style={styles.ChipIconContainer}>
-          <CustomImage style={styles.ChipIcon} source={images['image_chip_icon']}/>
+          <CustomImage style={styles.ChipIcon} source={images.image_chip_icon}/>
         </View>
         <View style={styles.AmountContainer}>
           {
@@ -96,7 +98,7 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
         </View>
 
         <View style={styles.AddIconWrapper}>
-          <Icon name={'addition'} color={colors.palette.black} size={15}/>
+          <Icon name={'addition'} color={colors.palette.black} size={addIconSize}/>
         </View>
       </CustomTouchableOpacity>
     )

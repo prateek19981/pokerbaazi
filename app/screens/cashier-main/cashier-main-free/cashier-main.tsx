@@ -12,7 +12,7 @@ import {
   LoadProgress,
   ProfileCard,
   ScreenHeader,
-  TinyCarousel,
+  TinyCarousel
 } from '@components'
 import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
@@ -22,11 +22,9 @@ import { useTheme } from '@theme'
 import { makeStyles } from './cashier-main.styles'
 import { getImage } from '@assets'
 
-export interface CashierMainFreeProps {}
-
 const screenId = 'CashierMainFree'
 
-export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observer(() => {
+export const CashierMain: React.FunctionComponent<React.PropsWithChildren<object>> = observer(() => {
 
   const store = useStores()
   const { colors, isDark } = useTheme()
@@ -76,43 +74,39 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
     store.CashierStore.claimPracticeChips()
   }
 
-  const CashBalanceSection = () => {
-    return (
-      <CardView style={styles.CardView}>
-        <View>
-          <CustomText style={styles.TotalBalanceLabel}>Winnings</CustomText>
-          <View style={styles.TotalBalanceContainer}>
-            <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
-            <CustomText style={styles.TotalBalance}>{`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
-          </View>
+  const CashBalanceSection = () => (
+    <CardView style={styles.CardView}>
+      <View>
+        <CustomText style={styles.TotalBalanceLabel}>Winnings</CustomText>
+        <View style={styles.TotalBalanceContainer}>
+          <CustomImage style={styles.BuyInIcon} source={images.image_cash_games_buy_in_icon} />
+          <CustomText style={styles.TotalBalance}>{`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
         </View>
-        <CustomTouchableOpacity onPress={onWithdrawPress} style={styles.FreeWithdrawButton}>
-          <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
-        </CustomTouchableOpacity>
-      </CardView>
-    )
-  }
+      </View>
+      <CustomTouchableOpacity onPress={onWithdrawPress} style={styles.FreeWithdrawButton}>
+        <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
+      </CustomTouchableOpacity>
+    </CardView>
+  )
 
-  const OtherBalanceSection = () => {
-    return (
-      <CardView style={styles.OtherBalanceCardView}>
-        <View>
-          <CustomText style={styles.TotalBalanceLabel}>Practice Chips</CustomText>
-          <View style={styles.TotalBalanceContainer}>
-            <CustomImage style={styles.BuyInIcon} source={getImage('image_chip')} />
-            <CustomText style={styles.TotalBalance}>{`\u20B9${convertNumberToCommasKLC(practiceChips, false, true)}`}</CustomText>
-          </View>
+  const OtherBalanceSection = () => (
+    <CardView style={styles.OtherBalanceCardView}>
+      <View>
+        <CustomText style={styles.TotalBalanceLabel}>Practice Chips</CustomText>
+        <View style={styles.TotalBalanceContainer}>
+          <CustomImage style={styles.BuyInIcon} source={getImage('image_chip')} />
+          <CustomText style={styles.TotalBalance}>{`\u20B9${convertNumberToCommasKLC(practiceChips, false, true)}`}</CustomText>
         </View>
-        <CustomTouchableOpacity onPress={onClaimPracticeChipsPress} style={styles.FreeWithdrawButton}>
-          <CustomText style={styles.ButtonText}>{'CLAIM CHIPS'}</CustomText>
-        </CustomTouchableOpacity>
-      </CardView>
-    )
-  }
+      </View>
+      <CustomTouchableOpacity onPress={onClaimPracticeChipsPress} style={styles.FreeWithdrawButton}>
+        <CustomText style={styles.ButtonText}>{'CLAIM CHIPS'}</CustomText>
+      </CustomTouchableOpacity>
+    </CardView>
+  )
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
+      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} />
     </View>
   )
 
@@ -153,20 +147,21 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
             <ScrollView refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}>
               <ProfileCard containerStyle={styles.ProfileCardContainer}/>
               {
-                playStoreHideDetails ? null
+                playStoreHideDetails
+                  ? null
                   : (
                     <>
                       <TinyCarousel items={cashierBanners} from={screenId}/>
                       {totalBalance >= 10 ? <CashBalanceSection/> : <></>}
                     </>
-                    )
+                  )
               }
               <OtherBalanceSection/>
               <HowToPlayTile source={'FREE_APP_CASHIER'}/>
               { playStoreHideDetails ? null : <CustomImage source={getImage('image_cashier_footer')} style={styles.FooterImage}/> }
               <View style={styles.PaddingBottom} />
             </ScrollView>
-            )
+          )
       }
     </View>
   )

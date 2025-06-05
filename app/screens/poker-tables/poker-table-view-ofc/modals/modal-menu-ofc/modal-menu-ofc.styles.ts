@@ -19,12 +19,12 @@ export const styles = StyleSheet.create({
 
   Container: {
     height: '100%',
-    backgroundColor: colors.modalBackgroundColor,
+    backgroundColor: colors.modalBackgroundColor
   } as ViewStyle,
 
   Divider: {
     backgroundColor: colors.palette.greyDivider,
-    opacity: 0.3,
+    opacity: 0.3
   } as ViewStyle,
 
   UserInfoContainer: {
@@ -32,30 +32,30 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: Device.statusBarHeight,
     height: 60 + Device.statusBarHeight,
-    backgroundColor: colors.modalHeaderBackgroundColor,
+    backgroundColor: colors.modalHeaderBackgroundColor
   } as ViewStyle,
 
   AvatarImage: {
     width: 48,
     height: 48,
     marginLeft: 16,
-    marginRight: 8,
+    marginRight: 8
   } as ImageStyle,
 
   UserDetails: {
-    flexDirection: 'column',
+    flexDirection: 'column'
   } as ViewStyle,
 
   UserNickname: {
     marginLeft: 8,
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as ViewStyle,
 
   ProfileArrow: {
     flex: 1,
     alignItems: 'flex-end',
-    marginRight: 24,
+    marginRight: 24
   } as ViewStyle,
 
   CheckBoxImage: {
@@ -74,7 +74,7 @@ export const styles = StyleSheet.create({
 
   IconImage: {
     height: 20,
-    width: 20,
+    width: 20
   } as ImageStyle,
 
   Button: {
@@ -82,7 +82,7 @@ export const styles = StyleSheet.create({
     paddingLeft: 24,
     paddingTop: 16,
     paddingBottom: 16,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   DrawerRowContainer: {
@@ -92,19 +92,19 @@ export const styles = StyleSheet.create({
     marginLeft: 22,
     marginTop: 16,
     marginBottom: 16,
-    display: 'flex',
+    display: 'flex'
   } as ViewStyle,
 
   RightRowContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   MenuItemText: {
     marginLeft: 17,
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   CashierButton: {
@@ -113,20 +113,20 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black1C,
     paddingTop: 24,
     paddingLeft: 24,
-    paddingBottom: Device.insetBottom ? Device.insetBottom : 24,
+    paddingBottom: Device.insetBottom ? Device.insetBottom : 24
   } as ViewStyle,
 
   CashierWalletIcon: {
     width: 24,
     height: 24,
-    marginTop: -2,
+    marginTop: -2
   },
 
   CashierText: {
     marginLeft: 17,
     fontSize: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.white,
+    color: colors.palette.white
   } as TextStyle,
 
   AddCashButton: {
@@ -138,9 +138,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     marginRight: 5,
-    paddingHorizontal: 5,
-    width: 100,
-    height: 36
+    padding: 5
   } as ViewStyle,
 
   AmountText: {
@@ -148,7 +146,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     alignItems: 'center',
     textAlign: 'center',
-    fontSize: 16,
+    fontSize: 16
   } as TextStyle,
 
   AddCashText: {
@@ -156,7 +154,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     marginRight: 2,
     fontSize: 13,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   AddIconWrapper: {
@@ -176,10 +174,10 @@ export const styles = StyleSheet.create({
   BottomSheetBackgroundStyle: {
     backgroundColor: colors.sideDrawerBackgroundColorV2
   } as ViewStyle,
-  
+
   BottomSheetContainerStyle: {
     width: POPUP_WIDTH,
     marginHorizontal: POPUP_MARGIN_HORIZONTAL
-  } as ViewStyle,
+  } as ViewStyle
 
 })

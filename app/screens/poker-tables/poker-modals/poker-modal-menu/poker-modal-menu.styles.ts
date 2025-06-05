@@ -397,24 +397,22 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     marginRight: 5,
-    paddingHorizontal: 5,
-    width: 100,
-    height: 36
+    padding: 5
   } as ViewStyle,
 
   AmountText: {
-    marginLeft: 6,
     color: colors.palette.white,
     alignItems: 'center',
     textAlign: 'center',
-    fontSize: 16
+    fontSize: 14,
+    marginLeft: 4
   } as TextStyle,
 
   AddCashText: {
     marginLeft: 4,
     color: colors.palette.white,
     marginRight: 2,
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fonts.regular
   } as TextStyle,
 

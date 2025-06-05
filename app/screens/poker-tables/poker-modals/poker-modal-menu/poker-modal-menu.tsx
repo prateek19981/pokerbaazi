@@ -760,7 +760,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
               amountTextStyle={styles.AmountText}
               addCashTextStyle={styles.AddCashText}
               addIconWrapper={styles.AddIconWrapper}
-              addIconSize={14}
+              addIconSize={12}
               showWalletIcon={false}
               onPressAddCash={onPressAddCash}
             />

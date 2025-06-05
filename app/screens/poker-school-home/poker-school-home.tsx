@@ -18,7 +18,7 @@ import {
   PokerSchoolQuizCard,
   ScreenHeader,
   SwipeModal,
-  UpdateUsernameBanner,
+  UpdateUsernameBanner
 } from '@components'
 import {
   AppHaptics,
@@ -34,7 +34,7 @@ import {
   trackPokerSchoolEvent,
   trackScreenView,
   transformDateTime,
-  trackEventCleverTap,
+  trackEventCleverTap
 } from '@utils'
 import { DialogStatus, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 import { useTheme } from '@theme'
@@ -49,9 +49,7 @@ import { HOME_BANNERS_MARGIN_H, makeStyles } from './poker-school-home.styles'
 import { Logger } from '@services'
 import { SVGS } from '@assets'
 
-export interface SchoolHomeProps {}
-
-export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() => {
+export const PokerSchoolHome: FunctionComponent<React.PropsWithChildren<object>> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
   const isFocused = useIsFocused()
@@ -72,7 +70,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     homeScreenLiveStreamHeader,
     homeScreenCoursesHeader,
     homeScreenFreeLessonsHeader,
-    homeScreenQuizzesHeader,
+    homeScreenQuizzesHeader
   } = store.PokerSchoolStore.Home
   const { userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { avatarImage, userNickname = '', activeAvatar, avatarExternalImage } = store.AuthStore
@@ -86,7 +84,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     (async () => {
       setIsLoading(true)
       const params = ['username_status', 'personal_info']
-      await store.UserStore.getProfileDetails("Home", params)
+      await store.UserStore.getProfileDetails('Home', params)
       await store.PokerSchoolStore.fetchUserProgress()
       await store.PokerSchoolStore.fetchLastSeenCoursesComponent()
       await store.PokerSchoolStore.Home.fetchSchoolHomeScreen()
@@ -128,7 +126,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       store.AppStaticConfigStore.fetchAppStaticConfig()
       store.AuthStore.setAutoOpenTrueCallerModal(false)
 
-      trackScreenView("Home")
+      trackScreenView('Home')
       branchUnsubscribe.current = await initBranch()
       if (pendingDeeplink.navigationData) {
         deeplinkNavigate(pendingDeeplink.navigationData)
@@ -171,7 +169,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   //   (async () => { store.PokerSchoolStore.Badge.fetchUserBadgeInfo() })()
   // }, [])
 
-  const navigateTo = (data, sectionName = "") => {
+  const navigateTo = (data, sectionName = '') => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
 
     // common banner clicked event
@@ -179,13 +177,13 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       banner_name: data.name,
       lobby_name: 'School Home Screen',
       redirection: data,
-      banner_type: sectionName,
+      banner_type: sectionName
     })
 
     trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
       bannerName: data.name || '',
       bannerText: data.buttonText || '',
-      bannerType: sectionName,
+      bannerType: sectionName
     })
     deeplinkNavigate(data, sectionName)
   }
@@ -205,7 +203,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       Animated.timing(animatedButtonScale, {
         toValue: 0.95,
         useNativeDriver: true,
-        duration: 150,
+        duration: 150
       }).start()
     }
 
@@ -213,7 +211,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       Animated.timing(animatedButtonScale, {
         toValue: 1,
         useNativeDriver: true,
-        duration: 100,
+        duration: 100
       }).start()
     }
 
@@ -279,13 +277,11 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       return (
         <View style={styles.SectionBannersScrollableVerticalView}>
           {
-            section.items.map((item, index) => {
-              return (
-                <View style={{ width }} key={`${String(section.key)}-${String(index)}`}>
-                  {renderItem({ item }, section)}
-                </View>
-              )
-            })
+            section.items.map((item, index) => (
+              <View style={{ width }} key={`${String(section.key)}-${String(index)}`}>
+                {renderItem({ item }, section)}
+              </View>
+            ))
           }
         </View>
       )
@@ -310,44 +306,42 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               videoURL={liveStream.videoId}
               broadcastDate={liveStream.dateTime}
               broadcastTime={liveStream.dateTime}
-              thumbnailSource={liveStream.thumbnail} />,
+              thumbnailSource={liveStream.thumbnail} />
           )
         }
       </>
     )
   }, [homeScreenLiveStream])
 
-  const QuizHome = useCallback(() => {
-    return (
-      <>
-        <HeaderSection title={homeScreenQuizzesHeader} navigationScreen={'PokerSchoolFreeQuizzes'} onViewAllPress={() => trackPokerSchoolEvent(TRACK_EVENTS.FREE_QUIZ_CLICKED, store.AuthStore, { source: 'QuizHome' })}/>
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ScrollView}>
-          {
-            homeScreenQuizzes.map((quizzes) =>
-              <PokerSchoolQuizCard title={quizzes.quizTitle}
-                question={quizzes.questionCount}
-                quizStatus={store.PokerSchoolStore.Quiz.getQuizStatus(quizzes.quizId)}
-                key={quizzes.quizId}
-                containerStyle={styles.QuizTile}
-                onPress={() => quizNavigationHandler(quizzes.quizId, homeScreenQuizzes)}
-              />,
-            )
-          }
-        </ScrollView>
-      </>
-    )
-  }, [homeScreenQuizzes, userQuizzesResponses])
+  const QuizHome = useCallback(() => (
+    <>
+      <HeaderSection title={homeScreenQuizzesHeader} navigationScreen={'PokerSchoolFreeQuizzes'} onViewAllPress={() => trackPokerSchoolEvent(TRACK_EVENTS.FREE_QUIZ_CLICKED, store.AuthStore, { source: 'QuizHome' })}/>
+      <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ScrollView}>
+        {
+          homeScreenQuizzes.map((quizzes) =>
+            <PokerSchoolQuizCard title={quizzes.quizTitle}
+              question={quizzes.questionCount}
+              quizStatus={store.PokerSchoolStore.Quiz.getQuizStatus(quizzes.quizId)}
+              key={quizzes.quizId}
+              containerStyle={styles.QuizTile}
+              onPress={() => quizNavigationHandler(quizzes.quizId, homeScreenQuizzes)}
+            />
+          )
+        }
+      </ScrollView>
+    </>
+  ), [homeScreenQuizzes, userQuizzesResponses])
 
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
-        Alert.alert("Hold on!", translate('pokerSchoolStatic.exitPokerbaaziSchool'), [
+        Alert.alert('Hold on!', translate('pokerSchoolStatic.exitPokerbaaziSchool'), [
           {
-            text: "Cancel",
+            text: 'Cancel',
             onPress: () => null,
-            style: "cancel"
+            style: 'cancel'
           },
-          { text: "YES", onPress: () => BackHandler.exitApp() }
+          { text: 'YES', onPress: () => BackHandler.exitApp() }
         ])
         return true
       }
@@ -359,52 +353,48 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     }, [])
   )
 
-  const CourseHome = useCallback(() => {
-    return (
-      <>
-        <HeaderSection title={homeScreenCoursesHeader} navigationScreen={'PokerSchoolCourses'} onViewAllPress={() => trackPokerSchoolEvent(TRACK_EVENTS.COURSES_CLICKED, store.AuthStore, { source: 'CourseHome' })}/>
-        <ScrollView
-          horizontal={true}
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.ScrollView}
-        >
-          {
-            homeScreenCourses.map((course) =>
-              <PokerSchoolHomeCourseCard title={course.name}
-                  thumbnailSource={course.thumbnail}
-                  videoCount={course.videoCount}
-                  quizCount={course.quizCount}
-                  proficiency={course.type}
-                  onPress={() => onPressHomeCourse(course)}
-                  key={course.courseId}
-                />
-            )
-          }
-        </ScrollView>
-      </>
-    )
-  }, [homeScreenCourses])
+  const CourseHome = useCallback(() => (
+    <>
+      <HeaderSection title={homeScreenCoursesHeader} navigationScreen={'PokerSchoolCourses'} onViewAllPress={() => trackPokerSchoolEvent(TRACK_EVENTS.COURSES_CLICKED, store.AuthStore, { source: 'CourseHome' })}/>
+      <ScrollView
+        horizontal={true}
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.ScrollView}
+      >
+        {
+          homeScreenCourses.map((course) =>
+            <PokerSchoolHomeCourseCard title={course.name}
+              thumbnailSource={course.thumbnail}
+              videoCount={course.videoCount}
+              quizCount={course.quizCount}
+              proficiency={course.type}
+              onPress={() => onPressHomeCourse(course)}
+              key={course.courseId}
+            />
+          )
+        }
+      </ScrollView>
+    </>
+  ), [homeScreenCourses])
 
-  const FreeLessonHome = useCallback(() => {
-    return (
-      <>
-        <HeaderSection title={homeScreenFreeLessonsHeader} navigationScreen={'PokerSchoolFreeLessons'} onViewAllPress={() => trackPokerSchoolEvent(TRACK_EVENTS.FREE_LESSONS_CLICKED, store.AuthStore, { source: 'FreeLessonHome' })}/>
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ScrollView}>
-          {homeScreenFreeLessons.map((lesson) =>
-            <PokerSchoolHomeFreeLessons
-              key={lesson.lessonId}
-              thumbnailSource={lesson.thumbnail}
-              title={lesson.title}
-              duration={lesson.duration}
-              gameType={lesson.gameType.toLowerCase() === 'holdem' ? translate(`pokerSchoolStatic.texasHoldem`) : lesson.gameType}
-              audience={lesson.audience}
-              lesson={() => onPressFreeLesson(lesson.id, homeScreenFreeLessons)}
-            />,
-          )}
-        </ScrollView>
-      </>
-    )
-  }, [homeScreenFreeLessons])
+  const FreeLessonHome = useCallback(() => (
+    <>
+      <HeaderSection title={homeScreenFreeLessonsHeader} navigationScreen={'PokerSchoolFreeLessons'} onViewAllPress={() => trackPokerSchoolEvent(TRACK_EVENTS.FREE_LESSONS_CLICKED, store.AuthStore, { source: 'FreeLessonHome' })}/>
+      <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ScrollView}>
+        {homeScreenFreeLessons.map((lesson) =>
+          <PokerSchoolHomeFreeLessons
+            key={lesson.lessonId}
+            thumbnailSource={lesson.thumbnail}
+            title={lesson.title}
+            duration={lesson.duration}
+            gameType={lesson.gameType.toLowerCase() === 'holdem' ? translate('pokerSchoolStatic.texasHoldem') : lesson.gameType}
+            audience={lesson.audience}
+            lesson={() => onPressFreeLesson(lesson.id, homeScreenFreeLessons)}
+          />
+        )}
+      </ScrollView>
+    </>
+  ), [homeScreenFreeLessons])
 
   const getReminderPopUpIcon = (status) => {
     switch (status) {
@@ -427,33 +417,33 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     switch (status?.result) {
       case 'none':
         return {
-          header: translate(`pokerSchoolStatic.reminderAlreadySet`),
-          message: translate(`pokerSchoolStatic.thisReminderHasAlreadyBeenSetFor`)
+          header: translate('pokerSchoolStatic.reminderAlreadySet'),
+          message: translate('pokerSchoolStatic.thisReminderHasAlreadyBeenSetFor')
             .replace('__Time__',
-              transformDateTime(status?.broadcastDate, '', DATE_FORMAT.hh_mm_A_DD_MMM_YY),
-            ),
+              transformDateTime(status?.broadcastDate, '', DATE_FORMAT.hh_mm_A_DD_MMM_YY)
+            )
         }
       case 'failure':
         return {
-          header: translate(`pokerSchoolStatic.reminderNotSet`),
-          message: translate(`pokerSchoolStatic.reminderCantBeSetAtThisTime`),
+          header: translate('pokerSchoolStatic.reminderNotSet'),
+          message: translate('pokerSchoolStatic.reminderCantBeSetAtThisTime')
         }
       case 'success':
         return {
-          header: translate(`pokerSchoolStatic.reminderSetSuccessfully`),
-          message: translate(`pokerSchoolStatic.reminderSetSuccessfullyFor`).replace('__Time__',
-            transformDateTime(status?.broadcastDate, '', DATE_FORMAT.hh_mm_A_DD_MMM_YY),
-          ),
+          header: translate('pokerSchoolStatic.reminderSetSuccessfully'),
+          message: translate('pokerSchoolStatic.reminderSetSuccessfullyFor').replace('__Time__',
+            transformDateTime(status?.broadcastDate, '', DATE_FORMAT.hh_mm_A_DD_MMM_YY)
+          )
         }
       case 'updated':
         return {
-          header: translate(`pokerSchoolStatic.reminderNotSet`),
-          message: translate(`pokerSchoolStatic.reminderCantBeSetDueToCalenderNotFound`),
+          header: translate('pokerSchoolStatic.reminderNotSet'),
+          message: translate('pokerSchoolStatic.reminderCantBeSetDueToCalenderNotFound')
         }
       case 'requested':
         return {
-          header: translate(`pokerSchoolStatic.reminderNotSet`),
-          message: translate(`pokerSchoolStatic.reminderCantBeSetDueToUnauthorisedCalender`),
+          header: translate('pokerSchoolStatic.reminderNotSet'),
+          message: translate('pokerSchoolStatic.reminderCantBeSetDueToUnauthorisedCalender')
         }
       default:
         return { header: '', message: '' }
@@ -474,7 +464,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       Animated.timing(animatedButtonScale, {
         toValue: 0.95,
         useNativeDriver: true,
-        duration: 150,
+        duration: 150
       }).start()
     }
 
@@ -482,7 +472,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       Animated.timing(animatedButtonScale, {
         toValue: 1,
         useNativeDriver: true,
-        duration: 100,
+        duration: 100
       }).start()
     }
 
@@ -495,13 +485,13 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         <View style={styles.SectionHeader}>
           <View style={styles.SectionHeaderTextContainer}>
             {
-              !(section.mainTitle === "") &&
+              !(section.mainTitle === '') &&
               <CustomText style={headerMainTitleStyle}>
                 {section.mainTitle}
               </CustomText>
             }
             {
-              !(section.subTitle === "") &&
+              !(section.subTitle === '') &&
               <CustomText style={headerSubTitleStyle}>
                 {section.subTitle}
               </CustomText>
@@ -523,7 +513,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
                 ]}
               >
                 {
-                  !(section.sectionRedirection?.redirectionText === "") &&
+                  !(section.sectionRedirection?.redirectionText === '') &&
                   <CustomText
                     style={[
                       styles.SectionRedirectionText,
@@ -560,7 +550,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     if (section.key) {
       switch (section.key) {
 
-        case "HOW_TO_PLAY_POKER_TILE":
+        case 'HOW_TO_PLAY_POKER_TILE':
           if (!Device.isFull || store?.AppStateStore?.isM0M3User) {
             return (
               <View key={`section-${section.key}-${index}`}
@@ -572,7 +562,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           }
           return null
 
-        case "UPDATE_USERNAME_HOME_TILE":
+        case 'UPDATE_USERNAME_HOME_TILE':
           if (isUsernameChangeAllowed && userNickname) {
             return (
               <View key={`section-${section.key}-${index}`} style={styles.SectionContainer} onTouchEnd={() => { AudioPlayer.playClickSound() }}>
@@ -582,7 +572,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           }
           return null
 
-        case "livestream":
+        case 'livestream':
           return (
             <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
               <LiveStream setShowModal={setModalStatus} />
@@ -626,7 +616,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
+      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} />
     </View>
   )
 
@@ -678,7 +668,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               <View style={styles.ButtonWrapper}>
                 <CustomTouchableOpacity onPress={() => setModalStatus(null)}
                   style={styles.ButtonContainer}>
-                  <CustomText style={styles.ButtonText}>{translate(`pokerSchoolStatic.okay`)}</CustomText>
+                  <CustomText style={styles.ButtonText}>{translate('pokerSchoolStatic.okay')}</CustomText>
                 </CustomTouchableOpacity>
               </View>
             </View>

@@ -50,8 +50,8 @@ const HeaderRightComponent = observer(() => {
         showBalance
         addChipsButtonStyle={Device.isFree ? styles.AddCashButtonFree : styles.AddCashButton}
         amountContainerStyle={styles.AddCashAmountContainer}
-        amountTextStyle={Device.isFree ? null : styles.AmountText}
-        addCashTextStyle={Device.isFree ? null : styles.AddCashText}
+        amountTextStyle={Device.isFree ? {} : styles.AmountText}
+        addCashTextStyle={Device.isFree ? {} : styles.AddCashText}
         onPressAddCash={() => {
           AudioPlayer.playClickSound()
           trackEventCleverTap(TRACK_EVENTS.HOME_HEADER_ADD_CASH_BUTTON_CLICK, store.AuthStore)

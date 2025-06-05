@@ -61,7 +61,7 @@ export const PokerSchoolCourses = observer(({ route }: SchoolCoursesProps) => {
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
+      detail={translate('pokerSchoolEmptyMessage.noDataFound')}
       lottieSource={images['image_no_data_school_' + randomNumberRef.current]}
       isLottie={false}
       isImage={true}
@@ -76,14 +76,15 @@ export const PokerSchoolCourses = observer(({ route }: SchoolCoursesProps) => {
     setRefreshing(false)
   }
 
-  const renderItem = ({ item }) => {
-    return <PokerSchoolCourseCard
-      source={item.thumbnail}
-      onPress={() => onPressCourseCard(item)}
-      courseTitle={item.name}
-      quizCount={item.quizCount}
-      videoCount={item.videoCount} />
-  }
+  const renderItem = ({ item }) =>
+    (
+      <PokerSchoolCourseCard
+        source={item.thumbnail}
+        onPress={() => onPressCourseCard(item)}
+        courseTitle={item.name}
+        quizCount={item.quizCount}
+        videoCount={item.videoCount} />
+    )
 
   const onSelection = (index) => {
     setIsSelection({ ...isSelected, ...index })
@@ -141,7 +142,7 @@ export const PokerSchoolCourses = observer(({ route }: SchoolCoursesProps) => {
 
   const getRightComponent = () => (
     <CustomTouchableOpacity style={styles.HeaderRightComponentContainer} onPress={() => navigation.navigate('Cashier')}>
-      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
+      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} />
     </CustomTouchableOpacity>
   )
 
@@ -158,26 +159,27 @@ export const PokerSchoolCourses = observer(({ route }: SchoolCoursesProps) => {
         leftContainerStyle={styles.LeftContainerLarge}
       />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
-          {courses.length > 0 &&
+      {courses.length > 0 &&
           <FilterButtons
             filterDetails={appliedFilter}
-            filterAudience={appliedFilter['type']}
-            filterLanguage={appliedFilter['language']}
+            filterAudience={appliedFilter.type}
+            filterLanguage={appliedFilter.language}
             removeFilter={onRemoveFilter}
             onPress={(title) => {
               setIsVisible(true)
               setIsType(title)
             }} />}
-      {isLoading ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
+      {isLoading
+        ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
         : <>
           <FlatList
-          keyExtractor={item => item.courseId}
-          data={renderData()}
-          renderItem={renderItem}
-          contentContainerStyle={styles.DataContainer}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-          ListEmptyComponent={listEmptyComponent}
-        /></>}
+            keyExtractor={item => item.courseId}
+            data={renderData()}
+            renderItem={renderItem}
+            contentContainerStyle={styles.DataContainer}
+            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+            ListEmptyComponent={listEmptyComponent}
+          /></>}
       <SwipeModal
         tag={'PokerSchoolCourses'}
         isVisible={isVisible}
@@ -194,19 +196,17 @@ export const PokerSchoolCourses = observer(({ route }: SchoolCoursesProps) => {
             <CustomText style={styles.FilterModalHeader}>Select {isType}</CustomText>
             <CustomText style={styles.FilterDoneText} onPress={onDonePress}>Done</CustomText>
           </View>
-          {listArray.map((item, index) => {
-            return <CheckBox key={index}
-              checkedIcon={<Icon name={'tick-icon'} size={20} color={colors.palette.green22} />}
-              uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.black} />}
-              selection={isSelected[isType] === item[isType]}
-              checked={isSelected[isType] === item[isType]}
-              title={item[isType]}
-              onPress={() => onSelection({ [isType]: item[isType] })}
-              iconRight={true}
-              containerStyle={styles.FilterModalOptionContainer}
-              wrapperStyle={styles.FilterModalWrapper}
-            />
-          },)}
+          {listArray.map((item, index) => <CheckBox key={index}
+            checkedIcon={<Icon name={'tick-icon'} size={20} color={colors.palette.green22} />}
+            uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.black} />}
+            selection={isSelected[isType] === item[isType]}
+            checked={isSelected[isType] === item[isType]}
+            title={item[isType]}
+            onPress={() => onSelection({ [isType]: item[isType] })}
+            iconRight={true}
+            containerStyle={styles.FilterModalOptionContainer}
+            wrapperStyle={styles.FilterModalWrapper}
+          />)}
         </View>
       </SwipeModal>
     </View>

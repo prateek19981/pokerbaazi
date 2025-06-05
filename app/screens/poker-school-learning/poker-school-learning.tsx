@@ -9,9 +9,9 @@ import {
   ScreenHeader,
   StatusBar,
   PokerSchoolCourseProgressCard,
-  CustomTouchableOpacity, HeaderAddCashButton,
+  CustomTouchableOpacity,
+  HeaderAddCashButton
 } from '@components'
-import { colors } from '@theme'
 import { useStores } from '@models'
 
 import { translate } from '@translate'
@@ -19,9 +19,7 @@ import { images, randomNumberGenerator } from '@utils'
 
 import { styles } from './poker-school-learning.styles'
 
-export interface PokerSchoolLearningProps {}
-
-export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = observer(() => {
+export const PokerSchoolLearning: FunctionComponent<React.PropsWithChildren<object>> = observer(() => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
@@ -53,7 +51,7 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
-      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
+      detail={translate('pokerSchoolEmptyMessage.noDataFound')}
       lottieSource={images['image_no_data_school_' + randomNumberRef.current]}
       isLottie={false}
       isImage={true}
@@ -66,20 +64,18 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
     setRefreshing(false)
   }
 
-  const renderItem = ({ item }) => {
-    return <PokerSchoolCourseProgressCard
-      source={item.thumbnail}
-      onPress={() => onPressCourseCard(item)}
-      courseTitle={item.name}
-      quizCount={item.quizCount}
-      videoCount={item.videoCount}
-      courseProgress={store.PokerSchoolStore.Courses.getCourseProgress(item.courseId)}
-    />
-  }
+  const renderItem = ({ item }) => <PokerSchoolCourseProgressCard
+    source={item.thumbnail}
+    onPress={() => onPressCourseCard(item)}
+    courseTitle={item.name}
+    quizCount={item.quizCount}
+    videoCount={item.videoCount}
+    courseProgress={store.PokerSchoolStore.Courses.getCourseProgress(item.courseId)}
+  />
 
   const getRightComponent = () => (
     <CustomTouchableOpacity style={styles.HeaderRightComponentContainer} onPress={() => navigation.navigate('Cashier')}>
-      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
+      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} />
     </CustomTouchableOpacity>
   )
 
@@ -94,7 +90,8 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
         leftContainerStyle={styles.LeftContainerLarge}
       />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
-      {isLoading ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
+      {isLoading
+        ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
         : <FlatList
           keyExtractor={item => item.courseId}
           data={learningCourses}
