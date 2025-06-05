@@ -113,13 +113,13 @@ export const HomeScreenLeaderboard = observer((props: HomeScreenLeaderboardProps
     }
   }, [poyCurrentUser, poyEventFunction, username])
 
-  const onProgressChange = useRef((_: number, absoluteProgress: number) => {
+  const onProgressChange = useCallback((_: number, absoluteProgress: number): void => {
     const newActiveIndex = Math.round(absoluteProgress) % (newData?.length || 1)
     if (newActiveIndex !== currentActiveIndex.current) {
       currentActiveIndex.current = newActiveIndex
       paginationRef.current?.setActiveIndex(newActiveIndex)
     }
-  }).current
+  }, [newData?.length])
 
   if (!newData?.length) return null
 
