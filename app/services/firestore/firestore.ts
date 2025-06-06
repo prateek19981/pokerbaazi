@@ -272,7 +272,7 @@ export const Firestore = {
         }
       }
       const onError = (error: Error): void => ErrorHandler.addBreadcrumb(`Firestore::getGlobalGameData - error: ${error}`)
-      return firestore().collection('global_data').doc('game_engine').onSnapshot(onResultHandler, onError)
+      firestore().collection('global_data').doc('game_engine')?.get().then(onResultHandler).catch(onError)
 
     } catch (error) {
       ErrorHandler.addBreadcrumb(`Firestore::getGlobalGameData - error: ${error}`)
@@ -297,7 +297,7 @@ export const Firestore = {
         }
       }
       const onError = (error: Error): void => ErrorHandler.addBreadcrumb(`Firestore::getGlobalGameDataCash - error: ${error}`)
-      return firestore().collection('global_data').doc('game').onSnapshot(onResultHandler, onError)
+      firestore().collection('global_data').doc('game')?.get().then(onResultHandler).catch(onError)
 
     } catch (error) {
       ErrorHandler.addBreadcrumb(`Firestore::getGlobalGameDataCash - error: ${error}`)

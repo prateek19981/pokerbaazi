@@ -77,7 +77,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     await store.UserStore.getProfileDetails('Home', params)
     await store.UserStore.getActivePromotions('Home', { personalise_target_data: true, aic_member_data: true })
 
-    store.AppStateStore.fetchGlobalGameData()
     // TODO: Will fetch these details from Profile API once the changes are done in API
     /**
      * Make the API call only in case Missions are enabled in Config
@@ -239,6 +238,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   useEffect(() => {
     if (isFocused) {
+      store.AppStateStore.fetchGlobalGameData()
       store.AppInboxStore.clearStore()
       store.OfcRewardsStore.getOfcPromotionNudges()
       getRequiredDetails(isInitialDataFetched.current)
