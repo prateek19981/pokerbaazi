@@ -2,7 +2,7 @@ import { Device, getTabOptions, mainTabBarListeners } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { useStores, RootStore } from '@models'
 import React, { useEffect, useMemo, useRef } from 'react'
-import { ActiveTableBadge, AppBlockModal, BannerModal, OGEAuthorization, ScreenBlockerNew, UsernameUpdateConfirmationModal, UsernameUpdateModal, VideoHome } from '@components'
+import { ActiveTableBadge, AppBlockModal, PokerTvTransition, BannerModal, OGEAuthorization, ScreenBlockerNew, UsernameUpdateConfirmationModal, UsernameUpdateModal, VideoHome, PokerTvModal } from '@components'
 import { StatusBar } from 'react-native'
 import * as Screens from '@screens'
 import * as styles from '../app-navigator/app-navigator.styles'
@@ -116,6 +116,8 @@ export const LobbyStackNavigatorFree = !Device.isFree
           <LobbyFreeStack.Screen name="PokerTvShorts" getComponent={() => getScreen('PokerTvShorts')} options={styles.mainScreenConfig} />
           <LobbyFreeStack.Screen name="PokerTvShortsList" getComponent={() => getScreen('PokerTvShortsList')} options={styles.mainScreenConfig} />
           <LobbyFreeStack.Screen name="PokerTvVideosList" getComponent={() => getScreen('PokerTvVideosList')} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="PokerTvCategories" getComponent={() =>  getScreen('PokerTvCategories')} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="PokerTvSeriesGroup" getComponent={() => getScreen('PokerTvSeriesGroup')} options={styles.mainScreenConfig} />
 
         </LobbyFreeStack.Navigator>
         <ActiveTableBadge />
@@ -127,6 +129,8 @@ export const LobbyStackNavigatorFree = !Device.isFree
         <OGEAuthorization />
         <Screens.PokerSetTables />
         <VideoHome />
+        <PokerTvModal />
+        {store.PokerTvStore.showPokerTvTransition &&  <PokerTvTransition/>}
       </>
     )
   })
