@@ -1,43 +1,43 @@
 import { types, flow } from 'mobx-state-tree'
 
+import { Logger } from '@baazi-games/rn-services-logger'
 import { DATE_FORMAT, Device, getFormattedDate, getMillis } from '@utils'
-import { config } from '@config'
 import { Api } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const AppBannersModel = types
   .model('AppBanners', {
-    lastUpdatedBannerTimestamp: types.maybe(types.number),
-    lastShownBannerTimestamp: types.maybe(types.number),
-    timesBannerShown: types.maybe(types.number),
+    lastUpdatedBannerTimestamp: types.optional(types.number, 0),
+    lastShownBannerTimestamp: types.optional(types.number, 0),
+    timesBannerShown: types.optional(types.number, 0)
   })
   .extend(withRootStore)
   .volatile(() => ({
     homeScreenBanner: null,
     isVisible: false,
-    isMinimised: false,
+    isMinimised: false
   }))
   .actions((self) => ({
-    setVisible: (visible) => {
+    setVisible: (visible: boolean): void => {
       self.isVisible = visible
     },
-    toggleMinimise: () => {
+    toggleMinimise: (): void => {
       self.isMinimised = !self.isMinimised
     },
-    showBanner: (resetCount = false, isMinimised = false) => {
+    showBanner: (resetCount = false, isMinimised = false): void => {
       self.lastShownBannerTimestamp = Date.now()
       self.timesBannerShown = resetCount ? 1 : self.timesBannerShown + 1
       self.isVisible = true
       self.isMinimised = isMinimised
-    },
+    }
   }))
   .actions((self) => ({
-    fetchAppBanners: flow(function* () {
-      const payload = [
-        { key: 'app_type', value: [Device.appType, Device.defaultAppType] },
-        { key: 'banner_category', value: 4 },
-      ]
+    fetchAppBanners: flow(function *() {
+      const payload = {
+        app_type: [Device.appType, Device.defaultAppType],
+        banner_category: 4
+      }
       try {
         const response = yield Api.getAppBanner(payload)
         const homeScreenBanner = response?.msg?.homescreenBanner
@@ -46,8 +46,8 @@ export const AppBannersModel = types
 
           if (self.rootStore.AppStaticConfigStore.playStoreHideDetails) return
 
-          const lastUpdatedTimestamp = getMillis(homeScreenBanner.lastUpdatedTimestamp, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
-          const bannerMaxTimesAllowed = config.APP_REMOTE_BANNERS.maxTimesBannerShouldShow
+          const lastUpdatedTimestamp = Number(getMillis(homeScreenBanner.lastUpdatedTimestamp, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss))
+          const bannerMaxTimesAllowed = self.rootStore.AppStaticConfigStore.homeConfig?.maxTimesBannerShouldShow || 3
 
           if (self.lastUpdatedBannerTimestamp !== lastUpdatedTimestamp) {
             self.lastUpdatedBannerTimestamp = lastUpdatedTimestamp
@@ -58,8 +58,8 @@ export const AppBannersModel = types
             self.showBanner(false, true)
           }
         }
-      } catch (err) {
-        // Logger.log(`Fetch app banners: ${err}`)
+      } catch (error) {
+        Logger.error(`AppBanners::fetchAppBanners - error: ${error}`, error)
       }
-    }),
+    })
   }))

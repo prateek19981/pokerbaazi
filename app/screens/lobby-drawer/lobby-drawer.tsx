@@ -40,19 +40,19 @@ export const LobbyDrawer = observer(() => {
   const onPressNavigateToScreen = useRef((deeplinkNavigationData: DeeplinkNavigationDataType) => {
     closeDrawer()
     setTimeout(() => {
-      if (deeplinkNavigationData.redirectionParams?.redirectionUrl) {
-        trackEventCleverTap(TRACK_EVENTS.DRAWER_OPTION_CLICKED, store.AuthStore, { screen: deeplinkNavigationData.redirectionParams.redirectionUrl })
-        deeplinkNavigationData.redirectionParams = {
-          ...(deeplinkNavigationData.redirectionParams || {}),
-          extraParams: {
-            ...(deeplinkNavigationData.redirectionParams?.extraParams || {}),
-            from: 'HomeDrawer',
-            goBackRoute: null,
-            goBackRouteParams: null
-          }
+
+      deeplinkNavigationData.redirectionParams = {
+        ...(deeplinkNavigationData.redirectionParams || {}),
+        extraParams: {
+          ...(deeplinkNavigationData.redirectionParams?.extraParams || {}),
+          from: 'HomeDrawer',
+          goBackRoute: null,
+          goBackRouteParams: null
         }
-        deeplinkNavigate(deeplinkNavigationData)
       }
+      deeplinkNavigate(deeplinkNavigationData)
+      trackEventCleverTap(TRACK_EVENTS.DRAWER_OPTION_CLICKED, store.AuthStore, { screen: deeplinkNavigationData.redirectionParams?.redirectionUrl })
+
     }, 300)
   }).current
 

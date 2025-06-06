@@ -1,5 +1,6 @@
 export const homeConfig = {
   minOnlinePLayerCountToShow: 100,
+  maxTimesBannerShouldShow: 3,
   sections: [
     {
       activeOpacity: 0.96,
