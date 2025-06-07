@@ -5,7 +5,7 @@ import packageJson from '../../package.json'
 import baseEnvCore from './env'
 import baseEnvFree from './env.free'
 
-const isFree = NativeModules.BuildConfig.APP_TYPE !== 'free'
+const isFree = NativeModules.BuildConfig.APP_TYPE === 'free'
 
 const isProd = NativeModules.BuildConfig.MODE === 'prod'
 
