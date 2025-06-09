@@ -99,7 +99,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { tourney, onPress, style, isNewListing = false, isHorizontalListItem = false } = props
+  const { tourney, onPress, style, isNewListing = false, isHorizontalListItem = false, dimmed = false } = props
   const {
     tourneyName = '',
     featured,
@@ -240,7 +240,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
       <CustomShadowedView style={[styles.CardContainer, { height: cardHeight.cardTotalHeight }, style, isAICDiscounted ? styles.AicBg : null ]}>
         <ContainerComponent height={cardHeight.cardTopHeight} isAICDiscounted={isAICDiscounted} showBottomContainer={showBottomContainer}>
 
-          <CustomImage source={PokerGameUtils.getTourneyIcon(tourney, specialTourneyData, isTrophyCabinetEnabled)} style={styles.TournamentImage} resizeMode={'contain'} />
+          <CustomImage source={dimmed ? getImage('image_trophy_dimmed') : PokerGameUtils.getTourneyIcon(tourney, specialTourneyData, isTrophyCabinetEnabled)} style={styles.TournamentImage} resizeMode={'contain'} />
 
           <View style={[styles.CardTopRightContainer, { height: cardHeight.cardTopHeight }]}>
             <View style={styles.Row1}>
@@ -261,22 +261,32 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
             }
             <View style={styles.Row2}>
               <View testID={`${testID}-prize`} style={[styles.TournamentPrizeContainer, isHorizontalListItem && styles.Flex0]}>
-                <CustomImage style={styles.TournamentPrizeIcon} source={images.image_games_tournament_prize} />
-                <CustomFastText style={[styles.TournamentInfoText, styles.TournamentPrizeText]}>
+                <CustomImage style={styles.TournamentPrizeIcon} source={dimmed ? getImage('image_prize_icon_dimmed') :  images.image_games_tournament_prize} />
+                <CustomFastText style={[styles.TournamentInfoText, styles.TournamentPrizeText, dimmed && styles.GrayText]}>
                   {prizeText}
                   {isPSLTourney ? <CustomFastText style={styles.TournamentPrizePoints}>{'(pts)'}</CustomFastText> : null}
                 </CustomFastText>
               </View>
               <View testID={`${testID}-player`} style={[styles.TournamentPlayersContainer, isHorizontalListItem && styles.Flex0]}>
-                <CustomImage style={styles.TournamentPlayersIcon} source={images.image_games_tournament_players} />
+                <CustomImage style={styles.TournamentPlayersIcon} source={dimmed ? getImage('image_user_dimmed') : images.image_games_tournament_players} />
                 <CustomFastText style={styles.TournamentInfoText}>{playerCount}</CustomFastText>
               </View>
               <View style={[styles.TournamentEntryContainer, isHorizontalListItem && styles.Flex0]}>
                 <View testID={`${testID}-entry`} style={styles.TournamentEntrySubContainer}>
-                  <CustomImage
-                    style={styles.TournamentEntryIcon}
-                    source={isEntryTicket ? images.image_ticket_icon : images.image_games_tournament_entry}
-                  />
+                  {dimmed
+                    ? (
+                      <CustomImage
+                        style={styles.CashDimmed}
+                        source={getImage('image_cash_icon_dimmed')}
+                        resizeMode='contain'
+                      />
+                    )
+                    : (
+                      <CustomImage
+                        style={styles.TournamentEntryIcon}
+                        source={isEntryTicket ? images.image_ticket_icon : images.image_games_tournament_entry}
+                      />
+                    )}
                   <CustomFastText style={[styles.TournamentInfoText, isEntryTicket ? styles.TournamentEntryTicketText : {}]}>
                     {isEntryTicket ? `(${translate('tourney.ticket')})` : `₹${convertNumberToCommasKLC((isAICDiscounted && (buyIn !== discountedPrice)) ? discountedPrice : buyIn, true, false, true)}`}
                   </CustomFastText>
@@ -295,8 +305,8 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
             <View style={styles.Row3}>
               <View style={[
                 styles.TournamentTimeStatusView,
-                { borderColor: TourneyPresets[status]?.borderColor },
-                { backgroundColor: TourneyPresets[status]?.backgroundColorAlternate }
+                { borderColor: dimmed ? colors.palette.grayDA : TourneyPresets[status]?.borderColor },
+                { backgroundColor: dimmed ? colors.palette.grayF6 : TourneyPresets[status]?.backgroundColorAlternate }
               ]}
               >
                 <View style={styles.TournamentTimeView}>
@@ -307,7 +317,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
                   testID={`${testID}-register`}
                   style={[
                     styles.TournamentStatusView,
-                    { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[STATUS_ENUM.ANNOUNCED].backgroundColor }
+                    { backgroundColor: dimmed ? colors.palette.grey9D : TourneyPresets[status]?.backgroundColor || TourneyPresets[STATUS_ENUM.ANNOUNCED].backgroundColor }
                   ]}
                 >
                   <CustomFastText style={styles.TournamentStatusText}>
@@ -321,7 +331,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
         </ContainerComponent>
         {
           showBottomContainer
-            ? <BottomContainerData testID={testID} prize={prize} isNewListing={isNewListing} tourney={tourney} onPress={onPress} />
+            ? <BottomContainerData testID={testID} prize={prize} isNewListing={isNewListing} tourney={tourney} onPress={onPress} dimmed={dimmed} />
             : null
         }
         {featured ? <FeaturedIcon /> : null}

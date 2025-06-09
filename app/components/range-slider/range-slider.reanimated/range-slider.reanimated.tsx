@@ -370,7 +370,7 @@ export const RangeSliderReanimated = forwardRef(
                     {!single && <CustomImage contentFit={'contain'} source={getImage(minThumb || maxThumb)} style={styles.ThumbImage} />}
                     {showMinValue && <Animated.View style={[styles.MinLabel, minLabelStyle]}>
                       <CustomTextInput
-                        style={[styles.MinLabelText, single && styles.SingleText]}
+                        style={[styles.MinLabelText, single && styles.SingleText, labelTextStyle]}
                         editable={editable}
                         defaultValue={`${minIntValue}${unit}`}
                         value={typeof getPointerTextValue === 'function' ? getPointerTextValue(true, minValue, maxValue, single, sliderValue) : `${Math.round(minValue * 100) / 100}${unit}`}

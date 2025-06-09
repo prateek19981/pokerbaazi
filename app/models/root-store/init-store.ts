@@ -52,7 +52,8 @@ const storesToBackup = [
   'OfcRewardsStore',
   'PersonalisedTargetStoreV2',
   'TrophyCabinetStore',
-  'PSLStore'
+  'PSLStore',
+  'UserTicketsV2Store'
 ]
 
 if (!Device.isRelease) {

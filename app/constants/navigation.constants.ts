@@ -505,6 +505,7 @@ export interface IPSLHomeTabs {
 }
 
 export const HEADER_HEIGHT = (Device.isIOS ? 44 : 50) + Device.statusBarHeight
+export const MY_TICKETS_MAX_BAR_HEIGHT = 240
 export const TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT = 100
 export const TOURNEY_DETAILS_TAB_OUTER_HEIGHT = 56
 export const TOURNEY_DETAILS_TAB_INNER_HEIGHT = 32

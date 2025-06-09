@@ -61,11 +61,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const isAicScreenSeen = store.AppStateStore.isAicScreenSeen
   const { aicMemberData, isAicDataFetched } = store.AICStore
   const { isAicEnabled } = store.AppStaticConfigStore.aicConfig
+  const userId = store.AuthStore.userId
 
   const subscriptions = useRef<(FunctionType | null)[]>([])
   const hardwareBackListener = useRef<NativeEventSubscription | null>(null)
 
-  const changeAppIcon = async (isAicMemberActive: boolean) => {
+  const changeAppIcon = async (isAicMemberActive: boolean): Promise<void> => {
     try {
       const { enabled, iconName: baseIconKey } = store.AppStaticConfigStore.appIconConfig
 
@@ -97,7 +98,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const getRequiredDetails = async (initialDataFetched: boolean): Promise<void> => {
     await store.ReferralStore.fetchRefreeReferrerInfo()
     store.CashierStore.getCashierData(false, false)
-    const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code', 'current_lb_stats_v2', 'ftd_details', 'account_detail']
+    const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code', 'current_lb_stats_v2', 'ftd_details', 'account_detail', 'deposit_code_with_ticket']
     if (!initialDataFetched) {
       store.CashierStore.getPendingBonus(true)
       store.UserNotificationsStore.getNotificationsStatus()
@@ -299,13 +300,17 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         store.AuthStore.setAutoOpenTrueCallerModal(false)
         const deviceTokenData = await getFirebaseNotificationToken()
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
-
         handleDeviceLanguage()
         RequestTrace.stopCustomTrace(TRACE_TYPE.HOME_PAGE_LOAD_TIME)
         RequestTrace.stopCustomTrace(TRACE_TYPE.APP_LOAD_TIME)
 
-        // subscribe common:pb_app_notifications Centrifuge
+        // subscribe Centrifuge notification
         PubSubService.subscribeEvent('common:pb_app_notifications', ({ data }) => store.ToasterStore.showTourneyNotification(data))
+        PubSubService.subscribeEvent(`in_app_notifications:TK#${userId}`, ({ data }) => {
+          if (data.userId === userId) {
+            store.UserTicketsV2Store.updateNewTicketNudge(true)
+          }
+        })
       } catch (error) {
         Logger.error(`LobbyHome::Mount - error: ${error}`, error)
       }
@@ -314,6 +319,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       subscriptions.current?.forEach(unsubscribe => unsubscribe?.())
       logoutPlotline()
       PubSubService.unsubscribeEvent('common', 'pb_app_notifications')
+      PubSubService.unsubscribeEvent('in_app_notifications', `TK#${userId}`)
       PubSubService.disconnect()
     }
   }, [])

@@ -155,6 +155,12 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
     marginRight: 4
   } as ImageStyle,
 
+  CashDimmed: {
+    width: 18,
+    height: 18,
+    marginRight: 4
+  } as ImageStyle,
+
   TournamentEntryTicketText: {
     fontSize: 14
   } as TextStyle,
@@ -252,6 +258,10 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
     height: 16,
     marginRight: 4
   } as ImageStyle,
+
+  MarginLeft: {
+    marginLeft: 10
+  } as TextStyle,
 
   FirstPrizeTicketIcon: {
     width: 20,
@@ -518,8 +528,12 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
   } as ViewStyle,
 
   infoIcon: {
-    color: colors.palette.blackd,
+    color: colors.palette.black,
     fontWeight: 'bold'
+  } as TextStyle,
+
+  GrayText: {
+    color: colors.palette.black00
   } as TextStyle
 
 }))

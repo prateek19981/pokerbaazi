@@ -1566,5 +1566,22 @@
     "enterNowButton": "Enter Now",
     "setUp": "SETUP",
     "yourCabinet": "YOUR CABINET"
+  },
+  "myTickets": {
+    "userForOtherTournaments": "Use in same buy-in tournaments.",
+    "refundTickets": "Refund Tickets",
+    "refundTicket": "Refund Ticket",
+    "refundDescription": "The refunded amount will be credited to your wallet. Refunded tickets will no longer be valid to play.",
+    "nudgeDescription": "Track all your ticket activity here.",
+    "finishedNonRefundableTourney": "This tournament has ended. This non-refundable ticket can no longer be used.",
+    "tryAgain": "Try again after sometime.",
+    "ticketHistory": "Ticket History",
+    "playTournaments": "Eligible & Registered Tournaments",
+    "noHistoryAvailable": "No History Available",
+    "playOrRefund": "View history after ticket is used or refunded.",
+    "noResultsFound": "No results found.",
+    "noPastTickets": "No Past Tickets",
+    "noPastTicketsDesc": "You don't have any tickets currently",
+    "noActiveTickets": "No Tickets Assigned"
   }
 }

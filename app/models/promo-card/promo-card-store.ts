@@ -35,7 +35,7 @@ export const PromoCardModel = types
       } catch (error) {
         if (error.message.includes('The ticket is available exclusively')) {
           !noSnackbar && self.rootStore.ToasterStore.showSnackbar(
-            { status: SNACKBAR_STATUS.ERROR, error: 'The tournament deposit code is valid only for the first entry in a specific tournament.' || translate('accountApi.checkDepositCodeFailed') },
+            { status: SNACKBAR_STATUS.ERROR, error: 'The tournament deposit code is valid only for the first entry in a specific tournament.' },
             { translate: false })
         } else {
           !noSnackbar && self.rootStore.ToasterStore.showSnackbar(
@@ -63,6 +63,7 @@ export const PromoCardModel = types
         const data = yield Api.getPromoCards(payload)
         updatePromoCards(data.msg?.cardsList || [], codeType)
         self.isPromoCodesLoading = false
+        return data.msg?.cardsList
       } catch (error) {
         self.isPromoCodesLoading = false
         self.rootStore.onApiError({ error, defaultError: 'getPromoCodesFailed', sentryLogText: 'getPromoCards' })

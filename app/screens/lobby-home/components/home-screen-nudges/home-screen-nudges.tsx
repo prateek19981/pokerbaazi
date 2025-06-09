@@ -10,7 +10,7 @@ import {
   AccountBlockedNudge
 } from '@components'
 import { StoreRef, useStores } from '@models'
-import { parseBool } from '@utils'
+import { parseBool, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 import { NUDGE_TYPES } from '@constants'
 import { colors } from '@theme'
@@ -20,6 +20,7 @@ import { styles } from './home-screen-nudges.styles'
 import { MissionAvailableNudge } from './mission-nudge'
 import { BirthdayNudge } from './birthday-nudge'
 import { TransactionNudge } from './transaction-nudge'
+import { MyTicketsNudge } from './my-tickets-nudge'
 
 interface HomeScreenNudgesProps {
   onMissionNudgePress: FunctionType
@@ -37,6 +38,8 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
   const { isMissionNudgeActive, isBirthdayTaskNudgeActive, missionsCount } = store.MissionsStore
   const { updateNudgeVisible, setUpdateNudgeVisible, showUpdateNudge } = store.AppUpdateStore
   const { pokerBreakStatus, pokerBreakEndTime, setRgStatus } = store.ResponsibleGamingStore.PokerBreakStore
+  const { showExpiringTicketNudge, showNewTicketNudge } = store.UserTicketsV2Store
+  const { myTicketsV2Enabled } = store.AppStaticConfigStore.myTicketsConfig || {}
   const { isAccountBlocked } = store.AppStateStore
   useEffect(() => {
     setUpdateNudgeVisible(parseBool(showUpdateNudge))
@@ -49,7 +52,9 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
       NUDGE_TYPES.POKER_BREAK,
       NUDGE_TYPES.TXN_NUDGE,
       NUDGE_TYPES.APP_UPDATE_NUDGE,
-      NUDGE_TYPES.MISSION_NUDGE
+      NUDGE_TYPES.MISSION_NUDGE,
+      NUDGE_TYPES.MY_NEW_TICKET_NUDGE,
+      NUDGE_TYPES.MY_EXPIRING_TICKET_NUDGE
     ]
     const sortedList = [...list]
     sortedList.sort((item1, item2) => typeOrder.indexOf(item1.nudgeType) - typeOrder.indexOf(item2.nudgeType))
@@ -59,6 +64,29 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
   useEffect(() => {
     store.ResponsibleGamingStore.PokerBreakStore.getFireStoreData()
   }, [userFirestoreData])
+
+  useEffect(() => {
+    setNudgeList(prevNudgeList => {
+      let homeNudge = [...prevNudgeList]
+      const updateNudge = (shouldShow: boolean, nudgeType: string): void => {
+
+        const exists = homeNudge.some(item => item.nudgeType === nudgeType)
+        if (shouldShow && !exists) {
+          trackEventCleverTap(TRACK_EVENTS.MY_TICKETS_NUDGE_APPEARED, store.AuthStore, {
+            nudge_type: nudgeType
+          })
+          homeNudge.push({ nudgeType })
+        } else if (!shouldShow && exists) {
+          homeNudge = homeNudge.filter(item => item.nudgeType !== nudgeType)
+        }
+      }
+
+      updateNudge(showExpiringTicketNudge, NUDGE_TYPES.MY_EXPIRING_TICKET_NUDGE)
+      updateNudge(showNewTicketNudge, NUDGE_TYPES.MY_NEW_TICKET_NUDGE)
+
+      return sortList(homeNudge)
+    })
+  }, [showExpiringTicketNudge, showNewTicketNudge])
 
   useEffect(() => {
     setNudgeList((prevNudgeList) => {
@@ -149,6 +177,14 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
       if (filterArr.length > 0) {
         carouselRef.current?.prev()
       }
+    } else if (
+      [NUDGE_TYPES.MY_EXPIRING_TICKET_NUDGE, NUDGE_TYPES.MY_NEW_TICKET_NUDGE].includes(data.type) &&
+      [NUDGE_TYPES.MY_EXPIRING_TICKET_NUDGE, NUDGE_TYPES.MY_NEW_TICKET_NUDGE].includes(nudgeList[nudgeList.length - 1].nudgeType)
+    ) {
+      data.type === NUDGE_TYPES.MY_EXPIRING_TICKET_NUDGE
+        ? store.UserTicketsV2Store.updateExpiringTicketNudge(false)
+        : store.UserTicketsV2Store.updateNewTicketNudge(false)
+      carouselRef.current?.prev()
     }
   }
 
@@ -198,6 +234,8 @@ export const HomeScreenNudges: React.FunctionComponent<HomeScreenNudgesProps> = 
                 )
               } else if (item?.nudgeType === NUDGE_TYPES.BLOCK) {
                 return <AccountBlockedNudge />
+              } else if ([NUDGE_TYPES.MY_EXPIRING_TICKET_NUDGE, NUDGE_TYPES.MY_NEW_TICKET_NUDGE].includes(item?.nudgeType) && myTicketsV2Enabled) {
+                return <MyTicketsNudge onCloseNudge={onCloseNudge} type={item?.nudgeType} />
               }
               return <></>
             }}

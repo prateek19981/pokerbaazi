@@ -240,7 +240,8 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = (props) => {
     registeredTourneyList,
     lobbyType = LOBBY_TYPE.TOURNEY,
     onlyCompleted = false,
-    isNewListing = false
+    isNewListing = false,
+    isTicketOtherList = false
   } = props
 
   const store = useStores()
@@ -507,11 +508,11 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = (props) => {
         emptyListTitle={translate('emptyStateMessages.noTournamentsAvailableHeading')}
         emptyListMessage={translate('emptyStateMessages.noTournamentsAvailableText')}
         ListHeaderComponent={HeaderComponent as JSX.Element}
-        ListFooterComponent={Device.isFree || onlyCompleted ? null : <FooterComponent lobbyType={lobbyType} />}
+        ListFooterComponent={Device.isFree || onlyCompleted || isTicketOtherList ? null : <FooterComponent lobbyType={lobbyType} />}
         loaderComponent={
           config.ENABLE_SHIMMER_PLACEHOLDER
             ? (
-              <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
+              <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={[styles.ShimmerPlaceholderContainer, isTicketOtherList && styles.ShimmerPlaceholderPadding]} />
             )
             : null
         }

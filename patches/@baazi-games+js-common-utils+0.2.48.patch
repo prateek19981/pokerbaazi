@@ -1,0 +1,68 @@
+diff --git a/node_modules/@baazi-games/js-common-utils/src/date.ts b/node_modules/@baazi-games/js-common-utils/src/date.ts
+index 3762763..beda407 100644
+--- a/node_modules/@baazi-games/js-common-utils/src/date.ts
++++ b/node_modules/@baazi-games/js-common-utils/src/date.ts
+@@ -39,15 +39,20 @@ export enum COUNTDOWN_FORMAT {
+   ms = 'm:s',
+   // 20H:30M
+   HM = 'H:M',
++  // 20h:30m
++  HM_SMALL = 'H:M:SMALL',
+   // 20 Hours:30 Minutes
+   HM_FULL = 'H:M_FULL',
+   // 20D:30H:40M
+   DHM = 'D:H:M',
+   // 20 days:30 Hours: 40 Minutes
+-  DHM_FULL = 'D:H:M_FULL'
++  DHM_FULL = 'D:H:M_FULL',
++  HM_FULL_TEXT = 'H:M_FULL_TEXT',
+ }
+ 
+ export enum DATE_FORMAT {
++  // 2 April, 2025 at 18:30
++  D_MMMM_YYYY_at_HH_mm = 'D MMMM, YYYY [at] HH:mm',
+   // Jan 24, 2022 08:47
+   MMM_DD_YYYY_HHmm = 'MMM DD, YYYY HH:mm',
+   // 2022-01-24 08:47:24
+@@ -266,6 +271,7 @@ const DATE_FORMAT_VALUES = {
+   "DD/MM/YYYY": 1,
+   "DD MMM, h:mm A": 1,
+   "DD MMM YYYY": 1,
++  "D MMMM, YYYY [at] HH:mm": 1,
+   "Do MMM [at] h:mmA": 1
+ }
+ 
+@@ -426,6 +432,14 @@ export const formatDateRange = (startDateTime: string, endDateTime: string) => {
+   }
+ }
+ 
++export const getTimeStamp = (date: Date | string | number): string => {
++  return moment(date).format('x')
++}
++
++export const getCurrentTimeStamp = (): string => {
++  return moment().format('x')
++}
++
+ export const getCountDownTime = (date: string | number, format = DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) => {
+   const timeInMillis = Number(typeof date === 'number' ? date : getMillis(date, format))
+   const millisRemaining = timeInMillis - Date.now()
+@@ -620,12 +634,18 @@ export const getCountDownInDHMSFormat = (millis: number,  format = COUNTDOWN_FOR
+   if (format === COUNTDOWN_FORMAT.HM) {
+     return `${hours}H:${minutes}M`
+   }
++  if( format === COUNTDOWN_FORMAT.HM_SMALL) {
++    return `${hours}h:${minutes}m`
++  }
+   if (format === COUNTDOWN_FORMAT.HM_FULL) {
+     return `${hours} Hours:${minutes} Minutes`
+   }
+   if (format === COUNTDOWN_FORMAT.DHM_FULL) {
+     return `${days} Days:${hours} Hours:${minutes} Minutes`
+   }
++  if (format === COUNTDOWN_FORMAT.HM_FULL_TEXT) {
++    return `${hours}hr ${minutes} mins`
++  }
+   if (format === COUNTDOWN_FORMAT.DHM){
+     return `${days}D:${hours}H:${minutes}M`
+   }

@@ -125,6 +125,7 @@ export enum GAME_LIST_TYPE {
   SUPER_HOLDEM = 'superHoldem',
   BOMB_POT = 'bombPot',
   RECENTLY_PLAYED = 'recentlyPlayed',
+  TICKET_OTHER_TOURNEY = 'ticketOtherTourney'
 }
 
 export const LOBBY_LIST_TYPE = {

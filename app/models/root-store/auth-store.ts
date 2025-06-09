@@ -679,6 +679,7 @@ const authSessionActions = (self: any) => ({
       self.rootStore.PaymentStore.clearPaymentData()
       self.rootStore.AICStore.resetAICStoreData()
       self.rootStore.PSLStore.clearPSLStore()
+      self.rootStore.UserTicketsV2Store.reset()
       self.rootStore.OtpStore.clearOtpData()
       self.rootStore.BiometricsStore.toggleBiometrics(false, false)
       self.rootStore.PokerTables.exitAllTables(false)
@@ -693,16 +694,15 @@ const authSessionActions = (self: any) => ({
       self.rootStore.ReferralStore.clearStore()
       self.rootStore.PokerTables.clearPlayerNotes()
       self.rootStore.HomeTourneyDetailsV2.removeAllTourneys()
-      self.rootStore.PokerShuffledStore.resetStore()
       self.rootStore.NPSStore.resetNPSData()
     } catch (error) {
+      console.log('Error', error)
       Logger.log(error)
     }
   },
 
   logout: flow(function *() {
     ChatBot.logout()
-
     self.clearUserSessionData()
 
     self.rootStore.appResetSession()

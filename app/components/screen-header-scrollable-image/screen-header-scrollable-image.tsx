@@ -21,6 +21,7 @@ export interface ScreenHeaderScrollableProps extends ScreenHeaderProps {
   stickyTabs?: React.ReactNode
   tabsThreshold?: number
   containerBackgroundColor?: ColorValue
+  fadeBackground?: boolean
 }
 
 const ScreenHeaderScrollableComponent: FC<ScreenHeaderScrollableProps> = (props) => {
@@ -35,7 +36,8 @@ const ScreenHeaderScrollableComponent: FC<ScreenHeaderScrollableProps> = (props)
     fadeTitleOnScroll = false,
     stickyTabs,
     tabsThreshold = dividerOffset,
-    containerBackgroundColor = colors.palette.black00
+    containerBackgroundColor = colors.palette.black00,
+    fadeBackground = false
   } = props
 
   const headerAnimatedStyle = useAnimatedStyle(() => {
@@ -67,7 +69,7 @@ const ScreenHeaderScrollableComponent: FC<ScreenHeaderScrollableProps> = (props)
   const containerBackgroundStyle = useAnimatedStyle(
     () => ({
       backgroundColor: scrollY.value > 0 ? containerBackgroundColor : colors.palette.transparent
-    }), [])
+    }), [containerBackgroundColor])
 
   const TitleComponent = useMemo(() =>
     fadeTitleOnScroll && props.title?.length !== undefined && props.title?.length > 0
@@ -83,7 +85,7 @@ const ScreenHeaderScrollableComponent: FC<ScreenHeaderScrollableProps> = (props)
   return (
     <View style={[styles.HeaderBackgroundContainer, scrollableHeaderContainerStyle]}>
       <Reanimated.View style={[styles.HeaderBackground, scrollableHeaderBackgroundStyle, headerAnimatedStyle]} />
-      <Reanimated.View style={containerBackgroundStyle}>
+      <Reanimated.View style={!fadeBackground ? containerBackgroundStyle : {}}>
         <ScreenHeader containerStyle={styles.HeaderContainer} {...props} centerComponent={TitleComponent} />
       </Reanimated.View>
       {stickyTabs && <Reanimated.View style={tabsAnimatedStyle}>{stickyTabs}</Reanimated.View>}

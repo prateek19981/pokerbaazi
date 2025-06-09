@@ -47,15 +47,18 @@ const FirstPrizeTicket: FC<IFirstPrizeTicketProps> = (props) => {
   )
 }
 
-const FirstPrizeAmount = ({ firstRankPrize, isPoints }): JSX.Element | null => {
+const FirstPrizeAmount = ({ firstRankPrize, isPoints, showImage }): JSX.Element | null => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   if (!firstRankPrize) return null
 
   return (
     <>
-      <CustomImage style={styles.FirstPrizeIcon} source={getImage('first_rank_icon_yellow_fill')} />
-      <CustomFastText style={styles.FirstPrizeText}>{`${isPoints ? '' : '₹'}${convertNumberToCommasKLC(firstRankPrize, false, true, true)}${isPoints ? ' (pts)' : ''}`}</CustomFastText>
+      {
+        !showImage && <CustomImage style={styles.FirstPrizeIcon} source={getImage('first_rank_icon_yellow_fill')} />
+      }
+
+      <CustomFastText style={[styles.FirstPrizeText, showImage && styles.MarginLeft]}>{`${isPoints ? '' : '₹'}${convertNumberToCommasKLC(firstRankPrize, false, true, true)}${isPoints ? ' (pts)' : ''}`}</CustomFastText>
     </>
   )
 }
@@ -166,6 +169,7 @@ interface BottomContainerDataProps {
   isNewListing?: boolean
   tourney: TourneyType
   onPress: (tourney: TourneyType, initialTabName?: TourneyDetailsTabName) => void
+  dimmed?: boolean
 }
 
 const BottomContainerDataComponent: FC<BottomContainerDataProps> = (props) => {
@@ -175,7 +179,7 @@ const BottomContainerDataComponent: FC<BottomContainerDataProps> = (props) => {
   const store = useStores()
   const { timeHelperTemplate = '', timeHelperTemplateReplaceKey = '' } = store.AppStaticConfigStore.tournamentConfig
 
-  const { prize, testID, isNewListing = false, tourney, onPress } = props
+  const { prize, testID, isNewListing = false, tourney, onPress, dimmed } = props
 
   const { status = 0, firstRankPrize, isPrizeTicket, completionTime, isMultiDay = false, satelliteCount = 0, isFinalDay = false } = tourney
 
@@ -191,9 +195,9 @@ const BottomContainerDataComponent: FC<BottomContainerDataProps> = (props) => {
   return (
     <View style={styles.CardBottomContainer}>
       <View testID={`${testID}-footer-left`} style={styles.CardBottomFirstPrize}>
-        {isPrizeTicket
+        {isPrizeTicket && !dimmed
           ? <FirstPrizeTicket prize={prize} isMultiDay={isMultiDay} />
-          : <FirstPrizeAmount firstRankPrize={firstRankPrize} isPoints={isPSLTourney}/>
+          : <FirstPrizeAmount firstRankPrize={firstRankPrize} isPoints={isPSLTourney} showImage={dimmed}/>
         }
       </View>
       <View testID={`${testID}-footer-right`} style={styles.CardBottomRightContainer}>

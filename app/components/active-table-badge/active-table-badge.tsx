@@ -136,7 +136,11 @@ const NormalScreens = [
   'Cash Game Limit',
   'OFP Game Limit',
   'BaaziCare',
-  'MoneyMakerWinnersGallery'
+  'MoneyMakerWinnersGallery',
+  'Active Tickets',
+  'Past Tickets',
+  'Ticket',
+  'History'
 ]
 
 const MinimisedScreens = [
@@ -261,7 +265,6 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   const activeTablesCount = openTables.length
   const isUserTurn = openTables.filter((table) => table.userTabTimer).length > 0
-
   const hasCustomBottomSpace = Object.keys(ScreensWithCustomBottomSpace).includes(currentRouteName)
   const isBottomTab = BottomTabScreens.includes(currentRouteName)
   const isAllowedScreen = isBottomTab || NormalScreens.includes(currentRouteName)

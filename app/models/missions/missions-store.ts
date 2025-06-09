@@ -102,6 +102,7 @@ const missionsActions = (self) => ({
         self.showDailyTaskModal && self.setShowDailyTaskNudge(true)
       }
       self.missionsCount = self.activeMissions?.missions.length || 0
+      return apiResp.msg
     } catch (error) {
       Logger.log(error)
     }

@@ -6,5 +6,6 @@ export interface TourneyListItemProps {
   onPress: (tourney: TourneyType, initialTabName?: TourneyDetailsTabName) => void
   style?: ViewStyle
   isNewListing: boolean
-  isHorizontalListItem: boolean
+  isHorizontalListItem?: boolean
+  dimmed?: boolean
 }

@@ -1,21 +1,18 @@
 import React, { FC, memo, useMemo } from 'react'
 import { View } from 'react-native'
-
 import { CustomPlotlineWidget, MissionsHomeProgressCard, PersonalisedTargetsHomeScreenTileV2, PSLWidget, RecentlyPlayedGames, SngListCompact, UpdateUsernameBanner } from '@components'
 import { HOME_SECTIONS } from '@constants'
-
 import { HomeScreenSectionBody } from '../home-screen-section-body'
 import { HomeScreenSectionHeader } from '../home-screen-section-header'
-
 import { HOME_BANNERS_MARGIN_H, styles } from './home-screen-section.styles'
 import { HomeScreenLeaderboard } from '../home-screen-leaderboard'
 import { HomeScreenKyc } from '../home-screen-kyc'
 import { HomeScreenFtd } from '../home-screen-ftd'
 import { SharedValue } from 'react-native-reanimated'
 import { HomeScreenOfcRewards } from '../home-screen-ofc-rewards'
-import { HomeScreenPoyLeaderboard } from '../home-screen-poy-leaderboard'
 import { AicHomeStrip, AicHomeTile } from '../home-screen-aic'
 import { TNChangesTile } from '../home-screen-tn-changes'
+import { MyTicketsWidget } from '../home-my-ticket'
 
 export interface HomeScreenSectionProps {
   section: HomeSectionType
@@ -219,6 +216,9 @@ const HomeScreenSectionComponent: FC<HomeScreenSectionProps> = (props) => {
 
       case HOME_SECTIONS.PSL_WIDGET:
         return <PSLWidget isPSLHome={false} containerStyle={section.sectionStyle}/>
+
+      case HOME_SECTIONS.MY_TICKETS:
+        return <MyTicketsWidget containerStyle={section.sectionStyle} />
 
       default:
         if (homeBanners[section.itemsKey]?.length || section.force) {

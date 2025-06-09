@@ -83,6 +83,7 @@ import { PersonalisedTargetModelV2 } from '../personalised-targets-v2'
 import { AwardsAndTrophiesModel } from '../trophy-cabinet'
 import { AICModel } from '../aic'
 import { PSLModel } from '../psl'
+import { UserTicketsV2Modal } from '../user-tickets-v2'
 
 const rootStoreProps = {
   VersionStore: types.optional(VersionModel, {}),
@@ -123,6 +124,7 @@ const rootStoreProps = {
 
   UserNotificationsStore: types.optional(UserNotificationsModel, {}),
   UserTicketsStore: types.optional(UserTicketsModel, {}),
+  UserTicketsV2Store: types.optional(UserTicketsV2Modal, {}),
   TwoFactorVerificationStore: types.optional(TwoFactorVerificationModel, {}),
   DeleteAccountStore: types.optional(DeleteAccountUserModel, {}),
   PokerSpecialSeriesStore: types.optional(PokerSpecialSeriesModel, {}),
@@ -168,7 +170,6 @@ const rootStoreProps = {
   TrophyCabinetStore: types.optional(AwardsAndTrophiesModel, {}),
   AICStore: types.optional(AICModel, {}),
   PSLStore: types.optional(PSLModel, {})
-
 }
 
 const rootStoreVolatileProps = () => ({

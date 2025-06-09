@@ -4,6 +4,6 @@
     "staging-test": false,
     "staging-prod": false
   },
-  "createFreeApp": true,
+  "createFreeApp": false,
   "onlyFreeApp": false
 }

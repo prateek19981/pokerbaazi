@@ -137,6 +137,11 @@ export * from './trophy-events'
 export * from './aic-congratulations'
 export * from './psl'
 
+//My Tickets
+export * from './my-ticket-details-v2'
+export * from './my-tickets'
+export * from './my-ticket-tourney-list'
+
 export const AllScreens = [
   // App Launch Screens
   'AppLaunchMain',
@@ -259,7 +264,9 @@ export const AllScreens = [
   //AIC
   'AicCongratulations',
   'PokerTvCategories',
-  'PokerTvSeriesGroup'
+  'PokerTvSeriesGroup',
+
+  'MyTicketTourneyList'
 
 ] as const
 export type ScreenType = (typeof AllScreens)[number]
@@ -481,6 +488,8 @@ const getScreenResource = (key: ScreenType): JSX.Element | null => {
       return require('./poker-tv-categories/poker-tv-categories').PokerTvCategories
     case 'PokerTvSeriesGroup':
       return require('./poker-tv-series-group/poker-tv-series-group').PokerTvSeriesGroup
+    case 'MyTicketTourneyList':
+      return require('./my-ticket-tourney-list/my-ticket-tourney-list').MyTicketTourneyList
     default:
       return null
   }

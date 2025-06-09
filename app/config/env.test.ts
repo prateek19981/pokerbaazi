@@ -136,5 +136,7 @@ export const coreEnv = {
   // Player Notes API
   PLAYER_NOTES_API: 'https://new-game-api.alphabetabox.com/notes',
 
-  API_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/tour'
+  API_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/tour',
+
+  MY_TICKETS_WEBVIEW: 'https://staticwebtest.alphabetabox.com/mytickets',
 }

@@ -13,4 +13,5 @@ export interface TourneysListProps {
   onlyCompleted?: boolean
   showSpecialHighlights?: boolean
   isNewListing?: boolean
+  isTicketOtherList?: boolean
 }

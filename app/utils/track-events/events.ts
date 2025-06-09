@@ -761,6 +761,22 @@ export const TRACK_EVENTS = {
   WITHDRAW_TDS_CARNIVAL_SPLASH_APPEARED: 'withdraw_tds_carnival_splash_appeared',
   WITHDRAW_TDS_WIDGET_INFO_ICON_CLICKED: 'withdraw_tds_widget_info_icon_clicked',
 
+  // My Tickets
+  MY_TICKETS_NUDGE_APPEARED: 'ticket_nudge_appeared',
+  MY_TICKETS_NUDGE_CLICKED: 'ticket_nudge_clicked',
+  MY_TICKETS_HOMEPAGE_CLICKED: 'ticket_homepage_clicked',
+  MY_TICKETS_HOME_QUESTION_MARK_CLICKED: 'ticket_home_question_mark_clicked',
+  MY_TICKETS_TAB_CLICKED: 'ticket_tabs_clicked',
+  MY_TICKETS_FILTERS_CLICKED: 'ticket_filters_clicked',
+  MY_TICKETS_FILTERS_APPLIED: 'ticket_filters_applied',
+  MY_TICKETS_SEARCH_CLICKED: 'ticket_search_clicked',
+  MY_TICKETS_CARD_CLICKED: 'ticket_card_clicked',
+  MY_TICKETS_DETAILS_TAB_CLICKED: 'ticket_details_tab_clicked',
+  MY_TICKETS_DETAILS_TOURNAMENT_CARD_CLICKED: 'ticket_details_tournament_card_clicked',
+  MY_TICKETS_DETAILS_REFUND_CLICKED: 'ticket_details_refund_clicked',
+  MY_TICKETS_REFUND_ACTION_CLICKED: 'ticket_refund_action_clicked',
+  MY_TICKETS_DETAILS_OTHER_TOURNAMENT_CLICKED: 'ticket_details_other_tournament_clicked',
+
   ...PERSONALISED_TARGET_EVENTS,
   ...PERSONALISED_TARGET_EVENTS_V2,
   ...TRUECALLER_EVENTS,

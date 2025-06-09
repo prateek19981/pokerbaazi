@@ -279,3 +279,7 @@ export * from './psl-status-badge'
 export * from './psl-time-label'
 export * from './skeleton-loader'
 export * from './app-feedback-modal'
+
+// My Tickets V2 Common Components
+
+export * from './custom-ticket-card'

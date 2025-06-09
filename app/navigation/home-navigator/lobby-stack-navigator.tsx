@@ -218,7 +218,6 @@ const LobbyTabsNavigator = !Device.isFull
   ? null
   : observer((props) => {
     const store = useStores()
-
     const homeBottomTabs = store.AppStaticConfigStore.bottomTabsConfigV5.tabs || DEFAULT_TABS
 
     return (
@@ -341,7 +340,7 @@ export const LobbyStackNavigator = !Device.isFull
       }
       return null
     }, [store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial, store.AuthStore.tutorialShow])
-
+    const { myTicketsV2Enabled } = store.AppStaticConfigStore?.myTicketsConfig || {}
     return (
       <>
         <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid} />
@@ -424,13 +423,19 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="CashLeaderboardListing" getComponent={() => Screens.CashLeaderboardListing} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="FTDBonusDetails" getComponent={() => Screens.FTDBonusDetails} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerMyInfo" getComponent={() => Screens.DrawerMyInfo} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerMyTickets" getComponent={() => Screens.DrawerMyTickets} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="DrawerMyTickets" getComponent={() => myTicketsV2Enabled ? Screens.MyTickets : Screens.DrawerMyTickets} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="DrawerMyTicketsDetails" getComponent={() => Screens.DrawerMyTicketsDetails} options={styles.mainScreenConfig}/>
           <LobbyStack.Screen name="PoyLeaderboard" getComponent={() => Screens.PoyLeaderboard} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PoyLeaderboardInfo" getComponent={() => Screens.PoyLeaderboardInfo} options={styles.mainScreenConfig} />
 
           <LobbyStack.Screen
-            name="DrawerMyTicketsDetails"
-            getComponent={() => Screens.DrawerMyTicketsDetails}
+            name="MyTicketDetails"
+            getComponent={() => Screens.MyTicketDetailsV2}
+            options={styles.mainScreenConfig}
+          />
+          <LobbyStack.Screen
+            name="MyTicketTourneyList"
+            getComponent={() => getScreen('MyTicketTourneyList')}
             options={styles.mainScreenConfig}
           />
           <LobbyStack.Screen
