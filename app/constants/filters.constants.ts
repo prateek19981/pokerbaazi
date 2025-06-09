@@ -73,7 +73,7 @@ export const CASH_TABLES_FILTERS = [
   { title: 'Hide Full', key: 'hideFullTables' }
 ]
 export const CASH_TABLES_FILTERS_WITHOUT_BOMB_POT = [
-  { title: '🔥 Turbo', key: 'turbo', icon: 'icon_turbo' },
+  { title: 'Turbo', key: 'turbo', icon: 'icon_turbo' },
   { title: 'Run It Twice', key: 'runItTwice', icon: 'rit' },
   { title: 'Run It Twice⁺¹', key: 'runItTwicePlusOne', icon: 'rit_plus_one' },
   { title: 'Hide Full', key: 'hideFullTables' }
