@@ -8,7 +8,6 @@ import { CustomFastText, CustomImage, CustomImageSource, CustomTouchableOpacity 
 import { AppHaptics, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { BottomSheetDefaultBackdropProps } from '@gorhom/bottom-sheet/lib/typescript/components/bottomSheetBackdrop/types'
-import Plotline from 'plotline-engage'
 
 export interface ToasterFooterButtonsInterface {
   text: string
@@ -99,7 +98,7 @@ export const BottomSheetDialog = (props: BottomSheetDialogProps) => {
     enablePanDownToClose = true,
     CustomContent = null,
     footerButtons = DefaultFooterButtons,
-    onAnimate: userOnAnimate
+    onChange: userOnChange
   } = props
 
   const memoizedSnapPoints = useMemo(() => snapPoints, [])
@@ -113,18 +112,16 @@ export const BottomSheetDialog = (props: BottomSheetDialogProps) => {
     bottomSheetRef.current?.close()
   }).current
 
-  const handleAnimate = useCallback(
-    (fromIndex: number, toIndex: number) => {
-      if (toIndex === -1) {
-        Plotline.setShouldDisablePlotline(false)
-      } else {
-        Plotline.setShouldDisablePlotline(true)
+  const handleSheetChange = useCallback(
+    (newIndex: number) => {
+      if (newIndex !== -1){
+        store.AppStateStore.onModalOpen()
       }
-      if (userOnAnimate && typeof userOnAnimate === 'function') {
-        userOnAnimate(fromIndex, toIndex)
+      if (userOnChange && typeof userOnChange === 'function') {
+        userOnChange(newIndex)
       }
     },
-    [userOnAnimate]
+    []
   )
 
   useEffect(() => {
@@ -162,6 +159,9 @@ export const BottomSheetDialog = (props: BottomSheetDialogProps) => {
     )
   }
 
+  useEffect(() => () => {
+    store.AppStateStore.onModalClose()
+  }, [])
   return (
     <View style={[styles.Container, parentContainerStyle]}>
       <BottomSheet
@@ -179,7 +179,7 @@ export const BottomSheetDialog = (props: BottomSheetDialogProps) => {
         enablePanDownToClose={enablePanDownToClose}
         containerStyle={containerStyle}
         style={style}
-        onAnimate={handleAnimate}
+        onChange={handleSheetChange}
       >
         {children || (
           <BottomSheetScrollView contentContainerStyle={contentContainerStyle}>

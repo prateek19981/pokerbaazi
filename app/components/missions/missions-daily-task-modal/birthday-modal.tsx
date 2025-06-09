@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useEffect, useState } from 'react'
+import React, { useMemo, useRef, useEffect, useState, useCallback } from 'react'
 import BottomSheet from '@gorhom/bottom-sheet'
 import { observer } from 'mobx-react-lite'
 import {
@@ -14,7 +14,6 @@ import { styles } from './birthday-modal.styles'
 import { MissionBirthdayAnimation } from '../mission-birthday-animation/mission-birthday-animation'
 import Reanimated, { useSharedValue, useAnimatedStyle, withTiming, withDelay } from 'react-native-reanimated'
 import { StyleSheet } from 'react-native'
-import Plotline from 'plotline-engage'
 
 export const BirthdayModal = observer(() => {
   const store = useStores()
@@ -27,10 +26,6 @@ export const BirthdayModal = observer(() => {
   const timeRemaining = new Date(birthdayMission.endTime).getTime() - new Date().getTime()
   const noOfDays = cooldownDaysCalculator(birthdayMission.endTime)
   const isShowTimer = noOfDays < 0 ? false : timeRemaining > 0
-
-  const closeModal = () => {
-    bottomSheetRef.current?.close()
-  }
 
   const onClose = () => {
     store.MissionsStore.setShowBirthdayTaskModal(false)
@@ -60,14 +55,6 @@ export const BirthdayModal = observer(() => {
     opacity: modalOpacity.value
   }))
 
-  const onAnimate = (fromIndex, toIndex) => {
-    if (toIndex === -1) {
-      Plotline.setShouldDisablePlotline(false)
-    } else {
-      Plotline.setShouldDisablePlotline(true)
-    }
-  }
-
   const ListHeader = useMemo(() => (
     <CustomReAnimatedView style={[styles.HeaderContainer, animatedStylesModal]}>
       <CustomFastText style={styles.HeaderText}>Exclusive Birthday Offer!</CustomFastText>
@@ -76,6 +63,19 @@ export const BirthdayModal = observer(() => {
       </CustomFastText>
     </CustomReAnimatedView>
   ), [userName])
+
+  const handleSheetChange = useCallback(
+    (newIndex: number) => {
+      if (newIndex !== -1){
+        store.AppStateStore.onModalOpen()
+      }
+    },
+    []
+  )
+
+  useEffect(() => () => {
+    store.AppStateStore.onModalClose()
+  }, [])
 
   if (showBirthdayTaskModal) {
     return (
@@ -87,7 +87,7 @@ export const BirthdayModal = observer(() => {
           onClose={onClose}
           enablePanDownToClose={true}
           snapPoints={['100%']}
-          onAnimate={onAnimate}
+          onChange={handleSheetChange}
         >
           <CustomTouchableOpacity onPress={onClose} style={styles.AbsoluteBackdrop} />
           <CustomView style={styles.Container}>
@@ -95,7 +95,7 @@ export const BirthdayModal = observer(() => {
             <CustomImageBackground source={require('./assets/bg.png')} resizeMode='stretch'>
               {ListHeader}
               <CustomReAnimatedView style={[styles.ImageBackgroundStyle, animatedStylesModal]}>
-                <MissionsDailyTaskCard mission={birthdayMission} isBirthdayMission={isBirthdayMission} onActionComplete={closeModal} showTimer={isShowTimer} />
+                <MissionsDailyTaskCard mission={birthdayMission} isBirthdayMission={isBirthdayMission} onActionComplete={onClose} showTimer={isShowTimer} />
               </CustomReAnimatedView>
               <CustomView style={styles.AnimationView} pointerEvents={isAnimationComplete ? 'none' : 'auto'}>
                 <MissionBirthdayAnimation />

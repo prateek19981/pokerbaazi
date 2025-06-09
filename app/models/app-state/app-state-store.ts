@@ -22,6 +22,7 @@ import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { RootViewsType, withRootStore } from '../extensions'
 import { PokerTableType } from '../poker-tables'
 import { IAICMemberData } from '../aic/aic.ts'
+import Plotline from 'plotline-engage'
 
 const APP_SESSION_DURATION = 1800000
 
@@ -162,6 +163,8 @@ type AppStateVolatileType = {
   totalPlayersOGE: number
   totalPlayersNGE: number
   totalPlayersNGECash: number
+  openModalCount: number
+  timerid: ReturnType<typeof setTimeout> | null
 }
 
 type AppStateViewsType = {
@@ -305,12 +308,38 @@ type AppStateActionsType = ModelActions & {
   setFlopDelay: (value: number) => void
   setFlopSpread: (value: number) => void
   setTurnFlip: (value: number) => void
+
+  onModalOpen: (tag?: string) => void
+  onModalClose: (tag?: string) => void
   // END: Temporary for dynamic board card delays and speeds
 }
 
 export type AppStateModelType = RootViewsType & AppStatePropsType & AppStateVolatileType & AppStateViewsType & AppStateActionsType
 
 const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
+
+  onModalOpen: (tag?: string): void => {
+    if (tag === 'ToasterSnackbar'){
+      return
+    }
+    self.openModalCount += 1
+    clearTimeout(self.timerid)
+    if (self.openModalCount >= 1){
+      Plotline.setShouldDisablePlotline(true)
+    }
+  },
+  onModalClose: (tag?: string): void => {
+    if (tag === 'ToasterSnackbar'){
+      return
+    }
+    self.openModalCount = Math.max(0, self.openModalCount - 1)
+    clearTimeout(self.timerid)
+    if (self.openModalCount == 0){
+      self.timerid =  setTimeout(() => {
+        Plotline.setShouldDisablePlotline(false)
+      }, 1000)
+    }
+  },
   // START: Temporary for dynamic board card delays and speeds
   setFlopFlip: (value: number): void => {
     self.flopFlip = value
@@ -1399,5 +1428,7 @@ export const AppStateModel = types
     isHomeAudioPlayed: false,
     totalPlayersNGE: 0,
     totalPlayersNGECash: 0,
-    totalPlayersOGE: 0
+    totalPlayersOGE: 0,
+    openModalCount: 0,
+    timerid: null as ReturnType<typeof setTimeout> | null
   }))

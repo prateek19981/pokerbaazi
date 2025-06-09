@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import BottomSheet, { BottomSheetFlatList } from '@gorhom/bottom-sheet'
 import { observer } from 'mobx-react-lite'
@@ -12,7 +12,6 @@ import {
 import { TRACK_EVENTS, trackEventCleverTap, images } from '@utils'
 import { useStores } from '@models'
 import { styles } from './missions-daily-task-modal.styles'
-import Plotline from 'plotline-engage'
 
 const keyExtractor = (item: { id: any }, index: any) => `missions-active-tab-item-${item.id}-${index}`
 const ListEmpty = React.memo(() => <View style={styles.Loading}><ActivityIndicator size={'large'}/></View>)
@@ -24,22 +23,23 @@ export const MissionsDailyTaskModal = observer(() => {
   const missions = activeMissions?.missions
   const bottomSheetRef = useRef<BottomSheet>(null)
 
-  const closeModal = () => {
-    trackEventCleverTap(TRACK_EVENTS.MILESTONE_SCREEN_CLOSE, store.AuthStore, { screen_name: 'Daily Task UI' })
-    bottomSheetRef.current?.close()
-  }
-
   const onClose = () => {
     store.MissionsStore.setShowDailyTaskModal(false)
   }
 
-  const onAnimate = (fromIndex, toIndex) => {
-    if (toIndex === -1) {
-      Plotline.setShouldDisablePlotline(false)
-    } else {
-      Plotline.setShouldDisablePlotline(true)
-    }
+  const closeModal = () => {
+    trackEventCleverTap(TRACK_EVENTS.MILESTONE_SCREEN_CLOSE, store.AuthStore, { screen_name: 'Daily Task UI' })
+    onClose()
   }
+
+  const handleSheetChange = useCallback(
+    (newIndex: number) => {
+      if (newIndex !== -1){
+        store.AppStateStore.onModalOpen()
+      }
+    },
+    []
+  )
 
   const ListHeader = useMemo(() => (
     <CustomView style={styles.HeaderContainer}>
@@ -53,6 +53,10 @@ export const MissionsDailyTaskModal = observer(() => {
 
   const renderItem = useRef(({ item }) => (<MissionsDailyTaskCard mission={item} onActionComplete={closeModal} showTimer={true} />)).current
 
+  useEffect(() => () => {
+    store.AppStateStore.onModalClose()
+  }, [])
+
   if (showDailyTaskModal && isMissionEnabledForUser && missions?.length) {
     return (
       <BottomSheet
@@ -62,7 +66,7 @@ export const MissionsDailyTaskModal = observer(() => {
         onClose={onClose}
         enablePanDownToClose={true}
         snapPoints={['100%']}
-        onAnimate={onAnimate}
+        onChange={handleSheetChange}
       >
         <CustomTouchableOpacity onPress={onClose} style={styles.AbsoluteBackdrop} />
         <CustomView style={styles.Container} >

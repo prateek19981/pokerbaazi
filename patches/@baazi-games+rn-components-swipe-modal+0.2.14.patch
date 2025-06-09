@@ -1,0 +1,268 @@
+diff --git a/node_modules/@baazi-games/rn-components-swipe-modal/src/components/swipe-modal/swipe-modal.animated.tsx b/node_modules/@baazi-games/rn-components-swipe-modal/src/components/swipe-modal/swipe-modal.animated.tsx
+index 431fcf8..b4fcb94 100644
+--- a/node_modules/@baazi-games/rn-components-swipe-modal/src/components/swipe-modal/swipe-modal.animated.tsx
++++ b/node_modules/@baazi-games/rn-components-swipe-modal/src/components/swipe-modal/swipe-modal.animated.tsx
+@@ -15,7 +15,6 @@ import { Device } from '@baazi-games/rn-utils-device'
+ import { ModalAnimation, SwipeModalProps, SwipeModalRef } from '../../swipe-modal.props'
+ import { styles } from './swipe-modal.styles'
+ import { Header } from "../header/header"
+-import { Plotline } from '../plotline/index'
+ 
+ export const SwipeModalAnimated = memo(forwardRef((props: SwipeModalProps, ref: Ref<SwipeModalRef>) => {
+   const {
+@@ -54,7 +53,10 @@ export const SwipeModalAnimated = memo(forwardRef((props: SwipeModalProps, ref:
+     headerContainerStyle,
+     headerTitleStyle,
+     modalWidth = Math.min(Device.screenWidth * 0.8, 350),
+-    springConfig = {}
++    springConfig = {},
++    onOpen,
++    onClose,
++    tag
+   } = props
+   const horizontal = slideDirection === 'left' || slideDirection === 'right'
+   const isReversed = slideDirection === 'left' || slideDirection === 'top'
+@@ -116,8 +118,8 @@ export const SwipeModalAnimated = memo(forwardRef((props: SwipeModalProps, ref:
+   const show = useCallback(() => {
+     if (!_isVisible.current) {
+       _isVisible.current = true
+-      if(Platform.OS != 'web'){
+-        Plotline.setShouldDisablePlotline(true)
++      if(Platform.OS != 'web' && onOpen){
++        onOpen(tag)
+       }
+       containerRef.current && containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+       onModalOpening && onModalOpening()
+@@ -157,10 +159,10 @@ export const SwipeModalAnimated = memo(forwardRef((props: SwipeModalProps, ref:
+   const hide = useCallback(() => {
+     if (_isVisible.current) {
+       _isVisible.current = false
+-      if(Platform.OS != 'web'){
+-        Plotline.setShouldDisablePlotline(false)
+-      }
+       onModalClosing && onModalClosing()
++      if(Platform.OS != 'web' && onClose){
++        onClose(tag)
++      }
+ 
+       if (inOutAnimation === ModalAnimation.NONE) {
+         animatedSlide.setValue(0)
+@@ -203,9 +205,6 @@ export const SwipeModalAnimated = memo(forwardRef((props: SwipeModalProps, ref:
+ 
+   const handleOnBackdropPress = useCallback((_: GestureResponderEvent) => {
+     backdropPressed.current = true
+-    if(Platform.OS != 'web'){
+-      Plotline.setShouldDisablePlotline(false)
+-    }
+     if (onBackdropPress) {
+       onBackdropPress()
+     }
+@@ -217,6 +216,14 @@ export const SwipeModalAnimated = memo(forwardRef((props: SwipeModalProps, ref:
+ 
+   useImperativeHandle(ref, () => ({ show, hide, setAnimationDuration }))
+ 
++  useEffect(()=>{
++    return ()=>{
++      if(_isVisible.current && onClose){
++        onClose(tag)
++      }
++    }
++    },[])
++
+   return (
+     <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && styles.ContainerOpacity]}>
+       <TouchableWithoutFeedback onPress={onBackdropPress ? handleOnBackdropPress : undefined}>
+diff --git a/node_modules/@baazi-games/rn-components-swipe-modal/src/components/swipe-modal/swipe-modal.nonanimated.tsx b/node_modules/@baazi-games/rn-components-swipe-modal/src/components/swipe-modal/swipe-modal.nonanimated.tsx
+index c6e70be..4f1c0aa 100644
+--- a/node_modules/@baazi-games/rn-components-swipe-modal/src/components/swipe-modal/swipe-modal.nonanimated.tsx
++++ b/node_modules/@baazi-games/rn-components-swipe-modal/src/components/swipe-modal/swipe-modal.nonanimated.tsx
+@@ -4,7 +4,6 @@ import { SwipeModalProps, SwipeModalRef } from '../../swipe-modal.props'
+ import { styles } from './swipe-modal.styles'
+ import { Device } from "@baazi-games/rn-utils-device"
+ import { Header } from "../header/header"
+-import { Plotline } from '../plotline/index'
+ 
+ export const SwipeModalNonAnimated = memo(forwardRef((props: SwipeModalProps, ref:Ref<SwipeModalRef>) => {
+   const {
+@@ -35,7 +34,10 @@ export const SwipeModalNonAnimated = memo(forwardRef((props: SwipeModalProps, re
+     loaderColor = '#9D9999',
+     headerContainerStyle,
+     headerTitleStyle,
+-    modalWidth = Math.min(Device.screenWidth * 0.8, 350)
++    modalWidth = Math.min(Device.screenWidth * 0.8, 350),
++    onOpen,
++    onClose,
++    tag
+   } = props
+ 
+   const isSameReference = onModalHide === onBackdropPress
+@@ -51,8 +53,8 @@ export const SwipeModalNonAnimated = memo(forwardRef((props: SwipeModalProps, re
+   const show = useCallback(async () => {
+     if (!_isVisible.current) {
+       _isVisible.current = true
+-      if(Platform.OS != 'web'){
+-        Plotline.setShouldDisablePlotline(true)
++      if(Platform.OS != 'web' && onOpen){
++        onOpen(tag)
+       }
+       containerRef?.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+       backdropRef?.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+@@ -64,9 +66,9 @@ export const SwipeModalNonAnimated = memo(forwardRef((props: SwipeModalProps, re
+   const hide = useCallback(async () => {
+     if (_isVisible.current) {
+       _isVisible.current = false
+-      if(Platform.OS != 'web'){
+-       Plotline.setShouldDisablePlotline(false)
+-      }
++      if(Platform.OS != 'web' && onClose){
++          onClose(tag)
++        }
+       onModalClosing && onModalClosing()
+       if (!isSameReference) {
+         onModalHide && onModalHide()
+@@ -79,9 +81,6 @@ export const SwipeModalNonAnimated = memo(forwardRef((props: SwipeModalProps, re
+ 
+   const handleOnBackdropPress = useCallback((_: GestureResponderEvent) => {
+     backdropPressed.current = true
+-    if(Platform.OS != 'web'){
+-      Plotline.setShouldDisablePlotline(false)
+-    }
+     if (onBackdropPress) {
+       onBackdropPress()
+     }
+@@ -93,6 +92,14 @@ export const SwipeModalNonAnimated = memo(forwardRef((props: SwipeModalProps, re
+ 
+   useImperativeHandle(ref, () => ({ show, hide, setAnimationDuration }))
+ 
++  useEffect(()=>{
++    return ()=>{
++      if(_isVisible.current && onClose){
++            onClose(tag)
++      }
++    }
++  },[])
++
+   return (
+     <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && styles.ContainerOpacity]}>
+       <Pressable ref={backdropRef} style={[styles.ModalBackground, { backgroundColor: backdropColor }]} onPress={(onBackdropPress && handleOnBackdropPress) || null} />
+diff --git a/node_modules/@baazi-games/rn-components-swipe-modal/src/components/swipe-modal/swipe-modal.reanimated.tsx b/node_modules/@baazi-games/rn-components-swipe-modal/src/components/swipe-modal/swipe-modal.reanimated.tsx
+index f5b8c10..f58b1f4 100644
+--- a/node_modules/@baazi-games/rn-components-swipe-modal/src/components/swipe-modal/swipe-modal.reanimated.tsx
++++ b/node_modules/@baazi-games/rn-components-swipe-modal/src/components/swipe-modal/swipe-modal.reanimated.tsx
+@@ -7,7 +7,6 @@ import { Device } from '@baazi-games/rn-utils-device'
+ import { ModalAnimation, SwipeModalProps, SwipeModalRef } from '../../swipe-modal.props'
+ import { styles } from './swipe-modal.styles'
+ import { Header } from '../header/header'
+-import { Plotline } from '../plotline/index'
+ 
+ const FLICK_VELOCITY = 300
+ 
+@@ -49,7 +48,10 @@ export const SwipeModalReanimated = memo(forwardRef((props: SwipeModalProps, ref
+     headerContainerStyle,
+     headerTitleStyle,
+     modalWidth = Math.min(Device.screenWidth * 0.8, 350),
+-    springConfig = {}
++    springConfig = {},
++    onOpen,
++    onClose,
++    tag
+   } = props
+   const horizontal = slideDirection === 'left' || slideDirection === 'right'
+   const isReversed = slideDirection === 'left' || slideDirection === 'top'
+@@ -118,8 +120,8 @@ export const SwipeModalReanimated = memo(forwardRef((props: SwipeModalProps, ref
+   const show = useCallback(async () => {
+     if (!_isVisible.current) {
+       _isVisible.current = true
+-      if(Platform.OS != 'web'){
+-        Plotline.setShouldDisablePlotline(true)
++      if(Platform.OS != 'web' && onOpen){
++        onOpen(tag)
+       }
+       // for android when switching display from flex -> none -> flex, the view's reordering can also change the
+       // underlying zIndex, thus adding this to ensure zIndex of modal when retriggered must always be a higher value.
+@@ -146,9 +148,9 @@ export const SwipeModalReanimated = memo(forwardRef((props: SwipeModalProps, ref
+   const hide = useCallback(async () => {
+     if (_isVisible.current) {
+       _isVisible.current = false
+-      if(Platform.OS != 'web'){
+-        Plotline.setShouldDisablePlotline(false)
+-      }
++      if(Platform.OS != 'web' && onClose){
++        onClose(tag)
++       }
+       onModalClosing && onModalClosing()
+ 
+       if (inOutAnimation === ModalAnimation.NONE) {
+@@ -186,9 +188,6 @@ export const SwipeModalReanimated = memo(forwardRef((props: SwipeModalProps, ref
+ 
+   const handleOnBackdropPress = useCallback((_: GestureResponderEvent) => {
+     backdropPressed.current = true
+-    if(Platform.OS != 'web'){
+-      Plotline.setShouldDisablePlotline(false)
+-    }
+     if (onBackdropPress) {
+       onBackdropPress()
+     }
+@@ -213,6 +212,14 @@ export const SwipeModalReanimated = memo(forwardRef((props: SwipeModalProps, ref
+     })
+   , [])
+ 
++  useEffect(()=>{
++    return ()=>{
++      if(_isVisible.current && onClose){
++        onClose(tag)
++      }
++    }
++  },[])
++
+   return (
+     <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && styles.ContainerOpacity]}>
+       <TouchableWithoutFeedback onPress={onBackdropPress ? handleOnBackdropPress : undefined}>
+diff --git a/node_modules/@baazi-games/rn-components-swipe-modal/src/swipe-modal.props.ts b/node_modules/@baazi-games/rn-components-swipe-modal/src/swipe-modal.props.ts
+index 266575a..02b0643 100644
+--- a/node_modules/@baazi-games/rn-components-swipe-modal/src/swipe-modal.props.ts
++++ b/node_modules/@baazi-games/rn-components-swipe-modal/src/swipe-modal.props.ts
+@@ -221,4 +221,8 @@ export interface SwipeModalProps {
+ 
+   springConfig?: object
+ 
++  onOpen?: (tag? : string) => void
++
++  onClose?:(tag? : string) => void
++
+ }
+diff --git a/node_modules/@baazi-games/rn-components-swipe-modal/src/swipe-modal.tsx b/node_modules/@baazi-games/rn-components-swipe-modal/src/swipe-modal.tsx
+index 63e0aec..4053286 100644
+--- a/node_modules/@baazi-games/rn-components-swipe-modal/src/swipe-modal.tsx
++++ b/node_modules/@baazi-games/rn-components-swipe-modal/src/swipe-modal.tsx
+@@ -2,14 +2,27 @@ import React, { forwardRef, memo, Ref } from 'react'
+ import { SwipeModalAnimated, SwipeModalNonAnimated, SwipeModalReanimated } from "./components"
+ import { ModalType, SwipeModalProps, SwipeModalRef } from './swipe-modal.props'
+ 
++let onOpen: ModalCallback = () => {}
++let onClose: ModalCallback = () => {}
++ 
++export function configureModalCallbacks(
++  callbacks: { onOpen?: ModalCallback; onClose?: ModalCallback }
++) {
++  if (callbacks.onOpen)  onOpen  = callbacks.onOpen
++  if (callbacks.onClose) onClose = callbacks.onClose
++}
++
+ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref: Ref<SwipeModalRef>) => {
+   const { modalType = ModalType.REANIMATED } = props
+ 
++
+   if (modalType === ModalType.REANIMATED) {
+-    return <SwipeModalReanimated {...props} ref={ref} />
++    return <SwipeModalReanimated {...props} ref={ref} onOpen={onOpen} onClose={onClose}/>
+   } else if (modalType === ModalType.ANIMATED) {
+-    return <SwipeModalAnimated {...props} ref={ref} />
++    return <SwipeModalAnimated {...props} ref={ref} onOpen={onOpen} onClose={onClose}/>
+   } else {
+-    return <SwipeModalNonAnimated {...props} ref={ref} />
++    return <SwipeModalNonAnimated {...props} ref={ref} onOpen={onOpen} onClose={onClose}/>
+   }
+ }))
++
++export type ModalCallback = () => void

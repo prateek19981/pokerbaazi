@@ -278,8 +278,8 @@ const AppModals = observer(() => {
             <Screens.PokerSetTables />
             <VideoHome />
             <PersonalisedTargetsMilestoneAchievedModal />
-            <BirthdayModal/>
-            <MissionsDailyTaskModal />
+            {store.MissionsStore.showBirthdayTaskModal ? <BirthdayModal/> : null}
+            {store.MissionsStore.showDailyTaskModal ? <MissionsDailyTaskModal /> : null}
             <ReKycModal/>
             <EnableNotification />
             <Screens.HomeNavigationModal />
