@@ -20,8 +20,6 @@ RCT_EXPORT_MODULE()
     NSString *PLOTLINE_API_KEY = (NSString *) [mainBundle objectForInfoDictionaryKey:@"PLOTLINE_API_KEY"] ?: @"";
     NSString *SHIELD_SITE_ID = (NSString *) [mainBundle objectForInfoDictionaryKey:@"SHIELD_SITE_ID"] ?: @"";
     NSString *SHIELD_SECRET_KEY = (NSString *) [mainBundle objectForInfoDictionaryKey:@"SHIELD_SECRET_KEY"] ?: @"";
-    NSString *DATADOG_APPLICATION_ID = (NSString *) [mainBundle objectForInfoDictionaryKey:@"DATADOG_APPLICATION_ID"] ?: @"";
-    NSString *DATADOG_CLIENT_TOKEN = (NSString *) [mainBundle objectForInfoDictionaryKey:@"DATADOG_CLIENT_TOKEN"] ?: @"";
     return @{
         @"MODE": MODE,
         @"BUILD_TYPE": BUILD_TYPE,
@@ -32,8 +30,6 @@ RCT_EXPORT_MODULE()
         @"PLOTLINE_API_KEY": PLOTLINE_API_KEY,
         @"SHIELD_SITE_ID": SHIELD_SITE_ID,
         @"SHIELD_SECRET_KEY": SHIELD_SECRET_KEY,
-        @"DATADOG_APPLICATION_ID": DATADOG_APPLICATION_ID,
-        @"DATADOG_CLIENT_TOKEN": DATADOG_CLIENT_TOKEN
     };
 }
 

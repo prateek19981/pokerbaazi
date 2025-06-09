@@ -94,10 +94,6 @@
 	<string>${CLEVERTAP_TOKEN}</string>
 	<key>CodePushDeploymentKey</key>
 	<string>$(CODE_PUSH_DEPLOYMENT_KEY)</string>
-	<key>DATADOG_APPLICATION_ID</key>
-	<string>$(DATADOG_APPLICATION_ID)</string>
-	<key>DATADOG_CLIENT_TOKEN</key>
-	<string>$(DATADOG_CLIENT_TOKEN)</string>
 	<key>FacebookAppID</key>
 	<string>$(FACEBOOK_APP_ID)</string>
 	<key>FacebookClientToken</key>

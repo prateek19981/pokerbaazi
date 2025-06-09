@@ -26,7 +26,7 @@ import {
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { CleverTap, Datadog, getFirebaseNotificationToken, Logger, PubSubService } from '@services'
+import { CleverTap, getFirebaseNotificationToken, Logger, PubSubService } from '@services'
 
 import { AppLanguage } from '../../models/app-state'
 import { HomeScreenMain } from './components'
@@ -202,12 +202,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
         // Init plotline
         initPlotline(navigation, store)
-
-        Datadog.setAttributes({
-          id: `${store.AuthStore.userId}`,
-          name: store.AuthStore.userNickname,
-          email: store.UserStore.personalInformation?.email
-        })
       }
       else setIsHomeAudioPlayed(true)
     })()

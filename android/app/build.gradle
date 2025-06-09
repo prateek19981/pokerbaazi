@@ -104,7 +104,6 @@ android {
     buildConfigField 'String', "SHIELD_SECRET_KEY", '"2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21"'
     buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
     buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
-    buildConfigField "String", "DATADOG_APPLICATION_ID", '"16ebb991-9947-467f-bde4-1db33999bdf6"'
   }
 
   signingConfigs {
@@ -136,7 +135,6 @@ android {
       buildConfigField 'String', "PUSHER_APP_KEY", '"b33da1b99d2161fe0909"'
       buildConfigField 'String', "RAZORPAY_KEY", '"rzp_live_F7ZGCHq6DOWMsO"'
       buildConfigField "String", "PLOTLINE_API_KEY", '"MDJjMDUzZGMtNTc0Yi00YzRiLTlmZmYtMDc5ZWFkMjMzNGZl"'
-      buildConfigField "String", "DATADOG_CLIENT_TOKEN", '"pubc4cc884eea26c2bb41d471d452fea4a2"'
       resValue "string", "app_name", "PokerBaazi"
       resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
       resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
@@ -165,7 +163,6 @@ android {
       buildConfigField 'String', "PUSHER_APP_KEY", '"fa97c5d105c7b2219424"'
       buildConfigField 'String', "RAZORPAY_KEY", '"rzp_test_4ggWwEACv8O2u2"'
       buildConfigField "String", "PLOTLINE_API_KEY", '"OTM2ZGRkMDYtNzFiYS00OTlkLTgyN2QtZDYwZjA1YjVkOGZl"'
-      buildConfigField "String", "DATADOG_CLIENT_TOKEN", '"pub6551d0b0a73a3d2d7a8064cd73bad5b5"'
       resValue "string", "app_name", "PokerBaazi"
       resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
       resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
@@ -201,7 +198,6 @@ android {
       buildConfigField 'String', "PUSHER_APP_KEY", '"b33da1b99d2161fe0909"'
       buildConfigField 'String', "RAZORPAY_KEY", '"rzp_live_F7ZGCHq6DOWMsO"'
       buildConfigField "String", "PLOTLINE_API_KEY", '"MDJjMDUzZGMtNTc0Yi00YzRiLTlmZmYtMDc5ZWFkMjMzNGZl"'
-      buildConfigField "String", "DATADOG_CLIENT_TOKEN", '"pubc4cc884eea26c2bb41d471d452fea4a2"'
       resValue "string", "app_name", "PokerBaazi"
       resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
       resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
@@ -238,7 +234,6 @@ android {
       buildConfigField 'String', "PUSHER_APP_KEY", '"fa97c5d105c7b2219424"'
       buildConfigField 'String', "RAZORPAY_KEY", '"rzp_test_4ggWwEACv8O2u2"'
       buildConfigField "String", "PLOTLINE_API_KEY", '"OTM2ZGRkMDYtNzFiYS00OTlkLTgyN2QtZDYwZjA1YjVkOGZl"'
-      buildConfigField "String", "DATADOG_CLIENT_TOKEN", '"pub6551d0b0a73a3d2d7a8064cd73bad5b5"'
       resValue "string", "app_name", "PokerBaazi"
       resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
       resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
@@ -276,7 +271,6 @@ android {
       buildConfigField 'String', "PUSHER_APP_KEY", '"b33da1b99d2161fe0909"'
       buildConfigField 'String', "RAZORPAY_KEY", '"rzp_live_F7ZGCHq6DOWMsO"'
       buildConfigField "String", "PLOTLINE_API_KEY", '"MDJjMDUzZGMtNTc0Yi00YzRiLTlmZmYtMDc5ZWFkMjMzNGZl"'
-      buildConfigField "String", "DATADOG_CLIENT_TOKEN", '"pubc4cc884eea26c2bb41d471d452fea4a2"'
       resValue "string", "app_name", "PokerBaazi"
       resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
       resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
