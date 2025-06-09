@@ -166,7 +166,9 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   const onMissionNudgePress = (): void => {
     const missionIndex = fullHomeConfig?.homeConfig?.sections?.findIndex((section: HomeSectionType) => section.key === HOME_SECTIONS.MISSIONS)
-    homeScrollRef.current?.scrollToIndex({ index: missionIndex, viewPosition: 0.5 })
+    if (missionIndex !== -1) {
+      homeScrollRef.current?.scrollToIndex({ index: missionIndex, viewPosition: 0.5 })
+    }
   }
 
   const onScrollListener = useAnimatedScrollHandler((nativeEvent) => {
