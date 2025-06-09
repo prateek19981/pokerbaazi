@@ -116,15 +116,17 @@ export const Notification = (props: NotificationProps): JSX.Element => {
         <CustomTouchableOpacity activeOpacity={1} onPress={redirectionData?.isMegaSplash ? (): null => null : handlePress} style={[styles.ContainerPress, containerStyle]} disabled={!redirectionData}>
           {imageUrl
             ? <CustomImage source={{ uri: imageUrl }} style={[styles.IconImage, imageStyle]} />
-            : <CustomLottieView source={Lotties.Bell} autoPlay={true} style={[styles.IconImage, styles.IconLottie]} loop={true}/>
+            : <CustomLottieView source={Lotties.Bell} autoPlay={true} style={[styles.IconImage, styles.IconLottie]} loop={true} />
           }
           <View style={styles.BodyContainer}>
             {title ? <CustomFastText style={[styles.Title, titleStyle]} ellipsizeMode={'tail'}>{title}</CustomFastText> : null}
             {description ? <CustomFastText style={styles.Body} numberOfLines={Number(numberOfLinesDescription || 4) || 4} ellipsizeMode={'tail'}>{description}</CustomFastText> : null}
           </View>
-          {actionButton !== '' && <CustomTouchableOpacity activeOpacity={1} onPress={handlePress} style={[styles.ActionButtonContainer, actionButtonStyle]}>
-            <CustomFastText style={styles.ActionButtonText}>{actionButton}</CustomFastText>
-          </CustomTouchableOpacity>}
+          {actionButton ? (
+            <CustomTouchableOpacity activeOpacity={1} onPress={handlePress} style={[styles.ActionButtonContainer, actionButtonStyle]}>
+              <CustomFastText style={styles.ActionButtonText}>{actionButton}</CustomFastText>
+            </CustomTouchableOpacity>
+          ) : null}
         </CustomTouchableOpacity>
       </CustomBlurView>
     </SwipeModal>
