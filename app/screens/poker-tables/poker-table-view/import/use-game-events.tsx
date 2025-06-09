@@ -1271,7 +1271,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             : winnerPopupType,
           participants: gameState.isSng ? 0 : participants,
           isChildTournament,
-          ticket: ticketTournamentName
+          ticket: tournamentId
             ? {
               name: ticketTournamentName,
               date: ticketTournamentStartTime,

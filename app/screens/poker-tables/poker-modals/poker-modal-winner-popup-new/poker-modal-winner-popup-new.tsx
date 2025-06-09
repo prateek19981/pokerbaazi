@@ -45,6 +45,8 @@ import { FooterButton, FooterButtonProps, HandStrengthWinner, MegaSplash, PotWin
 
 import { styles } from './poker-modal-winner-popup-new.styles'
 import { InitialWinnerDataNew, PokerModalWinnerPopupNewProps, PokerModalWinnerPopupNewRef } from './poker-modal-winner-popup-new.types'
+import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
+import { useParentSattyListGraphQL } from '../../../home-tourney/use-tourney-list'
 
 const NameGradient = memo(
   ({ style }: { style: ViewStyle }): JSX.Element => (
@@ -232,7 +234,30 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
     }
   }, [table, store.isAppMinimized])
 
-  const show = useRef((data: WinnerDataInterface) => {
+  const show = useRef( async (data: WinnerDataInterface) => {
+    if (data?.isChildTournament && data?.ticket?.tournamentId) {
+      const tourneyLobby = (table as PokerTableViewNew).getTourneyLobby()
+      if (!tourneyLobby?.parentTourney?.serverUrl) {
+        const onGraphQLQueryError = useRef(() => {
+          Logger.error('WinnerPopupNew::onGraphQLQueryError', new Error('Error in fetching tourney listing from tourney details'))
+        }).current
+
+        const { fetchParentSattyData } = useParentSattyListGraphQL(tourneyLobby.tourneyId, tourneyLobby, onGraphQLQueryError)
+        await fetchParentSattyData()
+      }
+      const { parentTourney } = tourneyLobby
+      const parentServerUrl = parentTourney?.serverUrl.split(';')[0]
+      // Connect parent tournament's comm server in case satty and parent are on diff servers
+      if (parentServerUrl !== tourneyLobby?.serverUrl) {
+        const { zone, useSSL } = store.AppStateStore.ngeEnvironmentTourney ?? {}
+        store.AuthStore?.joinTourneyCommunicationServer(parentServerUrl, zone, useSSL)
+      }
+
+      data.ticket.name = parentTourney?.tourneyShortName || parentTourney?.tourneyName || 'Parent Tournament'
+      data.ticket.date = parentTourney?.startTime
+      data.ticket.serverUrl = parentServerUrl
+      data.ticket.lobbyName = parentTourney?.lobbyName
+    }
     setWinnerData({
       ...data,
       handStrength: getFormattedPokerHandStrengthByString(String(data?.handStrength || '')).handStrength

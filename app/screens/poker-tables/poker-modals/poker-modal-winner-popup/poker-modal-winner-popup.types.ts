@@ -14,6 +14,16 @@ export enum WinnerPopupType {
   MEGA_SPLASH = 'mega_spash'
 }
 
+interface WinnerTicket {
+  name?: string
+  date?: string
+  tournamentId: number
+  serverId?: number
+  serverUrl?: string
+  isNGE: boolean
+  lobbyName?: string
+}
+
 export interface WinnerDataInterface {
   winnerPopupType: WinnerPopupType
   minWinInBBByGameId?: number
@@ -29,7 +39,7 @@ export interface WinnerDataInterface {
   participants?: number
   tournamentName?: string
   rank?: number
-  ticket?: any
+  ticket?: WinnerTicket
   bounty?: number
   isChildTournament?: boolean
   winnerInfo?: ObjectType[]
