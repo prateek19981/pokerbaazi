@@ -70,6 +70,7 @@ export interface PokerTableHandHistoryUserAction {
   userPosition: string
   amount: number
   time: string
+  isFolded?: boolean
 }
 
 export interface PokerTableHandHistoryRoundDetails {
@@ -101,6 +102,7 @@ export interface PokerTableHandHistoryItemModel {
   isBombPot: boolean
   isDoubleBoard: boolean
   isEvChopEnabled?: boolean
+  isCurrentHand?: boolean
 }
 
 export interface PokerTableUserNoteModel {

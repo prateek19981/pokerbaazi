@@ -1479,6 +1479,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         gameState.setState({ openCards })
         const animate = params.shouldAnimate ?? shouldAnimate // TODO: [Manish] remove this after use-game-tests testing
         blocks.openCards?.current?.open(animate, openCards, theme.frontCardType, theme.backCardType, params.isDoubleBoard, displayHandStrength, params.allTurns).catch(onCatch)
+        sharedComponents.handHistory?.current?.updateDealerChatActions()
         // blocks.bankChips?.current?.animateSplashPot()
       } else if (event === 'table-open-cards-reset') {
         blocks.openCards?.current?.reset(shouldAnimate)
@@ -1597,6 +1598,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-player-highlight-cards') {
         store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId) && blocks.openCards?.current?.highlightCards([...(params.bestHandCards || []), ...(params.bestHandCardsDoubleBoard || [])])
         store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId) && blocks.dealCards?.current?.highlightCards([...(params.bestHandCards || []), ...(params.bestHandCardsDoubleBoard || [])])
+      } else if (event === 'table-update-dealer-chat-actions') {
+        sharedComponents.handHistory?.current?.updateDealerChatActions()
       }
 
       // -------------------------------------- Modals Events ------------------------------------- //

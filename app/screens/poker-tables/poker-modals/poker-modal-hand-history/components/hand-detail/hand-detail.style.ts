@@ -126,6 +126,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between'
   } as ViewStyle,
 
+  ItemInfoRowFaded: {
+    opacity: 0.5
+  } as ViewStyle,
+
   RoundInfoContainer: {
     backgroundColor: colors.palette.black252,
     borderRadius: 12,

@@ -6,7 +6,7 @@ import Reanimated, { FadeIn } from 'react-native-reanimated'
 import { styles } from './hand-detail.style'
 import { PokerModalHandHistoryDataRef } from '../../poker-modal-hand-history.props'
 import { HandSplashDetails } from '../../../../poker-table-main/poker-table-main-state.props'
-import DetailItem from '../detail-item/detail-item'
+import { DetailItem } from '../detail-item/detail-item'
 import OverViewCard from '../overview-card/overview-card'
 
 const RoundNameText = {
@@ -42,7 +42,7 @@ export const HandDetail = memo((props: HandDetailProps) => {
     splashDetails = {} as HandSplashDetails
   } = data?.handHistory?.[handIndex] || {}
   const roundDetailsMap = Object.entries(roundDetails) as Array<any>
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
   const lastRound = roundDetailsMap.findLast(([_, roundInfo]) => roundInfo.length !== 0)
   const communityCardsSecondBoard = isDoubleBoard ? communityCardsDoubleBoard : communityCardsRIT
   const flatListRef = useRef<FlatList>(null)
@@ -126,7 +126,7 @@ export const HandDetail = memo((props: HandDetailProps) => {
           index={index}
         />
       )
-  }, [ante, backCardType, bigBlind, communityCards, communityCardsSecondBoard, communityCardsThirdBoard, frontCardType, isBombPot, isDoubleBoard, isEvChopEnabled, lastRound, playerDetails, roundDetailsMap, splashDetails, totalEVChop, totalPot])
+  }, [ante, backCardType, bigBlind, communityCards, communityCardsSecondBoard, communityCardsThirdBoard, frontCardType, isBombPot, isDoubleBoard, isEvChopEnabled, lastRound, playerDetails, roundDetailsMap, splashDetails, totalEVChop, totalPot, hasRit2])
 
   const transformedDetails = transformDetails(roundDetailsMap, playerDetails)
   const keyExtractor = useRef((item: any) => item?.key).current

@@ -1,6 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { FC, useCallback, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
-import { AnimationType, CustomFastText, CustomImage, CustomPressable, CustomTouchableOpacity, Tooltip, TooltipRef } from '@components'
+import { AnimationType, CustomFastText, CustomImage, CustomPressable, Tooltip, TooltipRef } from '@components'
 import { getImage } from '@assets'
 import { colors } from '@theme'
 import { FadeIn } from 'react-native-reanimated'
@@ -8,13 +8,12 @@ import { styles } from './hand-tagging.styles'
 import { useStores } from '@models'
 import { HandTaggingModal } from '@baazi-games/poker-shots/app/components/hand-listing-card/hand-tagging-modal/hand-tagging-modal'
 import { TagCreationErrorModal } from '@baazi-games/poker-shots/app/components/hand-listing-card/tag-creation-error-modal/tag-creation-error-modal'
-import { PokerTableHandHistoryItemModel } from '../../../../poker-table-main/poker-table-main-state.props'
 
 interface HandTaggingProps {
-  handHistory: PokerTableHandHistoryItemModel[]
-  currentHandIndex: number
-  isTourney: boolean
+  handIdList: string[]
+  currentHandId: string
   isUserPartOfHand: boolean
+  isTourney: boolean
 }
 
 enum HAND_TYPE {
@@ -22,8 +21,8 @@ enum HAND_TYPE {
   CASH = 'cash',
 }
 
-export const HandTagging = (props: HandTaggingProps) => {
-  const { handHistory, currentHandIndex, isTourney, isUserPartOfHand } = props
+export const HandTagging: FC<HandTaggingProps> = (props) => {
+  const { handIdList, isTourney, currentHandId, isUserPartOfHand } = props
 
   const [showTaggingModal, setShowTaggingModal] = useState<boolean>(false)
   const [isLoading, setIsLoading] = useState<boolean>(false)
@@ -38,7 +37,6 @@ export const HandTagging = (props: HandTaggingProps) => {
   const { untaggedTooltipMessage, taggedTooltipMessage, showUntaggedTooltipMessageCount, showTaggedTooltipMessage } =
   store?.AppStaticConfigStore?.pokershotConfig?.pokerShotsGameTableConfig || {}
 
-  const currentHandId: string = handHistory?.[currentHandIndex]?.handId !== null ? String(handHistory[currentHandIndex].handId) : ''
   const isCurrentHandTagged = handTaggedData[currentHandId]
   const tooltipMessage = isCurrentHandTagged ? untaggedTooltipMessage || '' : taggedTooltipMessage || ''
 
@@ -61,25 +59,26 @@ export const HandTagging = (props: HandTaggingProps) => {
     }
   }, [currentHandId, handTaggedData, showTooltip])
 
-  useEffect(() => {
-    if (!handHistory?.length) return
-    const fetchTaggedhandsData = async (): Promise<void> => {
-      const handIdList: Array<string> = handHistory?.map((item: PokerTableHandHistoryItemModel, _) => String(item?.handId)) || []
-      const handType = isTourney ? HAND_TYPE.TOUR : HAND_TYPE.CASH
-      setIsLoading(true)
-      const taggedHands = (await store.GamingHistoryStore.getTaggedHands(handIdList, handType)) || {}
-      setHandTaggedData(taggedHands)
-      setIsLoading(false)
+  const fetchTaggedHandsData = useCallback(async (): Promise<void> => {
+    const handType = isTourney ? HAND_TYPE.TOUR : HAND_TYPE.CASH
+    setIsLoading(true)
+    const taggedHands = await store.GamingHistoryStore.getTaggedHands(handIdList, handType)
+    setHandTaggedData(taggedHands || {})
+    setIsLoading(false)
+    showTooltip()
+  }, [handIdList, isTourney, showTooltip])
 
-      showTooltip()
+  useEffect(() => {
+    if (!handIdList?.length) {
+      return
     }
-    fetchTaggedhandsData()
-    return () => {
+    fetchTaggedHandsData()
+    return (): void => {
       if (tooltipTimerRef.current) {
         clearTimeout(tooltipTimerRef.current)
       }
     }
-  }, [handHistory])
+  }, [handIdList])
 
   if (!Object.keys(handTaggedData).includes(currentHandId) || isLoading) {
     return null

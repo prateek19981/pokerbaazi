@@ -26,6 +26,9 @@ export const tournamentConfig = {
     }
   },
   ngeDelightFeaturesEnabled: false,
+  dealerChatActionConfig: {
+    enabled: false
+  },
   tournamentNudgeConfig: {
     enabled: false,
     paidPlacesAway: 5,

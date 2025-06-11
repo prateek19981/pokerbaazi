@@ -4,6 +4,7 @@ import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shar
 export interface PokerModalHandHistoryRef {
   show: () => void
   hide: () => void
+  updateDealerChatActions: () => void
 }
 
 export interface PokerModalHandHistoryProps {
@@ -31,7 +32,8 @@ export const InitialHandHistoryData: PokerModalHandHistoryDataRef = {
 export enum TAB_ITEMS {
   DETAILS = 'Details',
   SUMMARY ='Summary',
-  NONE = 'none'
+  NONE = 'none',
+  CURRENT_HAND = 'Current Hand'
 }
 
 export enum StyleType {
