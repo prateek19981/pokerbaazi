@@ -1,5 +1,5 @@
 import { SVGS } from '@assets'
-import { CustomFastText, CustomPressable, CustomText, ModalAnimation, ModalType, SwipeModal } from '@components'
+import { CustomFastText, CustomPressable, CustomText, CustomView, ModalAnimation, ModalType, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
@@ -76,9 +76,15 @@ export const ModalResponsibleGaming = observer(() => {
       <CustomText style={styles.PokerBreakTagline}>{'You\'re on a Poker Break'}</CustomText>
       <CustomText style={styles.PokerBreakTime}>{store?.AppStateStore?.pokerBreakDate}</CustomText>
       <CustomText style={styles.GamePlayDisabledTagline}>{translate('pokerTable.gameplayDisabledTagline')}</CustomText>
-      <CustomPressable testID="revert-poker-break-button" animated={true} style={styles.BuyInButton} onPress={onRevertPokerBreak}>
-        <CustomFastText style={styles.BuyInButtonText}>{translate('pokerTable.revertPokerBreak')}</CustomFastText>
-      </CustomPressable>
+      {(store?.AppStateStore?.isRevertAllowed || store?.AppStateStore?.pokerBreakCount < 2)
+        ? (
+          <CustomPressable testID="revert-poker-break-button" animated={true} style={styles.BuyInButton} onPress={onRevertPokerBreak}>
+            <CustomFastText style={styles.BuyInButtonText}>{translate('pokerTable.revertPokerBreak')}</CustomFastText>
+          </CustomPressable>
+        )
+        : (
+          <CustomView style={styles.BuyInButtonEmptyView} />
+        )}
     </View>
   )
 

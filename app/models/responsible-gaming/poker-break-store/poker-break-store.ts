@@ -46,9 +46,10 @@ const pokerBreakActions = (self): ModelActions => ({
     try {
       const response = yield Api.getResponsibleGamingData({ info_of: 'poker_break' })
       const { msg } = response
-      const { options, revertAllowedAfter, status, updatedDate, expiringOn } = msg.pokerBreak
+      const { options, revertAllowedAfter, status, updatedDate, expiringOn, pokerBreakCount } = msg.pokerBreak
       self.updatePokerBreakData(options)
       self.revertAllowedAfter = revertAllowedAfter
+      self.pokerBreakCount = pokerBreakCount
       self.isPokerBreakActive = status === 'active'
       self.updatedDate = updatedDate
       self.pokerBreakEndTime = expiringOn
@@ -92,6 +93,7 @@ export const PokerBreakModel = types
     pokerBreakOptionList: [],
     selectedOption: { label: '', value: '' },
     revertAllowedAfter: '',
+    pokerBreakCount: 0,
     isPokerBreakActive: false,
     pokerBreakEndTime: '',
     updatedDate: '',

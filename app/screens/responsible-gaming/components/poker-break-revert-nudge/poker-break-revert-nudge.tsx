@@ -13,6 +13,7 @@ interface PokerBreakNudgeProps {
   onRevertPress: FunctionType
   expiringOn: string
   timerEndHandler: FunctionType
+  pokerBreakCount?: number
 }
 interface LeftComponentProps {
   expiringOn: string
@@ -57,12 +58,12 @@ const LeftComponent: React.FC<LeftComponentProps> = (props: LeftComponentProps) 
 }
 
 export const PokerBreakRevertNudge = observer((props: PokerBreakNudgeProps) => {
-  const { isRevertEnable, onRevertPress, expiringOn, timerEndHandler } = props
+  const { isRevertEnable, onRevertPress, expiringOn, timerEndHandler, pokerBreakCount = 0 } = props
 
   return (
     <CustomView style={styles.NudgeContainer}>
       <LeftComponent expiringOn= {expiringOn} timerEndHandler= {timerEndHandler} />
-      <RevertButton isRevertEnable={isRevertEnable} onRevertPress={onRevertPress} />
+      {(isRevertEnable || pokerBreakCount < 2) && <RevertButton isRevertEnable={isRevertEnable} onRevertPress={onRevertPress} />}
     </CustomView>
   )
 })

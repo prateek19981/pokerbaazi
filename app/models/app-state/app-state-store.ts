@@ -189,6 +189,8 @@ type AppStateViewsType = {
   isPokerBreakEnabled: boolean
   isAccountBlocked: boolean
   pokerBreakDate: string
+  isRevertAllowed: boolean
+  pokerBreakCount: number
   ofcTipEnterFantasyCount: number
   ofcTipReFantasyCount: number
   ofcTipGameTypeCount: number
@@ -1270,6 +1272,16 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get pokerBreakDate(): string {
     return timeLeft(self.fsUserData?.poker_break?.end_date) || '0'
+  },
+
+  get isRevertAllowed(): boolean {
+    const revertDateObject = new Date(self.fsUserData?.poker_break?.revert_allowed_after || '')
+    const currentDateObject = new Date()
+    return revertDateObject.getTime() < currentDateObject.getTime()
+  },
+
+  get pokerBreakCount(): number {
+    return self.fsUserData?.poker_break?.poker_break_count || 0
   },
 
   get isAccountBlocked(): boolean {

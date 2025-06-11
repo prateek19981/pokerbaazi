@@ -55,6 +55,7 @@ export const PokerBreak = observer(() => {
     updateIsLoading,
     isRevertEnabled,
     pokerBreakStatus,
+    pokerBreakCount,
     setRgStatus
   } = store.ResponsibleGamingStore.PokerBreakStore
   const isRevertEnable = isRevertEnabled
@@ -184,6 +185,7 @@ export const PokerBreak = observer(() => {
             {isPokerBreak && (
               <PokerBreakRevertNudge
                 isRevertEnable={isRevertEnable}
+                pokerBreakCount={pokerBreakCount}
                 onRevertPress={() => {
                   navigation.navigate('DeclarationBreakRevert')
                 }}

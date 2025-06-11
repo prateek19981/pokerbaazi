@@ -97,6 +97,10 @@ export const makeStyles = (colors: any, isDark: boolean): StyleSheet.NamedStyles
       borderRadius: 8
     } as ViewStyle,
 
+    BuyInButtonEmptyView: {
+      marginTop: 60
+    } as ViewStyle,
+
     BuyInButtonText: {
       color: colors.palette.white,
       fontSize: 16,
