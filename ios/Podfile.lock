@@ -2345,7 +2345,7 @@ PODS:
     - RCT-Folly (= 2022.05.16.00)
     - React-Core
     - ReactCommon/turbomodule/core
-  - RNScreens (3.32.0):
+  - RNScreens (3.33.0):
     - glog
     - RCT-Folly (= 2022.05.16.00)
     - React-Core
@@ -3096,7 +3096,7 @@ SPEC CHECKSUMS:
   RNPDF: 8526c7210ff375c29d2461c51945e2f5480f7b60
   RNPermissions: 2e411138ce6f35e50ac326ef5b9334991d1c3664
   RNReanimated: dee37576492f1a375017515f5c77e66e5eec696b
-  RNScreens: e842cdccb23c0a084bd6307f6fa83fd1c1738029
+  RNScreens: 23a48fed7252fb4b8105558dd1cf3ab7f9e3342b
   RNShare: 0fad69ae2d71de9d1f7b9a43acf876886a6cb99c
   RNSound: 6c156f925295bdc83e8e422e7d8b38d33bc71852
   RNSVG: cb24fb322de8c1ebf59904e7aca0447bb8dbed5a
