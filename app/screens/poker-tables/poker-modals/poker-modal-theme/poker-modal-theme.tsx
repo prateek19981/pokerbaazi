@@ -27,7 +27,7 @@ import { CardType, DeckType } from '@assets'
 
 enum TAB_ITEMS {
   THEMES = 'Themes',
-  CARD_FRONT ='Card Front',
+  CARD_FRONT = 'Card Front',
   CARD_BACK = 'Card Back',
   NONE = 'none'
 }
@@ -101,7 +101,7 @@ interface ICustomCashTableThemeItem extends CashTableThemeItem {
 }
 
 interface ITableThemesComponentProps {
-  tableThemeData:  ICustomCashTableThemeItem[]
+  tableThemeData: ICustomCashTableThemeItem[]
   themeModalData: ThemeData
   setSelectedTheme: (selectedTheme: number) => void
 }
@@ -187,6 +187,10 @@ const PokerModalThemeCom = forwardRef(({ onModalUnmount }: PokerModalThemeProps,
   }, [themeModalData])
 
   const applyTheme = useCallback(() => {
+    if (!tableThemeData[themeModalData.selectedTheme] || !cardsThemeData[themeModalData.selectedCards] || !cardBackThemeData[themeModalData.selectedCardBack]) {
+      return
+    }
+
     const selectedThemeName = tableThemeData[themeModalData.selectedTheme].name
     const selectedThemeKey = tableThemeData[themeModalData.selectedTheme].key
 
@@ -210,7 +214,7 @@ const PokerModalThemeCom = forwardRef(({ onModalUnmount }: PokerModalThemeProps,
       store.PokerTables.setThemeSettings(selectedThemeKey, selectedCardsKey, selectedCardBackKey)
     }
     themeModalRef.current?.hide()
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [themeModalData])
 
   const resetThemes = useCallback(() => {
@@ -236,12 +240,12 @@ const PokerModalThemeCom = forwardRef(({ onModalUnmount }: PokerModalThemeProps,
     }
 
     setThemeModalData({ ...themeModalData, selectedTheme, selectedCards, selectedCardBack })
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [themeModalData])
 
   const TableThemes = useMemo(() => (
     <TableThemesComponent setSelectedTheme={setSelectedTheme} tableThemeData={tableThemeData} themeModalData={themeModalData} />
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   ), [themeModalData])
 
   const CardsFace = useMemo(() => (
@@ -256,14 +260,14 @@ const PokerModalThemeCom = forwardRef(({ onModalUnmount }: PokerModalThemeProps,
               key={'card-theme-' + item.key}
               style={[styles.Cards, isActive && styles.ThemeBorderBlue]}
             >
-              <IconCard cardType={item.card} deckType={item.key} style={[styles.CardIcon, styles.CardIconFront]} contentFit={'contain'}/>
+              <IconCard cardType={item.card} deckType={item.key} style={[styles.CardIcon, styles.CardIconFront]} contentFit={'contain'} />
               <CustomText style={[styles.ThemesLabel, isActive && styles.ThemesActiveLabel]}>{item.name}</CustomText>
             </CustomPressable>
           )
         })
       }
     </CustomView>
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   ), [themeModalData])
 
   const CardsBack = useMemo(() => (
@@ -278,14 +282,14 @@ const PokerModalThemeCom = forwardRef(({ onModalUnmount }: PokerModalThemeProps,
               key={'tab' + index}
               style={[styles.Cards, isActive && styles.ThemeBorderBlue]}
             >
-              <IconCard deckType={item.key} style={styles.CardIcon} contentFit={'contain'}/>
+              <IconCard deckType={item.key} style={styles.CardIcon} contentFit={'contain'} />
               <CustomText style={[styles.ThemesLabel, isActive && styles.ThemesActiveLabel]}>{item.name}</CustomText>
             </CustomPressable>
           )
         })
       }
     </CustomView>
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   ), [themeModalData])
 
   const Footer = useMemo(() => {
@@ -312,7 +316,7 @@ const PokerModalThemeCom = forwardRef(({ onModalUnmount }: PokerModalThemeProps,
         }
       </CustomView>
     )
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [themeModalData])
 
   const ThemePreview = useMemo(() => {
@@ -347,7 +351,7 @@ const PokerModalThemeCom = forwardRef(({ onModalUnmount }: PokerModalThemeProps,
           : null}
       </CustomView>
     )
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [themeModalData])
 
   const ThemeTabs = useMemo(() => {
@@ -368,7 +372,7 @@ const PokerModalThemeCom = forwardRef(({ onModalUnmount }: PokerModalThemeProps,
         <CustomView style={styles.BlackBarView} />
       </CustomView>
     )
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [themeModalData])
 
   const TabContent = useMemo(() => {
@@ -392,7 +396,7 @@ const PokerModalThemeCom = forwardRef(({ onModalUnmount }: PokerModalThemeProps,
         {ContentComponent}
       </CustomView>
     )
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [themeModalData])
 
   const show = useRef((configData: ThemeConfigData) => {
