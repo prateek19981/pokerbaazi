@@ -152,7 +152,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
       table_id: tableId,
       hand_id: handData.handId
     })
-    navigation.navigate('DrawerHandHistoryItemModal', { handData, internalRef, hands, index, tableId, miniGamesTypeId, gameVariant, id: handData.handId })
+    navigation.navigate('DrawerHandHistoryItemModal', { handData, internalRef, hands: filteredHands, index, tableId, miniGamesTypeId, gameVariant, id: handData.handId })
   }
 
   const onHandPlayPress = (index: number): void => {
@@ -164,7 +164,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
       table_id: tableId,
       hand_id: hands[index].handId
     })
-    navigation.navigate('PokerTableReplayer', { index, handHistoryList: hands, isAPIHandHistory: true, tableId, gameName, miniGamesTypeId, isInteractiveRitEnabled: store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled })
+    navigation.navigate('PokerTableReplayer', { index, handHistoryList: filteredHands, isAPIHandHistory: true, tableId, gameName, miniGamesTypeId, isInteractiveRitEnabled: store.AppStaticConfigStore?.interactiveRitConfig?.isInteractiveRitEnabled })
   }
 
   const onEndReached = async (): Promise<void> => {
