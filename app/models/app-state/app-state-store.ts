@@ -109,7 +109,6 @@ type AppStatePropsType = ModelProperties & {
   trophiesTutorialCount: number
   reKycModalSeenDate: string
   poyLeaderBoardScreenCount: number
-  poyLeaderboardHomeModalSeenDate: string
   selectedNGECashEnvironment: string
   selectedNGETourneyEnvironment: string
   debugNewTourneyDetailsDesign: boolean
@@ -1000,8 +999,8 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
 
   updatePoyLeaderboardHomeModalSeenDate: (): void => {
     const currentDate = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD)
-    if (currentDate != self.poyLeaderboardHomeModalSeenDate)
-      self.poyLeaderboardHomeModalSeenDate = formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD)
+    if (currentDate != self.fsUserData?.poyLeaderboardHomeModalSeenDate)
+      self.updateUserFireStoreData({ poyLeaderboardHomeModalSeenDate: formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD) })
   },
 
   updatePoyLeaderBoardScreenCount: (count: number): void => {
@@ -1369,7 +1368,6 @@ export const AppStateModel = types
     reKycModalSeenDate: '',
     festivitiesLastDisplayTime: 0,
     poyLeaderBoardScreenCount: 0,
-    poyLeaderboardHomeModalSeenDate: '',
     configVersion: 0,
     selectedNGECashEnvironment: Device.isProd ? 'prod' : 'qa',
     selectedNGETourneyEnvironment: Device.isProd ? 'prod' : 'multi-cluster',

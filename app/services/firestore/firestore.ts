@@ -17,6 +17,7 @@ export type FirestoreUserDataType = {
   ofcTipAutomaticPlacementCount?: number
   equityOutsTooltipCount?: number
   user_lb_winnings_v2?: ObjectType[]
+  poyLeaderboardHomeModalSeenDate?: string
   appReviewData?: {
     lastRequestedTimestamp: number
     requestedCount: number

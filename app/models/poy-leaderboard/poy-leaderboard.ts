@@ -139,7 +139,7 @@ export const PoyLeaderboardModel = types
   .actions((self) => ({
     shouldShowPoyHomeModal: async (): Promise<void> => {
       if (!self.currentUser?.rank) return
-      const poyLeaderboardHomeModalSeenDate = self.rootStore.AppStateStore.poyLeaderboardHomeModalSeenDate
+      const poyLeaderboardHomeModalSeenDate = self.rootStore.AppStateStore.fsUserData.poyLeaderboardHomeModalSeenDate
       const homeModalShownDates = self.rootStore.AppStaticConfigStore?.poyLeaderboardConfig?.homeModalShownDates
       const homeModalValidDays = self.rootStore.AppStaticConfigStore?.poyLeaderboardConfig?.homeModalValidDays
 
