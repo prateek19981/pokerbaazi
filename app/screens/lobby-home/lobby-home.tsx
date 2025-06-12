@@ -225,10 +225,15 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isBiometricVerified, store.AuthStore?.avatarId, Boolean(store.AppStateStore.fsUserData)])
 
   useEffect(() => {
+    if (isFocused && store.AppStateStore.fsUserData) {
+      store.OfcRewardsStore.getOfcPromotionNudges()
+    }
+  }, [isFocused, Boolean(store.AppStateStore.fsUserData)])
+
+  useEffect(() => {
     if (isFocused) {
       store.AppStateStore.fetchGlobalGameData()
       store.AppInboxStore.clearStore()
-      store.OfcRewardsStore.getOfcPromotionNudges()
       getRequiredDetails(isInitialDataFetched.current)
       isInitialDataFetched.current = true
       hardwareBackListener.current = BackHandler.addEventListener('hardwareBackPress', onBackPress)
