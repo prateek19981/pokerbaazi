@@ -187,7 +187,7 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
   const pslTotalTickets = store.PSLStore.userTickets?.total ?? 0
   const pslAvailableTickets = store.PSLStore.userTickets?.unused ?? 0
   const pslBalance = `${pslAvailableTickets}/${pslTotalTickets} Tickets`
-  const balanceText = isPSLTourney ? pslBalance : `₹${convertNumberToCommasKLC(myBalance || 0, false, true, true)}}`
+  const balanceText = isPSLTourney ? pslBalance : `₹${convertNumberToCommasKLC(myBalance || 0, false, true, true)}`
   const buyInText = isPSLTourney ? 'Tickets' : `₹${convertNumberToCommasKLC(totalBuyin || 0, false, true, true)}`
 
   const register = async (): Promise<void> => {
