@@ -12,7 +12,7 @@ import { PSLAuctionLiveWidget } from '../psl-live-auction-widget/psl-live-auctio
 import { PSLPreTicketIssueWidget } from '../psl-pre-ticket-issue/psl-pre-ticket-issue-widget'
 import { PSLQualifierWidget } from '../psl-qualifier-widget/psl-qualifier-widget'
 import { PSLTicketCaroausel } from '../psl-ticket-caraousel/psl-ticket-caraousel-item'
-import { styles } from './psl-widget-item.styles'
+import { styles } from './psl-widget.styles'
 
 interface IPSLWidget {
   isPSLHome?: boolean

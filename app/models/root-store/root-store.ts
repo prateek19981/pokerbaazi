@@ -82,7 +82,7 @@ import { DeleteAccountUserModel } from '../delete-account'
 import { PersonalisedTargetModelV2 } from '../personalised-targets-v2'
 import { AwardsAndTrophiesModel } from '../trophy-cabinet'
 import { AICModel } from '../aic'
-import { PSLModel } from '../psl/psl-store.ts'
+import { PSLModel } from '../psl'
 
 const rootStoreProps = {
   VersionStore: types.optional(VersionModel, {}),

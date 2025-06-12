@@ -1,1 +1,1 @@
-export * from './psl-widget-item'
+export * from './psl-widget'

@@ -32,7 +32,7 @@ export const PSLMoreInfo: FC<IPSLMoreInfo> = ({ containerStyle }) => {
         <CustomView style={styles.BlockItemImageView}>
           <Icon name="paper-copy" color={colors.palette.blue04} size={24} />
         </CustomView>
-        <CustomText style={styles.BlockItemText}>{'Terms & Condition'}</CustomText>
+        <CustomText style={styles.BlockItemText}>{'Terms & Conditions'}</CustomText>
         <Icon name="ios-arrow-forward" color={colors.palette.blue04} size={12} />
       </CustomPressable>
     </CustomView>

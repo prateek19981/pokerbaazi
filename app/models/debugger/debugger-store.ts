@@ -1,8 +1,8 @@
 import { flow, types } from 'mobx-state-tree'
 import { startNetworkLogging, UpdaterCodePush } from '@services'
-import { TABS_TYPE } from '@components'
 import { Device, Logger } from '@utils'
 import { SoftUpdateStatus } from './debug-store.types'
+import { TABS_TYPE } from '../../components/custom-tab-view'
 
 export const DebuggerModel = types
   .model('DebuggerModel')
