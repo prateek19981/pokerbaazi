@@ -81,7 +81,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 40,
     borderWidth: 1,
     borderColor: colors.palette.white,
-    padding: 5
+    padding: 5,
+    minWidth: 100
   } as ViewStyle,
 
   AddCashButtonFree: {
