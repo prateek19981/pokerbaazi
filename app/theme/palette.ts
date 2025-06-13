@@ -1745,12 +1745,15 @@ export const palette = {
   yellow71: '#F8DF71',
   whiteShadow: 'rgba(179, 189, 202, 0.12)',
   grayB1: '#AAACB1',
+  green39: '#376139',
+  green08: 'rgba(17, 184, 139, 0.08)',
+  yellow012: 'rgba(251, 169, 40, 0.12)',
 
   //PSL Rank gradient
   goldGradient: 'rgba(209, 133, 29, 0.15)',
   silverGradient: 'rgba(87, 86, 107, 0.15)',
   bronzeGradient: 'rgba(157, 72, 32, 0.15)',
-  blueGradient: 'rgba(6, 112, 235, 0.15)',
+  blueGradient: 'rgba(6, 112, 235, 0.40)',
   whiteGradient: 'rgba(255, 255, 255, 0.00)'
 
 }

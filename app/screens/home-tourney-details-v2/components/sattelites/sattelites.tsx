@@ -40,7 +40,8 @@ export const Sattelites: FC<TabScreenProps> = observer((props) => {
         serverUrl: tourney.serverUrl,
         tourneyName: tourney.tourneyName,
         lobbyName: tourney.lobbyName,
-        tourneyShortName: tourney.tourneyShortName
+        tourneyShortName: tourney.tourneyShortName,
+        tournamentType: tourney.tournamentType
       }
     })
     navigation.dispatch(pushAction)

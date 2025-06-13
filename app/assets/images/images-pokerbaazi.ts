@@ -1057,7 +1057,15 @@ export const AllImages = [
   'psl_gujarat',
   'psl_kolkata',
   'psl_jiostar',
-  'avatar_placeholder'
+  'psl_flight',
+  'psl_learn',
+  'psl_team_entry',
+  'psl_assured_reward',
+  'psl_location',
+  'avatar_placeholder',
+  'psl_winner_trophy',
+  'psl_icon_dark',
+  'psl_icon_light'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -1151,6 +1159,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'deal_action_button': return getSource(require('./poker-table/deal-action-button.webp'))
 
     // Winner Popups
+    case 'psl_winner_trophy': return getSource(require('./winner-popups/psl-winner-trophy.webp'))
     case 'winner_congrats_won_blue': return getSource(require('./winner-popups/winner-congrats-won-blue.webp'))
     case 'winner_congrats_won_bronze': return getSource(require('./winner-popups/winner-congrats-won-bronze.webp'))
     case 'winner_congrats_won_gold_big': return getSource(require('./winner-popups/winner-congrats-won-gold-big.webp'))
@@ -1608,6 +1617,8 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
 
     case 'tournament_money': return getSource(require('./tournament-icons/money.webp'))
     case 'tournament_ticket': return getSource(require('./tournament-icons/ticket.webp'))
+    case 'psl_icon_light': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/psl-icon-light.webp`)
+    case 'psl_icon_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/psl-icon-dark.webp`)
 
     // tournament bubble
     case 'bubble_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-bubble/bubble-icon.webp`)
@@ -2066,6 +2077,13 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'psl_gujarat': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-gujarat.webp`)
     case 'psl_kolkata': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-kolkata.webp`)
     case 'psl_jiostar': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-jiostar.webp`)
+
+    // PSL new
+    case 'psl_flight': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-flight.webp`)
+    case 'psl_learn': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-learn.webp`)
+    case 'psl_team_entry': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-team-entry.webp`)
+    case 'psl_assured_reward': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-assured-reward.webp`)
+    case 'psl_location': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-location.webp`)
 
     default: return null
   }

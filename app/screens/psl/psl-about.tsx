@@ -40,23 +40,18 @@ export const PSLAbout: FC<PSLTabScreenProps> = (props) => {
     </CustomView>
   )
 
-  const renderRemarks = (item: string, index: number): React.JSX.Element => {
-    const content = item.includes(':') ? item.split(':', 2) : []
-    const showTitle = content?.length > 1
-    return (
-      <CustomView key={index.toString()} style={styles.AboutWhyTile}>
-        <CustomView style={styles.AboutWhyPointer} />
-        {showTitle ? (
-          <CustomText style={styles.AboutWhyPointerText}>
-            <CustomText style={styles.AboutWhyPointerTitle}>{`${content[0]}: `}</CustomText>
-            {content[1]}
-          </CustomText>
-        ) : (
-          <CustomText style={styles.AboutWhyPointerText}>{item}</CustomText>
-        )}
+  const renderSecondaryTiles = (item: UspTileItem, index: number): React.JSX.Element => (
+    <CustomView key={`${index.toString()}_sec`}>
+      <CustomView style={styles.AboutUspDivider} />
+      <CustomView style={styles.AboutUspSecondaryTile}>
+        <CustomImage style={styles.AboutUspImage} source={getImage(item.image)} />
+        <CustomView style={styles.AboutUspTitleContent}>
+          <CustomText style={styles.AboutUspTitle}>{item.title}</CustomText>
+          <CustomText style={styles.AboutUspDesc}>{item.description}</CustomText>
+        </CustomView>
       </CustomView>
-    )
-  }
+    </CustomView>
+  )
 
   return (
     <ReanimatedScrollView
@@ -70,10 +65,11 @@ export const PSLAbout: FC<PSLTabScreenProps> = (props) => {
     >
       <CustomView style={styles.AboutWrap}>
         <CustomText style={styles.AboutTitle}>{aboutConfig.title}</CustomText>
-        <CustomText style={styles.AboutDesc}>{aboutConfig.description}</CustomText>
         <CustomView style={styles.AboutUspContainer}>{aboutConfig.tiles?.map?.(renderTiles)}</CustomView>
-        <CustomText style={[styles.AboutTitle, styles.WhyTitleSpace]}>{aboutConfig.whyPSLTitle}</CustomText>
-        <CustomView>{aboutConfig.whyPSLRemarks?.map?.(renderRemarks)}</CustomView>
+      </CustomView>
+      <CustomView style={styles.AboutSecondaryWrap}>
+        <CustomText style={styles.AboutTitle}>{aboutConfig.secondaryTitle}</CustomText>
+        <CustomView style={styles.AboutUspContainer}>{aboutConfig.secondaryTiles?.map?.(renderSecondaryTiles)}</CustomView>
       </CustomView>
       <PSLMoreInfo />
       <CustomView style={styles.AboutWrap}>

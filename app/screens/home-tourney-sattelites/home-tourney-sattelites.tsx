@@ -38,7 +38,8 @@ export const TourneySatelliteListing = observer(() => {
         gameType: tourney.gameType,
         serverUrl: tourney.serverUrl,
         tourneyName: tourney.tourneyName,
-        tourneyShortName: tourney.tourneyShortName
+        tourneyShortName: tourney.tourneyShortName,
+        tournamentType: tourney.tournamentType
       }
     })
   }).current

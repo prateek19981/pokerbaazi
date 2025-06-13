@@ -23,7 +23,7 @@ import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { images, RootNavigation, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { images, RootNavigation, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FC, JSX, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { InteractionManager, View } from 'react-native'
@@ -42,7 +42,6 @@ import { PokerModalCommon, PokerModalCommonRef } from '../poker-tables/poker-mod
 import { Footer, Loader, TourneyRegistrationModal, TourneyRegistrationModalRef } from './components'
 import { PokerBreakContainer } from './components/poker-break-container/poker-break-container'
 import { makeStyles } from './home-tourney-details-v3.styles'
-import { TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services/connector-sfs/constants'
 
 const BUBBLE_PROTECTION_ID = 'BUBBLE_PROTECTION_INFO_POPUP'
 
@@ -149,8 +148,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     isTourneyOnBreak = false,
     registerCoinTypes = [],
     totalBuyin = 0,
-    isBubbleProtectionAllowed = false,
-    tournamentTypeId
+    isBubbleProtectionAllowed = false
   } = dynamicLobbyData
 
   const discountData: ITourneySubscriptionData = tourneyDetails?.discountData
@@ -184,9 +182,6 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
   const isAICMember = store.AICStore?.aicMemberData?.aicActiveMember
   const isDiscounted = isAICEnabledForTourney && isAICMember && isSubscriptionEnabled && isAicDiscountApplicable
   const finalBuyin = isDiscounted ? subscribedMemberBuyin : totalBuyin
-  const isPSLTourney = tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
-  const isEligibleForPSL = store.PSLStore.userEligible
-  const isPSLTicketsClaimed = store.PSLStore?.userTickets?.isClaimed
 
   const onBubbleViewMore = useRef((): void => {
     store.ToasterStore?.removeBottomSheetDialog(BUBBLE_PROTECTION_ID)
@@ -211,6 +206,12 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
       listType: LOBBY_TYPE[tourney.lobbyId] || tourney?.listType || '',
       isLateReg: userTournamentStatus === TOURNEY_DETAILS_STATUS.LATE_REG
     })
+    if (tourneyDetails?.shouldApplyPSLWorkaround) {
+      trackEventCleverTap(TRACK_EVENTS.PSL_CLAIM, store.AuthStore, {
+        completed_ticket: store.PSLStore.userTickets?.completed ?? 0,
+        registered_ticket: store.PSLStore.userTickets?.registered ?? 0
+      })
+    }
     tourneyDetailsModalRef.current?.show()
   }
 
@@ -233,39 +234,6 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     }
   }).current
 
-  const onClaimPSLTicket = useRef(async () => {
-    await store.PSLStore.getPSLData()
-    store.ToasterStore.removeBottomSheetDialog('PSLClaimTicketModal')
-    sendFirebaseEvent(TRACK_EVENTS.TOUR_REGISTER_CLICK)
-  }).current
-
-  const showPSLClaimSheet = useRef((): void => {
-    store.ToasterStore.showBottomSheetDialog({
-      id: 'PSLClaimTicketModal',
-      children: <PSLClaimModal onSuccess={onClaimPSLTicket} />,
-      handleComponent: null,
-      backgroundStyle: { backgroundColor: 'transparent' },
-      snapPoints: [580]
-    })
-  }).current
-
-  const checkPSLRegistrationValidation = useCallback((): boolean => {
-    // check for PSL eligibility and ticketClaim for PSL Tournaments
-    if (isPSLTourney ) {
-      if (!isEligibleForPSL) {
-        RootNavigation.navigate('PSL', {
-          screen: PSLHomeTabName.Overview
-        })
-        return false
-      }
-      if (!isPSLTicketsClaimed) {
-        showPSLClaimSheet()
-        return false
-      }
-    }
-    return true
-  }, [isPSLTourney, isEligibleForPSL, isPSLTicketsClaimed, showPSLClaimSheet])
-
   const onButtonPress = useCallback(() => {
     if (userTourneyStatusError) {
       getTourneyDetails([TOURNEY_REQUESTS.USER_TOURNEY_STATUS])
@@ -277,8 +245,6 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     switch (userTournamentStatus) {
       case TOURNEY_DETAILS_STATUS.REGISTER:
       case TOURNEY_DETAILS_STATUS.LATE_REG: {
-        const allowRegistration = checkPSLRegistrationValidation()
-        if (!allowRegistration) return
         sendFirebaseEvent(TRACK_EVENTS.TOUR_REGISTER_CLICK)
         break
       }
@@ -303,8 +269,14 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
         })
         break
       }
+      case TOURNEY_DETAILS_STATUS.PSL_TICKET_CLAIM: {
+        navigation.navigate('PSL', {
+          screen: PSLHomeTabName.Overview
+        })
+        break
+      }
     }
-  }, [userTournamentStatus, tourneyDetails, userTourneyStatusError, checkPSLRegistrationValidation])
+  }, [userTournamentStatus, tourneyDetails, userTourneyStatusError])
 
   const getTourneyDetails = useCallback(
     async (

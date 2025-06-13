@@ -13,10 +13,13 @@ import React, { FC, useCallback, useState } from 'react'
 import { PslAuctionInfoLoader } from './psl-auction-info-loader'
 import { styles } from './psl-auction-info.styles'
 import { PSLTeamItem } from './psl-team-item'
+
+type TeamItemType = { name?: string; image: string }
 interface IPSLAuctionInfoProps {
   route: {
     params: {
       teamId: string | number
+      team: TeamItemType
     }
   }
 }
@@ -24,8 +27,9 @@ interface IPSLAuctionInfoProps {
 export const PSLAuctionInfo: FC<IPSLAuctionInfoProps> = (props): React.JSX.Element => {
   const { route } = props
   const stores = useStores()
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(false)
   const { teamInfo, fetchTeam } = stores.PSLStore
+  const team = route?.params?.team ?? {}
 
   useFocusEffect(
     useCallback(() => {
@@ -47,10 +51,16 @@ export const PSLAuctionInfo: FC<IPSLAuctionInfoProps> = (props): React.JSX.Eleme
       <CustomScrollView contentContainerStyle={styles.Container} bounces={false}>
         <CustomImageBackground source={getImage('psl_team_logo_bg')} style={styles.AuctionItemBgView} imageStyle={styles.AuctionItemBg}>
           <CustomView style={styles.LockImageWrap}>
-            <CustomView style={styles.LockImageBg}>
-              <CustomImage style={styles.LockImage} source={getImage('psl_team_lock')} />
-            </CustomView>
-            <CustomText style={styles.AuctionTeamTitle}>Announced Soon</CustomText>
+            {team.name
+              ? (
+                <CustomImage style={styles.TeamImage} source={getImage(team.image)} resizeMode="contain" />
+              )
+              : (
+                <CustomView style={styles.LockImageBg}>
+                  <CustomImage style={styles.LockImage} source={getImage('psl_team_lock')} />
+                </CustomView>
+              )}
+            <CustomText style={styles.AuctionTeamTitle}>{team.name ?? 'To Be Announced Soon'}</CustomText>
           </CustomView>
         </CustomImageBackground>
 

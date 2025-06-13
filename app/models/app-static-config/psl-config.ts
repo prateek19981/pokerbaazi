@@ -1,6 +1,10 @@
 export const pslConfig = {
   isEnabled: false,
   isFloatingButtonEnabled: false,
+  isRankUpdateModalActive: false,
+  isPSLWorkAroundEnabled: false,
+  showWidgetOnPSLHome: false,
+  leaderBoardId: 0,
   cutOffRank: 40,
   ticketIssueDate: '2025-06-25',
   qualifierStartDateTime: '2025-06-25 20:00:00',
@@ -8,6 +12,7 @@ export const pslConfig = {
   auctionStartDate: '2025-08-19 17:00:00',
   auctionStarTime: '2025-08-19 17:00:00',
   registrationStartTimeDiff: 3600,
+  rankUpdateModalShowAfter: 86400000,
   pslHome: {
     timeLine: [
       {
@@ -35,7 +40,7 @@ export const pslConfig = {
       {
         title: 'Virtual Matches ',
         maskedTitle: '',
-        subtitle: 'Play virtual matches for your Pro Team – catch every action LIVE on Jio Hotstar ',
+        subtitle: 'Play virtual matches for your Pro Team – catch every action LIVE on JioHotstar ',
         date: 'Starting Sep 11 – Sep 19, 2025',
         image: 'psl_virtual_matches'
       },
@@ -47,35 +52,70 @@ export const pslConfig = {
         image: 'psl_timeline_trophy'
       }
     ],
+    noRankFoooterHeading: 'Play qualifiers to get ranked!',
+    noLBFooterHeading: 'Leaderboard coming soon!',
+    rankBlockBadgeText: 'Qualifiers Completed',
+    rankBlockTitlePositive: 'Congratulations! You Have Qualified For Auction',
+    rankBlockLable1: 'Rank',
+    rankBlockLable2: 'PSL Points',
     kycCtaText: 'Complete KYC',
     bannerHeading: 'PSL Timeline',
     qualifierInfoText:
-      'Use your free tickets to play any 8 out of 40 online qualifiers. Rank in the Top 40 on the leaderboard to secure a spot in the PSL Season 7 Auction.',
+      'Use your free tickets to play any 8 out of the 40 qualifiers. Rank in the Top 40 on the leaderboard to secure a spot in one of the PSL Teams.',
     auctionInfoText: 'Get featured on the big screen at the PSL Season 7 Auction, to be streamed LIVE on JioHotstar.',
     aboutPSL: {
       title: 'What is Poker Sports League?',
       description:
         'Poker Sports League (PSL) is India’s first and world’s largest free-entry poker league. It sportifies the game of poker through a unique team-based format, where each team comprises professional and amateur players.',
       tiles: [
-        {
-          title: 'Free to Play',
-          description: 'It’s a free-to-play poker league that offers big winnings to all who qualify for the auction',
-          image: 'psl_free_pass'
-        },
-        {
-          title: 'Streamed Live',
-          description: 'The only poker league to be broadcasted LIVE on JioHotstar',
-          image: 'psl_about_auction'
-        },
+
         {
           title: 'Team Based Format',
-          description: 'Unique team-based format for beginners, regulars, and professional poker players',
+          description: 'A unique team-based poker league with a mix of recreational and professional poker players',
           image: 'psl_teams'
         },
         {
           title: 'Biggest Poker League',
-          description: 'It’s the World’s Biggest Poker League with a Prize Pool of 2.5 CR',
+          description: 'Participate in the world’s biggest poker league for FREE with a PrizePool of 2.5 CR',
           image: 'psl_league'
+        },
+        {
+          title: 'Free to Play',
+          description: 'Play for free and qualify into a team',
+          image: 'psl_free_pass'
+        },
+        {
+          title: 'Learn and compete',
+          description: 'Play alongside and against the top poker pros of india in a team format & take your game to the next level',
+          image: 'psl_learn'
+        },
+        {
+          title: 'Live experience',
+          description: 'Fly down to Goa for an all-expenses paid experience to compete in the grand finale',
+          image: 'psl_flight'
+        },
+        {
+          title: 'Streamed Live',
+          description: 'Live broadcast of gameplay on JioHotstar',
+          image: 'psl_about_auction'
+        }
+      ],
+      secondaryTitle: 'Top 40* Players win',
+      secondaryTiles: [
+        {
+          title: 'Entry into a team',
+          description: '8 teams will bid to draft the qualifiers',
+          image: 'psl_team_entry'
+        },
+        {
+          title: 'Assured Rewards',
+          description: 'Bidding for qualifying players start at INR 50,000 in the auction.',
+          image: 'psl_assured_reward'
+        },
+        {
+          title: 'Finale in Goa',
+          description: 'Experience LIVE gameplay during the Grand Finale in Goa.',
+          image: 'psl_location'
         }
       ],
       whyPSLTitle: 'Why Participate?',
@@ -132,7 +172,7 @@ export const pslConfig = {
         },
         {
           title: 'Claim your tickets for FREE',
-          description: 'Claim your PSL pass to play any 8 out of 40 online qualifiers.',
+          description: 'Claim your PSL tickets to play any 8 out of 40 online qualifiers.',
           image: 'psl_ticket'
         },
         {
@@ -144,13 +184,14 @@ export const pslConfig = {
     },
     auctionRank: {
       qualifiedTitle: 'You Made It!',
-      qualifiedDescription: 'Get ready for the auction in Goa – streamed LIVE on JioHotstar.',
+      qualifiedDescription: 'Get ready for the auction in Goa - streamed LIVE on JioHotstar.',
       notQualifiedTitle: 'Nice Try!',
       notQualifiedDescription: 'You didn’t qualify, but your game was on point.',
-      rankHeading: 'Your Rank In Qualifiers',
-      disclaimer: 'Subject to retained players from the previous season',
-      probableQualifyTitle: 'Congratulations!',
-      probableQualifyDescription: 'You might qualify for the auction',
+      finalRankHeading: 'Final Leaderboard Rank ',
+      rankHeading: 'Leaderboard Rank',
+      disclaimer: '*Subject to retained players from the previous season',
+      probableQualifyTitle: 'Free tickets exhausted',
+      probableQualifyDescription: 'Your final rank will be revealed after all qualifiers are over. ',
       notParticipatedTitle: 'Qualifiers Closed!',
       notParticipatedDescription: 'You missed all the qualifiers this time. Catch the action next season!'
     },
@@ -224,9 +265,8 @@ export const pslConfig = {
     },
     messageItem: {
       image: 'image_hint',
-      title: 'You have {remainingTickets} ticket left, you can be at top of the leaderboard',
-      description:
-        'You\'ve received 10 tournament tickets!, Use them to enter any 10 tournaments of your choice from 60 available qualifier matches.',
+      title: '',
+      description: '',
       noUpdateDesc: 'Your rank is unchanged. Play and win more tournaments to boost your rank',
       rankUp: {
         topTitle: 'Great job! You are swiftly moving up the PSL Leaderboard!',
@@ -351,7 +391,7 @@ export const pslConfig = {
       id: 17,
       title: 'How are leaderboard points calculated for the Online qualifiers?',
       content:
-        'The prize pool will be dynamically calculated based on the total number of entries, with each valid entry adding 20 points to the prize pool.{newLine}For Example:{newLine}If there are 1,000 entries, the prize pool will be (1000 X 20) = 20,000 points.'
+        'The prize pool will be dynamically calculated based on the total number of entries, with each valid entry adding 20 points to the prize pool.{newLine}For Example:{newLine}If there are 1,000 entries, the prize pool will be (1000 X 20) = 20,000 points.{newLine}Leaderboard points are the sum of points scored in the qualifiers played.'
     },
     {
       id: 18,
@@ -376,6 +416,11 @@ export const pslConfig = {
     },
     {
       id: 22,
+      title: 'What happens if two or more players have equal points on the leaderboard?',
+      content: 'In case two (or more) players have equal points, we will resort to the following tie breakers -{newLine} 1. The points displayed on the leaderboard are rounded off to the nearest whole number, but for a tie breaker, we will refer to the decimal values for both players. The player with the higher value will be allotted the better rank.{newLine} 2. In case the players have the same decimal value, then we will consider the number of qualifiers played by the players in question. The player with lesser qualifiers played will be allotted a better rank.{newLine} 3. In case there is still a tie, then we will resort to calculating the total entries in each qualifier played by the players in question. The player with the greater number of entries will be allotted the higher rank. '
+    },
+    {
+      id: 23,
       title: 'Have any other questions?',
       content:
         'Please write to us at info@pokersportsleague.com or contact us at +91 7972845658 and we will get back to you at the earliest.'
@@ -512,7 +557,7 @@ export const pslConfig = {
       {
         title: 'How Are Leaderboard Points Calculated',
         description:
-          'The prize pool will be dynamically calculated based on the total number of entries, with each valid entry adding 20 points to the prize pool.{newLine}For Example:{newLine}If there are 1,000 entries, the prize pool will be (1000 X 20) = 20,000 points.'
+          'The prize pool will be dynamically calculated based on the total number of entries, with each valid entry adding 20 points to the prize pool.{newLine}For Example:{newLine}If there are 1,000 entries, the prize pool will be (1000 X 20) = 20,000 points.{newLine}Leaderboard points are the sum of points scored in the qualifiers played. '
       }
     ]
   }

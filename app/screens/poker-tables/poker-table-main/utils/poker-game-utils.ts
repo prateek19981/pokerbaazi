@@ -12,7 +12,7 @@ import {
   TransactionType
 } from '@constants'
 import { PokerTableType, RootStore, StoreRef } from '@models'
-import { addCommasToNumber, OFCNotificationType, sfsLoginDetails, GameState } from '@services'
+import { addCommasToNumber, OFCNotificationType, sfsLoginDetails, GameState, TOURNAMENT_TYPE_MAP } from '@services'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import {
@@ -607,7 +607,7 @@ export const PokerGameUtils = {
     }
   },
 
-  getTourneyIcon: (tourney: TourneyType, specialTourneyData?: { specialTourneyIdentifier?: string; specialTrophyIdentifiers?: string[]; specialTourneyImageUrls?: { [key: string]: string }; matchStartsWith: boolean }, isTrophyCabinetEnabled = false): CustomImageSource => {
+  getTourneyIcon: (tourney: TourneyType, specialTourneyData?: { specialTourneyIdentifier?: string; specialTrophyIdentifiers?: string[]; specialTourneyImageUrls?: { [key: string]: string }; matchStartsWith: boolean }, isTrophyCabinetEnabled = false, isLobbyDetails = false ): CustomImageSource => {
 
     if (isTrophyCabinetEnabled && tourney?.listingImg) return ({ uri: tourney.listingImg })
 
@@ -617,6 +617,10 @@ export const PokerGameUtils = {
     const isSpecialTrophyEvent = specialTrophyIdentifiers?.length && PokerGameUtils.isSpecialTrophy(tourney, specialTrophyIdentifiers, matchStartsWith)
     const specialTourneyImages = isSpecialTourneyEvent ? specialTourneyImageUrls : { }
 
+    if (tourney.tournamentType === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT) {
+      if (isLobbyDetails) return specialTourneyImageUrls.pslIconLight ? { uri: specialTourneyImageUrls.pslIconLight } : getImage('psl_icon_light')
+      return specialTourneyImageUrls.pslIconDark ? { uri: specialTourneyImageUrls.pslIconDark } : getImage('psl_icon_dark')
+    }
     if (isSpecialTrophyEvent) {
       return specialTourneyImages.trophy ? { uri: specialTourneyImages.trophy } : getImage('tournament_icon_default')
     } else if (tourney.isMultiDay && !tourney.isFinalDay) {

@@ -76,5 +76,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.semibold,
     fontSize: 16,
     color: colors.palette.green3F8
+  } as TextStyle,
+
+  DisclaimerText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 12,
+    color: colors.palette.grey9D,
+    marginTop: 10
   } as TextStyle
 })

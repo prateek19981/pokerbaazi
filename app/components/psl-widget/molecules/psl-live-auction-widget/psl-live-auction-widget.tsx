@@ -2,11 +2,11 @@ import { getImage } from '@assets'
 import { CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomView, PSLQualifierStatusBadge } from '@components'
 import { useStores } from '@models'
 import { colors } from '@theme'
-import { deeplinkNavigate, REDIRECTION_TYPE } from '@utils'
+import { deeplinkNavigate, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { FC } from 'react'
 import { StyleSheet } from 'react-native'
 import LinearGradient from 'react-native-linear-gradient'
-import { PSL_QUALIFIER_STATUS } from '../psl-qualifier-widget/helpers'
+import { PSL_QUALIFIER_STATUS } from '../../helpers'
 import { styles } from './psl-live-auction-widget.styles'
 
 export const PSLAuctionLiveWidget: FC = () => {
@@ -14,6 +14,9 @@ export const PSLAuctionLiveWidget: FC = () => {
   const auctionLiveConfig = store.AppStaticConfigStore.pslConfig?.widgets?.auctionLive ?? {}
 
   const onPress = (): void => {
+    trackEventCleverTap(TRACK_EVENTS.PSL_CLAIM, store.AuthStore, {
+      button_name: 'stream_auction'
+    })
     if (auctionLiveConfig.auctionLink) {
       deeplinkNavigate({
         redirectionType: REDIRECTION_TYPE.WEBLINK,

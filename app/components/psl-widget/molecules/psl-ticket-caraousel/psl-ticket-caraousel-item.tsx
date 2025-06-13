@@ -4,7 +4,7 @@ import { CustomImage, CustomImageBackground, CustomPressable, CustomText, Custom
 import { useStores } from '@models'
 import React, { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { PSLClaimModal } from '@components'
-import { RootNavigation } from '@utils'
+import { RootNavigation, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { PSLHomeTabName } from '@constants'
 
 type CaraouselItemType = {
@@ -68,12 +68,18 @@ export const PSLTicketCaroausel = () => {
   }).current
 
   const goToHome = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.PSL_CLAIM, stores.AuthStore, {
+      button_name: 'primary_pslHome_click'
+    })
     RootNavigation.navigate('PSL', {
       screen: PSLHomeTabName.Overview
     })
   }).current
 
   const onPress = (): void => {
+    trackEventCleverTap(TRACK_EVENTS.PSL_CLAIM, stores.AuthStore, {
+      button_name: 'claim_tickets_click'
+    })
     stores.ToasterStore.showBottomSheetDialog({
       id: 'PSLClaimTicketModal',
       children: <PSLClaimModal onSuccess={onClaimTicket} />,

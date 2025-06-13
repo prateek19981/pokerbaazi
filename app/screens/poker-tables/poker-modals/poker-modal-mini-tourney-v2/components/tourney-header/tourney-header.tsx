@@ -1,5 +1,5 @@
 import { getImage, Lotties } from '@assets'
-import { GameState, IDynamicLobbyData, IUserDynamicLobbyData, TOURNAMENT_STAGE } from '@baazi-games/connector-services'
+import { GameState, IDynamicLobbyData, IUserDynamicLobbyData, TOURNAMENT_STAGE, TOURNAMENT_PRIZE_TYPE } from '@baazi-games/connector-services'
 import { CustomFastText, CustomImage, CustomLottieView } from '@components'
 import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { Logger } from '@services'
@@ -15,7 +15,6 @@ import { BlindsUpComponentNGE } from './blinds-up'
 import { LateRegComponentNGE } from './late-reg'
 import Preset from './tourney-header.presets'
 import { styles } from './tourney-header.styles'
-import { TOURNAMENT_PRIZE_TYPE } from '@baazi-games/connector-services/connector-sfs/constants.ts'
 
 interface GameTableTournamentHeaderProps {
   tourneyDetails: TTourneyDetailsV2Type | null

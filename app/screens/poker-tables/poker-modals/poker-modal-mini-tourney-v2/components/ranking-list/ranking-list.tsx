@@ -6,7 +6,9 @@ import {
   IDynamicLobbyData,
   IPrizeListData,
   IRankListData,
-  IWinnerListData
+  IWinnerListData,
+  TOURNAMENT_PRIZE_TYPE,
+  TOURNAMENT_TYPE_MAP
 } from '@baazi-games/connector-services'
 import { Device } from '@baazi-games/rn-utils-device'
 
@@ -101,7 +103,8 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
   const [prizeList, setPrizeList] = useState<IPrizeListData[] | IWinnerListData[]>([])
   const [scrollTo, setScrollTo] = useState(0)
   const [selfRowPointerVisible, setSelfRowPointerVisible] = useState(store.AppStateStore.isMiniLobbySelfRowTipVisible)
-
+  const isPSL = dynamicLobbyData?.tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
+  const prizeType = dynamicLobbyData?.prizeType ?? TOURNAMENT_PRIZE_TYPE.MONEY
   const onScrollListener = (event: NativeSyntheticEvent<NativeScrollEvent>): void => {
     const positionY = event.nativeEvent.contentOffset.y
 
@@ -166,6 +169,8 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
         userPrize={userPrize}
         isBusted={isBusted}
         openTableWithUserId={openTableWithUserId}
+        isPSL={isPSL}
+        prizeType={prizeType}
       />
     )
   }, [

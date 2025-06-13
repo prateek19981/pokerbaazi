@@ -1,4 +1,4 @@
-import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData } from '@baazi-games/connector-services'
+import { DEFAULT_DYNAMIC_DATA, IDynamicLobbyData, TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services'
 import { CustomFastText, CustomImage, CustomTouchableOpacity, onPressInfo } from '@components'
 import { GameVariants, TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT, TOURNEY_LIST_STATUS, HEADER_HEIGHT } from '@constants'
 import { useStores } from '@models'
@@ -177,11 +177,12 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
     dealDone = false,
     rebuyFinishLevel = 0,
     isTournamentPrizePoolOverlay = false,
-    isBubbleProtectionAllowed = false
+    isBubbleProtectionAllowed = false,
+    tournamentTypeId
   } = dynamicLobbyData
 
   const isTourneyFinished = tournamentStatus === TOURNEY_LIST_STATUS.FINISHED
-
+  const isPSLTourney = tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
   const isDealVisible = dealMakingEnabled && (!isTourneyFinished || dealDone)
 
   const DealModal = (): JSX.Element | null => (
@@ -202,7 +203,7 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
     <Reanimated.View style={[styles.TournamentNameOuter, opacityStyle]}>
       <View style={styles.TournamentImageContainer}>
         <CustomImage
-          source={PokerGameUtils.getTourneyIcon(tourney, specialTourneyData, isTrophyCabinetEnabled)}
+          source={PokerGameUtils.getTourneyIcon(tourney, specialTourneyData, isTrophyCabinetEnabled, true)}
           style={styles.TournamentImage}
           resizeMode={'contain'}
         />
@@ -220,7 +221,7 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
           {isDealVisible ? <TournamentTag label={dealDone ? 'Deal Agreed' : 'Deal'} onPress={onDealPress} /> : null}
           <TrophyTag tourney={tourney} />
           {isBubbleProtectionAllowed ? <TournamentTag label={'Bubble Protection'} onPress={showBubbleProtectionModal} /> : null}
-          {isTournamentPrizePoolOverlay ? <TournamentTag label={'Overlay'} /> : null}
+          {isTournamentPrizePoolOverlay && !isPSLTourney ? <TournamentTag label={'Overlay'} /> : null}
           {seatsLabel ? <TournamentTag label={seatsLabel} /> : null}
           <TournamentTag label={GameVariants[gameId || 1]} />
           <TournamentTag label={rebuyFinishLevel ? 'Re-Entry' : 'Freeze-Out'} />

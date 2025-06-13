@@ -74,7 +74,8 @@ export const HomeTourneyRegistered: FC<TourneyRegisteredProps> = observer((props
         buyIn: tourney.buyIn,
         tourneyCoinType: 1,
         listType: GAME_LIST_TYPE.TOURNAMENT,
-        isNGE: tourney.isNGE
+        isNGE: tourney.isNGE,
+        tournamentType: tourney.tournamentType
       }
     })
   }).current

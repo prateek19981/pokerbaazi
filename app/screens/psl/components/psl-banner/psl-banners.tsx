@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react'
 import { CustomText, CustomView } from '@components'
 import { carousalWidth, styles } from './psl-banners.styles'
 import { useStores } from '@models'
-import { StyleProp, ViewStyle } from 'react-native'
+import { ViewStyle } from 'react-native'
 import { PSLTabItem } from '../psl-tab-item'
 import Carousel, { ParallaxImage } from 'react-native-snap-carousel'
 
@@ -15,16 +15,16 @@ const Pagination = React.memo(({ bannerItems, activeIndex }: IPaginatipnProps ):
   const totalPages = bannerItems.length
 
   const getVisibleIndices = (): number[] => {
-    if (totalPages <= 5) return Array.from({ length: totalPages }, (_, i) => i)
-    if (activeIndex < 2) return [0, 1, 2, 3, 4]
-    if (activeIndex >= totalPages - 2) return Array.from({ length: 5 }, (_, i) => totalPages - 5 + i)
-    return Array.from({ length: 5 }, (_, i) => activeIndex - 2 + i)
+    if (totalPages <= 5) {
+      return Array.from({ length: totalPages }, (_, i) => i)
+    }
+    const start = Math.max(0, Math.min(activeIndex - 2, totalPages - 5))
+    return Array.from({ length: 5 }, (_, i) => start + i)
   }
-
-  const getDotStyle = (index: number): StyleProp<ViewStyle> => {
+  const getDotStyle = (index: number): ViewStyle => {
     const distance = Math.abs(activeIndex - index)
     if (distance === 0) return styles.ActiveDot
-    if (distance === 1) return styles.NeighbourDot
+    if (distance <= 2) return styles.NeighbourDot
     return styles.FarDot
   }
 
@@ -32,8 +32,8 @@ const Pagination = React.memo(({ bannerItems, activeIndex }: IPaginatipnProps ):
 
   return (
     <CustomView style={styles.PaginationContainer}>
-      {visibleIndices.map((_, index: number) => (
-        <CustomView key={index} style={getDotStyle(index)}>
+      {visibleIndices.map((index) => (
+        <CustomView key={`dot-${index}`} style={getDotStyle(index)}>
           {activeIndex === index && <CustomText style={styles.ActiveText}>{`${index + 1}/${totalPages}`}</CustomText>}
         </CustomView>
       ))}
@@ -77,7 +77,12 @@ export const PSLBanners = (): React.JSX.Element | null => {
         <CustomText style={styles.BannerHeading}>{pslHome?.bannerHeading}</CustomText>
         <CustomView style={styles.BannerSeasons}>
           {seasons.map((season, i) => (
-            <PSLTabItem key={i} onPress={() => onSeasonChange(season)} label={season} isSelected={Number(season.slice(1)) === selectedSeason} />
+            <PSLTabItem
+              key={i}
+              onPress={() => onSeasonChange(season)}
+              label={season}
+              isSelected={Number(season.slice(1)) === selectedSeason}
+            />
           ))}
         </CustomView>
       </CustomView>

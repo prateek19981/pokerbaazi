@@ -23,7 +23,7 @@ export const PSLAuction = (): React.JSX.Element => {
   const store = useStores()
   const { pslHome } = store.AppStaticConfigStore.pslConfig ?? {}
 
-  const navigateToinfo = (teamId: number): void => RootNavigation.navigate('PSLAuctionInfo', { teamId })
+  const navigateToinfo = (teamId: number): void => RootNavigation.navigate('PSLAuctionInfo', { teamId, team: pslTeams[teamId] })
 
   return (
     <CustomScrollView bounces={false} contentContainerStyle={styles.AutionContainer}>

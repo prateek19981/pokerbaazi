@@ -1,8 +1,8 @@
 import { CustomImageBackground, CustomText, CustomView, PSLTimeLabel } from '@components'
 import { styles } from './psl-qualifer-info-item.styles'
-import { getPSLTimeContainerValues } from '../../helpers'
+import { getPSLTimeContainerValues } from '../../../../helpers'
 import { useStores } from '@models'
-import { memo } from 'react'
+import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 import { DATE_FORMAT } from '@services'
 
@@ -12,7 +12,7 @@ interface IPSLQualiferInfoWidgetItem {
 
 const SERVER_DATE_FORMAT = 'YYYY-MM-DD HH:mm:ss'
 
-export const PSLQualiferInfoWidgetItem = memo((props: IPSLQualiferInfoWidgetItem) => {
+export const PSLQualiferInfoWidgetItem = observer((props: IPSLQualiferInfoWidgetItem) => {
   const store = useStores()
   const { homeWidgetInFocus, latestOpenQualifier, userTickets, isQualifierStarted, isQualifierEnded } = store.PSLStore ?? {}
   const { qualifierRegStartDateTime } = props

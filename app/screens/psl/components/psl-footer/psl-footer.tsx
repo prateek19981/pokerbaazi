@@ -2,7 +2,7 @@ import React, { FC, useRef } from 'react'
 import { CustomPressable, CustomText, CustomView, Icon } from '@components'
 import { styles } from './psl-footer.styles'
 import { LeaderBoardItem, useStores } from '@models'
-import { RootNavigation } from '@utils'
+import { RootNavigation, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { PSLRankWrapper } from '../psl-rank-gradient'
 import { observer } from 'mobx-react-lite'
 export enum PSL_FOOTER_TYPE {
@@ -20,7 +20,9 @@ interface IPSLKYCProps {
   onPress: () => void
 }
 interface IPSLRankFooterProps {
-  rank: number | undefined
+  rank: number | null
+  heading: string
+  totalParticipation: number | null
   onPress: () => void
 }
 interface IPSLLeaderFooterProps {
@@ -35,26 +37,45 @@ const KYCFooter: FC<IPSLKYCProps> = React.memo(({ btnLabel, onPress }) => (
   </CustomView>
 ))
 
-const QualifierFooter: FC<IPSLRankFooterProps> = React.memo(({ rank, onPress }) => (
+const QualifierFooter: FC<IPSLRankFooterProps> = React.memo(({ rank, heading, totalParticipation, onPress }) => (
   <PSLRankWrapper>
-    <CustomPressable style={styles.QualifierRankContainer} onPress={onPress}>
-      <CustomView style={styles.QualifierRankInfoWrap}>
-        <CustomView style={styles.QualifierRankTextWrap}>
-          <CustomText style={styles.RankPreText}>You are at </CustomText>
-          <CustomText style={styles.RankText}>{rank} Rank</CustomText>
+    {totalParticipation
+      ? (
+        <CustomPressable style={styles.QualifierRankContainer} onPress={onPress}>
+          <CustomView style={styles.QualifierRankInfoWrap}>
+            {rank
+              ? (
+                <CustomView style={styles.QualifierRankTextWrap}>
+                  <CustomText style={styles.RankPreText}>You are at </CustomText>
+                  <CustomText style={styles.RankText}>{rank} Rank</CustomText>
+                </CustomView>
+              )
+              : (
+                <CustomText style={styles.RankPreText}>{heading}</CustomText>
+              )}
+            <CustomText style={styles.RankInfoText}>View Leaderboard</CustomText>
+          </CustomView>
+          <Icon size={24} name="ios-arrow-forward" style={styles.RankArrow} />
+        </CustomPressable>
+      )
+      : (
+        <CustomView style={styles.QualifierRankContainer}>
+          <CustomText style={styles.QualifierLBFooterText}>{heading}</CustomText>
         </CustomView>
-        <CustomText style={styles.RankInfoText}>View Leaderboard</CustomText>
-      </CustomView>
-      <Icon size={24} name="ios-arrow-forward" style={styles.RankArrow} />
-    </CustomPressable>
+      )
+    }
   </PSLRankWrapper>
 ))
 
 const LeaderboardFooter: FC<IPSLLeaderFooterProps> = React.memo(({ currentUserRankData }) => (
   <CustomView style={styles.LeaderBoardFooterContainer}>
-    <CustomView style={styles.LeaderBoardInfoWrap}>
-      <CustomText style={styles.LeaderBoardInfoText}>Play atleast 1 tournament to get ranked..</CustomText>
-    </CustomView>
+    {!currentUserRankData?.noOfGames
+      ? (
+        <CustomView style={styles.LeaderBoardInfoWrap}>
+          <CustomText style={styles.LeaderBoardInfoText}>Play atleast 1 tournament to get ranked..</CustomText>
+        </CustomView>
+      )
+      : null}
     <PSLRankWrapper containerStyle={styles.GradientContainer}>
       <CustomView style={styles.LeaderBoardContainer}>
         <CustomView style={styles.LeaderBoardRankWrap}>
@@ -80,14 +101,21 @@ const PSLFooterComponent: FC<IPSLFooterProps> = observer((props): React.JSX.Elem
   const isKycDone = stores.UserStore?.isKycDone ?? false
   const {
     userRank,
+    totalParticipation,
     leaderBoardEntries: { currentUser }
   } = stores.PSLStore
 
   const onPressKyc = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.PSL_CLAIM, stores.AuthStore, {
+      button_name: 'complete_kyc'
+    })
     RootNavigation.navigate('DrawerKycWrapper')
   }).current
 
   const onPressRank = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.PSL_CLAIM, stores.AuthStore, {
+      button_name: 'primary_leaderboard_click'
+    })
     RootNavigation.navigate('PSLLeaderBoard')
   }).current
 
@@ -95,7 +123,12 @@ const PSLFooterComponent: FC<IPSLFooterProps> = observer((props): React.JSX.Elem
     case PSL_FOOTER_TYPE.OVERVIEW:
       return !isKycDone ? <KYCFooter btnLabel={pslHome?.kycCtaText} onPress={onPressKyc} /> : null
     case PSL_FOOTER_TYPE.QUALIFIER:
-      return userRank ? <QualifierFooter onPress={onPressRank} rank={userRank} /> : null
+      return <QualifierFooter
+        onPress={onPressRank}
+        rank={userRank}
+        heading={totalParticipation ? pslHome?.noRankFoooterHeading : pslHome?.noLBFooterHeading}
+        totalParticipation={totalParticipation}
+      />
     case PSL_FOOTER_TYPE.LEADERBOARD:
       return currentUser ? <LeaderboardFooter currentUserRankData={currentUser} /> : null
     default:

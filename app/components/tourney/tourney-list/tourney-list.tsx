@@ -415,7 +415,8 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = (props) => {
           timerTournament: tourney.timerTournament,
           bountyTournament: tourney.bountyTournament,
           isSubscriptionEnabled: tourney.isSubscriptionEnabled,
-          subscribedMemberBuyin: tourney.subscribedMemberBuyin
+          subscribedMemberBuyin: tourney.subscribedMemberBuyin,
+          tournamentType: tourney?.tournamentType
         },
         initialTabName
       })

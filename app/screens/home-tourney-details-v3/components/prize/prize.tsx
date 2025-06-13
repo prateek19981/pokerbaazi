@@ -1,5 +1,5 @@
 import { getImage, getLbRankImage } from '@assets'
-import { DEFAULT_DYNAMIC_DATA, IClubbedPrizeListData, IDynamicLobbyData } from '@baazi-games/connector-services'
+import { DEFAULT_DYNAMIC_DATA, IClubbedPrizeListData, IDynamicLobbyData, TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services'
 import { CustomFastText, CustomFlashList, CustomImage, CustomShadowedView } from '@components'
 import { TOURNEY_LIST_STATUS } from '@constants'
 import { useFocusEffect } from '@react-navigation/native'
@@ -13,7 +13,6 @@ import { TabLoader } from '../tab-loader/tab-loader'
 import { TabScreenProps } from '../tab-screen.props'
 
 import { ITEM_HEIGHT, makeStyles } from './prize.styles'
-import { TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services/connector-sfs/constants'
 
 export const Prize: FC<TabScreenProps> = (props) => {
   const { colors, isDark } = useTheme()

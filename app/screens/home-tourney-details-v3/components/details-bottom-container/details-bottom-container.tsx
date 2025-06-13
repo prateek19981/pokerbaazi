@@ -5,7 +5,8 @@ import {
   DEFAULT_META_DATA,
   IBlindStructureData,
   IClubbedPrizeListData,
-  IDynamicLobbyData
+  IDynamicLobbyData,
+  TOURNAMENT_TYPE_MAP
 } from '@baazi-games/connector-services'
 import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, onPressInfo } from '@components'
 import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
@@ -17,7 +18,6 @@ import { View } from 'react-native'
 import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { getBreakDetails, getRebuyLevel, getRunTimeValues, IDetailsBottomRowObject } from '../../utils/helper'
 import { makeStyles } from './details-bottom-container.styles'
-import { TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services/connector-sfs/constants'
 
 const RUN_TIME_MODAL_ID = 'RUN_TIME_MODAL'
 
@@ -186,6 +186,7 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
   }
 
   if (
+    !isPSL &&
     clubbedPrizeList?.length &&
     (clubbedPrizeList[clubbedPrizeList.length - 1]?.isPrizeTicket || clubbedPrizeList[clubbedPrizeList.length - 1]?.amount)
   ) {

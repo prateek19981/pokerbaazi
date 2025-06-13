@@ -6,7 +6,7 @@ import { TextStyle, ViewStyle } from 'react-native'
 import { DATE_FORMAT, getDateDifference } from '@services'
 import moment from 'moment'
 import { getImage } from '@assets'
-import { onPSLButtonAction } from '../../helpers'
+import { onPSLButtonAction } from '../../../../helpers'
 
 type TicketConfig = {
   topCropStyle: ViewStyle
@@ -41,7 +41,7 @@ const getTickets = (completedCount: number, registeredCount: number, unusedCount
 const TicketStatusLabels = [
   { text: 'Completed', bgColorStyle: styles.CompletedTicketBgColor },
   { text: 'Registered', bgColorStyle: styles.RegisteredTicketBgColor },
-  { text: 'Ununsed', bgColorStyle: {} }
+  { text: 'Unused', bgColorStyle: {} }
 ]
 
 interface IPSLTicketStatusWidget {

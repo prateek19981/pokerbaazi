@@ -26,7 +26,7 @@ import {
 } from '@components'
 import { COIN_TYPE, GAME_ID, GameVariants, REGISTER_ACTION, TOURNEY_DETAILS_STATUS, TOURNEY_LIST_STATUS } from '@constants'
 import { useStores } from '@models'
-import { Logger } from '@services'
+import { Logger, TOURNAMENT_TYPE_MAP } from '@services'
 import { colors, pokerTableLightColors } from '@theme'
 import { translate } from '@translate'
 import { convertNumberToCommasKLC, Device, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase } from '@utils'
@@ -36,7 +36,6 @@ import { ActivityIndicator, View } from 'react-native'
 import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { styles } from './registration-modal.styles'
 import { RegistrationMessage } from './registartion-message'
-import { TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services/connector-sfs/constants'
 
 export interface TourneyRegistrationModalRef {
   show: () => void
@@ -186,7 +185,7 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
   const isPSLTourney = tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
   const pslTotalTickets = store.PSLStore.userTickets?.total ?? 0
   const pslAvailableTickets = store.PSLStore.userTickets?.unused ?? 0
-  const pslBalance = `${pslAvailableTickets}/${pslTotalTickets} Tickets`
+  const pslBalance = `${pslAvailableTickets ?? 0}/${pslTotalTickets} Tickets`
   const balanceText = isPSLTourney ? pslBalance : `₹${convertNumberToCommasKLC(myBalance || 0, false, true, true)}`
   const buyInText = isPSLTourney ? 'Tickets' : `₹${convertNumberToCommasKLC(totalBuyin || 0, false, true, true)}`
 
@@ -373,7 +372,7 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
                       {selectedTicket === ticket.id && <CustomFastText style={styles.SelectedRadioButton}>⦿</CustomFastText>}
                       {selectedTicket !== ticket.id && <CustomFastText style={styles.RadioButton}>○</CustomFastText>}
                     </CustomTouchableOpacity>
-                    {selectedTicket === ticket.id && ticket.isPromotional ? <PromoTicketWarning /> : null}
+                    {selectedTicket === ticket.id && ticket.isPromotional ? <PromoTicketWarning customMessage={isPSLTourney ?  ticket?.description : undefined} /> : null}
                   </Fragment>
                 ))}
               </CustomScrollView>

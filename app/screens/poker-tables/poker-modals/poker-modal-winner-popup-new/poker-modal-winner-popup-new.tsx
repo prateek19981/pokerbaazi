@@ -18,7 +18,7 @@ import {
 } from '@components'
 import { GameVariants } from '@constants'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC } from '@services'
+import { convertNumberToCommasKLC, TOURNAMENT_TYPE_MAP } from '@services'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import {
@@ -433,7 +433,12 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
       if (winnerData.winAmount || winnerData.bounty || winnerData.ticket) {
         const isTicket = winnerData.ticket || winnerData.isChildTournament
         const isBubble = winnerData.isPlayerBubbleProtected
-        if (isBubble) {
+        const isPSL = winnerData?.tournamentType === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
+
+        if (isPSL) {
+          result.imageSource = getImage('winner_congrats_won_gold')
+          result.trophyImage = getImage('psl_winner_trophy')
+        } else if (isBubble) {
           result.imageSource = getImage('winner_bubble_refunded')
           result.trophyImage = getImage('winner_bubble')
         } else if (winnerData.rank === 1) {

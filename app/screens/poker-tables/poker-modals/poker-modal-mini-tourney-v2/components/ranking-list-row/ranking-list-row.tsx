@@ -1,8 +1,8 @@
 import { getImage } from '@assets'
-import { IPrizeListData, IRankListData } from '@baazi-games/connector-services'
+import { IPrizeListData, IRankListData, TOURNAMENT_PRIZE_TYPE } from '@baazi-games/connector-services'
 import { CustomFastText, CustomImage, CustomImageBackground, CustomTouchableOpacity, IconHeader } from '@components'
 import { colors } from '@theme'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, getFormattedPrize, images } from '@utils'
 import React, { FunctionComponent, JSX, memo } from 'react'
 import { View } from 'react-native'
 
@@ -21,26 +21,22 @@ const ChipStackContainer = ({ walletAmount, isHighlight }): JSX.Element => {
 
 const BustedContainer = (): JSX.Element => <CustomFastText style={styles.BustedLabel}>Eliminated</CustomFastText>
 
-const PrizeContainer = ({ userPrize, isHighlight }): JSX.Element => <View style={styles.PrizeLabelContainer}>
+const PrizeContainer = ({ userPrize, isHighlight, isPSL, prizeType }): JSX.Element => <View style={styles.PrizeLabelContainer}>
   {userPrize?.isPrizeTicket ?
     <><CustomImage style={styles.MoneyIconStyle} source={getImage('tournament_ticket')} />
       <CustomFastText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>Ticket</CustomFastText></>
     :
-    <><CustomImage style={styles.MoneyIconStyle} source={images.image_games_tournament_entry} />
-      <CustomFastText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>{`${convertNumberToCommasKLC(
-        +userPrize.amount,
-        true,
-        false,
-        true
-      )}`}</CustomFastText></>
+    <>
+      {!isPSL ? <CustomImage style={styles.MoneyIconStyle} source={images.image_games_tournament_entry} /> : null}
+      <CustomFastText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>{`${getFormattedPrize(+userPrize.amount, prizeType, false, true)}`}</CustomFastText></>
   }
   {userPrize?.isPlayerBubbleProtected && <CustomImage source={getImage('bubble_icon_protection')} style={styles.BubbleBadge} /> }
 </View>
 
-const ThirdRowContent = ({ userPrize, isBusted, walletAmount, isHighlight }): JSX.Element => {
+const ThirdRowContent = ({ userPrize, isBusted, walletAmount, isHighlight, isPSL, prizeType }): JSX.Element => {
 
   if (userPrize) {
-    return <PrizeContainer userPrize={userPrize} isHighlight={isHighlight} />
+    return <PrizeContainer userPrize={userPrize} isHighlight={isHighlight} isPSL={isPSL} prizeType={prizeType} />
   } else {
     return isBusted
       ? (
@@ -62,11 +58,13 @@ interface RankingListRowProps {
   showTableIcon: boolean
   userPrize: IPrizeListData | null | undefined
   isBusted: boolean
+  isPSL: boolean
+  prizeType: TOURNAMENT_PRIZE_TYPE
   openTableWithUserId: (userId: number) => Promise<void>
 }
 
 export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((props) => {
-  const { item, isHighlight, isBounty, walletAmount, showTableIcon = false, userPrize, isBusted, openTableWithUserId } = props
+  const { item, isHighlight, isBounty, walletAmount, showTableIcon = false, userPrize, isBusted, openTableWithUserId, isPSL, prizeType } = props
 
   const isFadeOut = !userPrize && isBusted
 
@@ -85,7 +83,7 @@ export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((prop
           )
           : null}
       </View>
-      <ThirdRowContent userPrize={userPrize} isBusted={isBusted} walletAmount={walletAmount} isHighlight={isHighlight} />
+      <ThirdRowContent userPrize={userPrize} isBusted={isBusted} walletAmount={walletAmount} isHighlight={isHighlight} isPSL={isPSL} prizeType={prizeType} />
       {isBounty && <CustomFastText style={styles.BountyLabel}>{item.bountyAmount}</CustomFastText>}
       {isBusted ? <View style={[styles.Badge, !userPrize && styles.BustedBadge]} /> : null}
       {showTableIcon || (!isBusted && !userPrize)

@@ -1,3 +1,4 @@
+import { TOURNAMENT_TYPE_MAP } from '@services'
 import { PokerTableType } from '@models'
 
 export interface PokerModalWinnerPopupProps {
@@ -44,6 +45,7 @@ export interface WinnerDataInterface {
   isChildTournament?: boolean
   winnerInfo?: ObjectType[]
   winInfo?: ObjectType
+  tournamentType: TOURNAMENT_TYPE_MAP
 }
 
 export const screenId = 'WinnerModalPopup'

@@ -20,7 +20,9 @@ export const PSLClaimModal: FC<PSLClaimModalProps> = ({ onSuccess }) => {
     setLoading(true)
     const isSuccess = await store.PSLStore?.claimTicket()
     if (isSuccess) {
-      trackEventCleverTap(TRACK_EVENTS.PSL_CLAIM, store.AuthStore)
+      trackEventCleverTap(TRACK_EVENTS.PSL_CLAIM, store.AuthStore, {
+        button_name: 'primary_claim'
+      })
       await onSuccess()
     }
     setLoading(false)

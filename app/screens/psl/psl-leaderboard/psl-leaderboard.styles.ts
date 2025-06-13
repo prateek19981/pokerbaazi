@@ -10,6 +10,10 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   } as ViewStyle,
 
+  ContentContainer: {
+    flexGrow: 1
+  } as ViewStyle,
+
   HeaderMainContainer: {
     backgroundColor: colors.palette.white,
     paddingBottom: 12
@@ -178,5 +182,35 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     lineHeight: 16,
     color: colors.palette.grey7C
-  } as TextStyle
+  } as TextStyle,
+
+  EmptyListWrap: {
+    flex: 1,
+    gap: 4,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexGrow: 1,
+    // marginTop: PSL_HOME_BANNER_HEIGHT * 0.4
+  } as ViewStyle,
+
+  EmptyListImage: {
+    width: 55,
+    height: 84
+  } as ImageStyle,
+
+  EmptyTextTitle: {
+    fontFamily: fonts.semibold,
+    fontSize: 14,
+    lineHeight: 16,
+    textAlign: 'center',
+    color: colors.palette.black
+  } as TextStyle,
+
+  EmptyTextSubTitle: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 16,
+    textAlign: 'center',
+    color: colors.palette.grey7C
+  } as TextStyle,
 })

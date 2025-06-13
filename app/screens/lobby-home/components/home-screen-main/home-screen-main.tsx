@@ -88,10 +88,11 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   const { isRefreshing, onRefresh, isLoading } = props
 
-  const { fullHomeConfig, specialThemeAnthemConfig, supportConfig } = store.AppStaticConfigStore
+  const { fullHomeConfig, specialThemeAnthemConfig, supportConfig, pslConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
   const { isM0M3User, appLanguage, appSessionCount, userPartiallyBannedStateId } = store.AppStateStore
   const { ftdFeaturedCode } = store.UserStore
+  const { isFloatingButtonEnabled } = pslConfig ?? {}
 
   const { avatarImage, activeAvatar = ACTIVE_AVATAR.INTERNAL, avatarExternalImage = '' } = store.AuthStore
 
@@ -217,6 +218,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   }, [homeScrollRef.current]))
 
   useEffect(() => {
+    store.PSLStore.setHomeScrollRefTag(homeScrollRef)
     trackPlotlineEvent(PLOTLINE_EVENTS.HOME_SCREEN_LOADED)
   }, [])
 
@@ -288,7 +290,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
               />
               {showSupportButtonHome ? <ContactSupportMenu isCallEnabled={supportCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible}/> : null}
               <HomeScreenNudges onMissionNudgePress={onMissionNudgePress}/>
-              <HomeFloatingPSLButton onPress={onPSLFloatingButtonPress}/>
+              {isFloatingButtonEnabled ? <HomeFloatingPSLButton onPress={onPSLFloatingButtonPress}/> : null}
             </>
           )
       }

@@ -6,13 +6,8 @@ export const PSL_DEFAULT_TEAM: IPSLTeamInfo = {
   name: 'Announced Soon',
   team: [
     {
-      title: 'Core Members',
+      title: 'Captain',
       members: [
-        {
-          avatar: 'avatar_placeholder',
-          name: 'TBD',
-          designation: 'Owner'
-        },
         {
           avatar: 'avatar_placeholder',
           name: 'TBD',
@@ -21,32 +16,32 @@ export const PSL_DEFAULT_TEAM: IPSLTeamInfo = {
       ]
     },
     {
-      title: 'Pro Members',
+      title: 'Pros',
       members: [
         {
           avatar: 'avatar_placeholder',
           name: 'TBD',
-          designation: 'Pro'
+          designation: 'Female Pro'
         },
         {
           avatar: 'avatar_placeholder',
           name: 'TBD',
-          designation: 'Pro'
+          designation: 'Male Pro'
         },
         {
           avatar: 'avatar_placeholder',
           name: 'TBD',
-          designation: 'Pro'
+          designation: 'Male Pro'
         },
         {
           avatar: 'avatar_placeholder',
           name: 'TBD',
-          designation: 'Pro'
+          designation: 'Male Pro'
         }
       ]
     },
     {
-      title: 'Wild Card Entry',
+      title: 'Wild Card',
       members: [
         {
           avatar: 'avatar_placeholder',
@@ -56,7 +51,7 @@ export const PSL_DEFAULT_TEAM: IPSLTeamInfo = {
       ]
     },
     {
-      title: 'Players',
+      title: 'Qualifiers',
       members: [
         {
           avatar: 'avatar_placeholder',

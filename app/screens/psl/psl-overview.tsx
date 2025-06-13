@@ -10,13 +10,14 @@ import Reanimated, { useAnimatedRef, useAnimatedScrollHandler } from 'react-nati
 import { PSLFooter } from './components/psl-footer/psl-footer'
 import { PSL_HOME_BANNER_HEIGHT } from '@constants'
 import { customClampNumWorklet } from './helpers'
+import { PslRankBlock } from './components/psl-rank-block/psl-rank-block'
 
 export const PSLOverview: FC<PSLTabScreenProps> = observer((props): React.JSX.Element => {
   const { scrollY } = props
   const store = useStores()
   const scrollRef = useAnimatedRef<Reanimated.ScrollView>()
-  const { pslHome } = store.AppStaticConfigStore?.pslConfig ?? {}
-  const { userTickets } = store.PSLStore
+  const { pslHome, showWidgetOnPSLHome } = store.AppStaticConfigStore?.pslConfig ?? {}
+  const { userTickets, isAuctionStarted, userRank } = store.PSLStore
   const isKycDone = store.UserStore?.isKycDone ?? false
   const showClaimButton = isKycDone && !userTickets?.isClaimed
 
@@ -38,7 +39,7 @@ export const PSLOverview: FC<PSLTabScreenProps> = observer((props): React.JSX.El
       >
         <CustomView style={styles.OverViewContainer}>
           <CustomView style={styles.TimeLineWrap}>
-            {timeLineSkipArray.length > 0 ? <CustomView style={styles.WidgetContainer}><PSLWidget isPSLHome={true}  /></CustomView> : null}
+            {timeLineSkipArray.length > 0 && showWidgetOnPSLHome ? <CustomView style={styles.WidgetContainer}><PSLWidget isPSLHome={true}  /></CustomView> : null}
             {pslHome?.timeLine?.map((item, i) => (
               <TimeLineItem
                 index={i}
@@ -50,6 +51,7 @@ export const PSLOverview: FC<PSLTabScreenProps> = observer((props): React.JSX.El
               />
             ))}
           </CustomView>
+          {isAuctionStarted && userRank ? <PslRankBlock /> : null}
           <PSLBanners />
         </CustomView>
       </ReanimatedScrollView>

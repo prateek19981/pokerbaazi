@@ -47,7 +47,6 @@ export enum PSL_WIDGET_BUTTON_STATE {
 export type PSLWidgetButtonStateType = `${PSL_WIDGET_BUTTON_STATE}`
 export type PSLWidgetButtonActionType = `${BUTTON_ACTION}`
 
-// TODO: Add relevant Navigatione
 export const onPSLButtonAction = (action: PSLWidgetButtonActionType | BUTTON_ACTION) => {
   switch (action) {
     case BUTTON_ACTION.LEADERBOARD:

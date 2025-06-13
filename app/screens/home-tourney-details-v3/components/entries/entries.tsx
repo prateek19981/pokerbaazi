@@ -1,5 +1,5 @@
 import { getImage } from '@assets'
-import { DEFAULT_BLIND_LEVEL, DEFAULT_DYNAMIC_DATA, IBlindStructureData, ICombinedPrizeListData, IDynamicLobbyData, IPrizeListData, IRankListData, IWinnerListData } from '@baazi-games/connector-services'
+import { DEFAULT_BLIND_LEVEL, DEFAULT_DYNAMIC_DATA, IBlindStructureData, ICombinedPrizeListData, IDynamicLobbyData, IPrizeListData, IRankListData, IWinnerListData, TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
 import { CustomFastText, CustomFlashList, CustomTouchableOpacity, FilterSearchInput, GenericErrorLottie, Switch } from '@components'
@@ -67,9 +67,11 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
     totalPrizePool = 0,
     paidPlaces = 0,
     startingStack = 0,
+    tournamentTypeId,
     prizeType
   } = dynamicLobbyData
 
+  const isPSL = tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
   const onBBToggle = useRef(() => {
     store.PokerTables.toggleStackInBB(true)
   }).current
@@ -173,6 +175,8 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
         bigBlind={currentBigBlind}
         showInBB={store.PokerTables.isBBTourneySelected}
         showBubbleRefundModal={showBubbleRefundModal}
+        isPSL={isPSL}
+        prizeType={prizeType}
       />
     )
   }, [

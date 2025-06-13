@@ -2,11 +2,12 @@ import { getImage } from '@assets'
 import { CustomImage, CustomPressable } from '@components'
 import { HOME_SECTIONS } from '@constants'
 import { PSL_WIDGET_STATE, useStores } from '@models'
-import { Device } from '@utils'
-import React, { FC, memo, useCallback, useMemo } from 'react'
+import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import React, { FC, useCallback, useMemo } from 'react'
 import { Gesture, GestureDetector } from 'react-native-gesture-handler'
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated'
 import { styles } from './home-screen-psl-button.styles'
+import { observer } from 'mobx-react-lite'
 
 interface IHomeFloatingPSLButton {
   onPress: (homePSLIdx: number) => void
@@ -18,7 +19,9 @@ const MIN_TRANSLATE_Y = 100
 const MAX_TRANSLATE_X = Device.screenWidth - BUTTON_SIZE - 2
 const MAX_TRANSLATE_Y = Device.screenHeight - BUTTON_SIZE - 100
 
-export const HomeFloatingPSLButton: FC<IHomeFloatingPSLButton> = memo(({ onPress }) => {
+const ELIGIBLE_BUTTON_STATES = [PSL_WIDGET_STATE.CLAIM_TICKET, PSL_WIDGET_STATE.KYC]
+
+const HomeFloatingPSLComp: FC<IHomeFloatingPSLButton> = ({ onPress }) => {
   const store = useStores()
 
   const translateX = useSharedValue(MAX_TRANSLATE_X, true)
@@ -56,17 +59,16 @@ export const HomeFloatingPSLButton: FC<IHomeFloatingPSLButton> = memo(({ onPress
     position: 'absolute',
     transform: [{ translateX: translateX.value }, { translateY: translateY.value }, { scale: scale.value }]
   }))
-  const pslConfig = store.AppStaticConfigStore.pslConfig ?? {}
-  const isButtonEnabled = pslConfig?.isFloatingButtonEnabled
-  const isPSLEnabled = pslConfig?.isEnabled && store.PSLStore.widgetState !== PSL_WIDGET_STATE.NONE
+
   const homeSections = store.AppStaticConfigStore.fullHomeConfig?.homeConfig?.sections ?? []
 
   const onButtonPress = useCallback(() => {
+    trackEventCleverTap(TRACK_EVENTS.PSL_CLAIM, store.AuthStore, {
+      button_name: 'floating_button'
+    })
     const pslIdx = homeSections.findIndex?.((section) => section?.key === HOME_SECTIONS.PSL_WIDGET)
     if (pslIdx >= 0 && onPress) onPress(pslIdx)
   }, [homeSections, onPress])
-
-  if (!(isPSLEnabled && isButtonEnabled)) return <></>
 
   return (
     <GestureDetector gesture={panGesture}>
@@ -77,4 +79,16 @@ export const HomeFloatingPSLButton: FC<IHomeFloatingPSLButton> = memo(({ onPress
       </Animated.View>
     </GestureDetector>
   )
+}
+
+export const HomeFloatingPSLButton: FC<IHomeFloatingPSLButton> = observer(({ onPress }) => {
+  const store = useStores()
+
+  const pslConfig = store.AppStaticConfigStore.pslConfig ?? {}
+  const isButtonEnabled = pslConfig?.isFloatingButtonEnabled && ELIGIBLE_BUTTON_STATES.includes(store.PSLStore?.widgetState)
+  const isPSLEnabled = pslConfig?.isEnabled
+
+  if (!(isPSLEnabled && isButtonEnabled)) return <></>
+
+  return <HomeFloatingPSLComp onPress={onPress} />
 })

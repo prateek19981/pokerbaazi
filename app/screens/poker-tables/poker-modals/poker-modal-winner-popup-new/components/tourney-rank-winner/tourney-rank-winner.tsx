@@ -7,6 +7,7 @@ import { WinnerDataInterface, WinnerPopupType } from '../../../poker-modal-winne
 import { styles as ParentStyles } from '../../poker-modal-winner-popup-new.styles'
 import { styles } from './tourney-rank-winner.styles'
 import { getImage } from '@assets'
+import { TOURNAMENT_TYPE_MAP } from '@services'
 
 export interface TourneyRankWinnerProps {
   winnerData: WinnerDataInterface
@@ -14,7 +15,7 @@ export interface TourneyRankWinnerProps {
 
 const TourneyRankWinnerComponent: FC<TourneyRankWinnerProps> = (props) => {
   const { winnerData } = props
-
+  const isPSLTourney = winnerData?.tournamentType === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
   const Content = (): JSX.Element | null => {
     if (winnerData.winnerPopupType === WinnerPopupType.TOURNAMENT_WINNER) {
       if (winnerData.ticket?.name) {
@@ -43,8 +44,8 @@ const TourneyRankWinnerComponent: FC<TourneyRankWinnerProps> = (props) => {
                 <View style={styles.AmountContainer}>
                   <CustomFastText
                     style={styles.AmountText}
-                  >{`₹${convertNumberToCommasKLC(winnerData.winAmount, false, true)}`}</CustomFastText>
-                  <CustomFastText style={styles.AmountLabel}>{'Prize'}</CustomFastText>
+                  >{isPSLTourney ? winnerData.winAmount : `₹${convertNumberToCommasKLC(winnerData.winAmount, false, true)}`}</CustomFastText>
+                  <CustomFastText style={styles.AmountLabel}>{isPSLTourney ? 'Points' : 'Prize'}</CustomFastText>
                 </View>
               )
               : null}

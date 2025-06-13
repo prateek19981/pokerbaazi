@@ -1,9 +1,9 @@
 import { getImage } from '@assets'
-import { IClubbedPrizeListData, ICombinedPrizeListData } from '@baazi-games/connector-services'
+import { IClubbedPrizeListData, ICombinedPrizeListData, TOURNAMENT_PRIZE_TYPE, TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services'
 import { CustomFastText, CustomFlashList, CustomImage } from '@components'
 import { translate } from '@translate'
 
-import { convertNumberToCommasKLC, images } from '@utils'
+import { getFormattedPrize, images } from '@utils'
 import React, { FunctionComponent, JSX, memo, useCallback, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { TTourneyDetailsV2Type } from '../../../../../../models/home-tourney-v2'
@@ -38,7 +38,8 @@ export const PrizeList: FunctionComponent<PrizeListProps> = memo((props) => {
 
   const [loading, setLoading] = useState(true)
   const [clubbedPrizeList, setClubbedPrizeList] = useState<IClubbedPrizeListData[]>([])
-
+  const isPSLTourney = tourneyLobby?.dynamicLobbyData?.tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
+  const prizeType = tourneyLobby?.dynamicLobbyData?.prizeType ?? TOURNAMENT_PRIZE_TYPE.MONEY
   const renderItem = useCallback(({ item }: { item: IClubbedPrizeListData }): JSX.Element => {
     const { rank, amount, isPrizeTicket } = item
     return (
@@ -47,9 +48,10 @@ export const PrizeList: FunctionComponent<PrizeListProps> = memo((props) => {
           <CustomFastText style={styles.TableDetailsRank}>{rank}</CustomFastText>
         </View>
         <View style={styles.PrizeContainer}>
-          <CustomImage style={styles.MoneyIconStyle} source={isPrizeTicket ? getImage('tournament_ticket') : images.image_games_tournament_entry} />
+          {!isPSLTourney ? <CustomImage style={styles.MoneyIconStyle} source={isPrizeTicket ? getImage('tournament_ticket') : images.image_games_tournament_entry} /> : null}
+
           <CustomFastText style={styles.TableDetailsPrize}>
-            {isPrizeTicket ? translate('tourney.ticket') : `${convertNumberToCommasKLC(+amount, true, false, true)}`}
+            {isPrizeTicket ? translate('tourney.ticket') : `${getFormattedPrize(+amount, prizeType, false, true)}`}
           </CustomFastText>
         </View>
       </View>

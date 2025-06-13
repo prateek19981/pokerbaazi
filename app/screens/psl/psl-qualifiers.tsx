@@ -1,15 +1,15 @@
-import React, { FC, useCallback, useMemo, useRef } from 'react'
+import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CustomFlatList, CustomImage, CustomText, CustomView } from '@components'
 import { getImage } from '@assets'
-import { styles } from './psl-home.styles'
+import { styles, topOffset } from './psl-home.styles'
 import { QualifierItem } from './components/qualifier-item'
 import { IPSLQualifier, useStores } from '@models'
-import { DATE_FORMAT, getUnixTimeStamp } from '@services'
+import { DATE_FORMAT, getUnixTimeStamp, TOURNAMENT_TYPE_MAP } from '@services'
 import { observer } from 'mobx-react-lite'
-import { ListRenderItem } from 'react-native'
+import { FlatList, ListRenderItem } from 'react-native'
 import { PSLFooter } from './components/psl-footer/psl-footer'
 import { PslDisclaimer } from './components/psl-disclaimer/psl-disclaimer'
-import { useNavigation } from '@react-navigation/core'
+import { useFocusEffect, useNavigation } from '@react-navigation/core'
 import { GAME_LIST_TYPE, LOBBY_TYPE } from '@constants'
 interface HeaderProps {
   title: string
@@ -26,7 +26,6 @@ const ListHeaderComponent: FC<HeaderProps> = ({ title, subtitle, isEmpty }): Rea
     <CustomView style={styles.QualifierHeadContainer}>
       <CustomText style={styles.QualifierHeadingText}>{title}</CustomText>
       <CustomText style={styles.QualifierDescriptionText}>{subtitle}</CustomText>
-
       <PslDisclaimer />
     </CustomView>
   )
@@ -42,8 +41,10 @@ const EmptyListComponent: FC<EmptyListComponentProps> = React.memo(({ title, sub
 export const PSLQualifiers: FC = observer((): React.JSX.Element => {
   const store = useStores()
   const navigation = useNavigation()
+  const scrollRef = useRef<FlatList>(null)
+  const [refreshing, setRefresh] = useState(false)
   const { qualifierRegStartDateTime, pslHome  } = store.AppStaticConfigStore.pslConfig ?? {}
-  const { currentQualifierIndex, qualifiersList = [] } = store.PSLStore ?? {}
+  const { currentQualifierIndex, qualifiersList = [], getPSLData } = store.PSLStore ?? {}
 
   const { qualifierRegStartTimestamp } = useMemo(() => {
     const startTimeStamp = getUnixTimeStamp(qualifierRegStartDateTime, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
@@ -67,17 +68,29 @@ export const PSLQualifiers: FC = observer((): React.JSX.Element => {
         buyIn: tourney.buyIn,
         tourneyCoinType: 1,
         listType: GAME_LIST_TYPE.TOURNAMENT,
-        isNGE: tourney.isNGE
+        isNGE: tourney.isNGE,
+        tournamentType: TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
       }
     })
   }).current
+
+  const onRefresh = useRef(async () => {
+    setRefresh(true)
+    await getPSLData()
+    setRefresh(false)
+  }).current
+
+  useEffect(() => {
+    if (!qualifiersList?.length) {
+      onRefresh()
+    }
+  }, [])
 
   const renderItem: ListRenderItem<IPSLQualifier> = useCallback(
     ({ item, index }) => (
       <QualifierItem
         isCurrent={currentQualifierIndex === index}
-        // TODO: - UPDATE WITH Index
-        isDisabled={false}
+        isDisabled={index < currentQualifierIndex}
         key={item?.tourneyName}
         item={item}
         regStartTimeStamp={index === 0 ? qualifierRegStartTimestamp : undefined}
@@ -87,15 +100,23 @@ export const PSLQualifiers: FC = observer((): React.JSX.Element => {
     [currentQualifierIndex, onTourneyPress, qualifierRegStartTimestamp]
   )
 
+  useFocusEffect(useCallback(() => {
+    currentQualifierIndex > 0 && scrollRef.current?.scrollToIndex({ index: currentQualifierIndex, animated: true })
+  }, [currentQualifierIndex] ))
+
   return (
     <>
       <CustomFlatList
-        bounces={false}
+        ref={scrollRef}
+        progressViewOffset={topOffset}
+        refreshing={refreshing}
+        onRefresh={onRefresh}
         data={qualifiersList}
         ListEmptyComponent={<EmptyListComponent title={pslHome?.qualifierListEmptyHeading} subtitle={pslHome?.qualifierListEmptyDescription} />}
         ListHeaderComponent={
           <ListHeaderComponent isEmpty={qualifiersList.length === 0} title={pslHome?.qualifierInfoHeading} subtitle={pslHome?.qualifierInfoText} />
         }
+        onScrollToIndexFailed={() => {}}
         renderItem={renderItem}
         style={styles.QualifierListContainer}
         contentContainerStyle={styles.QualifierContainer}

@@ -2,7 +2,7 @@ import { CustomImage, CustomImageBackground, CustomPressable, CustomText, Custom
 import { styles } from './psl-kyc-widget-item.styles'
 import { useStores } from '@models'
 import { getImage } from '@assets'
-import { RootNavigation } from '@utils'
+import { RootNavigation, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import React, { useRef } from 'react'
 import { PSLHomeTabName } from '@constants'
 
@@ -11,10 +11,16 @@ export const PSLKycCard = (): React.JSX.Element => {
   const kycCardConfig = store.AppStaticConfigStore.pslConfig?.widgets?.kyc ?? {}
 
   const onPress = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.PSL_CLAIM, store.AuthStore, {
+      button_name: 'complete_kyc'
+    })
     RootNavigation.navigate('DrawerKycWrapper')
   }).current
 
   const goToHome = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.PSL_CLAIM, store.AuthStore, {
+      button_name: 'primary_pslHome_click'
+    })
     RootNavigation.navigate('PSL', {
       screen: PSLHomeTabName.Overview
     })

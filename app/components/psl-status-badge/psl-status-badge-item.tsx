@@ -1,6 +1,6 @@
 import React from 'react'
 import { CustomText, CustomView } from '@components'
-import { PSL_QUALIFIER_STATUS } from '../psl-qualifier-widget/helpers'
+import { PSL_QUALIFIER_STATUS } from '../psl-widget/helpers'
 import { styles } from './psl-status-badge-item.styles'
 import { TextStyle, ViewStyle } from 'react-native'
 

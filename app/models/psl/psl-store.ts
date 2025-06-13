@@ -1,12 +1,11 @@
 import { flow, ModelActions, ModelProperties, types } from 'mobx-state-tree'
 import { RootViewsType, withRootStore } from '../extensions/with-root-store'
 import moment from 'moment'
-import { delay, Device, Storage } from '@utils'
+import React from 'react'
 import { PSL_DEFAULT_TEAM } from '../../screens/psl/psl-auction-info/psl-default-team'
-import { LayoutRectangle } from 'react-native'
+import { LayoutRectangle, ScrollView } from 'react-native'
 import { Api, Logger } from '@services'
-
-const LEADERBOARD_ID = 174801
+import { retryAction } from '@utils'
 
 export enum PSL_WIDGET_STATE {
   NONE = 'NONE',
@@ -25,7 +24,7 @@ export enum PSL_ELIGIBILITY_TYPE {
 
 export type PSLUserTournamentStatus = 'PLAYED' | 'REGISTERED' | 'NONE'
 export type PSLTournamentStatus = 'REGISTERING' | 'ANNOUNCED' | 'LATE_REG' | 'FINISHED' | 'STARTED' | 'CANCELLED'
-
+export type SortOrder = 'ASC' | 'DESC'
 export interface IPSLQualifier {
   tourneyId: number
   isNGE: boolean
@@ -80,8 +79,10 @@ export interface IPSLTeamInfo {
 }
 export interface IPSLData {
   isQualifiedForAuction: boolean
+  homeScreenRef: React.RefObject<ScrollView> | null
   homeWidgetLayout: LayoutRectangle
   homeWidgetInFocus: boolean
+  pslInitDataFetch: boolean
   userEligible: boolean | null
   userTickets: IPSLUserTickets
   qualifiersList: IPSLQualifier[]
@@ -92,6 +93,7 @@ export interface IPSLData {
   teamInfo: IPSLTeamInfo
   qualifierCutoffRank: number
   leaderBoardSearchQuery: string
+  leaderboardCustomSortActive: boolean
   leaderBoardSortingOrder: SortOrder
 }
 interface IPSLViews {
@@ -104,7 +106,7 @@ interface IPSLViews {
   currentQualifierIndex: number
   leaderboardData: LeaderBoardItem[]
 }
-type LastSeenRankUpdateItem = {
+type PSLProps = ModelProperties & {
   lastSeenRankUpdateModalTime: number
   lastSeenModalRank: number
   lastSeenModalPoints: number
@@ -157,35 +159,36 @@ type GetPSLDataResponse = {
   kind: string
   msg: {
     data: {
-      userEligible: true
+      userEligible: boolean
       userTickets: IPSLUserTickets
       qualifiers: IPSLQualifier[]
       userRank: null
       totalParticipation: null
       userPoints: null
-      isQualifiedForAuction: false
+      isQualifiedForAuction: boolean
     }
   }
 }
-export type SortOrder = 'ASC' | 'DESC'
 
 interface IPSLActions extends ModelActions {
-  getPSLData: () => void
+  getPSLData: () => Promise<void>
   claimTicket: () => Promise<boolean>
   clearPSLStore: () => void
-  fetchTeam: (teamId: string | number) => Promise<boolean>
+  fetchTeam: (teamId: string | number) => boolean
   fetchLeaderBoard: () => Promise<void>
-  showPSLRankUpdateModal: () => Promise<ILeaderboardUpdateConfig | undefined>
+  showPSLRankUpdateModal: () => ILeaderboardUpdateConfig | undefined
+  setHomeScrollRefTag: (ref: React.RefObject<ScrollView> | null) => void
   setHomePSLWidgetLayout: (layoutMap: LayoutRectangle) => void
   onHomeScreenScroll: (yOffset: number, layoutHeight: number) => void
   setLeaderBoard: (leaderboard: IPSLLeaderBoard) => void
   setLeaderBoardSearchQuery: (query: string) => void
   setLeaderBoardSortingOrder: (order: SortOrder) => void
+  setLeaderboardCustomSort: (flag: boolean) => void
 }
 
-// TODO: - Set INITIAL STATE to initValues after API Integration
 const initialState: IPSLData = {
   isQualifiedForAuction: false,
+  homeScreenRef: null,
   homeWidgetLayout: {
     x: 0,
     y: 0,
@@ -193,6 +196,7 @@ const initialState: IPSLData = {
     height: 0
   },
   homeWidgetInFocus: false,
+  pslInitDataFetch: false,
   qualifierCutoffRank: 40,
   userEligible: false,
   userTickets: {
@@ -212,19 +216,19 @@ const initialState: IPSLData = {
   },
   leaderBoardSearchQuery: '',
   leaderBoardSortingOrder: 'DESC',
+  leaderboardCustomSortActive: false,
   teamInfo: PSL_DEFAULT_TEAM
 }
 
-export type PSLModelType = RootViewsType & IPSLData & IPSLViews & IPSLActions & ModelProperties
-
-const LAST_RANK_UPDATE_STORAGE_KEY = 'LAST_RANK_UPDATE_STORAGE_KEY'
+export type PSLModelType = RootViewsType & IPSLData & IPSLViews & IPSLActions & PSLProps
 
 const pslActions = (self: PSLModelType): IPSLActions => ({
   getPSLData: flow(function *() {
     try {
-      const response: GetPSLDataResponse = yield Api.getPSLData()
+      const response: GetPSLDataResponse = yield retryAction(Api.getPSLData)
       const data = response?.msg?.data ?? {}
       if (data) {
+        self.pslInitDataFetch = true
         self.userEligible = data.userEligible
         if (data.userTickets) {
           self.userTickets = { ...self.userTickets, ...data.userTickets }
@@ -239,6 +243,8 @@ const pslActions = (self: PSLModelType): IPSLActions => ({
       }
     } catch (error) {
       Logger.error(`PSLStore::getPSLData - ${JSON.stringify(error)}`, error)
+    } finally {
+      self.qualifierCutoffRank = self.rootStore?.AppStaticConfigStore?.pslConfig?.cutOffRank ?? 40
     }
   }),
 
@@ -258,19 +264,14 @@ const pslActions = (self: PSLModelType): IPSLActions => ({
     }
   }),
 
-  fetchTeam: flow(function *(teamId: string | number) {
-    if (!self.isAuctionEnded) return true
-
-    if (self.teamInfo?.teamId !== teamId) {
-      yield delay(500)
-      return true
-    }
-    return false
-  }),
+  fetchTeam: function (_: string | number): boolean {
+    return true
+  },
 
   fetchLeaderBoard: flow(function *(){
+    const { leaderBoardId } = self.rootStore.AppStaticConfigStore?.pslConfig ?? {}
     const payload = {
-      leaderboard_id: LEADERBOARD_ID
+      leaderboard_id: leaderBoardId ?? 0
     }
     try {
       const response = yield Api.getPSLLeaderboard(payload)
@@ -281,7 +282,6 @@ const pslActions = (self: PSLModelType): IPSLActions => ({
     }
   }),
 
-  // TODO: update data inside clearPLSStore and initialstate
   clearPSLStore: (): void => {
     self.isQualifiedForAuction = false
     self.userEligible = false
@@ -308,42 +308,41 @@ const pslActions = (self: PSLModelType): IPSLActions => ({
     }
   },
 
-  showPSLRankUpdateModal: async (): Promise<ILeaderboardUpdateConfig | undefined> => {
+  showPSLRankUpdateModal: (): ILeaderboardUpdateConfig | undefined => {
     if (!(self.userRank && self.userPoints)) return // initial value to be set in storage as well as update values needds to be non null for adequate comparison over time
 
-    const lastSeenRankUpdate: LastSeenRankUpdateItem | null = await Storage.load(LAST_RANK_UPDATE_STORAGE_KEY, Device.isRelease)
-    if (!lastSeenRankUpdate) {
-      // set ILastSeenRankUpdate Item in storage with initital values
-      await Storage.save(
-        LAST_RANK_UPDATE_STORAGE_KEY,
-        {
-          lastSeenRankUpdateModalTime: Date.now(),
-          lastSeenModalRank: self.userRank,
-          lastSeenModalPoints: self.userPoints
-        },
-        Device.isRelease
-      )
+    const { lastSeenModalPoints, lastSeenModalRank, lastSeenRankUpdateModalTime } = self
+    const today8am = moment().startOf('day').add(8, 'hours').valueOf() // leaderboards is updated around 8 am.
+
+    if (!lastSeenRankUpdateModalTime || !lastSeenModalRank || !lastSeenModalPoints) {
+      self.lastSeenRankUpdateModalTime = today8am
+      self.lastSeenModalRank = self.userRank
+      self.lastSeenModalPoints = self.userPoints
       return
     }
+    const pslConfig = self.rootStore.AppStaticConfigStore?.pslConfig ?? {}
+    const isModalActive = pslConfig?.isRankUpdateModalActive
+    const shownAfterTime = pslConfig?.rankUpdateModalShowAfter ?? 86400000
+    const shownRecently = Date.now() - lastSeenRankUpdateModalTime < shownAfterTime
 
-    const shownRecently = Date.now() - lastSeenRankUpdate.lastSeenRankUpdateModalTime < 86400000 // shown within 24 hrs
-    if (shownRecently || !self.userTickets?.unused) return // to be shown after 24 hrs, with checks that user has remaining tickets
-    const rankUpdateModalConfig: ILeaderboardUpdateConfig = self.rootStore.AppStaticConfigStore.pslConfig?.pslLeaderboardUpdateModalConfig
+    if (shownRecently || !isModalActive) return
+    const rankUpdateModalConfig: ILeaderboardUpdateConfig = pslConfig?.pslLeaderboardUpdateModalConfig ?? {}
     if (rankUpdateModalConfig.rankItemGrid?.length) {
       let rankChange = 0
       rankUpdateModalConfig.rankItemGrid.forEach?.((item: RankItemGrid) => {
         if (item.key === 'primary' && self.userRank) {
           item.value = self.userRank
-          item.jumpValue = lastSeenRankUpdate.lastSeenModalRank - self.userRank
-          rankChange = lastSeenRankUpdate.lastSeenModalRank - self.userRank
+          item.jumpValue = lastSeenModalRank - self.userRank
+          rankChange = lastSeenModalRank - self.userRank
         } else if (item.key === 'secondary' && self.userPoints) {
           item.value = self.userPoints
-          item.jumpValue = self.userPoints - lastSeenRankUpdate.lastSeenModalPoints
+          item.jumpValue = self.userPoints - lastSeenModalPoints
         }
       })
+      const result: ILeaderboardUpdateConfig = { ...rankUpdateModalConfig } // need to clone as config object is frozen
       if (rankUpdateModalConfig.messageItem) {
-        const hasTopRank = self.userRank >= self.qualifierCutoffRank
-        const hasExhaustedAllTickets = self.userTickets?.completed === self.userTickets?.completed
+        const hasTopRank = self.userRank <= self.qualifierCutoffRank
+        const hasExhaustedAllTickets = self.userTickets?.completed === self.userTickets?.total
         const { rankUp, rankDown, rankSame, ticketExhausted } = rankUpdateModalConfig.messageItem
 
         const getMessage = (category: MessageItemBlock): { title: string; description: string } => ({
@@ -363,19 +362,19 @@ const pslActions = (self: PSLModelType): IPSLActions => ({
             message = getMessage(rankSame)
           }
         }
-        rankUpdateModalConfig.messageItem.title = message.title
-        rankUpdateModalConfig.messageItem.description = message.description
+        result.messageItem = { ...message, image: result.messageItem?.image }
       }
 
-      lastSeenRankUpdate.lastSeenModalPoints = self.userPoints
-      lastSeenRankUpdate.lastSeenModalRank = self.userRank
-      lastSeenRankUpdate.lastSeenRankUpdateModalTime = Date.now()
-
-      await Storage.save(LAST_RANK_UPDATE_STORAGE_KEY, lastSeenRankUpdate, Device.isRelease)
-
-      return rankUpdateModalConfig as ILeaderboardUpdateConfig
+      self.lastSeenModalPoints = self.userPoints
+      self.lastSeenModalRank = self.userRank
+      self.lastSeenRankUpdateModalTime = today8am
+      return result as ILeaderboardUpdateConfig
     }
     return
+  },
+
+  setHomeScrollRefTag: (ref: React.RefObject<ScrollView> | null): void => {
+    self.homeScreenRef = ref
   },
 
   setHomePSLWidgetLayout: (layoutMap: LayoutRectangle): void => {
@@ -404,17 +403,20 @@ const pslActions = (self: PSLModelType): IPSLActions => ({
     self.leaderBoardSearchQuery = query
   },
 
+  setLeaderboardCustomSort(active: boolean): void {
+    self.leaderboardCustomSortActive = active
+  },
+
   setLeaderBoardSortingOrder(order: SortOrder): void{
     self.leaderBoardSortingOrder = order
   },
 
   sortLeaderBoard(leaderBoard: LeaderBoardItem[], order: SortOrder): LeaderBoardItem[] {
     if (order === 'ASC') {
-      leaderBoard.sort((a, b) => Number(a.noOfGames) - Number(b.noOfGames))
+      return [...leaderBoard].sort((a, b) => Number(a.noOfGames) - Number(b.noOfGames))
     } else {
-      leaderBoard.sort((a, b) => Number(b.noOfGames) - Number(a.noOfGames))
+      return [...leaderBoard].sort((a, b) => Number(b.noOfGames) - Number(a.noOfGames))
     }
-    return leaderBoard
   }
 })
 
@@ -443,7 +445,7 @@ const pslViews = (self: PSLModelType): IPSLViews => ({
   },
 
   get widgetState(): PSL_WIDGET_STATE {
-    if (!self.rootStore.AppStaticConfigStore?.pslConfig?.isEnabled || self.isAuctionEnded) return PSL_WIDGET_STATE.NONE
+    if (!self.pslInitDataFetch || !self.rootStore.AppStaticConfigStore?.pslConfig?.isEnabled || self.isAuctionEnded) return PSL_WIDGET_STATE.NONE
     if (!this.isQualifierEnded) {
       if (!self.rootStore.UserStore?.isKycDone && !self.userEligible) return PSL_WIDGET_STATE.KYC
       if (!self.userTickets?.isClaimed) return PSL_WIDGET_STATE.CLAIM_TICKET
@@ -456,27 +458,29 @@ const pslViews = (self: PSLModelType): IPSLViews => ({
 
   get currentQualifierIndex(): number {
     const today = moment().startOf('day')
-    const index = self.qualifiersList.findIndex((qualifier) => {
+    const index = self.qualifiersList?.findIndex((qualifier) => {
       const qualifierDate = moment(qualifier.startDate, 'M/DD/YYYY hh:mm:ss a').startOf('day')
       if (qualifierDate.isSameOrAfter(today)) {
-        return today.diff(today, 'day') >= 0
+        return true
       } else {
-        return 0
+        return false
       }
     })
-    return index
+    return Math.max(index, 0)
   },
 
   get leaderboardData(): LeaderBoardItem[] {
     if (!self.leaderBoardSearchQuery){
-      return self.sortLeaderBoard(self.leaderBoardEntries?.leaderBoard, self.leaderBoardSortingOrder)
+      if (!self.leaderboardCustomSortActive) return self.leaderBoardEntries?.leaderBoard
+      return self.sortLeaderBoard(self.leaderBoardEntries?.leaderBoard ?? [], self.leaderBoardSortingOrder)
     }
 
     const query = self.leaderBoardSearchQuery.toLowerCase()
-    const result  = self.leaderBoardEntries?.leaderBoard.filter(item =>
+    const result  = self.leaderBoardEntries?.leaderBoard?.filter(item =>
       item.userName.toLowerCase().includes(query)
     )
-    return self.sortLeaderBoard(result, self.leaderBoardSortingOrder)
+    if (!self.leaderboardCustomSortActive) return result
+    return self.sortLeaderBoard(result ?? [], self.leaderBoardSortingOrder)
   }
 })
 
@@ -486,3 +490,8 @@ export const PSLModel = types
   .volatile(() => initialState)
   .views(pslViews)
   .actions(pslActions)
+  .props({
+    lastSeenRankUpdateModalTime: types.optional(types.number, 0),
+    lastSeenModalRank: types.optional(types.number, 0),
+    lastSeenModalPoints: types.optional(types.number, 0)
+  })

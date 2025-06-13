@@ -3,6 +3,7 @@ import { useStores } from '@models'
 import { FC } from 'react'
 import { styles } from './psl-auction-rank-item.styles'
 import { colors } from '@theme'
+import { observer } from 'mobx-react-lite'
 
 type AuctionRankItemConfig = {
   qualifiedTitle: string
@@ -14,6 +15,15 @@ type AuctionRankItemConfig = {
   notQualifiedTitle: string
   notQualifiedDescription: string
   rankHeading: string
+  finalRankHeading: string
+  disclaimer: string
+}
+
+type AuctionContent = {
+  title: string
+  description: string
+  rankHeading?: string
+  disclaimer?: string
 }
 
 const getAuctionContent = (
@@ -21,39 +31,43 @@ const getAuctionContent = (
   isTopAuctionRank: boolean,
   isQualifierEnded: boolean,
   auctionRankItem: AuctionRankItemConfig
-): { title: string; description: string } => {
+): AuctionContent => {
+  if (!isQualifierEnded) {
+    return {
+      title: auctionRankItem.probableQualifyTitle,
+      description: auctionRankItem.probableQualifyDescription,
+      rankHeading: auctionRankItem.rankHeading
+    }
+  }
   if (!userRank) {
     return {
       title: auctionRankItem.notParticipatedTitle,
       description: auctionRankItem.notParticipatedDescription
     }
   }
-  if (!isTopAuctionRank) {
-    return {
-      title: auctionRankItem.notQualifiedTitle,
-      description: auctionRankItem.notQualifiedDescription
-    }
-  }
-  if (isQualifierEnded) {
+  if (isTopAuctionRank) {
     return {
       title: auctionRankItem.qualifiedTitle,
-      description: auctionRankItem.qualifiedDescription
+      description: auctionRankItem.qualifiedDescription,
+      rankHeading: auctionRankItem.finalRankHeading,
+      disclaimer: auctionRankItem.disclaimer
     }
   }
   return {
-    title: auctionRankItem.probableQualifyTitle,
-    description: auctionRankItem.probableQualifyDescription
+    title: auctionRankItem.notQualifiedTitle,
+    description: auctionRankItem.notQualifiedDescription,
+    rankHeading: auctionRankItem.finalRankHeading
   }
 }
 
-export const PSLAuctionRankItem: FC = () => {
+export const PSLAuctionRankItem: FC = observer(() => {
   const store = useStores()
   const auctionRankItem = store.AppStaticConfigStore.pslConfig?.widgets?.auctionRank ?? {}
   const { userRank, totalParticipation, isQualifiedForAuction, isQualifierEnded } = store.PSLStore ?? {}
 
   if (!totalParticipation) return <></>
 
-  const { title, description } = getAuctionContent(userRank, isQualifiedForAuction, isQualifierEnded, auctionRankItem)
+  const { title, description, rankHeading, disclaimer } = getAuctionContent(userRank, isQualifiedForAuction, isQualifierEnded, auctionRankItem)
 
   return (
     <CustomView style={styles.MainContainer}>
@@ -63,7 +77,7 @@ export const PSLAuctionRankItem: FC = () => {
         <CustomView style={styles.RankDescRow}>
           <Icon name="star-solid" size={12} color={colors.palette.yellow366} />
           <CustomText style={styles.RankDescText} numberOfLines={1}>
-            {auctionRankItem.rankHeading}
+            {rankHeading ?? auctionRankItem.rankHeading}
           </CustomText>
           <Icon name="star-solid" size={12} color={colors.palette.yellow366} />
         </CustomView>
@@ -72,6 +86,11 @@ export const PSLAuctionRankItem: FC = () => {
           <CustomText style={styles.TotalParticipantText}>{`/${totalParticipation}`}</CustomText>
         </CustomText>
       </CustomView>
+      {
+        disclaimer
+          ? <CustomText style={styles.DisclaimerText}>{disclaimer}</CustomText>
+          : <></>
+      }
     </CustomView>
   )
-}
+})

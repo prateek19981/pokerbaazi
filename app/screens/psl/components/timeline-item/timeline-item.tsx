@@ -7,6 +7,7 @@ import { Badge } from '../badge/badge'
 import { useStores } from '@models'
 import { PSLClaimModal } from '@components'
 import Animated from 'react-native-reanimated'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 export type TimelineItemType = {
   title: string
@@ -37,6 +38,9 @@ const TimeLineItemComponent: FC<ITimeLineProps> = (props): React.JSX.Element | n
   }).current
 
   const onClaimTicket = (): void => {
+    trackEventCleverTap(TRACK_EVENTS.PSL_CLAIM, stores.AuthStore, {
+      button_name: 'claim_tickets_click'
+    })
     stores.ToasterStore.showBottomSheetDialog({
       id: 'PSLClaimTicketModal',
       children: <PSLClaimModal onSuccess={onClaimTicketSuccess} />,

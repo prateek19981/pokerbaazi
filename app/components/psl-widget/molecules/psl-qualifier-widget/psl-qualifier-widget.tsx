@@ -1,9 +1,9 @@
 import { getImage } from '@assets'
 import { CustomImageBackground, CustomPressable, CustomText, CustomView, PSLQualifierStatusBadge } from '@components'
 import { PSL_WIDGET_STATE, useStores } from '@models'
-import { isPlainObject } from '@utils'
+import { isPlainObject, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import moment from 'moment'
-import { useCallback, JSX } from 'react'
+import React, { useCallback, JSX } from 'react'
 import { PSLAuctionRankItem } from './atoms/psl-auction-rank/psl-auction-rank-item'
 import { PSLQualiferInfoWidgetItem } from './atoms/psl-qualifier-info/psl-qualifer-info-item'
 import { PSLTicketStatusWidget } from './atoms/psl-ticket-status/psl-ticket-status-item'
@@ -13,7 +13,7 @@ import {
   PSL_WIDGET_BUTTON_STATE,
   PSLWidgetButtonActionType,
   PSLWidgetButtonStateType
-} from './helpers'
+} from '../../helpers'
 import { styles } from './psl-qualifier-widget.styles'
 
 interface IPSLQualifierWidgetProps {
@@ -23,12 +23,12 @@ interface IPSLQualifierWidgetProps {
 const SERVER_DATE_FORMAT = 'YYYY-MM-DD HH:mm:ss'
 const UI_DATE_FORMAT = 'MMM D'
 
-const formatDate = (date: string) => moment(date, SERVER_DATE_FORMAT).format(UI_DATE_FORMAT)
+const formatDate = (date: string): string => moment(date, SERVER_DATE_FORMAT).format(UI_DATE_FORMAT)
 
 export const PSLQualifierWidget = ({ isPSLHome = true }: IPSLQualifierWidgetProps): JSX.Element => {
   const store = useStores()
   const { widgetButtonConfig, qualifierStartDateTime, qualifierRegStartDateTime, qualifierEndDateTime, pslTitle } = store.AppStaticConfigStore.pslConfig ?? {}
-  const { latestOpenQualifier, isQualifierStarted, isQualifierEnded, userTickets, totalParticipation, widgetState, userRank } =
+  const { isQualifierStarted, isQualifierEnded, userTickets, totalParticipation, widgetState, userRank } =
     store.PSLStore ?? {}
 
   const qualifiersActive = isQualifierStarted && !isQualifierEnded
@@ -71,29 +71,29 @@ export const PSLQualifierWidget = ({ isPSLHome = true }: IPSLQualifierWidgetProp
     [widgetButtonConfig]
   )
 
-  const onAction = useCallback((action: PSLWidgetButtonActionType) => {
+  const onAction = (action: PSLWidgetButtonActionType): void => {
+    trackEventCleverTap(TRACK_EVENTS.PSL_CLAIM, store.AuthStore, {
+      button_name: `primary_${action}_click`
+    })
     onPSLButtonAction(action)
-  }, [])
+  }
 
-  const renderButtons = useCallback(
-    (item: (typeof buttons)[0], index: number) => (
-      <CustomPressable
-        key={index.toString()}
-        style={[styles.Button, item.isPrimary ? styles.PrimaryButton : styles.SecondaryButton]}
-        onPress={() => onAction(item.action as PSLWidgetButtonActionType)}
-      >
-        <CustomText style={[styles.ButtonText, item.isPrimary ? styles.PrimaryButtonText : styles.SecondaryButtonText]}>
-          {item.text}
-        </CustomText>
-      </CustomPressable>
-    ),
-    []
+  const renderButtons = (item: (typeof buttons)[0], index: number): React.JSX.Element => (
+    <CustomPressable
+      key={index.toString()}
+      style={[styles.Button, item.isPrimary ? styles.PrimaryButton : styles.SecondaryButton]}
+      onPress={() => onAction(item.action as PSLWidgetButtonActionType)}
+    >
+      <CustomText style={[styles.ButtonText, item.isPrimary ? styles.PrimaryButtonText : styles.SecondaryButtonText]}>
+        {item.text}
+      </CustomText>
+    </CustomPressable>
   )
 
   const pslStatus = !isQualifierStarted ? PSL_QUALIFIER_STATUS.ANNOUNCED :  PSL_QUALIFIER_STATUS.LIVE
   const buttons = getPSLButtonConfig(isPSLHome, qualifiersActive, leaderboardAvailable)
 
-  const renderWigetAtom = useCallback(() => {
+  const renderWigetAtom = (): React.JSX.Element => {
     if (widgetState === PSL_WIDGET_STATE.POST_QUALIFIER) {
       return <PSLAuctionRankItem />
     }
@@ -113,9 +113,8 @@ export const PSLQualifierWidget = ({ isPSLHome = true }: IPSLQualifierWidgetProp
         qualifierRegStartDateTime={qualifierRegStartDateTime}
       />
     )
-  }, [widgetState, userTickets, latestOpenQualifier, qualifiersActive, userRank, qualifierRegStartDateTime, qualifierEndDateTime])
+  }
 
-  // TODO - Replace with common Date Util
   const qualifierDuration = `Qualifier: ${formatDate(qualifierStartDateTime)} -  ${formatDate(qualifierEndDateTime)}`
 
   return (

@@ -56,7 +56,8 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.semibold,
     fontSize: 16,
     lineHeight: 24,
-    color: colors.palette.black00
+    color: colors.palette.black00,
+    textAlign: 'center'
   } as TextStyle,
 
   SubTitleText: {

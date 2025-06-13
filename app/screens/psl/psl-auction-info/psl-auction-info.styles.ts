@@ -20,14 +20,21 @@ export const styles = StyleSheet.create({
   AuctionItemBgView: {
     justifyContent: 'center',
     alignItems: 'center',
-    height: 144,
+    height: 150,
     borderRadius: 20,
     overflow: 'hidden'
   } as ImageStyle,
 
+  TeamImage: {
+    height: 110,
+    width: 110,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ImageStyle,
+
   LockImageWrap: {
     alignItems: 'center',
-    gap: 6
+    gap: 2
   } as ViewStyle,
 
   LockImageBg: {
@@ -36,7 +43,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderRadius: 50,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    marginVertical: 8
   } as ImageStyle,
 
   LockImage: {
@@ -55,8 +63,8 @@ export const styles = StyleSheet.create({
 
   AuctionTeamTitle: {
     fontFamily: fonts.semibold,
-    fontSize: 14,
-    lineHeight: 16,
+    fontSize: 16,
+    lineHeight: 22,
     color: colors.palette.black
   } as TextStyle,
 

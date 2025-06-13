@@ -16,7 +16,7 @@ import { BottomContainerData, FeaturedIcon, NGEDebugInfo } from './components'
 
 import { TourneyListItemProps } from './tourney-list-item.props'
 import { makeStyles, TOURNEY_CARD_TOP_HEIGHT, TOURNEY_CARD_BOTTOM_HEIGHT, AIC_STRIP_HEIGHT, AIC_STRIKE_THROUGH_HEIGHT } from './tourney-list-item.styles'
-import { TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services/connector-sfs/constants'
+import { TOURNAMENT_TYPE_MAP } from '@services'
 
 const Container = Device.isIOS ? CustomPressable : CustomTouchableOpacity
 
@@ -108,7 +108,6 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     buyIn = 0,
     startTime,
     status = 0,
-    isEntryTicket,
     isPrizeTicket,
     prizeTicketsCount,
     isMultiDay,
@@ -121,7 +120,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     subscribedMemberBuyin,
     tournamentType
   } = tourney
-
+  let { isEntryTicket } = tourney
   const STATUS_ENUM = isNewListing ? TOURNEY_LISTING_STATUS : TOURNEY_LIST_STATUS
 
   const { showDebugInfo } = store.DebuggerStore
@@ -215,6 +214,15 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_LOBBY_AIC_INFO_CLICKED, store.AuthStore, {
       tournament_name: tourney.tourneyName
     })
+  }
+
+  /**
+   * ##WORKAROUND## [must be handled in BE in future]
+   * Forcefully make PSL tournaments ticket only
+   * this is to cater a specific PSL requirement
+   */
+  if (isPSLTourney) {
+    isEntryTicket = true
   }
 
   return (

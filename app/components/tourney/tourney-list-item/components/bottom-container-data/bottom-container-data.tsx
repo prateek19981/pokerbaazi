@@ -13,7 +13,7 @@ import { TouchableOpacity } from 'react-native-gesture-handler'
 
 import { CustomFastText, CustomImage } from '../../../../custom-native-components'
 import { makeStyles } from '../../tourney-list-item.styles'
-import { TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services/connector-sfs/constants'
+import { TOURNAMENT_TYPE_MAP } from '@services'
 
 interface IFirstPrizeTicketProps {
   prize: number | string | boolean

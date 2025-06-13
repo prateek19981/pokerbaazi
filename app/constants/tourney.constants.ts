@@ -75,6 +75,7 @@ export enum TOURNEY_DETAILS_STATUS {
   CANCELLED = 10,
   REGISTERED = 11,
   TICKET_UNAVAILABLE = 12, // Ticket Unavailable
+  PSL_TICKET_CLAIM = 999 // to handle PSL specific case when ticket is not claimed
 }
 
 export enum TOURNEY_MESSAGES {
@@ -157,7 +158,8 @@ export const TourneyDetailsPresets: {
   10: { label: translate('tourney.cancelled'), backgroundColor: colors.palette.redC5 },
   11: { label: translate('tourney.registered'), backgroundColor: colors.palette.green0F },
   12: { label: translate('tourney.ticketUnavailable'), backgroundColor: colors.palette.redC5 },
-  13: {label: translate('tourney.disabledUser'), backgroundColor: colors.palette.grayE9E}
+  13: { label: translate('tourney.disabledUser'), backgroundColor: colors.palette.grayE9E },
+  999: { label: translate('tourney.pslClaimTicket'), backgroundColor: colors.palette.blue04 } // to handle PSL specific case when ticket is not claimed
 }
 
 export enum ESkillScorePlayerType {

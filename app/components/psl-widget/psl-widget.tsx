@@ -1,17 +1,11 @@
 import { CustomText, CustomView } from '@components'
 import { PSL_WIDGET_STATE, useStores } from '@models'
-import { useFocusEffect } from '@react-navigation/core'
-import { RootNavigation } from '@utils'
+import { RootNavigation, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
-import { FC, useCallback, useEffect, useRef } from 'react'
-import { View, ViewStyle } from 'react-native'
+import React, { FC, useCallback, useEffect, useRef } from 'react'
+import { findNodeHandle, View, ViewStyle } from 'react-native'
 import { GenericLeaderboardUpdateModal } from '../generic-leaderboard-update-modal/generic-leaderboard-update-modal'
-import { PSLEligibiltyWidget } from '../psl-eligibility-widget/psl-eligibility-widget-item'
-import { PSLKycCard } from '../psl-kyc-widget/psl-kyc-widget-item'
-import { PSLAuctionLiveWidget } from '../psl-live-auction-widget/psl-live-auction-widget'
-import { PSLPreTicketIssueWidget } from '../psl-pre-ticket-issue/psl-pre-ticket-issue-widget'
-import { PSLQualifierWidget } from '../psl-qualifier-widget/psl-qualifier-widget'
-import { PSLTicketCaroausel } from '../psl-ticket-caraousel/psl-ticket-caraousel-item'
+import { PSLKycCard, PSLTicketCaroausel, PSLQualifierWidget, PSLAuctionLiveWidget } from './molecules'
 import { styles } from './psl-widget.styles'
 
 interface IPSLWidget {
@@ -20,12 +14,17 @@ interface IPSLWidget {
 }
 const WIDGET_EXCLUSIVE_STATES = [PSL_WIDGET_STATE.KYC, PSL_WIDGET_STATE.ELIGIBILITY, PSL_WIDGET_STATE.CLAIM_TICKET]
 
-const usePSLRankUpdateModal = (): void => {
+const PSLWidgetItem: FC<IPSLWidget> = observer((props) => {
   const store = useStores()
-  const { personalInformation } = store.UserStore
-  const { avatarId, userNickname } = store.AuthStore
+  const { personalInformation } = store.UserStore ?? {}
+  const { avatarId, userNickname } = store.AuthStore ?? {}
+  const PSLStore = store.PSLStore ?? {}
+  const initFetch = PSLStore?.pslInitDataFetch
 
   const onLeaderboardPress = useRef((): void => {
+    trackEventCleverTap(TRACK_EVENTS.PSL_CLAIM, store.AuthStore, {
+      button_name: 'bottomsheet_leaderboard_click'
+    })
     RootNavigation.navigate('PSLLeaderBoard')
   }).current
 
@@ -54,17 +53,11 @@ const usePSLRankUpdateModal = (): void => {
     }
   }, [userNickname, avatarId, personalInformation])
 
-  useFocusEffect(useCallback(() => showModal, [showModal]))
-}
-
-export const PSLWidget: FC<IPSLWidget> = observer((props) => {
-  const store = useStores()
-  usePSLRankUpdateModal()
-  const PSLStore = store?.PSLStore ?? {}
-
   useEffect(() => {
-    PSLStore.getPSLData()
-  }, [])
+    if (initFetch) {
+      showModal()
+    }
+  }, [showModal, initFetch])
 
   const viewRef = useRef<View>(null)
   const { isPSLHome, containerStyle } = props
@@ -76,10 +69,6 @@ export const PSLWidget: FC<IPSLWidget> = observer((props) => {
     switch (PSLStore.widgetState) {
       case PSL_WIDGET_STATE.KYC:
         return <PSLKycCard />
-      case PSL_WIDGET_STATE.ELIGIBILITY:
-        return <PSLEligibiltyWidget />
-      case PSL_WIDGET_STATE.PRE_TICKET_ISSUE:
-        return <PSLPreTicketIssueWidget />
       case PSL_WIDGET_STATE.CLAIM_TICKET:
         return <PSLTicketCaroausel />
       case PSL_WIDGET_STATE.QUALIFIER:
@@ -94,21 +83,42 @@ export const PSLWidget: FC<IPSLWidget> = observer((props) => {
 
   const onLayout = useCallback((): void => {
     // Have to use "measure" because of its container being a Reanimated Flatlist nativeEvent thus layout.y is provding incorrect values.
-    if (!isPSLHome) {
-      viewRef.current?.measure((_: number, __: number, width: number, height: number, x: number, y: number) => {
-        PSLStore.setHomePSLWidgetLayout({ x, y, width, height })
-      })
+    if (!isPSLHome && store.PSLStore.homeScreenRef?.current) {
+      const homeScrollHandle = findNodeHandle(store.PSLStore.homeScreenRef?.current)
+      if (homeScrollHandle) {
+        viewRef.current?.measureLayout?.(homeScrollHandle, (x: number, y: number, width: number, height: number) => {
+          PSLStore.setHomePSLWidgetLayout({ x, y, width, height })
+        })
+      }
     }
-  }, [isPSLHome])
+  }, [isPSLHome, store.PSLStore.homeScreenRef])
 
   if (PSLStore.widgetState === PSL_WIDGET_STATE.NONE) return <></>
 
   return (
-    <CustomView style={containerStyle}>
+    <CustomView ref={viewRef} onLayout={onLayout} style={containerStyle}>
       { isPSLHome ? null : <CustomText style={styles.Heading}>Poker Sports League</CustomText>}
-      <CustomView onLayout={onLayout} ref={viewRef} style={styles.ItemContainer}>
+      <CustomView style={styles.ItemContainer}>
         {renderWidget()}
       </CustomView>
     </CustomView>
   )
+})
+
+export const PSLWidget: FC<IPSLWidget> = observer((props) => {
+  const store = useStores()
+  const isWidgetActive = store.PSLStore?.widgetState !== PSL_WIDGET_STATE.NONE
+  const isPSLEnabled = store.AppStaticConfigStore.pslConfig?.isEnabled
+
+  useEffect(() => {
+    if (isPSLEnabled) {
+      store.PSLStore.getPSLData()
+    }
+  }, [isPSLEnabled])
+
+  if (isPSLEnabled && isWidgetActive) {
+    return <PSLWidgetItem {...props}/>
+  } else {
+    return <></>
+  }
 })

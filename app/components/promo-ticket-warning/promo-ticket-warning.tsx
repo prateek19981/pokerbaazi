@@ -5,7 +5,7 @@ import { useStores } from '@models'
 import { CustomFastText } from '../custom-native-components'
 import { styles } from './promo-ticket-warning.styles'
 
-export const PromoTicketWarning = (): JSX.Element => {
+export const PromoTicketWarning = ({ customMessage }: { customMessage?: string }): JSX.Element => {
 
   const store =  useStores()
 
@@ -14,7 +14,7 @@ export const PromoTicketWarning = (): JSX.Element => {
 
   return (
     <Reanimated.View style={styles.PromoTicketWrap} entering={FadeInUp.damping(200).stiffness(80)}>
-      <CustomFastText style={styles.PromoTicketText}>{message}</CustomFastText>
+      <CustomFastText style={styles.PromoTicketText}>{customMessage ?? message}</CustomFastText>
     </Reanimated.View>
   )
 }

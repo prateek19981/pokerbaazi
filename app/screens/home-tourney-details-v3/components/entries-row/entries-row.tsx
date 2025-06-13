@@ -1,4 +1,4 @@
-import { IPrizeListData, IRankListData, IWinnerListData } from '@baazi-games/connector-services'
+import { IPrizeListData, IRankListData, IWinnerListData, TOURNAMENT_PRIZE_TYPE } from '@baazi-games/connector-services'
 import React, { JSX, FC, useCallback } from 'react'
 import { View } from 'react-native'
 import LinearGradient from 'react-native-linear-gradient'
@@ -13,11 +13,12 @@ import {
   IconHeader,
   ReanimatedCustomImage
 } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, getFormattedPrize, images } from '@utils'
 import { colors as defaultColors, useTheme } from '@theme'
 import { getImage, getLbRankImage } from '@assets'
 
 import { makeStyles } from './entries-row.styles'
+import { useStores } from '@models'
 
 export interface EntriesScreenRowProps {
   item: IRankListData | undefined
@@ -30,6 +31,8 @@ export interface EntriesScreenRowProps {
   isFadeOut: boolean
   bigBlind: number
   showInBB: boolean
+  isPSL: boolean
+  prizeType: TOURNAMENT_PRIZE_TYPE
   showBubbleRefundModal: () => void
 }
 
@@ -121,8 +124,8 @@ const BubbleBadge = (props: { showBubbleRefundModal: () => void }): JSX.Element 
   )
 }
 
-const PrizeContainer = (props: { userPrize: IPrizeListData | IWinnerListData | undefined; isCurrentUser: boolean }): JSX.Element => {
-  const { userPrize, isCurrentUser } = props
+const PrizeContainer = (props: { userPrize: IPrizeListData | IWinnerListData | undefined; isCurrentUser: boolean; isPSL: boolean; prizeType: TOURNAMENT_PRIZE_TYPE }): JSX.Element => {
+  const { userPrize, isCurrentUser, isPSL, prizeType } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -141,10 +144,10 @@ const PrizeContainer = (props: { userPrize: IPrizeListData | IWinnerListData | u
   } else {
     return (
       <>
-        <CustomImage style={styles.MoneyIconStyle} source={getImage('money_icon_v2')} />
-        <CustomFastText style={[styles.TextPrimary, isCurrentUser && styles.LinearGradientText]}>{`${convertNumberToCommasKLC(
+        {!isPSL ? <CustomImage style={styles.MoneyIconStyle} source={getImage('money_icon_v2')} /> : null}
+        <CustomFastText style={[styles.TextPrimary, isCurrentUser && styles.LinearGradientText]}>{`${getFormattedPrize(
           (+(userPrize?.amount || 0)),
-          true,
+          prizeType,
           false,
           true
         )}`}</CustomFastText>
@@ -235,10 +238,13 @@ interface FourthItemRowContentProps {
   bigBlind: number
   showInBB: boolean
   showBubbleRefundModal: () => void
+  isPSL: boolean
+  prizeType: TOURNAMENT_PRIZE_TYPE
 }
 
 const FourthItemRowContent = (props: FourthItemRowContentProps): JSX.Element => {
-  const { userPrize, isBusted, isCurrentUser, walletAmount, bigBlind = 0, showInBB = false, showBubbleRefundModal } = props
+  const { userPrize, isBusted, isCurrentUser, walletAmount, bigBlind = 0, showInBB = false, showBubbleRefundModal, isPSL, prizeType } = props
+  console.log('userPrize', JSON.stringify(userPrize, null, 2))
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -247,7 +253,7 @@ const FourthItemRowContent = (props: FourthItemRowContentProps): JSX.Element => 
       {userPrize
         ? (
           <>
-            <PrizeContainer userPrize={userPrize} isCurrentUser={isCurrentUser} />
+            <PrizeContainer userPrize={userPrize} isCurrentUser={isCurrentUser} isPSL={isPSL} prizeType={prizeType} />
             {(userPrize as IWinnerListData)?.isPlayerBubbleProtected && <BubbleBadge showBubbleRefundModal={showBubbleRefundModal} />}
           </>
         )
@@ -274,6 +280,8 @@ interface IRowContentProps {
   showInBB: boolean
   instanceNumber: number
   showBubbleRefundModal: () => void
+  isPSL: boolean
+  prizeType: TOURNAMENT_PRIZE_TYPE
 }
 
 const RowContent: FC<IRowContentProps> = (props) => {
@@ -291,7 +299,9 @@ const RowContent: FC<IRowContentProps> = (props) => {
     bigBlind = 0,
     showInBB = false,
     instanceNumber = 0,
-    showBubbleRefundModal
+    showBubbleRefundModal,
+    isPSL,
+    prizeType
   } = props
   return (
     <>
@@ -305,6 +315,8 @@ const RowContent: FC<IRowContentProps> = (props) => {
         bigBlind={bigBlind}
         showInBB={showInBB}
         showBubbleRefundModal={showBubbleRefundModal}
+        isPSL={isPSL}
+        prizeType={prizeType}
       />
       {showTableIcon && <ThirdItemRowContent showTableIcon={showTableIcon} onTablePress={onTablePress} onRowPress={onRowPress} />}
     </>
@@ -326,7 +338,9 @@ export const EntriesRow: FC<EntriesScreenRowProps> = (props) => {
     isFadeOut = false,
     bigBlind = 0,
     showInBB = false,
-    showBubbleRefundModal
+    showBubbleRefundModal,
+    prizeType,
+    isPSL
   } = props
 
   const onTablePress = useCallback((): void => {
@@ -376,6 +390,8 @@ export const EntriesRow: FC<EntriesScreenRowProps> = (props) => {
           bigBlind={bigBlind}
           showInBB={showInBB}
           showBubbleRefundModal={showBubbleRefundModal}
+          isPSL={isPSL}
+          prizeType={prizeType}
         />
         {(userPrize as IWinnerListData)?.dealDone && <DealBadge />}
       </CustomShadowedView>

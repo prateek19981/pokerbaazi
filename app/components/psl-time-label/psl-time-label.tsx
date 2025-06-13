@@ -1,6 +1,6 @@
 import { PSLTournamentStatus, useStores } from '@models'
 import { FC, useEffect, useMemo, useRef, useState } from 'react'
-import { getRemainingTime } from '../psl-qualifier-widget/helpers'
+import { getRemainingTime } from '../psl-widget/helpers'
 import { CustomFastText, CustomView } from '@components'
 import { styles } from './psl-time-label.styles'
 import { TextStyle } from 'react-native'
@@ -17,6 +17,17 @@ interface IPSLTimeLabel {
   inFocus?: boolean
 }
 
+type GetTimestamp = {
+  startTime: number
+  lateRegEndTime: number
+}
+
+const getTimestamp = (startTimeStamp: number, lateRegEndsTimeStamp: number): GetTimestamp => {
+  const lateRegEndTime = lateRegEndsTimeStamp > Date.now() ? Math.floor((lateRegEndsTimeStamp - Date.now()) / 1000) : 0
+  const startTime = startTimeStamp > Date.now() ? Math.floor((startTimeStamp - Date.now()) / 1000) : 0
+  return { startTime, lateRegEndTime }
+}
+
 export const PSLTimeLabel: FC<IPSLTimeLabel> = ({
   startTimeStamp,
   lateRegEndsTimeStamp,
@@ -29,12 +40,10 @@ export const PSLTimeLabel: FC<IPSLTimeLabel> = ({
 }) => {
   const { PSLStore } = useStores()
   const isNavScreenFocus = useIsFocused()
-  const lateRegEndTime = lateRegEndsTimeStamp > Date.now() ? Math.floor((lateRegEndsTimeStamp - Date.now()) / 1000) : 0
-  const startTime = startTimeStamp > Date.now() ? Math.floor((startTimeStamp - Date.now()) / 1000) : 0
+  const { startTime, lateRegEndTime } = getTimestamp(startTimeStamp, lateRegEndsTimeStamp)
 
   const countDownIntervalRef = useRef<Timeout>()
   const secondsCountDownIntervalRef = useRef<Timeout>()
-
   const [timeDisplayValue, setTimeDisplayValue] = useState<number>(startTime || lateRegEndTime || 0)
 
   const reduceNextLevelValue = useRef((time: number = 1) => {
@@ -55,6 +64,8 @@ export const PSLTimeLabel: FC<IPSLTimeLabel> = ({
 
   useEffect(() => {
     if (inFocus && isNavScreenFocus) {
+      const { startTime, lateRegEndTime } = getTimestamp(startTimeStamp, lateRegEndsTimeStamp)
+      setTimeDisplayValue(startTime || lateRegEndTime || 0)
       if (status === 'LATE_REG' && lateRegEndTime > 0) {
         resetSecondsCountdownInterval()
         setTimeDisplayValue(lateRegEndTime)
@@ -72,7 +83,7 @@ export const PSLTimeLabel: FC<IPSLTimeLabel> = ({
       resetCountdownInterval()
       resetSecondsCountdownInterval()
     }
-  }, [status, lateRegEndTime, startTime, inFocus, isNavScreenFocus])
+  }, [status, lateRegEndsTimeStamp, startTimeStamp, inFocus, isNavScreenFocus])
 
   const { remainsDays, remainsHours, remainsMinutes, remainsSeconds } = getRemainingTime(status, timeDisplayValue)
 

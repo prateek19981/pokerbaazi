@@ -3,7 +3,7 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 export const carousalWidth = Device.windowWidth - 70
-const topOffset = PSL_HOME_TAB_OUTER_HEIGHT + HEADER_HEIGHT + PSL_HOME_TAB_INNER_HEIGHT
+export const topOffset = PSL_HOME_TAB_OUTER_HEIGHT + HEADER_HEIGHT + PSL_HOME_TAB_INNER_HEIGHT
 export const styles = StyleSheet.create({
   ContentContainer: {
     paddingTop: PSL_HOME_BANNER_HEIGHT + PSL_HOME_TAB_OUTER_HEIGHT + PSL_HOME_TAB_INNER_HEIGHT
@@ -169,7 +169,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'column',
     gap: 12,
     flexGrow: 1,
-    paddingBottom: topOffset + Device.insetBottom
+    paddingBottom: topOffset + Math.max(Device.insetBottom, 34)
   } as ViewStyle,
 
   QualifierListContainer: {
@@ -364,6 +364,12 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16
   } as ViewStyle,
 
+  AboutSecondaryWrap: {
+    paddingTop: 24,
+    paddingHorizontal: 16,
+    backgroundColor: colors.palette.white
+  } as ViewStyle,
+
   AboutTitle: {
     fontFamily: fonts.semibold,
     fontSize: 16,
@@ -401,15 +407,23 @@ export const styles = StyleSheet.create({
 
   AboutUspContainer: {
     marginTop: 4,
-    marginBottom: 20
+    marginBottom: 24
   } as ViewStyle,
 
   AboutUspTile: {
     padding: 12,
-    borderRadius: 12,
+    borderRadius: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.white
+  } as ViewStyle,
+
+  AboutUspSecondaryTile: {
+    padding: 12,
+    borderRadius: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.palette.blueEFF6
   } as ViewStyle,
 
   AboutUspImage: {
@@ -421,11 +435,12 @@ export const styles = StyleSheet.create({
 
   AboutUspTitleContent: {
     flex: 1,
-    marginLeft: 8
+    marginLeft: 16
   } as ViewStyle,
 
   AboutUspTitle: {
     fontSize: 14,
+    lineHeight: 17,
     fontFamily: fonts.semibold,
     color: colors.palette.black212
   } as TextStyle,

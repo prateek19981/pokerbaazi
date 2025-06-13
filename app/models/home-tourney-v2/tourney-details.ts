@@ -13,7 +13,8 @@ import {
   IWinnerListData,
   NGE_GENERIC_ERROR_CODES,
   ITourneySubscriptionData,
-  TOURNAMENT_STAGE
+  TOURNAMENT_STAGE,
+  TOURNAMENT_TYPE_MAP
 } from '@baazi-games/connector-services'
 import {
   COIN_TYPE,
@@ -130,6 +131,12 @@ const tourneyDetailsInstances = () => ({
 const tourneyDetailsViews = (self) => ({
   get isVisible(): boolean {
     return !!self.regMessage
+  },
+
+  get shouldApplyPSLWorkaround(): boolean {
+    const { isEnabled, isPSLWorkAroundEnabled } = self.rootStore.AppStaticConfigStore.pslConfig ?? {}
+    const isPSL = self.dynamicLobbyData?.tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
+    return isEnabled && isPSLWorkAroundEnabled && isPSL
   }
 })
 
@@ -262,12 +269,34 @@ const tourneyDetailsActions = (self) => ({
   },
 
   processTourneyTicketsData: (params: { tickets: ITicketsData[] }): void => {
-    if (params?.tickets) {
-      self.setData({ tourneyTickets: params.tickets as ITicketsData[] })
+    /**
+     * ##WORKAROUND## [must be handled in BE in future]
+     * IF multiple PSL tickets are available
+     * show only first PSL ticket
+     * hide any other Promo tickets if availabe
+    */
+    if (self.shouldApplyPSLWorkaround) {
+      const pslTicket = params?.tickets?.find((ticket) => ticket.ticketType === 'TICKET_TYPE_PSL')
+      if (pslTicket) {
+        params.tickets = [pslTicket]
+        self.setData({ tourneyTickets: params?.tickets ?? [] as ITicketsData[] })
+        self.processUserTourneyStatus(self.userTourneyStatusData)
+        return
+      }
     }
+    self.setData({ tourneyTickets: params.tickets as ITicketsData[] })
   },
 
   processDynamicLobbyData: (data: IDynamicLobbyData): void => {
+
+    /**
+     * ##WORKAROUND## [must be handled in BE in future]
+     * if tournament is PSL make it a ticket only tournament
+    */
+    if (self.shouldApplyPSLWorkaround) {
+      data = { ...data, registerCoinTypes: [8] } // 8 means ticket only tournament
+    }
+
     if (data) {
       self.rootStore.PokerTables?.openTables?.forEach?.((table: PokerTableType) => {
         if (table.newGameEngine && table.isTourney && (table?.tourneyInfo as ICreateTourneyNGE)?.lobbyName === self.roomName) {
@@ -362,7 +391,21 @@ const tourneyDetailsActions = (self) => ({
   },
 
   processUserTourneyStatus: (data: IUserTourneyStatus): void => {
-    if (data) {
+    if (data && Object.keys(data).length) {
+      /**
+       * ##WORKAROUND## [must be handled in BE in future]
+       * if tournament is PSL change user status to ticket unavailable
+       * if all tickets exausted
+      */
+      if (self.shouldApplyPSLWorkaround) {
+        const blackListStatus = [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG]
+        if (!self.tourneyTickets?.length && blackListStatus.includes(data?.userTournamentStatus)) {
+          data.userTournamentStatus = TOURNEY_DETAILS_STATUS.TICKET_UNAVAILABLE
+        }
+        if (data.userTournamentStatus === TOURNEY_DETAILS_STATUS.TICKET_UNAVAILABLE && !self.rootStore.PSLStore?.userTickets?.isClaimed) {
+          data.userTournamentStatus = TOURNEY_DETAILS_STATUS.PSL_TICKET_CLAIM
+        }
+      }
       self.setData({ userTourneyStatusData: data })
     }
   },
@@ -805,6 +848,8 @@ const tourneyDetailsActions = (self) => ({
         buyinAmount,
         ticketId
       )
+      self.getTourneyTickets()
+
       yield self.getUserTourneyStatus()
       if (response?.success) {
         self.setRegStatus(response?.message || '')

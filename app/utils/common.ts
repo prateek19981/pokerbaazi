@@ -1,4 +1,4 @@
-import { TOURNAMENT_PRIZE_TYPE } from '@baazi-games/connector-services/connector-sfs/constants'
+import { TOURNAMENT_PRIZE_TYPE } from '@baazi-games/connector-services'
 import { convertNumberToCommasKLC } from '@services'
 
 const SYMBOLMAP = {

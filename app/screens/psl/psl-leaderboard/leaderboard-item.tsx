@@ -1,10 +1,10 @@
-import { getLbRankImage } from '@assets'
-import { CustomFastText, CustomImage, CustomText, CustomView } from '@components'
+import { CustomFastText, CustomText, CustomTouchableOpacity, CustomView } from '@components'
 import { LeaderBoardItem } from '@models'
-import React, { FC, PropsWithChildren } from 'react'
+import React, { FC, PropsWithChildren, useRef } from 'react'
 import { styles } from './psl-leaderboard.styles'
 import LinearGradient from 'react-native-linear-gradient'
 import { colors } from '@theme'
+import { useNavigation } from '@react-navigation/core'
 interface IPSLLeaderboardItemProps {
   item: LeaderBoardItem
   qualifierCutoffRank: number
@@ -12,54 +12,39 @@ interface IPSLLeaderboardItemProps {
 interface IRankProps {
   rank: number | null
   qualifierCutoffRank: number
+  onItemPress: () => void
 }
-
-const rankGradientMap = {
-  1: [colors.palette.goldGradient, colors.palette.whiteGradient],
-  2: [colors.palette.silverGradient, colors.palette.whiteGradient],
-  3: [colors.palette.bronzeGradient, colors.palette.whiteGradient]
-}
-const RankComponent: FC<{ rank: number | null }> = React.memo((props): React.JSX.Element => {
-  const isPodium = [1, 2, 3].includes(Number(props?.rank))
-  const lbRankImage = getLbRankImage(Number(props?.rank))
-  return (
-    <CustomView style={styles.RankWraper}>
-      {isPodium && lbRankImage
-        ? (
-          <CustomImage source={lbRankImage} style={styles.PodiumRankImage} contentFit={'contain'} />
-        )
-        : (
-          <CustomFastText style={styles.RankText}>{props.rank ?? 'NA'}</CustomFastText>
-        )}
-    </CustomView>
-  )
-})
 
 const ContainerComponent = (props: PropsWithChildren<IRankProps>): React.JSX.Element => {
   const { rank, qualifierCutoffRank } = props
   if (!rank || rank > qualifierCutoffRank) {
-    return <CustomView style={styles.ItemContainer}>{props.children}</CustomView>
+    return <CustomTouchableOpacity onPress={props?.onItemPress} style={styles.ItemContainer}>{props.children}</CustomTouchableOpacity>
   } else {
-    const isPodium = [1, 2, 3].includes(Number(rank))
-    const gradientColors = isPodium ? rankGradientMap[rank] : [colors.palette.blueGradient, colors.palette.whiteGradient]
+    const gradientColors = [colors.palette.blueGradient, colors.palette.whiteGradient]
     return (
-      <LinearGradient
-        colors={gradientColors}
-        locations={[0, 0.5]}
-        useAngle={true}
-        angle={270}
-        angleCenter={{ x: 0.5, y: 0.5 }}
-        style={styles.ItemContainer}
-      >
-        {props.children}
-      </LinearGradient>
+      <CustomTouchableOpacity onPress={props?.onItemPress}>
+        <LinearGradient
+          colors={gradientColors}
+          locations={[0, 0.5]}
+          useAngle={true}
+          angle={270}
+          angleCenter={{ x: 0.5, y: 0.5 }}
+          style={styles.ItemContainer}
+        >
+          {props.children}
+        </LinearGradient>
+      </CustomTouchableOpacity>
     )
   }
 }
 
-export const LeaderboardItem: FC<IPSLLeaderboardItemProps> = ({ item, qualifierCutoffRank }): React.JSX.Element => (
-  <ContainerComponent rank={item?.rank} qualifierCutoffRank={qualifierCutoffRank}>
-    <RankComponent rank={item?.rank} />
+export const LeaderboardItem: FC<IPSLLeaderboardItemProps> = ({ item, qualifierCutoffRank }): React.JSX.Element => {
+  const navigation = useNavigation()
+  const onUserPress = useRef(() => navigation.navigate('DrawerMyCareer', { userId: item?.userId, userName: item?.userName })).current
+  return <ContainerComponent rank={item?.rank} qualifierCutoffRank={qualifierCutoffRank} onItemPress={onUserPress}>
+    <CustomView style={styles.RankWraper}>
+      <CustomFastText style={styles.RankText}>{item?.rank ?? 'NA'}</CustomFastText>
+    </CustomView>
     <CustomView style={styles.RankItemInner}>
       <CustomText style={styles.NameText}>{item?.userName}</CustomText>
     </CustomView>
@@ -70,4 +55,4 @@ export const LeaderboardItem: FC<IPSLLeaderboardItemProps> = ({ item, qualifierC
       <CustomText style={styles.OtherText}>{item?.points}</CustomText>
     </CustomView>
   </ContainerComponent>
-)
+}

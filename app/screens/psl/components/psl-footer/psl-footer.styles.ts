@@ -63,6 +63,17 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.semibold
   } as TextStyle,
 
+  QualifierLBFooterText: {
+    color: colors.palette.white,
+    marginTop: 6,
+    marginLeft: 4,
+    fontSize: 14,
+    lineHeight: 16,
+    fontFamily: fonts.semibold,
+    width: '100%',
+    textAlign: 'center'
+  } as TextStyle,
+
   RankText: {
     color: colors.palette.yellow71,
     fontSize: 14,
