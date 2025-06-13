@@ -195,7 +195,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
       showBottomContainer = showSatelliteCount
     }
   }
-  const prizeText = isPrizeTicket && !isMultiDay ? prizeSeats.includes(prize as number) ? `${prize} Seat` :  `${prize} Seats` : isPSLTourney ? `${prize} pts` : `₹${prize}`
+  const prizeText = isPrizeTicket && !isMultiDay ? prizeSeats.includes(prize as number) ? `${prize} Seat` :  `${prize} Seats` : isPSLTourney ? `${prize} (pts)` : `₹${prize}`
   const cardHeight = getCardHeight(tourney, showBottomContainer, isAICMember, isAICEnabledForTourney)
 
   const onTourneyPress = useCallback((initialTabName: TourneyDetailsTabName | undefined = undefined): void => {

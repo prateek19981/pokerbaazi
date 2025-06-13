@@ -17,6 +17,7 @@ import { View } from 'react-native'
 import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { getBreakDetails, getRebuyLevel, getRunTimeValues, IDetailsBottomRowObject } from '../../utils/helper'
 import { makeStyles } from './details-bottom-container.styles'
+import { TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services/connector-sfs/constants'
 
 const RUN_TIME_MODAL_ID = 'RUN_TIME_MODAL'
 
@@ -55,9 +56,11 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     prizePoolAdjustmentAmount = 0,
     metaData = DEFAULT_META_DATA,
     isBubbleProtectionAllowed = false,
-    prizeType
+    prizeType,
+    tournamentTypeId
   } = dynamicLobbyData
 
+  const isPSL = tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
   const clubbedPrizeList: IClubbedPrizeListData[] = tourneyDetails?.clubbedPrizeList?.length
     ? (tourneyDetails.clubbedPrizeList as IClubbedPrizeListData[])
     : ([] as IClubbedPrizeListData[])
@@ -107,7 +110,7 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     })
   }
 
-  if (isTournamentPrizePoolOverlay && prizePoolAdjustmentAmount && prizePoolAdjustmentAmount > 0) {
+  if (!isPSL && isTournamentPrizePoolOverlay && prizePoolAdjustmentAmount && prizePoolAdjustmentAmount > 0) {
     rowContents.push({
       value: `₹${convertNumberToCommasKLC(prizePoolAdjustmentAmount, true, true, true)}`,
       label: 'Overlay'

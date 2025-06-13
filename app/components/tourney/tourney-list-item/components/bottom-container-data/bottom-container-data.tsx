@@ -55,7 +55,7 @@ const FirstPrizeAmount = ({ firstRankPrize, isPoints }): JSX.Element | null => {
   return (
     <>
       <CustomImage style={styles.FirstPrizeIcon} source={getImage('first_rank_icon_yellow_fill')} />
-      <CustomFastText style={styles.FirstPrizeText}>{`${isPoints ? '' : '₹'}${convertNumberToCommasKLC(firstRankPrize, false, true, true)}${isPoints ? ' pts' : ''}`}</CustomFastText>
+      <CustomFastText style={styles.FirstPrizeText}>{`${isPoints ? '' : '₹'}${convertNumberToCommasKLC(firstRankPrize, false, true, true)}${isPoints ? ' (pts)' : ''}`}</CustomFastText>
     </>
   )
 }

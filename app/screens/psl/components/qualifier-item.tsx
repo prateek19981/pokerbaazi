@@ -1,6 +1,6 @@
 import React, { FC } from 'react'
 import { IPSLQualifier } from '@models'
-import { CustomImageBackground, CustomText, CustomView, PSLQualifierStatusBadge, CustomTouchableOpacity, PSLTimeLabel, CustomPressable } from '@components'
+import { CustomImageBackground, CustomText, CustomView, PSLQualifierStatusBadge, PSLTimeLabel, CustomPressable } from '@components'
 import { styles } from '../psl-home.styles'
 import { getImage } from '@assets'
 import { getPSLMappedStatus, PSL_QUALIFIER_STATUS } from '../../../components/psl-qualifier-widget/helpers'
@@ -80,7 +80,7 @@ export const QualifierItem: FC<QualifierItemProps> = (props) => {
   const { item, isDisabled, regStartTimeStamp, onTourneyPress } = props
   const status = getPSLMappedStatus(item)
   const itemBg = ACTIVE_QUALIFIER_STATUS.includes(status) ? getImage('psl_qualifier_bg') : null
-  const subtitle = moment(item?.startTime).format('D MMM YYYY, HH:MM')
+  const subtitle = moment(item?.startTime).format('D MMM YYYY, HH:mm')
 
   return (
     <CustomPressable style={styles.QualifierItemWrap} disabled={isDisabled} onPress={onTourneyPress}>

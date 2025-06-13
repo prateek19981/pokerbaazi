@@ -1,10 +1,13 @@
 export const pslConfig = {
   isEnabled: false,
+  isFloatingButtonEnabled: false,
+  cutOffRank: 40,
   ticketIssueDate: '2025-06-25',
   qualifierStartDateTime: '2025-06-25 20:00:00',
-  qualifierEndDateTime: '2025-08-03 20:00:00',
+  qualifierEndDateTime: '2025-08-04 04:00:00',
   auctionStartDate: '2025-08-19 17:00:00',
   auctionStarTime: '2025-08-19 17:00:00',
+  registrationStartTimeDiff: 3600,
   pslHome: {
     timeLine: [
       {
@@ -79,7 +82,7 @@ export const pslConfig = {
       whyPSLDesc: '',
       whyPSLRemarks: [
         'FREE for All: Secure your spot in PokerBaazi Poker Sports League by playing the FREE qualifiers',
-        'Assured Rewards: Top 40* players get guaranteed rewards worth INR 50,000',
+        'Assured Rewards: Bidding for qualifying players start at INR 50,000 in the auction',
         'Learn from the SHARKS: Train and play with the top Poker players of India in one of the Pro Teams & take your game to the next level',
         'JioHotstar: Get featured on JioHotstar & showcase your poker skills across the nation',
         'The Live Experience: Enjoy an all-expenses-paid trip to Goa for the final 5 days with the Pro Teams'

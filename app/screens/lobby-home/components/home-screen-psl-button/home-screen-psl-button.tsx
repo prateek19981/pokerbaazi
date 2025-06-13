@@ -56,8 +56,9 @@ export const HomeFloatingPSLButton: FC<IHomeFloatingPSLButton> = memo(({ onPress
     position: 'absolute',
     transform: [{ translateX: translateX.value }, { translateY: translateY.value }, { scale: scale.value }]
   }))
-
-  const isPSLEnabled = store.AppStaticConfigStore.pslConfig?.isEnabled && store.PSLStore.widgetState !== PSL_WIDGET_STATE.NONE
+  const pslConfig = store.AppStaticConfigStore.pslConfig ?? {}
+  const isButtonEnabled = pslConfig?.isFloatingButtonEnabled
+  const isPSLEnabled = pslConfig?.isEnabled && store.PSLStore.widgetState !== PSL_WIDGET_STATE.NONE
   const homeSections = store.AppStaticConfigStore.fullHomeConfig?.homeConfig?.sections ?? []
 
   const onButtonPress = useCallback(() => {
@@ -65,7 +66,7 @@ export const HomeFloatingPSLButton: FC<IHomeFloatingPSLButton> = memo(({ onPress
     if (pslIdx >= 0 && onPress) onPress(pslIdx)
   }, [homeSections, onPress])
 
-  if (!isPSLEnabled) return <></>
+  if (!(isPSLEnabled && isButtonEnabled)) return <></>
 
   return (
     <GestureDetector gesture={panGesture}>
