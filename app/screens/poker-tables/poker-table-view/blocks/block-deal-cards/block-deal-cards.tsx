@@ -459,7 +459,6 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
     const seatIds = userSeats.map((seat: any) => seat.seatId).sort()
 
     if (!seatIds.length) {
-      animQueue.acknowledgement('Deal Cards - Deal Cards')
       return null
     }
 
@@ -551,8 +550,6 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
       dealing.value = 1
       end()
     }
-
-    return animQueue.acknowledgement('Deal Cards - Deal Cards')
   }
 
   const _openCards = async (frontDeckType: DeckType, backDeckType: DeckType, animate = true, userSeats: ObjectType[] = [], userCurrentSeatId = -1, isReveal = true, isShowDown = false, onFinished?: FunctionType) => {
@@ -654,9 +651,6 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
     }))
 
     onFinished && onFinished()
-
-    animQueue.acknowledgement('Deal Cards - Open Cards')
-
   }
 
   const _removeCards = async (seatId: number, animate = true) => {
@@ -664,7 +658,6 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
     const seat = seatValues[seatId]
 
     if (!seat) {
-      animQueue.acknowledgement('Deal Cards - Remove Cards')
       return
     }
 
@@ -683,9 +676,6 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
       seat.visible.value = 0
       end()
     }
-
-    animQueue.acknowledgement('Deal Cards - Remove Cards')
-
   }
 
   const _reset = () => {
@@ -715,9 +705,6 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
     })
 
     dealing.value = 0
-
-    animQueue.acknowledgement('Deal Cards - Reset')
-
   }
 
   const _dimCards = async (seatId: number, animate = true) => {
@@ -725,7 +712,6 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
     const duration = DURATION.DEAL_CARDS_DIM
     const seat = seatValues[seatId]
     if (!seat) {
-      animQueue.acknowledgement('Deal Cards - dimCards')
       return
     }
 
@@ -734,9 +720,6 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
     } else {
       seat.blackout.value = 1
     }
-
-    animQueue.acknowledgement('Deal Cards - dimCards')
-
   }
 
   const _showBestCards = (cards: CardType[]): void => {
@@ -744,7 +727,6 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
       const card = cardRef?.getCard()
       card && cardRef?.dimCard(!cards?.includes(card as CardType))
     })
-    animQueue.acknowledgement('Deal Cards - showBestCards')
   }
 
   const _highlight = (highlightCards: CardType[]) => {
@@ -752,7 +734,6 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
       const card = cardRef?.getCard()
       card && cardRef?.setBezel(highlightCards?.includes(card))
     })
-    animQueue.acknowledgement('Deal Cards - highlightCards')
   }
 
   // userInfo schema {seatId, cards: [{index, card}]}
@@ -786,8 +767,6 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
     }
 
     onFinished && onFinished()
-
-    animQueue.acknowledgement('Deal Cards - Show Cards')
   }
 
   useImperativeHandle(ref, () => ({

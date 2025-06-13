@@ -1,4 +1,4 @@
-import { ErrorHandler } from '../services/error-handler'
+import { Logger } from '@services'
 
 class Queue {
   protected items: any[]
@@ -27,17 +27,11 @@ export class AsyncQueueV2 extends Queue {
   }
 
   enqueue(action: FunctionType, name = '') {
-    ErrorHandler.addBreadcrumb(`AsyncQueue::enqueue - name: ${name}`)
+    Logger.log(`AsyncQueueV2::enqueue - name: ${name}`)
     return new Promise((resolve, reject) => {
       this._enqueue({ action, resolve, reject, name })
       this.dequeue()
     })
-  }
-
-  acknowledgement(name = '') {
-    ErrorHandler.addBreadcrumb(`AsyncQueue::acknowledgement - name: ${name}`)
-    this.pendingPromise = false
-    this.dequeue()
   }
 
   async dequeue() {
@@ -48,13 +42,15 @@ export class AsyncQueueV2 extends Queue {
 
     try {
       this.pendingPromise = true
-      ErrorHandler.addBreadcrumb(`AsyncQueue::dequeue - item: ${item.name}`)
+      Logger.log(`AsyncQueueV2::dequeue - item: ${item.name}`)
       // item.action()
       const result = await item.action()
       item.resolve(result)
+      Logger.log(`AsyncQueueV2::acknowledgement success - name: ${item.name}`)
     } catch (e) {
       // this.pendingPromise = false
       item.reject(e)
+      Logger.log(`AsyncQueueV2::acknowledgement failure - name: ${item.name}`)
     }
     this.pendingPromise = false
     this.dequeue()
@@ -62,7 +58,7 @@ export class AsyncQueueV2 extends Queue {
   }
 
   flush() {
-    ErrorHandler.addBreadcrumb(`AsyncQueue::flush - name: ${this.items.map(({ name }) => name).join(', ')}`)
+    Logger.log(`AsyncQueueV2::flush - name: ${this.items.map(({ name }) => name).join(', ')}`)
     this.items.forEach((item) => item.reject(false))
     this.items = []
   }
