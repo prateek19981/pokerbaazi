@@ -102,10 +102,12 @@ interface HeaderRightComponentProps {
   tourneyName?: string
   tourneyShortName?: string
   tourneyDescription?: string
+  isMultiDay?: boolean
+  isFinalDay?: boolean
 }
 
 const HeaderRightComponent: React.FunctionComponent<HeaderRightComponentProps> = (props) => {
-  const { tourneyName = '', tourneyShortName = '', tourneyDescription = '' } = props
+  const { tourneyName = '', tourneyShortName = '', tourneyDescription = '', isMultiDay = false } = props
 
   const DescriptionModal = (): JSX.Element | null => (
     <View style={styles.TourneyDescriptionContainer}>
@@ -115,7 +117,7 @@ const HeaderRightComponent: React.FunctionComponent<HeaderRightComponentProps> =
   )
 
   const showDescription = (): void => {
-    onPressInfo(DescriptionModal, false, 'Tournament Information')
+    onPressInfo(DescriptionModal, false, isMultiDay ? 'Features' : 'Tournament Information')
   }
 
   if (!tourneyDescription) {
@@ -143,7 +145,7 @@ export const TabBarScreenHeader: FC<ITabBarScreenHeader> = (props) => {
     ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
     : DEFAULT_DYNAMIC_DATA
 
-  const { tourneyDesc = '' } = dynamicLobbyData
+  const { tourneyDesc = '', isMultiDay = false, isFinalDay = false } = dynamicLobbyData
 
   return (
     <ScreenHeaderScrollable
@@ -158,6 +160,8 @@ export const TabBarScreenHeader: FC<ITabBarScreenHeader> = (props) => {
           tourneyDescription={tourneyDesc}
           tourneyName={tourney?.tourneyName}
           tourneyShortName={tourney?.tourneyShortName}
+          isFinalDay={isFinalDay}
+          isMultiDay={isMultiDay}
         />
       }
       containerStyle={styles.ScreenHeaderContainer}

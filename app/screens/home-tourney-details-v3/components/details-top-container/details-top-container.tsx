@@ -1,11 +1,19 @@
 import { getImage } from '@assets'
 import { DEFAULT_BLIND_LEVEL, DEFAULT_DYNAMIC_DATA, IBlindStructureData, IDynamicLobbyData } from '@baazi-games/connector-services'
 import { EBuyinBreakupTypes, IBuyinBreakupData, ITourneySubscriptionData, IUserTourneyStatus, TOURNAMENT_PRIZE_TYPE } from '@baazi-games/connector-services/connector-sfs/constants.ts'
-import { AICBuyinModal, AicDiscountChip, CustomFastText, CustomImage, CustomImageBackground, CustomShadowedView, CustomText, CustomTouchableOpacity, CustomView, Icon, onPressInfo } from '@components'
+import { AICBuyinModal, AicDiscountChip, CustomFastText, CustomImage, CustomImageBackground, CustomPressable, CustomShadowedView, CustomText, CustomTouchableOpacity, CustomView, Icon, onPressInfo } from '@components'
 import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate, getFormattedPrize, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import {
+  convertNumberToCommasKLC,
+  DATE_FORMAT,
+  getFormattedDate,
+  getFormattedPrize,
+  images,
+  TRACK_EVENTS,
+  trackEventCleverTap
+} from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FC, useCallback, useMemo } from 'react'
 import { View } from 'react-native'
@@ -18,25 +26,26 @@ import { StartsInComponentNGE } from '../starts-in/starts-in'
 import { makeStyles } from './details-top-container.styles'
 import { useStores } from '@models'
 
+const ENTRIES_MODAL_ID = 'ENTRIES_MODAL_ID'
+
 interface ILateRegClosedTagProps {
   isLateRegistrationActive: boolean
   tournamentStatus: TOURNEY_LIST_STATUS
   lateRegistrationEndingTimeStamp: number
+  isMultiDayFinalTourney: boolean
 }
 
 const LateRegClosedTag: FC<ILateRegClosedTagProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { isLateRegistrationActive, tournamentStatus, lateRegistrationEndingTimeStamp } = props
+  const { isLateRegistrationActive, tournamentStatus, lateRegistrationEndingTimeStamp, isMultiDayFinalTourney } = props
 
-  if (isLateRegistrationActive || tournamentStatus !== TOURNEY_LIST_STATUS.STARTED || lateRegistrationEndingTimeStamp > Date.now()) {
+  if (isLateRegistrationActive || tournamentStatus !== TOURNEY_LIST_STATUS.STARTED || lateRegistrationEndingTimeStamp > Date.now() || isMultiDayFinalTourney) {
     return null
   }
 
-  return (
-    <CustomFastText style={styles.LateRegClosedText}>• Late Reg Closed</CustomFastText>
-  )
+  return <CustomFastText style={styles.LateRegClosedText}>• Late Reg Closed</CustomFastText>
 }
 
 interface IDetailsTopContainerProps {
@@ -53,6 +62,8 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     () => (tourneyDetails?.stakeDetails || []) as IBlindStructureData[],
     [tourneyDetails?.stakeDetails]
   )
+
+  const entriesCount = tourneyDetails?.playerEntriesList?.length
 
   const dynamicLobbyData: IDynamicLobbyData = tourneyDetails?.dynamicLobbyData
     ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
@@ -75,6 +86,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     rebuyFinishLevel = 0,
     reentryRebuyCount = 0,
     uniquePlayerCount = 0,
+    remainingPlayerCount = 0,
     registerCoinTypes = [],
     tourneyStartTimestamp = 0,
     tourneyEndTimestamp = 0,
@@ -82,12 +94,18 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     buyInDetails = [],
     totalBuyin = 0,
     tournamentName,
-    prizeType
+    prizeType,
+    isMultiDay,
+    isFinalDay
   } = dynamicLobbyData
 
-  const discountData: ITourneySubscriptionData = tourneyDetails?.discountData ? tourneyDetails.discountData as ITourneySubscriptionData : ({} as unknown as ITourneySubscriptionData)
+  const isMultiDayFinalTourney = isMultiDay && isFinalDay
+
+  const discountData: ITourneySubscriptionData = tourneyDetails?.discountData
+    ? (tourneyDetails.discountData as ITourneySubscriptionData)
+    : ({} as unknown as ITourneySubscriptionData)
   const { subscribedMemberBuyin, isSubscriptionEnabled, discountedBuyInBreakup, isDiscountAvailed } = discountData
-  const isEntryTicket: boolean = registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET
+  const isEntryTicket: boolean = (registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET) || (isMultiDay && isFinalDay)
 
   const isTourneyFinished = [TOURNEY_LIST_STATUS.FINISHED].includes(tournamentStatus)
   const { discountChipNonAIC, discountChipAIC } = store?.AppStaticConfigStore?.aicConfig?.tourney || {}
@@ -137,12 +155,12 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     false
   )
 
-  const { currentLevelLabel: nextLevelLabel, currentLevelSmallBlind: nextLevelSmallBlind, currentLevelBigBlind: nextLevelBigBlind, currentLevelNumber: nextLevelNumber } = getCurrentLevel(
-    tournamentStatus,
-    nextBlindLevel,
-    stakeDetails,
-    true
-  )
+  const {
+    currentLevelLabel: nextLevelLabel,
+    currentLevelSmallBlind: nextLevelSmallBlind,
+    currentLevelBigBlind: nextLevelBigBlind,
+    currentLevelNumber: nextLevelNumber
+  } = getCurrentLevel(tournamentStatus, nextBlindLevel, stakeDetails, true)
 
   const entrantsText: string = useMemo(() => {
     if ([TOURNEY_LIST_STATUS.LATE_REG, TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.FINISHED].includes(tournamentStatus)) {
@@ -163,7 +181,8 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
             type === EBuyinBreakupTypes.BOUNTY_PERCENTAGE ? `${value}%` : `₹${convertNumberToCommasKLC(Number(value), true, false, true)}`
 
           const discountedBrekupRawVal = discountedBuyInBreakup?.[type]
-          const breakupValue = isDiscounted && discountedBrekupRawVal ? `₹${convertNumberToCommasKLC(discountedBrekupRawVal, true, false, true)}` : valueKLC
+          const breakupValue =
+            isDiscounted && discountedBrekupRawVal ? `₹${convertNumberToCommasKLC(discountedBrekupRawVal, true, false, true)}` : valueKLC
           const shouldShowNonDiscounted = isDiscounted && discountedBrekupRawVal && discountedBrekupRawVal !== value
           return (
             <View style={styles.RowContainer} key={type}>
@@ -178,9 +197,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
           )
         })}
         <View style={styles.BuyinNoteContainer}>
-          <CustomFastText style={styles.BuyinNoteText}>
-            {`Note: Buy-in includes ${feePercentage}% entry fee`}
-          </CustomFastText>
+          <CustomFastText style={styles.BuyinNoteText}>{`Note: Buy-in includes ${feePercentage}% entry fee`}</CustomFastText>
         </View>
       </View>
     )
@@ -228,6 +245,36 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
 
   const timeContainerTag = getTimeContainerTagValues(tournamentStatus)
 
+  const EntriesModal = () => {
+    const entriesData = [
+      { label: 'Total Entries', value: uniquePlayerCount + reentryRebuyCount },
+      { label: 'Unique Entries', value: uniquePlayerCount },
+      { label: 'Re-entries', value: reentryRebuyCount }
+    ]
+
+    if (isMultiDay && isFinalDay) {
+      entriesData.unshift({ label: 'Qualified', value: entriesCount })
+    }
+    if (tournamentStatus === TOURNEY_LIST_STATUS.STARTED) {
+      entriesData.unshift({ label: 'Players Left', value: remainingPlayerCount })
+    }
+
+    return entriesData.map((entriesValue) =>
+      <CustomView style={styles.EntriesModalRowContainer} key={entriesValue.label}>
+        <CustomView style={styles.LabelContainer}>
+          <CustomFastText style={styles.EntriesLabel}>{entriesValue.label}</CustomFastText>
+        </CustomView>
+        <CustomView style={styles.EntriesModalRowValue}>
+          <CustomFastText style={styles.EntriesValue}>{entriesValue.value}
+          </CustomFastText>
+        </CustomView>
+      </CustomView>
+    )}
+
+  const showEntriesModal = () => {
+    onPressInfo(EntriesModal, false, 'Entries', ENTRIES_MODAL_ID)
+  }
+
   return (
     <>
       <CustomShadowedView style={styles.Container}>
@@ -246,7 +293,12 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
             color={timeContainerTag.color}
           />
         </CustomImageBackground>
-        <LateRegClosedTag tournamentStatus={tournamentStatus} isLateRegistrationActive={isLateRegistrationActive} lateRegistrationEndingTimeStamp={lateRegistrationEndingTimeStamp} />
+        <LateRegClosedTag
+          tournamentStatus={tournamentStatus}
+          isLateRegistrationActive={isLateRegistrationActive}
+          lateRegistrationEndingTimeStamp={lateRegistrationEndingTimeStamp}
+          isMultiDayFinalTourney={isMultiDayFinalTourney}
+        />
         <View style={styles.TimeTextContainer}>
           {timeTitleSecondary && timeTitleValueSecondary
             ? (
@@ -324,15 +376,25 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
                 <View style={isDiscounted ? styles.AICBuyinPrizeInfoInnerContainer : styles.BuyinPrizeInfoInnerContainer}>
                   <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[0].imageStyle]} source={buyInContent[0].image} />
                   {isDiscounted && !isDiscountAvailed
-                    ? <View style={styles.AIColumn}>
-                      <CustomFastText style={[styles.StrikeThrough, buyInContent[0].valueStyle]}>{`${convertNumberToCommasKLC(buyInContent[0].value, true, false, true)}`}</CustomFastText>
-                      <CustomFastText style={[styles.TextParagraph, buyInContent[0].valueStyle]}>{`₹${convertNumberToCommasKLC(subscribedMemberBuyin, true, false, true)}`}</CustomFastText>
-                    </View>
-                    : <CustomFastText style={[styles.TextParagraph, buyInContent[0].valueStyle]}>{`${convertNumberToCommasKLC(buyInContent[0].value, true, false, true)}`}</CustomFastText>}
+                    ? (
+                      <View style={styles.AIColumn}>
+                        <CustomFastText
+                          style={[styles.StrikeThrough, buyInContent[0].valueStyle]}
+                        >{`${convertNumberToCommasKLC(buyInContent[0].value, true, false, true)}`}</CustomFastText>
+                        <CustomFastText
+                          style={[styles.TextParagraph, buyInContent[0].valueStyle]}
+                        >{`₹${convertNumberToCommasKLC(subscribedMemberBuyin, true, false, true)}`}</CustomFastText>
+                      </View>
+                    )
+                    : (
+                      <CustomFastText
+                        style={[styles.TextParagraph, buyInContent[0].valueStyle]}
+                      >{`${convertNumberToCommasKLC(buyInContent[0].value, true, false, true)}`}</CustomFastText>
+                    )}
                 </View>
                 <View style={styles.BuyinLabelContainer}>
                   <CustomFastText style={styles.TextMinion}>{`${buyInContent[0].label}`}</CustomFastText>
-                  <Icon name='info-circle' style={styles.InfoIcon} color={ colors.palette.greyA6A} />
+                  <Icon name="info-circle" style={styles.InfoIcon} color={colors.palette.greyA6A} />
                 </View>
               </View>
             </CustomTouchableOpacity>
@@ -344,26 +406,35 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
               <CustomFastText style={styles.TextMinion}>{`${buyInContent[1].label}`}</CustomFastText>
             </View>
             <View style={styles.TimeSecondItem}>
-              <View style={styles.TimeSecondItemRight}>
+              <CustomPressable onPress={showEntriesModal} disabled={!isMultiDayFinalTourney} style={styles.TimeSecondItemRight}>
                 <View style={styles.BuyinPrizeInfoInnerContainer}>
                   <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[2].imageStyle]} source={buyInContent[2].image} />
                   <CustomFastText style={[styles.TextParagraph, buyInContent[2].valueStyle]}>{`${buyInContent[2].value}`}</CustomFastText>
                 </View>
-                <View>
-                  <CustomFastText style={styles.TextMinion}>{`${buyInContent[2].label}`}</CustomFastText>
+                <View style={styles.BuyinLabelContainer}>
+                  <CustomFastText style={styles.TextMinion}>{isMultiDayFinalTourney ? `${uniquePlayerCount + reentryRebuyCount} Total` : `${buyInContent[2].label}`}</CustomFastText>
+                  {isMultiDayFinalTourney && <Icon name="info-circle" style={styles.InfoIcon} color={colors.palette.greyA6A} />}
                 </View>
-              </View>
+              </CustomPressable>
             </View>
           </CustomView>
 
-          {((isDiscounted || isNonAICDiscounted) && !isDiscountAvailed) ?
-            <CustomView style={styles.DiscountChipContainer}>
-              <AicDiscountChip buyIn={totalBuyin} membershipPrice={subscribedMemberBuyin} onPress={!isAICMember ? openAicBuyinModal : undefined} title={isAICMember ? discountChipAIC : discountChipNonAIC} isAicMember={isAICMember} reverseBg={true} />
-            </CustomView>
+          {(isDiscounted || isNonAICDiscounted) && !isDiscountAvailed
+            ? (
+              <CustomView style={styles.DiscountChipContainer}>
+                <AicDiscountChip
+                  buyIn={totalBuyin}
+                  membershipPrice={subscribedMemberBuyin}
+                  onPress={!isAICMember ? openAicBuyinModal : undefined}
+                  title={isAICMember ? discountChipAIC : discountChipNonAIC}
+                  isAicMember={isAICMember}
+                  reverseBg={true}
+                />
+              </CustomView>
+            )
             : null}
         </View>
       </CustomShadowedView>
-
     </>
   )
 })

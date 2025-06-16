@@ -1,24 +1,29 @@
 import { getImage, getLbRankImage } from '@assets'
 import { DEFAULT_DYNAMIC_DATA, IClubbedPrizeListData, IDynamicLobbyData, TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services'
-import { CustomFastText, CustomFlashList, CustomImage, CustomShadowedView } from '@components'
+import { CustomFastText, CustomFlashList, CustomImage, CustomImageBackground, CustomShadowedView, CustomView, Icon } from '@components'
 import { TOURNEY_LIST_STATUS } from '@constants'
 import { useFocusEffect } from '@react-navigation/native'
 import { useTheme } from '@theme'
 
-import { convertNumberToCommasKLC, getFormattedPrize } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getFormattedPrize } from '@utils'
 import React, { FC, useCallback, useMemo, useRef, useState } from 'react'
-import { View } from 'react-native'
 import { ContentObject, ListHeader } from '../list-header/list-header'
 import { TabLoader } from '../tab-loader/tab-loader'
 import { TabScreenProps } from '../tab-screen.props'
 
 import { ITEM_HEIGHT, makeStyles } from './prize.styles'
+import { useStores } from '@models'
 
 export const Prize: FC<TabScreenProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const store = useStores()
+  const { finalDayPrizeLabel = '' } = store.AppStaticConfigStore?.tournamentConfig ?? {}
+
   const { tourneyDetails } = props
+
+  const parentTourney: TourneyType | undefined = tourneyDetails?.parentTourney || (undefined as unknown as TourneyType)
 
   const [isLoading, setIsLoading] = useState(true)
   const [isRefreshing, setIsRefreshing] = useState(false)
@@ -37,7 +42,11 @@ export const Prize: FC<TabScreenProps> = (props) => {
     totalPrizePool = 0,
     tourneyDesc = '',
     prizeType,
-    tournamentTypeId
+    tournamentTypeId,
+    isMultiDay,
+    isFinalDay,
+    multiDayFinalLevel,
+    multiDayFinalPayoutUpdated
   } = dynamicLobbyData
 
   const isPSL = tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
@@ -60,8 +69,10 @@ export const Prize: FC<TabScreenProps> = (props) => {
   const totalPrizeAmount = getFormattedPrize(totalPrizePool || '-', prizeType, false, true, false)
   contents.push({ value: String(totalPrizeAmount), label: 'Prize Pool', image: getImage('prize_icon_v2') })
 
-  const paidPlacesCount = convertNumberToCommasKLC(paidPlaces || '-', false, true, true, false)
-  contents.push({ value: String(paidPlacesCount), label: 'Places Paid', image: getImage('paid_icon_v2') })
+  if (!(isMultiDay && !isFinalDay)) {
+    const paidPlacesCount = convertNumberToCommasKLC(paidPlaces || '-', false, true, true, false)
+    contents.push({ value: String(paidPlacesCount), label: 'Places Paid', image: getImage('paid_icon_v2') })
+  }
 
   const PrizeItemRenderer = useCallback(({ item }): React.JSX.Element => {
     if (isPSL) {
@@ -89,7 +100,7 @@ export const Prize: FC<TabScreenProps> = (props) => {
     const lbRankImage = getLbRankImage(Number(item.rank))
     return (
       <CustomShadowedView style={styles.ItemContainer}>
-        <View style={styles.FistItemRowContent}>
+        <CustomView style={styles.FistItemRowContent}>
           {isPodium && lbRankImage
             ? (
               <CustomImage source={lbRankImage} style={styles.PodiumRankImage} contentFit={'contain'} />
@@ -97,44 +108,90 @@ export const Prize: FC<TabScreenProps> = (props) => {
             : (
               <CustomFastText style={styles.TextPrimary}>{item.rank}</CustomFastText>
             )}
-        </View>
+        </CustomView>
 
         {item.isPrizeTicket
           ? (
-            <View style={styles.ThirdItemRowContent}>
+            <CustomView style={styles.ThirdItemRowContent}>
               <CustomImage source={getImage('tournament_icon_satellite')} style={styles.SatelliteToImage} />
               <CustomFastText style={styles.TextPrimaryBlack}>Ticket</CustomFastText>
-            </View>
+            </CustomView>
           )
           : (
-            <View style={styles.ThirdItemRowContent}>
+            <CustomView style={styles.ThirdItemRowContent}>
               <PrizeItemRenderer item={item} />
-            </View>
+            </CustomView>
           )}
       </CustomShadowedView>
     )
   }, [])
 
   const HeaderComponent = useMemo(() => (
-    <View>
+    <CustomView>
       <ListHeader contents={contents} containerStyle={styles.ListHeaderContainerStyle} />
-      <View style={styles.HeaderContainer}>
-        <View style={styles.HeaderFirstItemOfRow}>
-          <CustomFastText style={styles.TextCaption}>Rank(s)</CustomFastText>
-        </View>
+      { !(isMultiDay && !isFinalDay) ?
+        <CustomView style={styles.HeaderContainer}>
+          <CustomView style={styles.HeaderFirstItemOfRow}>
+            <CustomFastText style={styles.TextCaption}>Rank(s)</CustomFastText>
+          </CustomView>
 
-        <View style={styles.HeaderSecondItemOfRow}>
-          <CustomFastText style={styles.TextCaption}>Prize</CustomFastText>
-        </View>
-      </View>
-    </View>
-  ), [contents])
+          <CustomView style={styles.HeaderSecondItemOfRow}>
+            <CustomFastText style={styles.TextCaption}>Prize</CustomFastText>
+          </CustomView>
+        </CustomView>
+        : null
+      }
+    </CustomView>
+  ), [contents, isMultiDay, isFinalDay])
+
+  const FooterComponent = useMemo(() => {
+    if ((!(isMultiDay && isFinalDay)) || multiDayFinalPayoutUpdated)
+      return null
+    else
+      return (
+        <CustomShadowedView style={styles.PrizeDialogContainer}>
+          <CustomView style={styles.PrizeView}>
+            <CustomFastText style={styles.PrizeDescription}>{finalDayPrizeLabel}</CustomFastText>
+          </CustomView>
+        </CustomShadowedView>
+      )}, [finalDayPrizeLabel, isMultiDay, isFinalDay, multiDayFinalPayoutUpdated])
+
+  const EmptyComponent = useMemo(() => {
+    if (!(isMultiDay && !isFinalDay))
+      return <CustomView style={styles.EmptyList}>
+        <CustomFastText style={styles.EmptyListText}>{tourneyDesc}</CustomFastText>
+      </CustomView>
+    else
+      return (
+        <>
+          <CustomView style={styles.MDTPrizeContainer}>
+            <CustomImage style={styles.MDTPrizeIcon} source={getImage('mdt_prize_icon')} contentFit={'contain'} />
+            <CustomImageBackground style={styles.MDTImageBG} source={getImage('mdt_prize_container')} contentFit={'fill'} >
+              <CustomView style={styles.MDTInnerContainer}>
+                <CustomFastText style={styles.ParentName}>{parentTourney?.tourneyShortName || parentTourney?.tourneyName}</CustomFastText>
+                <CustomFastText style={styles.ParentTime}>{`Starts on ${formatDate(parentTourney?.startTime, DATE_FORMAT.DO_MMM_at_H_MMA) }`}</CustomFastText>
+                <CustomFastText style={styles.ParentPrize}>{convertNumberToCommasKLC(parentTourney?.winAmount, true, false, true)}</CustomFastText>
+                <CustomView style={styles.InfoContainer}>
+                  <CustomView style={styles.InfoIcon}>
+                    <Icon name={'info-circle'} size={16} color={colors.palette.red6E} />
+                  </CustomView>
+                  <CustomFastText style={styles.BlindLevelText}>{`Players must survive until the end of Blind Level ${multiDayFinalLevel} to secure their spot in the Final Event`}</CustomFastText>
+                </CustomView>
+              </CustomView>
+            </CustomImageBackground>
+          </CustomView>
+        </>
+      )}, [finalDayPrizeLabel, isMultiDay, isFinalDay, multiDayFinalLevel, parentTourney])
 
   const getData = useRef(async () => {
     if (tourneyDetails) {
-      const result = await tourneyDetails.getPrizeListNew()
-      if (result) {
-        setClubbedPrizeListData(result?.clubbedPrizeList?.length ? result.clubbedPrizeList : [])
+      if (isMultiDay && !isFinalDay) {
+        setClubbedPrizeListData([])
+      } else {
+        const result = await tourneyDetails.getPrizeListNew()
+        if (result) {
+          setClubbedPrizeListData(result?.clubbedPrizeList?.length ? result.clubbedPrizeList : [])
+        }
       }
     }
     setIsLoading(false)
@@ -151,7 +208,7 @@ export const Prize: FC<TabScreenProps> = (props) => {
   }, []))
 
   return (
-    <View style={styles.Container}>
+    <CustomView style={styles.Container}>
       {isLoading
         ? (
           <TabLoader />
@@ -165,13 +222,10 @@ export const Prize: FC<TabScreenProps> = (props) => {
             estimatedItemSize={ITEM_HEIGHT}
             renderItem={renderItem}
             contentContainerStyle={styles.FlatListContentContainer}
-            ListEmptyComponent={() => (
-              <View style={styles.EmptyList}>
-                <CustomFastText style={styles.EmptyListText}>{tourneyDesc}</CustomFastText>
-              </View>
-            )}
+            ListEmptyComponent={EmptyComponent}
+            ListFooterComponent={FooterComponent}
           />
         )}
-    </View>
+    </CustomView>
   )
 }

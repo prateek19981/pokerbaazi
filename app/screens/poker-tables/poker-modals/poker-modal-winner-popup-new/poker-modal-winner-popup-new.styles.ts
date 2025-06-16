@@ -205,6 +205,11 @@ export const styles = StyleSheet.create({
     zIndex: Z_INDEX_MODALS.WINNER_CONGRATS_POPUP
   } as ImageStyle,
 
+  MultiDayPopup: {
+    width: 268,
+    height: 133
+  } as ImageStyle,
+
   TournamentBustOutCongratulationsPopup: {
     bottom: 0
   } as ImageStyle,

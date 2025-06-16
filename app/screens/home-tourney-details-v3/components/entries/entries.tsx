@@ -68,8 +68,12 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
     paidPlaces = 0,
     startingStack = 0,
     tournamentTypeId,
-    prizeType
+    prizeType,
+    isMultiDay = false,
+    isFinalDay = false
   } = dynamicLobbyData
+
+  const isMultiDayChild = isMultiDay && !isFinalDay
 
   const isPSL = tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
   const onBBToggle = useRef(() => {
@@ -101,11 +105,13 @@ export const Entries: FC<TabScreenProps> = observer((props) => {
   const totalPrizeAmount = getFormattedPrize(totalPrizePool || '-', prizeType, false, true, false)
   contents.push({ value: String(totalPrizeAmount), label: 'Prize Pool', image: getImage('prize_icon_v2') })
 
-  const paidPlacesCount = convertNumberToCommasKLC(paidPlaces || '-', false, true, true, false)
-  contents.push({ value: String(paidPlacesCount), label: 'Places Paid', image: getImage('paid_icon_v2') })
+  if (!isMultiDayChild) {
+    const paidPlacesCount = convertNumberToCommasKLC(paidPlaces || '-', false, true, true, false)
+    contents.push({ value: String(paidPlacesCount), label: 'Places Paid', image: getImage('paid_icon_v2') })
+  }
 
   const showPrize =
-    Number(tournamentStatus) === TOURNEY_LIST_STATUS.FINISHED || (!isLateRegistrationActive && remainingPlayerCount <= prizeListData?.length)
+    (Number(tournamentStatus) === TOURNEY_LIST_STATUS.FINISHED || (!isLateRegistrationActive && remainingPlayerCount <= prizeListData?.length)) && !isMultiDayChild
 
   const isFilterListAndEmpty = !isPlayerEntriesListEmpty && playerEntriesFilteredList.length === 0
   const isSearchTappedOnce = useRef(false)

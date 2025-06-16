@@ -76,6 +76,8 @@ export enum TOURNEY_DETAILS_STATUS {
   REGISTERED = 11,
   TICKET_UNAVAILABLE = 12, // Ticket Unavailable
   DISABLED_USER = 13, // Ticket Unavailable
+  MULTIDAY_QUALIFIED = 14, // Multiday parent - registered
+  VIEW_QUALIFIERS = 15, // Multiday parent - not registered
   PSL_TICKET_CLAIM = 999, // to handle PSL specific case when ticket is not claimed
 
   REGISTER_REQUEST_IN_PROCESS = 10001 // to handle PSL specific case when registration request getting timed out
@@ -161,6 +163,8 @@ export const TourneyDetailsPresets: { [key: string]: TTourneyDetailsPreset } = {
   [TOURNEY_DETAILS_STATUS.REGISTERED]: { label: translate('tourney.registered'), backgroundColor: colors.palette.green0F, disabled: true },
   [TOURNEY_DETAILS_STATUS.TICKET_UNAVAILABLE]: { label: translate('tourney.ticketUnavailable'), backgroundColor: colors.palette.redC5, disabled: true },
   [TOURNEY_DETAILS_STATUS.DISABLED_USER]: { label: translate('tourney.disabledUser'), backgroundColor: colors.palette.gray5B, disabled: false },
+  [TOURNEY_DETAILS_STATUS.MULTIDAY_QUALIFIED]: { label: translate('tourney.qualified'), backgroundColor: colors.palette.greenF1F, disabled: true }, // to handle Multiday parent when user is registered
+  [TOURNEY_DETAILS_STATUS.VIEW_QUALIFIERS]: { label: translate('tourney.viewQualifiers'), backgroundColor: colors.palette.green036, disabled: false }, // to handle  Multiday parent when user is not registered
   [TOURNEY_DETAILS_STATUS.PSL_TICKET_CLAIM]: { label: translate('tourney.pslClaimTicket'), backgroundColor: colors.palette.blue04, disabled: false }, // to handle PSL specific case when ticket is not claimed
 
   [TOURNEY_DETAILS_STATUS.REGISTER_REQUEST_IN_PROCESS]: { label: translate('tourney.registrationRequestPending'), backgroundColor: colors.palette.orange, disabled: true } //  to handle PSL specific case when registration request getting timed out

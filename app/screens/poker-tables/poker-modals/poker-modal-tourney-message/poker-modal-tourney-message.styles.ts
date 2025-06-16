@@ -16,7 +16,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     marginLeft: CONTAINER_MARGIN_HORIZONTAL,
     top: CONTAINER_MARGIN_TOP,
-    width: CONTAINER_WIDTH,
-  } as ViewStyle,
-
+    width: CONTAINER_WIDTH
+  } as ViewStyle
 })

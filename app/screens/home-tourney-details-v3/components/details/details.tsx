@@ -14,6 +14,7 @@ import { DetailsTopContainer } from '../details-top-container/details-top-contai
 import { TabScreenProps } from '../tab-screen.props'
 import { makeStyles } from './details.styles'
 import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
+import { IDynamicLobbyData } from '@services'
 
 interface ISatelliteToComponentProps {
   tourneyDetails: TTourneyDetailsV2Type
@@ -30,6 +31,8 @@ const SatelliteToComponent: FC<ISatelliteToComponentProps> = observer((props): J
   const parentTourney: TourneyType | undefined = tourneyDetails?.parentTourney || (undefined as unknown as TourneyType)
   const { specialTourneyData } = store.AppStaticConfigStore?.tournamentConfig || {}
   const isTrophyCabinetEnabled = store.AppStaticConfigStore?.trophyCabinetConfig?.enabled
+
+  const { isMultiDay = false, isFinalDay = false } = tourneyDetails.dynamicLobbyData as IDynamicLobbyData
 
   const onParentTourneyPress = useRef((pressedParentTourney: TourneyType) => {
     const pushAction = StackActions.push('HomeTourneyDetails', { tourney: pressedParentTourney })
@@ -60,7 +63,7 @@ const SatelliteToComponent: FC<ISatelliteToComponentProps> = observer((props): J
             <CustomImage source={PokerGameUtils.getTourneyIcon(parentTourney, specialTourneyData, isTrophyCabinetEnabled)} style={styles.SatelliteToImage} />
             <View style={styles.SatelliteToNameContainer}>
               <CustomFastText numberOfLines={1} style={styles.LinkText}>
-                {'Satellite to '}
+                {isMultiDay && !isFinalDay ? 'Entry to ' : 'Satellite to '}
                 <CustomFastText style={[styles.LinkText, styles.ParentTournamentName]}>
                   {parentTourney?.tourneyShortName || parentTourney?.tourneyName || 'Parent Tournament'}
                 </CustomFastText>

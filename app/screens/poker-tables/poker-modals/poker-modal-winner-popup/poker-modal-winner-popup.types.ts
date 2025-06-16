@@ -47,6 +47,7 @@ export interface WinnerDataInterface {
   winInfo?: ObjectType
   tournamentType: TOURNAMENT_TYPE_MAP
   ticketId?: number
+  isMultiDay?: boolean
 }
 
 export const screenId = 'WinnerModalPopup'

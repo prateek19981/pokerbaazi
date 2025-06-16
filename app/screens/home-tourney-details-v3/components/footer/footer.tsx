@@ -59,6 +59,8 @@ interface FooterProps {
   isFreeroll?: boolean
   tourneyStartTimestamp: number
   isLateReg: boolean
+  isMultiDayFinalTourney?: boolean
+  isUserRegistered?: boolean
 }
 
 export const Footer: React.FunctionComponent<FooterProps> = (props) => {
@@ -82,8 +84,11 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
     isLoading = false,
     hasStatusError = false,
     tourneyStartTimestamp = 0,
-    isLateReg = false
+    isLateReg = false,
+    isUserRegistered = false,
+    isMultiDayFinalTourney = false
   } = props
+
   const totalBuyIn = convertNumberToCommasKLC(Number(buyIn), true, false, true)
 
   const buttonLabel = `${buttonDetails?.label} `
@@ -145,7 +150,7 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
         )
         : null}
 
-      <View style={styles.FooterContainer}>
+      <View style={[styles.FooterContainer, { backgroundColor: colors.palette.green036 }]}>
         {restrictionNudgeVisible && (
           <StateRestrictNudge
             title={stateRestrictionInfo?.title}
@@ -173,7 +178,7 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
                   onPress={onButtonPress}
                   disabled={buttonDetails.disabled || isUserError || isRestricted}
                 >
-                  <CustomText style={styles.ButtonTriggerTableText}>
+                  <CustomText style={[styles.ButtonTriggerTableText, isMultiDayFinalTourney ? isUserRegistered ? styles.ButtonTriggerMTDDisableText : styles.ButtonTriggerMTDText : {}]}>
                     {buttonLabel}
                     {canUserRegister && !isTicketOnly
                       ? (
@@ -188,7 +193,7 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
                       )
                       : null}
                   </CustomText>
-                  {!buttonDetails.disabled
+                  {!buttonDetails.disabled && !isMultiDayFinalTourney
                     ? (
                       <Icon name={'ios-arrow-forward'} style={styles.ArrowIcon} size={16} color={colors.palette.white} />
                     )

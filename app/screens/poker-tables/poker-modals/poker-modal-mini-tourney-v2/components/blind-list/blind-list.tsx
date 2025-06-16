@@ -42,6 +42,7 @@ export const BlindList: FunctionComponent<BlindListProps> = observer((props) => 
 
   const currentLevel: number = ((tourneyLobby?.dynamicLobbyData || DEFAULT_DYNAMIC_DATA) as IDynamicLobbyData)?.currentBlindLevel?.tournamentLevel || 0
   const rebuyFinishLevel: number = ((tourneyLobby?.dynamicLobbyData || DEFAULT_DYNAMIC_DATA) as IDynamicLobbyData)?.rebuyFinishLevel || 0
+  const multiDayFinalLevel: number = ((tourneyLobby?.dynamicLobbyData || DEFAULT_DYNAMIC_DATA) as IDynamicLobbyData)?.multiDayFinalLevel || 0
 
   const currentStakeIndex = tourneyLobby?.stakeDetails?.length ?
     tourneyLobby.stakeDetails.findIndex((item: IBlindStructureData) => currentLevel === item.level)
@@ -50,9 +51,10 @@ export const BlindList: FunctionComponent<BlindListProps> = observer((props) => 
   const renderItem = useCallback(({ item }: { item: IBlindStructureData }): JSX.Element => {
     const isRebuyLevel: boolean = rebuyFinishLevel === item.level
     const isCurrentLevel: boolean = currentLevel === item.level
+    const ismultiDayFinalLevel: boolean = multiDayFinalLevel === item.level
 
     return (
-      <CustomTouchableOpacity activeOpacity={1} style={[styles.SubContainer, isRebuyLevel ? styles.SubContainerSpecial : {}]}>
+      <CustomTouchableOpacity activeOpacity={1} style={[styles.SubContainer, isRebuyLevel ? styles.SubContainerSpecial : ismultiDayFinalLevel ? styles.SubContainerMtd : {}]}>
         <View style={styles.SubInnerContainer}>
           {isCurrentLevel ? <View style={styles.TableItemCurrentArrow} /> : null}
           <CustomFastText style={[styles.LevelLabel, isCurrentLevel && styles.HighlightText]}>{item.level}</CustomFastText>
@@ -72,9 +74,18 @@ export const BlindList: FunctionComponent<BlindListProps> = observer((props) => 
           )
           : null}
         <ItemSeparator />
+        {ismultiDayFinalLevel
+          ? (
+            <View style={styles.SubInnerContainerQualifier}>
+              <CustomFastText style={styles.SubInnerContainerQualifierText}>
+                Qualifier concludes here
+              </CustomFastText>
+            </View>
+          )
+          : null}
       </CustomTouchableOpacity>
     )
-  }, [currentLevel, rebuyFinishLevel])
+  }, [currentLevel, rebuyFinishLevel, multiDayFinalLevel])
 
   return (
     <>

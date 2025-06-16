@@ -26,6 +26,11 @@ export const styles = StyleSheet.create({
     height: 20
   },
 
+  FinalLevelImage: {
+    width: 45,
+    height: 30
+  },
+
   ClockImage: {
     width: 10,
     height: 10,
@@ -57,6 +62,14 @@ export const styles = StyleSheet.create({
   InnerContainer: {
     flexDirection: 'row',
     marginVertical: 6
+  } as ViewStyle,
+
+  MultiDayContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    paddingHorizontal: 16,
+    height: 58
   } as ViewStyle,
 
   BreakContainer: {
@@ -230,5 +243,13 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-start',
     paddingHorizontal: 16
-  }
+  },
+
+  FinalLevlText: {
+    fontSize: 10,
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    paddingHorizontal: 30,
+    marginLeft: -20
+  } as TextStyle
 })

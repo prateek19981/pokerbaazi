@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     minHeight: 50 * Device.tableScale,
-    paddingVertical: 6 * Device.tableScale,
+    paddingVertical: 6 * Device.tableScale
   } as ViewStyle,
 
   TitleContainer: {
@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginVertical: 6 * Device.tableScale,
+    marginVertical: 6 * Device.tableScale
   } as ViewStyle,
 
   HitSlop: {
@@ -48,19 +48,19 @@ export const styles = StyleSheet.create({
 
   MessageImage: {
     width: 40 * Device.tableScale,
-    height: 40 * Device.tableScale,
+    height: 40 * Device.tableScale
   },
 
   HeaderImage: {
     width: 12 * Device.tableScale,
-    height: 12 * Device.tableScale,
+    height: 12 * Device.tableScale
   },
 
   TitleText: {
     fontSize: 12 * Device.tableScale,
     fontFamily: fonts.semibold,
     color: colors.palette.blueBED,
-    marginHorizontal: 6 * Device.tableScale,
+    marginHorizontal: 6 * Device.tableScale
   } as TextStyle,
 
   MessageText: {
@@ -68,10 +68,10 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     color: colors.palette.blueBED,
     marginHorizontal: 6 * Device.tableScale,
-    textAlign: 'center',
+    textAlign: 'center'
   } as TextStyle,
 
   TimerContainer: {
-    marginVertical: 6 * Device.tableScale,
-  },
+    marginVertical: 6 * Device.tableScale
+  }
 })

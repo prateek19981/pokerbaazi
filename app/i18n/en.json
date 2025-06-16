@@ -431,6 +431,8 @@
     "disabledUser" : "Disabled",
     "pslClaimTicket" : "Claim Free Tickets",
     "registrationRequestPending" : "Registration Request Pending",
+    "qualified": "Qualified",
+    "viewQualifiers": "View Qualifiers",
     "buyIn": "Buy-in",
     "prize": "Prize",
     "dealApplicable": "Deal making is available for this tournament",

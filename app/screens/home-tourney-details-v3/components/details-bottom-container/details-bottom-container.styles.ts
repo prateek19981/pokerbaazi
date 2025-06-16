@@ -41,8 +41,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     height: '100%',
-    alignItems: 'center',
-    justifyContent: 'flex-end'
+    alignItems: 'center'
   } as ViewStyle,
 
   Label: {
@@ -81,5 +80,22 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     height: 30
-  } as ViewStyle
+  } as ViewStyle,
+
+  RunTimeModalRowValue: {
+    flex: 1,
+    flexDirection: 'row',
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'flex-end'
+  } as ViewStyle,
+
+  QualifyingStackModalContainer: {
+    backgroundColor: colors.palette.blueF4
+  } as ViewStyle,
+
+  QualifyingStackModalText: {
+    color: colors.palette.gre7A7
+  } as TextStyle
+
 })

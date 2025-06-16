@@ -115,6 +115,8 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
     }
   }
 
+  const isMultiDayChild = dynamicLobbyData?.isMultiDay && !dynamicLobbyData?.isFinalDay
+
   const isFinished = useMemo(
     () => Number(dynamicLobbyData?.tournamentStatus) === TOURNEY_LIST_STATUS.FINISHED,
     [dynamicLobbyData?.tournamentStatus]
@@ -135,7 +137,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
     let userPrize: IPrizeListData | null | undefined | IWinnerListData = null
     const isBusted = item.status === 0
 
-    const showUserPrize = isFinished || (isBusted && !dynamicLobbyData?.isLateRegistrationActive && item.rank <= (prizeList?.length || 0))
+    const showUserPrize = (isFinished || (isBusted && !dynamicLobbyData?.isLateRegistrationActive && item.rank <= (prizeList?.length || 0))) && !isMultiDayChild
     if (showUserPrize) {
       userPrize = prizeList?.length ? prizeList?.find((prize: IPrizeListData | IWinnerListData) => item.rank === prize.rank) : null
     }
@@ -181,7 +183,8 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
     dynamicLobbyData?.startingStack,
     prizeList,
     tourneyHeaderData?.table,
-    openTableWithUserId
+    openTableWithUserId,
+    isMultiDayChild
   ])
 
   const StickySelfRow = useMemo(() => {

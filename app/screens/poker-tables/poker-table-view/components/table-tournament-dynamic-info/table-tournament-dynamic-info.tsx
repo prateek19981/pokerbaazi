@@ -25,11 +25,10 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   const store = useStores()
   const { ngeTourneyFeatures = false } = store.AppStaticConfigStore?.tournamentConfig || {}
 
-  const [currentStage, setCurrentStage] = useState<string>('')
+  const [currentStage, setCurrentStage] = useState<TOURNAMENT_STAGE>(TOURNAMENT_STAGE.UNKNOWN)
   const [isLateRegistrationActive, setIsLateRegistrationActive] = useState<boolean>(false)
   const [lateRegistrationInMinutes, setLateRegistrationInMinutes] = useState<number>(0)
   const [isUserBurstout, setIsUserBurstout] = useState<boolean>(true)
-  // const [firstPrizeAmount, setFirstPrizeAmount] = useState<number>(0)
   const [nextPrizeAmount, setNextPrizeAmount] = useState<number>(0)
   const [nextPayJumpAmount, setNextPayJumpAmount] = useState<number>(0)
   const [nextPayJumpRank, setNextPayJumpRank] = useState<number>(0)
@@ -37,8 +36,13 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   const [smallBlind, setSmallBlind] = useState<number>(0)
   const [bigBlind, setBigBlind] = useState<number>(0)
   const [ante, setAnte] = useState<number>(0)
+  const [level, setLevel] = useState<number>(1)
+  const [finalLevel, setFinalLevel] = useState<number>(0)
+  const [finalLevelBlinds, setFinalLevelBlinds] = useState<string>('')
   const [nextLevelInSec, setNextLevelInSec] = useState<number>(0)
   const [myRank, setMyRank] = useState<number>(0)
+  const [isMultiDay, setIsMultiDay] = useState<boolean>(false)
+  const [isMultiDayFinal, setIsMultiDayFinal] = useState<boolean>(false)
   const [paidPlaces, setPaidPlaces] = useState<number>(0)
   const [totalPlayerCount, setTotalPlayerCount] = useState<number>(0)
   const [remainingPlayerCount, setRemainingPlayerCount] = useState<number>(0)
@@ -53,13 +57,21 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
         setSmallBlind(currentBlindLevel.smallBlind)
         setBigBlind(currentBlindLevel.bigBlind)
         setAnte(currentBlindLevel.ante || 0)
+        setLevel(currentBlindLevel.tournamentLevel)
         setNextLevelInSec(data.nextLevelInSec || 0)
       } else {
         setSmallBlind(0)
         setBigBlind(0)
         setAnte(0)
+        setLevel(0)
         setNextLevelInSec(0)
       }
+
+      setIsMultiDay(data.isMultiDay ?? false)
+      setIsMultiDayFinal(data.isFinalDay ?? false)
+      setFinalLevel(data.multiDayFinalLevel)
+      setFinalLevelBlinds(data.finalLevelBlinds)
+
       setIsLateRegistrationActive(data.isLateRegistrationActive ?? false)
       setLateRegistrationInMinutes(
         data.lateRegistrationEndingTimeStamp ? Math.ceil((data.lateRegistrationEndingTimeStamp - Date.now()) / 1000 / 60) : 0
@@ -131,12 +143,19 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
     const convertedBigBlind = convertNumberToCommasKLC(bigBlind, false, false, false, false)
     const convertedAnteAmount = ante ? convertNumberToCommasKLC(ante, false, false, false, false) : 0
 
-    let text: string = `Blinds: ${convertedSmallBlind}/${convertedBigBlind}${ante > 0 ? ` (${convertedAnteAmount})` : ''}`
+    let text: string = `Level ${level}: ${convertedSmallBlind}/${convertedBigBlind}${ante > 0 ? ` (${convertedAnteAmount})` : ''}`
     if (nextLevelInSec && nextLevelInSec > 0) {
       text += ` (in ${Math.ceil(nextLevelInSec / 60)}m)`
     }
     return text ? <CustomFastText style={styles.TableName}>{text}</CustomFastText> : null
-  }, [ante, bigBlind, nextLevelInSec, smallBlind])
+  }, [ante, bigBlind, nextLevelInSec, smallBlind, level])
+
+  const FinalLevelText = useMemo(() => {
+    if (isMultiDay && !isMultiDayFinal && finalLevel && [TOURNAMENT_STAGE.LATE_REG_FINISHED, TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage)) {
+      return <CustomFastText style={styles.TableName}>{`Final Level ${finalLevel}: ${finalLevelBlinds}`}</CustomFastText>
+    }
+    return null
+  }, [currentStage, finalLevel, finalLevelBlinds, isMultiDay, isMultiDayFinal])
 
   const LateRegText = useMemo(() => {
     if (ngeTourneyFeatures && lateRegistrationInMinutes >= 0 && isLateRegistrationActive && currentStage === TOURNAMENT_STAGE.TOUR_START) {
@@ -144,13 +163,6 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
     }
     return null
   }, [ngeTourneyFeatures, isLateRegistrationActive, lateRegistrationInMinutes, currentStage])
-
-  // const FirstPrizeText = useMemo(() => {
-  //   if (firstPrizeAmount > 0 && [TOURNAMENT_STAGE.TOUR_START, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage as TOURNAMENT_STAGE)) {
-  //     return <CustomFastText style={styles.TableName}>{`1st Prize: ₹${convertNumberToCommasKLC(firstPrizeAmount, true, false, true)}`}</CustomFastText>
-  //   }
-  //   return null
-  // }, [firstPrizeAmount, currentStage])
 
   const NextPrizeText = useMemo(() => {
     const formattedPrice = getFormattedPrize(nextPrizeAmount, prizeType.current, false, true)
@@ -200,11 +212,11 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   }, [isUserBurstout, myRank, remainingPlayerCount, totalPlayerCount])
 
   const secondaryText: string = useMemo((): string => {
-    if ([TOURNAMENT_STAGE.TOUR_START, TOURNAMENT_STAGE.LATE_REG_FINISHED].includes(currentStage as TOURNAMENT_STAGE)) {
+    if ([TOURNAMENT_STAGE.TOUR_START, TOURNAMENT_STAGE.LATE_REG_FINISHED].includes(currentStage as TOURNAMENT_STAGE) && !(isMultiDay && !isMultiDayFinal)) {
       return ` | Paid: ${paidPlaces}`
     }
     return ''
-  }, [currentStage, paidPlaces])
+  }, [currentStage, isMultiDay, isMultiDayFinal, paidPlaces])
 
   const RankPlayersText = useMemo(() => {
     if (ngeTourneyFeatures && rankText) {
@@ -222,7 +234,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   return (
     <>
       {BlindsText}
-      {/*{FirstPrizeText}*/}
+      {FinalLevelText}
       {NextPrizeText}
       {NextPayJumpText}
       {AverageStackText}

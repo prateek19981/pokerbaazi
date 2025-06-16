@@ -307,5 +307,36 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
 
   AIColumn: {
     flexDirection: 'column'
-  } as ViewStyle
+  } as ViewStyle,
+
+  EntriesModalRowContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 30
+  } as ViewStyle,
+
+  EntriesModalRowValue: {
+    flex: 1,
+    flexDirection: 'row',
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'flex-end'
+  } as ViewStyle,
+
+  EntriesLabel: {
+    color: colors.palette.gre7A7,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 14
+  } as TextStyle,
+
+  EntriesValue: {
+    color: colors.palette.black00,
+    fontFamily: fonts.semibold,
+    fontSize: 12,
+    lineHeight: 14
+  } as TextStyle
+
 }))

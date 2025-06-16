@@ -33,7 +33,8 @@ const HEADER_LABELS = {
   nextPayJump: 'Next Pay Jump',
   smallestStack: 'Smallest',
   averageStack: 'Average',
-  largestStack: 'Largest'
+  largestStack: 'Largest',
+  endsAt: 'Ends At'
 }
 
 const getPaidPlacesTexts = (
@@ -43,9 +44,17 @@ const getPaidPlacesTexts = (
   nextPayJumpRank: number,
   nextPayJumpCoinTypeId: number,
   bubbleProtectedPlaces: number,
-  prizeType: TOURNAMENT_PRIZE_TYPE
+  prizeType: TOURNAMENT_PRIZE_TYPE,
+  endsAtLevel: number,
+  isMultiDay: boolean
 ): { headerText: string; valueText: string; subText: string } => {
-  if ([TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage)) {
+  if (endsAtLevel) {
+    return {
+      headerText: HEADER_LABELS.endsAt,
+      valueText: `Level ${endsAtLevel}`,
+      subText: ''
+    }
+  } else if ([TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage)) {
     if (nextPayJumpCoinTypeId === COIN_TYPE.CASH && nextPayJumpAmount) {
       return {
         headerText: HEADER_LABELS.nextPayJump,
@@ -63,7 +72,7 @@ const getPaidPlacesTexts = (
     return {
       headerText: HEADER_LABELS.paidPlaces,
       valueText: paidPlaces > 0 ? `${paidPlaces}` : '-',
-      subText: bubbleProtectedPlaces > 0 ? `(${bubbleProtectedPlaces} Bubble Place${bubbleProtectedPlaces > 1 ? 's' : ''})` : ''
+      subText: bubbleProtectedPlaces > 0 && !isMultiDay ? `(${bubbleProtectedPlaces} Bubble Place${bubbleProtectedPlaces > 1 ? 's' : ''})` : ''
     }
   }
 
@@ -121,13 +130,18 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
     nextBreakInSeconds = 0,
     bubbleProtectedPlaces = 0,
     isBubbleActive = false,
-    prizeType
+    prizeType,
+    isMultiDay,
+    isFinalDay,
+    multiDayFinalLevel
   } = dynamicLobbyData || {}
 
   const nextBreakInValue = useMemo(() => {
     const breakInMins = Math.ceil((nextBreakInSeconds || 0) / 60)
     return breakInMins ? `${breakInMins}m` : ''
   }, [nextBreakInSeconds])
+
+  const endsAtLevel = isMultiDay && !isFinalDay ? multiDayFinalLevel : 0
 
   const { myRank = 0, isUserBurstout = false } = userDynamicLobbyData
 
@@ -217,7 +231,9 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
     nextPayJumpRank,
     nextPayJumpCoinTypeId,
     bubbleProtectedPlaces,
-    prizeType
+    prizeType,
+    endsAtLevel,
+    isMultiDay
   )
 
   return (
@@ -286,21 +302,28 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
               <CustomFastText style={styles.Contents}>{formattedNextLevel}</CustomFastText>
             </View>
           </View>
-          <View style={styles.InnerContainer}>
-            <View style={styles.PrizeRowContainer}>
-              <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.totalPrize}</CustomFastText>
-              <CustomFastText style={[styles.Contents, styles.Prize]}>{getFormattedPrize(totalPrizePool, prizeType)}</CustomFastText>
-            </View>
-            <View style={styles.PrizeRowContainer}>
-              <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.firstPrize}</CustomFastText>
-              <CustomFastText style={[styles.Contents, styles.Prize]}>{firstPrizeAmountText}</CustomFastText>
-            </View>
-            <View style={styles.PrizeRowContainer}>
-              <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.nextPrize}</CustomFastText>
-              <CustomFastText style={[styles.Contents, styles.Prize]}>{nextPrizeAmountText}</CustomFastText>
-              {nextPrizeRank ? <CustomFastText style={styles.ContentsSubText}>{`(Rank ${nextPrizeRank})`}</CustomFastText> : null}
-            </View>
-          </View>
+          {
+            endsAtLevel
+              ? <View style={styles.MultiDayContainer}>
+                <CustomImage source={getImage('final_level_multiday')} style={styles.FinalLevelImage} />
+                <CustomFastText style={styles.FinalLevlText}>{`Players must survive until the end of Blind Level ${endsAtLevel} to secure their spot in the Final Event`}</CustomFastText>
+              </View>
+              : <View style={styles.InnerContainer}>
+                <View style={styles.PrizeRowContainer}>
+                  <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.totalPrize}</CustomFastText>
+                  <CustomFastText style={[styles.Contents, styles.Prize]}>{getFormattedPrize(totalPrizePool, prizeType)}</CustomFastText>
+                </View>
+                <View style={styles.PrizeRowContainer}>
+                  <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.firstPrize}</CustomFastText>
+                  <CustomFastText style={[styles.Contents, styles.Prize]}>{firstPrizeAmountText}</CustomFastText>
+                </View>
+                <View style={styles.PrizeRowContainer}>
+                  <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.nextPrize}</CustomFastText>
+                  <CustomFastText style={[styles.Contents, styles.Prize]}>{nextPrizeAmountText}</CustomFastText>
+                  {nextPrizeRank ? <CustomFastText style={styles.ContentsSubText}>{`(Rank ${nextPrizeRank})`}</CustomFastText> : null}
+                </View>
+              </View>
+          }
           <View style={styles.InnerContainer}>
             <View style={styles.ParticipantsRowContainer}>
               <CustomFastText style={styles.InnerHeader}>{HEADER_LABELS.myRank}</CustomFastText>

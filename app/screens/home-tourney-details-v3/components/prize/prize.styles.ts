@@ -35,6 +35,33 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingRight: 16
   } as ViewStyle,
 
+  PrizeDialogContainer: {
+    backgroundColor: colors.palette.greyE9E,
+    margin: 16,
+    borderRadius: 16,
+    borderCurve: 'circular',
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.blueF4
+  } as ViewStyle,
+
+  PrizeView: {
+    flexDirection: 'row',
+    padding: 8
+  } as ViewStyle,
+
+  PrizeDescription: {
+    flex: 1,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.palette.grey7C,
+    textAlign: 'center'
+  } as TextStyle,
+
+  MDTPrizeIcon: {
+    width: 190,
+    height: 200
+  } as ImageStyle,
+
   CardContainer: {
   } as ViewStyle,
 
@@ -57,6 +84,68 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     marginHorizontal: 32
   } as ViewStyle,
+
+  MDTPrizeContainer: {
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  MDTImageBG: {
+    height: 220,
+    width: 320
+  } as ImageStyle,
+
+  MDTInnerContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 32
+  } as ViewStyle,
+
+  ParentName: {
+    fontFamily: fonts.medium,
+    color: colors.palette.grey7C,
+    fontSize: 16
+  } as TextStyle,
+
+  ParentTime: {
+    fontFamily: fonts.medium,
+    color: colors.palette.grey9D,
+    fontSize: 12,
+    paddingTop: 8
+  } as TextStyle,
+
+  ParentPrize: {
+    fontFamily: fonts.bold,
+    color: colors.palette.green036,
+    fontSize: 44
+  } as TextStyle,
+
+  InfoIcon: {
+    padding: 6,
+    backgroundColor: colors.palette.yellowDA3,
+    height: '100%',
+    overflow: 'hidden',
+    borderTopLeftRadius: 8,
+    borderBottomLeftRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+
+  InfoContainer: {
+    backgroundColor: colors.palette.yellowF729,
+    borderRadius: 8,
+    maxHeight: 60,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 24
+  } as ViewStyle,
+
+  BlindLevelText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.black212,
+    margin: 8
+  } as TextStyle,
 
   EmptyListText: {
     fontSize: 14,

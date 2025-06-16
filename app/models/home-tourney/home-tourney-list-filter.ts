@@ -145,7 +145,7 @@ export const HomeTourneyFilterModel = types
         (self.formatReEntry && !item.isAddon) ||
         (self.formatReBuyAddOn && item.isRebuy && item.isAddon) ||
         (self.formatTimeBomb && item.timerTournament && !item.parentTournamentId) ||
-        (self.formatMultiFlight && item.multiDayType === 2) ||
+        (self.formatMultiFlight && item.isMultiDay) ||
         (self.formatKnockOut && item.bountyTournament) ||
         (self.formatWinTheButtons && item.winTheButtons)
       )

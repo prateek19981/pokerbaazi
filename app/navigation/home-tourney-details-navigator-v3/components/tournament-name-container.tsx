@@ -198,7 +198,9 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
     rebuyFinishLevel = 0,
     isTournamentPrizePoolOverlay = false,
     isBubbleProtectionAllowed = false,
-    tournamentTypeId
+    tournamentTypeId,
+    isMultiDay = false,
+    isFinalDay = false
   } = dynamicLobbyData
 
   const isTourneyFinished = tournamentStatus === TOURNEY_LIST_STATUS.FINISHED
@@ -240,6 +242,7 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
         >
           <TrophyTag tourney={tourney} navigation={navigation} />
           {isDealVisible ? <TournamentTag label={dealDone ? 'Deal Agreed' : 'Deal'} onPress={onDealPress} /> : null}
+          {isMultiDay ? <TournamentTag label={isFinalDay ? 'Final' : 'Qualifier'} /> : null}
           {isBubbleProtectionAllowed ? <TournamentTag label={'Bubble Protection'} onPress={showBubbleProtectionModal} /> : null}
           {isTournamentPrizePoolOverlay && !isPSLTourney ? <TournamentTag label={'Overlay'} /> : null}
           {seatsLabel ? <TournamentTag label={seatsLabel} /> : null}

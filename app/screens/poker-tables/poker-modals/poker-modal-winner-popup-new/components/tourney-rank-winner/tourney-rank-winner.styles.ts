@@ -91,5 +91,22 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.bold,
     color: colors.palette.white,
     textAlign: 'center'
-  } as ViewStyle
+  } as ViewStyle,
+
+  FinalText: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    textAlign: 'center',
+    marginBottom: -3,
+    marginTop: 16
+  } as TextStyle,
+
+  Asterisk: {
+    fontSize: 8,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey9D,
+    textAlign: 'center',
+    marginTop: 2
+  } as TextStyle
 })

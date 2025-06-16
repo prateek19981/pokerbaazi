@@ -6,8 +6,10 @@ import { useCallback, useEffect, useRef } from 'react'
 import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES, TourneyMicroNotificationType } from '@constants'
 import { IAICMemberData, PokerTableType, StatsUsersInterface, useStores } from '@models'
 import {
+  DATE_FORMAT,
   ErrorHandler,
   FLOP_STATE,
+  formatDate,
   GAME_TYPE,
   GamePots,
   GameState,
@@ -1246,7 +1248,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.winnerPopup?.current?.hide()
         modals.winnerPopupNew?.current?.hide()
       } else if (event === 'table-tournament-winner-popup-show') {
-        const { winnerPopupType, rank, prize, bounty = 0, participants, isChildTournament, ticketTournamentName, ticketTournamentStartTime, tournamentId, serverId, serverUrl, isNGE, lobbyName, isPlayerBubbleProtected = false, ticketId } = params
+        const { winnerPopupType, rank, prize, bounty = 0, participants, isChildTournament, ticketTournamentName, ticketTournamentStartTime, tournamentId, serverId, serverUrl, isNGE, lobbyName, isPlayerBubbleProtected = false, ticketId, isMultiDay } = params
         const { showTournamentWinnerPopups } = store.AppStaticConfigStore.gameTableConfig
 
         const tournamentName = table?.newGameEngine
@@ -1261,6 +1263,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           rank,
           bounty,
           isPlayerBubbleProtected,
+          isMultiDay,
           winnerPopupType: (table?.newGameEngine && winnerPopupType === WinnerPopupType.TOURNAMENT_BUST_OUT)
             ? WinnerPopupType.TOURNAMENT_WINNER
             : winnerPopupType,
@@ -1690,6 +1693,11 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             params.gameTableMessagesDetails.headerLabel = translate('sitAndGo.sitAndTimesUp')
             params.gameTableMessagesDetails.message = translate('sitAndGo.sitAndTimesUpDesc')
           }
+        }
+        if (params.gameTableMessagesDetails?.id === TOURNEY_MESSAGES.FINISHED && params.gameTableMessagesDetails?.isMultiDay) {
+          const tourneyDetails = table.getTourneyLobby()
+          const time = formatDate(tourneyDetails.parentTourney?.startTime || new Date().getTime(), DATE_FORMAT.DO_MMM_at_H_MMA)
+          params.gameTableMessagesDetails.message = params.gameTableMessagesDetails.message.replace('__PARENT_MULTIDAY__', tourneyDetails.parentTourney?.tourneyShortName || 'Deep Turbo').replace('__PARENT_TIME__', time)
         }
         modals.tourneyMessage?.current?.show(params.gameTableMessagesDetails)
         // show festivities animation when hand starts

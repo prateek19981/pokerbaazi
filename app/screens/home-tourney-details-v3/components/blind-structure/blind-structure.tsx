@@ -17,7 +17,7 @@ import { getCurrentLevel } from '../../utils/helper'
 import { ContentObject, ListHeader } from '../list-header/list-header'
 import { TabScreenProps } from '../tab-screen.props'
 
-import { CURRENT_LEVEL_COLORS, ITEM_HEIGHT, LEVEL_COLORS, makeStyles, REBUY_LEVEL_COLORS } from './blind-structure.styles'
+import { CURRENT_LEVEL_COLORS, ITEM_HEIGHT, LEVEL_COLORS, makeStyles, MULTI_DAY_LEVEL_COLOR, REBUY_LEVEL_COLORS } from './blind-structure.styles'
 
 const TableHeader = (): JSX.Element => {
   const { colors, isDark } = useTheme()
@@ -52,7 +52,7 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
     ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
     : DEFAULT_DYNAMIC_DATA
 
-  const { currentBlindLevel = DEFAULT_BLIND_LEVEL, tournamentStatus = 0, lateRegisterFinishLevel = 0, rebuyFinishLevel = 0, startingStack = 0 } = dynamicLobbyData
+  const { currentBlindLevel = DEFAULT_BLIND_LEVEL, tournamentStatus = 0, lateRegisterFinishLevel = 0, rebuyFinishLevel = 0, startingStack = 0, isMultiDay = false, isFinalDay = false, multiDayFinalLevel } = dynamicLobbyData
 
   const stakeDetails: ICustomBlindStructureData[] = useMemo(() => {
     if (tourneyDetails?.stakeDetails?.length) {
@@ -60,19 +60,21 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
         const isRebuyLevel = rebuyFinishLevel > 0 && stakeDetail.level === rebuyFinishLevel
         const isLateRegLevel = lateRegisterFinishLevel > 0 && stakeDetail.level === lateRegisterFinishLevel
         const isCurrentLevel = currentBlindLevel?.tournamentLevel === stakeDetail.level
+        const isMultiDayLastLevel = stakeDetail.level === multiDayFinalLevel
+
         return {
           ...stakeDetail,
           isRebuyLevel,
           isCurrentLevel,
           isLateRegLevel,
-          type: (isRebuyLevel || isCurrentLevel || isLateRegLevel) ? 'DATA-SPECIAL' : 'DATA'
+          type: (isRebuyLevel || isCurrentLevel || isLateRegLevel || isMultiDayLastLevel) ? 'DATA-SPECIAL' : 'DATA'
         }
       })
       return convertedStakeDetails
     } else {
       return []
     }
-  }, [tourneyDetails?.stakeDetails, lateRegisterFinishLevel, rebuyFinishLevel, currentBlindLevel?.tournamentLevel])
+  }, [tourneyDetails?.stakeDetails, lateRegisterFinishLevel, rebuyFinishLevel, currentBlindLevel?.tournamentLevel, multiDayFinalLevel])
 
   const startingStackFormatted = useMemo(
     () => (startingStack ? convertNumberToCommasKLC(startingStack, true, false, true) : '-'),
@@ -104,13 +106,18 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
         )
           ? Math.round(startingStack / item.bigBlind) || 0
           : -1
+    const isMultiDayLastLevel = item.level === multiDayFinalLevel
 
     const specialLevelText: string =
       isRebuyLevel
         ? 'Final level for re-entries'
         : isLateRegLevel
           ? 'Final level for late-reg'
-          : isCurrentLevel ? 'Current Level' : ''
+          : isCurrentLevel
+            ? 'Current Level' :
+            isMultiDayLastLevel
+              ? 'Qualifier concludes here'
+              : ''
 
     return (
       <View
@@ -160,7 +167,7 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
         {type === 'DATA-SPECIAL'
           ? (
             <CustomLinearGradient
-              colors={isCurrentLevel ? CURRENT_LEVEL_COLORS : (isRebuyLevel || isLateRegLevel) ? REBUY_LEVEL_COLORS : LEVEL_COLORS}
+              colors={isCurrentLevel ? CURRENT_LEVEL_COLORS : (isRebuyLevel || isLateRegLevel) ? REBUY_LEVEL_COLORS : isMultiDayLastLevel ? MULTI_DAY_LEVEL_COLOR : LEVEL_COLORS}
               style={styles.TableSpecialItemLabelContainer}
               angle={90}
               useAngle={true}
@@ -174,7 +181,7 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
         <View style={styles.ItemSeparator} />
       </View>
     )
-  }, [currentLevelDetailsIndex, rebuyFinishLevel, lateRegisterFinishLevel, startingStack])
+  }, [currentLevelDetailsIndex, rebuyFinishLevel, lateRegisterFinishLevel, startingStack, multiDayFinalLevel])
 
   const scrollList = useCallback(() => {
     if (currentLevelDetailsIndex > 5 && scrollRef.current) {
@@ -182,13 +189,13 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
     }
   }, [currentLevelDetailsIndex])
 
-  const contents: ContentObject[] = [
+  const contents = ( [
     {
       value: `${currentLevelSmallBlind}/${currentLevelBigBlind}`,
       label: `${currentLevelLabel}${currentLevelNumber > 0 ? ` ${currentLevelNumber}` : ''}`,
       image: getImage('blind_level_icon')
     },
-    {
+    !(isMultiDay && !isFinalDay) && {
       value: `${startingStackFormatted}`,
       label: 'Starting Stack',
       image: images.image_games_chip
@@ -198,7 +205,7 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
       label: 'Blind Level',
       image: getImage('blinds_up_icon')
     }
-  ]
+  ].filter(Boolean) as ContentObject[])
 
   const HeaderComponent = useMemo(() => (
     <View style={styles.HeaderContainer}>

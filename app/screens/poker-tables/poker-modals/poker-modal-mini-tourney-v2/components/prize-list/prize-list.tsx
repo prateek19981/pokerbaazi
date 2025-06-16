@@ -1,36 +1,35 @@
 import { getImage } from '@assets'
-import { IClubbedPrizeListData, ICombinedPrizeListData, TOURNAMENT_PRIZE_TYPE, TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services'
-import { CustomFastText, CustomFlashList, CustomImage } from '@components'
+import { IClubbedPrizeListData, ICombinedPrizeListData, TOURNAMENT_PRIZE_TYPE, TOURNAMENT_TYPE_MAP, IDynamicLobbyData } from '@baazi-games/connector-services'
+import { CustomFastText, CustomFlashList, CustomImage, CustomImageBackground, CustomView, Icon } from '@components'
 import { translate } from '@translate'
 
-import { getFormattedPrize, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getFormattedPrize, images, Logger } from '@utils'
 import React, { FunctionComponent, JSX, memo, useCallback, useEffect, useRef, useState } from 'react'
-import { View } from 'react-native'
 import { TTourneyDetailsV2Type } from '../../../../../../models/home-tourney-v2'
 import { TabLoader } from '../tab-loader/tab-loader'
 import Reanimated, { FadeIn } from 'react-native-reanimated'
 
 import { ITEM_HEIGHT, styles } from './prize-list.styles'
+import { colors } from '@theme'
+import { useParentSattyListGraphQL } from '../../../../../home-tourney/use-tourney-list'
 
 const ListHeader = (): JSX.Element => (
-  <View style={[styles.HeaderContainer, styles.H30]}>
+  <CustomView style={[styles.HeaderContainer, styles.H30]}>
     <CustomFastText style={styles.TableDetailsRankHeader}>Rank</CustomFastText>
     <CustomFastText style={styles.TableDetailsPrizeHeader}>Prizes</CustomFastText>
-  </View>
+  </CustomView>
 )
 
 const ItemSeparator = (): JSX.Element => (
-  <View style={styles.ItemSeparator} />
-)
-
-const EmptyList = (): JSX.Element => (
-  <View style={styles.EmptyListContainer}>
-    <CustomFastText style={styles.EmptyListText}>Survivors will qualify for the Final</CustomFastText>
-  </View>
+  <CustomView style={styles.ItemSeparator} />
 )
 
 export interface PrizeListProps {
   tourneyLobby: TTourneyDetailsV2Type | null
+}
+
+const onGraphQLQueryError = () => {
+  Logger.error('WinnerPopupNew::onGraphQLQueryError', new Error('Error in fetching tourney listing from tourney details'))
 }
 
 export const PrizeList: FunctionComponent<PrizeListProps> = memo((props) => {
@@ -38,32 +37,65 @@ export const PrizeList: FunctionComponent<PrizeListProps> = memo((props) => {
 
   const [loading, setLoading] = useState(true)
   const [clubbedPrizeList, setClubbedPrizeList] = useState<IClubbedPrizeListData[]>([])
-  const isPSLTourney = tourneyLobby?.dynamicLobbyData?.tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
-  const prizeType = tourneyLobby?.dynamicLobbyData?.prizeType ?? TOURNAMENT_PRIZE_TYPE.MONEY
+  const dynamicLobbyData = (tourneyLobby?.dynamicLobbyData as IDynamicLobbyData) || null
+  const { parentTourney, fetchParentSattyData } = useParentSattyListGraphQL(dynamicLobbyData.tournamentId, tourneyLobby, onGraphQLQueryError)
+
+  const isPSLTourney = dynamicLobbyData?.tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
+  const prizeType = dynamicLobbyData?.prizeType ?? TOURNAMENT_PRIZE_TYPE.MONEY
+  const EmptyComponent = (): JSX.Element => {
+    if (!(dynamicLobbyData.isMultiDay && !dynamicLobbyData?.isFinalDay))
+      return <CustomView style={styles.EmptyListContainer}>
+        <CustomFastText style={styles.EmptyListText}>Survivors will qualify for the Final</CustomFastText>
+      </CustomView>
+    else
+      return (
+        <CustomView style={styles.MDTPrizeContainer}>
+          <CustomImage style={styles.MDTPrizeIcon} source={getImage('mdt_prize_icon')} contentFit={'contain'} />
+          <CustomImageBackground style={styles.MDTImageBG} source={getImage('mdt_prize_container_dark')} contentFit={'fill'} >
+            <CustomView style={styles.MDTInnerContainer}>
+              <CustomFastText style={styles.ParentName}>{parentTourney?.tourneyShortName || parentTourney?.tourneyName}</CustomFastText>
+              <CustomFastText style={styles.ParentTime}>{`Starts on ${formatDate(parentTourney?.startTime, DATE_FORMAT.DO_MMM_at_H_MMA) }`}</CustomFastText>
+              <CustomFastText style={styles.ParentPrize}>{convertNumberToCommasKLC(parentTourney?.winAmount, true, false, true)}</CustomFastText>
+              <CustomView style={styles.InfoContainer}>
+                <CustomView style={styles.InfoIcon}>
+                  <Icon name={'info-circle'} size={16} color={colors.palette.gre7A7} />
+                </CustomView>
+                <CustomFastText style={styles.BlindLevelText}>{`Players must survive until the end of Blind Level ${dynamicLobbyData?.multiDayFinalLevel} to secure their spot in the Final Event`}</CustomFastText>
+              </CustomView>
+            </CustomView>
+          </CustomImageBackground>
+        </CustomView>
+      )
+  }
   const renderItem = useCallback(({ item }: { item: IClubbedPrizeListData }): JSX.Element => {
     const { rank, amount, isPrizeTicket } = item
     return (
-      <View style={styles.CardWrapper}>
-        <View style={styles.RankContainer}>
+      <CustomView style={styles.CardWrapper}>
+        <CustomView style={styles.RankContainer}>
           <CustomFastText style={styles.TableDetailsRank}>{rank}</CustomFastText>
-        </View>
-        <View style={styles.PrizeContainer}>
+        </CustomView>
+        <CustomView style={styles.PrizeContainer}>
           {!isPSLTourney ? <CustomImage style={styles.MoneyIconStyle} source={isPrizeTicket ? getImage('tournament_ticket') : images.image_games_tournament_entry} /> : null}
 
           <CustomFastText style={styles.TableDetailsPrize}>
             {isPrizeTicket ? translate('tourney.ticket') : `${getFormattedPrize(+amount, prizeType, false, true)}`}
           </CustomFastText>
-        </View>
-      </View>
+        </CustomView>
+      </CustomView>
     )
   }, [])
 
   const getData = useRef(async () => {
     setLoading(true)
     if (tourneyLobby) {
-      const combinedPrizeListData: ICombinedPrizeListData | undefined = await tourneyLobby.getPrizeListNew()
-      if (combinedPrizeListData?.clubbedPrizeList?.length) {
-        setClubbedPrizeList(combinedPrizeListData?.clubbedPrizeList)
+      if (dynamicLobbyData.isMultiDay && !dynamicLobbyData?.isFinalDay) {
+        fetchParentSattyData()
+        setClubbedPrizeList([])
+      } else {
+        const combinedPrizeListData: ICombinedPrizeListData | undefined = await tourneyLobby.getPrizeListNew()
+        if (combinedPrizeListData?.clubbedPrizeList?.length) {
+          setClubbedPrizeList(combinedPrizeListData?.clubbedPrizeList)
+        }
       }
     }
     setLoading(false)
@@ -90,7 +122,7 @@ export const PrizeList: FunctionComponent<PrizeListProps> = memo((props) => {
               containerStyle={styles.ListContainer}
               ItemSeparatorComponent={ItemSeparator}
               contentContainerStyle={styles.FlashListContentContainer}
-              ListEmptyComponent={EmptyList}
+              ListEmptyComponent={EmptyComponent}
             />
           </Reanimated.View>
         )}

@@ -8,7 +8,7 @@ import {
   IDynamicLobbyData,
   TOURNAMENT_TYPE_MAP
 } from '@baazi-games/connector-services'
-import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, onPressInfo } from '@components'
+import { CustomFastText, CustomImage, CustomShadowedView, CustomText, CustomTouchableOpacity, CustomView, onPressInfo } from '@components'
 import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, getFormattedPrize } from '@utils'
@@ -20,6 +20,7 @@ import { getBreakDetails, getRebuyLevel, getRunTimeValues, IDetailsBottomRowObje
 import { makeStyles } from './details-bottom-container.styles'
 
 const RUN_TIME_MODAL_ID = 'RUN_TIME_MODAL'
+const QUALIFYING_STACK_MODAL_ID = 'QUALIFYING_STACK_MODAL_ID'
 
 interface IDetailsBottomContainerProps {
   tourneyDetails: TTourneyDetailsV2Type
@@ -57,9 +58,15 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     metaData = DEFAULT_META_DATA,
     isBubbleProtectionAllowed = false,
     prizeType,
-    tournamentTypeId
+    tournamentTypeId,
+    isMultiDay = false,
+    isFinalDay = false,
+    multiDayType = 0,
+    multiDayFinalLevel
   } = dynamicLobbyData
 
+  const isMultiDayFinalTourney = isMultiDay && isFinalDay
+  const isMultiDayChild = isMultiDay && !isFinalDay
   const isPSL = tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
   const clubbedPrizeList: IClubbedPrizeListData[] = tourneyDetails?.clubbedPrizeList?.length
     ? (tourneyDetails.clubbedPrizeList as IClubbedPrizeListData[])
@@ -83,17 +90,18 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
   const rowContents: IDetailsBottomRowObject[] = [
     {
       value: `${startingStackFormatted}`,
-      valueSecondary:
-      [
+      valueSecondary: [
         TOURNEY_LIST_STATUS.ANNOUNCED,
         TOURNEY_LIST_STATUS.REGISTERING,
         TOURNEY_LIST_STATUS.LATE_REG,
         TOURNEY_LIST_STATUS.SEATING
       ].includes(tournamentStatus)
-        ? startingStackBB >= 0 ? `${startingStackBB}` : ''
+        ? startingStackBB >= 0
+          ? `${startingStackBB}`
+          : ''
         : '',
       valueSecondaryBB: startingStackBB >= 0,
-      label: 'Starting Stack'
+      label: !(isFinalDay && isMultiDay) ? 'Starting Stack' : 'Avg. Stack'
     },
     {
       value: `${blindLevelIncrementTime} min`,
@@ -110,6 +118,15 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     })
   }
 
+  if (isMultiDayChild && multiDayFinalLevel) {
+    const { sb: multiDayFinalLevelSB, bb: multiDayFinalLevelBB } = getRebuyLevel(multiDayFinalLevel, stakeDetails)
+
+    rowContents.push({
+      label: 'Qualifiers Ends at',
+      value: `End of Level ${multiDayFinalLevel}${multiDayFinalLevelSB && multiDayFinalLevelBB ? ` (${multiDayFinalLevelSB}/${multiDayFinalLevelBB})` : ''}`
+    })
+  }
+
   if (!isPSL && isTournamentPrizePoolOverlay && prizePoolAdjustmentAmount && prizePoolAdjustmentAmount > 0) {
     rowContents.push({
       value: `₹${convertNumberToCommasKLC(prizePoolAdjustmentAmount, true, true, true)}`,
@@ -117,14 +134,37 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     })
   }
 
-  if (lateRegisterFinishLevel === rebuyFinishLevel) {
+  const QualifyingStackModal = useCallback(() => (
+    <CustomView style={styles.QualifyingStackModalContainer}>
+      <CustomText style={styles.QualifyingStackModalText}>
+        {multiDayType === 1
+          ? 'If you qualify with multiple stacks from different qualifiers, only the highest stack will be carried forward to the Final.'
+          : multiDayType === 2 ? 'All qualified stacks from different qualifiers will be merged and carried forward to the Final.' : ''}
+      </CustomText>
+    </CustomView>
+  ), [multiDayType])
+
+  const showQualifyingStackModal = useCallback(() => {
+    onPressInfo(QualifyingStackModal, false, multiDayType === 1 ? 'Highest Stack' : multiDayType === 2 ? 'Stack Accumulator' : '', QUALIFYING_STACK_MODAL_ID)
+  }, [isMultiDay, multiDayType])
+
+  if (isMultiDayChild && [1, 2].includes(multiDayType)) {
+    rowContents.push({
+      label: 'Qualifying  Stack',
+      showInfoIcon: true,
+      value: multiDayType === 1 ? 'Highest Stack' : multiDayType === 2 ? 'Stack Accumulater' : '',
+      onInfoIconPress: showQualifyingStackModal
+    })
+  }
+
+  if (lateRegisterFinishLevel === rebuyFinishLevel && !isMultiDayFinalTourney) {
     const { sb: lateRegLevelSB, bb: lateRegLevelBB } = getRebuyLevel(lateRegisterFinishLevel, stakeDetails)
     rowContents.push({
       value: lateRegisterFinishLevel ? `End of Level ${lateRegisterFinishLevel}` : 'Not Available',
       valueSecondary: lateRegisterFinishLevel ? `${lateRegLevelSB}/${lateRegLevelBB}` : '',
       label: 'Late Reg/Re-Entries'
     })
-  } else {
+  } else if (!isMultiDayFinalTourney) {
     const { sb: lateRegLevelSB, bb: lateRegLevelBB } = getRebuyLevel(lateRegisterFinishLevel, stakeDetails)
     rowContents.push({
       value: lateRegisterFinishLevel ? `End of Level ${lateRegisterFinishLevel}` : 'Not Available',
@@ -140,7 +180,7 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     })
   }
 
-  if ((firstPrizeCoinTypeId === COIN_TYPE.TICKET || firstPrizeAmount)) {
+  if ((firstPrizeCoinTypeId === COIN_TYPE.TICKET || firstPrizeAmount) && !isMultiDayChild) {
     rowContents.push({
       value: firstPrizeCoinTypeId === COIN_TYPE.TICKET ? 'Ticket' : getFormattedPrize(firstPrizeAmount, prizeType, true),
       label: 'First Prize'
@@ -158,7 +198,7 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
               <View style={styles.LabelContainer}>
                 <CustomFastText style={styles.Label}>{runTimeValue.label}</CustomFastText>
               </View>
-              <View style={styles.ValueContainer}>
+              <View style={styles.RunTimeModalRowValue}>
                 <CustomFastText style={styles.Value}>{runTimeValue.value}
                 </CustomFastText>
               </View>
@@ -186,7 +226,7 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
   }
 
   if (
-    !isPSL &&
+    !isPSL && !isMultiDayChild &&
     clubbedPrizeList?.length &&
     (clubbedPrizeList[clubbedPrizeList.length - 1]?.isPrizeTicket || clubbedPrizeList[clubbedPrizeList.length - 1]?.amount)
   ) {
@@ -222,33 +262,34 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
 
   const SingleContent = ({ content, index }: { content: IDetailsBottomRowObject; index: number }): JSX.Element => (
     <View style={styles.ContentContainer}>
-      <View style={styles.LabelContainer}>
-        <CustomFastText style={styles.Label}>{content.label}</CustomFastText>
-      </View>
       <CustomTouchableOpacity style={styles.ValueContainer} onPress={content.onInfoIconPress}>
-        <CustomFastText style={styles.Value}>
-          {content.value}
-          {content.valueSecondary
-            ? (
-              <CustomFastText style={[styles.Value, styles.ValueSecondary]}>
-                {` (${content.valueSecondary}`}
-                {content.valueSecondaryBB
-                  ? (
-                    <CustomFastText style={[styles.Value, styles.ValueSecondary, styles.ValueSecondaryBB]}>{'BB'}</CustomFastText>
-                  )
-                  : (
-                    ''
-                  )}
-
-                {')'}
-              </CustomFastText>
-            )
-            : (
-              ''
-            )}
-        </CustomFastText>
+        <View style={styles.LabelContainer}>
+          <CustomFastText style={styles.Label}>{content.label}</CustomFastText>
+        </View>
         {content.showInfoIcon ? <CustomImage style={styles.InfoIcon} source={getImage('image_info')} /> : null}
       </CustomTouchableOpacity>
+
+      <CustomFastText style={styles.Value}>
+        {content.value}
+        {content.valueSecondary
+          ? (
+            <CustomFastText style={[styles.Value, styles.ValueSecondary]}>
+              {` (${content.valueSecondary}`}
+              {content.valueSecondaryBB
+                ? (
+                  <CustomFastText style={[styles.Value, styles.ValueSecondary, styles.ValueSecondaryBB]}>{'BB'}</CustomFastText>
+                )
+                : (
+                  ''
+                )}
+
+              {')'}
+            </CustomFastText>
+          )
+          : (
+            ''
+          )}
+      </CustomFastText>
       {index !== (rowContents?.length || 1) - 1 ? <View style={styles.ItemSeparator} /> : null}
     </View>
   )

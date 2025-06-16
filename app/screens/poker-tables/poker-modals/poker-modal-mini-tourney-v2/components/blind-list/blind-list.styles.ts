@@ -4,6 +4,7 @@ import { TOURNEY_MODAL_WIDTH } from '../../../constants'
 
 export const ITEM_HEIGHT = 40
 export const ITEM_HEIGHT_SPECIAL = ITEM_HEIGHT + 30
+export const ITEM_HEIGHT_MTD = ITEM_HEIGHT + 15
 const ARROW_WIDTH = 6
 const LEVEL_LEFT_PADDING = 20
 const LEVEL_WIDTH = 66
@@ -97,7 +98,6 @@ export const styles = StyleSheet.create({
 
   SubContainer: {
     height: ITEM_HEIGHT,
-    borderRadius: 8,
     overflow: 'hidden',
     width: TOURNEY_MODAL_WIDTH
   } as ViewStyle,
@@ -107,7 +107,12 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.green04,
-    borderColor: colors.palette.green04
+    borderColor: colors.palette.green04,
+    borderRadius: 8
+  } as ViewStyle,
+
+  SubContainerMtd: {
+    height: ITEM_HEIGHT_MTD
   } as ViewStyle,
 
   SubInnerContainer: {
@@ -117,6 +122,23 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: ITEM_HEIGHT
   } as ViewStyle,
+
+  SubInnerContainerQualifier: {
+    width: TOURNEY_MODAL_WIDTH,
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.palette.gray3A,
+    borderRadius: 0,
+    height: 15
+  } as ViewStyle,
+
+  SubInnerContainerQualifierText: {
+    textAlign: 'center',
+    fontSize: 11,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey9D
+  } as TextStyle,
 
   SubInnerContainerSpecial: {
     width: '100%',

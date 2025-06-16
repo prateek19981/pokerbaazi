@@ -43,6 +43,7 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
   const [smallBlind, setSmallBlind] = useState<number>(1)
   const [bigBlind, setBigBlind] = useState<number>(1)
   const [anteAmount, setAnteAmount] = useState<number>(0)
+  const [level, setLevel] = useState<number>(1)
   const [isRIT, setIsRIT] = useState<boolean>(false)
   const [isRIT2, setIsRIT2] = useState<boolean>(false)
   // const [isDoubleBoard, setIsDoubleBoard] = useState<boolean>(true)
@@ -100,13 +101,13 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
 
     let text: string
     if ([LOBBY_ID.TOURNAMENT, LOBBY_ID.FREEROLL].includes(lobbyId)) {
-      text = `Blinds: ${convertedSmallBlind}/${convertedBigBlind}${anteAmount > 0 ? ` (${convertedAnteAmount})` : ''}`
+      text = `Level ${level}: ${convertedSmallBlind}/${convertedBigBlind}${anteAmount > 0 ? ` (${convertedAnteAmount})` : ''}`
     } else {
       text = `${GameVariants[miniGameTypeId]} - ${convertedSmallBlind}/${convertedBigBlind}${isRIT2 ? ' (RIT⁺¹)' : isRIT ? ' (RIT)' : ''}`
     }
 
     return text ? <CustomFastText style={styles.TableName}>{text}</CustomFastText> : null
-  }, [smallBlind, bigBlind, anteAmount, lobbyId, miniGameTypeId, isRIT, isRIT2])
+  }, [smallBlind, bigBlind, anteAmount, level, lobbyId, miniGameTypeId, isRIT, isRIT2])
 
   const setNGEGameConfig = (tableConfig: INGEGameConfig): void => {
     if (!tableConfig) {
@@ -119,6 +120,7 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
       smallBlind: setSmallBlind,
       bigBlind: setBigBlind,
       ante: setAnteAmount,
+      level: setLevel,
       isRit: setIsRIT,
       isRit2: setIsRIT2,
       // isDoubleBoard: setIsDoubleBoard,

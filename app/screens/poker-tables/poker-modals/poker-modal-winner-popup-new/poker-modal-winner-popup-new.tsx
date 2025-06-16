@@ -60,33 +60,6 @@ const NameGradient = memo(
   )
 )
 
-const tourneyStatuses = ['ANNOUNCED', 'STARTING_NEXT', 'STARTING_LATER', 'STARTED', 'LATE_REG', 'FINISHED']
-
-const getParentTourney = (data, tourneyId) => {
-  const allTourneysLocal: TourneyType[] = []
-  if (data?.listTournamentsV2?.tournamentList) {
-    tourneyStatuses.forEach((tourneyStatus) => {
-      if (data.listTournamentsV2.tournamentList[tourneyStatus]) {
-        allTourneysLocal.push(...data.listTournamentsV2.tournamentList[tourneyStatus])
-      }
-    })
-
-    const selfTourney: TourneyType | undefined = allTourneysLocal?.find((tourney: TourneyType) => tourney.tourneyId === tourneyId)
-
-    let parent: TourneyType
-    for (const tourney of allTourneysLocal) {
-      if (selfTourney?.parentTournamentId === tourney.tourneyId) {
-        tourney.playerCount = tourney.playerCount + (tourney.totalRebuyCount || 0) + (tourney.totalReentryCount || 0)
-        tourney.lateRegEndTime = tourney.lateRegistrationEndTimeStamp || 0
-        tourney.isFinalDay = !tourney.parentTournamentId && tourney.isMultiDay
-        parent = tourney
-        return parent
-      }
-    }
-    return parent || {}
-  }
-}
-
 const RankComponent = memo(({ winnerData }: { winnerData: WinnerDataInterface }): JSX.Element | null => {
   if (winnerData.winnerPopupType !== WinnerPopupType.TOURNAMENT_WINNER || !winnerData?.rank || !winnerData?.participants) return null
   return (
@@ -139,6 +112,8 @@ const PopupText = memo(({ winnerData }: { winnerData: WinnerDataInterface }): JS
     text = 'Congratulations You Won'
   } else if (winnerData.winnerPopupType === WinnerPopupType.BIG_HAND_STRENGTH) {
     text = 'Congratulations You Hit'
+  } else if (winnerData.isMultiDay) {
+    text = 'Congratulations'
   }
   if (!text) {
     return null
@@ -271,7 +246,7 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
 
   const show = useCallback( async (data: WinnerDataInterface) => {
     try {
-      if (data?.isChildTournament && data?.ticketId) {
+      if (data?.isChildTournament || data?.ticketId) {
         let parentTourneyCustom: TourneyType | undefined = parentTourney
         if (!parentTourney) {
           const response = await fetchParentSattyData()
@@ -473,10 +448,11 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
       imageStyle: {} as ImageStyle
     }
     if (winnerData.winnerPopupType === WinnerPopupType.TOURNAMENT_WINNER) {
-      result.imageStyle = styles.TournamentWinnerPopup
+      result.imageStyle = winnerData.isMultiDay ? styles.MultiDayPopup : styles.TournamentWinnerPopup
       if (winnerData.winAmount || winnerData.bounty || winnerData.ticket) {
         const isTicket = winnerData.ticket || winnerData.isChildTournament
         const isBubble = winnerData.isPlayerBubbleProtected
+        const isMultiDay = winnerData.isMultiDay
         const isPSL = winnerData?.tournamentType === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
 
         if (isPSL) {
@@ -485,6 +461,9 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
         } else if (isBubble) {
           result.imageSource = getImage('winner_bubble_refunded')
           result.trophyImage = getImage('winner_bubble')
+        } else if (isMultiDay) {
+          result.imageSource = getImage('winner_congrats_multiday')
+          result.trophyImage = getImage('winner_ticket_gold')
         } else if (winnerData.rank === 1) {
           result.imageSource = getImage('winner_congrats_won_gold')
           result.trophyImage = isTicket ? getImage('winner_ticket_gold') : getImage('winner_trophy_gold')

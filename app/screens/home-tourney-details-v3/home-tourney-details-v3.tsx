@@ -7,7 +7,7 @@ import {
   translate as cTranslate
 } from '@baazi-games/connector-services'
 import { Logger } from '@baazi-games/rn-services-logger'
-import { CustomFastText, CustomTouchableOpacity, GenericErrorLottie, IconHeader, onPressInfo, PSLClaimModal, ScreenHeader } from '@components'
+import { CustomFastText, CustomTouchableOpacity, GenericErrorLottie, IconHeader, onPressInfo, ScreenHeader } from '@components'
 import {
   COIN_TYPE,
   GameVariants,
@@ -16,6 +16,7 @@ import {
   PSLHomeTabName,
   TOURNEY_DETAILS_STATUS,
   TOURNEY_LIST_STATUS,
+  TOURNEY_LISTING_STATUS,
   TourneyDetailsPresets,
   TourneyDetailsTabName
 } from '@constants'
@@ -141,7 +142,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     ? (tourneyDetails.userTourneyStatusData as IUserTourneyStatus)
     : ({} as unknown as IUserTourneyStatus)
 
-  const { userTournamentStatus = -1, isAicDiscountApplicable = false } = userTournamentStatusData
+  const { userTournamentStatus = TOURNEY_DETAILS_STATUS.NONE, isAicDiscountApplicable = false, isUserRegistered = false } = userTournamentStatusData
 
   const {
     isPromoBalanceAllowed = false,
@@ -149,7 +150,10 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     registerCoinTypes = [],
     totalBuyin = 0,
     isBubbleProtectionAllowed = false,
-    tourneyStartTimestamp = 0
+    tourneyStartTimestamp = 0,
+    isMultiDay = false,
+    isFinalDay = false,
+    tournamentStatus = -1
   } = dynamicLobbyData
 
   const discountData: ITourneySubscriptionData = tourneyDetails?.discountData
@@ -157,12 +161,12 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     : ({} as unknown as ITourneySubscriptionData)
   const { subscribedMemberBuyin, isSubscriptionEnabled } = discountData
 
-  const { isFinalDay = false, tournamentStatus = -1 } = dynamicLobbyData
-
   const [fetching, setFetching] = useState<boolean>(true)
 
   const shouldShowTicketAvailability =
     !!tourneyTickets?.length && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(userTournamentStatus)
+
+  const isMultiDayFinalTourney = isMultiDay && isFinalDay && tourney.status === TOURNEY_LISTING_STATUS.REGISTERING
 
   const canUserRegister = [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG, TOURNEY_DETAILS_STATUS.BUY_CHIPS].includes(
     userTournamentStatus
@@ -226,50 +230,6 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     }
   }).current
 
-  const onButtonPress = useCallback(() => {
-    if (userTourneyStatusError) {
-      getTourneyDetails([TOURNEY_REQUESTS.USER_TOURNEY_STATUS])
-      return
-    }
-    if (!userTournamentStatus) {
-      return
-    }
-    switch (userTournamentStatus) {
-      case TOURNEY_DETAILS_STATUS.REGISTER:
-      case TOURNEY_DETAILS_STATUS.LATE_REG: {
-        sendFirebaseEvent(TRACK_EVENTS.TOUR_REGISTER_CLICK)
-        break
-      }
-
-      case TOURNEY_DETAILS_STATUS.UNREGISTER: {
-        sendFirebaseEvent(TRACK_EVENTS.TOUR_UNREGISTER_CLICK)
-        break
-      }
-
-      case TOURNEY_DETAILS_STATUS.JOIN_MY_TABLE: {
-        tourneyDetails?.joinMyTable()
-        break
-      }
-      case TOURNEY_DETAILS_STATUS.OBSERVE_TABLE: {
-        openTableWithUserId()
-        break
-      }
-      case TOURNEY_DETAILS_STATUS.BUY_CHIPS: {
-        navigation.navigate('CashierAddCash', {
-          goBackRoute: 'HomeTourneyDetailsV2',
-          goBackRouteParams: { tourney: { ...tourney }, goBackRoute: 'HomeTourney' }
-        })
-        break
-      }
-      case TOURNEY_DETAILS_STATUS.PSL_TICKET_CLAIM: {
-        navigation.navigate('PSL', {
-          screen: PSLHomeTabName.Overview
-        })
-        break
-      }
-    }
-  }, [userTournamentStatus, tourneyDetails, userTourneyStatusError])
-
   const getTourneyDetails = useCallback(
     async (
       requests: TOURNEY_REQUESTS[] = [TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA],
@@ -309,6 +269,60 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     Logger.info(`HomeTourneyDetailsV3::onTabPress - tabName - ${tabName}`)
     getTourneyDetails([TOURNEY_REQUESTS.DYNAMIC_LOBBY_DATA])
   }).current
+
+  const onButtonPress = useCallback(() => {
+    if (userTourneyStatusError) {
+      getTourneyDetails([TOURNEY_REQUESTS.USER_TOURNEY_STATUS])
+      return
+    }
+    if (!userTournamentStatus) {
+      return
+    }
+
+    switch (userTournamentStatus) {
+      case TOURNEY_DETAILS_STATUS.REGISTER:
+      case TOURNEY_DETAILS_STATUS.LATE_REG: {
+        sendFirebaseEvent(TRACK_EVENTS.TOUR_REGISTER_CLICK)
+        break
+      }
+
+      case TOURNEY_DETAILS_STATUS.UNREGISTER: {
+        sendFirebaseEvent(TRACK_EVENTS.TOUR_UNREGISTER_CLICK)
+        break
+      }
+
+      case TOURNEY_DETAILS_STATUS.JOIN_MY_TABLE: {
+        tourneyDetails?.joinMyTable()
+        break
+      }
+      case TOURNEY_DETAILS_STATUS.OBSERVE_TABLE: {
+        openTableWithUserId()
+        break
+      }
+      case TOURNEY_DETAILS_STATUS.BUY_CHIPS: {
+        navigation.navigate('CashierAddCash', {
+          goBackRoute: 'HomeTourneyDetailsV2',
+          goBackRouteParams: { tourney: { ...tourney }, goBackRoute: 'HomeTourney' }
+        })
+        break
+      }
+      case TOURNEY_DETAILS_STATUS.PSL_TICKET_CLAIM: {
+        navigation.navigate('PSL', {
+          screen: PSLHomeTabName.Overview
+        })
+        break
+      }
+      case TOURNEY_DETAILS_STATUS.VIEW_QUALIFIERS: {
+        onTabPress(TourneyDetailsTabName.SatellitesTab)
+        setInitialTab(TourneyDetailsTabName.SatellitesTab)
+        navigation.navigate('HomeTourneyDetails', {
+          tourney,
+          screen: TourneyDetailsTabName.SatellitesTab
+        })
+        break
+      }
+    }
+  }, [userTournamentStatus, tourneyDetails, userTourneyStatusError])
 
   const onGraphQLQueryError = useRef(() => {
     Logger.error('HomeTourneyDetailsV3::onGraphQLQueryError', new Error('Error in fetching tourney listing from tourney details'))
@@ -444,6 +458,8 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
                     hasStatusError={userTourneyStatusError}
                     tourneyStartTimestamp={tourneyStartTimestamp}
                     isLateReg={userTournamentStatus === TOURNEY_DETAILS_STATUS.LATE_REG}
+                    isMultiDayFinalTourney={isMultiDayFinalTourney}
+                    isUserRegistered={isUserRegistered}
                   />
                 </>
               )

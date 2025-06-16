@@ -5,6 +5,7 @@ import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
 
 export const CURRENT_LEVEL_COLORS = [defaultColors.palette.blueDCF, defaultColors.palette.blue7C, defaultColors.palette.blueDCF]
 export const REBUY_LEVEL_COLORS = [defaultColors.palette.yellowED, defaultColors.palette.yellow72, defaultColors.palette.yellowED]
+export const MULTI_DAY_LEVEL_COLOR = [defaultColors.palette.goldC790, defaultColors.palette.goldC79, defaultColors.palette.goldC790]
 export const LEVEL_COLORS = [defaultColors.palette.transparent, defaultColors.palette.transparent]
 export const ITEM_HEIGHT = 44
 export const SPECIAL_LEVEL_LABEL_HEIGHT = 30

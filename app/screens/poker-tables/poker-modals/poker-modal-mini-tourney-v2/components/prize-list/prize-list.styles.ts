@@ -12,15 +12,82 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     height: ITEM_HEIGHT,
     backgroundColor: colors.sideDrawerContentBackgroundColorV2,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   HeaderContainer: {
     flexDirection: 'row',
     height: ITEM_HEIGHT,
     backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
+
+  MDTPrizeIcon: {
+    width: 161,
+    height: 169
+  } as ImageStyle,
+
+  MDTPrizeContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: TOURNEY_MODAL_WIDTH,
+    flex: 1,
+    backgroundColor: colors.sideDrawerContentBackgroundColorV2
+  } as ViewStyle,
+
+  MDTImageBG: {
+    height: 245,
+    width: 222
+  } as ImageStyle,
+
+  MDTInnerContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 32
+  } as ViewStyle,
+
+  ParentName: {
+    fontFamily: fonts.medium,
+    color: colors.palette.grey808,
+    fontSize: 14
+  } as TextStyle,
+
+  ParentTime: {
+    fontFamily: fonts.medium,
+    color: colors.palette.grey808,
+    fontSize: 12,
+    paddingTop: 8
+  } as TextStyle,
+
+  ParentPrize: {
+    fontFamily: fonts.bold,
+    color: colors.palette.white,
+    fontSize: 44
+  } as TextStyle,
+
+  InfoIcon: {
+    padding: 6,
+    borderTopLeftRadius: 8,
+    borderBottomLeftRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+
+  InfoContainer: {
+    backgroundColor: colors.palette.whiteTransparent,
+    borderRadius: 8,
+    maxHeight: 75,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 24
+  } as ViewStyle,
+
+  BlindLevelText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.gre7A7,
+    margin: 8
+  } as TextStyle,
 
   MoneyIconStyle: {
     width: 16,
