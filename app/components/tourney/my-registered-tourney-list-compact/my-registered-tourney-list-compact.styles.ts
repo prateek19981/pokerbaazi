@@ -15,7 +15,8 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
     marginTop: 4,
     flexGrow: 1,
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    paddingRight: 16
   } as ViewStyle,
 
   Shimmer: {
@@ -117,7 +118,7 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
   } as TextStyle,
 
   TourneyStyle: {
-    width: Device.screenWidth * 0.8,
+    width: Device.screenWidth * 0.86,
     marginLeft: 16,
     marginRight: 0
   } as ViewStyle

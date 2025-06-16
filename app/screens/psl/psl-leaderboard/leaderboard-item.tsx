@@ -46,7 +46,7 @@ export const LeaderboardItem: FC<IPSLLeaderboardItemProps> = ({ item, qualifierC
       <CustomFastText style={styles.RankText}>{item?.rank ?? 'NA'}</CustomFastText>
     </CustomView>
     <CustomView style={styles.RankItemInner}>
-      <CustomText style={styles.NameText}>{item?.userName}</CustomText>
+      <CustomText style={styles.NameText} numberOfLines={1}>{item?.userName}</CustomText>
     </CustomView>
     <CustomView style={styles.OthertemInner}>
       <CustomText style={styles.OtherText}>{item?.noOfGames}</CustomText>

@@ -1,6 +1,6 @@
 import { getImage } from '@assets'
 import { DEFAULT_BLIND_LEVEL, DEFAULT_DYNAMIC_DATA, IBlindStructureData, IDynamicLobbyData } from '@baazi-games/connector-services'
-import { EBuyinBreakupTypes, IBuyinBreakupData, ITourneySubscriptionData, IUserTourneyStatus } from '@baazi-games/connector-services/connector-sfs/constants.ts'
+import { EBuyinBreakupTypes, IBuyinBreakupData, ITourneySubscriptionData, IUserTourneyStatus, TOURNAMENT_PRIZE_TYPE } from '@baazi-games/connector-services/connector-sfs/constants.ts'
 import { AICBuyinModal, AicDiscountChip, CustomFastText, CustomImage, CustomImageBackground, CustomShadowedView, CustomText, CustomTouchableOpacity, CustomView, Icon, onPressInfo } from '@components'
 import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
@@ -224,6 +224,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
       value: `${(uniquePlayerCount || 0) + (reentryRebuyCount || 0)}`
     }
   ]
+  const showReducedPrizeFont = buyInContent[1]?.value?.length >= 12 && prizeType === TOURNAMENT_PRIZE_TYPE.POINTS
 
   const timeContainerTag = getTimeContainerTagValues(tournamentStatus)
 
@@ -338,7 +339,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
             <View style={styles.TimeSecondItem}>
               <View style={styles.BuyinPrizeInfoInnerContainer}>
                 <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[1].imageStyle]} source={buyInContent[1].image} />
-                <CustomFastText style={[styles.TextParagraph, buyInContent[1].valueStyle]}>{`${buyInContent[1].value}`}</CustomFastText>
+                <CustomFastText style={[styles.TextParagraph, buyInContent[1].valueStyle, showReducedPrizeFont && styles.PrizePointValue]}>{`${buyInContent[1].value}`}</CustomFastText>
               </View>
               <CustomFastText style={styles.TextMinion}>{`${buyInContent[1].label}`}</CustomFastText>
             </View>

@@ -97,7 +97,7 @@ export const PSLQualifierWidget = ({ isPSLHome = true }: IPSLQualifierWidgetProp
     if (widgetState === PSL_WIDGET_STATE.POST_QUALIFIER) {
       return <PSLAuctionRankItem />
     }
-    if (userTickets?.completed && userRank) {
+    if (userTickets?.completed) {
       return (
         <PSLTicketStatusWidget
           completedTickets={userTickets?.completed}

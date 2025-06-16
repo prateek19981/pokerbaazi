@@ -14,7 +14,8 @@ import {
   NGE_GENERIC_ERROR_CODES,
   ITourneySubscriptionData,
   TOURNAMENT_STAGE,
-  TOURNAMENT_TYPE_MAP
+  TOURNAMENT_TYPE_MAP,
+  TOURNAMENT_PRIZE_TYPE
 } from '@baazi-games/connector-services'
 import {
   COIN_TYPE,
@@ -135,7 +136,7 @@ const tourneyDetailsViews = (self) => ({
 
   get shouldApplyPSLWorkaround(): boolean {
     const { isEnabled, isPSLWorkAroundEnabled } = self.rootStore.AppStaticConfigStore.pslConfig ?? {}
-    const isPSL = self.dynamicLobbyData?.tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
+    const isPSL = self.room?.tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
     return isEnabled && isPSLWorkAroundEnabled && isPSL
   }
 })
@@ -203,7 +204,8 @@ const tourneyDetailsActions = (self) => ({
         if (oldNextPrize && newNextPrize && oldNextPrize !== newNextPrize && remainingPlayerCount > 1 && data.lateRegistrationEndingTimeStamp < Date.now()) {
           params.type = TourneyMicroNotificationType.PAY_JUMP
           params.data = {
-            price: newNextPrize
+            price: newNextPrize,
+            prizeType: data?.prizeType ?? TOURNAMENT_PRIZE_TYPE.MONEY
           }
         }
         // Check for Chips leader

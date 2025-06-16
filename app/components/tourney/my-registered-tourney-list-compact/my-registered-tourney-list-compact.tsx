@@ -114,7 +114,7 @@ export const MyRegisteredTourneyListCompactComponent: FC<MyRegisteredTourneyList
     if (isSng) {
       return <SngListCompactItem tourney={item} onPress={onTourneyPress} isMyTourney={true} />
     } else {
-      return <TourneyListItem tourney={item} onPress={onTourneyPress} style={styles.TourneyStyle} isNewListing={isNewListing} />
+      return <TourneyListItem tourney={item} onPress={onTourneyPress} style={styles.TourneyStyle} isNewListing={isNewListing} isHorizontalListItem/>
     }
   }, [])
 

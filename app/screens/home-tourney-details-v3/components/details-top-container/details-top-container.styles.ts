@@ -174,6 +174,10 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
     fontFamily: fonts.semibold
   } as TextStyle,
 
+  PrizePointValue: {
+    fontSize: 14
+  } as TextStyle,
+
   BuyinLabelContainer: {
     flexDirection: 'row',
     alignItems: 'center'

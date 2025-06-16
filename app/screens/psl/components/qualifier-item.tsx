@@ -33,7 +33,7 @@ const QualifierItemTime: FC<QualifierItemTimeProps> = ({ item, regStartTimeStamp
 
   const inLateReg = status === 'LATE_REG'
   const timeTextColor = inLateReg ? colors.palette.redC16 : colors.palette.grey5B5
-  const timePrefixText = inLateReg ? 'Late Reg. ends in' : showCountdownToStart ? 'Registration will start in' : 'Registration ends in'
+  const timePrefixText = inLateReg ? 'Late Reg. ends in' : showCountdownToStart ? 'Registration will start in' : 'Qualifier starts in'
 
   const ItemContainer = inLateReg ? LinearGradient : CustomView
 

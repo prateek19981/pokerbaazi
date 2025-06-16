@@ -49,7 +49,7 @@ interface IPSLTicketStatusWidget {
   registeredTickets: number
   unusedTicket: number
   qualifierEndDateTime: string
-  userRank: number
+  userRank: number | null
 }
 
 export const PSLTicketStatusWidget: FC<IPSLTicketStatusWidget> = ({
@@ -100,7 +100,7 @@ export const PSLTicketStatusWidget: FC<IPSLTicketStatusWidget> = ({
         <CustomImage source={getImage('psl_leaderboard_badge')} style={styles.LeaderboardBadge} />
         <CustomText style={styles.RankText}>
           <CustomText style={styles.RankDescText}>{'Your PSL Rank: '}</CustomText>
-          {userRank}
+          {userRank || 'NA'}
         </CustomText>
         <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.black00} />
       </CustomPressable>

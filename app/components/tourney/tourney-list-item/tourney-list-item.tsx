@@ -99,7 +99,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { tourney, onPress, style, isNewListing = false } = props
+  const { tourney, onPress, style, isNewListing = false, isHorizontalListItem = false } = props
   const {
     tourneyName = '',
     featured,
@@ -194,7 +194,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
       showBottomContainer = showSatelliteCount
     }
   }
-  const prizeText = isPrizeTicket && !isMultiDay ? prizeSeats.includes(prize as number) ? `${prize} Seat` :  `${prize} Seats` : isPSLTourney ? `${prize} (pts)` : `₹${prize}`
+  const prizeText = isPrizeTicket && !isMultiDay ? prizeSeats.includes(prize as number) ? `${prize} Seat` :  `${prize} Seats` : isPSLTourney ? `${prize}` : `₹${prize}`
   const cardHeight = getCardHeight(tourney, showBottomContainer, isAICMember, isAICEnabledForTourney)
 
   const onTourneyPress = useCallback((initialTabName: TourneyDetailsTabName | undefined = undefined): void => {
@@ -255,17 +255,18 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
                 : null
             }
             <View style={styles.Row2}>
-              <View testID={`${testID}-prize`} style={styles.TournamentPrizeContainer}>
+              <View testID={`${testID}-prize`} style={[styles.TournamentPrizeContainer, isHorizontalListItem && styles.Flex0]}>
                 <CustomImage style={styles.TournamentPrizeIcon} source={images.image_games_tournament_prize} />
                 <CustomFastText style={[styles.TournamentInfoText, styles.TournamentPrizeText]}>
                   {prizeText}
+                  {isPSLTourney ? <CustomFastText style={styles.TournamentPrizePoints}>{'(pts)'}</CustomFastText> : null}
                 </CustomFastText>
               </View>
-              <View testID={`${testID}-player`} style={styles.TournamentPlayersContainer}>
+              <View testID={`${testID}-player`} style={[styles.TournamentPlayersContainer, isHorizontalListItem && styles.Flex0]}>
                 <CustomImage style={styles.TournamentPlayersIcon} source={images.image_games_tournament_players} />
                 <CustomFastText style={styles.TournamentInfoText}>{playerCount}</CustomFastText>
               </View>
-              <View style={styles.TournamentEntryContainer}>
+              <View style={[styles.TournamentEntryContainer, isHorizontalListItem && styles.Flex0]}>
                 <View testID={`${testID}-entry`} style={styles.TournamentEntrySubContainer}>
                   <CustomImage
                     style={styles.TournamentEntryIcon}

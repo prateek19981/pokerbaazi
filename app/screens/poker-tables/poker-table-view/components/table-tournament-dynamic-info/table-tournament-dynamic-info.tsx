@@ -1,9 +1,9 @@
-import { IDynamicLobbyData, IUserDynamicLobbyData, TOURNAMENT_STAGE } from '@baazi-games/connector-services'
+import { IDynamicLobbyData, IUserDynamicLobbyData, TOURNAMENT_PRIZE_TYPE, TOURNAMENT_STAGE } from '@baazi-games/connector-services'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { CustomFastText, CustomImage } from '@components'
 import { COIN_TYPE } from '@constants'
 import { PokerTableType, useStores } from '@models'
-import { images } from '@utils'
+import { getFormattedPrize, images } from '@utils'
 import React, { forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { PokerGameUtils } from '../../../poker-table-main/utils'
@@ -42,11 +42,13 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   const [paidPlaces, setPaidPlaces] = useState<number>(0)
   const [totalPlayerCount, setTotalPlayerCount] = useState<number>(0)
   const [remainingPlayerCount, setRemainingPlayerCount] = useState<number>(0)
+  const prizeType = useRef<TOURNAMENT_PRIZE_TYPE>(TOURNAMENT_PRIZE_TYPE.MONEY)
 
   const setTournamentDynamicData = useRef((data: IDynamicLobbyData) => {
     setCurrentStage(table.currentStage)
     if (data) {
       const { currentBlindLevel } = data
+      prizeType.current = data.prizeType ?? TOURNAMENT_PRIZE_TYPE.MONEY
       if (currentBlindLevel?.smallBlind && currentBlindLevel?.bigBlind) {
         setSmallBlind(currentBlindLevel.smallBlind)
         setBigBlind(currentBlindLevel.bigBlind)
@@ -151,15 +153,17 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   // }, [firstPrizeAmount, currentStage])
 
   const NextPrizeText = useMemo(() => {
+    const formattedPrice = getFormattedPrize(nextPrizeAmount, prizeType.current, false, true)
     if (ngeTourneyFeatures && nextPrizeAmount > 0 && [TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage as TOURNAMENT_STAGE)) {
-      return <CustomFastText style={styles.TableName}>{`Next Prize: ₹${convertNumberToCommasKLC(nextPrizeAmount, true, false, true)}`}</CustomFastText>
+      return <CustomFastText style={styles.TableName}>{`Next Prize: ${formattedPrice}`}</CustomFastText>
     }
     return null
   }, [ngeTourneyFeatures, nextPrizeAmount, currentStage])
 
   const NextPayJumpText = useMemo(() => {
+    const nextPayJump = getFormattedPrize(nextPayJumpAmount, prizeType.current, false, true)
     if (ngeTourneyFeatures && nextPayJumpAmount > 0 && nextPayJumpRank > 0 && [TOURNAMENT_STAGE.IN_THE_MONEY].includes(currentStage as TOURNAMENT_STAGE)) {
-      return <CustomFastText style={styles.TableName}>{`Pay Jump: ₹${convertNumberToCommasKLC(nextPayJumpAmount, true, false, true)} (Rank ${nextPayJumpRank})`}</CustomFastText>
+      return <CustomFastText style={styles.TableName}>{`Pay Jump: ${nextPayJump} (Rank ${nextPayJumpRank})`}</CustomFastText>
     }
     return null
   }, [ngeTourneyFeatures, nextPayJumpAmount, nextPayJumpRank, currentStage])

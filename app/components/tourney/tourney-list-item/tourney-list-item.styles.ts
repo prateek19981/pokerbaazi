@@ -66,7 +66,7 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
 
   Row2: {
     height: ROW_2_HEIGHT,
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row'
   } as ViewStyle,
@@ -84,6 +84,10 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
     paddingRight: 8
   } as ViewStyle,
 
+  Flex0: {
+    flex: 0
+  } as ViewStyle,
+
   TournamentPrizeContainer: {
     flexDirection: 'row',
     flex: 1.5,
@@ -98,6 +102,12 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
   } as TextStyle,
 
   TournamentPrizeText: {
+    color: colors.palette.greyE3B
+  } as TextStyle,
+
+  TournamentPrizePoints: {
+    fontSize: 12,
+    fontFamily: fonts.medium,
     color: colors.palette.greyE3B
   } as TextStyle,
 

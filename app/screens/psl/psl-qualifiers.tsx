@@ -43,15 +43,10 @@ export const PSLQualifiers: FC = observer((): React.JSX.Element => {
   const navigation = useNavigation()
   const scrollRef = useRef<FlatList>(null)
   const [refreshing, setRefresh] = useState(false)
-  const { qualifierRegStartDateTime, pslHome  } = store.AppStaticConfigStore.pslConfig ?? {}
+  const { pslHome, registrationStartTimeDiff  } = store.AppStaticConfigStore.pslConfig ?? {}
   const { currentQualifierIndex, qualifiersList = [], getPSLData } = store.PSLStore ?? {}
 
-  const { qualifierRegStartTimestamp } = useMemo(() => {
-    const startTimeStamp = getUnixTimeStamp(qualifierRegStartDateTime, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
-    return {
-      qualifierRegStartTimestamp: startTimeStamp
-    }
-  }, [qualifierRegStartDateTime])
+  const registrationStartTimeDiffInMS = registrationStartTimeDiff ?  registrationStartTimeDiff * 1000 : 0
 
   const onTourneyPress = useRef((tourney: IPSLQualifier) => {
     navigation.navigate('HomeTourneyDetails', {
@@ -93,11 +88,11 @@ export const PSLQualifiers: FC = observer((): React.JSX.Element => {
         isDisabled={index < currentQualifierIndex}
         key={item?.tourneyName}
         item={item}
-        regStartTimeStamp={index === 0 ? qualifierRegStartTimestamp : undefined}
+        regStartTimeStamp={index === currentQualifierIndex ? item?.startTime - registrationStartTimeDiffInMS : undefined}
         onTourneyPress={() => onTourneyPress(item)}
       />
     ),
-    [currentQualifierIndex, onTourneyPress, qualifierRegStartTimestamp]
+    [currentQualifierIndex, onTourneyPress, registrationStartTimeDiffInMS]
   )
 
   useFocusEffect(useCallback(() => {

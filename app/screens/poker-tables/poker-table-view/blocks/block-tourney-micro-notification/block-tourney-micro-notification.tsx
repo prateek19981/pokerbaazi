@@ -13,7 +13,7 @@ import {
   ReanimatedCustomImage
 } from '@components'
 import { TourneyMicroNotificationType } from '@constants'
-import { animateTiming, convertNumberToCommasKLC, Device } from '@utils'
+import { animateTiming, Device, getFormattedPrize } from '@utils'
 import {
   GradientBorderColor,
   GradientColors,
@@ -24,12 +24,14 @@ import {
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { PokerTableType } from '@models'
+import { TOURNAMENT_PRIZE_TYPE } from '@services'
 
 interface MicroNotificationData {
   avatarId?: number
   username?: string
   rank?: number
   price?: number
+  prizeType?: TOURNAMENT_PRIZE_TYPE
 }
 interface ConfigType {
   visible: boolean
@@ -90,9 +92,9 @@ const getIcon = (type: TourneyMicroNotificationType): number => {
 
 const getNotificationText = (
   type: TourneyMicroNotificationType,
-  values?: { username?: string; rank?: number; price?: number }
+  values?: { username?: string; rank?: number; price?: number; prizeType?: TOURNAMENT_PRIZE_TYPE }
 ): { title: string; desc: string } => {
-  const { username = '', rank = 0, price = 0 } = values || {}
+  const { username = '', rank = 0, price = 0, prizeType = TOURNAMENT_PRIZE_TYPE.MONEY } = values || {}
   switch (type) {
     case TourneyMicroNotificationType.STAR_PLAYER_JOINED:
       return { title: username, desc: 'joined this tournament' }
@@ -101,7 +103,7 @@ const getNotificationText = (
     case TourneyMicroNotificationType.PLACES_LEFT_FOR_ITM:
       return { title: `${rank} ${rank > 1 ? 'Places' : 'Place'}`, desc: 'Left for ITM' }
     case TourneyMicroNotificationType.PAY_JUMP:
-      return { title: `₹ ${convertNumberToCommasKLC(price,  true, false, true)}`, desc: 'Next payout level unlocked!' }
+      return { title: `${getFormattedPrize(price, prizeType, false, true)}`, desc: 'Next payout level unlocked!' }
     case TourneyMicroNotificationType.YOUR_ARE_IN_ITM:
       return { title: 'ITM reached!', desc: 'No more sweating the bubble' }
     case TourneyMicroNotificationType.RANK_UP:
@@ -175,7 +177,7 @@ const ITMAnimate = ({ points, table }: { points: PlayerPoints; table: PokerTable
 
 const TourneyMicroNotification = (props: TourneyMicroNotificationProps): JSX.Element => {
   const { type = TourneyMicroNotificationType.NONE, data = {}, coordinatePoints, table } = props
-  const { avatarId, rank, username, price } = data
+  const { avatarId, rank, username, price, prizeType } = data
 
   const isAnimatedIcon = ![TourneyMicroNotificationType.CHIP_LEADER_CHANGED, TourneyMicroNotificationType.STAR_PLAYER_JOINED].includes(type)
   const gradientColors = [
@@ -215,7 +217,7 @@ const TourneyMicroNotification = (props: TourneyMicroNotificationProps): JSX.Ele
     TourneyMicroNotificationType.TOP_TEN_RANK,
     TourneyMicroNotificationType.RANK_DOWN
   ].includes(type)
-  const { title, desc } = getNotificationText(type, { username, rank, price })
+  const { title, desc } = getNotificationText(type, { username, rank, price, prizeType })
   const titleGradientColors =
     TourneyMicroNotificationType.RANK_DOWN === type
       ? TitleGradientColor.RANK_DOWN

@@ -1,10 +1,10 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { SwitchTabsNavigator } from '../home-navigator/switch-tabs-navigator'
 import { AppLaunchStackNavigator } from '../home-navigator/app-launch-stack-navigator'
-import { configureModalCallbacks } from '@baazi-games/rn-components-swipe-modal/src/swipe-modal'
+import { configureModalCallbacks } from '@components'
 
 const SwitchStackNavigator = observer((props) => {
   const store = useStores()

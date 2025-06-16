@@ -82,7 +82,7 @@ const LeaderboardFooter: FC<IPSLLeaderFooterProps> = React.memo(({ currentUserRa
           <CustomText style={styles.LeaderBoardBoldText}>{currentUserRankData?.rank ?? 'NA'}</CustomText>
         </CustomView>
         <CustomView style={styles.LeaderBoardNameWrap}>
-          <CustomText style={styles.LeaderBoardNameText}>{currentUserRankData?.userName ?? 'NA'}</CustomText>
+          <CustomText style={styles.LeaderBoardNameText} numberOfLines={1}>{currentUserRankData?.userName ?? 'NA'}</CustomText>
         </CustomView>
         <CustomView style={styles.LeaderBoardPointsWrap}>
           <CustomText style={styles.LeaderBoardBoldText}>{currentUserRankData?.noOfGames ?? 'NA'}</CustomText>
