@@ -1,5 +1,5 @@
 import { IBlindStructureData, IDynamicLobbyData, IUserDynamicLobbyData, TOURNAMENT_PRIZE_TYPE, TOURNAMENT_STAGE } from '@baazi-games/connector-services'
-import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate } from '@baazi-games/js-common-utils'
 import { CustomFastText, CustomImage, CustomView } from '@components'
 import { COIN_TYPE } from '@constants'
 import { PokerTableType, useStores } from '@models'
@@ -18,6 +18,7 @@ import { PokerGameUtils } from '../../../poker-table-main/utils'
 
 import { styles } from './table-tournament-dynamic-info.styles'
 import { PlayersLeftBadge } from './components/players-left/players-left-badge'
+import { Device } from '@baazi-games/rn-utils-device'
 
 const STAY_DELAY = 1500
 const SCALE_DURATION = 250
@@ -53,7 +54,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   const { table } = props
 
   const store = useStores()
-  const { ngeTourneyFeatures = false } = store.AppStaticConfigStore?.tournamentConfig || {}
+  const { showDebugInfo = false } = store.DebuggerStore
 
   const [currentStage, setCurrentStage] = useState<TOURNAMENT_STAGE>(TOURNAMENT_STAGE.UNKNOWN)
   const [playersLeft, setPlayersLeft] = useState<number>(0)
@@ -78,6 +79,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   const [totalPlayerCount, setTotalPlayerCount] = useState<number>(0)
   const [remainingPlayerCount, setRemainingPlayerCount] = useState<number>(0)
   const prizeType = useRef<TOURNAMENT_PRIZE_TYPE>(TOURNAMENT_PRIZE_TYPE.MONEY)
+  const [debugRankInfo, setDebugRankInfo] = useState<string>('')
 
   const animatedValue = useSharedValue(0)
 
@@ -167,6 +169,11 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
     if (data) {
       setMyRank(data.myRank || 0)
       setIsUserBurstout(data.isUserBurstout)
+      if (!Device.isRelease) {
+        const time = getFormattedDate(Date.now(), DATE_FORMAT.HH_mm_ss)
+        const rankText = `Rank(S): ${data.myRank} (${time})`
+        setDebugRankInfo(rankText)
+      }
     }
   }).current
 
@@ -220,35 +227,35 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   }, [currentStage, finalLevelBlinds, isMultiDay, isMultiDayFinal])
 
   const LateRegText = useMemo(() => {
-    if (ngeTourneyFeatures && lateRegistrationInMinutes >= 0 && isLateRegistrationActive && currentStage === TOURNAMENT_STAGE.TOUR_START) {
+    if (lateRegistrationInMinutes >= 0 && isLateRegistrationActive && currentStage === TOURNAMENT_STAGE.TOUR_START) {
       return <CustomFastText style={styles.TableName}>{`Late Reg: ${lateRegistrationInMinutes}m`}</CustomFastText>
     }
     return null
-  }, [ngeTourneyFeatures, isLateRegistrationActive, lateRegistrationInMinutes, currentStage])
+  }, [isLateRegistrationActive, lateRegistrationInMinutes, currentStage])
 
   const NextPrizeText = useMemo(() => {
     const formattedPrice = getFormattedPrize(nextPrizeAmount, prizeType.current, false, true)
-    if (ngeTourneyFeatures && nextPrizeAmount > 0 && [TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage as TOURNAMENT_STAGE)) {
+    if (nextPrizeAmount > 0 && [TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage as TOURNAMENT_STAGE)) {
       return <CustomFastText style={styles.TableName}>{`Next Prize: ${formattedPrice}`}</CustomFastText>
     }
     return null
-  }, [ngeTourneyFeatures, nextPrizeAmount, currentStage])
+  }, [nextPrizeAmount, currentStage])
 
   const NextPayJumpText = useMemo(() => {
     const nextPayJump = getFormattedPrize(nextPayJumpAmount, prizeType.current, false, true)
-    if (ngeTourneyFeatures && nextPayJumpAmount > 0 && nextPayJumpRank > 0 && [TOURNAMENT_STAGE.IN_THE_MONEY].includes(currentStage as TOURNAMENT_STAGE)) {
+    if (nextPayJumpAmount > 0 && nextPayJumpRank > 0 && [TOURNAMENT_STAGE.IN_THE_MONEY].includes(currentStage as TOURNAMENT_STAGE)) {
       return <CustomFastText style={styles.TableName}>{`Pay Jump: ${nextPayJump} (Rank ${nextPayJumpRank})`}</CustomFastText>
     }
     return null
-  }, [ngeTourneyFeatures, nextPayJumpAmount, nextPayJumpRank, currentStage])
+  }, [nextPayJumpAmount, nextPayJumpRank, currentStage])
 
   const AverageStackText = useMemo(() => {
-    if (ngeTourneyFeatures && averageStack && bigBlind && [TOURNAMENT_STAGE.LATE_REG_FINISHED].includes(currentStage as TOURNAMENT_STAGE)) {
+    if (averageStack && bigBlind && [TOURNAMENT_STAGE.LATE_REG_FINISHED].includes(currentStage as TOURNAMENT_STAGE)) {
       const text = PokerGameUtils.getFormattedGameBalance(averageStack, bigBlind, table?.isStackBB)
       return <CustomFastText style={styles.TableName}>{`Avg. Stack: ${text}`}</CustomFastText>
     }
     return null
-  }, [ngeTourneyFeatures, averageStack, currentStage, bigBlind])
+  }, [averageStack, currentStage, bigBlind])
 
   const rankText: string = useMemo((): string => {
     let text: string = ''
@@ -282,7 +289,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   }, [currentStage, isMultiDay, isMultiDayFinal, paidPlaces])
 
   const RankPlayersText = useMemo(() => {
-    if (ngeTourneyFeatures && rankText) {
+    if (rankText) {
       return (
         <CustomView style={styles.RankContainer}>
           <CustomImage style={styles.RankIcon} source={images.leaderboard_rank} contentFit={'contain'} />
@@ -292,7 +299,26 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
       )
     }
     return null
-  }, [ngeTourneyFeatures, rankText, secondaryText])
+  }, [rankText, secondaryText])
+
+  const DebugText = useMemo(() => {
+    if (Device.isRelease) {
+      return null
+    }
+    if (showDebugInfo) {
+      return (
+        <>
+          {debugRankInfo
+            ? (
+              <CustomFastText style={styles.TableName}>{debugRankInfo}</CustomFastText>
+            )
+            : null}
+          <CustomFastText style={styles.TableName}>{`Stage: ${currentStage || '-'}`}</CustomFastText>
+        </>
+      )
+    }
+    return null
+  }, [showDebugInfo, debugRankInfo, currentStage])
 
   const Badge: JSX.Element | null = useMemo((): JSX.Element | null => {
     if (playersLeft > 1) {
@@ -330,6 +356,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
         {AverageStackText}
         {LateRegText}
         {RankPlayersText}
+        {DebugText}
       </Reanimated.View>
       {Badge}
     </>
