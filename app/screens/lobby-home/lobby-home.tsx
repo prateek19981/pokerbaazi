@@ -26,13 +26,13 @@ import {
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { CleverTap, getFirebaseNotificationToken, Logger, PubSubService } from '@services'
+import { CleverTap, getFirebaseNotificationToken, Logger, PubSubService, RNChangeIconService } from '@services'
 
 import { AppLanguage } from '../../models/app-state'
 import { HomeScreenMain } from './components'
 
 import { makeStyles } from './lobby-home.styles'
-import { WHATSAPP_INSTALLED_STATUS } from '@constants'
+import { APP_ICONS, WHATSAPP_INSTALLED_STATUS } from '@constants'
 import { useLinking } from '../../utils/custom-hooks/useLinking'
 import { APP_LAUNCH_PRELOAD_REMOTE_IMAGES } from '../../assets/preload-image'
 
@@ -65,6 +65,35 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const subscriptions = useRef<(FunctionType | null)[]>([])
   const hardwareBackListener = useRef<NativeEventSubscription | null>(null)
 
+  const changeAppIcon = async (isAicMemberActive: boolean) => {
+    try {
+      const { enabled, iconName: baseIconKey } = store.AppStaticConfigStore.appIconConfig
+
+      const rawIconName = await RNChangeIconService.getAppIcon()
+      const isAicIcon = rawIconName.includes('AIC')
+      let currentIconKey = rawIconName.replace(/^AppIcon-/, '')
+      currentIconKey = currentIconKey == 'AppIcon' ? 'Default' : currentIconKey
+
+      if (!enabled) {
+        const desiredIcon = isAicIcon && isAicMemberActive ? APP_ICONS.AIC : APP_ICONS.DEFAULT
+        const iconToChange = desiredIcon[Device.isAndroid ? 'ANDROID' : 'IOS']?.replace(/^AppIcon-/, '')
+        if (iconToChange != currentIconKey) {
+          RNChangeIconService.changeAppIcon(desiredIcon)
+        }
+      }
+      else {
+        const desiredIconKey = isAicMemberActive && isAicIcon ? `${baseIconKey}AIC` : baseIconKey
+        const desiredIcon = (desiredIconKey in APP_ICONS) ? APP_ICONS[desiredIconKey] : (isAicIcon && isAicMemberActive) ? APP_ICONS.AIC : APP_ICONS.DEFAULT
+        const iconToChange = desiredIcon[Device.isAndroid ? 'ANDROID' : 'IOS']?.replace(/^AppIcon-/, '')
+        if (iconToChange != currentIconKey) {
+          RNChangeIconService.changeAppIcon(desiredIcon)
+        }
+      }
+    } catch (error) {
+      console.log('Failed to update app icon:', error)
+    }
+  }
+
   const getRequiredDetails = async (initialDataFetched: boolean): Promise<void> => {
     await store.ReferralStore.fetchRefreeReferrerInfo()
     store.CashierStore.getCashierData(false, false)
@@ -75,8 +104,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       params.push('personal_info')
     }
     await store.UserStore.getProfileDetails('Home', params)
-    await store.UserStore.getActivePromotions('Home', { personalise_target_data: true, aic_member_data: true })
-
+    const aicdata = await store.UserStore.getActivePromotions('Home', { personalise_target_data: true, aic_member_data: true })
+    changeAppIcon(aicdata?.aicActiveMember)
+    store.AppStateStore.fetchGlobalGameData()
     // TODO: Will fetch these details from Profile API once the changes are done in API
     /**
      * Make the API call only in case Missions are enabled in Config

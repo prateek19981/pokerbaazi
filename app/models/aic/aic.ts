@@ -45,9 +45,9 @@ const aicActions = (self) => ({
   checkAppIcon: flow(function* () {
     const appIconName = yield self.getAppIcon()
 
-    const isAicIcon = appIconName === APP_ICONS.AIC[Device.isAndroid ? 'ANDROID' : 'IOS']
-    if (!self.aicMemberData?.aicActiveMember && isAicIcon) self.changeAppIcon(APP_ICONS.DEFAULT)
-    else if (self.aicMemberData?.aicActiveMember && !isAicIcon) self.setShowAppIconChangeCard(true)
+    const isAicIcon = appIconName?.includes('AIC')
+
+    if (self.aicMemberData?.aicActiveMember && !isAicIcon) self.setShowAppIconChangeCard(true)
   }),
 
   postAicInviteData: flow(function* (inviteUser: string) {

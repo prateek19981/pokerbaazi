@@ -153,6 +153,8 @@ export const AICDashboard: React.FC = observer(() => {
     aicSections = {}
   } = store.AppStaticConfigStore.aicConfig || aicConfig
 
+  const { enabled: isDynamicIconEnabled, defaultIconImage, aicIconImage, iconName: defaultIconName } = store.AppStaticConfigStore.appIconConfig
+
   const [dashboardData, setDashboardData] = useState<AicCardDetailsResponse>(AicCardDetailsInitialData)
   const [isInviteVisible, setIsInviteVisible] = useState(false)
   const [showInviteModal, setShowInviteModal] = useState(false)
@@ -556,7 +558,7 @@ export const AICDashboard: React.FC = observer(() => {
               >
                 <CustomView style={styles.AllInLeftSideLogoText}>
                   <CustomView style={styles.CircularBackground}>
-                    <CustomImage source={getImage('image_aic_pb_golden_logo')} style={styles.PBGoldenLogo} />
+                    <CustomImage source={ (isDynamicIconEnabled && !!aicIconImage) ? { uri: aicIconImage } :  getImage('image_aic_pb_golden_logo')} style={styles.PBGoldenLogo} />
                   </CustomView>
                   <CustomView style={styles.TextContainer}>
                     <CustomText style={styles.ChangeAppIconStyle}>{'Upgrade Your App Icon'}</CustomText>
@@ -597,6 +599,10 @@ export const AICDashboard: React.FC = observer(() => {
           setShowAppIconChangeCard(false)
           setShowaicIconChangeSuccessModal(true)
         }}
+        defaultIconImage={defaultIconImage}
+        aicIconImage={aicIconImage}
+        isDynamicIconEnabled={isDynamicIconEnabled}
+        defaultIconName={defaultIconName}
       />
       {showInviteModal && <AicInviteModal refreshPage={refreshPage} onModalHide={() => setIsInviteVisible(false)} isVisible={isInviteVisible} />}
       <AICBenefitsInfoModal

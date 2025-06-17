@@ -287,6 +287,8 @@ const userActions = (self) => ({
         self.rootStore.AICStore.checkAppIcon()
       }
       self.isLoadingAicDetails = false
+      return data.msg?.aicMemberData
+
     } catch (error) {
       self.isLoadingAicDetails = false
       self.rootStore.onApiError({ error, defaultError: 'getProfileDetailsFailed', sentryLogText: 'getProfileDetails' })

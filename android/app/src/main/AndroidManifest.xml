@@ -107,6 +107,126 @@
       </intent-filter>
     </activity-alias>
 
+    <activity-alias
+      android:name="${applicationId}.MainActivityChristmas"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/ic_launcher_christmas"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+
+    <activity-alias
+      android:name="${applicationId}.MainActivityChristmasAIC"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/ic_launcher_christmas_aic"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+
+    <activity-alias
+      android:name="${applicationId}.MainActivityRepublic"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/ic_launcher_republic"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+
+    <activity-alias
+      android:name="${applicationId}.MainActivityRepublicAIC"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/ic_launcher_republic_aic"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+
+    <activity-alias
+      android:name="${applicationId}.MainActivityElevenYears"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/ic_launcher_elevenyears"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+
+    <activity-alias
+      android:name="${applicationId}.MainActivityElevenYearsAIC"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/ic_launcher_elevenyears_aic"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+
+    <activity-alias
+      android:name="${applicationId}.MainActivityHoli"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/ic_launcher_holi"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+
+    <activity-alias
+      android:name="${applicationId}.MainActivityHoliAIC"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/ic_launcher_holi_aic"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+
+    <activity-alias
+      android:name="${applicationId}.MainActivityIndependence"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/ic_launcher_independence"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+
+    <activity-alias
+      android:name="${applicationId}.MainActivityIndependenceAIC"
+      android:enabled="false"
+      android:exported="true"
+      android:icon="@mipmap/ic_launcher_independence_aic"
+      android:targetActivity=".MainActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
+
     <activity android:name="so.plotline.insights.Activities.PlotlineActivity" android:exported="true">
       <intent-filter>
         <action android:name="android.intent.action.VIEW"/>

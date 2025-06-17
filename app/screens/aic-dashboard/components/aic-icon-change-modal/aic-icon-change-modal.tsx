@@ -10,9 +10,21 @@ interface AicIconChangeModalProps {
   isVisible: boolean
   onModalHide: () => void
   successCallback?: FunctionType
+  defaultIconImage: string
+  aicIconImage: string
+  isDynamicIconEnabled: boolean
+  defaultIconName: string
 }
 
-const AicIconChangeModal: React.FC<AicIconChangeModalProps> = ({ isVisible, onModalHide, successCallback }) => {
+const AicIconChangeModal: React.FC<AicIconChangeModalProps> = ({
+  isVisible,
+  onModalHide,
+  successCallback,
+  defaultIconImage,
+  aicIconImage,
+  isDynamicIconEnabled,
+  defaultIconName
+}) => {
   const { colors } = useTheme()
   const styles = makeStyle(colors)
   const [isChangingIcon, setIsChangingIcon] = useState(false)
@@ -20,7 +32,9 @@ const AicIconChangeModal: React.FC<AicIconChangeModalProps> = ({ isVisible, onMo
   const onChangeIcon = async (): Promise<void> => {
     setIsChangingIcon(true)
     try {
-      await StoreRef.store?.AICStore.changeAppIcon(APP_ICONS.AIC)
+      const aicIconKey = isDynamicIconEnabled ? `${defaultIconName}AIC` : 'AIC'
+      const aicIcon = (aicIconKey in APP_ICONS) ? APP_ICONS[aicIconKey] : APP_ICONS.AIC
+      await StoreRef.store?.AICStore.changeAppIcon(aicIcon)
       successCallback?.()
     } catch (error) {
       console.log(error)
@@ -52,9 +66,15 @@ const AicIconChangeModal: React.FC<AicIconChangeModalProps> = ({ isVisible, onMo
           <CustomView style={styles.TransitionContainer}>
             <CustomText style={styles.BodyTextStyle}>{'Upgrade to the exclusive ALL-IN CLUB icon'}</CustomText>
             <CustomView style={styles.PokerBaaziLogo}>
-              <CustomImage source={getImage('image_aic_pb_blue_logo')} style={styles.PokerBaaziLogoBlue} />
+              <CustomImage
+                source={isDynamicIconEnabled && !!defaultIconImage ? { uri: defaultIconImage } : getImage('image_aic_pb_blue_logo')}
+                style={styles.PokerBaaziLogoBlue}
+              />
               <CustomImage source={getImage('image_aic_arrow')} style={styles.PokerBaaziLimitChangeArrow} resizeMode={'contain'} />
-              <CustomImage source={getImage('image_aic_pb_golden_logo')} style={styles.PokerBaaziLogoGolden} />
+              <CustomImage
+                source={isDynamicIconEnabled && !!aicIconImage ? { uri: aicIconImage } : getImage('image_aic_pb_golden_logo')}
+                style={styles.PokerBaaziLogoGolden}
+              />
             </CustomView>
           </CustomView>
 
@@ -63,10 +83,13 @@ const AicIconChangeModal: React.FC<AicIconChangeModalProps> = ({ isVisible, onMo
               <CustomText style={styles.CancelText}>Cancel</CustomText>
             </CustomTouchableOpacity>
 
-            {/* <CustomTouchableOpacity style={styles.ChangeNowBtn}>
-              <CustomText style={styles.ChangeNowBtnText}>Change Now</CustomText>
-            </CustomTouchableOpacity> */}
-            <CustomButton title={'Change Now'} containerStyle={styles.ChangeNowBtn} titleStyle={styles.ChangeNowBtnText} isLoading={isChangingIcon} onPress={onChangeIcon}/>
+            <CustomButton
+              title={'Change Now'}
+              containerStyle={styles.ChangeNowBtn}
+              titleStyle={styles.ChangeNowBtnText}
+              isLoading={isChangingIcon}
+              onPress={onChangeIcon}
+            />
           </CustomView>
         </CustomView>
       </CustomView>
