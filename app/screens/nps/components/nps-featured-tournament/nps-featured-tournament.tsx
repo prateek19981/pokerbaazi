@@ -1,22 +1,23 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import { AnimationType, CustomImage, CustomText, CustomTouchable, CustomView, ReanimatedCarousel } from '@components'
+import { AnimationType, CustomImage, CustomShimmerPlaceholder, CustomText, CustomTouchable, CustomView, ReanimatedCarousel, ShimmerType } from '@components'
 import { config } from '@config'
 import { appendTextForSingular, convertNumberToCommasKLC, deeplinkNavigate, Device, getDate, getDateDiffInMilliseconds, getTime, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { styles } from './nps-featured-tournament.styles'
 import { getImage } from '@assets'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { GAME_LIST_TYPE, LOBBY_TYPE, TOURNEY_LISTING_STATUS } from '@constants'
-import {LobbyType, useFeaturedTourneyListGraphQL} from './../../../home-tourney/use-tourney-list'
+import { LobbyType, useFeaturedTourneyListGraphQL } from './../../../home-tourney/use-tourney-list'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { colors } from '@theme'
+import { colors, palette } from '@theme'
 
 interface NpsFeaturedTournamentProps {
   sectionTitle?: string
   sectionDesc?: string
   featuredData?: object
+  tab?: number
 }
 
 export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamentProps> = (props) => {
@@ -26,36 +27,34 @@ export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamen
   const navigation = useNavigation()
   const store = useStores()
 
-  const {sectionTitle = '', sectionDesc = '', featuredData = {} } = props
+  const { sectionTitle = '', sectionDesc = '', featuredData = {}, tab } = props
   const [activeIndex, setActiveIndex] = useState<number>(0)
-  const [featuredList, setFeaturedList] = useState<any[]>([])
+  const [featuredList, setFeaturedList] = useState<TourneyType[]>(null)
   const onError = () => {}
   const { data, fetchTourneys } =  useFeaturedTourneyListGraphQL(LobbyType.TOURNAMENT, onError)
 
-  const isPagination =  featuredList.length > 1
+  const isPagination =  featuredList?.length > 1
   const onProgressChange = (_, activeItemIndex: number): void => {
-    activeItemIndex = Math.round(activeItemIndex) % featuredList.length
+    if (Array.isArray(featuredList) && featuredList?.length > 0) {
+      activeItemIndex = Math.round(activeItemIndex) % featuredList.length
+    }
     setActiveIndex(activeItemIndex)
   }
 
   const Pagination = (): React.ReactElement => (
     <CustomView style={styles.PaginationContainer}>
-      {featuredList.map((_, index) => (
+      {featuredList?.map((_, index) => (
         <CustomView key={index} style={activeIndex === index ? styles.PaginationActiveDot : styles.PaginationInActiveDot} />
       ))}
     </CustomView>
   )
-  const navigateTo = useRef((data: DeeplinkNavigationDataType) => {
-    deeplinkNavigate(data)
-  }).current
 
   const onMorePress = (): void => {
-    trackEventCleverTap(TRACK_EVENTS.NPS_DURING_CTA_CLICKED, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.TCOC_HOMESCREEN_ITEM_CLICKED, store.AuthStore, {
       banner_name: sectionTitle,
       cta: 'More Tournaments'
     })
-    const navigationData = featuredData ? featuredData : {redirectionParams: {extraParams: {backgroundColor: '#000000', showHeader: false}, gameType: 'TOURNAMENT', subGameType: 'TAB4'}, redirectionType: 'GAMELISTING'}
-    navigateTo(navigationData)
+    navigation.navigate('HomeTourney', { screen: `TAB${tab}`, shouldGoBack: true })
   }
 
   useEffect(() => {
@@ -78,7 +77,7 @@ export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamen
       tomorrowEnd.setDate(tomorrowEnd.getDate() + 1)
       tomorrowEnd.setHours(23, 59, 59, 999)
       const tomorrowEndTime = tomorrowEnd.getTime()
-      let filteredTournaments = featuredList.filter(
+      let filteredTournaments = featuredList?.filter(
         (tourney) =>
           tourney.status === TOURNEY_LISTING_STATUS.LATE_REG ||
           ((tourney.startTime > currentTime && tourney.startTime <= tomorrowEndTime) &&
@@ -94,7 +93,10 @@ export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamen
       })
       filteredTournaments.sort((a, b) => a.startTime - b.startTime)
 
-      setFeaturedList(filteredTournaments)
+      //filtering based on display tab in tournament listing (set from config)
+      const finalList = tab ? filteredTournaments.filter((tourney) => tourney.tabs?.includes(tab)) : filteredTournaments
+
+      setFeaturedList(finalList)
     }
   }, [data])
 
@@ -104,6 +106,16 @@ export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamen
     }, [])
   )
   const onCardPress = useCallback((item) => {
+
+    trackEventCleverTap(TRACK_EVENTS.TCOC_TOURNAMENT_CLICKED, store?.AuthStore, {
+      tournament_name: item.tourneyName,
+      tournament_id: item.tourneyId,
+      status: item.status,
+      buyin: item.buyIn
+    })
+
+    //FE Function, tournament_name, tournament_id, state, buyin
+
     navigation.navigate('HomeTourneyDetails', {
       tourney: {
         tourneyId: item.tourneyId,
@@ -146,7 +158,7 @@ export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamen
       >
         <CustomView style={styles.FeaturedCardLeftContainer}>
           <CustomImage
-            source={getImage('image_nps_featured_medal')}
+            source={item?.listingImg ? { uri: item?.listingImg } : getImage('image_nps_featured_medal')}
             style={styles.FeaturedMedal}
             contentFit={'contain'}
           />
@@ -187,7 +199,7 @@ export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamen
                 </CustomText>
               </CustomText>
               <CustomView
-                style={[styles.TournamentStatusView, {backgroundColor: item?.status === TOURNEY_LISTING_STATUS.LATE_REG ? colors.palette.green0F : colors.palette.blue04}]}
+                style={[styles.TournamentStatusView, { backgroundColor: item?.status === TOURNEY_LISTING_STATUS.LATE_REG ? colors.palette.green0F : colors.palette.blue04 }]}
               >
                 <CustomText style={styles.TournamentStatusText}>
                   {formattedStatus}
@@ -211,39 +223,78 @@ export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamen
   }
 
   return (
-    <CustomView style={styles.FeaturedContainer} testID={'featured-dynamic-banner'}>
-      {sectionTitle ?
-        <CustomView style={styles.Header}>
-          <CustomText style={styles.Title}>{sectionTitle}</CustomText>
-          {sectionDesc ? <CustomText style={styles.SubTitle}>{sectionDesc}</CustomText> : null}
+    featuredList == null
+      ? (
+        <CustomView style={styles.ShimmerWrapper}>
+          <CustomShimmerPlaceholder
+            shimmerColors={[palette.black2A2A, palette.black1718, palette.black2A2A]}
+            count={1}
+            style={styles.ShimmerHeader}
+            shimmerType={ShimmerType.SHIMMER}
+          />
+          <CustomShimmerPlaceholder
+            shimmerColors={[palette.black2A2A, palette.black1718, palette.black2A2A]}
+            count={1}
+            style={styles.ShimmerSubHeader}
+            shimmerType={ShimmerType.SHIMMER}
+          />
+          <CustomShimmerPlaceholder
+            shimmerColors={[palette.black2A2A, palette.black1718, palette.black2A2A]}
+            count={1}
+            style={styles.ShimmerContent}
+            shimmerType={ShimmerType.SHIMMER}
+          />
+          <CustomShimmerPlaceholder
+            shimmerColors={[palette.black2A2A, palette.black1718, palette.black2A2A]}
+            count={1}
+            style={styles.ShimmerButton}
+            shimmerType={ShimmerType.SHIMMER}
+          />
         </CustomView>
+      )
+      : featuredList?.length > 0
+        ? (
+          <>
+            <CustomView style={styles.FeaturedContainer} testID={'featured-dynamic-banner'}>
+              {sectionTitle
+                ? (
+                  <CustomView style={styles.Header}>
+                    <CustomText style={styles.Title}>{sectionTitle}</CustomText>
+                    {sectionDesc ? <CustomText style={styles.SubTitle}>{sectionDesc}</CustomText> : null}
+                  </CustomView>
+                )
+                : null}
+
+              <ReanimatedCarousel
+                enabled={true}
+                loop={false}
+                width={Device.screenWidth}
+                height={isPagination ? 186 : 166}
+                autoPlay={false}
+                data={featuredList}
+                renderItem={renderItem}
+                panGestureHandlerProps={{ activeOffsetX: [-10, 10] }}
+                onProgressChange={onProgressChange}
+                style={styles.FeaturedContainerList}
+              />
+
+              {isPagination && <Pagination />}
+
+              <CustomTouchable
+                useRn={Device.isIOS}
+                animated={Device.isIOS}
+                animationType={animationType}
+                style={styles.MoreContainer}
+                onPress={onMorePress}
+                activeOpacity={activeOpacity}
+              >
+                <CustomText style={styles.MoreText}>More Tournaments</CustomText>
+              </CustomTouchable>
+            </CustomView>
+          </>
+        )
+
         : null
-      }
-      {featuredList.length > 0 ?
-        <ReanimatedCarousel
-          enabled={true}
-          loop={false}
-          width={Device.screenWidth}
-          height={isPagination ? 186 : 166}
-          autoPlay={false}
-          data={featuredList}
-          renderItem={renderItem}
-          panGestureHandlerProps={{ activeOffsetX: [-10, 10] }}
-          onProgressChange={onProgressChange}
-          style={styles.FeaturedContainerList}
-        />
-        : null}
-      {isPagination ? <Pagination/> : null}
-      <CustomTouchable
-        useRn={Device.isIOS}
-        animated={Device.isIOS}
-        animationType={animationType}
-        style={styles.MoreContainer}
-        onPress={onMorePress}
-        activeOpacity={activeOpacity}
-      >
-        <CustomText style={styles.MoreText}>More Tournaments</CustomText>
-      </CustomTouchable>
-    </CustomView>
+
   )
 }

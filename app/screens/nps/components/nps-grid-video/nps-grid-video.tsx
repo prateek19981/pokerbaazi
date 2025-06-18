@@ -25,6 +25,7 @@ export const NPSGridVideo: React.FunctionComponent<PrepFilmsProps> = observer(({
   const store = useStores()
   const [npsGridVideo, setNpsGridVideo] = useState<any>({})
   const navigation = useNavigation()
+
   const { seriesId: subSeriesId, type: sectionType, count: limit } = gridData
 
   const  npsGridVideoList = npsGridVideo && npsGridVideo.videos ? npsGridVideo.videos : []

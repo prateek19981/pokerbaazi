@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
     borderBottomRightRadius: 16,
     borderWidth: 1,
     borderColor: colors.palette.white1F,
-    backgroundColor: colors.palette.whiteT04
+    backgroundColor: colors.palette.blue01F
   } as ViewStyle,
   ImageCover: {
     width: (Device.screenWidth - 52) / 2,

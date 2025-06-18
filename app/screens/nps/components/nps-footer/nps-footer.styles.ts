@@ -42,8 +42,12 @@ export const styles = StyleSheet.create({
   Title: {
     fontSize: 14,
     lineHeight: 24,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semibold,
     color: colors.palette.white
+  } as TextStyle,
+
+  TitleCont: {
+    fontFamily: fonts.medium
   } as TextStyle,
 
   HeaderArrow: {

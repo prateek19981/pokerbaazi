@@ -1,7 +1,6 @@
 import { getImage } from '@assets'
 import { Icon } from '@baazi-games/rn-icomoon'
 import { AnimationType, CustomImage, CustomText, CustomTouchable, CustomView } from '@components'
-import { config } from '@config'
 import { StoreRef } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { colors } from '@theme'
@@ -13,16 +12,19 @@ interface NPSHeaderProps {
   title?: string
   subTitle?: string
   isNPSPostEnabled?: boolean
+  pageUrl?: string
 }
 
 export const NpsFooter: React.FunctionComponent<NPSHeaderProps> = memo((props) => {
-  const { title, subTitle, isNPSPostEnabled } = props
+  const { title, subTitle, isNPSPostEnabled, pageUrl } = props
   const navigation = useNavigation()
 
   const onHeaderPress = (): void => {
-    trackEventCleverTap(TRACK_EVENTS.NPS_SCREEN_TERMS_CONDITION_CLICKED, StoreRef.store?.AuthStore)
+    trackEventCleverTap(TRACK_EVENTS.TCOC_HOMESCREEN_ITEM_CLICKED, StoreRef.store?.AuthStore, {
+      button: 'tcoc_terms_and_conditions'
+    })
     navigation.navigate('BrowserView', {
-      uri: isNPSPostEnabled ? config.NPS_TERMS_CONDITIONS : 'https://msite.pokerbaazi.com/npstnc',
+      uri: pageUrl || 'https://msite.pokerbaazi.com/thecircuit?tnc=true',
       title: 'Terms and Conditions',
       showHeader: false,
       headerColor: colors.palette.black00,
@@ -47,7 +49,7 @@ export const NpsFooter: React.FunctionComponent<NPSHeaderProps> = memo((props) =
           <CustomView style={styles.IconContainer}>
             <CustomImage source={getImage('image_nps_terms_conditions')} style={styles.TermsConditionsIcon}/>
           </CustomView>
-          <CustomText style={styles.Title}>{title}</CustomText>
+          <CustomText style={styles.Title}>{title}: <CustomText style={styles.TitleCont}>Terms & Conditions</CustomText></CustomText>
         </CustomView>
         <Icon name={'more-arrow'} size={12} color={colors.palette.white} />
       </CustomView>

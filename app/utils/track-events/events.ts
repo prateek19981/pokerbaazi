@@ -457,6 +457,11 @@ export const TRACK_EVENTS = {
   NPS_WINNER_USER_CLICKED: 'nps_winner_user_clicked',
   NPS_WINNER_FT_CLICKED: 'nps_winner_ft_clicked',
 
+  // TCOC Events
+  TCOC_HOMESCREEN_ITEM_CLICKED: 'tcoc_homescreen_item_clicked',
+  TCOC_TOURNAMENT_CLICKED: 'tcoc_tournament_clicked',
+  TCOC_SEAT_TABS_CLICKED: 'tcoc_seat_tabs_clicked',
+
   // New Deposit Flow Events
   CASHIER_TAB_CLICK: 'cashier_tab_click',
   HOME_HEADER_ADD_CASH_BUTTON_CLICK: 'home_header_add_cash_button_click',

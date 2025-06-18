@@ -87,7 +87,7 @@ export const NPSVideoCarousel: React.FunctionComponent<NPSVideoCarouselProps> = 
     }).current
 
     const onItemPress = useRef(() => {
-      trackEventCleverTap(TRACK_EVENTS.NPS_SCREEN_BANNER_CLICKED, StoreRef.store?.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.TCOC_HOMESCREEN_ITEM_CLICKED, StoreRef.store?.AuthStore, {
         banner_name: item.name,
         banner_type: bannerType
       })

@@ -2796,7 +2796,14 @@ export const remoteImageMap: Record<string, { uri: string } | null> = {
   'image_the_moneymaker_cash_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-cash-icon.webp`),
   'image_the_moneymaker_winners_empty_list': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/winners-empty-list.webp`),
   'image_the_moneymaker_deal': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-deal.webp`),
-  'image_the_moneymaker_glory_banner': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-glory-banner.webp`)
+  'image_the_moneymaker_glory_banner': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-glory-banner.webp`),
+
+  // TCOC
+  'image_tcoc_middlebanner': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/middlebanner.webp`),
+  'image_tcoc_more_section_instagram': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/more-section-instagram.webp`),
+  'image_tcoc_more_section_youtube': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/more-section-youtube.webp`),
+  'image_tcoc_opencircuit': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/opencircuit.webp`)
+
 }
 
 export type RemoteImageType = (keyof typeof remoteImageMap)

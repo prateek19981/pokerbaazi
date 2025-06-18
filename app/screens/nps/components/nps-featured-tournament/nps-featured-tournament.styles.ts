@@ -1,6 +1,8 @@
 import { ImageStyle, StyleSheet, ViewStyle, TextStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { colors, fonts, palette } from '@theme'
 import { Device } from '@utils'
+
+export const WIDTH_SCALE = Device.windowWidth / 360
 
 export const styles = StyleSheet.create({
   FeaturedContainer: {
@@ -299,5 +301,43 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
     fontFamily: fonts.regular,
     color: colors.palette.grey909
-  } as TextStyle
+  } as TextStyle,
+
+  ShimmerWrapper: {
+    backgroundColor: palette.black00,
+    paddingHorizontal: 16
+  } as ViewStyle,
+
+  Shimmer: {
+    height: 290,
+    width: '100%'
+  } as ViewStyle,
+
+  ShimmerHeader: {
+    height: 20,
+    width: '60%',
+    borderRadius: 4
+  } as ViewStyle,
+
+  ShimmerSubHeader: {
+    marginTop: 4,
+    height: 16,
+    width: '40%',
+    borderRadius: 4
+  } as ViewStyle,
+
+  ShimmerContent: {
+    marginTop: 16,
+    height: 144,
+    width: '100%',
+    borderRadius: 16
+  } as ViewStyle,
+
+  ShimmerButton: {
+    marginTop: 22,
+    height: 40,
+    width: '100%',
+    borderRadius: 8,
+    marginBottom: 24
+  } as ViewStyle
 })

@@ -45,7 +45,8 @@ const MENU_ITEMS = {
   SETTING_AND_MORE: 'setting-and-more',
   MISSION_MARATHON: 'mission-marathon',
   LOGOUT: 'logout',
-  TASK_REWARD: 'task-reward'
+  TASK_REWARD: 'task-reward',
+  TCOC: 'Tcoc'
 }
 
 interface MenuItem extends DeeplinkNavigationDataType {

@@ -66,7 +66,7 @@ export const NPSLinearVideo: React.FunctionComponent<NpsLinearVideoProps> = obse
         subSeriesId,
         isFromNps: true
       }
-      trackEventCleverTap(TRACK_EVENTS.NPS_SCREEN_VIDEO_CLICKED, store.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.TCOC_HOMESCREEN_ITEM_CLICKED, store.AuthStore, {
         video_name: item?.title,
         video_category: sectionName
       })
@@ -104,7 +104,7 @@ export const NPSLinearVideo: React.FunctionComponent<NpsLinearVideoProps> = obse
   }
 
   const navigationTo = (): void => {
-    trackEventCleverTap(TRACK_EVENTS.NPS_DURING_CTA_CLICKED, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.TCOC_HOMESCREEN_ITEM_CLICKED, store.AuthStore, {
       banner_name: sectionName,
       cta: sectionTitle
     })

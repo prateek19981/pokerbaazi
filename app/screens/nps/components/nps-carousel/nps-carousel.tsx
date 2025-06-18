@@ -17,6 +17,7 @@ import { ViewStyle } from 'react-native'
 import { styles } from './nps-carousel.styles.ts'
 import { POKER_VIDEO_DETAILS_FROM_TYPE } from '@constants'
 import { NPSSectionType } from './../../../../models/nps'
+import { colors } from '@theme'
 
 interface NPSCarouselProps {
   list: Array<DeeplinkNavigationDataType>
@@ -65,7 +66,7 @@ export const NPSCarousel: React.FunctionComponent<NPSCarouselProps> = (props) =>
     }).current
 
     const onItemPress = useRef(() => {
-      trackEventCleverTap(TRACK_EVENTS.NPS_SCREEN_BANNER_CLICKED, StoreRef.store?.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.TCOC_HOMESCREEN_ITEM_CLICKED, StoreRef.store?.AuthStore, {
         banner_name: item.name,
         banner_type: bannerType
       })
@@ -83,7 +84,7 @@ export const NPSCarousel: React.FunctionComponent<NPSCarouselProps> = (props) =>
         animationType={animationType}
         onPress={onItemPress}
         activeOpacity={activeOpacity}
-        style={[sectionGridType === NPSSectionType.Carousel ? styles.SectionIntoBanner : styles.SectionBanner, order === 1 ? styles.SectionBottomStroke : styles.SectionStroke, showShadow && styles.SectionBannerShadow, { width: order !== 1 ? width - 1 : width, height: getHeight() }]}
+        style={[sectionGridType === NPSSectionType.Carousel ? styles.SectionIntoBanner : styles.SectionBanner, order === 1 ? styles.SectionBottomStroke : styles.SectionStroke, showShadow && styles.SectionBannerShadow, { width: order !== 1 ? width - 1 : width, height: getHeight(), backgroundColor: colors.palette.black00 }]}
       >
         {showImage ? <CustomImage style={styles.CarouselImage} source={{ uri: item.imageUri }} resizeMode={'stretch'}/> : null}
       </CustomTouchable>

@@ -80,7 +80,7 @@ export const NPSModel = types
       try {
         const staticConfigResponse = yield Api.getAppStaticConfig({ segmentKey: 'nps-users', isRelease: Device.isRelease })
         const data = JSON.parse(JSON.stringify(staticConfigResponse?.msg).replace(/\\\\n/g, '\\n'))
-        self.npsHomeSectionsConfig = data?.newSections || []
+        self.npsHomeSectionsConfig = data?.tcoc || []
         self.phaseWiseSectionsMapping = data?.phaseWiseSectionsMapping || {}
         self.npsHomeSectionsConfig = [...self.npsHomeSectionsConfig].sort(
           (a: Record<string, never>, b: Record<string, never>) => a.order - b.order
@@ -135,7 +135,7 @@ export const NPSModel = types
       section: 'poker_tv' | 'learn',
       types: NPSSectionType,
       limit: number = 1000,
-      is_nps: boolean = true,
+      is_nps: boolean = false,
       offset = 0
     ) {
       try {
