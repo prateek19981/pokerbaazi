@@ -2,7 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { AicPackageType, DIALOG_STATE, PaymentMethods, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, ToasterPriority, TransactionSuccessRate, UserActions } from '@constants'
 import { Api, ERROR_CODES, ValidateDepositAmountResponse, Logger } from '@services'
-import { trackEventCleverTap, TRACK_EVENTS, Storage } from '@utils'
+import { trackEventCleverTap, TRACK_EVENTS, Storage, BannedType } from '@utils'
 import { translate } from '@translate'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -206,7 +206,7 @@ const paymentActions = (self) => ({
     return paymentMethodPayloads
   },
 
-  depositCash: flow(function *(paymentMode: string) {
+  depositCash: flow(function *(paymentMode: string, userLocationRequired: boolean = false) {
     try {
       let payload: any
       if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
@@ -217,6 +217,13 @@ const paymentActions = (self) => ({
           payload.vpa = self.newUPI
         }
       }
+
+      const locationCheckPayload = yield self.rootStore.AuthStore.getLocationCheckPayloads(userLocationRequired)
+      if (locationCheckPayload?.locationPermissionBlocked) {
+        return self.orderInfo
+      }
+      payload = { ...payload, ...locationCheckPayload }
+
       if (self.aicMembershipDepositAmount) {
         payload.amount = payload.amount + self.aicMembershipDepositAmount
         payload.membership_id = self.selectedAicPackage?.packageId
@@ -240,6 +247,15 @@ const paymentActions = (self) => ({
       self.orderInfo.txnId && self.updateTransactionId(self.orderInfo?.txnId)
       return self.orderInfo
     } catch (error) {
+      if (error?.code === 422110 || error?.code === 422111) {
+        // 422110: Partial Banned(Without KYC/Pre-KYC)
+        // 422111: Hard Banned
+
+        if (!userLocationRequired) return { 'user_location_required': true }
+
+        const bannedType = error?.code === 422110 ? BannedType.PARTIAL : BannedType.HARD
+        self.rootStore.AuthStore.setUserBannedType(bannedType)
+      }
       self.rootStore.onApiError({ error, defaultError: 'depositCashFailed', sentryLogText: 'postAddCash' })
       return self.orderInfo
     }

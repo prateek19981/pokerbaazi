@@ -305,8 +305,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       true
     )
     closeWithdrawTypeModal()
-    const resp = await store.WithDrawStore.withdrawMoney(screenId, '', false, false, bankDetails.defaultMethod, isInstantWithdraw)
-    if (resp) {
+    let resp = await store.WithDrawStore.withdrawMoney(screenId, '', false, false, bankDetails.defaultMethod, isInstantWithdraw)
+    if (resp?.user_location_required) {
+      resp = await store.WithDrawStore.withdrawMoney(screenId, '', false, false, bankDetails.defaultMethod, isInstantWithdraw, true)
+    }
+    if (resp?.isError) {
       navigation.navigate('CashierTransactions', {
         errorMessage: 'We have faced an unexpected error. Please check your withdrawal transaction history before placing another one.',
         tab: TransactionType.WITHDRAWALS,

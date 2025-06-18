@@ -2,7 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { SNACKBAR_STATUS } from '@constants'
 import { Api, Logger } from '@services'
-import { formatNumber } from '@utils'
+import { BannedType, formatNumber } from '@utils'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -137,35 +137,31 @@ const withdrawActions = (self) => ({
   },
 
   /** account-api-invokes call for withdraw money */
-  withdrawMoney: flow(function *(screenId: string, otp: string, isCommission = false, isTransfer = false, mode = '', isInstantWithdraw = false) {
-    const payload = {
-      amount: isCommission ? self.rootStore.CashierStore.commission : self.intAmount,
-      type: isCommission ? 'commission' : 'cash',
-      txn_type: isTransfer ? 'transfer' : 'withdraw',
-      process_type: isInstantWithdraw ? 'instant' : 'normal',
-      mode
-    }
-    // if (!isTransfer) {
-    //   payload['otp'] = otp
-    // }
-    // to hold the error message which is to be used in catch block
+  withdrawMoney: flow(function *(screenId: string, otp: string, isCommission = false, isTransfer = false, mode = '', isInstantWithdraw = false, userLocationRequired = false) {
     self.toggleWithdrawDoneStatus(false)
     self.rootStore.OtpStore.setOtpError(false)
     try {
       self.isWithdrawAmountLoading = true
       self.isInstantWithdraw = isInstantWithdraw
-      // throw {
-      //   code: 422341,
-      //   ref_no: `1131716435718230823163427139692966`
-      // }
+
+      const locationCheckPayload = yield self.rootStore.AuthStore.getLocationCheckPayloads(userLocationRequired)
+      if (locationCheckPayload?.locationPermissionBlocked) {
+        self.isWithdrawAmountLoading = false
+        return
+      }
+      const payload = {
+        amount: isCommission ? self.rootStore.CashierStore.commission : self.intAmount,
+        type: isCommission ? 'commission' : 'cash',
+        txn_type: isTransfer ? 'transfer' : 'withdraw',
+        process_type: isInstantWithdraw ? 'instant' : 'normal',
+        mode,
+        ...locationCheckPayload
+      }
+
       const result = yield Api.withdrawAmountV2(payload)
       self.isWithdrawAmountLoading = false
       const { msg } = result
       self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
-      /**
-       * to save the error message to be used in catch block in case
-       * of withdraw amount validation error
-       */
       const { response } = msg
       self.isFraud = !!(response.data && response.data.is_fraud)
       self.lastWithdrawTxnId = response.data && response.data.ref_no
@@ -177,35 +173,23 @@ const withdrawActions = (self) => ({
         // self.intAmount = 0
         self.toggleWithdrawDoneStatus(true)
       }
-      // if (!isTransfer && !self.isFraud) {
-      //   const { status } = response.data
-      //   let errorMessage
-      //   let snackbarStatus
-      //   if (status === 'failed') {
-      //     errorMessage = 'accountApi.withdrawMoneyFailed'
-      //     snackbarStatus = SNACKBAR_STATUS.FAILURE
-      //   } else if (status === 'approved') {
-      //     errorMessage = 'accountApi.successWithdraw'
-      //     snackbarStatus = SNACKBAR_STATUS.SUCCESS
-      //   } else {
-      //     errorMessage = 'accountApi.pendingWithdraw'
-      //     snackbarStatus = SNACKBAR_STATUS.ERROR
-      //   }
-      //   self.rootStore.ToasterStore.showSnackbar({
-      //     id: screenId,
-      //     status: snackbarStatus,
-      //     error: errorMessage,
-      //   })
-      // }
-      return false
     } catch (error) {
       console.log(error?.code, error?.message)
       self.isWithdrawAmountLoading = false
       if (error?.code === 1 || error?.code === 0) {
-        return true
+        return { isError: true }
       } else {
+        if (error?.code === 422110 || error?.code === 422111) {
+          // 422110: Partial Banned(Without KYC/Pre-KYC)
+          // 422111: Hard Banned
+
+          if (!userLocationRequired) return { 'user_location_required': true }
+
+          const bannedType = error?.code === 422110 ? BannedType.PARTIAL : BannedType.HARD
+          self.rootStore.AuthStore.setUserBannedType(bannedType)
+
+        }
         self.rootStore.onApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
-        return false
       }
     }
   }),

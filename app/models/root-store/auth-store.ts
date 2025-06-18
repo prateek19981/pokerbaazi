@@ -270,6 +270,42 @@ const authSessionActions = (self: any) => ({
     }
   },
 
+  getLocationCheckPayloads: flow(function *(userLocationRequired) {
+    const payload: {
+      login_ref_no?: string
+      lat?: number
+      long?: number
+    } = {}
+    payload.login_ref_no = self.sessionId
+    if (userLocationRequired) {
+      const permissionData = yield checkLocationAndGetLatLong()
+      if (permissionData?.permissionBlocked){
+        self.locationPermissionBlocked = true
+        return { locationPermissionBlocked: true }
+      }
+      else {
+        payload.lat = permissionData?.latitude
+        payload.long = permissionData?.longitude
+      }
+    }
+    return payload
+  }),
+
+  setUserBannedType: (bannedType: BannedType) => {
+    self.bannedType = bannedType
+    self.locationPermissionBlocked = false
+
+    if (bannedType === BannedType.HARD) {
+      self.logout()
+      return
+    }
+    self.rootStore?.UserStore.setUserParitalBannedData({
+      userPartialBanned: bannedType === BannedType.PARTIAL
+    })
+
+    self.hasLatLongUpdatedToServer = true
+  },
+
   setLatLongOnTheServer: flow(function *(latitude: number, longitude: number, sessionId?: string) {
     const finalSessionId = sessionId ?? self.sessionId
     const gameLocParams = yield getGameLoginLocationCheckParams(finalSessionId)

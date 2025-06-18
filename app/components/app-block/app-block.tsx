@@ -30,17 +30,11 @@ const LocationBlockedModal = ({ onExit, onOpenSetting, onClose, bannedType, islo
               <CustomText style={styles.OpenSettingsButtonText}>{'Open Settings'}</CustomText>
             </CustomTouchableOpacity>
           )}
-          {bannedType === BannedType.PARTIAL
-            ? (
-              <CustomTouchableOpacity onPress={onClose} style={styles.ButtonContainerSecondary}>
-                <CustomText style={styles.ButtonText}>{'Okay'}</CustomText>
-              </CustomTouchableOpacity>
-            )
-            : (
-              <CustomTouchableOpacity onPress={onExit} style={styles.ButtonContainerSecondary}>
-                <CustomText style={styles.ButtonText}>{'Exit'}</CustomText>
-              </CustomTouchableOpacity>
-            )}
+          {(
+            <CustomTouchableOpacity onPress={onExit} style={styles.ButtonContainerSecondary}>
+              <CustomText style={styles.ButtonText}>{'Exit'}</CustomText>
+            </CustomTouchableOpacity>
+          )}
         </View>
       </View>
     </View>
@@ -72,7 +66,6 @@ export const AppBlockModal: React.FunctionComponent<AppBlockModalProps> = observ
   const { isLocationAllowed, isDeviceParamsAllowed, locationPermissionBlocked, bannedType } = store.AuthStore
   const [isVisible, setVisible] = useState(true)
 
-  const isPartialyBanned = bannedType === BannedType.PARTIAL
   const isHardBanned = bannedType === BannedType.HARD
 
   const appState = useRef(AppState.currentState)
@@ -134,8 +127,7 @@ export const AppBlockModal: React.FunctionComponent<AppBlockModalProps> = observ
     <SwipeModal
       isVisible={(!isLocationAllowed || !isDeviceParamsAllowed || locationPermissionBlocked || isHardBanned) && isVisible}
       inOutAnimation={ModalAnimation.SLIDE}
-      onBackdropPress={isPartialyBanned ? onClose : undefined}
-      onModalHide={isPartialyBanned ? onClose : onExit}
+      onModalHide={onExit}
       showHeader={false}
       animationOffset={-500}
       enableSwipe={false}

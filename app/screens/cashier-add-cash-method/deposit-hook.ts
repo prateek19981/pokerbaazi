@@ -24,7 +24,10 @@ export const useDeposit = () => {
       deposit_code: appliedDepositCode || ''
     })
     paymentMethod = (paymentMethod === PaymentMethodModes.NETBANKING) ? 'nb' : paymentMethod.toLowerCase()
-    const orderInfo = await store.PaymentStore.depositCash(paymentMethod)
+    let orderInfo = await store.PaymentStore.depositCash(paymentMethod)
+    if (orderInfo?.user_location_required) {
+      orderInfo = await store.PaymentStore.depositCash(paymentMethod, true)
+    }
     if (selectedPaymentMode === PaymentModes.JUSPAY) {
       // Order info is different for different payment gateway
       const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = orderInfo
