@@ -390,6 +390,10 @@ export const styles = StyleSheet.create({
     height: 340
   } as ViewStyle,
 
+  ContainerWithNudge: {
+    height: 400
+  } as ViewStyle,
+
   ModalContainer: {
     justifyContent: 'flex-end',
     overflow: 'visible'
@@ -541,5 +545,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 1
+  },
+  StateRestrictNudge: {
+    marginTop: 10
+  },
+  NudgeContainer: {
+    marginHorizontal: 10
   }
 })

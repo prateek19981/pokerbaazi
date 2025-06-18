@@ -129,6 +129,8 @@ export const HomePrivateGamesV2: FC<HomePrivateGamesPropsV2> = observer((props) 
 
   const { isLoading, isFailed, hostedTables, invitedTables } = store.HomePrivateGamesV2Store
 
+  const stateRestrictionInfo = store.AppStateStore.getUserStateRestrictedInfo('PRIVATE_TABLE_LOBBY')
+
   const [isJoining, setIsJoining] = useState(false)
   const deleteId = useRef('0')
 
@@ -260,7 +262,7 @@ export const HomePrivateGamesV2: FC<HomePrivateGamesPropsV2> = observer((props) 
         onScroll={onScrollListener}
         ListFooterComponent={<View style={styles.EmptyFooter} />}
       />
-      {(hostedTables.length || invitedTables.length) ? <CreateButton handleJoinPrivateTable={handleJoinPrivateTable} scrollY={scrollY} /> : null}
+      {(hostedTables.length || invitedTables.length) && !stateRestrictionInfo?.isRestricted ? <CreateButton  handleJoinPrivateTable={handleJoinPrivateTable} scrollY={scrollY} /> : null}
       <ScreenHeaderScrollable
         scrollY={scrollY}
         rightComponent={<HeaderRightComponent />}

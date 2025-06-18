@@ -9,7 +9,8 @@ import {
   CustomText,
   CustomTouchableOpacity,
   CustomView,
-  Icon
+  Icon,
+  StateRestrictNudge
 } from '@components'
 import { TOURNEY_LIST_STATUS, TourneyDetailsPresets, TTourneyDetailsPreset } from '@constants'
 import { useTheme } from '@theme'
@@ -17,6 +18,7 @@ import { translate } from '@translate'
 import React, { FC } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { makeStyles } from './footer.styles'
+import { useStores } from '@models'
 
 interface IBubbleProtectionComponentProps {
   tournamentStatus: number
@@ -55,11 +57,13 @@ interface FooterProps {
   tournamentStatus: number
   isLoading?: boolean
   hasStatusError?: boolean
+  isFreeroll?: boolean
 }
 
 export const Footer: React.FunctionComponent<FooterProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const store = useStores()
 
   const {
     showBubbleProtectionModal,
@@ -84,6 +88,18 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
 
   const isAllottingSeat = isBreak && buttonDetails?.label === TourneyDetailsPresets[7].label
 
+  const stateRestrictionInfo = canUserRegister
+    ? store.AppStateStore.getUserStateRestrictedInfo('TOURNAMENT_LOBBY')
+    : {
+      nudgeVisible: false,
+      title: '',
+      subTitle: '',
+      isRestricted: false
+    }
+
+  const restrictionNudgeVisible = stateRestrictionInfo?.nudgeVisible
+  const isRestricted = stateRestrictionInfo?.isRestricted
+
   const breakText: string = isAllottingSeat
     ? 'Tournament is currently on a break. Seat will be allotted after the break ends'
     : 'Tournament is currently on a break'
@@ -96,14 +112,16 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
           style={[styles.ButtonTriggerTableContainer, styles.retryBackgroundContainer]}
           onPress={onButtonPress}
         >
-          {isLoading ? (
-            <ActivityIndicator size={'small'} color={colors.palette.black212} />
-          ) : (
-            <>
-              <Icon style={styles.retryIcon} name="refresh" size={24} color={colors.palette.black212} />
-              <CustomFastText style={styles.retryText}>{'Retry'}</CustomFastText>
-            </>
-          )}
+          {isLoading
+            ? (
+              <ActivityIndicator size={'small'} color={colors.palette.black212} />
+            )
+            : (
+              <>
+                <Icon style={styles.retryIcon} name="refresh" size={24} color={colors.palette.black212} />
+                <CustomFastText style={styles.retryText}>{'Retry'}</CustomFastText>
+              </>
+            )}
         </CustomTouchableOpacity>
       </CustomView>
     )
@@ -124,46 +142,65 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
           </CustomLinearGradient>
         )
         : null}
-      <View style={styles.Footer}>
-        {buttonDetails
-          ? (
-            <>
-              <BubbleProtectionComponent
-                isBubbleProtectionAllowed={isBubbleProtectionAllowed}
-                showBubbleProtectionModal={showBubbleProtectionModal}
-                tournamentStatus={tournamentStatus}
-              />
-              <CustomTouchableOpacity
-                testID='games-lobby-tournaments-detail-footer-right-button'
-                style={[styles.ButtonTriggerTableContainer, { backgroundColor: isUserError ? colors.palette.greyE9E : buttonDetails.backgroundColor }]}
-                onPress={onButtonPress}
-                disabled={buttonDisabled || isUserError}
-              >
-                <CustomText style={styles.ButtonTriggerTableText}>
-                  {buttonLabel}
-                  {canUserRegister && !isTicketOnly
+
+      <View style={styles.FooterContainer}>
+        {restrictionNudgeVisible && (
+          <StateRestrictNudge
+            title={stateRestrictionInfo?.title}
+            subTitle={stateRestrictionInfo?.subTitle}
+            isRestricted={stateRestrictionInfo?.isRestricted}
+            style={stateRestrictionInfo?.isRestricted ? styles.RestrictionNudge : styles.WarningNudge}
+          />
+        )}
+
+        <View style={styles.Footer}>
+          {buttonDetails
+            ? (
+              <>
+                <BubbleProtectionComponent
+                  isBubbleProtectionAllowed={isBubbleProtectionAllowed}
+                  showBubbleProtectionModal={showBubbleProtectionModal}
+                  tournamentStatus={tournamentStatus}
+                />
+                <CustomTouchableOpacity
+                  testID="games-lobby-tournaments-detail-footer-right-button"
+                  style={[
+                    styles.ButtonTriggerTableContainer,
+                    { backgroundColor: isUserError || isRestricted ? colors.palette.greyE9E : buttonDetails.backgroundColor }
+                  ]}
+                  onPress={onButtonPress}
+                  disabled={buttonDisabled || isUserError || isRestricted}
+                >
+                  <CustomText style={styles.ButtonTriggerTableText}>
+                    {buttonLabel}
+                    {canUserRegister && !isTicketOnly
+                      ? (
+                        <CustomText style={[styles.ButtonTriggerBuyin, shouldShowTicketAvailability && styles.ButtonTriggerBuyinStrike]}>
+                          ₹{totalBuyIn}
+                        </CustomText>
+                      )
+                      : null}
+                    {shouldShowTicketAvailability && canUserRegister && !isTicketOnly
+                      ? (
+                        <CustomText style={[styles.ButtonTriggerBuyin, styles.ButtonTriggerBuyinFreeTicket]}> Free</CustomText>
+                      )
+                      : null}
+                  </CustomText>
+                  {!buttonDisabled
                     ? (
-                      <CustomText style={[styles.ButtonTriggerBuyin, shouldShowTicketAvailability && styles.ButtonTriggerBuyinStrike]}>
-                        ₹{totalBuyIn}
-                      </CustomText>
+                      <Icon name={'ios-arrow-forward'} style={styles.ArrowIcon} size={16} color={colors.palette.white} />
                     )
                     : null}
-                  {shouldShowTicketAvailability && canUserRegister && !isTicketOnly
-                    ? (
-                      <CustomText style={[styles.ButtonTriggerBuyin, styles.ButtonTriggerBuyinFreeTicket]}> Free</CustomText>
-                    )
-                    : null}
-                </CustomText>
-                {!buttonDisabled ? <Icon name={'ios-arrow-forward'} style={styles.ArrowIcon} size={16} color={colors.palette.white} /> : null}
-              </CustomTouchableOpacity>
-            </>
-          )
-          : null}
-        {(canUserRegister && !isBonusChipsAllowed && !isTicketOnly)
-          ? (
-            <CustomFastText style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</CustomFastText>
-          )
-          : null}
+                </CustomTouchableOpacity>
+              </>
+            )
+            : null}
+          {canUserRegister && !isBonusChipsAllowed && !isTicketOnly && !isRestricted
+            ? (
+              <CustomFastText style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</CustomFastText>
+            )
+            : null}
+        </View>
       </View>
     </>
   )

@@ -12,6 +12,11 @@ const EARLY_BIRD_IMAGE_SIZE = 44
 export const TOTAL_FOOTER_HEIGHT = FOOTER_HEIGHT + FOOTER_PADDING_BOTTOM + FOOTER_PADDING_TOP
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+  FooterContainer: {
+    borderTopWidth: 0.5,
+    borderColor: isDark ? colors.cardViewBackgroundColor : colors.palette.greyDB
+  } as ViewStyle,
+
   Footer: {
     height: TOTAL_FOOTER_HEIGHT,
     paddingBottom: FOOTER_PADDING_BOTTOM,
@@ -21,9 +26,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     alignContent: 'center',
     flexDirection: 'row',
-    paddingHorizontal: 16,
-    borderTopWidth: 0.5,
-    borderColor: isDark ? colors.cardViewBackgroundColor : colors.palette.greyDB
+    paddingHorizontal: 16
   } as ViewStyle,
 
   ButtonTriggerTableContainer: {
@@ -120,5 +123,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BubbleProtectionImage: {
     width: EARLY_BIRD_IMAGE_SIZE,
     height: EARLY_BIRD_IMAGE_SIZE
-  } as ImageStyle
+  } as ImageStyle,
+
+  WarningNudge: {
+    backgroundColor: colors.palette.white,
+    width: '100%',
+    paddingHorizontal: 16,
+    paddingRight: 20,
+    paddingVertical: 12
+  } as ViewStyle,
+
+  RestrictionNudge: {
+    backgroundColor: colors.palette.white,
+    width: '100%',
+    paddingHorizontal: 16,
+    paddingRight: 20,
+    paddingVertical: 12
+  } as ViewStyle
 })

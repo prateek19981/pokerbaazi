@@ -2,6 +2,7 @@ import { flow, Instance, types } from 'mobx-state-tree'
 
 import {
   addLoginEvent,
+  BannedType,
   Device,
   FlowType,
   getAppInstanceId,
@@ -57,6 +58,7 @@ import { SignInOtp } from '../../services/firebase-oauth/types/sign-in/sign-in-o
 import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-otp'
 import { getAvatarIcon } from '@assets'
 import { NativeModules } from 'react-native'
+import { checkLocationAndGetLatLong } from '@utils'
 
 const OGE_LOBBY_RETRY_CONFIG = {
   maxRetries: 5,
@@ -89,6 +91,13 @@ const authInstance = () => ({
   userPromoBalance: 0,
   isLocationAllowed: true,
   isDeviceParamsAllowed: true,
+  hasLatLongUpdatedToServer: false,
+  locationPermissionBlocked: false,
+  isCheckingFraud: false,
+  isLocationRequired: false,
+  state: '',
+  stateId: 0,
+  bannedType: BannedType.NON_BANNED,
   referralCode: '',
   autoOpenTrueCallerModal: true,
   ogeLoginError: {
@@ -261,24 +270,114 @@ const authSessionActions = (self: any) => ({
     }
   },
 
-  checkFraudUser: flow(function *() {
+  setLatLongOnTheServer: flow(function *(latitude: number, longitude: number, sessionId?: string) {
+    const finalSessionId = sessionId ?? self.sessionId
+    const gameLocParams = yield getGameLoginLocationCheckParams(finalSessionId)
+
+    const params = {
+      ...gameLocParams,
+      latitude: latitude,
+      longitude: longitude
+    }
+
+    const latLongAPIRes = yield Api.gameLoginLocationLatLongCheck(params)
+
+    ErrorHandler.addBreadcrumb(`AuthStore::setLatLongOnTheServer, data: ${JSON.stringify(latLongAPIRes)}`)
+
+    if (latLongAPIRes?.kind === 'ok') {
+      const {
+        isDeviceParamsAllowed = false,
+        state = '',
+        stateId = 0,
+        bannedType = ''
+      } = latLongAPIRes?.msg || {}
+
+      if (latLongAPIRes?.isBanned || bannedType === BannedType.HARD) {
+        self.logout()
+        self.rootStore?.ToasterStore.showSnackbar({
+          status: SNACKBAR_STATUS.ERROR,
+          error: 'blockedMessages.logoutToast'
+        }, { translate: true, priority: ToasterPriority.HIGH })
+        return
+      }
+
+      self.bannedType = bannedType
+      self.isDeviceParamsAllowed = isDeviceParamsAllowed
+      self.locationPermissionBlocked = false
+
+      self.rootStore?.UserStore.setUserParitalBannedData({
+        userPartialBanned: bannedType === BannedType.PARTIAL,
+        userPartialBannedState: state,
+        userPartialBannedStateId: stateId
+      })
+
+      self.hasLatLongUpdatedToServer = true
+    } else {
+      Logger.log('AuthStore::gameLoginLocationLatLongCheck - Location check request failed')
+    }
+  }),
+
+  checkFraudUser: flow(function *( sessionId: string) {
+
+    const finalSessionId = sessionId ?? self.sessionId
+
+    if (!finalSessionId || self.isCheckingFraud) return
+
     try {
       // Shield implementation
-      const gameLocParams = yield getGameLoginLocationCheckParams(self.sessionId)
+      self.isCheckingFraud = true
+      const gameLocParams = yield getGameLoginLocationCheckParams(finalSessionId)
       ErrorHandler.addBreadcrumb('AuthStore::checkFraudUser - Sending request for location check')
       const locationResult = yield Api.gameLoginLocationCheck(gameLocParams)
       ErrorHandler.addBreadcrumb(`AuthStore::checkFraudUser, data: ${JSON.stringify(locationResult)}`)
-      if (locationResult?.kind === 'ok') {
-        const isLocationAllowed = locationResult?.msg?.isLocationAllowed
-        const isDeviceParamsAllowed = locationResult?.msg?.isDeviceParamsAllowed
-        self.isLocationAllowed = isLocationAllowed
-        self.isDeviceParamsAllowed = isDeviceParamsAllowed
-      } else {
+
+      if (locationResult?.kind !== 'ok') {
         Logger.log('AuthStore::checkFraudUser - Location check request failed')
+        return
+      }
+
+      const {
+        isDeviceParamsAllowed = true,
+        isLocationRequired = false,
+        state = '',
+        stateId = 0,
+        bannedType = ''
+      } = locationResult?.msg || {}
+
+      if ((!isDeviceParamsAllowed || bannedType === BannedType.HARD) && !isLocationRequired){
+        self.bannedType = bannedType
+        self.isDeviceParamsAllowed = isDeviceParamsAllowed
+        return
+      }
+      if (isLocationRequired) {
+        const permissionData = yield checkLocationAndGetLatLong()
+
+        ErrorHandler.addBreadcrumb(`AuthStore::checkLocationAndGetLatLong, data: ${JSON.stringify(permissionData)}`)
+
+        if (permissionData?.permissionBlocked) {
+          self.locationPermissionBlocked = true
+          self.isDeviceParamsAllowed = isDeviceParamsAllowed
+          self.bannedType = bannedType
+          // We only set the state and stateId if the user is partially banned
+          if (bannedType === BannedType.PARTIAL) {
+            self.rootStore?.UserStore.setUserParitalBannedData({
+              userPartialBanned: true,
+              userPartialBannedState: state,
+              userPartialBannedStateId: stateId
+            })
+          }
+          return
+        }
+
+        yield self.setLatLongOnTheServer(permissionData?.latitude, permissionData?.longitude, finalSessionId)
+
+        return
       }
 
     } catch (err) {
       Logger.log('ERROR in checking fraud user', err)
+    } finally {
+      self.isCheckingFraud = false
     }
   }),
 
@@ -306,7 +405,7 @@ const authSessionActions = (self: any) => ({
     } else if (checkSession?.success) {
       setLoginError(false, '.')
       Logger.log('Calling Fraud Detection api', Device.isDebug, Device.isFull, isOFC, checkLocation)
-      !Device.isDebug && Device.isFull && !isOFC && checkLocation && self.checkFraudUser()
+      // !Device.isDebug && Device.isFull && !isOFC && checkLocation && self.checkFraudUser()
     } else {
       setLoginError(true, checkSession?.errorMessage || translate('emptyStateMessages.somethingWentWrong'))
     }
@@ -485,6 +584,7 @@ const authSessionActions = (self: any) => ({
               autoMuck: parseBool(autoMuck),
               showHandStrength: parseBool(showHandStrength)
             }
+            self.checkFraudUser(gameAuthToken)
 
             self.rootStore.PokerTables.setSettingsData(settingsData)
 

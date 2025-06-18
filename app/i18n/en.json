@@ -1074,11 +1074,13 @@
   },
 
   "blockedMessages": {
+    "locationRestrictedMessage":"We've detected a restricted location; allow location access to verify.",
     "locationBlockedTitle": "Access Restricted",
     "locationBlockedMessage": "Access to PokerBaazi app has been restricted since you are from a restricted location.",
     "deviceParamsBlockedTitle": "Something isn’t right!",
     "deviceParamBlockedMessage": "Looks like there has been some activity that our system does not agree with. Please contact support.",
-    "deviceParamBlockedSubMessage": ""
+    "deviceParamBlockedSubMessage": "",
+    "logoutToast":"Pokerbaazi app usage is restricted at your current location. Contact - playerrelations@pokerbaazi.com to understand this better."
   },
 
   "biometrics": {

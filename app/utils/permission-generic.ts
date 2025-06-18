@@ -60,6 +60,39 @@ export const checkNotificationPermission = async (grantedCallback: () => void, b
   }
 }
 
+export const checkLocationPermission = async (grantedCallback: () => void, blockedCallback: () => void): Promise<void> => {
+  try {
+    const permission = Device.isAndroid
+      ? PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION
+      : PERMISSIONS.IOS.LOCATION_WHEN_IN_USE
+
+    const result = await check(permission)
+    switch (result) {
+      case RESULTS.UNAVAILABLE:
+        break
+      case RESULTS.DENIED: {
+        const requestResult = await request(permission)
+        if (requestResult === RESULTS.GRANTED) {
+          grantedCallback()
+        } else {
+          blockedCallback()
+        }
+        break
+      }
+      case RESULTS.LIMITED:
+        break
+      case RESULTS.GRANTED:
+        grantedCallback()
+        break
+      case RESULTS.BLOCKED:
+        blockedCallback()
+        break
+    }
+  } catch (error) {
+    Logger.log(`Permissions::checkLocationPermission - permission: Location, error: ${error}`, error)
+  }
+}
+
 export const appTrackingTransparency = async (): Promise<boolean> =>
   Device.isIOS && (await checkPermission(PERMISSIONS.IOS.APP_TRACKING_TRANSPARENCY))
 

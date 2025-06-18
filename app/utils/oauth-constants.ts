@@ -18,3 +18,10 @@ export const SignInMethods = {
   SignInTrueCaller: 'signUpInMethods.signInTrueCaller',
   AutoLogin: 'signUpInMethods.autoLogin'
 }
+
+export enum BannedType {
+  HARD = 'hard',
+  SOFT = 'soft',
+  PARTIAL = 'partial',
+  NON_BANNED = 'non-banned'
+}

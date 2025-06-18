@@ -59,7 +59,7 @@ target 'PokerBaazi' do
   end
 
  # react-native-permissions
-  setup_permissions([ 'AppTrackingTransparency', 'Camera', 'Microphone', 'Notifications', 'Contacts', 'PhotoLibrary'])
+  setup_permissions([ 'AppTrackingTransparency', 'Camera', 'Microphone', 'Notifications', 'Contacts', 'PhotoLibrary', 'LocationWhenInUse', 'LocationAlways', 'LocationAccuracy', 'LocationAlwaysAndWhenInUse'])
 
   pod 'TrueSDK'
   pod 'HPWebKit'

@@ -51,6 +51,18 @@ const userActions = (self) => ({
   updateKycStatus: (status): void => {
     self.kycStatus = status
   },
+
+  setUserParitalBannedData: (data): void => {
+    const {
+      userPartialBanned,
+      userPartialBannedState,
+      userPartialBannedStateId
+    } = data ?? {}
+    self.userPartialBanned = userPartialBanned
+    self.userPartialBannedState = userPartialBannedState
+    self.userPartialBannedStateId = userPartialBannedStateId
+  },
+
   updateUserDetail: (data): void => {
     const {
       personalInformation,
@@ -117,9 +129,6 @@ const userActions = (self) => ({
       self.currentLBWinnings = null
     }
     self.showTournamentLeaderboard = showTournamentLeaderboard
-    self.userPartialBanned = userPartialBanned
-    self.userPartialBannedState = userPartialBannedState
-    self.userPartialBannedStateId = userPartialBannedStateId
   },
 
   updateSelectedStateName: (state: string): void => {

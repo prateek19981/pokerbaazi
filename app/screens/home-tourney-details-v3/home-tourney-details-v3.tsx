@@ -340,7 +340,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
 
   useEffect(() => {
     if (tournament?.serverUrl) {
-      RootNavigation.setParams({tourney: {...tourney, ...tournament }} as never)
+      RootNavigation.setParams({ tourney: { ...tourney, ...tournament } } as never)
     }
   }, [tournament])
 
@@ -401,63 +401,69 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
           containerStyle={styles.HeaderContainer}
           leftComponent={<HeaderLeftComponent onBackButtonPress={onBackButtonPress} />}
         />
-        {metaError ? (
-          <GenericErrorLottie
-            title={cTranslate('tourney.tourneyMetaNA')}
-            lottieSource={images.image_no_results}
-            actionText={cTranslate('tourney.tourneyMetaNaCta')}
-            containerStyle={styles.ErrorStyle}
-            onPress={returnToLobby}
-            isLottie={false}
-            isImage={true}
-          />
-        ) : fetching || fetchingMeta ? (
-          <Loader />
-        ) : isSuccess && initialTab ? (
-          <>
-            <HomeTourneyDetailsTopNavigatorV3
-              tourneyDetails={tourneyDetails}
-              openTableWithRoomId={openTableWithRoomId}
-              openTableWithUserId={openTableWithUserId}
-              onTabPress={onTabPress}
-              tabs={tabs}
-              initialTab={initialTab}
-              getTourneyDetails={getTourneyDetails}
-              headerLeftComponent={<HeaderLeftComponent onBackButtonPress={onBackButtonPress} />}
-              showBubbleProtectionModal={showBubbleProtectionModal}
-              showBubbleRefundModal={showBubbleRefundModal}
-              {...props}
+        {metaError
+          ? (
+            <GenericErrorLottie
+              title={cTranslate('tourney.tourneyMetaNA')}
+              lottieSource={images.image_no_results}
+              actionText={cTranslate('tourney.tourneyMetaNaCta')}
+              containerStyle={styles.ErrorStyle}
+              onPress={returnToLobby}
+              isLottie={false}
+              isImage={true}
             />
-            <PokerBreakContainer />
-            <Footer
-              tournamentStatus={tournamentStatus}
-              showBubbleProtectionModal={showBubbleProtectionModal}
-              isBubbleProtectionAllowed={isBubbleProtectionAllowed}
-              shouldShowTicketAvailability={shouldShowTicketAvailability}
-              buttonDetails={buttonDetails}
-              onButtonPress={onButtonPress}
-              buttonDisabled={buttonDisabled}
-              canUserRegister={canUserRegister}
-              isUserError={store?.AppStateStore?.isPokerBreakEnabled || store?.AppStateStore?.isAccountBlocked}
-              isBonusChipsAllowed={isPromoBalanceAllowed}
-              isBreak={isTourneyOnBreak}
-              buyIn={finalBuyin}
-              isTicketOnly={registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET}
-              isLoading={userTourneyStatusLoading}
-              hasStatusError={userTourneyStatusError}
-            />
-          </>
-        ) : (
-          <GenericErrorLottie
-            title={translate('pokerTable.miniTourneyFailed')}
-            lottieSource={images.image_no_results}
-            actionText={'Retry'}
-            containerStyle={styles.ErrorStyle}
-            onPress={onRetryPress}
-            isLottie={false}
-            isImage={true}
-          />
-        )}
+          )
+          : fetching || fetchingMeta
+            ? (
+              <Loader />
+            )
+            : isSuccess && initialTab
+              ? (
+                <>
+                  <HomeTourneyDetailsTopNavigatorV3
+                    tourneyDetails={tourneyDetails}
+                    openTableWithRoomId={openTableWithRoomId}
+                    openTableWithUserId={openTableWithUserId}
+                    onTabPress={onTabPress}
+                    tabs={tabs}
+                    initialTab={initialTab}
+                    getTourneyDetails={getTourneyDetails}
+                    headerLeftComponent={<HeaderLeftComponent onBackButtonPress={onBackButtonPress} />}
+                    showBubbleProtectionModal={showBubbleProtectionModal}
+                    showBubbleRefundModal={showBubbleRefundModal}
+                    {...props}
+                  />
+                  <PokerBreakContainer />
+                  <Footer
+                    tournamentStatus={tournamentStatus}
+                    showBubbleProtectionModal={showBubbleProtectionModal}
+                    isBubbleProtectionAllowed={isBubbleProtectionAllowed}
+                    shouldShowTicketAvailability={shouldShowTicketAvailability}
+                    buttonDetails={buttonDetails}
+                    onButtonPress={onButtonPress}
+                    buttonDisabled={buttonDisabled}
+                    canUserRegister={canUserRegister}
+                    isUserError={store?.AppStateStore?.isPokerBreakEnabled || store?.AppStateStore?.isAccountBlocked}
+                    isBonusChipsAllowed={isPromoBalanceAllowed}
+                    isBreak={isTourneyOnBreak}
+                    buyIn={finalBuyin}
+                    isTicketOnly={registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET}
+                    isLoading={userTourneyStatusLoading}
+                    hasStatusError={userTourneyStatusError}
+                  />
+                </>
+              )
+              : (
+                <GenericErrorLottie
+                  title={translate('pokerTable.miniTourneyFailed')}
+                  lottieSource={images.image_no_results}
+                  actionText={'Retry'}
+                  containerStyle={styles.ErrorStyle}
+                  onPress={onRetryPress}
+                  isLottie={false}
+                  isImage={true}
+                />
+              )}
         <PokerModalCommon ref={commonModal} />
       </View>
     </>

@@ -61,5 +61,22 @@ export const makeStyles = (isDark = false, isRestricted = false) => ({
     fontSize: 10,
     fontFamily: fonts.medium,
     color: isDark ? colors.palette.white : colors.palette.grey909
+  } as TextStyle,
+
+  OpenSettingTextContainer: {
+    flexDirection: 'row',
+    gap: 2
+  } as ViewStyle,
+
+  OpenSettingText: {
+    fontSize: 10,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey909
+  } as TextStyle,
+
+  OpenSettingTextHighLighted: {
+    fontSize: 10,
+    fontFamily: fonts.medium,
+    color: colors.palette.redF27
   } as TextStyle
 })

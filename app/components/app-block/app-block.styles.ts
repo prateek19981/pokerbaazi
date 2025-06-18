@@ -60,7 +60,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ButtonWrapper: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   } as ViewStyle,
 
   ButtonContainer: {
@@ -79,12 +79,30 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     flex: 1,
-    backgroundColor: colors.palette.redC6B
+    backgroundColor: colors.palette.blue04
   } as ViewStyle,
+
+  OpenSettingsButton: {
+    height: 40,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 1,
+    borderWidth: 1,
+    borderColor: colors.palette.blue04
+  } as ViewStyle,
+
+  OpenSettingsButtonText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.blue04,
+    fontSize: 12,
+    fontWeight: '500'
+  } as TextStyle,
 
   ButtonText: {
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    fontSize: 16
-  } as TextStyle,
+    fontSize: 12,
+    fontWeight: '500'
+  } as TextStyle
 })
