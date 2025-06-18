@@ -1,0 +1,21 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+index 9cf871d..9d20fca 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
+@@ -1650,6 +1650,16 @@ async function processTableInit(this: RoomHandler, params: any, isShiftingTable:
+         processTableMessage.call(this, params?.handForHandTournamentResponseData)
+       }
+ 
++      if (params?.commonTournamentResponseData?.isPausedForMergeAndBalance) {
++        this.fireAnimationEvent('table-tourney-message-show', {
++          time: TOURNEY_AUTO_HIDE_MESSAGE_TIME,
++          id: NGE_TOURNEY_MESSAGES.BALANCING_HOLD_ON,
++          headerLabel: translate('tableTourneyMessages.balancingHoldOnHeader'),
++          hideMessage: false,
++          message: translate('tableTourneyMessages.balancingHoldOnMessage')
++        })
++      }
++
+       this.gameState.setState(tourneySpecificGameState)
+     }
+ 
