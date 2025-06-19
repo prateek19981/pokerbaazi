@@ -1,5 +1,13 @@
 [
   {
+    "time": "2025-06-19T08:41:20.281Z",
+    "version": "4.155.0+release.soft",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "apk_url": "https://play.google.com/store/apps/details?id=com.baazigames.pokerbaazi.practice"
+  },
+  {
     "time": "2025-06-13T10:25:32.452Z",
     "version": "4.154.0+release.soft",
     "changes": [
