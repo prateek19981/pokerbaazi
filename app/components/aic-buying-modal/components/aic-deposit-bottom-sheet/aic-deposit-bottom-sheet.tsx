@@ -323,6 +323,7 @@ export const AicDepositBottomSheet: React.FC<AicDepositBottomSheetProps> = obser
             style={styles.ButtonStyle}
             titleStyle={styles.ButtonTextStyle}
             onPress={onJoinNow}
+            disabled={buttonLoading}
           />
         </CustomView>)
         : (
