@@ -777,6 +777,7 @@ const authSessionActions = (self: any) => ({
       self.userNickname = ''
       self.isLocationAllowed = true
       self.isDeviceParamsAllowed = true
+      self.tutorialShow = false
     }
   },
 

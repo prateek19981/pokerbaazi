@@ -9,13 +9,10 @@ import { configureModalCallbacks } from '@baazi-games/rn-components-swipe-modal/
 const SwitchStackNavigator = observer((props) => {
   const store = useStores()
 
-  const openModalCount = store.AppStateStore.openModalCount
-
   configureModalCallbacks({
     onOpen: store.AppStateStore.onModalOpen,
     onClose: store.AppStateStore.onModalClose
   })
-  console.log('opencount', openModalCount)
 
   if (store.AppStateStore.appLaunchChecksComplete) {
     return <SwitchTabsNavigator {...props} />
