@@ -70,8 +70,6 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   const blocks = useGameBlocks(table, points, modals, sharedComponents)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents)
   const appStateRef = useRef(AppState.currentState)
-  const appMinimizeTime = useRef<number>(0)
-  const appMaximizeTime = useRef<number>(0)
   const isEventSent = useRef(false)
   const customBackgroundRef = useRef(null)
   const customDeskRef =  useRef(null)
@@ -222,20 +220,13 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
     const appState = appStateRef.current
     Logger.log(`PokerTableView::appStateHandler - nextAppState: ${nextAppState}, appState: ${appState}, roomId: ${table.roomId}`)
 
-    if (appState !== 'active' && nextAppState === 'active' && table.connected) { // MAXIMIZE
-      // Firing dummy table-connect to clear open cards
-      appMaximizeTime.current = Date.now()
-      if (appMaximizeTime.current - appMinimizeTime.current > 5000) {
-        Logger.log(`PokerTableView::appStateHandler - Re-init table, roomId: ${table.roomId}`)
-        table.setInitialized(false)
-        // Firing dummy table-connect to clear open cards
-        table.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
-      }
-    } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
-      appMinimizeTime.current = Date.now()
-    }
-
-    if (table.newGameEngine && nextAppState === 'background') {
+    if (appState === 'background' && nextAppState === 'active' && table.connected) { // MAXIMIZE
+      // On app maximise, setting setInitialized to false, to reconnect or join room again, and get table init info
+      // Also reset blocks with table-connect event
+      Logger.log(`PokerTableView::appStateHandler - Re-init table, roomId: ${table.roomId}`)
+      table.setInitialized(false)
+      table.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
+    } else if (table.newGameEngine && nextAppState === 'background') {
       Logger.log('PokerTableView::appStateHandler - setInitiaze false')
       table.setInitialized(false)
     }
