@@ -25,6 +25,7 @@ export const tournamentConfig = {
       multiDayQualifier: ''
     }
   },
+  ngeDelightFeaturesEnabled: false,
   tournamentNudgeConfig: {
     enabled: false,
     paidPlacesAway: 5,
