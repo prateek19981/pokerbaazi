@@ -26,8 +26,9 @@ export const OfcAutoClaimModal: React.FunctionComponent = observer(() => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const { autoClaimOfc, updateAutoClaimOfcData } = store.OfcRewardsStore
+  const currentRouteName = store.NavigationState.currentRouteName
   const autoClaimOfcValue = autoClaimOfc as AutoClaimData[]
-  if (!autoClaimOfcValue || autoClaimOfcValue.length === 0) return null
+  if (!autoClaimOfcValue || autoClaimOfcValue.length === 0 || currentRouteName != 'Home') return null
   const item = autoClaimOfcValue[0]
   const itemStakeConfig = ofcRewardStakesConfig.micro
   const stakeTextStyle = {
