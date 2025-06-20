@@ -398,7 +398,7 @@ const tourneyDetailsActions = (self) => ({
        * if all tickets exausted
       */
       if (self.shouldApplyPSLWorkaround) {
-        const blackListStatus = [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG]
+        const blackListStatus = [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG, TOURNEY_DETAILS_STATUS.BUY_CHIPS]
         if (!self.tourneyTickets?.length && blackListStatus.includes(data?.userTournamentStatus)) {
           data.userTournamentStatus = TOURNEY_DETAILS_STATUS.TICKET_UNAVAILABLE
         }
