@@ -758,8 +758,7 @@ export const TRACK_EVENTS = {
   ...EV_CASHOUT_EVENTS,
   ...AIC_EVENTS,
   ...TOTAL_CASHBACK_SAVINGS_EVENTS,
-  PSL_CLAIM: 'psl_claim',
-  PSL_SCREEN_VIEWED: 'psl_screen_viewed'
+  PSL_CLAIM: 'psl_claim'
 }
 
 export const EVENT_INITIATIONS = {

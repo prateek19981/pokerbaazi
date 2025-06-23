@@ -77,8 +77,7 @@ export const PSLTopNav: FC<IPSLTabBarProps> = observer((props) => {
       >
         {pslTabs.map(({ name, component: Screen }) => {
           const onTabChange = (): void => {
-            // TODO: add screen name with PSL_
-            trackEventCleverTap(TRACK_EVENTS.PSL_SCREEN_VIEWED, store.AuthStore,  {
+            trackEventCleverTap(TRACK_EVENTS.SCREEN_VIEWED, store.AuthStore,  {
               screenName: 'PSL Home Screen',
               tabName: name
             })

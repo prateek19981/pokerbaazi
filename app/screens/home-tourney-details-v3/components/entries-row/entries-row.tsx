@@ -244,7 +244,6 @@ interface FourthItemRowContentProps {
 
 const FourthItemRowContent = (props: FourthItemRowContentProps): JSX.Element => {
   const { userPrize, isBusted, isCurrentUser, walletAmount, bigBlind = 0, showInBB = false, showBubbleRefundModal, isPSL, prizeType } = props
-  console.log('userPrize', JSON.stringify(userPrize, null, 2))
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
