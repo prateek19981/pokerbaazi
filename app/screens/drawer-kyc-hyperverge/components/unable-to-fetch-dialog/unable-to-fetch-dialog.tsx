@@ -18,6 +18,7 @@ export enum UNABLE_FETCH_STATES {
   SELFIE = 'selfie',
   DOCUMENT_DIFFERENT_ADDRESS = 'document_different_address',
   DOCUMENT_DIFFERENT_PAN = 'document_different_pan',
+  PAN_IS_NOT_PERSONEL = 'pan_is_not_personal',
 }
 
 export const UnableToFetchDialog: React.FC = observer(() => {
@@ -123,7 +124,16 @@ export const UnableToFetchDialog: React.FC = observer(() => {
       primaryAction: handlePanRetry,
       primaryText: 'Retry PAN Upload',
       disableModalHide: true
-    }
+    },
+    [UNABLE_FETCH_STATES.PAN_IS_NOT_PERSONEL]: {
+      title: 'Unable to verify your PAN',
+      subTitle: 'Only individual PAN cards are accepted for KYC on PokerBaazi. Please ensure the 4th character of your PAN is ‘P’ before retrying.',
+      secondaryAction: (): void => navigation.goBack(),
+      secondaryText: 'I’ll do it later',
+      primaryAction: handlePanRetry,
+      primaryText: 'Retry PAN Upload',
+      disableModalHide: true
+    },
   }
 
   const getFailedState = (): string => {
@@ -135,6 +145,8 @@ export const UnableToFetchDialog: React.FC = observer(() => {
     } else if (workFlow === KYC_WORKFLOWS.PAN_OCR) {
       if (docDetails.pan?.docComment?.includes('not matched')) {
         return UNABLE_FETCH_STATES.DOCUMENT_DIFFERENT_PAN
+      } else if ((docDetails.pan?.docComment || '').toLowerCase().includes('pan is not personal')) {
+        return UNABLE_FETCH_STATES.PAN_IS_NOT_PERSONEL
       }
       return UNABLE_FETCH_STATES.PAN
     } else if (workFlow === KYC_WORKFLOWS.SELFIE_CAPTURE) {
