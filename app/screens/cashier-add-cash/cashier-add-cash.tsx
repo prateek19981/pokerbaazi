@@ -205,11 +205,21 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   useEffect(() => {
     (async (): Promise<void> => {
       try {
-        const { paymentMode, customerId } = await store.PaymentStore.getPaymentStoreData()
+        const { paymentMode, customerId, apiUpiList } = await store.PaymentStore.getPaymentStoreData()
         PaymentService.init(paymentMode, errorListener, successListener)
         await PaymentService.initSDK(customerId)
         const upiList = await PaymentService.getAvailableUpiApps()
-        store.PaymentStore.updateUpiList(upiList)
+        const transformedUpiList = upiList.map((upi) => {
+          const matchingApiUpi = apiUpiList?.find((apiUpi) =>
+            apiUpi.name.toLowerCase().includes(upi.name.toLowerCase()) ||
+            apiUpi.name.toLowerCase().includes(upi.code.toLowerCase())
+          )
+          return {
+            ...upi,
+            transactionSuccessRate: matchingApiUpi?.transactionSuccessRate
+          }
+        })
+        store.PaymentStore.updateUpiList(transformedUpiList)
       } catch (error) {
         Logger.log('Error while fetching payment store data', error)
       }

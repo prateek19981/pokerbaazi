@@ -266,7 +266,7 @@ const paymentActions = (self) => ({
     try {
       const response = yield Api.getPaymentGateway()
       const { msg } = response
-      const { paymentModes, walletsList, cardsList, bankList, savedCardsList, customerId } = msg
+      const { paymentModes, walletsList, cardsList, bankList, savedCardsList, customerId, upiList: apiUpiList } = msg
 
       const sortedBanklist = bankList.sort((a, b) => {
         const nameA = a?.name?.toUpperCase()
@@ -292,7 +292,7 @@ const paymentActions = (self) => ({
       if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
         self.setGatewayLoadingStatus(false)
       }
-      return { paymentMode: self.selectedPaymentMode, customerId }
+      return { paymentMode: self.selectedPaymentMode, customerId, apiUpiList: apiUpiList || [] }
     } catch (error) {
       self.setGatewayLoadingStatus(false)
       self.rootStore.onApiError({ error, defaultError: 'getPaymentStoreDataFailed', sentryLogText: 'getPaymentGateway' })

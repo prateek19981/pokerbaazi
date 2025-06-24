@@ -413,6 +413,24 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
   HeaderContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between'
-  }
+  },
+
+  NoteContainer: {
+    flexDirection: 'row',
+    paddingHorizontal: 5,
+    marginTop: 7,
+    marginHorizontal: 16,
+    backgroundColor: colors.palette.redFFF,
+    borderRadius: 4,
+    paddingVertical: 5,
+    marginBottom: 10
+  } as ViewStyle,
+
+  Note: {
+    fontFamily: fonts.regular,
+    fontSize: 11,
+    color: colors.palette.red49,
+    paddingRight: 16
+  } as TextStyle
 
 }))

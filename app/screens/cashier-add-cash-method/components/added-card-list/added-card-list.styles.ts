@@ -199,5 +199,26 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     fontFamily: fonts.regular,
     color: colors.palette.redFF,
-  },
+  } as TextStyle,
+
+  disabledMethodStyle: {
+    opacity: 0.4
+  } as ViewStyle,
+
+  LowSuccessRateImage: {
+    position: 'absolute',
+    top: -4,
+    right: -4,
+    width: 16,
+    height: 16
+  } as ImageStyle,
+
+  LowSuccessStyle: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.redC5,
+    lineHeight: 14,
+    marginTop: 2,
+    marginLeft: 4
+  } as TextStyle
 })

@@ -15,7 +15,8 @@ import {
   SelectionPaymentType,
   SNACKBAR_STATUS,
   getBlockedOptions,
-  getFluctuateOptions
+  getFluctuateOptions,
+  TransactionSuccessRate
 } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -29,6 +30,16 @@ import { useDeposit } from './deposit-hook'
 import { getImage } from '@assets'
 
 const ScreenId = 'Cashier.AddCashMethod'
+
+const getBlockedOptionText = (newOption) => {
+  const options = [...newOption]
+  const length = options?.length || 0
+  if (length > 1) {
+    options[length - 2] = options[length - 2] + ' and ' + options[length - 1]
+    options.pop()
+  }
+  return options?.join(', ') || ''
+}
 
 export interface CashierAddCashMethodProps {
   route: { params: ObjectType }
@@ -571,25 +582,62 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       : null
   }, [walletsList, isDark, selectedCashMethod])
 
-  const CardSection = useMemo(() => (
-    <Fragment key={'CardSection'}>
-      <CustomText style={styles.CommonTitle}>{'Credit & Debit Cards'}</CustomText>
-      <View style={styles.SaveCardSectionContainer}>
-        {(savedCardsList?.length) ? <AddedCardList onPayPress={onSavedCardPress} cards={savedCardsList} onDeleteCard={onDeleteCard} deletingCard={deletedCard} onCardCvvChange={onCardCvvChange} selectedCashMethod={selectedCashMethod} /> : null}
-        { processingPaymentMethodForCards && selectedCashMethod
-          ? (
-            <ProcessingFeeStrip containerStyle={styles.StripContainer} cashMethod={processingPaymentMethodForCards} onInfoIconPress={onInfoIconPress} />
-          )
-          : null}
-        <AddNewButton
-          onPress={() => navigation.navigate('CashierAddCard') }
-          title={isPayU ? 'PAY VIA CARD' : 'Add Credit & Debit Cards'}
-          subTitle={isPayU ? 'Pay via credit / debit card' : 'Visa, Master Card, Rupay'}
-          showDashLine={savedCardsList?.length > 0}
-        />
-      </View>
-    </Fragment>
-  ), [savedCardsList, isDark, selectedCashMethod, deletedCard])
+  const CardSection = useMemo(() => {
+    const { paymentModesLowSuccessRate } = store.AppStaticConfigStore.cashierConfig
+
+    const blockedCards = (savedCardsList || []).filter(card =>
+      card?.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+      paymentModesLowSuccessRate?.includes(PaymentMethodSections.CARD)
+    ).map(card => card?.cardNo || card?.name || '')
+
+    const fluctuateCards = (savedCardsList || []).filter(card =>
+      card?.transactionSuccessRate === TransactionSuccessRate.FLUCTUATE
+    ).map(card => card?.cardNo || card?.name || '')
+
+    const singularCheckFluctuate = fluctuateCards?.length > 1 ? 'are' : 'is'
+    const blockedOptionTextFluctuate = getBlockedOptionText(fluctuateCards)
+
+    const singularCheck = blockedCards?.length > 1 ? 'are' : 'is'
+    const blockedOptionText = getBlockedOptionText(blockedCards)
+
+    const isSelectedCardFluctuating = fluctuateCards.includes(selectedCashMethod?.cardNo || selectedCashMethod?.name || '')
+
+    let finalMessage = ''
+    if (blockedCards?.length && !isSelectedCardFluctuating && !selectedCashMethod?.cardNo) {
+      finalMessage = `${blockedOptionText} ${singularCheck} currently unavailable. Please choose another option to complete your payment.`
+    }
+    if (fluctuateCards?.length && isSelectedCardFluctuating) {
+      const fluctuateMessage = `${blockedOptionTextFluctuate} ${singularCheckFluctuate} currently experiencing low success rates. We recommend using an alternative method for a smoother experience.`
+      finalMessage = finalMessage ? `${finalMessage}\n\n${fluctuateMessage}` : fluctuateMessage
+    }
+
+    return (
+      <Fragment key={'CardSection'}>
+        <CustomText style={styles.CommonTitle}>{'Credit & Debit Cards'}</CustomText>
+        <View style={styles.SaveCardSectionContainer}>
+          {(savedCardsList?.length) ? <AddedCardList onPayPress={onSavedCardPress} cards={savedCardsList} onDeleteCard={onDeleteCard} deletingCard={deletedCard} onCardCvvChange={onCardCvvChange} selectedCashMethod={selectedCashMethod} /> : null}
+          {processingPaymentMethodForCards && selectedCashMethod
+            ? (
+              <ProcessingFeeStrip containerStyle={styles.StripContainer} cashMethod={processingPaymentMethodForCards} onInfoIconPress={onInfoIconPress} />
+            )
+            : null}
+          {finalMessage
+            ? (
+              <View style={styles.NoteContainer}>
+                <CustomText style={styles.Note}>{finalMessage}</CustomText>
+              </View>
+            )
+            : null}
+          <AddNewButton
+            onPress={() => navigation.navigate('CashierAddCard')}
+            title={isPayU ? 'PAY VIA CARD' : 'Add Credit & Debit Cards'}
+            subTitle={isPayU ? 'Pay via credit / debit card' : 'Visa, Master Card, Rupay'}
+            showDashLine={savedCardsList?.length > 0}
+          />
+        </View>
+      </Fragment>
+    )
+  }, [savedCardsList, isDark, selectedCashMethod, deletedCard])
 
   const membershipExpiryTime = membershipExpiryDate ? Math.max(new Date(membershipExpiryDate).getTime(), Date.now()) : Date.now()
 
