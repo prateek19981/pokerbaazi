@@ -22,7 +22,8 @@ import {
   Storage,
   RequestTrace,
   getUnixTimeStamp,
-  deepMergeObjects
+  deepMergeObjects,
+  TRACE_TYPE
 } from '@utils'
 import {
   ApiService,
@@ -95,6 +96,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const logout = (): Promise<void> | void => StoreRef.store?.logout()
 
   const appInitialize = async (): Promise<void> => {
+    RequestTrace.startCustomTrace(TRACE_TYPE.APP_LOAD_TIME)
     Storage.init({ securely: Device.isProd, logger: Logger })
     StoreRef.store = rootStoreRef.current = await initStore()
 

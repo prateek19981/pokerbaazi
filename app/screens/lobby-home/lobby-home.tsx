@@ -286,6 +286,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     (async (): Promise<void> => {
       try {
         // pre-load remote images
+        RequestTrace.startCustomTrace(TRACE_TYPE.HOME_PAGE_LOAD_TIME)
         preloadRemoteImages(APP_LAUNCH_PRELOAD_REMOTE_IMAGES)
         preloadTourneyNotificationImages() // preload micro notification assets
         appTrackingTransparency()
@@ -293,7 +294,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         subscriptions.current.push(store.AppStateStore.fetchGlobalAppConfigFireStoreData())
         subscriptions.current.push(store.AppStateStore.fetchNPCRankHolders())
         subscriptions.current.push(store.AppStateStore.fetchNPCSeatedUsers())
-        RequestTrace.startCustomTrace(TRACE_TYPE.HOME_PAGE_LOAD_TIME)
         setIsInitialConfigLoading(false)
         store.AppBannersStore.fetchAppBanners()
         store.AuthStore.setAutoOpenTrueCallerModal(false)
@@ -302,6 +302,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
         handleDeviceLanguage()
         RequestTrace.stopCustomTrace(TRACE_TYPE.HOME_PAGE_LOAD_TIME)
+        RequestTrace.stopCustomTrace(TRACE_TYPE.APP_LOAD_TIME)
 
         // subscribe common:pb_app_notifications Centrifuge
         PubSubService.subscribeEvent('common:pb_app_notifications', ({ data }) => store.ToasterStore.showTourneyNotification(data))
