@@ -5,25 +5,26 @@ export const styles = StyleSheet.create({
   Background: {
     height: 127,
     width: 277,
-    overflow: 'hidden',
-  } as ViewStyle,
+    overflow: 'hidden'
+  },
 
   MainContainer: {
     flexDirection: 'row',
-    height: '100%',
+    height: '100%'
   } as ViewStyle,
 
   NotchGap: {
-    width: 14,
+    width: 14
   } as ViewStyle,
 
   ContentContainer: {
     width: 277 - 14,
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   HeaderContainer: {
     paddingTop: 4,
+    flex: 0
   } as ViewStyle,
 
   Header: {
@@ -44,49 +45,49 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: 10
+    height: 20,
+    marginTop: 30
   } as ViewStyle,
 
   Amount: {
-    fontSize: 18,
+    fontSize: 20,
     fontFamily: fonts.bold,
+    fontWeight: '800',
     color: colors.palette.redF27,
-    letterSpacing: 0.027,
-    lineHeight: 19
+    letterSpacing: 0.03,
+    marginLeft: 8,
+    alignSelf: 'center',
+    lineHeight: 20
   } as TextStyle,
 
   RewardText: {
-    fontSize: 12,
-    letterSpacing: 0.018,
+    fontSize: 16,
+    letterSpacing: 0.024,
+    fontFamily: fonts.medium,
     color: colors.palette.greyD3D,
-    lineHeight: 15,
-    marginTop: 5
+    lineHeight: 16,
+    alignSelf: 'center'
   } as TextStyle,
 
   Button: {
-    backgroundColor: colors.palette.green0F,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: 91,
-    height: 26,
+    width: 91
   } as ViewStyle,
 
   ButtonText: {
     color: colors.palette.white,
     fontSize: 10,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   BottomContainer: {
     height: 32,
+    flex: 0,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.palette.black111,
     borderBottomLeftRadius: 16,
     borderBottomRightRadius: 16,
-    margin: 2,
+    margin: 2
   } as ViewStyle,
 
   CreditText: {
