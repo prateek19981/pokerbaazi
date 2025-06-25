@@ -242,6 +242,7 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
     fontFamily: fonts.semibold,
     position: 'absolute',
     top: -15,
+    width: 40,
     paddingLeft: 4
   } as TextStyle,
 

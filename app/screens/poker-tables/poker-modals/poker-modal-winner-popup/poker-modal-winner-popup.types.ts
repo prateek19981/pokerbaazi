@@ -15,10 +15,10 @@ export enum WinnerPopupType {
   MEGA_SPLASH = 'mega_spash'
 }
 
-interface WinnerTicket {
+export interface WinnerTicket {
   name?: string
   date?: string
-  tournamentId: number
+  tournamentId?: number
   serverId?: number
   serverUrl?: string
   isNGE: boolean
@@ -46,6 +46,7 @@ export interface WinnerDataInterface {
   winnerInfo?: ObjectType[]
   winInfo?: ObjectType
   tournamentType: TOURNAMENT_TYPE_MAP
+  ticketId?: number
 }
 
 export const screenId = 'WinnerModalPopup'

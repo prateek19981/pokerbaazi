@@ -1252,7 +1252,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.winnerPopup?.current?.hide()
         modals.winnerPopupNew?.current?.hide()
       } else if (event === 'table-tournament-winner-popup-show') {
-        const { winnerPopupType, rank, prize, bounty = 0, participants, isChildTournament, ticketTournamentName, ticketTournamentStartTime, tournamentId, serverId, serverUrl, isNGE, lobbyName, isPlayerBubbleProtected = false } = params
+        const { winnerPopupType, rank, prize, bounty = 0, participants, isChildTournament, ticketTournamentName, ticketTournamentStartTime, tournamentId, serverId, serverUrl, isNGE, lobbyName, isPlayerBubbleProtected = false, ticketId } = params
         const { showTournamentWinnerPopups } = store.AppStaticConfigStore.gameTableConfig
 
         const tournamentName = table?.newGameEngine
@@ -1261,6 +1261,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
         const response: WinnerDataInterface = {
           gameId: gameState.gameId,
+          ticketId,
           tournamentName,
           winAmount: prize,
           rank,
@@ -1282,7 +1283,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
               isNGE,
               lobbyName
             }
-            : null
+            : undefined
         }
 
         if (showTournamentWinnerPopups) {

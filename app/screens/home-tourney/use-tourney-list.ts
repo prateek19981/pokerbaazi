@@ -235,7 +235,7 @@ interface UseParentSattyListGraphQLType {
 
 export const useParentSattyListGraphQL = (tourneyId: number, tourneyDetails: TTourneyDetailsV2Type | null, onError: FunctionType): UseParentSattyListGraphQLType => {
   const { data, error, refetch } = useQuery(QUERY_MAP[LobbyType.TOURNAMENT], {
-    variables: { Tab: TourneyTab.ALL_NO_FILTER },
+    variables: getQueryVariables(),
     errorPolicy: 'ignore',
     fetchPolicy: 'no-cache'
   })

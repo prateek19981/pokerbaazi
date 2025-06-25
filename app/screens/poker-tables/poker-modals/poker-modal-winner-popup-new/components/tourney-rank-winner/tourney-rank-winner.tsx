@@ -3,7 +3,7 @@ import { colors } from '@theme'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate } from '@utils'
 import React, { FC, JSX, memo } from 'react'
 import { View } from 'react-native'
-import { WinnerDataInterface, WinnerPopupType } from '../../../poker-modal-winner-popup/poker-modal-winner-popup.types'
+import { WinnerDataInterface, WinnerPopupType, WinnerTicket } from '../../../poker-modal-winner-popup/poker-modal-winner-popup.types'
 import { styles as ParentStyles } from '../../poker-modal-winner-popup-new.styles'
 import { styles } from './tourney-rank-winner.styles'
 import { getImage } from '@assets'
@@ -11,16 +11,17 @@ import { TOURNAMENT_TYPE_MAP } from '@services'
 
 export interface TourneyRankWinnerProps {
   winnerData: WinnerDataInterface
+  onPress: (tourney: WinnerTicket) => void
 }
 
 const TourneyRankWinnerComponent: FC<TourneyRankWinnerProps> = (props) => {
-  const { winnerData } = props
+  const { winnerData, onPress } = props
   const isPSLTourney = winnerData?.tournamentType === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
   const Content = (): JSX.Element | null => {
     if (winnerData.winnerPopupType === WinnerPopupType.TOURNAMENT_WINNER) {
       if (winnerData.ticket?.name) {
         return (
-          <CustomTouchableOpacity>
+          <CustomTouchableOpacity onPress={() => onPress(winnerData.ticket)}>
             <CustomImageBackground source={getImage('winner_ticket_bg')} style={styles.TicketImage}>
               <View style={styles.TicketInfoContainer}>
                 <CustomFastText style={styles.TournamentNameText} numberOfLines={1}>{winnerData.ticket?.name}</CustomFastText>

@@ -16,7 +16,7 @@ import {
   ModalType,
   SwipeModal
 } from '@components'
-import { GameVariants } from '@constants'
+import { GAME_LIST_TYPE, GameVariants, LOBBY_TYPE } from '@constants'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, TOURNAMENT_TYPE_MAP } from '@services'
 import { colors } from '@theme'
@@ -39,7 +39,7 @@ import { ImageStyle, View, ViewStyle } from 'react-native'
 import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import ViewShot from 'react-native-view-shot'
 import { PokerGameUtils } from '../../poker-table-main/utils'
-import { WinnerDataInterface, WinnerPopupType } from '../poker-modal-winner-popup/poker-modal-winner-popup.types.ts'
+import { WinnerDataInterface, WinnerPopupType, WinnerTicket } from '../poker-modal-winner-popup/poker-modal-winner-popup.types.ts'
 import { PokerModalWinnerPopupUtils } from '../poker-modal-winner-popup/poker-modal-winner-popup.utils.ts'
 import { FooterButton, FooterButtonProps, HandStrengthWinner, MegaSplash, PotWinner, TourneyRankWinner } from './components'
 
@@ -47,6 +47,7 @@ import { styles } from './poker-modal-winner-popup-new.styles'
 import { InitialWinnerDataNew, PokerModalWinnerPopupNewProps, PokerModalWinnerPopupNewRef } from './poker-modal-winner-popup-new.types'
 import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 import { useParentSattyListGraphQL } from '../../../home-tourney/use-tourney-list'
+import { useNavigation } from '@react-navigation/core'
 
 const NameGradient = memo(
   ({ style }: { style: ViewStyle }): JSX.Element => (
@@ -58,6 +59,33 @@ const NameGradient = memo(
     />
   )
 )
+
+const tourneyStatuses = ['ANNOUNCED', 'STARTING_NEXT', 'STARTING_LATER', 'STARTED', 'LATE_REG', 'FINISHED']
+
+const getParentTourney = (data, tourneyId) => {
+  const allTourneysLocal: TourneyType[] = []
+  if (data?.listTournamentsV2?.tournamentList) {
+    tourneyStatuses.forEach((tourneyStatus) => {
+      if (data.listTournamentsV2.tournamentList[tourneyStatus]) {
+        allTourneysLocal.push(...data.listTournamentsV2.tournamentList[tourneyStatus])
+      }
+    })
+
+    const selfTourney: TourneyType | undefined = allTourneysLocal?.find((tourney: TourneyType) => tourney.tourneyId === tourneyId)
+
+    let parent: TourneyType
+    for (const tourney of allTourneysLocal) {
+      if (selfTourney?.parentTournamentId === tourney.tourneyId) {
+        tourney.playerCount = tourney.playerCount + (tourney.totalRebuyCount || 0) + (tourney.totalReentryCount || 0)
+        tourney.lateRegEndTime = tourney.lateRegistrationEndTimeStamp || 0
+        tourney.isFinalDay = !tourney.parentTournamentId && tourney.isMultiDay
+        parent = tourney
+        return parent
+      }
+    }
+    return parent || {}
+  }
+}
 
 const RankComponent = memo(({ winnerData }: { winnerData: WinnerDataInterface }): JSX.Element | null => {
   if (winnerData.winnerPopupType !== WinnerPopupType.TOURNAMENT_WINNER || !winnerData?.rank || !winnerData?.participants) return null
@@ -162,6 +190,13 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
 
   const { winnerPopupSharingMessages, tournamentPrizePools } = store.AppStaticConfigStore.gameTableConfig
 
+  const onGraphQLQueryError = useRef(() => {
+    Logger.error('WinnerPopupNew::onGraphQLQueryError', new Error('Error in fetching tourney listing from tourney details'))
+  }).current
+  const tourneyLobby = (table as PokerTableViewNew).getTourneyLobby()
+  const { fetchParentSattyData } = useParentSattyListGraphQL(table.tourneyId, tourneyLobby, onGraphQLQueryError)
+  const navigation = useNavigation()
+
   const logoContainerStyle = useAnimatedStyle(() => ({
     opacity: sharing.value
   }))
@@ -234,35 +269,33 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
     }
   }, [table, store.isAppMinimized])
 
-  const show = useRef( async (data: WinnerDataInterface) => {
-    if (data?.isChildTournament && data?.ticket?.tournamentId) {
-      const tourneyLobby = (table as PokerTableViewNew).getTourneyLobby()
-      if (!tourneyLobby?.parentTourney?.serverUrl) {
-        const onGraphQLQueryError = useRef(() => {
-          Logger.error('WinnerPopupNew::onGraphQLQueryError', new Error('Error in fetching tourney listing from tourney details'))
-        }).current
+  const show = useCallback( async (data: WinnerDataInterface) => {
+    try {
+      if (data?.isChildTournament && (data?.ticketId || data.ticket?.tournamentId)) {
+        const response = await fetchParentSattyData()
+        const parentTourney = getParentTourney(response.data, table.tourneyId)
+        const parentServerUrl = parentTourney && parentTourney.serverUrl ? parentTourney?.serverUrl.split(';')[0] : ''
+        // Connect parent tournament's comm server in case satty and parent are on diff servers
+        if (parentServerUrl && parentServerUrl !== table.tourneyInfo?.serverUrl) {
+          const { zone, useSSL } = store.AppStateStore.ngeEnvironmentTourney ?? {}
+          store.AuthStore?.joinTourneyCommunicationServer(parentServerUrl, zone, useSSL)
+        }
 
-        const { fetchParentSattyData } = useParentSattyListGraphQL(tourneyLobby.tourneyId, tourneyLobby, onGraphQLQueryError)
-        await fetchParentSattyData()
+        const ticketWon: WinnerTicket = { ...parentTourney, isNGE: true }
+        ticketWon.name = parentTourney?.tourneyShortName || parentTourney?.tourneyName || 'Parent Tournament'
+        ticketWon.date = parentTourney?.startTime
+        ticketWon.serverUrl = parentServerUrl
+        data.ticket = ticketWon
       }
-      const { parentTourney } = tourneyLobby
-      const parentServerUrl = parentTourney?.serverUrl.split(';')[0]
-      // Connect parent tournament's comm server in case satty and parent are on diff servers
-      if (parentServerUrl !== tourneyLobby?.serverUrl) {
-        const { zone, useSSL } = store.AppStateStore.ngeEnvironmentTourney ?? {}
-        store.AuthStore?.joinTourneyCommunicationServer(parentServerUrl, zone, useSSL)
-      }
-
-      data.ticket.name = parentTourney?.tourneyShortName || parentTourney?.tourneyName || 'Parent Tournament'
-      data.ticket.date = parentTourney?.startTime
-      data.ticket.serverUrl = parentServerUrl
-      data.ticket.lobbyName = parentTourney?.lobbyName
+    } catch (e) {
+      Logger.error('WinnerPopupNew::showWinnerPopup', e)
     }
+
     setWinnerData({
       ...data,
       handStrength: getFormattedPokerHandStrengthByString(String(data?.handStrength || '')).handStrength
     })
-  }).current
+  }, [table])
 
   useEffect(() => {
     const { winnerPopupType, winAmount, ticket, bounty } = winnerData
@@ -406,6 +439,14 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
     sharing.value = 0
   }, [winnerData.winnerPopupType])
 
+  const navigateToTournament = (tourney) => {
+    navigation.navigate('HomeTourneyDetails', { tourney: {
+      ...tourney,
+      lobbyId: LOBBY_TYPE.TOURNEY,
+      listType: GAME_LIST_TYPE.TOURNAMENT
+    } })
+  }
+
   const WinnerPopup = useCallback(() => {
     const { handStrength, message, potAmount, winnerPopupType } = winnerData
 
@@ -414,7 +455,7 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
     } else if (potAmount && winnerPopupType === WinnerPopupType.BIG_POT) {
       return <PotWinner winnerData={winnerData} />
     } else if (winnerPopupType === WinnerPopupType.TOURNAMENT_WINNER) {
-      return <TourneyRankWinner winnerData={winnerData} />
+      return <TourneyRankWinner winnerData={winnerData} onPress={navigateToTournament} />
     } else if (winnerPopupType === WinnerPopupType.MEGA_SPLASH) {
       return <MegaSplash winnerData={winnerData} />
     }

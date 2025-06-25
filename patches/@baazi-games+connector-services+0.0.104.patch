@@ -1,0 +1,26 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts
+index 85d7472..b1533d8 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts
+@@ -38,11 +38,11 @@ async function processTableMessage(this: SfsConnector, response: any) {
+       prize: response.prize,
+       isBounty: false,
+       participants: response.totalTournamentParticipants,
+-      isChildTournament: response.prizeCoinTypeId === 8,
++      isChildTournament: response.prizeCoinTypeId === 8 || this.parseBool(response.parentTournamentData.tournamentId),
+       isSattyTicketRefund: this.parseBool(response.isSattyTicketRefund),
+       isPlayerBubbleProtected: this.parseBool(response.isPlayerBubbleProtected),
+       winnerPopupType,
+-      isNGE: true
++      isNGE: true,
+     }
+ 
+     if (winnerDetails.isChildTournament || winnerDetails.isSattyTicketRefund) {
+@@ -51,6 +51,7 @@ async function processTableMessage(this: SfsConnector, response: any) {
+       winnerDetails.serverUrl = this.parseString(response.parentTournamentData.serverUrl)
+       winnerDetails.lobbyName = this.parseString(response.parentTournamentData.roomName)
+       winnerDetails.tournamentId = this.parseInt(response.parentTournamentData.tournamentId)
++      winnerDetails.ticketId = this.parseInt(response.ticketId)
+     }
+     this.fireAnimationEvent('table-tournament-winner-popup-show', { ...winnerDetails })
+     this.fireAnimationEvent('table-deal-making-action-new-hide', {})
