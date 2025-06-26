@@ -7,7 +7,7 @@ import { useTheme } from '@theme'
 import { makeStyles } from './withdrawal-type.styles'
 import { observer } from 'mobx-react-lite'
 
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { fixedToDecimal, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { WithdrawLimitTable } from '../withdraw-limits-table'
 import { SVGS } from '@assets'
@@ -19,7 +19,6 @@ import { Breakup } from '../breakup'
 export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const {
     isVisible,
-    taxBreakup,
     onConfirm,
     instantWithdraw = {},
     normalWithdraw = {},
@@ -31,10 +30,10 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     instantAvailableCount,
     isInstantWithdrawLimitExhausted,
     isInstantWithdrawLimitUnavailable,
-    taxes,
     withdrawalCountLimits,
     isInstantUsed,
-    isInstantWithdrawDisabled
+    isInstantWithdrawDisabled,
+    tdsPercentage
   } = props
 
   const instantLimits = withdrawalCountLimits?.instant
@@ -44,6 +43,24 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const styles = makeStyles(colors, isDark)
 
   const [mode, setMode] = useState(selectedMethod)
+
+  const taxes = fixedToDecimal( mode === WithdrawalType.INSTANT ? instantWithdraw.tds : normalWithdraw.tds, 2, true, true)
+  const taxBreakup = [
+    {
+      info: 'TDS Exempted Limit',
+      value: Math.max(0, mode === WithdrawalType.INSTANT ? instantWithdraw.nonTaxableAmount : normalWithdraw.nonTaxableAmount)
+    },
+    {
+      info: 'Taxable Amount',
+      value: mode === WithdrawalType.INSTANT ? instantWithdraw.taxableAmount : normalWithdraw.taxableAmount
+    },
+    {
+      info: `TDS on Winnings @${tdsPercentage || 30}%`,
+      value: mode === WithdrawalType.INSTANT ? instantWithdraw.tds : normalWithdraw.tds,
+      isNegative: (mode === WithdrawalType.INSTANT ? instantWithdraw.tds : normalWithdraw.tds) > 0
+    }
+  ]
+
   const [isTaxCollapsed, setTaxCollapsed] = useState(true)
   const isTaxesBreakupExpanded = useRef(false)
   const [isWithdrawLimitTableCollapsed, setIsWithdrawLimitTableCollapsed] = useState(true)
@@ -52,7 +69,13 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const withdrawCountLimitThreshold = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawCountLimitThreshold || 3
   const standardWithdrawDesc =
     store.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.standard?.desc || 'Processed by the end of next calendar day'
-  const { isStandardWithdrawalChargable, normalFreeMonthlyWithdrawCount, normalFreeMonthlyWithdrawConsumedCount, tdsBonusWithdrawCheck, aicWithdrawData } = store.WithDrawStore
+  const {
+    isStandardWithdrawalChargable,
+    normalFreeMonthlyWithdrawCount,
+    normalFreeMonthlyWithdrawConsumedCount,
+    tdsBonusWithdrawCheck,
+    aicWithdrawData
+  } = store.WithDrawStore
   const withdrawModeCommonProps = {
     instantMaxCount,
     instantAvailableCount,
@@ -94,9 +117,12 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     return { applicableFeeRate, applicableFeeAmount, finalFeeRate, finalFeeAmount, amount: normalWithdraw.amount }
   }
 
+  console.log(getNormalWithdrawDetails(), getInstantWithdrawDetails())
+
   const isStandardWithdrawDisable = () => withdrawalCountLimits && standardLimits?.least_available?.available < 1
 
-  const isInstantWithdrawDisable = () => isInstantWithdrawLimitExhausted || instantLimits?.least_available?.available < 1 || isInstantWithdrawDisabled
+  const isInstantWithdrawDisable = () =>
+    isInstantWithdrawLimitExhausted || instantLimits?.least_available?.available < 1 || isInstantWithdrawDisabled
 
   const onProceed = () => {
     onConfirm(mode === WithdrawalType.INSTANT, isTaxesBreakupExpanded.current)
@@ -143,13 +169,11 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
           <Icon name={'table-drawer-table-settings'} size={18} color={colors.palette.redF27} />
         </CustomView>
         <CustomText style={styles.ViewWithdrawCountText}>{'View your withdrawal count break down'}</CustomText>
-        {isDark
-          ? (
-            <SVGS.CaretDownWhite height={8} width={8} style={!isWithdrawLimitTableCollapsed && styles.CaretUp} />
-          )
-          : (
-            <SVGS.CaretDown height={8} width={8} style={!isWithdrawLimitTableCollapsed && styles.CaretUp} />
-          )}
+        {isDark ? (
+          <SVGS.CaretDownWhite height={8} width={8} style={!isWithdrawLimitTableCollapsed && styles.CaretUp} />
+        ) : (
+          <SVGS.CaretDown height={8} width={8} style={!isWithdrawLimitTableCollapsed && styles.CaretUp} />
+        )}
       </CustomTouchableOpacity>
       <Collapsible collapsed={isWithdrawLimitTableCollapsed}>
         <WithdrawLimitTable containerStyle={styles.WithdrawLimitsTable} withdrawCountLimitThreshold={withdrawCountLimitThreshold} />
@@ -211,7 +235,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
       <CustomButton
         testID={'withdraw-type-withdraw-button'}
         onPress={onProceed}
-        title={`WITHDRAW ${mode === WithdrawalType.INSTANT ? '₹' + withdrawDetails.amount : ''}`}
+        title={`WITHDRAW ${'₹' + withdrawDetails.amount}`}
         type="solid"
         style={styles.WithdrawButton}
         titleStyle={styles.WithdrawButtonText}
@@ -222,24 +246,22 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     </CustomView>
   )
 
-  return isOpenedFromFTW
-    ? (
-      renderContent
-    )
-    : (
-      <SwipeModal
-        tag={'CashierWithdrawFundsBreakupModal'}
-        onBackdropPress={onModalClose}
-        onModalOpening={onModalOpen}
-        onModalHide={onModalClose}
-        showHeader={false}
-        animationOffset={-350}
-        isVisible={isVisible}
-        containerStyle={styles.ModalContainer}
-        enableSwipe={true}
-        modalType={ModalType.ANIMATED}
-      >
-        {renderContent}
-      </SwipeModal>
-    )
+  return isOpenedFromFTW ? (
+    renderContent
+  ) : (
+    <SwipeModal
+      tag={'CashierWithdrawFundsBreakupModal'}
+      onBackdropPress={onModalClose}
+      onModalOpening={onModalOpen}
+      onModalHide={onModalClose}
+      showHeader={false}
+      animationOffset={-350}
+      isVisible={isVisible}
+      containerStyle={styles.ModalContainer}
+      enableSwipe={true}
+      modalType={ModalType.ANIMATED}
+    >
+      {renderContent}
+    </SwipeModal>
+  )
 })

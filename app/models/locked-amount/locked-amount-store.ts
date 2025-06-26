@@ -49,7 +49,7 @@ export const LockedAmountModel = types
     getWithDrawableBalance: flow(function* () {
       self.isWithdrawableBalanceLoading = true
       try {
-        const data = yield Api.getWithDrawableBalanceV2()
+        const data = yield Api.getWithDrawableBalanceV1()
         const { msg = {} } = data
 
         self.depositAmount = msg?.depositAmount

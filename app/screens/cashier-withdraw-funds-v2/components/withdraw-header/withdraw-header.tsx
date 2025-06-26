@@ -1,20 +1,20 @@
-import React, { ReactElement, useState } from 'react'
-import { observer } from 'mobx-react-lite'
-import { BetterInput, CustomButton, CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { SVGS } from '@assets'
-import { useTheme } from '@theme'
-import { makeStyles } from './withdraw-header.styles'
-import { useStores } from '@models'
-import { Keyboard, View } from 'react-native'
-import { convertNumberToCommasKLC, formatNumber, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { ACCOUNT_STATUS, DIALOG_STATE, WithdrawType } from '@constants'
-import { TdsApplicableComponent } from '../tds-applicable-component'
-import { PopUpForWithdrawLimits } from '../pop-up-withdraw-limits'
-import { Summary } from '../../../cashier-balance-details/components/summary/summary'
-import Collapsible from 'react-native-collapsible'
-import { Divider } from '../divider'
+import { BetterInput, CustomButton, CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { config } from '@config'
+import { ACCOUNT_STATUS, DIALOG_STATE, WithdrawType } from '@constants'
+import { useStores } from '@models'
+import { useTheme } from '@theme'
+import { addCommasToNumber, convertNumberToCommasKLC, formatNumber, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { observer } from 'mobx-react-lite'
+import React, { ReactElement, useState } from 'react'
+import { Keyboard, View } from 'react-native'
+import Collapsible from 'react-native-collapsible'
+import { Summary } from '../../../cashier-balance-details/components/summary/summary'
 import DailyTransactionLimitProgress from '../daily-transaction-limit-progress/daily-transaction-limit-progress'
+import { Divider } from '../divider'
+import { PopUpForWithdrawLimits } from '../pop-up-withdraw-limits'
+import { TdsApplicableComponent } from '../tds-applicable-component'
+import { makeStyles } from './withdraw-header.styles'
 
 interface withdrawStateType {
   type: WithdrawType
@@ -29,10 +29,12 @@ export type WithdrawHeaderProps = {
   withdrawalAmount: string
   setWithdrawalAmount: FunctionType
   onClickWithdraw: FunctionType
+  setIsInfoModalVisible?: (value: boolean) => void
+  tdsExemptedCurrentBalance: number
 }
 
 export const WithdrawHeader = observer((props: WithdrawHeaderProps) => {
-  const { screenId, withdrawState, withdrawalAmount, setWithdrawalAmount, onClickWithdraw } = props
+  const { screenId, withdrawState, withdrawalAmount, setWithdrawalAmount, onClickWithdraw, setIsInfoModalVisible, tdsExemptedCurrentBalance } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -184,7 +186,7 @@ export const WithdrawHeader = observer((props: WithdrawHeaderProps) => {
           <View style={styles.WithdrawalAvailableBalance}>
             <CustomText style={styles.WithdrawalAvailableBalanceText3}>Withdrawable Balance</CustomText>
             <CustomTouchableOpacity onPress={openBalanceSummary}>
-              <Icon name={'info-icon-cashier'} size={16} style={styles.InfoIcon} color={colors.palette.greyA2}  />
+              <Icon name={'info-icon-cashier'} size={16} style={styles.InfoIcon} color={colors.palette.greyA2} />
             </CustomTouchableOpacity>
           </View>
           <CustomText style={styles.WithdrawableBalance}>₹{convertNumberToCommasKLC(withdrawableAmount, false, true)}</CustomText>
@@ -192,30 +194,46 @@ export const WithdrawHeader = observer((props: WithdrawHeaderProps) => {
 
         <CustomView style={styles.WithdrawalInputBoxContainer}>
           <CustomView testID="cashier-withdraw-funds-enter-amount" style={styles.WithdrawInputContainer}>
-            <BetterInput
-              maxLength={8}
-              onChangeText={onChangeWithdrawalAmount}
-              onSubmitEditing={() => {
-                Keyboard.dismiss()
-              }}
-              placeholderStyle={styles.placeHolderStyle}
-              value={commaSepratedAmount}
-              containerStyle={[
-                styles.WithdrawInput,
-                !isInvalidBank &&
-                (isExhaustedWithdrawCounts()
-                  ? styles.WithdrawLimitExhaustedBorder
-                  : isLowWithdrawCounts() && styles.WithdrawLimitLowCountBorder)
-              ]}
-              style={styles.InputStyle}
-              isUnderline={false}
-              placeholder={`Min. Amount ₹${minimumWithdrawAllowed}`}
-              isAnimationRequired={false}
-              keyboardType="number-pad"
-              leftIcon={withdrawalAmount ? '₹' : ''}
-              onFocus={() => setIsInputFocused(true)}
-              onBlur={() => setIsInputFocused(false)}
-            />
+            <CustomView style={[
+              styles.WithdrawInputSubContainer,
+              tdsExemptedCurrentBalance <= 0 && styles.WithdrawInputSubContainerNoTDS
+            ]}>
+              <BetterInput
+                maxLength={8}
+                onChangeText={onChangeWithdrawalAmount}
+                onSubmitEditing={() => {
+                  Keyboard.dismiss()
+                }}
+                placeholderStyle={styles.placeHolderStyle}
+                value={commaSepratedAmount}
+                containerStyle={[
+                  styles.WithdrawInput,
+                  !isInvalidBank &&
+                  (isExhaustedWithdrawCounts()
+                    ? styles.WithdrawLimitExhaustedBorder
+                    : isLowWithdrawCounts() && styles.WithdrawLimitLowCountBorder)
+                ]}
+                style={styles.InputStyle}
+                isUnderline={false}
+                placeholder={`Min. Amount ₹${minimumWithdrawAllowed}`}
+                isAnimationRequired={false}
+                keyboardType="number-pad"
+                leftIcon={withdrawalAmount ? '₹' : ''}
+                onFocus={() => setIsInputFocused(true)}
+                onBlur={() => setIsInputFocused(false)}
+              />
+              {tdsExemptedCurrentBalance > 0 && (
+                <CustomView style={styles.TDSNoteContainer}>
+                  <View style={styles.TDSNoteTextContainer}>
+                    <CustomText style={styles.TDSNoteText}>TDS free withdrawals upto</CustomText>
+                    <CustomTouchableOpacity onPress={() => setIsInfoModalVisible?.(true)}>
+                      <Icon name={'info-icon-cashier'} size={16} style={styles.InfoIcon} color={colors.palette.greyA2} />
+                    </CustomTouchableOpacity>
+                  </View>
+                  <CustomText style={styles.TDSBalance}>₹{addCommasToNumber(tdsExemptedCurrentBalance)}</CustomText>
+                </CustomView>
+              )}
+            </CustomView>
             {!isInvalidBank && (
               <>
                 {renderWithdrawLimitValidations()}
