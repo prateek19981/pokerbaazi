@@ -1,3 +1,7 @@
+export const bottomTabsDesignConfig = {
+  isRound: true
+}
+
 export const bottomTabsConfigV2 = {
   tabs: [
     { name: 'Home' },
@@ -35,6 +39,22 @@ export const bottomTabsConfigV4 = {
     { name: 'Home' },
     { name: 'PokerTV' },
     { name: 'MoneyMaker' },
+    { name: 'Cashier' },
+    { name: 'More' }
+  ],
+  tabsFree: [
+    { name: 'Home' },
+    { name: 'LearnPoker' },
+    { name: 'Cashier' },
+    { name: 'More' }
+  ]
+}
+
+export const bottomTabsConfigV5 = {
+  tabs: [
+    { name: 'Home' },
+    { name: 'PokerTV' },
+    { name: 'PokerShots' },
     { name: 'Cashier' },
     { name: 'More' }
   ],

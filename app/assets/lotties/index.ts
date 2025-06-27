@@ -203,6 +203,7 @@ export const Lotties = {
   FooterPokerTv: { uri: 'footer_poker_tv_v2.lottie' },
   FooterLearnPoker: { uri: 'footer_learn_poker.lottie' },
   FooterPokerShots: { uri: 'footer_poker_shots.lottie' },
+  PokerShotsV2: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/poker-shots/pokershot.lottie` },
   NPSHomeLight: { uri: 'nps_active.lottie' },
   NPSHomeDark: { uri: 'nps_inactive.lottie' },
 

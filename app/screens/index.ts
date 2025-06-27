@@ -245,6 +245,7 @@ export const AllScreens = [
   'PokerSchoolIntro',
   'NPS',
   'NpsStoriesList',
+  'PokerShots',
   // NPS Winners
   'NPSDailyWinners',
   'NPSSearchDailyWinners',
@@ -331,6 +332,8 @@ const getScreenResource = (key: ScreenType): JSX.Element | null => {
       return require('./game-career-skill-leaderboard/game-career-skill-leaderboard').GameCareerSkillLeaderboard
     case 'LobbyWinners':
       return require('./lobby-winners/lobby-winners').LobbyWinners
+    case 'PokerShots':
+      return require('./poker-shots/poker-shots').PokerShots
 
     // Poker TV
     case 'PokerTvHome':

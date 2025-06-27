@@ -35,7 +35,12 @@ export const lobbyDrawerConfig = Device.isFull
             icon: 'icon-line-pokershots',
             label: 'Pokershots 2.0',
             redirectionType: 'SCREEN',
-            redirectionParams: { redirectionUrl: 'PokerShots' },
+            redirectionParams: {
+              redirectionUrl: 'PokerShots',
+              extraParams: {
+                showBackButton: true
+              }
+            },
             showNewTag: true
           },
           {

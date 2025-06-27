@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import WebView from 'react-native-webview'
 import { observer } from 'mobx-react-lite'
@@ -14,11 +14,13 @@ import { AppNavigator as PokerShotAppNavigator } from '@baazi-games/poker-shots/
 import { AppConfig as PokerShotsConfig } from '@baazi-games/poker-shots/app/services'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { MESSAGE_TYPE } from '@constants'
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
 
 interface PokerShotsProps {
   route?: {
     params: {
       screenName?: string
+      showBackButton?: boolean
     }
   }
 }
@@ -27,9 +29,14 @@ export const PokerShots = observer((props: PokerShotsProps) => {
   const store = useStores()
   const navigation = useNavigation()
 
+  const currentTabBarHeight = (() => { try { return useBottomTabBarHeight() ?? 0 } catch { return 0 } })()
+
+  const [tabBarHeight, setTabBarHeight] = useState(currentTabBarHeight)
+
   const enabledV2 = store.AppStaticConfigStore.pokershotConfig?.enabledV2 || false
 
-  const { screenName = '' } = props.route?.params || {}
+  const { screenName = '', showBackButton = false} = props.route?.params || {}
+  const [value, setValue] = useState(showBackButton)
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -93,6 +100,7 @@ export const PokerShots = observer((props: PokerShotsProps) => {
         initApi: false,
         ErrorHandler: ErrorHandler,
         partnerName: 'PokerBaazi',
+        showBackButton: showBackButton,
         extraConfig: { careerScreenName: 'DrawerMyCareer' },
         onMessage: handlePokerShotEvents
       })
@@ -103,12 +111,19 @@ export const PokerShots = observer((props: PokerShotsProps) => {
     initializePokerShots()
   }, [])
 
+  useFocusEffect(
+    useCallback(() => {
+      setValue(showBackButton)
+      setTabBarHeight(currentTabBarHeight)
+    }, [showBackButton, currentTabBarHeight])
+  )
+
   return useMemo(() => {
     if (enabledV2) {
       return (
         <View style={styles.Container}>
           <View style={styles.WebView}>
-            <PokerShotAppNavigator initPokerStack={false} />
+            <PokerShotAppNavigator showBackButton={value} tabBarHeight={tabBarHeight} initPokerStack={false} />
           </View>
         </View>
       )
@@ -141,5 +156,5 @@ export const PokerShots = observer((props: PokerShotsProps) => {
         </View>
       )
     }
-  }, [uri, enabledV2])
+  }, [uri, enabledV2, value, tabBarHeight])
 })

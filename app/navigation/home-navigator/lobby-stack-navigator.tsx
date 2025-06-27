@@ -94,8 +94,9 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore): JSX.Element =
       return (
         <LobbyTabs.Screen
           key={tabItem.name}
-          name="PokerShots"
-          component={Screens.PokerShots}
+          name="PokerShotsBottomTab"
+          getComponent={() => getScreen('PokerShots')}
+          initialParams={{ showBackButton: false }}
           options={{ ...getTabOptions(FooterTabsMain.PokerShots, null), ...(tabItem.options || {}) }}
           listeners={mainTabBarListeners}
         />
@@ -218,7 +219,7 @@ const LobbyTabsNavigator = !Device.isFull
   : observer((props) => {
     const store = useStores()
 
-    const homeBottomTabs = store.AppStaticConfigStore.bottomTabsConfigV3.tabs || DEFAULT_TABS
+    const homeBottomTabs = store.AppStaticConfigStore.bottomTabsConfigV5.tabs || DEFAULT_TABS
 
     return (
       <LobbyTabs.Navigator
@@ -518,7 +519,7 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="Missions" getComponent={() => Screens.Missions} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="BadBeatCounter" getComponent={() => Screens.BadBeatCounter} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="MyBadBeatList" getComponent={() => Screens.MyBadBeatList} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PokerShots" getComponent={() => Screens.PokerShots} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerShots" getComponent={() => getScreen('PokerShots')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="TutorialStartScreen" getComponent={() => Screens.TutorialStartScreen} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="OfcPromotionScreen" component={Screens.OfcPromotionScreen} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="AllOfcPromotions" component={Screens.AllOfcScreen} options={styles.mainScreenConfig} />

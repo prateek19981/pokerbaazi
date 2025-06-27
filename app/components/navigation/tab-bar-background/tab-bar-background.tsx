@@ -20,6 +20,7 @@ const TabBarBackgroundComponent: React.FunctionComponent<TabBarBackgroundProps> 
   const { isDark } = useTheme()
   const store = useStores()
   const { tabItem } = props
+  const { isRound } = store.AppStaticConfigStore.bottomTabsDesignConfig
   React.useEffect(() => {
     store.NPSStore.setActiveTabData(tabItem)
   }, [tabItem])
@@ -28,7 +29,7 @@ const TabBarBackgroundComponent: React.FunctionComponent<TabBarBackgroundProps> 
     ? darkColors.bottomTabNavigatorBackgroundColor
     : colors.bottomTabNavigatorBackgroundColor
 
-  if (!Device.isFree) {
+  if (!Device.isFree && isRound) {
     return (
       <View style={[styles.tabBarNormalView, { backgroundColor }]}>
         <CustomImage

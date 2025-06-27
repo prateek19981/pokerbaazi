@@ -255,14 +255,13 @@ export const FooterTabsMain: TabItemsData = {
     key: 'my-career'
   },
   PokerShots: {
-    iconActive: 'footer-poker-shots-inactive',
-    iconInactive: 'footer-poker-shots-inactive',
+    iconActive: 'pokershots-active',
+    iconInactive: 'pokershots-inactive',
     label: 'Pokershots',
     key: 'poker-shots',
-    isDark: true,
     isLottie: true,
-    lottieLight: Lotties.FooterPokerShots,
-    lottieDark: Lotties.FooterPokerShots,
+    lottieLight: Lotties.PokerShotsV2,
+    lottieDark: Lotties.PokerShotsV2,
     lottieSpeed: 1,
     lottieStyle: {
       height: 20,
