@@ -118,6 +118,9 @@ export const LobbyStackNavigatorFree = !Device.isFree
           <LobbyFreeStack.Screen name="PokerTvVideosList" getComponent={() => getScreen('PokerTvVideosList')} options={styles.mainScreenConfig} />
           <LobbyFreeStack.Screen name="PokerTvCategories" getComponent={() =>  getScreen('PokerTvCategories')} options={styles.mainScreenConfig} />
           <LobbyFreeStack.Screen name="PokerTvSeriesGroup" getComponent={() => getScreen('PokerTvSeriesGroup')} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="PokerTvDiscover" getComponent={() => getScreen('PokerTvDiscover')} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="PokerTvDiscoverResults" getComponent={() => getScreen('PokerTvDiscoverResults')} options={styles.mainScreenConfig} />
+          <LobbyFreeStack.Screen name="PokerTvPlayersScreen" getComponent={() => getScreen('PokerTvPlayersScreen')} options={styles.mainScreenConfig} />
 
         </LobbyFreeStack.Navigator>
         <ActiveTableBadge />
