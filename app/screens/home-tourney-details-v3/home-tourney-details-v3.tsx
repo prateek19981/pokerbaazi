@@ -163,15 +163,6 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
   const shouldShowTicketAvailability =
     !!tourneyTickets?.length && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(userTournamentStatus)
 
-  const buttonDisabled = [
-    TOURNEY_DETAILS_STATUS.ANNOUNCED,
-    TOURNEY_DETAILS_STATUS.FINISHED,
-    TOURNEY_DETAILS_STATUS.ALLOTING_SEAT,
-    TOURNEY_DETAILS_STATUS.SEATING,
-    TOURNEY_DETAILS_STATUS.CANCELLED,
-    TOURNEY_DETAILS_STATUS.REGISTERED,
-    TOURNEY_DETAILS_STATUS.TICKET_UNAVAILABLE
-  ].includes(userTournamentStatus)
   const canUserRegister = [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG, TOURNEY_DETAILS_STATUS.BUY_CHIPS].includes(
     userTournamentStatus
   )
@@ -441,7 +432,6 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
                     shouldShowTicketAvailability={shouldShowTicketAvailability}
                     buttonDetails={buttonDetails}
                     onButtonPress={onButtonPress}
-                    buttonDisabled={buttonDisabled}
                     canUserRegister={canUserRegister}
                     isUserError={store?.AppStateStore?.isPokerBreakEnabled || store?.AppStateStore?.isAccountBlocked}
                     isBonusChipsAllowed={isPromoBalanceAllowed}

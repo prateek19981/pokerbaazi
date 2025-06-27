@@ -75,7 +75,10 @@ export enum TOURNEY_DETAILS_STATUS {
   CANCELLED = 10,
   REGISTERED = 11,
   TICKET_UNAVAILABLE = 12, // Ticket Unavailable
-  PSL_TICKET_CLAIM = 999 // to handle PSL specific case when ticket is not claimed
+  DISABLED_USER = 13, // Ticket Unavailable
+  PSL_TICKET_CLAIM = 999, // to handle PSL specific case when ticket is not claimed
+
+  REGISTER_REQUEST_IN_PROCESS = 10001 // to handle PSL specific case when registration request getting timed out
 }
 
 export enum TOURNEY_MESSAGES {
@@ -140,26 +143,27 @@ export const TourneyListPresetsDark = {
 export type TTourneyDetailsPreset = {
   label: string
   backgroundColor: string
+  disabled: boolean
 }
 
-export const TourneyDetailsPresets: {
-  [key: string]: TTourneyDetailsPreset
-} = {
-  0: { label: translate('tourney.announced'), backgroundColor: colors.palette.green0F },
-  1: { label: translate('tourney.register'), backgroundColor: colors.palette.blue04 },
-  2: { label: translate('tourney.unregister'), backgroundColor: colors.palette.redC5 },
-  3: { label: translate('tourney.joinMyTable'), backgroundColor: colors.palette.blue04 },
-  4: { label: translate('tourney.lateReg'), backgroundColor: colors.palette.green0F },
-  5: { label: translate('tourney.observeTable'), backgroundColor: colors.palette.blue04 },
-  6: { label: translate('tourney.finished'), backgroundColor: colors.palette.redC5 },
-  7: { label: translate('tourney.allotingSeat'), backgroundColor: colors.palette.redC5 },
-  8: { label: translate('tourney.seating'), backgroundColor: colors.palette.orange },
-  9: { label: translate('tourney.buyChips'), backgroundColor: colors.palette.green0F },
-  10: { label: translate('tourney.cancelled'), backgroundColor: colors.palette.redC5 },
-  11: { label: translate('tourney.registered'), backgroundColor: colors.palette.green0F },
-  12: { label: translate('tourney.ticketUnavailable'), backgroundColor: colors.palette.redC5 },
-  13: { label: translate('tourney.disabledUser'), backgroundColor: colors.palette.grayE9E },
-  999: { label: translate('tourney.pslClaimTicket'), backgroundColor: colors.palette.blue04 } // to handle PSL specific case when ticket is not claimed
+export const TourneyDetailsPresets: { [key: string]: TTourneyDetailsPreset } = {
+  [TOURNEY_DETAILS_STATUS.ANNOUNCED]: { label: translate('tourney.announced'), backgroundColor: colors.palette.green0F, disabled: true },
+  [TOURNEY_DETAILS_STATUS.REGISTER]: { label: translate('tourney.register'), backgroundColor: colors.palette.blue04, disabled: false  },
+  [TOURNEY_DETAILS_STATUS.UNREGISTER]: { label: translate('tourney.unregister'), backgroundColor: colors.palette.redC5, disabled: false },
+  [TOURNEY_DETAILS_STATUS.JOIN_MY_TABLE]: { label: translate('tourney.joinMyTable'), backgroundColor: colors.palette.blue04, disabled: false },
+  [TOURNEY_DETAILS_STATUS.LATE_REG]: { label: translate('tourney.lateReg'), backgroundColor: colors.palette.green0F, disabled: false },
+  [TOURNEY_DETAILS_STATUS.OBSERVE_TABLE]: { label: translate('tourney.observeTable'), backgroundColor: colors.palette.blue04, disabled: false },
+  [TOURNEY_DETAILS_STATUS.FINISHED]: { label: translate('tourney.finished'), backgroundColor: colors.palette.redC5, disabled: true },
+  [TOURNEY_DETAILS_STATUS.ALLOTING_SEAT]: { label: translate('tourney.allotingSeat'), backgroundColor: colors.palette.redC5, disabled: true },
+  [TOURNEY_DETAILS_STATUS.SEATING]: { label: translate('tourney.seating'), backgroundColor: colors.palette.orange, disabled: true },
+  [TOURNEY_DETAILS_STATUS.BUY_CHIPS]: { label: translate('tourney.buyChips'), backgroundColor: colors.palette.green0F, disabled: false },
+  [TOURNEY_DETAILS_STATUS.CANCELLED]: { label: translate('tourney.cancelled'), backgroundColor: colors.palette.redC5, disabled: true },
+  [TOURNEY_DETAILS_STATUS.REGISTERED]: { label: translate('tourney.registered'), backgroundColor: colors.palette.green0F, disabled: true },
+  [TOURNEY_DETAILS_STATUS.TICKET_UNAVAILABLE]: { label: translate('tourney.ticketUnavailable'), backgroundColor: colors.palette.redC5, disabled: true },
+  [TOURNEY_DETAILS_STATUS.DISABLED_USER]: { label: translate('tourney.disabledUser'), backgroundColor: colors.palette.gray5B, disabled: false },
+  [TOURNEY_DETAILS_STATUS.PSL_TICKET_CLAIM]: { label: translate('tourney.pslClaimTicket'), backgroundColor: colors.palette.blue04, disabled: false }, // to handle PSL specific case when ticket is not claimed
+
+  [TOURNEY_DETAILS_STATUS.REGISTER_REQUEST_IN_PROCESS]: { label: translate('tourney.registrationRequestPending'), backgroundColor: colors.palette.orange, disabled: true } //  to handle PSL specific case when registration request getting timed out
 }
 
 export enum ESkillScorePlayerType {

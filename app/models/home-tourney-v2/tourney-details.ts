@@ -138,7 +138,26 @@ const tourneyDetailsViews = (self) => ({
     const { isEnabled, isPSLWorkAroundEnabled } = self.rootStore.AppStaticConfigStore.pslConfig ?? {}
     const isPSL = self.room?.tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
     return isEnabled && isPSLWorkAroundEnabled && isPSL
+  },
+
+  get isRegistrationStuckTournament(): boolean {
+    const { registrationStuckTourneyIds = [], registrationStuckTourneyTypeIds = [] } = self.rootStore.AppStaticConfigStore.tournamentConfig ?? {}
+    const tournamentId = Number(self.dynamicLobbyData.tournamentId)
+    return registrationStuckTourneyIds?.includes(tournamentId) || registrationStuckTourneyTypeIds?.includes(self.room?.tournamentTypeId)
+  },
+
+  get isRegistrationRequestPending(): boolean {
+    if (self.isRegistrationStuckTournament) {
+      const tournamentId = Number(self.dynamicLobbyData.tournamentId)
+      const { stuckRegisterRequestInterval = 0 } = self.rootStore.AppStaticConfigStore.tournamentConfig ?? {}
+      const tourneyLastRegisterRequestTimestamp = self.rootStore.AppStateStore.fsUserData.tourneyRegisterRequest?.[tournamentId]
+      if (tourneyLastRegisterRequestTimestamp + stuckRegisterRequestInterval > Date.now()) {
+        return true
+      }
+    }
+    return false
   }
+
 })
 
 const tourneyDetailsHooks = (self) => ({
@@ -397,7 +416,7 @@ const tourneyDetailsActions = (self) => ({
       /**
        * ##WORKAROUND## [must be handled in BE in future]
        * if tournament is PSL change user status to ticket unavailable
-       * if all tickets exausted
+       * if all tickets exhausted
       */
       if (self.shouldApplyPSLWorkaround) {
         const blackListStatus = [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG, TOURNEY_DETAILS_STATUS.BUY_CHIPS]
@@ -408,6 +427,10 @@ const tourneyDetailsActions = (self) => ({
           data.userTournamentStatus = TOURNEY_DETAILS_STATUS.PSL_TICKET_CLAIM
         }
       }
+      if ([TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(data.userTournamentStatus) && self.isRegistrationRequestPending) {
+        data.userTournamentStatus = TOURNEY_DETAILS_STATUS.REGISTER_REQUEST_IN_PROCESS
+      }
+
       self.setData({ userTourneyStatusData: data })
     }
   },
@@ -839,8 +862,36 @@ const tourneyDetailsActions = (self) => ({
       }
       yield self.joinTourneyLobby({ from: 'setTourneyRegistration', timestamp: Date.now() })
       const userTournamentStatus: number = self.userTourneyStatusData?.userTournamentStatus || 1
-      const toRegister =
-        action === REGISTER_ACTION.REGISTER && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(userTournamentStatus)
+      const toRegister = action === REGISTER_ACTION.REGISTER && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(userTournamentStatus)
+      if (self.isRegistrationStuckTournament){
+        const tournamentId = Number(self.dynamicLobbyData.tournamentId)
+        if (toRegister) {
+          self.rootStore.AppStateStore.updateTourneyRegisterTimestamp(tournamentId, Date.now())
+          self.setData({
+            userTourneyStatusData: {
+              ...(self.userTourneyStatusData || {}),
+              userTournamentStatus: TOURNEY_DETAILS_STATUS.REGISTER_REQUEST_IN_PROCESS
+            }
+          })
+
+          self.room.registerTourney(
+            self.roomName,
+            method,
+            toRegister,
+            userTournamentStatus === TOURNEY_DETAILS_STATUS.LATE_REG,
+            self.userTourneyStatusData?.isUserBurstOut,
+            buyinAmount,
+            ticketId
+          )
+
+          self.getTourneyTickets()
+          self.getUserTourneyStatus()
+          return
+        } else {
+          self.rootStore.AppStateStore.updateTourneyRegisterTimestamp(tournamentId, 0)
+        }
+      }
+
       const response = yield self.room.registerTourney(
         self.roomName,
         method,

@@ -1085,6 +1085,15 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     }
   },
 
+  updateTourneyRegisterTimestamp: (tournamentId: number, timestamp: number): void => {
+    self.updateUserFireStoreData({
+      tourneyRegisterRequest: {
+        ...(self.fsUserData?.tourneyRegisterRequest || {}),
+        [tournamentId]: timestamp
+      }
+    })
+  },
+
   clearAppStateData: (): void => {
     self.appSessionCount = 0
     self.lastSessionTimeStamp = 0

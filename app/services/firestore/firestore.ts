@@ -139,6 +139,7 @@ export type FirestoreUserDataType = {
     }
   }
   pokerTvVideoRecommendation?: number
+  tourneyRegisterRequest?: { [key: number]: number }
 }
 export type FirestoreUserDataTypeKeys = keyof FirestoreUserDataType
 

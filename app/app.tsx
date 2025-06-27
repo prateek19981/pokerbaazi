@@ -37,7 +37,7 @@ import {
   ErrorHandler,
   ConnectorService,
   getNewFirebaseToken,
-  getDecodedTokenResult,
+  getDecodedTokenResult
 } from '@services'
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
@@ -64,7 +64,8 @@ LogBox.ignoreLogs([
   'new NativeEventEmitter',
   'Non-serializable values were found in the navigation state',
   'POP_TO_TOP',
-  'firebase.perf.HttpMetric'
+  'firebase.perf.HttpMetric',
+  'SFS2X'
 ])
 
 let NetworkLogsComponent = null

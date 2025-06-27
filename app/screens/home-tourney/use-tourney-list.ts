@@ -305,7 +305,7 @@ interface IUseTourneyMetaDetailFromIdType {
 
 interface UseTourneyMetaDetailsGraphQLType {
   tournament?: TourneyMetaDataType
-  fetchMetaData: () => void
+  fetchMetaData: () => Promise<void>
   fetchingMeta: boolean
   metaError: boolean
 }

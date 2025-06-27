@@ -12,7 +12,7 @@ import {
   Icon,
   StateRestrictNudge
 } from '@components'
-import { TOURNEY_LIST_STATUS, TourneyDetailsPresets, TTourneyDetailsPreset } from '@constants'
+import { TOURNEY_DETAILS_STATUS, TOURNEY_LIST_STATUS, TourneyDetailsPresets, TTourneyDetailsPreset } from '@constants'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import React, { FC } from 'react'
@@ -45,7 +45,6 @@ interface FooterProps {
   shouldShowTicketAvailability: boolean
   buttonDetails: TTourneyDetailsPreset
   onButtonPress: () => void
-  buttonDisabled: boolean
   canUserRegister: boolean
   isBonusChipsAllowed: boolean
   isBreak?: boolean
@@ -72,7 +71,6 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
     shouldShowTicketAvailability,
     buttonDetails,
     onButtonPress,
-    buttonDisabled,
     canUserRegister,
     isUserError,
     isBonusChipsAllowed,
@@ -86,7 +84,7 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
 
   const buttonLabel = `${buttonDetails?.label} `
 
-  const isAllottingSeat = isBreak && buttonDetails?.label === TourneyDetailsPresets[7].label
+  const isAllottingSeat = isBreak && buttonDetails?.label === TourneyDetailsPresets[TOURNEY_DETAILS_STATUS.ALLOTING_SEAT].label
 
   const stateRestrictionInfo = canUserRegister
     ? store.AppStateStore.getUserStateRestrictedInfo('TOURNAMENT_LOBBY')
@@ -169,7 +167,7 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
                     { backgroundColor: isUserError || isRestricted ? colors.palette.greyE9E : buttonDetails.backgroundColor }
                   ]}
                   onPress={onButtonPress}
-                  disabled={buttonDisabled || isUserError || isRestricted}
+                  disabled={buttonDetails.disabled || isUserError || isRestricted}
                 >
                   <CustomText style={styles.ButtonTriggerTableText}>
                     {buttonLabel}
@@ -186,7 +184,7 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
                       )
                       : null}
                   </CustomText>
-                  {!buttonDisabled
+                  {!buttonDetails.disabled
                     ? (
                       <Icon name={'ios-arrow-forward'} style={styles.ArrowIcon} size={16} color={colors.palette.white} />
                     )
