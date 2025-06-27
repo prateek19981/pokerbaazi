@@ -14,14 +14,6 @@ export enum SortByEnum {
   PRIZE_HIGH_TO_LOW = 'Prize: High to Low'
 }
 
-export const category = {
-  lateRegistration: { label: 'Last Registration', defaultValue: false },
-  upcoming: { label: 'Last Registration', defaultValue: false },
-  started: { label: 'Last Registration', defaultValue: false },
-  finished: { label: 'Last Registration', defaultValue: false },
-  hideSatellites: { label: 'Last Registration', defaultValue: false }
-}
-
 export const defaultTourneyFilterValues = {
   sortBy: SortByEnum.TIME_ASCENDING,
   gameTypeTexas: false,
@@ -137,7 +129,8 @@ export const HomeTourneyFilterModel = types
         return true
       }
       return (
-        item.tourneyShortName.toLowerCase().includes(self.searchText.toLowerCase()) ||
+        item.tourneyShortName?.toLowerCase().includes(self.searchText?.toLowerCase()) ||
+        item.tourneyName?.toLowerCase().includes(self.searchText?.toLowerCase()) ||
         String(item.tourneyId) === self.searchText
       )
     },
