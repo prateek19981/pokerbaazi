@@ -83,7 +83,7 @@ export const QualifierItem: FC<QualifierItemProps> = (props) => {
   const subtitle = moment(item?.startTime).format('D MMM YYYY, HH:mm')
 
   return (
-    <CustomPressable style={styles.QualifierItemWrap} disabled={isDisabled} onPress={onTourneyPress}>
+    <CustomPressable style={styles.QualifierItemWrap} onPress={onTourneyPress}>
       <CustomImageBackground source={itemBg} imageStyle={styles.QualifierItemBg}>
         <CustomView style={styles.QualifierItem}>
           <CustomView style={styles.QualifierItemTextWrap}>
