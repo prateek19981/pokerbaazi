@@ -22,6 +22,7 @@ export const PSLQualiferInfoWidgetItem = observer((props: IPSLQualiferInfoWidget
   const isPSLRegistrationOpen = latestOpenQualifier && Date.now() > regStartTimeStamp
   const isQualifierActive = isQualifierStarted && !isQualifierEnded
   const totalTickets = userTickets?.total ?? 0
+  const completedTickets = userTickets?.completed ?? 0
 
   const subTitle = latestOpenQualifier ?  `${latestOpenQualifier.status === 'LATE_REG' ? 'started on' : 'begins on'}  ${isQualifierActive ? moment(latestOpenQualifier.startTime).format(DATE_FORMAT.MMM_D_YYYY) : ''}` : ''
   const qualifierInfoTitle = isPSLRegistrationOpen
@@ -31,7 +32,7 @@ export const PSLQualiferInfoWidgetItem = observer((props: IPSLQualiferInfoWidget
   const qualifierInfoDate = isPSLRegistrationOpen
     ? moment(latestOpenQualifier.startTime).format(DATE_FORMAT.MMM_D_YYYY)
     : moment(regStartTimeStamp).format(DATE_FORMAT.MMM_D_YYYY)
-  const ticketUsageText = `0/${totalTickets} Tickets Used`
+  const ticketUsageText = `${completedTickets}/${totalTickets} Tickets Used`
 
   return (
     <CustomView style={styles.CenteredView}>

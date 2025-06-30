@@ -3,7 +3,7 @@ import { CustomImage, CustomPressable, CustomText, CustomView, Icon } from '@com
 import { styles } from './psl-ticket-status-item.styles'
 import { colors } from '@theme'
 import { TextStyle, ViewStyle } from 'react-native'
-import { DATE_FORMAT, getDateDifference } from '@services'
+import { DATE_FORMAT, getDateDifference, Logger } from '@services'
 import moment from 'moment'
 import { getImage } from '@assets'
 import { onPSLButtonAction } from '../../../../helpers'
@@ -32,11 +32,18 @@ const DefaultTicketConfig: TicketConfig = {
   textColorStyle: {}
 }
 
-const getTickets = (completedCount: number, registeredCount: number, unusedCount: number): TicketConfig[] => [
-  ...Array(completedCount).fill(CompletedTicketConfig),
-  ...Array(registeredCount).fill(RegisteredTicketConfig),
-  ...Array(unusedCount).fill(DefaultTicketConfig)
-]
+const getTickets = (completedCount: number, registeredCount: number, unusedCount: number): TicketConfig[] => {
+  try {
+    return [
+      ...Array(completedCount).fill(CompletedTicketConfig),
+      ...Array(registeredCount).fill(RegisteredTicketConfig),
+      ...Array(unusedCount).fill(DefaultTicketConfig)
+    ]
+  } catch (error) {
+    Logger.error(`PSLTicketStatusWidget::getTickets error, tickets - ${completedCount} | ${registeredCount} | ${unusedCount}`, error)
+    return []
+  }
+}
 
 const TicketStatusLabels = [
   { text: 'Completed', bgColorStyle: styles.CompletedTicketBgColor },
@@ -68,7 +75,7 @@ export const PSLTicketStatusWidget: FC<IPSLTicketStatusWidget> = ({
 
   const renderTickets = (item: TicketConfig, index: number): React.JSX.Element => (
     <CustomView style={[styles.TicketView, item.bgColorStyle]} key={`${index}`}>
-      <CustomText style={[styles.TicketText, item.textColorStyle]}>T1</CustomText>
+      <CustomText style={[styles.TicketText, item.textColorStyle]}>{`T${index + 1}`}</CustomText>
       <CustomView style={styles.MaskedTicketView}>
         <CustomView style={[styles.TicketCrop, item.topCropStyle]}>
           {item.showIcon ? <Icon name={'tick-icon'} size={11} color={colors.palette.blue06} /> : <></>}

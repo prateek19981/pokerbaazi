@@ -65,7 +65,7 @@ const ImageHeader: FC<IImageHeaderProps> = (props) => {
   }, [])
 
   return (
-    <Reanimated.View style={styles.ImageHeaderContainer}>
+    <Reanimated.View style={styles.ImageHeaderContainer} pointerEvents={'box-none'}>
       <Reanimated.Image style={[styles.ImageHeaderContainer, translateStyle]} source={getImage('psl_main_banner')} />
       <CustomPressable onPress={downloadPSLHandbook} style={[styles.HandBookWrap, translateStyle]}>
         <CustomText style={styles.HandBookText}>Handbook</CustomText>

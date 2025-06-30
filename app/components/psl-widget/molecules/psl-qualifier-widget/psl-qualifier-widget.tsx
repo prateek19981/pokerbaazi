@@ -1,6 +1,6 @@
 import { getImage } from '@assets'
 import { CustomImageBackground, CustomPressable, CustomText, CustomView, PSLQualifierStatusBadge } from '@components'
-import { PSL_WIDGET_STATE, useStores } from '@models'
+import { IPSLUserTickets, PSL_WIDGET_STATE, useStores } from '@models'
 import { isPlainObject, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import moment from 'moment'
 import React, { useCallback, JSX } from 'react'
@@ -24,6 +24,13 @@ const SERVER_DATE_FORMAT = 'YYYY-MM-DD HH:mm:ss'
 const UI_DATE_FORMAT = 'MMM D'
 
 const formatDate = (date: string): string => moment(date, SERVER_DATE_FORMAT).format(UI_DATE_FORMAT)
+
+const isValidCount = (x: number): boolean => typeof x === 'number' && x >= 0 && !Number.isNaN(x)
+
+const hasValidTicketCount = (userTickets: IPSLUserTickets): boolean => {
+  if (!userTickets?.completed) return false
+  return [userTickets.registered, userTickets.completed, userTickets.unused, userTickets.total].every(isValidCount)
+}
 
 export const PSLQualifierWidget = ({ isPSLHome = true }: IPSLQualifierWidgetProps): JSX.Element => {
   const store = useStores()
@@ -97,7 +104,7 @@ export const PSLQualifierWidget = ({ isPSLHome = true }: IPSLQualifierWidgetProp
     if (widgetState === PSL_WIDGET_STATE.POST_QUALIFIER) {
       return <PSLAuctionRankItem />
     }
-    if (userTickets?.completed) {
+    if (hasValidTicketCount(userTickets)) {
       return (
         <PSLTicketStatusWidget
           completedTickets={userTickets?.completed}
