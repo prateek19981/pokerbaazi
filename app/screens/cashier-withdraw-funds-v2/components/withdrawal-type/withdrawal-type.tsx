@@ -72,7 +72,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     const applicableFeeAmount = instantWithdraw.feeAmount
     let finalFeeRate = instantWithdraw.discountRateApplicableOnFee
     let finalFeeAmount = instantWithdraw.discountAmountApplicableOnFee
-    if (instantWithdraw.isFeeWaived || instantWithdraw.isEligibleForFtw) {
+    if (instantWithdraw.isFeeWaived || instantWithdraw.isEligibleForDailyFirstFreeWithdrawal) {
       finalFeeRate = 0
       finalFeeAmount = 0
     } else if (instantWithdraw.discountRateApplicableOnFee) {
@@ -87,7 +87,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     const applicableFeeAmount = normalWithdraw.feeAmount
     let finalFeeRate = normalWithdraw.discountRateApplicableOnFee
     let finalFeeAmount = normalWithdraw.discountAmountApplicableOnFee
-    if (normalWithdraw.isFeeWaived || normalWithdraw.isEligibleForFtw) {
+    if (normalWithdraw.isFeeWaived || normalWithdraw.isEligibleForDailyFirstFreeWithdrawal) {
       finalFeeRate = 0
       finalFeeAmount = 0
     }

@@ -51,10 +51,10 @@ interface TransactionSummaryProps {
   onPressNeedHelp: FunctionType
   onBackButtonPress: FunctionType
   requestedAmount: number
-  tdsBonusWithdrawCheck: {
+  tdsBonusWithdrawCheck: Array<[WithdrawalType, {
     isApplied: boolean
     amount: number
-  }
+  }]>
 }
 
 export const TransactionSummary = (props: TransactionSummaryProps) => {
@@ -225,7 +225,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
           </CustomView>
         </CustomView>
       </CustomView>
-      {tdsBonusWithdrawCheck?.isApplied && !(modeType === WithdrawalType.INSTANT && tdsBonusWithdrawCheck?.amount <= 0) && <TdsBonus containerStyle={styles.TdsBonusStyle} isStandardWithdraw={modeType === WithdrawalType.NORMAL} bonusAmount={tdsBonusWithdrawCheck.amount} isSuccess={statusType === WithdrawPaymentStatus.SUCCESS} primaryTextStyle={styles.TdsPrimaryTextStyle}/>}
+      {tdsBonusWithdrawCheck[modeType]?.isApplied && !(tdsBonusWithdrawCheck[modeType]?.amount <= 0) && <TdsBonus containerStyle={styles.TdsBonusStyle} isStandardWithdraw={modeType === WithdrawalType.NORMAL} bonusAmount={tdsBonusWithdrawCheck[modeType]?.amount} isSuccess={statusType === WithdrawPaymentStatus.SUCCESS} primaryTextStyle={styles.TdsPrimaryTextStyle}/>}
     </CustomView>
   )
 
@@ -312,7 +312,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
             )}
           </CustomView>
           <CustomText style={styles.Description}>{statusSubTitle}</CustomText>
-          {modeType !== WithdrawalType.NORMAL && tdsBonusWithdrawCheck.isApplied && statusType === WithdrawPaymentStatus.SUCCESS && tdsBonusWithdrawCheck.amount > 0 && <TdsBonusAnimation bonusAmount={tdsBonusWithdrawCheck.amount}/>}
+          {tdsBonusWithdrawCheck[modeType].isApplied && tdsBonusWithdrawCheck[modeType].amount > 0 && <TdsBonusAnimation bonusAmount={tdsBonusWithdrawCheck[modeType].amount}/>}
           {RenderAmountDetails()}
 
           <CustomTouchableOpacity onPress={onClickViewDetails} style={styles.ViewDetailsContainer}>

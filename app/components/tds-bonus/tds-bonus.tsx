@@ -23,7 +23,7 @@ export const TdsBonus: React.FC<TdsBonusProps> = (props: TdsBonusProps) => {
     <CustomLinearGradient colors={gradientColors} useAngle={true} angle={180} style={[styles.Container, containerStyle]}>
       <CustomView style={styles.Row}>
         <CustomText style={[styles.PrimaryText, primaryTextStyle]}>TDS Refund</CustomText>
-        <CustomText style={[isStandardWithdraw ? styles.StandardText : styles.Amount, amountStyle]}>{isStandardWithdraw && !isTdsCalculated ? 'To be calculated' : `₹${bonusAmount}`}</CustomText>
+        <CustomText style={[isStandardWithdraw ? styles.StandardText : styles.Amount, amountStyle]}>{`₹${bonusAmount}`}</CustomText>
       </CustomView>
       <CustomText style={styles.SecondaryText}>{isSuccess ? 'Amount credited in PB wallet ' : 'Amount will be credited in PB wallet'}</CustomText>
     </CustomLinearGradient>

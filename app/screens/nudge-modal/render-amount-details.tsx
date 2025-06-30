@@ -225,15 +225,13 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
 
               <CustomView style={[styles.TextContainer, styles.AlignCenter]}>
                 <CustomText style={[styles.feeApplicableText, styles.FeeApplicableColor]}>
-                  {isTdsDeducted(transaction?.paymentStatus) ? 'TDS Deducted' : 'TDS Applicable'}
+                  {'TDS Deducted'}
                 </CustomText>
                 <CustomText style={styles.feeAmountText}>
-                  {transaction?.processType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus)
-                    ? 'To be calculated'
-                    : '\u20B9' + transaction?.tdsAmount}
+                  {'\u20B9' + transaction?.tdsAmount}
                 </CustomText>
               </CustomView>
-              {transaction?.processType === WithdrawalType.INSTANT || isSuccess || isTdsDeducted(transaction?.paymentStatus)
+              {isSuccess
                 ? (
                   <CustomView style={styles.TDSDetails}>
                     <CustomView style={[styles.TDSDetailsWrapper, styles.MarginBottom10]}>
@@ -253,32 +251,15 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
                 : null}
             </CustomView>
             {transaction?.tdsBonus?.isApplied && <TdsBonus isStandardWithdraw={transaction?.processType === WithdrawalType.NORMAL} containerStyle={styles.TdsBonusInstantStyle} bonusAmount={transaction?.tdsBonus?.amount} isSuccess={isSuccess} isTdsCalculated={isTdsDeducted(transaction?.paymentStatus)}/>}
-            {transaction?.processType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus)
-              ? (
-                <CustomView style={[styles.TdsApplicable, transaction?.tdsBonus?.isApplied && styles.MarginTopNone]}>
-                  <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} color={colors.palette.greyA2} />
-                  <CustomText style={styles.TdsText}>
-                    TDS will be calculated as per your tax ledger at the time of processing your request
-                  </CustomText>
-                </CustomView>
-              )
-              : null}
-
-            {isTdsDeducted(transaction?.paymentStatus) || transaction?.processType === WithdrawalType.INSTANT
-              ? (
-                <CustomView style={[styles.TextContainer, styles.TotalAmountContainer, transaction?.tdsBonus?.isApplied && styles.MarginTopNone]}>
-                  <CustomText style={[styles.feeApplicableText, styles.TotalAmountPaid]}>
-                    {!isTdsDeducted(transaction?.paymentStatus) && transaction?.processType === WithdrawalType.NORMAL
-                      ? 'Net Payable'
-                      : 'Net Paid'}
-                  </CustomText>
-                  <CustomText style={[styles.feeAmountText, styles.MarginTop4]}>
-                    {'\u20B9'}
-                    {transaction?.paidAmount}
-                  </CustomText>
-                </CustomView>
-              )
-              : null}
+            <CustomView style={[styles.TextContainer, styles.TotalAmountContainer, transaction?.tdsBonus?.isApplied && styles.MarginTopNone]}>
+              <CustomText style={[styles.feeApplicableText, styles.TotalAmountPaid]}>
+                {'Net Paid'}
+              </CustomText>
+              <CustomText style={[styles.feeAmountText, styles.MarginTop4]}>
+                {'\u20B9'}
+                {transaction?.paidAmount}
+              </CustomText>
+            </CustomView>
           </View>
         )
         : null}

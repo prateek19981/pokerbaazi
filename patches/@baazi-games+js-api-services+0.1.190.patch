@@ -1,0 +1,188 @@
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/post-withdraw-amount-v4.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-withdraw-amount-v4.ts
+new file mode 100644
+index 0000000..a871d7f
+--- /dev/null
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-withdraw-amount-v4.ts
+@@ -0,0 +1,78 @@
++import ApiService from '../network/api-service'
++import { config } from '../config'
++import { API_OK, API_PATH } from '../network/api-constants'
++
++export class PostWithdrawAmountV4 implements BaseApiHandler {
++  /**
++   * Function to invoke POST API to check withdraw amount for v4
++   */
++  async invoke(payload: ObjectInterface): Promise<APIResult> {
++    const result = await ApiService.getInstance().post(
++      API_PATH.CHANGE_WITHDRAW_CHECK_V4,
++      payload,
++      {
++        baseURL: config.TRANSACTION_API,
++        transformResponse: this.transformResponse,
++      },
++    )
++    const { kind = '', data = {} } = result
++    if (kind === API_OK) {
++      return { kind, msg: data }
++    } else {
++      throw new Error(result)
++    }
++  }
++
++  transformResponse = (result): WithdrawAmountV4Response => {
++    if (typeof result === 'string' || result instanceof String) {
++      result = JSON.parse(`${result}`)
++    }
++    const data = result?.response?.data || {}
++    return {
++      tdsRequired: data.tds_required || false,
++      taxableAmount: data.taxable_amount || 0,
++      nonTaxableAmount: data.non_taxable_amount || 0,
++      tds: data.tds || 0,
++      fee: data.fee || 0,
++      exemptedAmount: data.exempted_amount || 0,
++      tdsPercent: data.tds_percent || 0,
++      feePercent: data.fee_percent || 0,
++      feeApplicableAmount: data.fee_applicable_amount || 0,
++      tdsBonus: {
++        isApplied: data.tds_bonus?.is_applied || false,
++        amount: data.tds_bonus?.amount || 0
++      },
++      instant: {
++        discountRateApplicableOnFee: data.instant?.discount_rate_applicable_on_fee || 0,
++        rateOfFee: data.instant?.rate_of_fee || 0,
++        feeAmount: data.instant?.fee_amount || 0,
++        isFeeWaived: data.instant?.is_fee_waived || false,
++        amount: data.instant?.amount || 0,
++        discountAmountApplicableOnFee: data.instant?.discount_amount_applicable_on_fee || 0,
++        isEligibleForDailyFirstFreeWithdrawal: data.instant?.is_eligible_for_daily_first_free_withdrawal || false,
++        tdsBonus: {
++          isApplied: data.instant?.tds_bonus?.is_applied || false,
++          amount: data.instant?.tds_bonus?.amount || 0
++        },
++        tds: data.instant?.tds || 0,
++        taxableAmount: data.instant?.taxable_amount || 0,
++        nonTaxableAmount: data.instant?.non_taxable_amount || 0,
++      },
++      normal: {
++        discountRateApplicableOnFee: data.normal?.discount_rate_applicable_on_fee || 0,
++        rateOfFee: data.normal?.rate_of_fee || 0,
++        feeAmount: data.normal?.fee_amount || 0,
++        isFeeWaived: data.normal?.is_fee_waived || false,
++        amount: data.normal?.amount || 0,
++        discountAmountApplicableOnFee: data.normal?.discount_amount_applicable_on_fee || 0,
++        tdsBonus: {
++          isApplied: data.normal?.tds_bonus?.is_applied || false,
++          amount: data.normal?.tds_bonus?.amount || 0
++        },
++        tds: data.normal?.tds || 0,
++        taxableAmount: data.normal?.taxable_amount || 0,
++        nonTaxableAmount: data.normal?.non_taxable_amount || 0,
++      }
++    }
++  }
++}
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+index cc50e0f..968962e 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+@@ -189,6 +189,7 @@ export const API_PATH = {
+   DEPOSIT_PAYMENT_V4: '/v4/user/payment/deposit',
+   CHANGE_WITHDRAW_CHECK: '/user/payment/withdraw-check',
+   CHANGE_WITHDRAW_CHECK_V2: '/v2/user/payment/withdraw-check',
++  CHANGE_WITHDRAW_CHECK_V4: '/v4/user/payment/withdraw-check',
+   RETRIEVE_PAYMENT_STATUS_V2: '/v2/user/payment/status',
+   RETRIEVE_PAYMENT_STATUS: '/user/payment/status',
+   INITIATE_KYC: '/user/kyc/invoid-init',
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api.ts b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+index 1b2e2e7..79919d1 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+@@ -179,6 +179,7 @@ import { GetEarnedRewardsForMissions } from "../api-invokes/get-earned-rewards-f
+ import { WithdrawAmountV2 } from '../api-invokes/withdraw-amount-v2'
+ import { GetWithdrawLimitsV2 } from '../api-invokes/get-withdraw-limits-v2'
+ import { PostWithdrawAmountV2 } from '../api-invokes/post-withdraw-amount-v2'
++import { PostWithdrawAmountV4 } from '../api-invokes/post-withdraw-amount-v4'
+ import { GetCashierBalancesV2 } from '../api-invokes/get-cashier-balances-v2'
+ import { GetWithdrawableBalanceV2 } from '../api-invokes/get-withdrawable-balance-v2'
+ import { GetLockedAmountV2 } from '../api-invokes/get-locked-amount-v2'
+@@ -469,7 +470,6 @@ export class Api {
+     return new PostRaiseRequest().invoke(payload, transformResponse)
+   }
+ 
+-
+   /**
+    * Get Cashier balances
+    * @param payload
+@@ -1011,6 +1011,13 @@ export class Api {
+     return new PostWithdrawAmountV2().invoke(payload)
+   }
+ 
++  /**
++   * Put deposit limit data V4
++   */
++  static async postWithdrawAmountV4(payload: WithdrawAmountRequest): Promise<APIResult> {
++    return new PostWithdrawAmountV4().invoke(payload)
++  }
++
+   /**
+    * to request OTP on mobile
+    */
+diff --git a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+index 7425143..684d385 100644
+--- a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
++++ b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+@@ -491,6 +491,53 @@ interface WithdrawAmountResponse {
+   rateOfInstantWithdrawalFee: number
+ }
+ 
++interface WithdrawAmountV4Response {
++  tdsRequired: boolean
++  taxableAmount: number
++  nonTaxableAmount: number
++  tds: number
++  fee: number
++  exemptedAmount: number
++  tdsPercent: number
++  feePercent: number
++  feeApplicableAmount: number
++  tdsBonus: {
++    isApplied: boolean
++    amount: number
++  }
++  instant: {
++    discountRateApplicableOnFee: number
++    rateOfFee: number
++    feeAmount: number
++    isFeeWaived: boolean
++    amount: number
++    discountAmountApplicableOnFee: number
++    isEligibleForDailyFirstFreeWithdrawal: boolean
++    tdsBonus: {
++      isApplied: boolean
++      amount: number
++    }
++    tds: number
++    taxableAmount: number
++    nonTaxableAmount: number
++  }
++  normal: {
++    discountRateApplicableOnFee: number
++    rateOfFee: number
++    feeAmount: number
++    isFeeWaived: boolean
++    amount: number
++    discountAmountApplicableOnFee: number
++    tdsBonus: {
++      isApplied: boolean
++      amount: number
++    }
++    tds: number
++    taxableAmount: number
++    nonTaxableAmount: number
++  }
++}
++
+ interface ReferralListResponse {
+   referralList: {
+     referralName: string
