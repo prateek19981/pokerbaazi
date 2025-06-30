@@ -1,0 +1,30 @@
+#!/usr/bin/env sh
+echo "Checking commit message"
+
+MESSAGE="$(cat $1)"
+
+TYPE="(FEAT|FIX|REFACTOR|BUMP|PATCH|DOCS|STYLE|TEST|OPTI|BUILD): "
+JIRA_TICKET_ID="(NGEB|GJM|PT|PLAT)-[0-9]+ - "
+TASK_DESCRIPTION="[A-Z].*$"
+
+NORMAL_COMMIT_PATTERN="^$TYPE$JIRA_TICKET_ID$TASK_DESCRIPTION"
+BUILD_COMMIT_PATTERN="^BUILD: [0-9]+\.[0-9]+\.[0-9]+\+(release|staging-test|staging-prod)\.(hard|soft)"
+
+echo "$NORMAL_COMMIT_PATTERN"
+echo "$BUILD_COMMIT_PATTERN"
+
+if ! [[ $MESSAGE =~ $NORMAL_COMMIT_PATTERN ]] && ! [[ $MESSAGE =~ $BUILD_COMMIT_PATTERN ]];
+then
+  echo " "
+  echo "🚨 Wrong commit message! 😕"
+  echo "Commit message should follow the following template"
+  echo "-"
+  echo "✅ <Task Type>: <Jira Ticket Id> - <Commit message in sentence case>"
+  echo "✅ The order should be exactly same as template"
+  echo "✅ Make sure all the casing are correct"
+  echo "✅ Make sure all the spacing are correct"
+  echo "✅ Example => FEAT: NGEB-1111 - Added login button"
+  echo "-"
+  echo "Your commit message was: $MESSAGE"
+  exit 1
+fi
