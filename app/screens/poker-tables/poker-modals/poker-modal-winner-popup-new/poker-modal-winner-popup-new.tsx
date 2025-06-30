@@ -271,7 +271,7 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
 
   const show = useCallback( async (data: WinnerDataInterface) => {
     try {
-      if (data?.isChildTournament && (data?.ticketId || data.ticket?.tournamentId)) {
+      if (data?.isChildTournament && data?.ticketId) {
         const response = await fetchParentSattyData()
         const parentTourney = getParentTourney(response.data, table.tourneyId)
         const parentServerUrl = parentTourney && parentTourney.serverUrl ? parentTourney?.serverUrl.split(';')[0] : ''

@@ -1273,7 +1273,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           participants: gameState.isSng ? 0 : participants,
           isChildTournament,
           tournamentType: table?.tourneyLobby?.dynamicLobbyData?.tournamentTypeId,
-          ticket: tournamentId
+          ticket: ticketId
             ? {
               name: ticketTournamentName,
               date: ticketTournamentStartTime,
