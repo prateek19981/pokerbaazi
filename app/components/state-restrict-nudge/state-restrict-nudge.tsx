@@ -22,7 +22,7 @@ export const StateRestrictNudge: React.FC<Props> = (props) => {
   const { title, subTitle, isDark, style, isRestricted } = props
   const styles = makeStyles(isDark, isRestricted)
   const store = useStores()
-  const { locationPermissionBlocked } = store.AuthStore
+  const { locationPermissionBlocked, isLocationRequired } = store.AuthStore
   const appState = useRef(AppState.currentState)
 
   const onOpenSettingPress = useRef(() => {
@@ -57,7 +57,9 @@ export const StateRestrictNudge: React.FC<Props> = (props) => {
             }
           }
         }
-        checkForLocationPermissionAfterForeGround()
+        if (isLocationRequired) {
+          checkForLocationPermissionAfterForeGround()
+        }
       }
       appState.current = nextAppState
     })
