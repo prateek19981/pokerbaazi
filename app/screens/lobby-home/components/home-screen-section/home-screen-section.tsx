@@ -15,6 +15,7 @@ import { SharedValue } from 'react-native-reanimated'
 import { HomeScreenOfcRewards } from '../home-screen-ofc-rewards'
 import { HomeScreenPoyLeaderboard } from '../home-screen-poy-leaderboard'
 import { AicHomeStrip, AicHomeTile } from '../home-screen-aic'
+import { TNChangesTile } from '../home-screen-tn-changes'
 
 export interface HomeScreenSectionProps {
   section: HomeSectionType
@@ -78,6 +79,9 @@ const HomeScreenSectionComponent: FC<HomeScreenSectionProps> = (props) => {
 
       case HOME_SECTIONS.AIC_TILE:
         return (<AicHomeTile/>)
+
+      case HOME_SECTIONS.TN_CHANGES_TILE:
+        return (<TNChangesTile section={section} customMainTitleStyle={section.mainTitleStyle} />)
 
       case HOME_SECTIONS.COPYRIGHT:
       case HOME_SECTIONS.TEXT_ONLY:

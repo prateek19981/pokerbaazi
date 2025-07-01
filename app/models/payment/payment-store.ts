@@ -381,7 +381,6 @@ const paymentActions = (self) => ({
       const limitParams = self.rootStore.UserStore.userPartialBanned ? { with_deposit_limits: true } : {}
       const payload = { txn_id: txnId, ...limitParams }
       const result = yield Api.getPaymentStatus(payload)
-      console.log(result)
       self.paymentStatusInfo = { ...result.msg[0], txnId, error: false }
       if (juspayResponse && juspayResponse?.errorMessage === UserActions.USER_ABORTED) {
         self.paymentStatusInfo = { ...result.msg[0], txnId, error: false, paymentStatus: PaymentStatus.FAILED, status: PaymentStatus.FAILED }
@@ -442,14 +441,19 @@ const paymentActions = (self) => ({
     self.deductGstInTwoParts = data.deductGstInTwoParts
   },
 
+  updateIsAmountSuggestionDetailsFetched: (value) => {
+    self.isAmountSuggestionDetailsFetched = value
+  },
+
   getAddCashAmountSuggestions: flow(function *(aic = false) {
     try {
+      self.isAmountSuggestionDetailsFetched = false
       const payload = aic ? { aic: true } : {}
       const result = yield Api.getAddCashAmountSuggestionsV2(payload)
       result?.msg && self.updateDepositLimits(result?.msg)
-    } catch {
-      Logger.log(`Get payment status error: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
-      // no need to show error as we are getting default value form static config
+      self.isAmountSuggestionDetailsFetched = true
+    } catch (error){
+      self.rootStore.onApiError({ error, defaultError: 'defaultErrorMessages', sentryLogText: 'getAddCashAmountSuggestions' })
     }
   }),
 
@@ -760,5 +764,6 @@ export const PaymentModel = types
     selectedAicPackage: {} as AicPackageType,
     aicMembershipAmount: 0,
     useWalletBalanceForAic: false,
-    isAicMembershipAdded: false
+    isAicMembershipAdded: false,
+    isAmountSuggestionDetailsFetched: false
   }))

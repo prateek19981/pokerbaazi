@@ -1083,7 +1083,9 @@ export const AllImages = [
   'avatar_placeholder',
   'psl_winner_trophy',
   'psl_icon_dark',
-  'psl_icon_light'
+  'psl_icon_light',
+
+  'image_club_union'
 ] as const
 export type ImageType = (typeof AllImages)[number]
 
@@ -2120,6 +2122,8 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'psl_team_entry': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-team-entry.webp`)
     case 'psl_assured_reward': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-assured-reward.webp`)
     case 'psl_location': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-location.webp`)
+
+    case 'image_club_union': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/club-union.webp`)
 
     default: return null
   }

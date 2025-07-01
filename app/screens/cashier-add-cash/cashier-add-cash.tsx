@@ -34,8 +34,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const [isVisible, setVisible] = useState(false)
   const [fetchingDepositLimits, setFetchingDepositLimits] = useState(false)
   const [isDepositLoading, setIsDepositLoading] = useState(false)
+  const [isAddCashDataLoading, setIsAddCashDataLoading] = useState(true)
 
-  const { paymentStatusInfo, selectedPaymentMode, kycStatus, depositLimits, getAddCashAmountSuggestions, updatedAicMembershipData, setUseWalletBalanceForAic } = store.PaymentStore
+  const { paymentStatusInfo, selectedPaymentMode, kycStatus, depositLimits, getAddCashAmountSuggestions, updatedAicMembershipData, setUseWalletBalanceForAic, isAmountSuggestionDetailsFetched } = store.PaymentStore
   const { personalInformation, isUpdatingProfileDetails, isKycDone, getCashierRelatedData, userPartialBanned } = store.UserStore
   const { pokerBreakStatus, pokerBreakEndTime, setRgStatus } = store.ResponsibleGamingStore.PokerBreakStore
   const { limitPerDay, limitPerWeek, limitPerMonth } = store.ResponsibleGamingStore.DepositLimitStore
@@ -113,6 +114,12 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     store.ResponsibleGamingStore.PokerBreakStore.getFireStoreData()
   }, [userFirestoreData])
 
+  const getAddCashData = async () => {
+    setIsAddCashDataLoading(true)
+    await getAddCashAmountSuggestions()
+    setIsAddCashDataLoading(false)
+  }
+
   useEffect(() => {
     (async (): Promise<void> => {
       setLoadingStatus(true)
@@ -121,7 +128,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       if (!personalInformation.firstName || personalInformation.firstName === 'none') {
         await store.UserStore.getProfileDetails(ScreenId, ['personal_info'])
       }
-      const promise = [ getCashierRelatedData(), getCashierData(), getAddCashAmountSuggestions(), getPromoCodes(ScreenId, 'all', true)]
+      const promise = [ getCashierRelatedData(), getCashierData(), getAddCashData(), getPromoCodes(ScreenId, 'all', true)]
       if (aicMemberData?.aicMember && isAicRenewEnabled && shouldFetchAicPackageData) promise.push(getAicPackageList())
 
       await Promise.all(promise)
@@ -129,9 +136,15 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     })()
   }, [])
 
+  useEffect(() => {
+    if (!isAddCashDataLoading && !isAmountSuggestionDetailsFetched) {
+      navigation.goBack()
+    }
+  }, [isAmountSuggestionDetailsFetched, isAddCashDataLoading])
+
   const fetchLatestDepositLimits = async (): Promise<void> => {
     setFetchingDepositLimits(true)
-    await store.PaymentStore.getAddCashAmountSuggestions()
+    await getAddCashData()
     setFetchingDepositLimits(false)
   }
 
