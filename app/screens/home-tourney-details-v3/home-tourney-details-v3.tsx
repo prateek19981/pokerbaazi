@@ -148,7 +148,8 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     isTourneyOnBreak = false,
     registerCoinTypes = [],
     totalBuyin = 0,
-    isBubbleProtectionAllowed = false
+    isBubbleProtectionAllowed = false,
+    tourneyStartTimestamp = 0
   } = dynamicLobbyData
 
   const discountData: ITourneySubscriptionData = tourneyDetails?.discountData
@@ -440,6 +441,8 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
                     isTicketOnly={registerCoinTypes?.length === 1 && registerCoinTypes[0] === COIN_TYPE.TICKET}
                     isLoading={userTourneyStatusLoading}
                     hasStatusError={userTourneyStatusError}
+                    tourneyStartTimestamp={tourneyStartTimestamp}
+                    isLateReg={userTournamentStatus === TOURNEY_DETAILS_STATUS.LATE_REG}
                   />
                 </>
               )

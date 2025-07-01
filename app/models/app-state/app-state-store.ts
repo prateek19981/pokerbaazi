@@ -247,7 +247,14 @@ type AppStateActionsType = ModelActions & {
   updateAppSessionCount: () => void
   setAppSessionCount: (value: number, force?: boolean) => void
   updateAoFBuyInCount: () => void
-  showRGModal: (isDark: boolean, errorCode?: number, smallBlind?: string, bigBlind?: string, miniGameType?: string, animate?: boolean) => void
+  showRGModal: (
+    isDark: boolean,
+    errorCode?: number,
+    smallBlind?: string,
+    bigBlind?: string,
+    miniGameType?: string,
+    animate?: boolean
+  ) => void
   hideRGModal: () => void
   shouldShowRGModal: () => boolean
   isRgErrorCode: (error: number) => boolean
@@ -303,7 +310,11 @@ type AppStateActionsType = ModelActions & {
   setLinkingHandled: (value: boolean) => void
   clearAppStateData: () => void
   clearTournamentAwardDetails: () => void
-  getUserStateRestrictedInfo: (screen?: StateRestrictionScreen) => StateRestriction
+  getUserStateRestrictedInfo: (
+    screen?: StateRestrictionScreen,
+    tourneyStartTimestamp?: number,
+    isLateReg?: boolean
+  ) => StateRestriction
   toggleDebugNewTourneyDetailsDesign: () => void
 
   // START: Temporary for dynamic board card delays and speeds
@@ -830,8 +841,11 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
 
   // state restriction
 
-  getUserStateRestrictedInfo: (screen: StateRestrictionScreen = 'DEFAULT'): StateRestriction => {
-
+  getUserStateRestrictedInfo: (
+    screen: StateRestrictionScreen = 'DEFAULT',
+    tourneyStartTimestamp?: number,
+    isLateReg?: boolean
+  ): StateRestriction => {
     const result: StateRestriction = { enabled: false, nudgeVisible: false, isRestricted: false }
 
     const stateId = self.userPartiallyBannedStateId
@@ -858,8 +872,19 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
           return start <= hour && hour < end
         }
 
-        const isRestricted = data.error?.alwaysEnabled || isCurrentHourInRange(currentHour, restrictionTime.start, restrictionTime.end)
-        const isWarning = data.warning?.alwaysEnabled || isCurrentHourInRange(currentHour, warningTime.start, warningTime.end)
+        let isRestricted = data.error?.alwaysEnabled || isCurrentHourInRange(currentHour, restrictionTime.start, restrictionTime.end)
+        let isWarning = data.warning?.alwaysEnabled || isCurrentHourInRange(currentHour, warningTime.start, warningTime.end)
+
+        if (screen === 'TOURNAMENT_LOBBY' && tourneyStartTimestamp && !isLateReg) {
+          const date = new Date(tourneyStartTimestamp)
+          const hour = date?.getHours()
+          if (isCurrentHourInRange(hour, restrictionTime.start, restrictionTime.end)) {
+            isRestricted = true
+          }
+          if (isCurrentHourInRange(hour, warningTime.start, warningTime.end)) {
+            isWarning = true
+          }
+        }
 
         if (isRestricted || isWarning) {
           result.nudgeVisible = true

@@ -57,6 +57,8 @@ interface FooterProps {
   isLoading?: boolean
   hasStatusError?: boolean
   isFreeroll?: boolean
+  tourneyStartTimestamp: number
+  isLateReg: boolean
 }
 
 export const Footer: React.FunctionComponent<FooterProps> = (props) => {
@@ -78,7 +80,9 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
     buyIn,
     isTicketOnly = false,
     isLoading = false,
-    hasStatusError = false
+    hasStatusError = false,
+    tourneyStartTimestamp = 0,
+    isLateReg = false
   } = props
   const totalBuyIn = convertNumberToCommasKLC(Number(buyIn), true, false, true)
 
@@ -87,7 +91,7 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
   const isAllottingSeat = isBreak && buttonDetails?.label === TourneyDetailsPresets[TOURNEY_DETAILS_STATUS.ALLOTING_SEAT].label
 
   const stateRestrictionInfo = canUserRegister
-    ? store.AppStateStore.getUserStateRestrictedInfo('TOURNAMENT_LOBBY')
+    ? store.AppStateStore.getUserStateRestrictedInfo('TOURNAMENT_LOBBY', tourneyStartTimestamp, isLateReg)
     : {
       nudgeVisible: false,
       title: '',
