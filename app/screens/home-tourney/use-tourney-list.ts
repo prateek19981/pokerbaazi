@@ -6,7 +6,7 @@ import { StoreRef, useStores } from '@models'
 import { REGISTERED_TOURNEY_LISTING_STATUS_ORDER } from '@constants'
 import { QUERY_MAP, useQuery } from '@services'
 import { TTourneyDetailsV2Type } from '../../models/home-tourney-v2'
-import { Device } from '@utils'
+import { Device, getUniqueArrayByKey } from '@utils'
 
 const tourneyStatuses = ['ANNOUNCED', 'STARTING_NEXT', 'STARTING_LATER', 'STARTED', 'LATE_REG', 'FINISHED']
 
@@ -146,9 +146,9 @@ export const useTourneyListGraphQL = (lobbyType: LobbyType, onError: FunctionTyp
         })
       }
       if (allTourneys.length) {
-        store.HomeTourneysListStore.fetchSpecialHighlights(allTourneys)
-        store.HomeTourneysListStore.setRegisteredTourneyList(registeredTourneys)
-        store.HomeTourneysListStore.setList(allTourneys)
+        store.HomeTourneysListStore.fetchSpecialHighlights(getUniqueArrayByKey(allTourneys, 'tourneyId'))
+        store.HomeTourneysListStore.setRegisteredTourneyList(getUniqueArrayByKey(registeredTourneys, 'tourneyId'))
+        store.HomeTourneysListStore.setList(getUniqueArrayByKey(allTourneys, 'tourneyId'))
       } else {
         onError()
         Logger.error('UseTourneyList::useTourneyListGraphQL - Error: Empty list', '')
@@ -195,7 +195,7 @@ export const useRegisteredTourneyGraphQL = (lobbyType: LobbyType, onError?: Func
       } else {
         registeredTourneys.push(...data.listTournamentsV2.tournamentList.REGISTERED)
       }
-      store.HomeTourneysListStore.setRegisteredTourneyList(registeredTourneys)
+      store.HomeTourneysListStore.setRegisteredTourneyList(getUniqueArrayByKey(registeredTourneys, 'tourneyId'))
     }
   }, [data, store.AppStateStore.ngeTourneyEnabled, store.AppStateStore.ngeFreerollEnabled])
 

@@ -31,3 +31,13 @@ export const getFormattedPrize = (prize: number | string = 0,
   }
   return `${SYMBOLMAP[symbol].symbol}${convertNumberToCommasKLC(prize, true, forceComma, forceRound, allowTrailingZeros)}`
 }
+
+export const getUniqueArrayByKey = (arr: Array<any>, key: keyof any): Array<any> => {
+  const uniqueMap = new Map<any, any>()
+  for (const item of arr) {
+    if (!uniqueMap.has(item[key])) {
+      uniqueMap.set(item[key], item)
+    }
+  }
+  return Array.from(uniqueMap.values())
+}
