@@ -340,6 +340,7 @@ const authSessionActions = (self: any) => ({
       self.bannedType = bannedType
       self.isDeviceParamsAllowed = isDeviceParamsAllowed
       self.locationPermissionBlocked = false
+      self.isLocationRequired = false
 
       self.rootStore?.UserStore.setUserParitalBannedData({
         userPartialBanned: bannedType === BannedType.PARTIAL,
@@ -380,6 +381,7 @@ const authSessionActions = (self: any) => ({
         bannedType = ''
       } = locationResult?.msg || {}
 
+      self.isLocationRequired = isLocationRequired
       if ((!isDeviceParamsAllowed || bannedType === BannedType.HARD) && !isLocationRequired){
         self.bannedType = bannedType
         self.isDeviceParamsAllowed = isDeviceParamsAllowed

@@ -63,7 +63,7 @@ const DeviceParamsBlockedModal = ({ onExit }) => (
 
 export const AppBlockModal: React.FunctionComponent<AppBlockModalProps> = observer(() => {
   const store = useStores()
-  const { isLocationAllowed, isDeviceParamsAllowed, locationPermissionBlocked, bannedType, isLocationRequired } = store.AuthStore
+  const { isLocationAllowed, isDeviceParamsAllowed, locationPermissionBlocked, bannedType } = store.AuthStore
   const [isVisible, setVisible] = useState(true)
 
   const isHardBanned = bannedType === BannedType.HARD
@@ -97,6 +97,8 @@ export const AppBlockModal: React.FunctionComponent<AppBlockModalProps> = observ
 
   useEffect(() => {
     const subscription = AppLifecycle.addEventListener('change', (nextAppState) => {
+      const isLocationRequired = store.AuthStore.isLocationRequired
+
       if (appState.current.match(/inactive|background/) && nextAppState === 'active') {
         const checkForLocationPermissionAfterForeGround = async () => {
           const permission = Device.isAndroid ? PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION : PERMISSIONS.IOS.LOCATION_WHEN_IN_USE
