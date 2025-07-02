@@ -56,4 +56,6 @@ type TourneyType = {
   roomName?: string
   trophyIcon?: string
   tournamentType?: string
+  isTournamentSubscriptionEnabled?: boolean
+  tournamentSubscribedMemberBuyin: number
 }

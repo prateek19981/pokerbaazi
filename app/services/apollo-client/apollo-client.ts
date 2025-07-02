@@ -2,7 +2,7 @@ import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client'
 import { StoreRef } from '@models'
 import { getNewFirebaseToken } from '../account-api'
 
-const TOURNEY_LISTING_PATH = '/graphql/v1/listing'
+const TOURNEY_LISTING_PATH = '/graphql/v2/listing'
 
 type RequestOptionsType = RequestInit & {
   headers?: HeadersInit & {

@@ -66,7 +66,7 @@ export const NpsFeaturedTournament: React.FunctionComponent<NpsFeaturedTournamen
       'STARTING_LATER',
       'STARTING_NEXT'
     ]
-    const response = data?.listTournamentsV2?.tournamentList
+    const response = data?.listTournamentsV3?.tournamentList
     if (response && categories.some((category) => response?.[category])) {
       const featuredList = categories
         .flatMap((category) => response[category] || [])
