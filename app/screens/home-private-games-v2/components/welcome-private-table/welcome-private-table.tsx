@@ -23,7 +23,7 @@ const WelcomePrivateTablesComponent: FC<WelcomePrivateTablesProps> = (props: Wel
 
   const stateRestrictionInfo = store.AppStateStore.getUserStateRestrictedInfo('PRIVATE_TABLE_LOBBY')
 
-  const isPrivateTableCreationEnabled = !stateRestrictionInfo.isRestricted
+  const isPrivateTableCreationEnabled = !stateRestrictionInfo.isRestricted && !isPokerBreakEnabled
 
   const { handleJoinPrivateTable, hostedTables, invitedTables } = props
 
@@ -81,7 +81,7 @@ const WelcomePrivateTablesComponent: FC<WelcomePrivateTablesProps> = (props: Wel
         : null}
 
       <View style={styles.ButtonContainer}>
-        <CustomTouchableOpacity onPress={() => navigation.navigate('HomePrivateGamesJoinTableModal')}>
+        <CustomTouchableOpacity onPress={() => navigation.navigate('HomePrivateGamesJoinTableModal')} disabled={isPokerBreakEnabled}>
           <CustomImage source={images.join_table_cta} style={styles.JoinTableImage} />
         </CustomTouchableOpacity>
 
