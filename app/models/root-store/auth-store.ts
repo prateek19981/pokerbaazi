@@ -281,6 +281,7 @@ const authSessionActions = (self: any) => ({
       const permissionData = yield checkLocationAndGetLatLong()
       if (permissionData?.permissionBlocked){
         self.locationPermissionBlocked = true
+        self.isLocationRequired = true
         return { locationPermissionBlocked: true }
       }
       else {
