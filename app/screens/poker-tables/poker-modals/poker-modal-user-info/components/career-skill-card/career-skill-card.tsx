@@ -5,12 +5,14 @@ import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from '
 import Reanimated, { FadeInDown } from 'react-native-reanimated'
 import { PokerModalUserInfoUtils } from '../../poker-modal-user-info.utils'
 import { styles } from './career-skill-card.styles'
+import { StyleProp, ViewStyle } from 'react-native'
 
 export interface ICareerSkillCardProps {
   userId: number
   onCancelPress: () => void
   onSkillBoardPress: () => void
   onSkillScoreHelperPress: () => void
+  outerContainerStyle?: StyleProp<ViewStyle>
 }
 
 interface ISkillData {
@@ -26,7 +28,7 @@ const DefaultSkillCardData: ISkillData = {
 }
 
 export const CareerSkillCard = memo((props: ICareerSkillCardProps) => {
-  const { userId, onCancelPress, onSkillBoardPress, onSkillScoreHelperPress } = props
+  const { userId, onCancelPress, onSkillBoardPress, onSkillScoreHelperPress, outerContainerStyle } = props
   const store = useStores()
   const [skillCardData, setSkillCardData] = useState<ISkillData>(DefaultSkillCardData)
   const [showSkillCardTutorial, setShowSkillCardTutorial] = useState<boolean>(store.AppStateStore.showSkillCardTableTutorial)
@@ -56,7 +58,7 @@ export const CareerSkillCard = memo((props: ICareerSkillCardProps) => {
   }, [])
 
   return (
-    <CustomTouchableOpacity style={styles.OuterContainer} onPress={onCancelPress} activeOpacity={1}>
+    <CustomTouchableOpacity style={[styles.OuterContainer, outerContainerStyle]} onPress={onCancelPress} activeOpacity={1}>
       <Reanimated.View style={styles.InnerContainer} entering={enteringEffect}>
         <SkillCard
           isForceDark={true}

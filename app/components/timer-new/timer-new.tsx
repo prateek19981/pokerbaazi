@@ -1,5 +1,5 @@
 import { colors } from '@theme'
-import React, { FC, ForwardedRef, forwardRef, memo, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { FC, ForwardedRef, forwardRef, memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { StyleProp, TextStyle, View, ViewStyle } from 'react-native'
 import Reanimated, { useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated'
 import { CustomLinearGradient } from '../custom-linear-gradient'
@@ -7,6 +7,7 @@ import { CustomLinearGradient } from '../custom-linear-gradient'
 import { CustomFastText } from '../custom-native-components'
 
 import { styles } from './timer-new.styles'
+import { customClearTimeout } from '@utils'
 
 const GradientColors: string[] = [colors.palette.white, colors.palette.whiteA0]
 
@@ -28,6 +29,7 @@ const TimerDigit: FC<ITimerDigitProps> = memo((props) => {
 
 export interface TimerNewRef {
   startTimerCountdownInSeconds: (countdownTimeInSeconds: number) => void
+  getTimerCountdownInSeconds: () => number
 }
 
 interface TimerNewProps {
@@ -69,9 +71,7 @@ const TimerNewComponent = forwardRef((props: TimerNewProps, ref: ForwardedRef<Ti
   }, [countDownSeconds])
 
   const resetCountdownInterval = useRef(() => {
-    if (countdownIntervalRef.current) {
-      clearInterval(countdownIntervalRef.current)
-    }
+    customClearTimeout(countdownIntervalRef.current)
   }).current
 
   const decreaseCountdown = useRef(() => {
@@ -88,7 +88,9 @@ const TimerNewComponent = forwardRef((props: TimerNewProps, ref: ForwardedRef<Ti
     }
   }).current
 
-  useImperativeHandle(ref, () => ({ startTimerCountdownInSeconds }))
+  const getTimerCountdownInSeconds = useCallback(() => countDownSeconds, [countDownSeconds])
+
+  useImperativeHandle(ref, () => ({ startTimerCountdownInSeconds, getTimerCountdownInSeconds }))
 
   useEffect(() => {
     if (countDownSeconds < 0) {

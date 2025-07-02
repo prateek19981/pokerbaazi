@@ -12,7 +12,14 @@ import {
   TransactionType
 } from '@constants'
 import { PokerTableType, RootStore, StoreRef } from '@models'
-import { addCommasToNumber, OFCNotificationType, sfsLoginDetails, GameState, TOURNAMENT_TYPE_MAP } from '@services'
+import {
+  addCommasToNumber,
+  OFCNotificationType,
+  sfsLoginDetails,
+  GameState,
+  TOURNAMENT_TYPE_MAP,
+  Logger
+} from '@services'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import {
@@ -33,6 +40,10 @@ import { RefObject } from 'react'
 import { PokerTableUserSeatModel } from '../poker-table-main-state.props'
 import { CustomImageSource } from '@components'
 import { RedirectionData } from '../../../../components/toaster/component'
+import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
+import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
+import { ICombinedPrizeListData, IRankListData } from '@baazi-games/connector-services'
+import { PokerModalUserInfoUtils } from '../../poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
 
 const ofcReadySnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: false }
 const ofcGameStartingSnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: true, duration: 3000 }
@@ -148,6 +159,28 @@ interface TableInfo {
   gameId: number
   numberOfSeats: number
 }
+
+export interface IChipLeaderData extends IRankListData {
+  prize: number
+  isPrizeTicket: boolean
+  isCurrentUser: boolean
+  poyPoints: number
+  poyRank: number
+}
+
+export interface ICurrentTableStatsData {
+  seatNo: number
+  rank: number
+  userId: number
+  username: string
+  location: string
+  lifetimeWinnings: number
+  isCurrentUser: boolean
+  poyPoints: number
+  poyRank: number
+}
+
+const ChipsLeadersMaxRank = 8
 
 export const PokerGameUtils = {
   handleAddCash: (initiationPoint = ''): void => {
@@ -639,5 +672,96 @@ export const PokerGameUtils = {
       return specialTourneyImages.satellite ? { uri: specialTourneyImages.satellite } : getImage('tournament_icon_satellite')
     }
     return specialTourneyImages.default ? { uri: specialTourneyImages.default } : getImage('tournament_icon_default')
+  },
+
+  getTourneyStatisticsData: async (tourneyLobby: TTourneyDetailsV2Type | null, table: PokerTableViewNew): Promise<{ chipLeadersData: IChipLeaderData[]; chipLeadersSelfData: IChipLeaderData | null; tableStatsData: ICurrentTableStatsData[] }> => {
+    const chipLeadersData: IChipLeaderData[] = []
+    let chipLeadersSelfData: IChipLeaderData | null = null
+    const tableStatsData: ICurrentTableStatsData[] = []
+    try {
+      if (tourneyLobby) {
+        const gameState: GameState | undefined = table?.c?.gameState
+        const userIds: number[] = gameState?.userSeats?.length ? gameState?.userSeats?.map((item) => Number(item.userId)) : []
+
+        const promiseRequests = [
+          new Promise((resolve) => tourneyLobby.getRankListNew().then(resolve)),
+          new Promise((resolve) => tourneyLobby.getPrizeListNew().then(resolve))
+        ]
+        const result = await Promise.all(promiseRequests)
+        const rankList = result[0] as IRankListData[]
+        const combinedPrizeList = result[1] as ICombinedPrizeListData
+
+        let topRanks: IRankListData[] = []
+        if (rankList?.length) {
+          topRanks = [...rankList].filter((item) => item.rank >= 1 && item.rank <= ChipsLeadersMaxRank)
+          if (topRanks?.length) {
+            topRanks.forEach((item) => {
+              userIds.push(Number(item.userId))
+            })
+          }
+        }
+        const careerStatsData = await PokerModalUserInfoUtils.getCareerStats(userIds)
+
+        if (rankList?.length) {
+          // Chip Leaders Data
+          if (topRanks.length) {
+            topRanks
+              .sort((a, b) => a.rank - b.rank)
+              .forEach((item) => {
+                const prizeRow = combinedPrizeList?.prizeList?.find((prizeItem) => item.rank === prizeItem.rank)
+                const userStatsRow = careerStatsData?.[item.userId]
+                chipLeadersData.push({
+                  ...item,
+                  prize: prizeRow?.amount ?? 0,
+                  isPrizeTicket: prizeRow?.isPrizeTicket ?? false,
+                  isCurrentUser: item.userId === StoreRef.store?.AuthStore.userId,
+                  poyPoints: userStatsRow?.skillScore || 0,
+                  poyRank: userStatsRow?.skillScoreRank || 0
+                })
+              })
+
+            if (chipLeadersData.length) {
+              const selfUser = rankList?.find((item) => item.userId == StoreRef.store?.AuthStore.userId)
+              if (selfUser) {
+                const selfPrizeRow = combinedPrizeList?.prizeList?.find((prizeItem) => selfUser.rank === prizeItem.rank)
+                const userStatsRow = careerStatsData?.[selfUser.userId]
+                chipLeadersSelfData = {
+                  ...selfUser,
+                  prize: selfPrizeRow?.amount ?? 0,
+                  isPrizeTicket: selfPrizeRow?.isPrizeTicket ?? false,
+                  isCurrentUser: true,
+                  poyPoints: userStatsRow?.skillScore || 0,
+                  poyRank: userStatsRow?.skillScoreRank || 0
+                }
+              }
+            }
+          }
+
+          // Current Table Stats
+          if (userIds?.length) {
+            gameState?.userSeats.forEach((user) => {
+              const userRankRow = rankList?.find((rankListRow) => rankListRow.userId === user.userId)
+              const userStatsRow = careerStatsData?.[user.userId]
+              tableStatsData.push({
+                rank: userRankRow?.rank || 0,
+                seatNo: user.seatId + 1,
+                username: user.username,
+                location: userRankRow?.location || '',
+                userId: user.userId,
+                lifetimeWinnings: userStatsRow?.totalWinnings || 0,
+                isCurrentUser: user.userId === StoreRef.store?.AuthStore.userId,
+                poyPoints: userStatsRow?.skillScore || 0,
+                poyRank: userStatsRow?.skillScoreRank || 0
+              })
+            })
+          }
+        }
+      } else {
+        Logger.error(`PokerGameUtils::getTourneyStatisticsData - no tourneyLobby - ${tourneyLobby}`, 'error')
+      }
+    } catch (error) {
+      Logger.error('PokerGameUtils::getTourneyStatisticsData - error', error)
+    }
+    return { chipLeadersData, chipLeadersSelfData, tableStatsData }
   }
 }

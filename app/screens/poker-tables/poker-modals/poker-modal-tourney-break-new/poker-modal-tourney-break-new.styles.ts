@@ -114,5 +114,29 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     marginHorizontal: 6 * Device.tableScale,
     textAlign: 'center'
-  } as TextStyle
+  } as TextStyle,
+
+  TourneyStatsOuterContainer: {
+    width: '75%'
+  } as ViewStyle,
+
+  TourneyStatsContainer: {
+    height: 26 * Device.tableScale,
+    marginTop: 8 * Device.tableScale,
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  TourneyStatsText: {
+    fontSize: 10 * Device.tableScale,
+    fontFamily: fonts.medium,
+    color: colors.palette.white
+  } as TextStyle,
+
+  TourneyStatsArrow: {
+    marginLeft: 2 * Device.tableScale,
+    transform: [{ rotate: '180deg' }]
+  } as ViewStyle
 })

@@ -1,16 +1,15 @@
-import { SEAT_SHIFT_PROGRESS, TOURNEY_MESSAGES } from '@constants'
+import { SEAT_SHIFT_PROGRESS } from '@constants'
 import React, { useCallback, useMemo, useRef } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import { CustomButton } from '@components'
 
 import { PokerTableType } from '@models'
-import { DATE_FORMAT, formatDate, Logger } from '@services'
+import { Logger } from '@services'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
-import { ITourneyBreakData, TourneyMessageInterface } from '@baazi-games/connector-services'
 
 const styles = StyleSheet.create({
 
@@ -420,22 +419,6 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
   //   table?.c?.fireAnimationEvent('table-test-shared-amount', { amount: 260 })
   // }
 
-  const showPlayersLeft = (): void => {
-    table?.c?.fireAnimationEvent('table-players-left-show', { playersLeft: 4 })
-    const freeSeat = { seatId: 0, gameHandId: null, userWasSeated: true, timestamp: 0, showEliminationAnimation: true, playersLeft: 4 }
-    table?.c?.fireAnimationEvent('table-player-hide', freeSeat)
-    // const freeSeat1 = { seatId: 1, gameHandId: null, userWasSeated: true, timestamp: 0, showEliminationAnimation: true, playersLeft: 4 }
-    // table?.c?.fireAnimationEvent('table-player-hide', freeSeat1)
-    // const freeSeat2 = { seatId: 2, gameHandId: null, userWasSeated: true, timestamp: 0, showEliminationAnimation: true, playersLeft: 4 }
-    // table?.c?.fireAnimationEvent('table-player-hide', freeSeat2)
-    // const freeSeat3 = { seatId: 3, gameHandId: null, userWasSeated: true, timestamp: 0, showEliminationAnimation: true, playersLeft: 4 }
-    // table?.c?.fireAnimationEvent('table-player-hide', freeSeat3)
-    // const freeSeat4 = { seatId: 4, gameHandId: null, userWasSeated: true, timestamp: 0, showEliminationAnimation: true, playersLeft: 4 }
-    // table?.c?.fireAnimationEvent('table-player-hide', freeSeat4)
-    // const freeSeat5 = { seatId: 5, gameHandId: null, userWasSeated: true, timestamp: 0, showEliminationAnimation: true, playersLeft: 4 }
-    // table?.c?.fireAnimationEvent('table-player-hide', freeSeat5)
-  }
-
   // const showWinner = (rank: number, bounty = 0, isTicket = false, isBubble = false) => {
   //   const winnerDetails: any = {
   //     rank,
@@ -483,12 +466,16 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
   //   table.c?.fireAnimationEvent('table-winner-popup-show', winnerData)
   // }
 
+  const showTourneyStatistics = (): void => {
+    modals.tourneyStatistics.current?.show()
+  }
+
   const iritShow = () => {
     table?.c?.fireAnimationEvent('table-interactive-rit-actions-show', {
       id: 'INTERACTIVE_RIT',
       ritTimer: 15,
       ritOptions: [1, 2],
-      lastAction: 0,
+      lastAction: 0
     })
   }
 
@@ -497,7 +484,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       id: 'INTERACTIVE_RIT',
       ritTimer: 15,
       ritOptions: [0, 1, 2],
-      lastAction: 0,
+      lastAction: 0
     })
   }
 
@@ -506,7 +493,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       id: 'INTERACTIVE_RIT',
       ritTimer: 15,
       ritOptions: [3, 4],
-      lastAction: 0,
+      lastAction: 0
     })
   }
 
@@ -519,7 +506,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       id: 'EV_CHOP',
       displayTime: 10,
       potAmount: 1000,
-      payOut: 400,
+      payOut: 400
     })
   }
 
@@ -537,14 +524,15 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title="Test Action Buttons" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" /> */}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" />*/}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashSharedAmount} title="showSplashSharedAmount" /> */}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashSharedAmount} title="showSplashSharedAmount" />*/}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showTourneyStatistics} title="Show Tourney Stats" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={iritShow} title="iritShow" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={iritShow3} title="iritShow3" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={acceptReject} title="acceptReject" />

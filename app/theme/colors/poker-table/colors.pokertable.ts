@@ -33,6 +33,7 @@ export const pokerTableColors = {
 
   // New Modal Colors
   sideDrawerHeaderTextColorV2: palette.greyF2,
+  sideDrawerHeaderLabelColorV2: palette.greyB38,
   sideDrawerHeaderBackgroundColorV2: palette.black252,
   sideDrawerHeaderDarkBackgroundColorV2: palette.black61B,
   sideDrawerBackgroundColorV2: palette.black0E1,

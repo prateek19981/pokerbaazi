@@ -608,6 +608,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
       const theme: CurrentTheme = table.tableThemeSettings
 
+      const { showTourneyStatsOnBreak = false } = store.AppStaticConfigStore.tournamentConfig || {}
+
       const shouldAnimate: boolean = table.isActive
 
       let syncTable = false
@@ -1745,6 +1747,10 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           playRemoteAudio('notification1', true, false)
         }
 
+        if (showTourneyStatsOnBreak && params.gameTableMessagesDetails?.id === TOURNEY_MESSAGES.BREAK_STARTING) {
+          modals.tourneyStatistics.current?.show(0)
+        }
+
         // show festivities animation when hand starts
         if (store.AppStateStore?.showFestivities) {
           modals.festivities.current?.show()
@@ -1762,9 +1768,13 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-tourney-break-timer-set') {
         modals.tourneyBreak?.current?.setTimer(params.tourneyBreakTimer)
       } else if (event === 'table-tourney-break-new-show') {
+        if (params.breakTimer?.showTourneyStats && showTourneyStatsOnBreak) {
+          modals.tourneyStatistics.current?.show((params.breakTimer as ITourneyBreakData)?.timeLeft || 0)
+        }
         modals.tourneyBreakNew?.current?.show(params.breakTimer as ITourneyBreakData)
       } else if (event === 'table-tourney-break-new-hide') {
         modals.tourneyBreakNew?.current?.hide()
+        modals.tourneyStatistics.current?.hide()
       } else if (event === 'table-tourney-start-show') {
         blocks.tournamentStart?.current?.show(params?.countDownTime || 0)
       } else if (event === 'table-tourney-notification-show') {

@@ -5,6 +5,8 @@ import {
   CustomImageBackground,
   CustomLinearGradient,
   CustomLottieView,
+  CustomTouchableOpacity,
+  Icon,
   TimerNew,
   TimerNewRef
 } from '@components'
@@ -15,6 +17,9 @@ import { View } from 'react-native'
 import { styles } from './poker-modal-tourney-break-new.styles'
 import { getImage, Lotties } from '@assets'
 import { translate } from '@translate'
+import { Modals } from '../../poker-table-view/import/use-game-modals'
+import { useStores } from '@models'
+import { Device } from '@baazi-games/rn-utils-device'
 
 const BREAK_TEXT = 'Break Time'
 const ADD_ON_BREAK_TEXT = 'Add-on Break'
@@ -40,7 +45,14 @@ export interface PokerModalTourneyBreakNewRef {
   hide: () => void
 }
 
-export const PokerModalTourneyBreakNew = memo(forwardRef((_props, ref: ForwardedRef<PokerModalTourneyBreakNewRef>) => {
+export interface PokerModalTourneyBreakNewProps {
+  modals: Modals
+}
+
+export const PokerModalTourneyBreakNew = memo(forwardRef((props: PokerModalTourneyBreakNewProps, ref: ForwardedRef<PokerModalTourneyBreakNewRef>) => {
+  const { modals } = props
+  const store = useStores()
+  const { showTourneyStatsOnBreak = false } = store.AppStaticConfigStore.tournamentConfig || {}
   const timerRef = useRef<TimerNewRef>(null)
 
   const [isVisible, setIsVisible] = useState<boolean>(false)
@@ -51,6 +63,8 @@ export const PokerModalTourneyBreakNew = memo(forwardRef((_props, ref: Forwarded
   const [breakTime, setBreakTime] = useState<number>(-1)
   const [isTimerLayout, setIsTimerLayout] = useState<boolean>(false)
   const [renderCount, setRenderCount] = useState<number>(0)
+
+  const showTourneyStats = showTourneyStatsOnBreak && !isFTBreak
 
   const hide = useRef((): void => {
     setHeaderText('')
@@ -81,6 +95,11 @@ export const PokerModalTourneyBreakNew = memo(forwardRef((_props, ref: Forwarded
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
+  const onShowTourneyStats = useRef((): void => {
+    const timeLeft = timerRef.current?.getTimerCountdownInSeconds()
+    modals.tourneyStatistics.current?.show(timeLeft || 0)
+  }).current
+
   const onTimerLayout = useRef(() => {
     setIsTimerLayout(true)
   }).current
@@ -110,6 +129,17 @@ export const PokerModalTourneyBreakNew = memo(forwardRef((_props, ref: Forwarded
 
   return (
     <View style={[styles.Container, isFTBreak ? styles.ContainerFT : {}]}>
+      {showTourneyStats
+        ? (
+          <CustomTouchableOpacity onPress={onShowTourneyStats} style={styles.TourneyStatsOuterContainer}>
+            <CustomLinearGradient style={styles.TourneyStatsContainer} colors={ContentContainerColors} useAngle={true} angle={90}>
+              <CustomFastText style={styles.TourneyStatsText}>View Tournament Summary</CustomFastText>
+              <Icon name={'header-back'} size={14 * Device.tableScale} color={colors.palette.white} style={styles.TourneyStatsArrow} />
+            </CustomLinearGradient>
+          </CustomTouchableOpacity>
+        )
+        : null
+      }
       {(titleText || messageText)
         ? (
           <CustomLinearGradient style={styles.FTBreakContent} colors={ContentContainerColors} useAngle={true} angle={90}>

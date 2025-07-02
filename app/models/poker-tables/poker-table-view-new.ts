@@ -1,5 +1,5 @@
 import { DeckType } from '@assets'
-import { IDynamicLobbyData, IUserDynamicLobbyData } from '@baazi-games/connector-services'
+import { DefaultMultiDayType, IDynamicLobbyData, IMultiDayType, IUserDynamicLobbyData } from '@baazi-games/connector-services'
 import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
 import { config } from '@config'
 import {
@@ -1607,6 +1607,10 @@ const pokerTableViews = (self) => ({
 
   get currentStage(): TOURNAMENT_STAGE {
     return self.room?.currentStage || TOURNAMENT_STAGE.UNKNOWN
+  },
+
+  get multiDayType(): IMultiDayType {
+    return self.room?.multiDayType || DefaultMultiDayType
   },
 
   get tourneyId(): number {

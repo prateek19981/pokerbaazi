@@ -33,6 +33,7 @@ export const tournamentConfig = {
   dealerChatActionConfig: {
     enabled: false
   },
+  showTourneyStatsOnBreak: false,
   tournamentNudgeConfig: {
     enabled: false,
     paidPlacesAway: 5,

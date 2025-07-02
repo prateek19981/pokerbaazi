@@ -64,7 +64,9 @@ import {
   PokerModalTourneyBubbleRef,
   PokerModalTourneyBubble,
   PokerModalWinnerPopupNew,
-  PokerModalWinnerPopupNewRef
+  PokerModalWinnerPopupNewRef,
+  PokerModalTourneyStatistics,
+  IPokerModalTourneyStatisticsRef
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { PokerTableType, useStores } from '@models'
@@ -91,6 +93,7 @@ export interface Modals {
   postBlinds: RefObject<Blocks>
   tourneyBreak: RefObject<Blocks>
   tourneyBreakNew: RefObject<PokerModalTourneyBreakNewRef>
+  tourneyStatistics: RefObject<IPokerModalTourneyStatisticsRef>
   commonMessage: RefObject<Blocks>
   buyIn: RefObject<Blocks>
   dealAction: RefObject<Blocks>
@@ -145,6 +148,7 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
     postBlinds: useRef<Blocks>(null),
     tourneyBreak: useRef<Blocks>(null),
     tourneyBreakNew: useRef<PokerModalTourneyBreakNewRef>(null),
+    tourneyStatistics: useRef<IPokerModalTourneyStatisticsRef>(null),
     commonMessage: useRef<Blocks>(null),
     buyIn: useRef<Blocks>(null),
     dealAction: useRef<Blocks>(null),
@@ -250,7 +254,8 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
 
       {/** Modals */}
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyBreak) && table.isTourney && !table.newGameEngine && <PokerModalTourneyBreak ref={modals.tourneyBreak} />}
-      {(Device.isRelease || gameTableComponentsConfig.modalTourneyBreak) && table.isTourney && table.newGameEngine && <PokerModalTourneyBreakNew ref={modals.tourneyBreakNew} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalTourneyBreak) && table.isTourney && table.newGameEngine && <PokerModalTourneyBreakNew ref={modals.tourneyBreakNew} modals={modals} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalTourneyStatistics) && table.isTourney && table.newGameEngine && <PokerModalTourneyStatistics ref={modals.tourneyStatistics} table={table as PokerTableViewNew} />}
       {(Device.isRelease || gameTableComponentsConfig.modalDeal) && table.isTourney && !table.newGameEngine && <PokerModalDeal ref={modals.deal} table={table} modals={modals}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalDeal) && table.isTourney && table.newGameEngine && <PokerModalDealNew ref={modals.dealNew} table={table as PokerTableViewNew} sharedComponents={sharedComponents} />}
       {(Device.isRelease || gameTableComponentsConfig.modalBuyIn) && !table.isTourney && !table.isZoom && <PokerModalBuyIn ref={modals.buyIn} table={table} sharedComponents={sharedComponents}/>}

@@ -2,7 +2,7 @@ import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUser
 import { config } from '@config'
 import { ACTIVE_AVATAR, COIN_TYPE, CONNECT_STATUS, GAME_ID, GameVariantsCards, LOBBY_ID, SEAT_SHIFT_PROGRESS } from '@constants'
 
-import { ErrorHandler, getPokerStatsKey, Logger, TableConnector, TOURNAMENT_STAGE } from '@services'
+import { DefaultMultiDayType, ErrorHandler, getPokerStatsKey, IMultiDayType, Logger, TableConnector, TOURNAMENT_STAGE } from '@services'
 import { Device } from '@utils'
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 import { PokerModalUserInfoUtils } from '../../screens/poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
@@ -563,6 +563,10 @@ const pokerTableViews = (self) => ({
 
   get currentStage(): TOURNAMENT_STAGE {
     return TOURNAMENT_STAGE.UNKNOWN
+  },
+
+  get multiDayType(): IMultiDayType {
+    return DefaultMultiDayType
   },
 
   get tableTournamentRankConfig() {
