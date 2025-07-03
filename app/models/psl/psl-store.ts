@@ -5,7 +5,7 @@ import React from 'react'
 import { PSL_DEFAULT_TEAM } from '../../screens/psl/psl-auction-info/psl-default-team'
 import { LayoutRectangle, ScrollView } from 'react-native'
 import { Api, Logger } from '@services'
-import { retryAction } from '@utils'
+import { getUniqueArrayByKey, retryAction } from '@utils'
 
 export enum PSL_WIDGET_STATE {
   NONE = 'NONE',
@@ -234,7 +234,7 @@ const pslActions = (self: PSLModelType): IPSLActions => ({
           self.userTickets = { ...self.userTickets, ...data.userTickets }
         }
         if (data.qualifiers?.length) {
-          self.qualifiersList = data.qualifiers
+          self.qualifiersList = getUniqueArrayByKey(data.qualifiers, 'tourneyId')
         }
         self.userRank = data.userRank
         self.userPoints = data.userPoints
