@@ -1133,12 +1133,6 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         const message = params.chatMessage.path ? `Voice Message ${params.chatMessage.voiceDuration}s` : params.chatMessage.message
         blocks.chatBubble?.current?.getByIndex(params.chatMessage.seatId)?.show(shouldAnimate, message)
       } else if (event === 'table-emoji-show') {
-
-        const isTournamentNudgeEnabled = store.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig?.enabled ?? false
-        if (params.isITM && isTournamentNudgeEnabled) {
-          return
-        }
-
         const isSelf = params.emojiSeatId === gameState?.userSeatId
         const isAllowed = isSelf || (!store.PokerTables.isChatMuteAll && !(params.emojiSeatId === -1 && store.PokerTables.isSpectatorChatMuted))
 
@@ -1681,12 +1675,6 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-game-message-hide') {
         modals.gameMessage?.current?.hide()
       } else if (event === 'table-tourney-message-show') {
-        // check for ITM and show only if tournamentNudgeConfig is disabled
-        const isTournamentNudgeEnabled = store.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig?.enabled ?? false
-        if (params.gameTableMessagesDetails?.id === TOURNEY_MESSAGES.IN_THE_MONEY && isTournamentNudgeEnabled) {
-          return
-        }
-
         const isSng = gameState?.isSng
         if (isSng && params.gameTableMessagesDetails) {
           const messageId = params.gameTableMessagesDetails?.id

@@ -4,6 +4,7 @@ import Reanimated, { cancelAnimation, interpolate, SharedValue, useAnimatedStyle
 
 import { getAvatarIcon, getImage } from '@assets'
 import {
+  CustomImageSource,
   CustomLinearGradient,
   CustomReanimatedLinearGradient,
   CustomText,
@@ -78,7 +79,7 @@ export interface BlockTourneyMicroNotificationRef {
   show: (type: TourneyMicroNotificationType, data: MicroNotificationData, duration: number) => void
 }
 
-const getIcon = (type: TourneyMicroNotificationType): number => {
+const getIcon = (type: TourneyMicroNotificationType): CustomImageSource => {
   const icons = {
     PLACES_LEFT_FOR_ITM: getImage('micro_interaction_itm_image'),
     RANK_UP: getImage('micro_interaction_rank_up_image'),
@@ -105,7 +106,7 @@ const getNotificationText = (
     case TourneyMicroNotificationType.PAY_JUMP:
       return { title: `${getFormattedPrize(price, prizeType, false, true)}`, desc: 'Next payout level unlocked!' }
     case TourneyMicroNotificationType.YOUR_ARE_IN_ITM:
-      return { title: 'ITM reached!', desc: 'No more sweating the bubble' }
+      return { title: 'In The Money', desc: 'No more sweating the bubble' }
     case TourneyMicroNotificationType.RANK_UP:
       return { title: `${rank} RANKS`, desc: 'You just moved up' }
     case TourneyMicroNotificationType.RANK_DOWN:
@@ -329,9 +330,14 @@ const TourneyMicroNotification = (props: TourneyMicroNotificationProps): JSX.Ele
               <GradientText style={styles.TitleText} angle={270} gradientColors={titleGradientColors} numberOfLines={1}>
                 {title}
               </GradientText>
-              <CustomText style={styles.DescriptionText} numberOfLines={1}>
-                {desc}
-              </CustomText>
+              {desc
+                ? (
+                  <CustomText style={styles.DescriptionText} numberOfLines={1}>
+                    {desc}
+                  </CustomText>
+                )
+                : null
+              }
             </CustomView>
           </CustomReanimatedLinearGradient>
         </CustomView>
