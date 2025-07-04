@@ -387,7 +387,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
             </View>
             {!isPayU && (
               <CheckBox
-                title={'Save this card for future payments'}
+                title={'Securely save card as per RBI guidelines'}
                 textStyle={styles.CheckBoxText}
                 checkedIcon={<Icon name={'checkbox-checked'} size={18} color={colors.palette.green22} />}
                 uncheckedIcon={<Icon name={'checkbox-unchecked'} size={18} color={colors.palette.green22} />}

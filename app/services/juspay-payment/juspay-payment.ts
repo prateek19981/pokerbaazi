@@ -7,17 +7,13 @@ import { getCardType, Device } from '@utils'
 
 const HyperSdkEventEmitter = new NativeEventEmitter(NativeModules.HyperSdkReact)
 
-const onBackPress = () => {
-  return !HyperSdkReact.isNull() && HyperSdkReact.onBackPressed()
-}
+const onBackPress = () => !HyperSdkReact.isNull() && HyperSdkReact.onBackPressed()
 
-const uuidv4 = () => {
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
-    const r = (Math.random() * 16) | 0
-    const v = c === 'x' ? r : (r & 0x3) | 0x8
-    return v.toString(16)
-  })
-}
+const uuidv4 = () => 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+  const r = (Math.random() * 16) | 0
+  const v = c === 'x' ? r : (r & 0x3) | 0x8
+  return v.toString(16)
+})
 
 const JuspayCore = {
 
@@ -38,7 +34,7 @@ const JuspayCore = {
       HyperSdkReact.preFetch(JSON.stringify({
         service: JuspayCore.config.service,
         betaAssets: false,
-        payload: { clientId: JuspayCore.config.clientId },
+        payload: { clientId: JuspayCore.config.clientId }
       }))
       JuspayCore.isInitialised = true
       if (errorListener) JuspayCore.errorListener = errorListener
@@ -184,12 +180,12 @@ const JuspayApps = {
   },
 
   paytmAllInOne: (orderId: string, clientAuthToken: string, isPaytmAppExist: boolean) => {
-    const payload :any = {
+    const payload: any = {
       orderId,
       clientAuthToken,
       action: 'walletTxn',
       paymentMethod: 'PAYTM',
-      endUrls: [config.PAYMENT_RETURN_URL],
+      endUrls: [config.PAYMENT_RETURN_URL]
     }
     if (isPaytmAppExist) {
       payload.sdkPresent = 'ANDROID_PAYTM'
@@ -213,6 +209,7 @@ const JuspayCards = {
       cardExpMonth: expiryMonth,
       cardExpYear: expiryYear,
       saveToLocker,
+      tokenize: saveToLocker
     }
     return JuspayCore.process(payload)
   },
@@ -226,7 +223,7 @@ const JuspayCards = {
       ...cvvPayload,
       endUrls: [config.PAYMENT_RETURN_URL],
       cardToken,
-      paymentMethod: getCardType(cardIsin),
+      paymentMethod: getCardType(cardIsin)
     }
     return JuspayCore.process(payload)
   }
@@ -263,5 +260,5 @@ export const Juspay = {
   upiIntent: JuspayApps.upiIntent,
   wallet: JuspayApps.wallet,
   isAppReady: JuspayApps.isAppReady,
-  paytmAllInOne: JuspayApps.paytmAllInOne,
+  paytmAllInOne: JuspayApps.paytmAllInOne
 }
