@@ -1,23 +1,54 @@
-#!/usr/bin/env sh
-echo "Checking commit message"
+#!/bin/bash
 
-MESSAGE="$(cat $1)"
+echo "------------------------------------------------------------------------"
+echo "🧐🧐 Checking branch name 🧐🧐"
+echo "------------------------------------------------------------------------"
 
-TYPE="(FEAT|FIX|REFACTOR|BUMP|PATCH|DOCS|STYLE|TEST|OPTI|BUILD): "
+BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
+
+BRANCH_POD="^(game|growth|payment|platform|pokershots)\/"
+BRANCH_TYPE="(feat|fix|refactor|bump|patch|docs|style|test|opti|build)\/"
+BRANCH_DESCRIPTION="[a-z0-9]+(-[a-z0-9]+)*$"
+
+BRANCH_NAME_PATTERN="^$BRANCH_POD$BRANCH_TYPE$BRANCH_DESCRIPTION"
+
+if ! [[ $BRANCH_NAME =~ $BRANCH_NAME_PATTERN ]]; then
+  echo " "
+  echo "🚨 Your commit was rejected due to branching name! 😡😡😡"
+  echo "ℹ️ Branch name should follow the following template"
+  echo "-"
+  echo "✅ <pod-name>/<task-type>/<commit-message-in-kebab-case>"
+  echo "✅ The order should be exactly same as template"
+  echo "✅ Make sure all the characters are in small case"
+  echo "✅ Example => game/feat/cash-features"
+  echo "-"
+  echo "😒😒😒Your branch name was: $BRANCH_NAME"
+  exit 1
+fi
+
+echo "🎉🥳 Branch name check passed! 🥳🎉"
+echo "------------------------------------------------------------------------"
+
+#------------------------------------------------------------------------------------------
+#------------------------------------------------------------------------------------------
+
+echo "🧐🧐 Checking commit message 🧐🧐"
+echo "------------------------------------------------------------------------"
+
+COMMIT_MESSAGE="$(cat "$1")"
+
+COMMIT_TYPE="^(FEAT|FIX|REFACTOR|BUMP|PATCH|DOCS|STYLE|TEST|OPTI|BUILD): "
 JIRA_TICKET_ID="(NGEB|GJM|PT|PLAT|POK)-[0-9]+ - "
 TASK_DESCRIPTION="[A-Z].*$"
 
-NORMAL_COMMIT_PATTERN="^$TYPE$JIRA_TICKET_ID$TASK_DESCRIPTION"
+NORMAL_COMMIT_PATTERN="$COMMIT_TYPE$JIRA_TICKET_ID$TASK_DESCRIPTION"
 BUILD_COMMIT_PATTERN="^BUILD: [0-9]+\.[0-9]+\.[0-9]+\+(release|staging-test|staging-prod)\.(hard|soft)"
 
-echo "$NORMAL_COMMIT_PATTERN"
-echo "$BUILD_COMMIT_PATTERN"
-
-if ! [[ $MESSAGE =~ $NORMAL_COMMIT_PATTERN ]] && ! [[ $MESSAGE =~ $BUILD_COMMIT_PATTERN ]];
+if ! [[ $COMMIT_MESSAGE =~ $NORMAL_COMMIT_PATTERN ]] && ! [[ $COMMIT_MESSAGE =~ $BUILD_COMMIT_PATTERN ]];
 then
   echo " "
-  echo "🚨 Wrong commit message! 😕"
-  echo "Commit message should follow the following template"
+  echo "🚨 Wrong commit message!  😡😡😡"
+  echo "ℹ️Commit message should follow the following template"
   echo "-"
   echo "✅ <Task Type>: <Jira Ticket Id> - <Commit message in sentence case>"
   echo "✅ The order should be exactly same as template"
@@ -25,6 +56,9 @@ then
   echo "✅ Make sure all the spacing are correct"
   echo "✅ Example => FEAT: NGEB-1111 - Added login button"
   echo "-"
-  echo "Your commit message was: $MESSAGE"
+  echo "😒😒😒Your commit message was: $COMMIT_MESSAGE"
   exit 1
 fi
+
+echo "🎉🥳 Commit message check passed! 🥳🎉"
+echo "------------------------------------------------------------------------"
