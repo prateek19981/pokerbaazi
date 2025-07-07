@@ -6,10 +6,8 @@ import { useCallback, useEffect, useRef } from 'react'
 import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES, TourneyMicroNotificationType } from '@constants'
 import { IAICMemberData, PokerTableType, StatsUsersInterface, useStores } from '@models'
 import {
-  DATE_FORMAT,
   ErrorHandler,
   FLOP_STATE,
-  formatDate,
   GAME_TYPE,
   GamePots,
   GameState,
@@ -26,7 +24,21 @@ import {
 } from '@services'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, GameLobbyUtils, getGameListType, images, PLOTLINE_EVENTS, ReanimatedUtils, SoundType, TRACK_EVENTS, trackEventCleverTap, trackPlotlineEvent } from '@utils'
+import {
+  AppHaptics,
+  AudioPlayer,
+  convertNumberToCommasKLC,
+  ExpoAudioPlayer,
+  GameLobbyUtils,
+  getGameListType,
+  images,
+  PLOTLINE_EVENTS,
+  ReanimatedUtils,
+  SoundType,
+  TRACK_EVENTS,
+  trackEventCleverTap,
+  trackPlotlineEvent
+} from '@utils'
 
 import { SPLASH_TAB_TYPE } from '../../poker-table-main/components'
 import { BlockDealStatusRef, BlockPlayerRef } from '../blocks'
@@ -34,7 +46,7 @@ import { StatusLabelsRef } from '../blocks/block-player/status-labels/status-lab
 import { IBlockPlaceholderData } from './use-game-blocks'
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
 
-import { getImage } from '@assets'
+import { getImage, SoundAsset, SoundAssets } from '@assets'
 import { CurrentTheme } from '../../../../models/poker-tables/poker-table-view-new'
 import { MESSAGE_TYPE } from '../../poker-modals/poker-modal-chat/poker-modal-chat.props'
 import { PokerModalUserInfoUtils } from '../../poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
@@ -111,6 +123,19 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       }
     } catch (err) {
       Logger.error(`Cannot play sound: ${err}`, err)
+    }
+  }, [table])
+
+  const playRemoteAudio = useCallback((soundAsset: SoundAsset, allowInactiveTable = false, isLooping = false): Promise<void> => {
+    try {
+      if (soundAsset) {
+        const soundUrl: string = SoundAssets[soundAsset].uri
+        if (soundUrl && (table.isAudible || (allowInactiveTable && table.isSoundAllowed)) && !store.isAppMinimized) {
+          ExpoAudioPlayer.loadAndPlayRemote(soundUrl, soundAsset, true, isLooping)
+        }
+      }
+    } catch (err) {
+      Logger.error(`Cannot play remote sound - soundAsset - ${soundAsset} - soundUrl - ${SoundAssets[soundAsset]?.uri} - error - ${err}`, JSON.stringify(err))
     }
   }, [table])
 
@@ -1703,7 +1728,14 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             params.gameTableMessagesDetails.message = translate('sitAndGo.sitAndTimesUpDesc')
           }
         }
+
         modals.tourneyMessage?.current?.show(params.gameTableMessagesDetails)
+        if (params.gameTableMessagesDetails?.id === TOURNEY_MESSAGES.BLINDS_UP) {
+          playRemoteAudio('blindsUp', true, false)
+        } else if (params.gameTableMessagesDetails?.id === TOURNEY_MESSAGES.TABLE_SHIFTED) {
+          playRemoteAudio('notification1', true, false)
+        }
+
         // show festivities animation when hand starts
         if (store.AppStateStore?.showFestivities) {
           modals.festivities.current?.show()

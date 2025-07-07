@@ -222,6 +222,11 @@ export const AllImages = [
   'seat_plus',
   'seat_empty',
   'seat_reserved',
+  'tourney_message_icon_bg',
+  'break_timer_bg',
+  'table_closed',
+  'tourney_finished',
+  'tourney_finished_qualifier',
 
   // Winner Popups New
   'winner_congrats_won_blue',
@@ -1235,6 +1240,11 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'seat_plus': return getSource(require('./poker-table/seat-plus.webp'))
     case 'seat_empty': return getSource(require('./poker-table/seat-empty.webp'))
     case 'seat_reserved': return getSource(require('./poker-table/seat-reserved.webp'))
+    case 'tourney_message_icon_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/tourney-messages/tourney-message-icon-bg.webp`)
+    case 'break_timer_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/tourney-messages/break-timer-bg.webp`)
+    case 'tourney_finished': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/tourney-messages/tourney-finished.webp`)
+    case 'tourney_finished_qualifier': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/tourney-messages/tourney-finished-qualifier.webp`)
+    case 'table_closed': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/poker-table/tourney-messages/table-closed.webp`)
 
     // Winner Popups
     case 'psl_winner_trophy': return getSource(require('./winner-popups/psl-winner-trophy.webp'))
@@ -2896,3 +2906,6 @@ export const getImage = (key: ImageType | RemoteImageType): CustomImageSource =>
   }
   return ImageMap[key]
 }
+
+export const TIMER_BG_ASPECT_RATIO = 927 / 218
+export const TOURNEY_MESSAGE_ICON_BG_ASPECT_RATIO = 413 / 137

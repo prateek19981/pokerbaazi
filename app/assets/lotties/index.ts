@@ -125,6 +125,18 @@ export const LeaderboardLotties = {
   LeaderboardPrizePool: { uri: 'prize_pool.lottie' }
 }
 
+export const TourneyMessagesLotties = {
+  TourneyMessagesBlindsUp: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/tourney-messages-lottie/tourney-message-blinds-up.lottie` },
+  TourneyMessagesCancel: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/tourney-messages-lottie/tourney-message-cancel.lottie` },
+  TourneyMessagesBreak: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/tourney-messages-lottie/tourney-message-break.lottie` },
+  TourneyMessagesHFH: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/tourney-messages-lottie/tourney-message-hfh.lottie` },
+  TourneyMessagesPause: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/tourney-messages-lottie/tourney-message-pause.lottie` },
+  TourneyMessagesShift: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/tourney-messages-lottie/tourney-message-table-shift.lottie` },
+  TourneyMessagesRebuy: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/tourney-messages-lottie/tourney-message-rebuy.lottie` },
+  TourneyMessagesDealMaking: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/tourney-messages-lottie/tourney-message-deal-making.lottie` },
+  TourneyMessagesBlindRollback: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/tourney-messages-lottie/tourney-message-blind-rollback.lottie` }
+}
+
 export const Lotties = {
   ...Emojis,
   ...Throwables,
@@ -132,6 +144,7 @@ export const Lotties = {
   ...LeaderboardLotties,
   ...BombPotLotties,
   ...SplashV2Lotties,
+  ...TourneyMessagesLotties,
 
   /** Game Blocks */
   Timer: { uri: 'timer.lottie' },

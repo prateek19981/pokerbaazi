@@ -9,6 +9,7 @@ let interactiveRitHtp = null
 let evCashoutNewUserMSite = null
 let bubbleProtectionMSite = null
 let tourneyQualifiersMsite = null
+let blindRollbackMSite = null
 
 export const getMSitePage = (fileName: string) => {
   switch (fileName) {
@@ -82,6 +83,14 @@ export const getMSitePage = (fileName: string) => {
       }
       if (tourneyQualifiersMsite) {
         return tourneyQualifiersMsite
+      }
+      break
+    case MSITE_PAGES.BLIND_ROLLBACK:
+      if (blindRollbackMSite === null) {
+        blindRollbackMSite = require('../resources/blind-rollback-m-site.json')
+      }
+      if (blindRollbackMSite) {
+        return blindRollbackMSite
       }
       break
     default:

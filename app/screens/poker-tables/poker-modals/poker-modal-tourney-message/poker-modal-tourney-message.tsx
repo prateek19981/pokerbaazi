@@ -10,44 +10,13 @@ import { View } from 'react-native'
 import { TourneyMessageInterface } from '@baazi-games/connector-services'
 import { PokerModalCommon, PokerModalCommonRef } from '../poker-modal-common/poker-modal-common'
 import { getImage } from '@assets'
-import { PokerTableType } from '@models'
-import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
+import {
+  InitialMessageData,
+  PokerModalTourneyMessageProps,
+  PokerModalTourneyMessageRef,
+  TourneyMessageDataInterface
+} from './poker-modal-tourney-message.props'
 import { useParentSattyListGraphQL } from '../../../home-tourney/use-tourney-list'
-
-export interface TourneyMessageDataInterface {
-  messageId: number
-  isVisible: boolean
-  title: string
-  message: string
-  showLoader: boolean
-  headerImageSource: CustomImageSource | null | undefined
-  messageImageSource: CustomImageSource | null | undefined
-  onTitlePress: FunctionType | undefined
-  hideMessage: boolean
-  time: number
-  countDown: number
-}
-
-export interface PokerModalTourneyMessageRef {
-  show: (data: TourneyMessageInterface) => Promise<void>
-  hide: (forceHide?: boolean) => void
-  hideBubble: () => void
-  hideRebuy: () => void
-}
-
-const InitialMessageData: TourneyMessageDataInterface = {
-  messageId: 0,
-  title: '',
-  message: '',
-  showLoader: false,
-  isVisible: false,
-  headerImageSource: null,
-  messageImageSource: null,
-  onTitlePress: undefined,
-  hideMessage: true,
-  time: 0,
-  countDown: 0
-}
 
 const getHeaderImage = (messageId: number): CustomImageSource | null => {
   switch (messageId) {
@@ -84,13 +53,9 @@ const getMessageImage = (messageId: number): CustomImageSource | null => {
   }
 }
 
-interface PokerModalTourneyMessageProps {
-  table: PokerTableType
-}
+const PokerModalTourneyMessageComponent = forwardRef((props: PokerModalTourneyMessageProps, ref: ForwardedRef<PokerModalTourneyMessageRef>) => {
 
-const PokerModalTourneyMessageComponent = forwardRef((_props: PokerModalTourneyMessageProps, ref: ForwardedRef<PokerModalTourneyMessageRef>) => {
-
-  const { table } = _props
+  const { table } = props
   const autoHideRef = useRef<Timeout>(null)
   const commonModalRef = useRef<PokerModalCommonRef>(null)
   const [tourneyMessageData, setTourneyMessageData] = useState<TourneyMessageDataInterface>(InitialMessageData)
@@ -99,8 +64,8 @@ const PokerModalTourneyMessageComponent = forwardRef((_props: PokerModalTourneyM
   const onGraphQLQueryError = useRef(() => {
     Logger.error('PokerModalTourneyMessage::onGraphQLQueryError', new Error('Error in fetching tourney listing from tourney details'))
   }).current
-  const tourneyLobby = (table as PokerTableViewNew)?.getTourneyLobby()
-  const { parentTourney, fetchParentSattyData } = useParentSattyListGraphQL(table?.tourneyId, tourneyLobby, onGraphQLQueryError)
+  const tourneyLobby = table?.getTourneyLobby()
+  const { parentTourney, fetchParentSattyData = undefined } =  table?.newGameEngine ? useParentSattyListGraphQL(table?.tourneyId, tourneyLobby, onGraphQLQueryError) : {}
 
   const hideCommonModal = useRef(() => {
     commonModalRef.current?.hide()
@@ -163,14 +128,14 @@ const PokerModalTourneyMessageComponent = forwardRef((_props: PokerModalTourneyM
         hideMessage: data.hideMessage || false,
         time: data.time || 0,
         countDown: data.countDown || 0,
-        onTitlePress: undefined,
+        onTitlePress: undefined
       }
 
       if (data.id === TOURNEY_MESSAGES.HAND_FOR_HAND) {
         putData.onTitlePress = onPressHandStarting
       }
 
-      if (data.id === TOURNEY_MESSAGES.QUALIFIER_COMPLETED) {
+      if (data.id === TOURNEY_MESSAGES.QUALIFIER_COMPLETED && !!fetchParentSattyData) {
         let parentTourneyCustom = parentTourney
         if (!parentTourney) {
           const response = await fetchParentSattyData()
@@ -188,7 +153,7 @@ const PokerModalTourneyMessageComponent = forwardRef((_props: PokerModalTourneyM
       setTourneyMessageData(putData)
       handleAutoHide()
     }
-  }, [table, parentTourney])
+  }, [parentTourney])
 
   useImperativeHandle(ref, () => ({ show, hide, hideBubble, hideRebuy }))
 

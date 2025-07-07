@@ -1,21 +1,39 @@
 import { ITourneyBreakData } from '@baazi-games/connector-services'
-import { Device } from '@baazi-games/rn-utils-device'
 
-import { CustomFastText, CustomLinearGradient, Icon, TimerNew, TimerNewRef } from '@components'
+import {
+  CustomFastText,
+  CustomImageBackground,
+  CustomLinearGradient,
+  CustomLottieView,
+  TimerNew,
+  TimerNewRef
+} from '@components'
 import { colors } from '@theme'
 import React, { ForwardedRef, forwardRef, memo, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 
 import { styles } from './poker-modal-tourney-break-new.styles'
+import { getImage, Lotties } from '@assets'
+import { translate } from '@translate'
 
-const BREAK_TEXT = 'BREAK'
-const ADD_ON_BREAK_TEXT = 'ADD-ON BREAK'
+const BREAK_TEXT = 'Break Time'
+const ADD_ON_BREAK_TEXT = 'Add-on Break'
 
-export const ContainerColors: string[] = [
+const BreakLabelContainerColors: string[] = [
+  colors.palette.grey2828,
+  colors.palette.black1A1A,
+  colors.palette.black1A1A
+]
+
+const ContentContainerColors: string[] = [
   colors.palette.transparent,
-  colors.palette.black75,
+  colors.palette.black50,
+  colors.palette.blackT90,
+  colors.palette.black50,
   colors.palette.transparent
 ]
+
+const BreakLabelContainerLocations: number[] = [0, 0.6, 1]
 
 export interface PokerModalTourneyBreakNewRef {
   show: (data: ITourneyBreakData) => void
@@ -27,6 +45,9 @@ export const PokerModalTourneyBreakNew = memo(forwardRef((_props, ref: Forwarded
 
   const [isVisible, setIsVisible] = useState<boolean>(false)
   const [headerText, setHeaderText] = useState<string>('')
+  const [titleText, setTitleText] = useState<string>('')
+  const [messageText, setMessageText] = useState<string>('')
+  const [isFTBreak, setIsFTBreak] = useState<boolean>(false)
   const [breakTime, setBreakTime] = useState<number>(-1)
   const [isTimerLayout, setIsTimerLayout] = useState<boolean>(false)
   const [renderCount, setRenderCount] = useState<number>(0)
@@ -37,12 +58,22 @@ export const PokerModalTourneyBreakNew = memo(forwardRef((_props, ref: Forwarded
     setIsVisible(false)
     setIsTimerLayout(false)
     setRenderCount(0)
+    setIsFTBreak(false)
+    setTitleText('')
+    setMessageText('')
   }).current
 
   const show = useRef((data: ITourneyBreakData): void => {
     if (data.timeLeft > 0) {
+      setIsFTBreak(data.isFinalTableBreak ?? false)
+      setTitleText(data.isFinalTableBreak ? translate('tableTourneyMessages.finalTableTimerHeader') : '')
+      setMessageText(data.isFinalTableBreak ? translate('tableTourneyMessages.finalTableTimerDesc') : '')
       setRenderCount((prevState) => prevState + 1)
-      setHeaderText(data.isAddon ? ADD_ON_BREAK_TEXT : BREAK_TEXT)
+      setHeaderText(
+        data.isFinalTableBreak
+          ? translate('tableTourneyMessages.finalTableResumesIn')
+          : data.isAddon ? ADD_ON_BREAK_TEXT : BREAK_TEXT
+      )
       setBreakTime(data.timeLeft)
       setIsVisible(true)
     }
@@ -59,6 +90,7 @@ export const PokerModalTourneyBreakNew = memo(forwardRef((_props, ref: Forwarded
       ref={timerRef}
       onTimerLayout={onTimerLayout}
       onTimeFinish={hide}
+      digitGradientColors={[colors.palette.transparent, colors.palette.transparent]}
       digitContainerStyle={styles.DigitContainerStyle}
       digitTextStyle={styles.DigitTextStyle}
       colonContainerStyle={styles.ColonContainer}
@@ -77,13 +109,24 @@ export const PokerModalTourneyBreakNew = memo(forwardRef((_props, ref: Forwarded
   }
 
   return (
-    <CustomLinearGradient style={styles.Container} colors={ContainerColors} useAngle={true} angle={90}>
-      <View style={styles.BreakLabelContainer}>
-        <Icon name={'table-break'} size={14 * Device.tableScale} color={colors.palette.white} />
+    <View style={[styles.Container, isFTBreak ? styles.ContainerFT : {}]}>
+      {(titleText || messageText)
+        ? (
+          <CustomLinearGradient style={styles.FTBreakContent} colors={ContentContainerColors} useAngle={true} angle={90}>
+            <CustomFastText style={styles.ContentTitle}>{titleText}</CustomFastText>
+            <CustomFastText style={styles.ContentMessage}>{messageText}</CustomFastText>
+          </CustomLinearGradient>
+        )
+        : null
+      }
+      <CustomImageBackground source={getImage('break_timer_bg')} style={styles.BreakTimerBackground}>
+        {Timer}
+      </CustomImageBackground>
+      <CustomLinearGradient style={styles.BreakLabelContainer} colors={BreakLabelContainerColors} locations={BreakLabelContainerLocations}>
         <CustomFastText style={styles.BreakLabel}>{headerText}</CustomFastText>
-      </View>
-      {Timer}
-    </CustomLinearGradient>
+      </CustomLinearGradient>
+      <CustomLottieView source={Lotties.TourneyMessagesBreak} style={styles.BreakLottie} loop={true} autoPlay={true} />
+    </View>
   )
 }))
 

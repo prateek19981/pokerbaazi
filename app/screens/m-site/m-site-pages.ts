@@ -7,5 +7,6 @@ export const MSITE_PAGES = {
   TROPHY_CABINET: 'trophy-cabinet-m-site.json',
   INTERACTIVE_RIT: 'interactive-rit-m-site.json',
   EV_CASHOUT_NEW_USER: 'ev-cashout-new-user-m-site.json',
-  TOURNEY_QUALIFIERS: 'tourney-qualifiers.json'
+  TOURNEY_QUALIFIERS: 'tourney-qualifiers.json',
+  BLIND_ROLLBACK: 'blind-rollback-m-site.json'
 }

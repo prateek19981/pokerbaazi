@@ -5,13 +5,12 @@ import { StyleSheet, View } from 'react-native'
 import { CustomButton } from '@components'
 
 import { PokerTableType } from '@models'
-import { Logger } from '@services'
+import { DATE_FORMAT, formatDate, Logger } from '@services'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
-import { TourneyMessageInterface } from '@baazi-games/connector-services'
-import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
+import { ITourneyBreakData, TourneyMessageInterface } from '@baazi-games/connector-services'
 
 const styles = StyleSheet.create({
 
@@ -421,23 +420,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
   //   table?.c?.fireAnimationEvent('table-test-shared-amount', { amount: 260 })
   // }
 
-  const showBlindsUpMessage = () => {
-    const gameTableMessagesDetails: TourneyMessageInterface = {
-      time: 5000,
-      id: TOURNEY_MESSAGES.BLINDS_UP,
-      headerLabel: 'Blinds Up',
-      hideMessage: true,
-      message: ''
-    }
-    const bigBlind = convertNumberToCommasKLC(2000, true, false, true)
-    const smallBlind = convertNumberToCommasKLC(4000, true, false, true)
-    const ante = convertNumberToCommasKLC(500, true, false, true)
-    gameTableMessagesDetails.message = `${smallBlind}/${bigBlind}${` (${ante})`}`
-    table?.c?.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
-  }
-
   const showPlayersLeft = (): void => {
-    showBlindsUpMessage()
     table?.c?.fireAnimationEvent('table-players-left-show', { playersLeft: 4 })
     const freeSeat = { seatId: 0, gameHandId: null, userWasSeated: true, timestamp: 0, showEliminationAnimation: true, playersLeft: 4 }
     table?.c?.fireAnimationEvent('table-player-hide', freeSeat)
@@ -500,6 +483,195 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
   //   table.c?.fireAnimationEvent('table-winner-popup-show', winnerData)
   // }
 
+  const showTourneyBreak = (isFinalTable = false): void => {
+    const breakTimer: ITourneyBreakData = {
+      timeLeft: 2000,
+      isAddon: false,
+      isFinalTableBreak: isFinalTable
+    }
+    table?.c?.fireAnimationEvent('table-tourney-break-new-show', { breakTimer })
+  }
+
+  const showTourneyBreakStarting = (): void => {
+    const gameTableMessagesDetails: TourneyMessageInterface = {
+      id: TOURNEY_MESSAGES.BREAK_STARTING,
+      headerLabel: 'Break',
+      hideMessage: false,
+      message: 'Break will start when hands on all tables are completed'
+    }
+    table?.c?.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
+    // table?.c?.fireAnimationEvent('table-tourney-break-new-hide', { gameTableMessagesDetails })
+  }
+
+  const resetTourneyBreak = (): void => {
+    table?.c?.fireAnimationEvent('table-tourney-break-new-hide', {  })
+  }
+
+  const resetTourneyMessage = (): void => {
+    modals?.tourneyMessage?.current?.hide(true)
+    table?.c?.fireAnimationEvent('table-tourney-message-hide', {  })
+  }
+
+  const showBlindsUp = (multiDayFinalLevel = false, isFinalLevelForRebuys = false): void => {
+    const gameTableMessagesDetails: TourneyMessageInterface = {
+      time: 3000,
+      id: TOURNEY_MESSAGES.BLINDS_UP,
+      hideMessage: true,
+      headerLabel: 'Blinds Up',
+      message: '',
+      subMessage: ''
+    }
+    if (isFinalLevelForRebuys) {
+      gameTableMessagesDetails.subMessage = 'Final level for rebuys'
+    } else if (multiDayFinalLevel) {
+      gameTableMessagesDetails.headerLabel = 'Blinds Up (Last Level)'
+      gameTableMessagesDetails.subMessage = 'Survivors will carry forward their remaining stacks(highest) to the final event'
+    }
+
+    gameTableMessagesDetails.message = `${500}/${1000}${` (${50})`}`
+
+    table?.c?.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
+    table?.c?.fireAnimationEvent('table-tourney-break-new-hide', { gameTableMessagesDetails })
+  }
+
+  const mdtFinalLevel = (): void => {
+    const gameTableMessagesDetails: TourneyMessageInterface = {
+      id: TOURNEY_MESSAGES.MULTI_DAY_LAST_LEVEL,
+      hideMessage: false,
+      message: 'Waiting for the hands to finish on other active tables',
+      headerLabel: ''
+    }
+
+    table?.c?.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
+    table?.c?.fireAnimationEvent('table-tourney-break-new-hide', { gameTableMessagesDetails })
+  }
+
+  const tourneyFinished = (isMultiDay = false): void => {
+    const gameTableMessagesDetails: TourneyMessageInterface = {
+      time: 3000,
+      id: TOURNEY_MESSAGES.FINISHED,
+      hideMessage: false,
+      headerLabel: '',
+      message: '',
+      subMessage: ''
+    }
+    if (isMultiDay) {
+      const time = formatDate(new Date().getTime(), DATE_FORMAT.DO_MMM_at_H_MMA)
+      gameTableMessagesDetails.id = TOURNEY_MESSAGES.QUALIFIER_COMPLETED
+      gameTableMessagesDetails.subMessage = `TCOC#52 Main Event 2 Cr GTD will resume on ${time}`
+    }
+
+    table?.c?.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
+    table?.c?.fireAnimationEvent('table-tourney-break-new-hide', { gameTableMessagesDetails })
+  }
+
+  const handForHand = (isFinalTable = false): void => {
+    const gameTableMessagesDetails: TourneyMessageInterface = {
+      id: TOURNEY_MESSAGES.HAND_FOR_HAND,
+      headerLabel: isFinalTable ? 'Final Table Bubble' : 'Prize Bubble',
+      hideMessage: false,
+      message: 'Hand-for-hand play in progress',
+      subMessage: isFinalTable ? 'We are 1 player away from the final table' : 'Next hand will start after all tables finish their hands'
+    }
+    table?.c?.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
+    table?.c?.fireAnimationEvent('table-tourney-break-new-hide', { gameTableMessagesDetails })
+  }
+
+  const waitingForRebuy = (): void => {
+    const gameTableMessagesDetails: TourneyMessageInterface = {
+      id: TOURNEY_MESSAGES.WAITING_FOR_REBUY,
+      message: 'Waiting for players to rebuy',
+      headerLabel: '',
+      showLoader: true
+    }
+    table?.c?.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
+    table?.c?.fireAnimationEvent('table-tourney-break-new-hide', { gameTableMessagesDetails })
+  }
+
+  const tableShift = (): void => {
+    const gameTableMessagesDetails: TourneyMessageInterface = {
+      id: TOURNEY_MESSAGES.TABLE_SHIFTED, // Just to show up the message same as Blinds up
+      hideMessage: true,
+      time: 3000,
+      headerLabel: 'Table Shifted',
+      message: 'You have been moved to a new table'
+    }
+    table?.c?.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
+    table?.c?.fireAnimationEvent('table-tourney-break-new-hide', { gameTableMessagesDetails })
+  }
+
+  const tourneyCancelled = (): void => {
+    const gameTableMessagesDetails: TourneyMessageInterface = {
+      time: 3000,
+      id: TOURNEY_MESSAGES.CANCELLED,
+      hideMessage: false,
+      headerLabel: '',
+      message: '',
+      subMessage: ''
+    }
+    gameTableMessagesDetails.headerLabel = 'Tournament Cancelled'
+    gameTableMessagesDetails.message = 'This tournament has been cancelled due to a technical problem. Your buy-ins will be refunded shortly'
+
+    table?.c?.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
+    table?.c?.fireAnimationEvent('table-tourney-break-new-hide', { gameTableMessagesDetails })
+  }
+
+  const blindsRollback = (blindRollback = true): void => {
+    const gameTableMessagesDetails: TourneyMessageInterface = {
+      time: 3000,
+      id: TOURNEY_MESSAGES.BLIND_ROLLBACK,
+      hideMessage: false,
+      headerLabel: 'Blinds Rollback',
+      message: `The blind level has been ${blindRollback ? 'rolled back' : 'rolled forward'} to maintain an average stack of ~41 big blinds`,
+      subMessage: ''
+    }
+    table?.c?.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
+  }
+
+  const dealInProgress = (): void => {
+    const remainingTimeInMs = 50000
+    const gameTableMessagesDetails: TourneyMessageInterface = {
+      time: remainingTimeInMs,
+      countDown: remainingTimeInMs / 1000,
+      id: TOURNEY_MESSAGES.DEAL_IN_PROGRESS,
+      hideMessage: true,
+      headerLabel: 'Deal making in progress',
+      message: '',
+      subMessage: ''
+    }
+
+    table?.c?.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
+    table?.c?.fireAnimationEvent('table-tourney-break-new-hide', { gameTableMessagesDetails })
+  }
+
+  const dealResult = (type: number): void => {
+    const gameTableMessagesDetails = { message: '' }
+    switch (type) {
+      case 1:
+        gameTableMessagesDetails.message = 'This tournament is now finished since the players made a successful deal'
+        break
+      case 2:
+        gameTableMessagesDetails.message = 'A successful deal was made between the players. Players may now play for the rank'
+        break
+      case 3:
+        gameTableMessagesDetails.message = 'Tournament will now resume since the deal was unsuccessful'
+        break
+    }
+    table?.c?.fireAnimationEvent('table-deal-making-message-new-show', gameTableMessagesDetails)
+  }
+
+  const dealResultHide = (): void => {
+    table?.c?.fireAnimationEvent('table-deal-making-message-new-hide', { })
+  }
+
+  const tableClosed = (): void => {
+    modals.gameMessage?.current?.show({ id: TOURNEY_MESSAGES.TABLE_CLOSED, message: '', showLoader: false })
+  }
+
+  const resetGameMessage = (): void => {
+    modals.gameMessage?.current?.hide()
+  }
+
   const cachedButtons = useMemo(() => {
     if (table?.isTutorial) {
       return <></>
@@ -518,7 +690,32 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />*/}
           {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" />*/}
           {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashSharedAmount} title="showSplashSharedAmount" />*/}
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showPlayersLeft} title="Show Players Left" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showPlayersLeft} title="Elimination" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showTourneyBreak(false)} title="Break" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showTourneyBreak(true)} title="FT Break" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showTourneyBreakStarting} title="Break Starting" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetTourneyBreak} title="Reset Break" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetTourneyMessage} title="Reset Message" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showBlindsUp(false, false)} title="Normal Blinds" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showBlindsUp(true, false)} title="MDT Final Blinds" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => showBlindsUp(false, true)} title="Rebuy Last Blinds" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={mdtFinalLevel} title="MDT Final Level" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => tourneyFinished(false)} title="Finished" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => tourneyFinished(true)} title="Qualifier Finished" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => handForHand(false)} title="HFH" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => handForHand(true)} title="HFH FT" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={waitingForRebuy} title="Waiting Rebuy" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={tableShift} title="Table Shift" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={tourneyCancelled} title="Cancelled" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => blindsRollback(true)} title="Blinds Roll Back" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => blindsRollback(false)} title="Blinds Roll Forward" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealInProgress} title="Deal Progress" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={tableClosed} title="Table Closed" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetGameMessage} title="Reset Game Message" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => dealResult(1)} title="Deal Success Finish" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => dealResult(2)} title="Deal Success Continue" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => dealResult(3)} title="Deal Failed" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealResultHide} title="Deal Reset" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />
       <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

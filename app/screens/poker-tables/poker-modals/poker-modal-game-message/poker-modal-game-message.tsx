@@ -1,10 +1,12 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
+import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 
-import { GameMessage } from '@components'
+import { CustomImage, CustomImageSource, GameMessage } from '@components'
 
 import { styles } from './poker-modal-game-message.styles'
-import { GameMessageInterface } from '../../../../services/connector-sfs/constants'
+import { GameMessageInterface } from '@baazi-games/connector-services'
 import { View } from 'react-native'
+import { TOURNEY_MESSAGES } from '@constants'
+import { getImage } from '@assets'
 
 interface GameMessageDataInterface {
   messageId: number
@@ -12,17 +14,13 @@ interface GameMessageDataInterface {
   title: string
   message: string
   showLoader: boolean
-  headerImageSource: any
-  messageImageSource: any
-  onTitlePress: FunctionType
+  headerImageSource: CustomImageSource | null | undefined
+  messageImageSource?: CustomImageSource | null | undefined
 }
 
 export interface PokerModalGameMessageRef {
   show: (data: GameMessageInterface) => void
   hide: () => void
-}
-interface PokerModalGameMessageProps {
-  ref: PokerModalGameMessageRef
 }
 
 const InitialMessageData: GameMessageDataInterface = {
@@ -32,11 +30,10 @@ const InitialMessageData: GameMessageDataInterface = {
   showLoader: false,
   isVisible: false,
   headerImageSource: null,
-  messageImageSource: null,
-  onTitlePress: undefined
+  messageImageSource: null
 }
 
-const PokerModalGameMessageComponent = memo(forwardRef((props: PokerModalGameMessageProps, ref: Ref<PokerModalGameMessageRef>) => {
+const PokerModalGameMessageComponent = forwardRef((_props, ref: ForwardedRef<PokerModalGameMessageRef>) => {
 
   const [gameMessageData, setGameMessageData] = useState<GameMessageDataInterface>(InitialMessageData)
   const gameMessageDataRef = useRef<GameMessageDataInterface>(InitialMessageData)
@@ -50,8 +47,7 @@ const PokerModalGameMessageComponent = memo(forwardRef((props: PokerModalGameMes
         title: data.headerLabel || '',
         messageImageSource: null,
         message: data.message || '',
-        showLoader: data.showLoader,
-        onTitlePress: undefined
+        showLoader: data.showLoader ?? false
       }
 
       gameMessageDataRef.current = putData
@@ -70,6 +66,14 @@ const PokerModalGameMessageComponent = memo(forwardRef((props: PokerModalGameMes
     return null
   }
 
+  if (gameMessageData?.messageId === TOURNEY_MESSAGES.TABLE_CLOSED) {
+    return (
+      <View style={[styles.Container, styles.ClosedContainer]}>
+        <CustomImage source={getImage('table_closed')} style={styles.TableClosedImage} resizeMode={'contain'} />
+      </View>
+    )
+  }
+
   return (
     <View style={styles.Container}>
       <GameMessage
@@ -78,11 +82,10 @@ const PokerModalGameMessageComponent = memo(forwardRef((props: PokerModalGameMes
         title={gameMessageData.title}
         messageImageSource={gameMessageData.messageImageSource}
         headerImageSource={gameMessageData.headerImageSource}
-        onTitlePress={gameMessageData.onTitlePress}
       />
     </View>
   )
-}))
+})
 
 export const PokerModalGameMessage = memo(PokerModalGameMessageComponent)
 

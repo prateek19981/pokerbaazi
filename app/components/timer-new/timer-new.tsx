@@ -14,13 +14,17 @@ interface ITimerDigitProps {
   digit: number | string
   digitContainerStyle?: StyleProp<ViewStyle>
   digitTextStyle?: StyleProp<TextStyle>
+  gradientColors?: string[]
 }
 
-const TimerDigit: FC<ITimerDigitProps> = memo((props) => (
-  <CustomLinearGradient style={[styles.DigitContainer, props.digitContainerStyle]} colors={GradientColors} useAngle={true} angle={-180}>
-    <CustomFastText style={[styles.DigitText, props.digitTextStyle]}>{props.digit}</CustomFastText>
-  </CustomLinearGradient>
-))
+const TimerDigit: FC<ITimerDigitProps> = memo((props) => {
+  const { digit = '', digitContainerStyle, digitTextStyle, gradientColors = GradientColors } = props
+  return (
+    <CustomLinearGradient style={[styles.DigitContainer, digitContainerStyle]} colors={gradientColors} useAngle={true} angle={-180}>
+      <CustomFastText style={[styles.DigitText, digitTextStyle]}>{digit}</CustomFastText>
+    </CustomLinearGradient>
+  )
+})
 
 export interface TimerNewRef {
   startTimerCountdownInSeconds: (countdownTimeInSeconds: number) => void
@@ -34,6 +38,7 @@ interface TimerNewProps {
   digitTextStyle?: StyleProp<TextStyle>
   colonContainerStyle?: StyleProp<ViewStyle>
   colonTextStyle?: StyleProp<TextStyle>
+  digitGradientColors?: string[]
 }
 
 const TimerNewComponent = forwardRef((props: TimerNewProps, ref: ForwardedRef<TimerNewRef>) => {
@@ -44,7 +49,8 @@ const TimerNewComponent = forwardRef((props: TimerNewProps, ref: ForwardedRef<Ti
     digitContainerStyle,
     digitTextStyle,
     colonContainerStyle,
-    colonTextStyle
+    colonTextStyle,
+    digitGradientColors = GradientColors
   } = props
 
   const [countDownSeconds, setCountDownSeconds] = useState<number>(0)
@@ -105,13 +111,13 @@ const TimerNewComponent = forwardRef((props: TimerNewProps, ref: ForwardedRef<Ti
 
   return (
     <View style={[styles.Container, containerStyle]} onLayout={onLayout}>
-      <TimerDigit digit={countDownDigits[0]} digitContainerStyle={digitContainerStyle} digitTextStyle={digitTextStyle} />
-      <TimerDigit digit={countDownDigits[1]} digitContainerStyle={digitContainerStyle} digitTextStyle={digitTextStyle} />
+      <TimerDigit digit={countDownDigits[0]} digitContainerStyle={digitContainerStyle} digitTextStyle={digitTextStyle} gradientColors={digitGradientColors} />
+      <TimerDigit digit={countDownDigits[1]} digitContainerStyle={digitContainerStyle} digitTextStyle={digitTextStyle} gradientColors={digitGradientColors} />
       <Reanimated.View style={[styles.Colon, colonContainerStyle, colonAnimatedStyle]}>
         <CustomFastText style={[styles.TimerColon, colonTextStyle]}>:</CustomFastText>
       </Reanimated.View>
-      <TimerDigit digit={countDownDigits[2]} digitContainerStyle={digitContainerStyle} digitTextStyle={digitTextStyle} />
-      <TimerDigit digit={countDownDigits[3]} digitContainerStyle={digitContainerStyle} digitTextStyle={digitTextStyle} />
+      <TimerDigit digit={countDownDigits[2]} digitContainerStyle={digitContainerStyle} digitTextStyle={digitTextStyle} gradientColors={digitGradientColors} />
+      <TimerDigit digit={countDownDigits[3]} digitContainerStyle={digitContainerStyle} digitTextStyle={digitTextStyle} gradientColors={digitGradientColors} />
     </View>
   )
 })

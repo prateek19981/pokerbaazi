@@ -1,12 +1,12 @@
-import { CustomFastText, CustomImage, CustomTouchableOpacity, GameMessage, Icon } from '@components'
-import { colors } from '@theme'
-import { images } from '@utils'
-import React, { ForwardedRef, forwardRef, JSX, memo, useImperativeHandle, useRef, useState } from 'react'
+import { GameMessage } from '@components'
+import { customClearTimeout } from '@utils'
+import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 
 import { styles } from './poker-modal-deal-message-new.styles'
+import { Lotties } from '@assets'
 
-const AUTO_HIDE_TIME = 3000
+const AUTO_HIDE_TIME = 5000
 
 export interface PokerModalDealMessageNewRef {
   hide: () => void
@@ -18,9 +18,7 @@ export const PokerModalDealMessageNew = memo(forwardRef((_props, ref: ForwardedR
   const timerRef = useRef<Timeout>(null)
 
   const resetTimer = useRef(() => {
-    if (timerRef.current) {
-      clearTimeout(timerRef.current)
-    }
+    customClearTimeout(timerRef.current)
   }).current
 
   const hide = useRef(() => {
@@ -38,25 +36,20 @@ export const PokerModalDealMessageNew = memo(forwardRef((_props, ref: ForwardedR
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  const TitleComponent = (): JSX.Element => (
-    <View style={styles.HeaderTextContainer}>
-      <CustomImage source={images.image_deal_icon} style={styles.HeaderIcon} />
-      <CustomFastText style={styles.HeaderText}>{'Deal Result'}</CustomFastText>
-      <CustomTouchableOpacity style={styles.CrossTouchable} onPress={hide}>
-        <View style={styles.CrossIcon}>
-          <Icon name={'header-cross'} size={20} color={colors.palette.blue3B} />
-        </View>
-      </CustomTouchableOpacity>
-    </View>
-  )
-
   if (!dealMessage) {
     return null
   }
 
   return (
     <View style={styles.Container}>
-      <GameMessage countDown={0} showLoader={false} message={dealMessage} title={'Deal Result'} TitleComponent={TitleComponent} />
+      <GameMessage
+        heroLottieSource={Lotties.TourneyMessagesDealMaking}
+        countDown={0}
+        showLoader={false}
+        message={dealMessage}
+        title={'Deal Result'}
+        onClosePress={hide}
+      />
     </View>
   )
 }))

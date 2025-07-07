@@ -391,7 +391,12 @@
     "tourneyDealInfo": "Deal option is only available on the final table. You may opt in for a deal by clicking the 'Agree ICM Chop Deal'.\n\nICM (Independent Chip Model) is a mathematical model used to approximately calculate a player's overall equity in a tournament. This model uses stack sizes to determine how often a player will finish in each position.\n\nOnce all the players agree for ICM Chop Deal, tournament will go on a break for 30s where you will have an option to give a final confirmation for the deal",
     "tournamentRebuySuccess": "Re-buy successful",
     "tournamentDoubleRebuySuccess": "Double re-buy successful",
-    "tourneyBubbleInfo": "During this period, hand-for-hand is in progress. Hands on every table are dealt at the same time"
+    "tourneyBubbleInfo": "During this period, hand-for-hand is in progress. Hands on every table are dealt at the same time",
+    "tourneyBlindRollback": "Blind Rollback",
+    "tourneyBlindRollbackDesc" : "At the Final Table, blind levels may be adjusted — rolled back or forward — to maintain balance. This keeps chip-to-blind ratios healthy and the gameplay competitive, making the Final Table more engaging and rewarding.",
+    "finalTableResumesIn": "Final Table Resumes in",
+    "finalTableTimerHeader": "Congratulations",
+    "finalTableTimerDesc": "You have made it to the Final Table"
   },
 
   "sitAndGo": {
