@@ -44,6 +44,28 @@ export const convertValuesToString = (inputObj: ObjectType): ObjectTypeString =>
   return outputObj
 }
 
+export const throttle = (mainFunction: FunctionType, delay = 100) => {
+  let timer: ReturnType<typeof setTimeout> | null = null
+
+  const throttled = (...args: any[]) => {
+    if (!timer) {
+      mainFunction(...args) // async or sync
+      timer = setTimeout(() => {
+        timer = null
+      }, delay)
+    }
+  }
+
+  throttled.cancel = (): void => {
+    if (timer) {
+      clearTimeout(timer)
+      timer = null
+    }
+  }
+
+  return throttled
+}
+
 export const debounce = (func: FunctionType, delay = 100) => {
   let timeout: Timeout
   return (...args: AnyType[]): void => {

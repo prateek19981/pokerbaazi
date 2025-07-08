@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 
 import { CustomButton, CustomImage, CustomLottieView, CustomScrollView, CustomText, CustomView, EmailDialog } from '@components'
-import { debounce, images } from '@utils'
+import { throttle, images } from '@utils'
+import { Logger } from '@services'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './digilocker-details.styles'
@@ -19,7 +20,10 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const { onClickLetsBegin, onBackButtonPress } = props
-  const debounceOnClickLetsBegin = debounce(onClickLetsBegin, 500)
+  const throttleOnClickLetsBegin = throttle(() => {
+    Logger.info('KYC: throttleOnClickLetsBegin')
+    onClickLetsBegin()
+  }, 1000)
   const [showEmail, setShowEmail] = useState(false)
   const store = useStores()
   const { kycActiveWorkflow, kycIsUnableToFetch, reKycStatus, reKycWorkflow } = store.UserStore
@@ -134,7 +138,7 @@ export const DigilockerDetails: React.FunctionComponent<DigilockerDetailsProps> 
               type="solid"
               style={styles.ProceedButton}
               titleStyle={styles.ProceedButtonText}
-              onPress={debounceOnClickLetsBegin}
+              onPress={throttleOnClickLetsBegin}
             />
           </CustomView>
         </CustomView>

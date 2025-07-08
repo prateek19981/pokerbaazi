@@ -1,8 +1,9 @@
 import React, { useRef } from 'react'
 import { observer } from 'mobx-react-lite'
+import { Logger } from '@services'
 
 import { CustomImage, CustomText, CustomTouchableOpacity, CustomView } from '@components'
-import { debounce, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { throttle, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './address-manual-kyc.styles'
@@ -23,6 +24,7 @@ export const AddressManualKyc: React.FunctionComponent = observer(() => {
   const docDetails = reKycStatus ? reKycDocDetails : kycDocDetails
 
   const launchSdk = async (flow: string): Promise<void> => {
+    Logger.info(`KYC: launchSdk flow: ${flow}`)
     lastTriedFlow.current = flow
     if (docDetails.address.attemptCount >= kycConfig.maxKycAttemptCount) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'kycAttemptExhausted' })
@@ -39,8 +41,8 @@ export const AddressManualKyc: React.FunctionComponent = observer(() => {
     }
   }
 
-  const debounceLaunchSdk = debounce((flow: string) => launchSdk(flow), 500)
-  const handlePermissionLaunchSdk = (): void => debounceLaunchSdk(lastTriedFlow.current)
+  const throttleLaunchSdk = throttle((flow: string) => launchSdk(flow), 1000)
+  const handlePermissionLaunchSdk = (): void => throttleLaunchSdk(lastTriedFlow.current)
 
   return (
     <>
@@ -50,19 +52,19 @@ export const AddressManualKyc: React.FunctionComponent = observer(() => {
           {'Select any one of the following documents to complete your address verification'}
         </CustomText>
 
-        <CustomTouchableOpacity onPress={() => debounceLaunchSdk('dl')} style={styles.OptionRow}>
+        <CustomTouchableOpacity onPress={() => throttleLaunchSdk('dl')} style={styles.OptionRow}>
           <CustomImage source={getImage('image_kyc_dl_icon')} style={styles.ImageStyle} />
           <CustomText style={styles.SlideTitle}>{'Driving License'}</CustomText>
           <CustomImage source={getImage('image_kyc_arrow_down')} style={styles.ArrowIcon} />
         </CustomTouchableOpacity>
 
-        <CustomTouchableOpacity onPress={() => debounceLaunchSdk('voter')} style={styles.OptionRow}>
+        <CustomTouchableOpacity onPress={() => throttleLaunchSdk('voter')} style={styles.OptionRow}>
           <CustomImage source={getImage('image_kyc_voter_icon')} style={styles.ImageStyle} />
           <CustomText style={styles.SlideTitle}>{'Voter ID'}</CustomText>
           <CustomImage source={getImage('image_kyc_arrow_down')} style={styles.ArrowIcon} />
         </CustomTouchableOpacity>
 
-        <CustomTouchableOpacity onPress={() => debounceLaunchSdk('passport')} style={styles.OptionRow}>
+        <CustomTouchableOpacity onPress={() => throttleLaunchSdk('passport')} style={styles.OptionRow}>
           <CustomImage source={getImage('image_kyc_passport_icon')} style={styles.ImageStyle} />
           <CustomText style={styles.SlideTitle}>{'Passport'}</CustomText>
           <CustomImage source={getImage('image_kyc_arrow_down')} style={styles.ArrowIcon} />

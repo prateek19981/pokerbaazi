@@ -1,8 +1,9 @@
 import React, { useState } from 'react'
 import { observer } from 'mobx-react-lite'
+import { Logger } from '@services'
 
 import { CustomButton, CustomImage, CustomScrollView, CustomText, CustomView, ReanimatedCarousel } from '@components'
-import { debounce, Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { throttle, Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './selfie-details.styles'
@@ -88,6 +89,7 @@ export const SelfieDetails: React.FC = observer(() => {
   }
 
   const launchSdk = async (): Promise<void> => {
+    Logger.info('KYC: launchSdk clicked')
     setLoading(true)
     if (docDetails.selfie.attemptCount >= kycConfig.maxKycAttemptCount) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'kycAttemptExhausted' })
@@ -102,7 +104,7 @@ export const SelfieDetails: React.FC = observer(() => {
     }
   }
 
-  const debounceLaunchSdk = debounce(() => launchSdk(), 500)
+  const throttleLaunchSdk = throttle(() => launchSdk(), 1000)
   const Pagination: React.FC = () => (
     <View style={styles.PaginationContainer}>
       {data.map((_, index) => (
@@ -150,11 +152,11 @@ export const SelfieDetails: React.FC = observer(() => {
             titleStyle={styles.ProceedButtonText}
             isLoading={isLoading}
             loaderColor={colors.palette.white}
-            onPress={debounceLaunchSdk}
+            onPress={throttleLaunchSdk}
           />
         </CustomView>
       </CustomScrollView>
-      <CameraPermissionDialog handleSubmit={debounceLaunchSdk} />
+      <CameraPermissionDialog handleSubmit={throttleLaunchSdk} />
     </>
   )
 })
