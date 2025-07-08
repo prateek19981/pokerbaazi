@@ -1,4 +1,4 @@
-import { images } from '@utils'
+import { getImage } from '@assets'
 
 export enum SeatType {
   None = 'none',
@@ -7,9 +7,9 @@ export enum SeatType {
 }
 
 export const SEAT_TYPES = {
-  [SeatType.None]: images['image_seat_plus'],
-  [SeatType.Empty]: images['image_seat_empty'],
-  [SeatType.Reserved]: images['image_seat_reserved'],
+  [SeatType.None]: getImage('seat_plus'),
+  [SeatType.Empty]: getImage('seat_empty'),
+  [SeatType.Reserved]: getImage('seat_reserved')
 }
 
 export const ALL_SEAT_TYPES = Object.keys(SEAT_TYPES) as SeatType[]

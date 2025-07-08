@@ -218,6 +218,10 @@ export const AllImages = [
   'game_table_stats_icon',
   'game_table_menu_icon',
   'deal_action_button',
+  'players_left_badge',
+  'seat_plus',
+  'seat_empty',
+  'seat_reserved',
 
   // Winner Popups New
   'winner_congrats_won_blue',
@@ -1187,6 +1191,10 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'game_table_stats_icon': return getSource(require('./poker-table/game-table-stats-icon.webp'))
     case 'game_table_menu_icon': return getSource(require('./poker-table/game-table-menu-icon.webp'))
     case 'deal_action_button': return getSource(require('./poker-table/deal-action-button.webp'))
+    case 'players_left_badge': return getSource(require('./poker-table/players-left-badge.webp'))
+    case 'seat_plus': return getSource(require('./poker-table/seat-plus.webp'))
+    case 'seat_empty': return getSource(require('./poker-table/seat-empty.webp'))
+    case 'seat_reserved': return getSource(require('./poker-table/seat-reserved.webp'))
 
     // Winner Popups
     case 'psl_winner_trophy': return getSource(require('./winner-popups/psl-winner-trophy.webp'))

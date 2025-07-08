@@ -4,11 +4,40 @@ import { CustomFastText, CustomImage } from '@components'
 import { COIN_TYPE } from '@constants'
 import { PokerTableType, useStores } from '@models'
 import { getFormattedPrize, images } from '@utils'
-import React, { forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { forwardRef, JSX, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
+import Reanimated, {
+  Extrapolation,
+  interpolate,
+  runOnJS,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming
+} from 'react-native-reanimated'
+
 import { PokerGameUtils } from '../../../poker-table-main/utils'
 
 import { styles } from './table-tournament-dynamic-info.styles'
+import { PlayersLeftBadge } from './components/players-left/players-left-badge'
+
+const STAY_DELAY = 1500
+const SCALE_DURATION = 250
+const STAY_DURATION = 3000
+const FADE_DURATION = 200
+
+const TIMELINE = {
+  DELAY_START: 0,
+  DELAY_END: STAY_DELAY - 1,
+  START: STAY_DELAY,
+  SCALE: STAY_DELAY + SCALE_DURATION,
+  STAY: STAY_DELAY + SCALE_DURATION + STAY_DURATION,
+  FADE: STAY_DELAY + SCALE_DURATION + STAY_DURATION + FADE_DURATION
+}
+
+const InputRange = [TIMELINE.DELAY_START, TIMELINE.DELAY_END, TIMELINE.START, TIMELINE.SCALE, TIMELINE.STAY, TIMELINE.FADE]
+const ScaleRange = [7, 7, 7, 1, 1, 1]
+const OpacityRange = [0, 0, 1, 1, 1, 0]
+const OpacityContainerRange = [1, 1, 1, 0, 0, 1]
 
 interface TableTournamentDynamicInfoProps {
   table: PokerTableType
@@ -17,6 +46,8 @@ interface TableTournamentDynamicInfoProps {
 export interface TableTournamentDynamicInfoRef {
   setTournamentDynamicData: (data: IDynamicLobbyData) => void
   setTournamentUserDynamicData: (data: IUserDynamicLobbyData) => void
+  showPlayersLeft: (value: number) => void
+  hidePlayersLeft: () => void
 }
 
 export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDynamicInfoProps, ref: Ref<TableTournamentDynamicInfoRef>) => {
@@ -26,6 +57,8 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   const { ngeTourneyFeatures = false } = store.AppStaticConfigStore?.tournamentConfig || {}
 
   const [currentStage, setCurrentStage] = useState<TOURNAMENT_STAGE>(TOURNAMENT_STAGE.UNKNOWN)
+  const [playersLeft, setPlayersLeft] = useState<number>(0)
+  const [tournamentName, setTournamentName] = useState<TOURNAMENT_STAGE>(TOURNAMENT_STAGE.UNKNOWN)
   const [isLateRegistrationActive, setIsLateRegistrationActive] = useState<boolean>(false)
   const [lateRegistrationInMinutes, setLateRegistrationInMinutes] = useState<number>(0)
   const [isUserBurstout, setIsUserBurstout] = useState<boolean>(true)
@@ -48,9 +81,21 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   const [remainingPlayerCount, setRemainingPlayerCount] = useState<number>(0)
   const prizeType = useRef<TOURNAMENT_PRIZE_TYPE>(TOURNAMENT_PRIZE_TYPE.MONEY)
 
+  const animatedValue = useSharedValue(0, true)
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: interpolate(animatedValue.value, InputRange, ScaleRange, Extrapolation.CLAMP) }],
+    opacity: interpolate(animatedValue.value, InputRange, OpacityRange, Extrapolation.CLAMP)
+  }))
+
+  const animatedContainerStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(animatedValue.value, InputRange, OpacityContainerRange, Extrapolation.CLAMP)
+  }))
+
   const setTournamentDynamicData = useRef((data: IDynamicLobbyData) => {
     setCurrentStage(table.currentStage)
     if (data) {
+      setTournamentName(data.tourneyShortName || data.tournamentName || '')
       const { currentBlindLevel } = data
       prizeType.current = data.prizeType ?? TOURNAMENT_PRIZE_TYPE.MONEY
       if (currentBlindLevel?.smallBlind && currentBlindLevel?.bigBlind) {
@@ -78,7 +123,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
       )
 
       // Setting Prize Details
-      // NOTE: We are only setting prize details when first prize amount is cash to ignore satellites
+      // NOTE: We are only setting prize details when the first prize amount is cash to ignore satellites
       if (
         data.firstPrizeAmount > 1 &&
         data.firstPrizeCoinTypeId === COIN_TYPE.CASH
@@ -132,7 +177,31 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
     }
   }).current
 
-  useImperativeHandle(ref, () => ({ setTournamentDynamicData, setTournamentUserDynamicData }))
+  const showPlayersLeft = useRef((value: number): void => {
+    if (value > 1) {
+      setPlayersLeft(value)
+    }
+  }).current
+
+  const hidePlayersLeft = useRef((): void => {
+    setPlayersLeft(0)
+  }).current
+
+  useImperativeHandle(ref, () => ({
+    setTournamentDynamicData,
+    setTournamentUserDynamicData,
+    showPlayersLeft,
+    hidePlayersLeft
+  }))
+
+  const TournamentName = useMemo(() => {
+    if (!tournamentName) {
+      return null
+    }
+    return (
+      <CustomFastText style={styles.TableName}>{tournamentName}</CustomFastText>
+    )
+  }, [tournamentName])
 
   const BlindsText = useMemo(() => {
     if (!smallBlind || !bigBlind) {
@@ -231,15 +300,44 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
     return null
   }, [ngeTourneyFeatures, rankText, secondaryText])
 
+  const Badge: JSX.Element | null = useMemo((): JSX.Element | null => {
+    if (playersLeft > 1) {
+      return <PlayersLeftBadge animatedStyle={animatedStyle} playersLeft={playersLeft} />
+    }
+    return null
+  }, [playersLeft])
+
+  const showHideDetails = useRef((shouldHideDetails: boolean): void => {
+    if (shouldHideDetails) {
+      animatedValue.value = 0
+      animatedValue.value = withTiming(TIMELINE.FADE, { duration: TIMELINE.FADE }, (finished) => {
+        if (finished) {
+          runOnJS(hidePlayersLeft)()
+          animatedValue.value = 0
+        }
+      })
+    } else {
+      animatedValue.value = 0
+    }
+  }).current
+
+  useEffect(() => {
+    showHideDetails(playersLeft > 1)
+  }, [playersLeft])
+
   return (
     <>
-      {BlindsText}
-      {FinalLevelText}
-      {NextPrizeText}
-      {NextPayJumpText}
-      {AverageStackText}
-      {LateRegText}
-      {RankPlayersText}
+      <Reanimated.View style={[styles.Container, animatedContainerStyle]}>
+        {TournamentName}
+        {BlindsText}
+        {FinalLevelText}
+        {NextPrizeText}
+        {NextPayJumpText}
+        {AverageStackText}
+        {LateRegText}
+        {RankPlayersText}
+      </Reanimated.View>
+      {Badge}
     </>
   )
 })

@@ -1,35 +1,26 @@
-import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
+import React, { FC, forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { SEAT_SIZE, styles } from './seat-buttons.styles'
-import { SEAT_TYPES, SeatType } from './seat-buttons.assets'
+import { convertSeatTypeToNumber, getSeatTypeImage, SeatType } from './seat-buttons.assets'
 import { CustomImage } from '@components'
 
 export { SeatType, SEAT_SIZE }
 
 export interface SeatButtonRef {
-  getType: () => SeatType,
   setType: (type: SeatType) => void
 }
 
-export interface SeatButtonProps {
-  ref: Ref<SeatButtonRef>
-}
-
-export const SeatButton = forwardRef((_props: SeatButtonProps, ref: Ref<SeatButtonRef>) => {
-  const [seatButton, setSeatButton] = useState<SeatType>(SeatType.None)
-  const seatButtonRef = useRef<SeatType>(SeatType.None)
+export const SeatButton: FC = forwardRef((_props, ref: Ref<SeatButtonRef>) => {
+  const [seatButton, setSeatButton] = useState<number | undefined>(convertSeatTypeToNumber(SeatType.None))
 
   const setType = useRef((type: SeatType) => {
-    if (seatButtonRef.current !== type) {
-      seatButtonRef.current = type
-      setSeatButton(type)
-    }
+    setSeatButton(convertSeatTypeToNumber(type))
   }).current
 
-  const getType = useRef(() => {
-    return seatButtonRef.current
-  }).current
+  useImperativeHandle(ref, () => ({ setType }))
 
-  useImperativeHandle(ref, () => ({ getType, setType }))
+  if (seatButton === undefined) {
+    return null
+  }
 
-  return <CustomImage style={styles.SeatButton} source={SEAT_TYPES[seatButton]} />
+  return <CustomImage style={styles.SeatButton} source={getSeatTypeImage(seatButton)} />
 })

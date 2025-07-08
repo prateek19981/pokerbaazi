@@ -3,7 +3,7 @@ import React, { ForwardedRef, forwardRef, memo, useEffect, useImperativeHandle, 
 import { CustomImageSource, GameMessage } from '@components'
 
 import { styles } from './poker-modal-tourney-message.styles'
-import { images } from '@utils'
+import { customClearTimeout, images } from '@utils'
 import { TOURNEY_MESSAGES } from '@constants'
 import { translate } from '@translate'
 import { View } from 'react-native'
@@ -102,7 +102,7 @@ const PokerModalTourneyMessageComponent = forwardRef((_props, ref: ForwardedRef<
   const reset = useRef(() => {
     setTourneyMessageData(InitialMessageData)
     tourneyMessageDataRef.current = InitialMessageData
-    clearTimeout(autoHideRef.current)
+    customClearTimeout(autoHideRef.current)
   }).current
 
   const hide = useRef((forceHide = false) => {
@@ -128,7 +128,7 @@ const PokerModalTourneyMessageComponent = forwardRef((_props, ref: ForwardedRef<
 
   const handleAutoHide = useRef(() => {
     if (tourneyMessageDataRef.current?.hideMessage && tourneyMessageDataRef.current?.time) {
-      clearTimeout(autoHideRef.current)
+      customClearTimeout(autoHideRef.current)
       autoHideRef.current = setTimeout(() => {
         const tableShifted = tourneyMessageDataRef.current?.messageId === TOURNEY_MESSAGES.BLINDS_UP
         hide(tableShifted)
@@ -165,7 +165,7 @@ const PokerModalTourneyMessageComponent = forwardRef((_props, ref: ForwardedRef<
   useImperativeHandle(ref, () => ({ show, hide, hideBubble, hideRebuy }))
 
   useEffect(() => (): void => {
-    clearTimeout(autoHideRef.current)
+    customClearTimeout(autoHideRef.current)
   }, [])
 
   if (!tourneyMessageData.isVisible) {
@@ -175,7 +175,7 @@ const PokerModalTourneyMessageComponent = forwardRef((_props, ref: ForwardedRef<
   return (
     <>
       <PokerModalCommon ref={commonModalRef} />
-      <View style={styles.Container}>
+      <View style={[styles.Container, tourneyMessageData.messageId === TOURNEY_MESSAGES.DEAL_IN_PROGRESS ? styles.ContainerDealInProgress : {}]}>
         <GameMessage
           countDown={tourneyMessageData.countDown}
           showLoader={tourneyMessageData.showLoader}

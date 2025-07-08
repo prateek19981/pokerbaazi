@@ -233,6 +233,7 @@ export const Lotties = {
   Uploading: { uri: 'uploading.lottie' },
   AlarmClock: require('./json/alarm-clock.json'),
   Bulb: require('./json/bulb-lottie.json'),
+  PlayerEliminated: require('./json/player-eliminated-v4.json'),
 
   /** OFC */
   OFCFantasy: { uri: 'fantasy_lottie.lottie' },

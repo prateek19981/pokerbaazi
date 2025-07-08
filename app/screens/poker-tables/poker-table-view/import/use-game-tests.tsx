@@ -1,4 +1,4 @@
-import { SEAT_SHIFT_PROGRESS } from '@constants'
+import { SEAT_SHIFT_PROGRESS, TOURNEY_MESSAGES } from '@constants'
 import React, { useCallback, useMemo, useRef } from 'react'
 import { StyleSheet, View } from 'react-native'
 
@@ -10,6 +10,8 @@ import { colors } from '@theme'
 import { Device } from '@utils'
 
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
+import { TourneyMessageInterface } from '@baazi-games/connector-services'
+import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
 const styles = StyleSheet.create({
 
@@ -415,8 +417,40 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     await blocks.dealCards?.current?.openCards(false, userSeats1.userSeats, 0, 'classic')
   }
 
-  const showSplashSharedAmount = (): void => {
-    table?.c?.fireAnimationEvent('table-test-shared-amount', { amount: 260 })
+  // const showSplashSharedAmount = (): void => {
+  //   table?.c?.fireAnimationEvent('table-test-shared-amount', { amount: 260 })
+  // }
+
+  const showBlindsUpMessage = () => {
+    const gameTableMessagesDetails: TourneyMessageInterface = {
+      time: 5000,
+      id: TOURNEY_MESSAGES.BLINDS_UP,
+      headerLabel: 'Blinds Up',
+      hideMessage: true,
+      message: ''
+    }
+    const bigBlind = convertNumberToCommasKLC(2000, true, false, true)
+    const smallBlind = convertNumberToCommasKLC(4000, true, false, true)
+    const ante = convertNumberToCommasKLC(500, true, false, true)
+    gameTableMessagesDetails.message = `${smallBlind}/${bigBlind}${` (${ante})`}`
+    table?.c?.fireAnimationEvent('table-tourney-message-show', { gameTableMessagesDetails })
+  }
+
+  const showPlayersLeft = (): void => {
+    showBlindsUpMessage()
+    table?.c?.fireAnimationEvent('table-players-left-show', { playersLeft: 4 })
+    const freeSeat = { seatId: 0, gameHandId: null, userWasSeated: true, timestamp: 0, showEliminationAnimation: true, playersLeft: 4 }
+    table?.c?.fireAnimationEvent('table-player-hide', freeSeat)
+    // const freeSeat1 = { seatId: 1, gameHandId: null, userWasSeated: true, timestamp: 0, showEliminationAnimation: true, playersLeft: 4 }
+    // table?.c?.fireAnimationEvent('table-player-hide', freeSeat1)
+    // const freeSeat2 = { seatId: 2, gameHandId: null, userWasSeated: true, timestamp: 0, showEliminationAnimation: true, playersLeft: 4 }
+    // table?.c?.fireAnimationEvent('table-player-hide', freeSeat2)
+    // const freeSeat3 = { seatId: 3, gameHandId: null, userWasSeated: true, timestamp: 0, showEliminationAnimation: true, playersLeft: 4 }
+    // table?.c?.fireAnimationEvent('table-player-hide', freeSeat3)
+    // const freeSeat4 = { seatId: 4, gameHandId: null, userWasSeated: true, timestamp: 0, showEliminationAnimation: true, playersLeft: 4 }
+    // table?.c?.fireAnimationEvent('table-player-hide', freeSeat4)
+    // const freeSeat5 = { seatId: 5, gameHandId: null, userWasSeated: true, timestamp: 0, showEliminationAnimation: true, playersLeft: 4 }
+    // table?.c?.fireAnimationEvent('table-player-hide', freeSeat5)
   }
 
   // const showWinner = (rank: number, bounty = 0, isTicket = false, isBubble = false) => {
@@ -476,14 +510,15 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title="Test Action Buttons" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" /> */}
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" />
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" />*/}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} /> */}
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashSharedAmount} title="showSplashSharedAmount" />
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" />*/}
+          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashSharedAmount} title="showSplashSharedAmount" />*/}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showPlayersLeft} title="Show Players Left" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />
       <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

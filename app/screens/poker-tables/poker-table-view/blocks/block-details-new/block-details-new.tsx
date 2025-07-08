@@ -25,6 +25,8 @@ export interface BlockDetailsNewRef {
   resetLeaderboardData: () => void
   setTournamentUserDynamicData: (params: IUserDynamicLobbyData) => void
   setTournamentDynamicData: (params: IDynamicLobbyData) => void
+  showPlayersLeft: (value: number) => void
+  hidePlayersLeft: () => void
 }
 
 interface BlockDetailsNewProps {
@@ -37,7 +39,6 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
   const rankAndPaidPrizeRef = useRef<TableRankAndPrizeRef>(null)
   const dynamicInfoTournamentRef = useRef<TableTournamentDynamicInfoRef>(null)
 
-  const [gameName, setGameName] = useState<string>('')
   const [lobbyId, setLobbyId] = useState<number>(LOBBY_ID.RING_GAME)
   const [miniGameTypeId, setMiniGameTypeId] = useState<number>(1)
   const [smallBlind, setSmallBlind] = useState<number>(1)
@@ -53,13 +54,6 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
   const [bombPotFixedCurrentHandCount, setBombPotFixedCurrentHandCount] = useState<number>(0)
   const [bombPotMinAnte, setBombPotMinAnte] = useState<number>(1)
   const [bombPotMaxAnte, setBombPotMaxAnte] = useState<number>(1)
-
-  const GameNameText = useMemo((): JSX.Element | null => {
-    if ([LOBBY_ID.TOURNAMENT, LOBBY_ID.FREEROLL].includes(lobbyId) && gameName) {
-      return <CustomFastText style={styles.TableName}>{gameName}</CustomFastText>
-    }
-    return null
-  }, [lobbyId, gameName])
 
   const BombPotComponent = useMemo((): JSX.Element | null => {
     if (isBombpot) {
@@ -129,8 +123,7 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
       handsInBombpot: setHandsInBombpot,
       bombPotFixedCurrentHandCount: setBombPotFixedCurrentHandCount,
       bombPotMinAnte: setBombPotMinAnte,
-      bombPotMaxAnte: setBombPotMaxAnte,
-      gameName: setGameName
+      bombPotMaxAnte: setBombPotMaxAnte
     }
 
     Object.keys(tableConfig).forEach((key) => updaterMap[key]?.(tableConfig[key]))
@@ -142,7 +135,9 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
     showLeaderboardData: (data): void => rankAndPaidPrizeRef.current?.showLeaderboardData(data),
     resetLeaderboardData: (): void => rankAndPaidPrizeRef.current?.resetLeaderboardData(),
     setTournamentUserDynamicData: (data: IUserDynamicLobbyData): void => dynamicInfoTournamentRef.current?.setTournamentUserDynamicData(data),
-    setTournamentDynamicData: (data: IDynamicLobbyData): void => dynamicInfoTournamentRef.current?.setTournamentDynamicData(data)
+    setTournamentDynamicData: (data: IDynamicLobbyData): void => dynamicInfoTournamentRef.current?.setTournamentDynamicData(data),
+    showPlayersLeft: (value: number): void => dynamicInfoTournamentRef.current?.showPlayersLeft(value),
+    hidePlayersLeft: (): void => dynamicInfoTournamentRef.current?.hidePlayersLeft()
   }))
 
   return (
@@ -150,7 +145,6 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
       {BombPotComponent}
       <View style={styles.Container}>
         <>
-          {GameNameText}
           {GameInfoText}
           {(table.newGameEngine && table.isTourney) ? <TableTournamentDynamicInfo ref={dynamicInfoTournamentRef} table={table} /> : null}
           {(lobbyId !== LOBBY_ID.PRIVATE_TABLE && table.newGameEngine && !table.isTourney) ? <TableRankAndPrize ref={rankAndPaidPrizeRef} table={table} /> : null}

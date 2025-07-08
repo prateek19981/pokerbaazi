@@ -102,6 +102,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
   const isOutsEnabled = store.AppStaticConfigStore.isOutsEnabled(table.newGameEngine)
   const { outsTooltipCount = 2 } = store.AppStaticConfigStore.gameTableConfig?.equityConfig || {}
   const megaSplashNotificationThresholdBB = store.AppStaticConfigStore.splashThePotConfig?.megaSplashNotificationThresholdBB || 100
+  const { showPlayerEliminationAnimation = false } = store.AppStaticConfigStore.tournamentConfig || {}
 
   const play = useCallback((sound: SoundType, force = false, allowInactiveTable = false) => {
     try {
@@ -888,7 +889,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         if (!player) return
         const winnerIndex = points.winners.findIndex((point) => point.seatId === params.seatId)
         player.getStatus().hide()
-        player.setVisibility(false)
+        const { showEliminationAnimation = false } = params || {}
+        player.setVisibility(false, showEliminationAnimation && showPlayerEliminationAnimation)
         setDealStatus(params.seatId, false)
         player.handStrength([])
         Promise.all([
@@ -1677,6 +1679,13 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.gameMessage?.current?.show(params)
       } else if (event === 'table-game-message-hide') {
         modals.gameMessage?.current?.hide()
+      } else if (event === 'table-players-left-show') {
+        if (showPlayerEliminationAnimation && params?.playersLeft > 1) {
+          blocks.detailsNew?.current?.showPlayersLeft(params.playersLeft)
+          play('drawingDead', true, true)
+        }
+      } else if (event === 'table-players-left-hide') {
+        blocks.detailsNew?.current?.hidePlayersLeft()
       } else if (event === 'table-tourney-message-show') {
         const isSng = gameState?.isSng
         if (isSng && params.gameTableMessagesDetails) {

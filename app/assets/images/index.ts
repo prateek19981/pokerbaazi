@@ -10,7 +10,7 @@ export type { EmojiImageType } from './images-emojis'
 export { getAvatarIcon, getAvatarImage } from './images-avatars'
 export { getImage, AllImages } from './images-pokerbaazi'
 export type { ImageType } from './images-pokerbaazi'
-export { getOFCFantasyCountImage, OFCFantasyLetters } from './images-ofc'
+export { getOFCFantasyCountImage, OFC_FANTASY_CHAR_RATIO, OFCFantasyLetters } from './images-ofc'
 export type { OFCFantasyLettersType } from './images-ofc'
 
 export const STATIC_IMAGE_CONFIG_BASE_URL = `${config.STATIC_IMAGE_CONFIG_BASE_URL}/assets`

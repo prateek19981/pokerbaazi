@@ -4,6 +4,11 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { DETAILS_OPACITY } from '../../blocks/block-details-new/block-details-new.style'
 
 export const styles = StyleSheet.create({
+  Container: {
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
   TableName: {
     color: colors.palette.whiteFF,
     fontSize: 10 * Device.tableScale,

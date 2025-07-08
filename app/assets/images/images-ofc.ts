@@ -34,6 +34,8 @@ const getOFCFantasyLetterImageResource = (key: OFCFantasyLettersType) => {
   }
 }
 
+export const OFC_FANTASY_CHAR_RATIO = 17 / 18
+
 export const getOFCFantasyCountImage = (key: OFCFantasyLettersType) => {
   if (!OFCFantasyLettersMap[key]) {
     OFCFantasyLettersMap[key] = getOFCFantasyLetterImageResource(key)

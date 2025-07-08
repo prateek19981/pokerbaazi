@@ -38,7 +38,7 @@ export interface BlockPlayerRef {
   setLbRank: (lbRank: number) => void
   getLbRank: () => number
   getVisibility: () => boolean | undefined
-  setVisibility: (value: boolean) => void
+  setVisibility: (value: boolean, showEliminationAnimation?: boolean) => void
   flip: (animate?: boolean) => void
   getSeat(): SeatButtonRef | null
   getStatus(): StatusLabelsRef | null
@@ -169,8 +169,8 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     getVisibility: (): boolean | undefined => playerSeatRef.current?.getVisibility(),
 
-    setVisibility: (value: boolean): void => {
-      playerSeatRef.current?.setVisibility(value)
+    setVisibility: (value: boolean, showEliminationAnimation = false): void => {
+      playerSeatRef.current?.setVisibility(value, showEliminationAnimation)
       statusRef.current?.setVisibility(value)
       if (!value) {
         bountyChipRef.current?.hide()
@@ -261,7 +261,7 @@ export interface BlockPlayerPlaceholderRef {
   setUsername: (value: string) => void
   setBalance: (value: string) => void
   setAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage?: string) => void
-  setVisibility: (value: boolean) => void
+  setVisibility: (value: boolean, showEliminationAnimation?: boolean) => void
 }
 
 export interface BlockPlayerPlaceholderProps {
@@ -303,8 +303,8 @@ export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderP
       playerSeatRef.current?.setAvatar(avatarId, activeAvatar, avatarExternalImage)
     },
 
-    setVisibility: (value: boolean): void => {
-      playerSeatRef.current?.setVisibility(value)
+    setVisibility: (value: boolean, showEliminationAnimation = false): void => {
+      playerSeatRef.current?.setVisibility(value, showEliminationAnimation)
     }
 
   }))
