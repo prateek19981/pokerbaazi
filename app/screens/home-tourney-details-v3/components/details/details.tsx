@@ -1,4 +1,4 @@
-import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, ReanimatedScrollView } from '@components'
+import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, CustomView, ReanimatedScrollView } from '@components'
 import { TOURNEY_DETAILS_DETAILS_PADDING } from '@constants'
 import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
@@ -15,6 +15,7 @@ import { TabScreenProps } from '../tab-screen.props'
 import { makeStyles } from './details.styles'
 import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
 import { IDynamicLobbyData } from '@services'
+import { getImage } from '@assets'
 
 interface ISatelliteToComponentProps {
   tourneyDetails: TTourneyDetailsV2Type
@@ -89,6 +90,31 @@ const SatelliteToComponent: FC<ISatelliteToComponentProps> = observer((props): J
   )
 })
 
+interface IPauseMessageDialogProps {
+  tourneyDetails: TTourneyDetailsV2Type
+  styles: ReturnType<typeof makeStyles>
+}
+
+const PauseMessageDialog: FC<IPauseMessageDialogProps> = observer((props): JSX.Element | null => {
+  const store = useStores()
+  const { styles, tourneyDetails } = props
+
+  const tourneyId = (tourneyDetails?.dynamicLobbyData as IDynamicLobbyData)?.tournamentId
+  const dynamicPauseConfig = store.AppStaticConfigStore?.tournamentConfig?.tournamentLobbyDynamicMessage ?? {}
+  const displayText = dynamicPauseConfig?.[tourneyId]?.message
+
+  if (!displayText) return null
+
+  return <Reanimated.View entering={FadeInLeft}>
+    <CustomShadowedView style={styles.PauseDialogContainer}>
+      <CustomView style={styles.PauseView}>
+        <CustomImage source={getImage('stop_watch')} style={styles.PauseIcon}/>
+        <CustomFastText style={styles.PauseDescription}>{displayText}</CustomFastText>
+      </CustomView>
+    </CustomShadowedView>
+  </Reanimated.View>
+})
+
 export const Details: React.FunctionComponent<TabScreenProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -125,6 +151,7 @@ export const Details: React.FunctionComponent<TabScreenProps> = observer((props)
     >
       <DetailsTopContainer tourneyDetails={tourneyDetails} />
       <SatelliteToComponent tourneyDetails={tourneyDetails} />
+      <PauseMessageDialog styles={styles} tourneyDetails={tourneyDetails}/>
       <DetailsBottomContainer tourneyDetails={tourneyDetails} showBubbleProtectionModal={showBubbleProtectionModal} />
     </ReanimatedScrollView>
   )

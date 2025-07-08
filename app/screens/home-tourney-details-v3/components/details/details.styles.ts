@@ -95,5 +95,32 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ParentTournamentTime: {
     fontFamily: fonts.semibold
+  } as TextStyle,
+
+  PauseDialogContainer: {
+    backgroundColor: colors.palette.greyE9E,
+    marginTop: 16,
+    borderRadius: 16,
+    borderCurve: 'circular',
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyF2
+  } as ViewStyle,
+
+  PauseView: {
+    flexDirection: 'row',
+    padding: 12
+  } as ViewStyle,
+
+  PauseIcon: {
+    height: 24,
+    width: 24,
+    marginRight: 12
+  } as ImageStyle,
+
+  PauseDescription: {
+    flex: 1,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.palette.grey909
   } as TextStyle
 })

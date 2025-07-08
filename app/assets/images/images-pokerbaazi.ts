@@ -107,6 +107,7 @@ export const AllImages = [
   'time_container_tag_green',
   'blind_level_icon',
   'blinds_up_icon',
+  'stop_watch',
 
   // Splash the pot
   'splash_icon',
@@ -1142,6 +1143,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'mdt_prize_icon': return getSource(require('./tournament-details/multiday-prize-icon.webp'))
     case 'mdt_prize_container': return getSource(require('./tournament-details/multiday-prize-container.webp'))
     case 'mdt_prize_container_dark': return getSource(require('./tournament-details/multiday-prize-container-dark.webp'))
+    case 'stop_watch': return getSource(require('./tournament-details/stop-watch.webp'))
 
     // Poker Table
     case 'table_switch_active': return getSource(require('./poker-table/table-switch-active.webp'))
