@@ -84,6 +84,7 @@ export const trackEventCleverTapRegistration = (userId: string|number, username:
     AccountStatus: 'Active',
     poker_break_is_active: false,
     source: method || '',
+    ab_group_user: Number(userId) % 32,
     deviceAdIdentifier: parseString(deviceParams?.device_ad_identifier)
   }
 
@@ -99,6 +100,7 @@ export const trackEventCleverTapRegistration = (userId: string|number, username:
     MODE: '',
     CHANNEL: '',
     SOURCE: onBoardData.source,
+    ab_group_event: Number(userId) % 32,
     LANDING_PAGE_URL: ''
   }
   trackEventCleverTap(TRACK_EVENTS.SIGNUP_SUCCESS, { userNickname: username, userId }, eventProps, false)
