@@ -104,11 +104,11 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
     : ({} as unknown as IUserTourneyStatus)
 
   const {
-    userTournamentStatus = TOURNEY_DETAILS_STATUS.REGISTER,
+    userTournamentStatus: serverUserTournamentStatus = TOURNEY_DETAILS_STATUS.REGISTER,
     isUserRegistered = false,
     isAicDiscountApplicable = false
   } = userTournamentStatusData
-
+  const userTournamentStatus = useRef(serverUserTournamentStatus).current
   const {
     currentBlindLevel = DEFAULT_BLIND_LEVEL,
     startingStack = 0,
@@ -155,7 +155,6 @@ const TourneyRegistration = observer(forwardRef<SwipeModalRef, TourneyRegistrati
   let buttonText: string
   let canRegisterOrUnregister: boolean
   let canRegister: boolean = false
-
   if ([TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(userTournamentStatus)) {
     buttonText = 'Register'
     canRegisterOrUnregister = true
