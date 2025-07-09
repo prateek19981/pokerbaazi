@@ -6,7 +6,7 @@ echo "------------------------------------------------------------------------"
 
 BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
 
-BRANCH_POD="^(game|growth|payment|platform|pokershots)\/"
+BRANCH_POD="^(game|growth|payment|plat|pokershots)\/"
 BRANCH_TYPE="(feat|fix|refactor|bump|patch|docs|style|test|opti|build)\/"
 BRANCH_DESCRIPTION="[a-z0-9]+(-[a-z0-9]+)*$"
 

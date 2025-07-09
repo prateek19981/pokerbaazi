@@ -20,31 +20,14 @@
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.161.0.apk"
   },
   {
-    "time": "2025-07-02T10:13:40.059Z",
-    "version": "4.160.0+release.soft",
-    "showUpdateNudge": false,
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.160.0.apk"
-  },
-  {
-    "time": "2025-06-28T10:32:42.903Z",
-    "version": "4.159.0+release.soft",
-    "showUpdateNudge": false,
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.159.0.apk"
-  },
-  {
     "time": "2025-06-27T09:45:45.401Z",
     "version": "4.158.0+release.hard",
     "showUpdateNudge": false,
     "changes": [
-      "Performance improvements & bug fixes"
+      "Introducing Intelligent Search on Poker TV 🔍",
+      "Search for players, collections, & more in ‘Poker TV’ section 🙋‍♂️ and Poker tips/tutorials in ‘Learn’ section ♠️",
+      "Drop a like on the videos you love ❤️ and react to your favourite Bytes 🔥",
+      "Performance improvements and bug fixes."
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.158.0.apk"
