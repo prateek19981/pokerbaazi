@@ -1,6 +1,6 @@
 import React from 'react'
 import { ViewStyle } from 'react-native'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getFormattedPrize, images } from '@utils'
 import { colors } from '@theme'
 import { CustomFastText, CustomImage, CustomView, DoubleDeckerCard, Icon } from '@components'
 import { styles } from './tournament-list-item.styles'
@@ -8,6 +8,7 @@ import { HorizontalItemInfo } from '../../../drawer-hand-history/components/hori
 import { VerticalItemInfo } from '../../../drawer-hand-history/components/vertical-item-info'
 import { getImage, SVGS } from '@assets'
 import { TOURNAMENT_RANKS } from '@constants'
+import { TOURNAMENT_PRIZE_TYPE, TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services'
 
 interface TournamentItemProps {
   rank: number
@@ -23,26 +24,31 @@ interface TournamentItemProps {
   isHeader?: boolean
   isTicket?: boolean
   totalNoOfEntries?: number
+  tournamentType?: TOURNAMENT_TYPE_MAP
 }
-
+const TICKET_ONLY_TOURNAMENTS = [TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT]
 export const TournamentListItem = (props: TournamentItemProps) => {
   const {
     rank,
-    buyIn,
     startGameTime,
     tournamentName,
     winLoss,
     onItemPress,
     customStyles,
     mainInfoStyles,
-    buyInLabel,
     winningLabel,
     isHeader = false,
     isTicket,
-    totalNoOfEntries = 1
+    totalNoOfEntries = 1,
+    tournamentType = TOURNAMENT_TYPE_MAP.DEFAULT
   } = props
   const isWinning = +winLoss > 0
   const isWinningAmountZero = +winLoss === 0
+
+  const isBuyInTypeTicket = TICKET_ONLY_TOURNAMENTS.includes(tournamentType)
+  const winType = isBuyInTypeTicket ? TOURNAMENT_PRIZE_TYPE.POINTS : TOURNAMENT_PRIZE_TYPE.MONEY
+  const buyInLabel = isBuyInTypeTicket ? 'Ticket' : props.buyInLabel
+  const buyIn = isBuyInTypeTicket ? 0 : props.buyIn
 
   const buyInInfo =
     totalNoOfEntries > 1
@@ -130,7 +136,7 @@ export const TournamentListItem = (props: TournamentItemProps) => {
       <CustomView style={styles.MainBottomContainer}>
         <CustomView style={styles.FlexContainer}>
           <VerticalItemInfo
-            image={images.image_cash_new}
+            image={isBuyInTypeTicket ? getImage('tournament_ticket') : images.image_cash_new}
             information={buyInInfo}
             label={buyInLabel}
             primaryColor={colors.palette.black212}
@@ -153,7 +159,7 @@ export const TournamentListItem = (props: TournamentItemProps) => {
                     <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green0F : colors.palette.redA00} />
                   )
             }
-            information={isTicket ? 'TICKET' : `${convertNumberToCommasKLC(winLoss, true)}`}
+            information={isTicket ? 'TICKET' : `${getFormattedPrize(winLoss, winType)}`}
             label={winningLabel}
             primaryColor={
               isTicket
