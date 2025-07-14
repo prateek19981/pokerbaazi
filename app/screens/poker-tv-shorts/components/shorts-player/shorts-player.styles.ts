@@ -34,12 +34,14 @@ export const styles = StyleSheet.create({
     height: 50,
     right: 0,
     width: '20%',
-    position: 'absolute'
+    position: 'absolute',
+    alignItems: 'flex-end',
+    justifyContent: 'center'
   } as ViewStyle,
   BackButton: {
     position: 'absolute',
     top: Device.isAndroid ? 85 : 65,
-    right: Device.isAndroid ? 28 : 12
+    right: 14
   } as ViewStyle,
   MuteButton: {
     marginTop: 20
@@ -56,6 +58,13 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     width: '75%'
+  } as ViewStyle,
+  ShareBackgroundContainer: {
+    ...StyleSheet.absoluteFillObject,
+    alignItems: 'flex-end'
+  } as ViewStyle,
+  ShareIcon: {
+    marginRight: 16
   } as ViewStyle,
   CategoryTitle: {
     fontSize: 16,

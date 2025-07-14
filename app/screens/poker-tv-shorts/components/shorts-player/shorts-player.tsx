@@ -15,6 +15,7 @@ import { ShortsPlayerProps, TagsRowProps } from '../../poker-tv-shorts.props'
 import { ExpoAudioPlayer, Logger, REDIRECTION_TYPE, TRACK_EVENTS, convertNumberToCommasKLC, generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
 import { SNACKBAR_STATUS, YOUTUBE_SHORTS_FRAME_HEIGHT, shareTemplate, webViewConfig, POKER_TV_SERIES_NAVIGATION_TYPE, shareNpsTemplate } from '@constants'
 import { getImage, Lotties } from '@assets'
+import { RadialBlackFade } from '../radial-black-fade'
 
 const TagsRow: React.FC<TagsRowProps> = (props) => {
   const { tagsData = [], seriesName, subSeriesId, title, selectedTab } = props
@@ -381,7 +382,12 @@ export const ShortsPlayer = forwardRef<FlatList, ShortsPlayerProps>(
             onPress={handleShareShorts}
             style={styles.ShareButton}
             debounceDelay={2000}
-          />
+          >
+            <CustomView style={styles.ShareBackgroundContainer} >
+              <RadialBlackFade/>
+            </CustomView>
+            <Icon name="line-share" size={24} color='white' style={styles.ShareIcon}/>
+          </CustomTouchableOpacity>
         )}
       </Pressable>
     )
