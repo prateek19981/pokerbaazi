@@ -1,0 +1,368 @@
+{
+  "theme": {
+    "sectionMargin": 16,
+    "containerStyle": {
+      "backgroundColor": "#050505"
+    },
+    "scrollableHeaderBackgroundStyle": {
+      "backgroundColor": "red"
+    },
+    "backButtonColor": "#FFFAFA",
+    "fadeTitleOnScroll": true,
+    "headerTitle": "Multi-Day Tournament"
+  },
+  "sections": [
+    {
+      "key": "HEADER_BANNER",
+      "isCarousel": false,
+      "headerBannerContainerStyle": {
+        "borderBottomLeftRadius": 20,
+        "borderBottomRightRadius": 20,
+        "marginTop": -1
+      },
+      "imageResizeMode": "cover",
+      "activeOpacity": 1,
+      "headerBannerUri": "https://mobile.pokerbaazi.com/config/assets/tournament-qualifier/mdt-header-banner.webp",
+      "headerBannerRatio": 0.8932,
+      "sectionRedirection": null
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": {
+        "headerContainer": {
+          "paddingTop": 25
+        },
+        "headerText": "What is a Multi-Day Tournament",
+        "headerTextContainerStyle": {
+          "paddingHorizontal": 15,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "headerTextStyle": {
+          "flex": 1,
+          "fontSize": 16,
+          "fontFamily": "Inter-Bold",
+          "color": "#212427"
+        },
+        "headerRightComponent": null,
+        "headerLeftComponent": null,
+        "sectionRedirection": null
+      },
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA"
+      },
+      "body": {
+        "bodyText": "A Multi-Day Tournament is a two-stage tournament format designed to handle large-scale participation, often resulting in a bigger guaranteed prize pool. It spans across multiple days and includes several Qualifiers (also referred as Day 1 flights in poker), where players compete to secure a seat in the Final event or Day 2.",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {
+          "paddingTop": 0,
+          "paddingBottom": 16
+        },
+        "bodyTextStyle": {
+            "fontSize": 14
+        },
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": {
+        "headerContainer": {
+          "paddingTop": 25
+        },
+        "headerText": "How Does It Work?",
+        "headerTextContainerStyle": {
+          "paddingHorizontal": 15,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "headerTextStyle": {
+          "flex": 1,
+          "fontSize": 16,
+          "fontFamily": "Inter-Bold",
+          "color": "#212427"
+        },
+        "headerRightComponent": null,
+        "headerLeftComponent": null,
+        "sectionRedirection": null
+      },
+      "containerStyle": {
+        "backgroundColor": "#F4F6FF"
+      },
+      "body": {
+        "bodyText": "• Players can choose to enter any Qualifier.\n\n• The objective in each Qualifier is simple, survive until the last level of that Qualifier.\n\n• Players who survive advance to the Finals with the exact chip stack they had at the end of the Qualifier.\n\n• Each Qualifier runs up to a fixed level (e.g., Level 30).\n\n• Once all Qualifiers are completed, the Final event begins and compete until one winner remains.",
+        "bodyImage": {},
+        "bodyTextContainerStyle": {
+          "paddingTop": 0
+        },
+        "bodyTextStyle": {
+            "fontSize": 14,
+            "color": "#4D5052"
+        },
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "PROMO_IMAGE",
+      "header": null,
+      "containerStyle": {
+        "backgroundColor": "#F4F6FF",
+        "paddingHorizontal": 16,
+        "paddingBottom": 32
+      },
+      "body": {
+        "bodyText": null,
+        "bodyImage": {
+          "imageUri": "https://mobile.pokerbaazi.com/config/assets/tournament-qualifier/mdt-promo.webp",
+          "imageRatio": 0.744,
+          "removeHorizontalSpace": false,
+          "imageStyle": {
+          }
+        },
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "MAIN_TEXT",
+      "header": {
+        "headerContainer": {
+          "paddingTop": 25
+        },
+        "headerText": "What Happens If I Qualify More Than Once?",
+        "headerTextContainerStyle": {
+          "paddingHorizontal": 15,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "headerTextStyle": {
+          "flex": 1,
+          "fontSize": 16,
+          "fontFamily": "Inter-SemiBold",
+          "color": "#212427"
+        },
+        "headerRightComponent": null,
+        "headerLeftComponent": null,
+        "sectionRedirection": null
+      },
+      "containerStyle": {
+        "backgroundColor": "#FFFAFA",
+        "paddingBottom": 30
+      },
+      "body": {
+        "bodyText": "If a player qualifies through multiple Qualifiers, only their highest surviving stack is carried forward to the Final. The rest are discarded.",
+        "bodyImage": null,
+        "bodyTextContainerStyle": {
+          "paddingTop": 0
+        },
+        "bodyTextStyle": {},
+        "bodyListContainerStyle": null,
+        "bodyListItemStyle": null,
+        "bodyListRightComponent": null,
+        "bodyListLeftComponent": null
+      },
+      "sectionRedirection": null
+    },
+    {
+      "key": "INFO_TABS",
+      "header": {
+        "headerContainer": {
+          "paddingTop": 25
+        },
+        "headerText": "Why Play a Multi-Day Tournament?",
+        "headerTextContainerStyle": {
+          "paddingHorizontal": 15,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "headerTextStyle": {
+          "flex": 1,
+          "fontSize": 16,
+          "fontFamily": "Inter-Bold",
+          "color": "#fff"
+        },
+        "headerRightComponent": null,
+        "headerLeftComponent": null,
+        "sectionRedirection": null
+      },
+      "containerStyle": {
+        "backgroundColor": "#050505"
+      },
+      "body": {
+        "bodyImage": null,
+        "bodyText": "",
+        "bodyListContainerStyle": {
+        },
+        "bodyListItemStyle": {
+          "flexDirection": "row",
+          "alignItems": "center",
+          "paddingVertical": 12,
+          "opacity": 1,
+          "borderRadius": 20,
+          "paddingRight": 8
+        },
+        "bodyTextContainerStyle": {
+          "width": 280,
+          "height": 56,
+          "alignItem": "center",
+          "justifyContent": "center",
+          "padding": 3
+        },
+        "bodyTextStyle": {
+          "fontSize": 14,
+          "fontWeight": "500"
+        }
+      },
+      "itemsKey": "mSiteInfoTab",
+      "itemHeaderContainerStyle": {},
+      "itemTextHeaderRightContainerStyle": {
+        "color": "#027D4E"
+      },
+      "itemTextContainerStyle": {
+        "fontSize": 12,
+        "color": "#DADADA"
+      },
+      "itemTextHeaderContainerStyle": {
+        "fontFamily": "Inter-SemiBold",
+        "fontSize": 14,
+        "color": "#FFF"
+      },
+      "items": [
+        {
+          "key": "INFO_TAB_1",
+          "itemTextHeader": "Bigger Prize Pools",
+          "itemHeaderContainerStyle": {
+            "flexDirection": "column"
+          },
+          "itemText": "More participants across multiple days means the prize pool is often significantly larger than standard single-day tournaments.",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.pokerbaazi.com/config/assets/tournament-qualifier/mdt-info-icon-1.webp",
+              "imageStyle": {
+                "height": 56,
+                "width": 56
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_2",
+          "itemTextHeader": "Register with cash or tickets before the tournament starts",
+          "itemText": "Can’t make it in one attempt? Join another Qualifier and try again—without needing to wait for an entire tournament to restart.",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.pokerbaazi.com/config/assets/tournament-qualifier/mdt-info-icon-2.webp",
+              "imageStyle": {
+                "height": 56,
+                "width": 56
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_3",
+          "itemTextHeader": "If you bubble, your full buy-in is refunded ",
+          "itemText": "With Qualifiers spread across days and time slots, players can choose what suits their schedule best.",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.pokerbaazi.com/config/assets/tournament-qualifier/mdt-info-icon-3.webp",
+              "imageStyle": {
+                "height": 56,
+                "width": 56
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_3",
+          "itemTextHeader": "If you bubble, your full buy-in is refunded ",
+          "itemText": "Players can adopt different strategies across multiple Qualifiers to try and bring their biggest stack to the Final.",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.pokerbaazi.com/config/assets/tournament-qualifier/mdt-info-icon-4.webp",
+              "imageStyle": {
+                "height": 56,
+                "width": 56
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        },
+        {
+          "key": "INFO_TAB_3",
+          "itemTextHeader": "If you bubble, your full buy-in is refunded ",
+          "itemText": "Qualifiers often have smaller buy-ins compared to a direct-entry tournament with a similar prize pool.",
+          "itemLeftComponent": {
+            "imageSection": {
+              "imageUrl": "https://mobile.pokerbaazi.com/config/assets/tournament-qualifier/mdt-info-icon-5.webp",
+              "imageStyle": {
+                "height": 56,
+                "width": 56
+              }
+            },
+            "itemLeftComponentContainerStyle": {
+              "width": 56,
+              "height": 56,
+              "marginHorizontal": 15,
+              "marginVertical": 3,
+              "borderRadius": 8,
+              "backgroundColor": "#FFFFFF00"
+            },
+            "sectionRedirection": null
+          },
+          "itemRightComponent": null
+        }
+      ]
+    }
+  ]
+}

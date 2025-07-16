@@ -224,7 +224,7 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
       {/** Modals in center of the table */}
       {(Device.isRelease || gameTableComponentsConfig.modalFindingOpponents) && table?.isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}
       {(Device.isRelease || gameTableComponentsConfig.modalBlocksGameMessage) && <PokerModalGameMessage ref={modals.gameMessage} />}
-      {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && table?.isTourney && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && table?.isTourney && <PokerModalTourneyMessage ref={modals.tourneyMessage} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalBlockBombPot) && table.newGameEngine && <PokerModalBombPot ref={modals.bombPot}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalRITBadge) && <PokerModalRitBadge ref={modals.ritBadge} />}
       {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && !table.newGameEngine && <PokerModalDealMessage ref={modals.dealMessage} />}

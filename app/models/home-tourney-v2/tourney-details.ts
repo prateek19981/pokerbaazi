@@ -205,8 +205,9 @@ const tourneyDetailsActions = (self) => ({
       const paidPlaces = data.paidPlaces ?? 0
       const remainingPlayerCount = data.remainingPlayerCount ?? 0
       const places = remainingPlayerCount - paidPlaces
+      const isMultidayChild = self.dynamicLobbyData?.isMultiDay && !self.dynamicLobbyData?.isFinalDay
 
-      if (places > 0 && places <= paidPlacesAway && table.lastShownITMAwayPlace !== places) {
+      if (places > 0 && places <= paidPlacesAway && table.lastShownITMAwayPlace !== places && !isMultidayChild) {
         params.type = TourneyMicroNotificationType.PLACES_LEFT_FOR_ITM
         params.data = {
           rank: places
@@ -220,7 +221,7 @@ const tourneyDetailsActions = (self) => ({
         const newNextPrize = data.nextPrizeAmount
 
         // check for Pay Jump
-        if (oldNextPrize && newNextPrize && oldNextPrize !== newNextPrize && remainingPlayerCount > 1 && data.lateRegistrationEndingTimeStamp < Date.now()) {
+        if (oldNextPrize && newNextPrize && oldNextPrize !== newNextPrize && remainingPlayerCount > 1 && data.lateRegistrationEndingTimeStamp < Date.now() && !isMultidayChild) {
           params.type = TourneyMicroNotificationType.PAY_JUMP
           params.data = {
             price: newNextPrize,

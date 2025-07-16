@@ -248,7 +248,7 @@ export const TournamentNameContainer: FC<ITournamentNameContainerProps> = observ
           {seatsLabel ? <TournamentTag label={seatsLabel} /> : null}
           <TournamentTag label={GameVariants[gameId || 1]} />
           <TournamentTag label={rebuyFinishLevel ? 'Re-Entry' : 'Freeze-Out'} />
-          {satelliteTagLabel ? <TournamentTag label={satelliteTagLabel} /> : null}
+          {satelliteTagLabel && !isMultiDay ? <TournamentTag label={satelliteTagLabel} /> : null}
         </ScrollView>
       </View>
     </Reanimated.View>

@@ -84,7 +84,7 @@ export const styles = StyleSheet.create({
 
   BlindLevelText: {
     fontSize: 12,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: colors.palette.gre7A7,
     margin: 8
   } as TextStyle,

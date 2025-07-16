@@ -68,8 +68,8 @@ export const GET_TOURNEY_META_DETAILS = gql(`
 `)
 
 export const GET_LINKED_TOURNEYS = gql`
-  query LinkedTourneyList($TournamentId: Int!) {
-    listLinkedTournaments(tournamentId: $TournamentId)
+  query LinkedTourneyList($TournamentId: Int!, $buildType: String) {
+    listLinkedTournaments(tournamentId: $TournamentId, buildType: $buildType)
   }
 `
 

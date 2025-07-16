@@ -1183,10 +1183,11 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'time_container_tag_green': return getSource(require('./tournament-details/time-container-tag-green.webp'))
     case 'blind_level_icon': return getSource(require('./tournament-details/blind-level-icon.webp'))
     case 'blinds_up_icon': return getSource(require('./tournament-details/blinds-up-icon.webp'))
-    case 'mdt_prize_icon': return getSource(require('./tournament-details/multiday-prize-icon.webp'))
-    case 'mdt_prize_container': return getSource(require('./tournament-details/multiday-prize-container.webp'))
-    case 'mdt_prize_container_dark': return getSource(require('./tournament-details/multiday-prize-container-dark.webp'))
-    case 'stop_watch': return getSource(require('./tournament-details/stop-watch.webp'))
+    case 'mdt_prize_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-details/multiday-prize-icon.webp`)
+    case 'mdt_prize_container': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-details/multiday-prize-container.webp`)
+    case 'mdt_prize_container_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-details/multiday-prize-container-dark.webp`)
+    case 'time_container_tag_grey': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-details/time-container-tag-grey.webp`)
+    case 'stop_watch': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/stop-watch.webp`)
 
     // Poker Table
     case 'table_switch_active': return getSource(require('./poker-table/table-switch-active.webp'))

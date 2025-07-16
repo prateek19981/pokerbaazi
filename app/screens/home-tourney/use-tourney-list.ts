@@ -48,7 +48,7 @@ export enum TourneyTab {
 }
 
 interface QueryVariables {
-  Tab: TourneyTab
+  Tab?: TourneyTab
   buildType?: BuildType
 }
 
@@ -70,10 +70,13 @@ export const getIsNGETourneyEnabled = (lobbyType: LobbyType): boolean => {
   return false
 }
 
-const getQueryVariables = (): QueryVariables => {
-  const variables: QueryVariables = { Tab: TourneyTab.ALL_NO_FILTER }
+const getQueryVariables = (showAllTab: boolean = true): QueryVariables => {
+  const variables: QueryVariables = { }
   if (!Device.isRelease) {
     variables.buildType = Device.isProd ? BuildType.STAGE_PROD : BuildType.STAGE_QA
+  }
+  if (showAllTab) {
+    variables.Tab = TourneyTab.ALL_NO_FILTER
   }
   return variables
 }
@@ -244,7 +247,7 @@ interface UseParentSattyListGraphQLType {
 
 export const useParentSattyListGraphQL = (tourneyId: number, tourneyDetails: TTourneyDetailsV2Type | null, onError: FunctionType): UseParentSattyListGraphQLType => {
   const { data, error, refetch } = useQuery<IParentSattyQueryDataResponse>(QUERY_MAP.LINKED_TOURNEYS, {
-    variables: { TournamentId: tourneyId },
+    variables: { TournamentId: tourneyId, ...getQueryVariables(false) },
     errorPolicy: 'ignore',
     fetchPolicy: 'no-cache'
   })
@@ -263,7 +266,7 @@ export const useParentSattyListGraphQL = (tourneyId: number, tourneyDetails: TTo
     }
   }, [data?.listLinkedTournaments])
 
-  const fetchParentSattyData = useRef(async () => await refetch({ TournamentId: tourneyId })).current
+  const fetchParentSattyData = useRef(async () => await refetch({ TournamentId: tourneyId, ...getQueryVariables(false) })).current
 
   useEffect(() => {
     if (error) {

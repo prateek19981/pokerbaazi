@@ -60,7 +60,7 @@ export const PrizeList: FunctionComponent<PrizeListProps> = memo((props) => {
                 <CustomView style={styles.InfoIcon}>
                   <Icon name={'info-circle'} size={16} color={colors.palette.gre7A7} />
                 </CustomView>
-                <CustomFastText style={styles.BlindLevelText}>{`Players must survive until the end of Blind Level ${dynamicLobbyData?.multiDayFinalLevel} to secure their spot in the Final Event`}</CustomFastText>
+                <CustomFastText style={styles.BlindLevelText}>{`Players must survive until the end of Blind Level ${dynamicLobbyData?.finalLevelBlinds?.level} to secure their spot in the Final Event`}</CustomFastText>
               </CustomView>
             </CustomView>
           </CustomImageBackground>
@@ -107,7 +107,9 @@ export const PrizeList: FunctionComponent<PrizeListProps> = memo((props) => {
 
   return (
     <>
-      <ListHeader />
+      {
+        !(dynamicLobbyData.isMultiDay && !dynamicLobbyData?.isFinalDay) ?  <ListHeader /> : null
+      }
       {loading
         ? (
           <TabLoader />

@@ -45,7 +45,7 @@ export const Prize: FC<TabScreenProps> = (props) => {
     tournamentTypeId,
     isMultiDay,
     isFinalDay,
-    multiDayFinalLevel,
+    finalLevelBlinds,
     multiDayFinalPayoutUpdated
   } = dynamicLobbyData
 
@@ -145,7 +145,7 @@ export const Prize: FC<TabScreenProps> = (props) => {
   ), [contents, isMultiDay, isFinalDay])
 
   const FooterComponent = useMemo(() => {
-    if ((!(isMultiDay && isFinalDay)) || multiDayFinalPayoutUpdated)
+    if ((!(isMultiDay && isFinalDay)) || multiDayFinalPayoutUpdated || !finalDayPrizeLabel)
       return null
     else
       return (
@@ -175,13 +175,13 @@ export const Prize: FC<TabScreenProps> = (props) => {
                   <CustomView style={styles.InfoIcon}>
                     <Icon name={'info-circle'} size={16} color={colors.palette.red6E} />
                   </CustomView>
-                  <CustomFastText style={styles.BlindLevelText}>{`Players must survive until the end of Blind Level ${multiDayFinalLevel} to secure their spot in the Final Event`}</CustomFastText>
+                  <CustomFastText style={styles.BlindLevelText}>{`Players must survive until the end of Blind Level ${finalLevelBlinds.level} to secure their spot in the Final Event`}</CustomFastText>
                 </CustomView>
               </CustomView>
             </CustomImageBackground>
           </CustomView>
         </>
-      )}, [finalDayPrizeLabel, isMultiDay, isFinalDay, multiDayFinalLevel, parentTourney])
+      )}, [finalDayPrizeLabel, isMultiDay, isFinalDay, finalLevelBlinds, parentTourney])
 
   const getData = useRef(async () => {
     if (tourneyDetails) {

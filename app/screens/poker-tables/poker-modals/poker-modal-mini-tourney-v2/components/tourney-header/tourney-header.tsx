@@ -133,7 +133,7 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
     prizeType,
     isMultiDay,
     isFinalDay,
-    multiDayFinalLevel
+    finalLevelBlinds
   } = dynamicLobbyData || {}
 
   const nextBreakInValue = useMemo(() => {
@@ -141,7 +141,7 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
     return breakInMins ? `${breakInMins}m` : ''
   }, [nextBreakInSeconds])
 
-  const endsAtLevel = isMultiDay && !isFinalDay ? multiDayFinalLevel : 0
+  const endsAtLevel = isMultiDay && !isFinalDay ? finalLevelBlinds.level : 0
 
   const { myRank = 0, isUserBurstout = false } = userDynamicLobbyData
 

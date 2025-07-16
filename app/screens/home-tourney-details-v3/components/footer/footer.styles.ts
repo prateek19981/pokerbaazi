@@ -55,27 +55,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   ButtonTriggerTableText: {
-    fontSize: 15,
+    fontSize: 16,
+    lineHeight: 20,
     fontFamily: fonts.regular,
-    color: colors.palette.white,
-    paddingHorizontal: 0,
-    paddingVertical: 0
-  } as TextStyle,
-
-  ButtonTriggerMTDText: {
-    fontSize: 16,
-    lineHeight: 20,
-    fontFamily: fonts.medium,
-    color: colors.palette.white,
-    paddingHorizontal: 0,
-    paddingVertical: 0
-  } as TextStyle,
-
-  ButtonTriggerMTDDisableText: {
-    fontSize: 16,
-    lineHeight: 20,
-    fontFamily: fonts.medium,
-    color: colors.palette.greenB5D,
     paddingHorizontal: 0,
     paddingVertical: 0
   } as TextStyle,

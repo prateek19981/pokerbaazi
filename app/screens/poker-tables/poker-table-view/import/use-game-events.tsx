@@ -1703,11 +1703,6 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             params.gameTableMessagesDetails.message = translate('sitAndGo.sitAndTimesUpDesc')
           }
         }
-        if (params.gameTableMessagesDetails?.id === TOURNEY_MESSAGES.FINISHED && params.gameTableMessagesDetails?.isMultiDay) {
-          const tourneyDetails = table.getTourneyLobby()
-          const time = formatDate(tourneyDetails.parentTourney?.startTime || new Date().getTime(), DATE_FORMAT.DO_MMM_at_H_MMA)
-          params.gameTableMessagesDetails.message = params.gameTableMessagesDetails.message.replace('__PARENT_MULTIDAY__', tourneyDetails.parentTourney?.tourneyShortName || 'Deep Turbo').replace('__PARENT_TIME__', time)
-        }
         modals.tourneyMessage?.current?.show(params.gameTableMessagesDetails)
         // show festivities animation when hand starts
         if (store.AppStateStore?.showFestivities) {

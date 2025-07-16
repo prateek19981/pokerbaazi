@@ -42,7 +42,7 @@ export const BlindList: FunctionComponent<BlindListProps> = observer((props) => 
 
   const currentLevel: number = ((tourneyLobby?.dynamicLobbyData || DEFAULT_DYNAMIC_DATA) as IDynamicLobbyData)?.currentBlindLevel?.tournamentLevel || 0
   const rebuyFinishLevel: number = ((tourneyLobby?.dynamicLobbyData || DEFAULT_DYNAMIC_DATA) as IDynamicLobbyData)?.rebuyFinishLevel || 0
-  const multiDayFinalLevel: number = ((tourneyLobby?.dynamicLobbyData || DEFAULT_DYNAMIC_DATA) as IDynamicLobbyData)?.multiDayFinalLevel || 0
+  const multiDayFinalLevel: number = ((tourneyLobby?.dynamicLobbyData || DEFAULT_DYNAMIC_DATA) as IDynamicLobbyData)?.finalLevelBlinds?.level || 0
 
   const currentStakeIndex = tourneyLobby?.stakeDetails?.length ?
     tourneyLobby.stakeDetails.findIndex((item: IBlindStructureData) => currentLevel === item.level)

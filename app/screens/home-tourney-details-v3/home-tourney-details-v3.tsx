@@ -166,7 +166,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
   const shouldShowTicketAvailability =
     !!tourneyTickets?.length && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(userTournamentStatus)
 
-  const isMultiDayFinalTourney = isMultiDay && isFinalDay && tourney.status === TOURNEY_LISTING_STATUS.REGISTERING
+  const isMultiDayFinalTourney = isMultiDay && isFinalDay
 
   const canUserRegister = [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG, TOURNEY_DETAILS_STATUS.BUY_CHIPS].includes(
     userTournamentStatus
@@ -459,7 +459,6 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
                     tourneyStartTimestamp={tourneyStartTimestamp}
                     isLateReg={userTournamentStatus === TOURNEY_DETAILS_STATUS.LATE_REG}
                     isMultiDayFinalTourney={isMultiDayFinalTourney}
-                    isUserRegistered={isUserRegistered}
                   />
                 </>
               )

@@ -1,11 +1,10 @@
-import { IDynamicLobbyData, IUserDynamicLobbyData, TOURNAMENT_PRIZE_TYPE, TOURNAMENT_STAGE } from '@baazi-games/connector-services'
+import { IBlindStructureData, IDynamicLobbyData, IUserDynamicLobbyData, TOURNAMENT_PRIZE_TYPE, TOURNAMENT_STAGE } from '@baazi-games/connector-services'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
-import { CustomFastText, CustomImage } from '@components'
+import { CustomFastText, CustomImage, CustomView } from '@components'
 import { COIN_TYPE } from '@constants'
 import { PokerTableType, useStores } from '@models'
 import { getFormattedPrize, images } from '@utils'
 import React, { forwardRef, JSX, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { View } from 'react-native'
 import Reanimated, {
   Extrapolation,
   interpolate,
@@ -58,7 +57,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
 
   const [currentStage, setCurrentStage] = useState<TOURNAMENT_STAGE>(TOURNAMENT_STAGE.UNKNOWN)
   const [playersLeft, setPlayersLeft] = useState<number>(0)
-  const [tournamentName, setTournamentName] = useState<TOURNAMENT_STAGE>(TOURNAMENT_STAGE.UNKNOWN)
+  const [tournamentName, setTournamentName] = useState<string>('')
   const [isLateRegistrationActive, setIsLateRegistrationActive] = useState<boolean>(false)
   const [lateRegistrationInMinutes, setLateRegistrationInMinutes] = useState<number>(0)
   const [isUserBurstout, setIsUserBurstout] = useState<boolean>(true)
@@ -70,8 +69,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   const [bigBlind, setBigBlind] = useState<number>(0)
   const [ante, setAnte] = useState<number>(0)
   const [level, setLevel] = useState<number>(1)
-  const [finalLevel, setFinalLevel] = useState<number>(0)
-  const [finalLevelBlinds, setFinalLevelBlinds] = useState<string>('')
+  const [finalLevelBlinds, setFinalLevelBlinds] = useState<IBlindStructureData|null>(null)
   const [nextLevelInSec, setNextLevelInSec] = useState<number>(0)
   const [myRank, setMyRank] = useState<number>(0)
   const [isMultiDay, setIsMultiDay] = useState<boolean>(false)
@@ -114,7 +112,6 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
 
       setIsMultiDay(data.isMultiDay ?? false)
       setIsMultiDayFinal(data.isFinalDay ?? false)
-      setFinalLevel(data.multiDayFinalLevel)
       setFinalLevelBlinds(data.finalLevelBlinds)
 
       setIsLateRegistrationActive(data.isLateRegistrationActive ?? false)
@@ -220,11 +217,11 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   }, [ante, bigBlind, nextLevelInSec, smallBlind, level])
 
   const FinalLevelText = useMemo(() => {
-    if (isMultiDay && !isMultiDayFinal && finalLevel && [TOURNAMENT_STAGE.LATE_REG_FINISHED, TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage)) {
-      return <CustomFastText style={styles.TableName}>{`Final Level ${finalLevel}: ${finalLevelBlinds}`}</CustomFastText>
+    if (isMultiDay && !isMultiDayFinal && finalLevelBlinds?.level && [TOURNAMENT_STAGE.LATE_REG_FINISHED, TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage)) {
+      return <CustomFastText style={styles.TableName}>{`Final Level ${finalLevelBlinds?.level}: ${convertNumberToCommasKLC(finalLevelBlinds?.smallBlind)}/${convertNumberToCommasKLC(finalLevelBlinds?.bigBlind)}`}</CustomFastText>
     }
     return null
-  }, [currentStage, finalLevel, finalLevelBlinds, isMultiDay, isMultiDayFinal])
+  }, [currentStage, finalLevelBlinds, isMultiDay, isMultiDayFinal])
 
   const LateRegText = useMemo(() => {
     if (ngeTourneyFeatures && lateRegistrationInMinutes >= 0 && isLateRegistrationActive && currentStage === TOURNAMENT_STAGE.TOUR_START) {
@@ -290,11 +287,11 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   const RankPlayersText = useMemo(() => {
     if (ngeTourneyFeatures && rankText) {
       return (
-        <View style={styles.RankContainer}>
+        <CustomView style={styles.RankContainer}>
           <CustomImage style={styles.RankIcon} source={images.leaderboard_rank} contentFit={'contain'} />
           <CustomFastText style={styles.TableName}>{rankText}</CustomFastText>
           {secondaryText ? <CustomFastText style={styles.TableName}>{secondaryText}</CustomFastText> : null}
-        </View>
+        </CustomView>
       )
     }
     return null

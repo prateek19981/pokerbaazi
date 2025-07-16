@@ -250,6 +250,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.regular,
     paddingHorizontal: 30,
-    marginLeft: -20
+    marginLeft: -20,
+    marginRight: 10
   } as TextStyle
 })

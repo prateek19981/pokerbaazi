@@ -54,7 +54,6 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
   ButtonTriggerTableText: {
     fontSize: 15,
     fontFamily: fonts.regular,
-    color: colors.palette.white,
     paddingHorizontal: 0,
     paddingVertical: 0
   } as TextStyle,

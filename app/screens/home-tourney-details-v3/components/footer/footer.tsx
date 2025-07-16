@@ -85,7 +85,6 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
     hasStatusError = false,
     tourneyStartTimestamp = 0,
     isLateReg = false,
-    isUserRegistered = false,
     isMultiDayFinalTourney = false
   } = props
 
@@ -178,7 +177,7 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
                   onPress={onButtonPress}
                   disabled={buttonDetails.disabled || isUserError || isRestricted}
                 >
-                  <CustomText style={[styles.ButtonTriggerTableText, isMultiDayFinalTourney ? isUserRegistered ? styles.ButtonTriggerMTDDisableText : styles.ButtonTriggerMTDText : {}]}>
+                  <CustomText style={[styles.ButtonTriggerTableText, { color: buttonDetails?.label === TourneyDetailsPresets[TOURNEY_DETAILS_STATUS.MULTIDAY_QUALIFIED].label ? colors.palette.greenB5D : colors.palette.white }]}>
                     {buttonLabel}
                     {canUserRegister && !isTicketOnly
                       ? (

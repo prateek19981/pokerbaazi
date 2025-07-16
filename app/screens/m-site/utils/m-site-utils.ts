@@ -8,6 +8,7 @@ let trophyCabinetMsite = null
 let interactiveRitHtp = null
 let evCashoutNewUserMSite = null
 let bubbleProtectionMSite = null
+let tourneyQualifiersMsite = null
 
 export const getMSitePage = (fileName: string) => {
   switch (fileName) {
@@ -73,6 +74,14 @@ export const getMSitePage = (fileName: string) => {
       }
       if (bubbleProtectionMSite) {
         return bubbleProtectionMSite
+      }
+      break
+    case MSITE_PAGES.TOURNEY_QUALIFIERS:
+      if (tourneyQualifiersMsite === null) {
+        tourneyQualifiersMsite = require('../resources/tourney-qualifiers.json')
+      }
+      if (tourneyQualifiersMsite) {
+        return tourneyQualifiersMsite
       }
       break
     default:

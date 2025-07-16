@@ -16,6 +16,7 @@ import { makeStyles } from './details.styles'
 import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
 import { IDynamicLobbyData } from '@services'
 import { getImage } from '@assets'
+import { MSITE_PAGES } from '../../../m-site'
 
 interface ISatelliteToComponentProps {
   tourneyDetails: TTourneyDetailsV2Type
@@ -40,9 +41,15 @@ const SatelliteToComponent: FC<ISatelliteToComponentProps> = observer((props): J
     navigation.dispatch(pushAction)
   }).current
 
-  const openSatelliteExplanation = useRef(() => {
-    navigation.navigate('HomeTourneySatelliteExplanation')
-  }).current
+  const openSatelliteExplanation = useCallback(() => {
+    if (isMultiDay) {
+      navigation.navigate('MSite', {
+        mSiteFileName: MSITE_PAGES.TOURNEY_QUALIFIERS
+      })
+    } else {
+      navigation.navigate('HomeTourneySatelliteExplanation')
+    }
+  }, [isMultiDay])
 
   const openParentTourney = useCallback(() => {
     if (!!onParentTourneyPress && parentTourney) {
@@ -77,7 +84,7 @@ const SatelliteToComponent: FC<ISatelliteToComponentProps> = observer((props): J
           </View>
           <View style={styles.SatelliteBottomContainer}>
             <CustomTouchableOpacity style={styles.SatelliteFooterContainer} onPress={openSatelliteExplanation}>
-              <CustomFastText style={styles.SatelliteFooterText}>What are Satellites & Flights</CustomFastText>
+              <CustomFastText style={styles.SatelliteFooterText}>{isMultiDay && !isFinalDay ? 'What are Qualifiers' : 'What are Satellites & Flights'}</CustomFastText>
             </CustomTouchableOpacity>
             <View style={styles.SatelliteBottomSeparator} />
             <CustomTouchableOpacity style={styles.SatelliteFooterContainer} onPress={openParentTourney}>

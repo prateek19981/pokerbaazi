@@ -11,7 +11,7 @@ import {
 import { CustomFastText, CustomImage, CustomShadowedView, CustomText, CustomTouchableOpacity, CustomView, onPressInfo } from '@components'
 import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, getFormattedPrize } from '@utils'
+import { convertNumberToCommasKLC, getFormattedPrize, parseString } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FC, JSX, useCallback, useMemo } from 'react'
 import { View } from 'react-native'
@@ -62,7 +62,8 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     isMultiDay = false,
     isFinalDay = false,
     multiDayType = 0,
-    multiDayFinalLevel
+    finalLevelBlinds,
+    averageStack
   } = dynamicLobbyData
 
   const isMultiDayFinalTourney = isMultiDay && isFinalDay
@@ -87,9 +88,19 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     [startingStack]
   )
 
+  const averageStackFormatted = useMemo(
+    () => (averageStack ? `${convertNumberToCommasKLC(averageStack, true, false, true)}` : '-'),
+    [averageStack]
+  )
+
+  const averageStackBB = useMemo(
+    () => (averageStack > 0 && currentBigBlind ? Math.round(averageStack / currentBigBlind) || 0 : -1),
+    [currentBigBlind, averageStack]
+  )
+
   const rowContents: IDetailsBottomRowObject[] = [
     {
-      value: `${startingStackFormatted}`,
+      value: !(isFinalDay && isMultiDay) ? `${startingStackFormatted}` : averageStackFormatted,
       valueSecondary: [
         TOURNEY_LIST_STATUS.ANNOUNCED,
         TOURNEY_LIST_STATUS.REGISTERING,
@@ -97,7 +108,7 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
         TOURNEY_LIST_STATUS.SEATING
       ].includes(tournamentStatus)
         ? startingStackBB >= 0
-          ? `${startingStackBB}`
+          ? `${!(isFinalDay && isMultiDay) ? startingStackBB : averageStackBB}`
           : ''
         : '',
       valueSecondaryBB: startingStackBB >= 0,
@@ -118,12 +129,10 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     })
   }
 
-  if (isMultiDayChild && multiDayFinalLevel) {
-    const { sb: multiDayFinalLevelSB, bb: multiDayFinalLevelBB } = getRebuyLevel(multiDayFinalLevel, stakeDetails)
-
+  if (isMultiDayChild && finalLevelBlinds.level) {
     rowContents.push({
       label: 'Qualifiers Ends at',
-      value: `End of Level ${multiDayFinalLevel}${multiDayFinalLevelSB && multiDayFinalLevelBB ? ` (${multiDayFinalLevelSB}/${multiDayFinalLevelBB})` : ''}`
+      value: `End of Level ${finalLevelBlinds.level}${finalLevelBlinds.smallBlind && finalLevelBlinds.bigBlind ? ` (${convertNumberToCommasKLC(finalLevelBlinds.smallBlind, true, false, true)}/${convertNumberToCommasKLC(finalLevelBlinds.bigBlind, true, false, true)})` : ''}`
     })
   }
 
@@ -150,7 +159,7 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
 
   if (isMultiDayChild && [1, 2].includes(multiDayType)) {
     rowContents.push({
-      label: 'Qualifying  Stack',
+      label: 'Qualifying Stack',
       showInfoIcon: true,
       value: multiDayType === 1 ? 'Highest Stack' : multiDayType === 2 ? 'Stack Accumulater' : '',
       onInfoIconPress: showQualifyingStackModal

@@ -1,15 +1,18 @@
-import React, { ForwardedRef, forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { ForwardedRef, forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 
 import { CustomImageSource, GameMessage } from '@components'
 
 import { styles } from './poker-modal-tourney-message.styles'
-import { customClearTimeout, images } from '@utils'
+import { DATE_FORMAT, formatDate, images, Logger, customClearTimeout } from '@utils'
 import { TOURNEY_MESSAGES } from '@constants'
 import { translate } from '@translate'
 import { View } from 'react-native'
 import { TourneyMessageInterface } from '@baazi-games/connector-services'
 import { PokerModalCommon, PokerModalCommonRef } from '../poker-modal-common/poker-modal-common'
 import { getImage } from '@assets'
+import { PokerTableType } from '@models'
+import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
+import { useParentSattyListGraphQL } from '../../../home-tourney/use-tourney-list'
 
 export interface TourneyMessageDataInterface {
   messageId: number
@@ -26,7 +29,7 @@ export interface TourneyMessageDataInterface {
 }
 
 export interface PokerModalTourneyMessageRef {
-  show: (data: TourneyMessageInterface) => void
+  show: (data: TourneyMessageInterface) => Promise<void>
   hide: (forceHide?: boolean) => void
   hideBubble: () => void
   hideRebuy: () => void
@@ -81,12 +84,23 @@ const getMessageImage = (messageId: number): CustomImageSource | null => {
   }
 }
 
-const PokerModalTourneyMessageComponent = forwardRef((_props, ref: ForwardedRef<PokerModalTourneyMessageRef>) => {
+interface PokerModalTourneyMessageProps {
+  table: PokerTableType
+}
 
+const PokerModalTourneyMessageComponent = forwardRef((_props: PokerModalTourneyMessageProps, ref: ForwardedRef<PokerModalTourneyMessageRef>) => {
+
+  const { table } = _props
   const autoHideRef = useRef<Timeout>(null)
   const commonModalRef = useRef<PokerModalCommonRef>(null)
   const [tourneyMessageData, setTourneyMessageData] = useState<TourneyMessageDataInterface>(InitialMessageData)
   const tourneyMessageDataRef = useRef<TourneyMessageDataInterface>(InitialMessageData)
+
+  const onGraphQLQueryError = useRef(() => {
+    Logger.error('PokerModalTourneyMessage::onGraphQLQueryError', new Error('Error in fetching tourney listing from tourney details'))
+  }).current
+  const tourneyLobby = (table as PokerTableViewNew).getTourneyLobby()
+  const { parentTourney, fetchParentSattyData } = useParentSattyListGraphQL(table.tourneyId, tourneyLobby, onGraphQLQueryError)
 
   const hideCommonModal = useRef(() => {
     commonModalRef.current?.hide()
@@ -136,7 +150,7 @@ const PokerModalTourneyMessageComponent = forwardRef((_props, ref: ForwardedRef<
     }
   }).current
 
-  const show = useRef((data: TourneyMessageInterface) => {
+  const show = useCallback(async (data: TourneyMessageInterface) => {
     if (data) {
       const putData: TourneyMessageDataInterface = {
         isVisible: true,
@@ -149,18 +163,32 @@ const PokerModalTourneyMessageComponent = forwardRef((_props, ref: ForwardedRef<
         hideMessage: data.hideMessage || false,
         time: data.time || 0,
         countDown: data.countDown || 0,
-        onTitlePress: undefined
+        onTitlePress: undefined,
       }
 
       if (data.id === TOURNEY_MESSAGES.HAND_FOR_HAND) {
         putData.onTitlePress = onPressHandStarting
       }
 
+      if (data.id === TOURNEY_MESSAGES.QUALIFIER_COMPLETED) {
+        let parentTourneyCustom = parentTourney
+        if (!parentTourney) {
+          const response = await fetchParentSattyData()
+          parentTourneyCustom = response?.data?.listLinkedTournaments?.parent
+        }
+        if ((putData.message && parentTourneyCustom?.tourneyShortName || parentTourneyCustom?.tourneyName) && parentTourneyCustom?.startTime) {
+          const time = formatDate(parentTourneyCustom?.startTime || new Date().getTime(), DATE_FORMAT.DO_MMM_at_H_MMA)
+          putData.message = putData.message.replace('__PARENT_MULTIDAY__', parentTourneyCustom?.tourneyShortName || parentTourneyCustom?.tourneyName).replace('__PARENT_TIME__', time)
+        } else {
+          putData.message = ''
+        }
+      }
+
       tourneyMessageDataRef.current = putData
       setTourneyMessageData(putData)
       handleAutoHide()
     }
-  }).current
+  }, [table, parentTourney])
 
   useImperativeHandle(ref, () => ({ show, hide, hideBubble, hideRebuy }))
 
