@@ -35,7 +35,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderIcon: {
-    alignSelf: 'flex-end'
+    alignSelf: 'center'
   } as ViewStyle,
 
   PendingNote: {

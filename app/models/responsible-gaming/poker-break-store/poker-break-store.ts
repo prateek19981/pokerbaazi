@@ -42,7 +42,7 @@ const pokerBreakActions = (self): ModelActions => ({
     if (rgData) self.setRgStatus(rgData.status.toLowerCase() === 'active', rgData.end_date)
     else self.setRgStatus(false, '')
   },
-  getPokerBreakData: flow(function *() {
+  getPokerBreakData: flow(function* () {
     try {
       const response = yield Api.getResponsibleGamingData({ info_of: 'poker_break' })
       const { msg } = response
@@ -58,7 +58,7 @@ const pokerBreakActions = (self): ModelActions => ({
     }
   }),
 
-  postPokerBreakData: flow(function *(customDate: string, otp: number, isPokerBreak: boolean) {
+  postPokerBreakData: flow(function* (customDate: string, otp: number, isPokerBreak: boolean) {
     const payload = {
       otp,
       ...(isPokerBreak ? { poker_break_revert: true } : { poker_break: self.selectedOption.value }),
@@ -74,15 +74,43 @@ const pokerBreakActions = (self): ModelActions => ({
       // fetching updated data
       yield self.getPokerBreakData()
       self.updateSelectedOption(POKER_BREAK_DEFAULT_OPTION)
-    } catch (error) {
-      if (error?.code && Object.keys(otpErrorMappingRg).includes(error.code)) {
-        return { error: true, errorMessage: otpErrorMappingRg[error.code] }
+      return { error: false }
+    } catch (error: unknown) {
+      const errorObj = error as { code?: string }
+      if (errorObj?.code && Object.keys(otpErrorMappingRg).includes(errorObj.code)) {
+        return { error: true, errorMessage: otpErrorMappingRg[errorObj.code] }
       } else {
         self.rootStore.onApiError({ error, defaultError: 'putResponsibleGamingDataFailed', sentryLogText: 'putResponsibleGamingData' })
         return { error: true }
       }
     }
-  })
+  }),
+
+  fetchRegisteredTournaments: flow(function* (pokerBreak: string, customDate?: string) {
+    try {
+      const payload = {
+        poker_break: pokerBreak,
+        ...(customDate && { custom_date: customDate })
+      }
+
+      const response = yield Api.getRegisteredTournamentList(payload)
+      const { msg } = response
+      const { tourList } = msg
+      const tournaments = (tourList || []).map((tournament) => ({
+        ...tournament
+      }))
+
+      self.registeredTournaments = tournaments
+      return { success: true, tournaments }
+    } catch (error) {
+      self.rootStore.onApiError({ error, defaultError: 'fetchRegisteredTournamentsFailed', sentryLogText: 'fetchRegisteredTournaments' })
+      return { success: false, error }
+    }
+  }),
+
+  clearRegisteredTournaments: (): void => {
+    self.registeredTournaments = []
+  }
 })
 
 export const PokerBreakModel = types
@@ -100,7 +128,8 @@ export const PokerBreakModel = types
     selfExclusionDate: '',
     isPokerBreakRequestInProgress: null,
     showInfoModal: false,
-    isLoading: false
+    isLoading: false,
+    registeredTournaments: []
   }))
   .views((self) => ({
     get isRevertEnabled(): boolean {

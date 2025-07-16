@@ -11,9 +11,10 @@ interface IDepositLimitConfirmModal {
   showConfirmModal: number
   setShowConfirmModal: FunctionType
   isOpenFromRevert?: boolean
+  isHomeScreen?: boolean
 }
 const PokerBreakConfirmModal: React.FunctionComponent<IDepositLimitConfirmModal> = observer((props) => {
-  const { showConfirmModal, setShowConfirmModal, isOpenFromRevert } = props
+  const { showConfirmModal, setShowConfirmModal, isOpenFromRevert, isHomeScreen = false } = props
 
   const navigation = useNavigation()
   const { colors } = useTheme()
@@ -34,7 +35,7 @@ const PokerBreakConfirmModal: React.FunctionComponent<IDepositLimitConfirmModal>
           screenId="rg-poker-break"
           activeStep={!isOpenFromRevert ? 0 : 1}
           onFlowEndCallback={() => {
-            if (isOpenFromRevert) {
+            if (!isHomeScreen) {
               navigation.goBack()
             }
           }}

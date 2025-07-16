@@ -1281,7 +1281,7 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
   },
 
   get pokerBreakCount(): number {
-    return self.fsUserData?.poker_break?.poker_break_count || 0
+    return self.fsUserData?.poker_break?.poker_break_revert_count || 0
   },
 
   get isAccountBlocked(): boolean {

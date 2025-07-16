@@ -463,6 +463,7 @@ export const LobbyStackNavigator = !Device.isFull
             getComponent={() => Screens.PokerBreak}
             options={styles.mainScreenConfig}
           />
+          <LobbyStack.Screen name="PokerBreakRegisteredTournaments" getComponent={() => Screens.PokerBreakRegisteredTournaments} />
           <LobbyStack.Screen name="BaaziCare" getComponent={() => Screens.BaaziCare} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DeclarationForm" getComponent={() => Screens.DeclarationFormNew} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DeclarationBreakRevert" getComponent={() => Screens.DeclarationBreakRevert} options={styles.mainScreenConfig} />

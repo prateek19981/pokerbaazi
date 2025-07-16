@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { TouchableWithoutFeedback, View } from 'react-native'
 
+import { getImage } from '@assets'
 import {
   CustomFastText,
   CustomImage,
@@ -13,17 +14,15 @@ import {
   RNDateTimePickerModal,
   ScreenHeader
 } from '@components'
-import { getImage } from '@assets'
+import { CUSTOM, POKER_BREAK_DEFAULT_OPTION, RESPONSIBLE_GAMING_URL_CONSTANTS } from '@constants'
 import { useStores } from '@models'
-import { colors } from '@theme'
-import { addWithDate, DATE_FORMAT, Device, formatDate, openResponsibleGamingTermsAndConditions, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { RESPONSIBLE_GAMING_URL_CONSTANTS } from '@constants'
-import PokerBreakConfirmModal from '../../components/poker-break-confirm-modal/poker-break-confirm-modal.tsx'
-import { PokerBreakRevertNudge } from '../../components/poker-break-revert-nudge'
-import { makeStyles } from './poker-break.style'
-import RgInfoModal from '../../components/rg-info-modal/rg-info-modal'
-import { POKER_BREAK_DEFAULT_OPTION, CUSTOM } from '@constants'
 import { useNavigation } from '@react-navigation/native'
+import { colors } from '@theme'
+import { addWithDate, DATE_FORMAT, Device, formatDate, openResponsibleGamingTermsAndConditions, TIME_HANDS, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { PokerBreakRevertNudge } from '../../components/poker-break-revert-nudge'
+import PokerBreakConfirmModal from '../../components/poker-break-confirm-modal/poker-break-confirm-modal'
+import RgInfoModal from '../../components/rg-info-modal/rg-info-modal'
+import { makeStyles } from './poker-break.style'
 
 const dateFormatToShown = (date): string => formatDate(date, DATE_FORMAT.DD_MMMM_YYYY)
 
@@ -40,8 +39,8 @@ export const PokerBreak = observer(() => {
   const [isDatePicked, setIsDatePicked] = useState(false)
   const [showDatePicker, setShowDatePicker] = useState(false)
   const [show, setShow] = useState(false)
-  const [showConfirmModal, setShowConfirmModal] = useState(0)
   const [isInfoModalVisible, setIsInfoModalVisible] = useState(false)
+  const [showConfirmModal, setShowConfirmModal] = useState(0)
 
   const {
     pokerBreakOptionList,
@@ -56,7 +55,8 @@ export const PokerBreak = observer(() => {
     isRevertEnabled,
     pokerBreakStatus,
     pokerBreakCount,
-    setRgStatus
+    setRgStatus,
+    fetchRegisteredTournaments
   } = store.ResponsibleGamingStore.PokerBreakStore
   const isRevertEnable = isRevertEnabled
   const isPokerBreak = pokerBreakStatus
@@ -87,7 +87,7 @@ export const PokerBreak = observer(() => {
   }
 
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       updateIsLoading(true)
       await getPokerBreakData()
       updateSelectedOption(POKER_BREAK_DEFAULT_OPTION)
@@ -96,23 +96,23 @@ export const PokerBreak = observer(() => {
         updateSelectedOption(POKER_BREAK_DEFAULT_OPTION)
       }
     })()
-  }, [])
+  }, [getPokerBreakData, updateIsLoading, updateSelectedOption])
 
   const openTermsAndConditions = (): void => {
     trackEventCleverTap(TRACK_EVENTS.RG_TERMS_CONDITION_CLICKED, store.AuthStore, { source: 'rg-poker-break' })
-    openResponsibleGamingTermsAndConditions(RESPONSIBLE_GAMING_URL_CONSTANTS.pokerBreak, navigation)
+    openResponsibleGamingTermsAndConditions(RESPONSIBLE_GAMING_URL_CONSTANTS.pokerBreak, navigation as never)
   }
 
   const dateTillExclusion = useMemo(() => {
     let tillDate = ''
     if (selectedOption.value.includes('_')) {
       const [amount, unit] = selectedOption.label.split(' ')
-      tillDate = addWithDate(null, amount, unit, DATE_FORMAT.YYYY_MM_DD)
+      tillDate = addWithDate(null, Number(amount), unit as TIME_HANDS, DATE_FORMAT.YYYY_MM_DD as never)
     } else if (isDatePicked) {
       tillDate = dateFormatToShown(selfExclusionDate)
     }
     return tillDate
-  }, [selectedOption, selfExclusionDate])
+  }, [selectedOption, selfExclusionDate, isDatePicked])
 
   const getDropDownText = (): string => {
     if (isPokerBreak) return 'Break Active'
@@ -122,6 +122,33 @@ export const PokerBreak = observer(() => {
   }
 
   const isButtonDisabled = isPokerBreak || !selectedOption.value || (selectedOption.value === CUSTOM && !dateTillExclusion)
+
+  const handleProceedPress = useCallback(async () => {
+    try {
+      updateIsLoading(true)
+
+      let customDate = ''
+      if (selectedOption.value === CUSTOM && selfExclusionDate) {
+        customDate = formatDate(selfExclusionDate, DATE_FORMAT.YYYY_MM_DD)
+      }
+
+      const result = await fetchRegisteredTournaments(selectedOption.value, customDate)
+
+      if (result.success) {
+        if (result?.tournaments && result?.tournaments?.length > 0) {
+          navigation.navigate('PokerBreakRegisteredTournaments')
+        } else {
+          setShowConfirmModal(1)
+        }
+      } else {
+        console.error('Failed to fetch registered tournaments:', result.error)
+      }
+    } catch (error) {
+      console.error('Error in handleProceedPress:', error)
+    } finally {
+      updateIsLoading(false)
+    }
+  }, [selectedOption, selfExclusionDate, fetchRegisteredTournaments, updateIsLoading, navigation])
 
   return (
     <View style={styles.Container}>
@@ -164,9 +191,7 @@ export const PokerBreak = observer(() => {
               <CustomTouchableOpacity
                 disabled={isButtonDisabled}
                 style={isButtonDisabled ? styles.ButtonDisabled : styles.Button}
-                onPress={() => {
-                  setShowConfirmModal(1)
-                }}
+                onPress={handleProceedPress}
               >
                 <CustomFastText style={styles.ButtonText}>{'Get OTP & Self Exclude'}</CustomFastText>
               </CustomTouchableOpacity>
@@ -177,7 +202,7 @@ export const PokerBreak = observer(() => {
                   onPress={openTermsAndConditions}
                   suppressHighlighting={true}
                 >
-                  {' PokerBaazi’s Terms & conditions '}
+                  {' PokerBaazi\'s Terms & conditions '}
                 </CustomText>
                 of responsible gaming
               </CustomText>
@@ -200,6 +225,7 @@ export const PokerBreak = observer(() => {
 
       <>
         <RNDateTimePickerModal
+          type='date'
           date={new Date()}
           customCancelButtonIOS={() => null}
           pickerContainerStyleIOS={styles.PickerContainer}
@@ -233,7 +259,7 @@ export const PokerBreak = observer(() => {
           text={selectedOption.label}
         />
       </>
-      <PokerBreakConfirmModal setShowConfirmModal={setShowConfirmModal} showConfirmModal={showConfirmModal}  />
+      <PokerBreakConfirmModal setShowConfirmModal={setShowConfirmModal} showConfirmModal={showConfirmModal} isHomeScreen />
       <RgInfoModal
         headerImage={getImage('poker_break_info_icon')}
         title="Poker Break"

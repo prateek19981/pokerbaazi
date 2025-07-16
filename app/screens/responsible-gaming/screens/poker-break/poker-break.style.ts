@@ -57,7 +57,9 @@ export const makeStyles = (colors: any) =>
       fontSize: 10,
       lineHeight: 16,
       color: colors.palette.grey8B,
-      textAlign: 'center'
+      textAlign: 'center',
+      alignSelf: 'center',
+      width: Device.screenWidth * 0.8
     } as TextStyle,
 
     TermsText: {

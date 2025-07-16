@@ -27,7 +27,7 @@ export type FirestoreUserDataType = {
     status: string
     end_date: string
     revert_allowed_after: string
-    poker_break_count?: number
+    poker_break_revert_count?: number
   }
   account_status?: string
   kyc_expiry_date?: string
