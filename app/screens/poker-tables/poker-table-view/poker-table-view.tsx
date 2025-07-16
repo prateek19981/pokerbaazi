@@ -66,7 +66,7 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   const prevRoomId = useRef<number>(null)
 
   const points = useGamePoints(table?.id, table?.numberOfSeats || 6, table?.numberOfCards || 2, PERIMETER_POINTS_COUNT)
-  const modals = useGameModals(table, sharedComponents, handleJoinSimilarTable)
+  const modals = useGameModals(table, points, sharedComponents, handleJoinSimilarTable)
   const blocks = useGameBlocks(table, points, modals, sharedComponents)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents)
   const appStateRef = useRef(AppState.currentState)

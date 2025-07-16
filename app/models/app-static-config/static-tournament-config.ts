@@ -75,5 +75,6 @@ export const tournamentConfig = {
   },
   finalDayPrizeLabel: 'Payouts for the specified ranks have been announced; the remaining will be updated later.',
   dynamicTournamentLobbyConfig: {},
-  isMiniLobbySearchEnabled: false
+  isMiniLobbySearchEnabled: false,
+  isITMAnimationEnabled: false
 }

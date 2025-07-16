@@ -46,6 +46,7 @@ import { getScreen } from '@screens'
 import ErrorBoundary from './screens/error-boundary/error-boundary'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { colors } from '@theme'
+import { preloadRemoteSounds } from '@assets'
 
 const queryClient = new QueryClient()
 
@@ -109,6 +110,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     initFirebaseMessaging(StoreRef.store.AuthStore.updateFirebaseDeviceToken, handleNotificationClicked)
     addNotificationListener(appNotificationListener)
+    preloadRemoteSounds()
 
     AppState.addEventListener('change', appStateListener)
     CleverTap.init()

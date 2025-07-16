@@ -49,7 +49,7 @@ import { StatusLabelsRef } from '../blocks/block-player/status-labels/status-lab
 import { IBlockPlaceholderData } from './use-game-blocks'
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
 
-import { getImage, SoundAsset, SoundAssets } from '@assets'
+import { getImage, SoundAssetType, SoundAssets } from '@assets'
 import { CurrentTheme } from '../../../../models/poker-tables/poker-table-view-new'
 import { MESSAGE_TYPE } from '../../poker-modals/poker-modal-chat/poker-modal-chat.props'
 import { PokerModalUserInfoUtils } from '../../poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
@@ -117,7 +117,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
   const isOutsEnabled = store.AppStaticConfigStore.isOutsEnabled(table.newGameEngine)
   const { outsTooltipCount = 2 } = store.AppStaticConfigStore.gameTableConfig?.equityConfig || {}
   const megaSplashNotificationThresholdBB = store.AppStaticConfigStore.splashThePotConfig?.megaSplashNotificationThresholdBB || 100
-  const { showPlayerEliminationAnimation = false } = store.AppStaticConfigStore.tournamentConfig || {}
+  const { showPlayerEliminationAnimation = false, isITMAnimationEnabled = false } = store.AppStaticConfigStore.tournamentConfig || {}
+  const { duration: tournamentNudgeDuration = 3000, enabled: isTournamentNudgeEnabled = false } = store.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig || {}
 
   const play = useCallback((sound: SoundType, force = false, allowInactiveTable = false) => {
     try {
@@ -129,12 +130,12 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     }
   }, [table])
 
-  const playRemoteAudio = useCallback((soundAsset: SoundAsset, allowInactiveTable = false, isLooping = false): Promise<void> => {
+  const playRemoteAudio = useCallback((soundAsset: SoundAssetType, allowInactiveTable = false, isLooping = false): Promise<void> => {
     try {
       if (soundAsset) {
         const soundUrl: string = SoundAssets[soundAsset].uri
         if (soundUrl && (table.isAudible || (allowInactiveTable && table.isSoundAllowed)) && !store.isAppMinimized) {
-          ExpoAudioPlayer.loadAndPlayRemote(soundUrl, soundAsset, true, isLooping)
+          ExpoAudioPlayer.loadAndPlayRemote(soundUrl, true, isLooping)
         }
       }
     } catch (err) {
@@ -1778,13 +1779,17 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-tourney-start-show') {
         blocks.tournamentStart?.current?.show(params?.countDownTime || 0)
       } else if (event === 'table-tourney-notification-show') {
-        const { duration = 3000, enabled = false } = store.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig ?? {}
-
-        if (enabled && !table?.isTableClosed) {
-          const { type = TourneyMicroNotificationType.NONE, data = {} } = params
-          blocks.tourneyMicroNotification?.current?.show(type, data, duration)
-          if ([TourneyMicroNotificationType.PAY_JUMP, TourneyMicroNotificationType.YOUR_ARE_IN_ITM].includes(type)) {
-            play('delightWinning', false, true)
+        const { type = TourneyMicroNotificationType.NONE, data = {} } = params
+        if (type === TourneyMicroNotificationType.YOUR_ARE_IN_ITM && isITMAnimationEnabled) {
+          if (!table?.isTableClosed) {
+            modals.itmAnimation?.current?.show()
+          }
+        } else {
+          if (isTournamentNudgeEnabled && !table?.isTableClosed) {
+            blocks.tourneyMicroNotification?.current?.show(type, data, tournamentNudgeDuration)
+            if ([TourneyMicroNotificationType.PAY_JUMP, TourneyMicroNotificationType.YOUR_ARE_IN_ITM].includes(type)) {
+              play('delightWinning', false, true)
+            }
           }
         }
 
@@ -2251,6 +2256,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           blocks.detailsNew?.current?.setTournamentDynamicData(params as IDynamicLobbyData)
           modals.tourneyBubble?.current?.setTournamentDynamicData(params as IDynamicLobbyData)
         }
+      } else if (event === 'tournament-itm-animation-hide') {
+        modals.itmAnimation?.current?.hide()
       } else if (event === 'tournament-table-bubble-hide') {
         modals.tourneyBubble?.current?.hide()
       } else if (event === 'table-player-current-rank-update') {

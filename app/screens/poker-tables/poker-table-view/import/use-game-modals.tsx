@@ -66,13 +66,16 @@ import {
   PokerModalWinnerPopupNew,
   PokerModalWinnerPopupNewRef,
   PokerModalTourneyStatistics,
-  IPokerModalTourneyStatisticsRef
+  IPokerModalTourneyStatisticsRef,
+  PokerModalITMAnimation,
+  IPokerModalITMAnimationRef
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { PokerTableType, useStores } from '@models'
 import { GameVariants } from '@constants'
 import { ModalHandStrengthMeterRef } from '../../poker-modals/poker-modal-hand-strength-meter/poker-modal-hand-strength-meter.props'
 import { PokerModalAicPowerUpRef, PokerModalPowerUp } from '../../poker-modals/poker-modal-power-up'
+import { PlayerPoints } from './use-game-points'
 
 export interface Blocks {
   show: (...args) => void
@@ -121,6 +124,7 @@ export interface Modals {
   ritBadge: RefObject<RitAnimationRef>
   interactiveActionButton: RefObject<InteractiveActionRef>
   interactiveMessage: RefObject<PokerModalInteractiveMessageRef>
+  itmAnimation: RefObject<IPokerModalITMAnimationRef>
 }
 
 export interface IuseGameModals extends Modals {
@@ -128,7 +132,7 @@ export interface IuseGameModals extends Modals {
   renderModals: () => JSX.Element
 }
 
-export const useGameModals = function(table: PokerTableType, sharedComponents: SharedComponentsRef, handleJoinSimilarTable = (): null => null): IuseGameModals {
+export const useGameModals = function(table: PokerTableType, points: PlayerPoints, sharedComponents: SharedComponentsRef, handleJoinSimilarTable = (): null => null): IuseGameModals {
   const store = useStores()
   const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
   const { showDebugInfo } = store.DebuggerStore
@@ -175,7 +179,8 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
     trophyInfo: useRef<PokerModalTrophyInfoRef>(null),
     ritBadge: useRef<RitAnimationRef>(null),
     interactiveActionButton: useRef<InteractiveActionRef>(null),
-    interactiveMessage: useRef<PokerModalInteractiveMessageRef>(null)
+    interactiveMessage: useRef<PokerModalInteractiveMessageRef>(null),
+    itmAnimation: useRef<IPokerModalITMAnimationRef>(null)
   }
 
   const showRaiseActions = useRef(() => {
@@ -274,6 +279,9 @@ export const useGameModals = function(table: PokerTableType, sharedComponents: S
 
       {/** AIC power up modal */}
       {(Device.isRelease || gameTableComponentsConfig.modalAicPowerUp) && <PokerModalPowerUp ref={modals.aicPowerUp} table={table} />}
+
+      {/** Tournament Experience Modals */}
+      {(Device.isRelease || gameTableComponentsConfig.modalITMAnimation) && (table.newGameEngine && table.isTourney) && <PokerModalITMAnimation ref={modals.itmAnimation} table={table as PokerTableViewNew} points={points} />}
     </>
   ), [])
 

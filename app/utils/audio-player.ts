@@ -19,21 +19,21 @@ const AudioPlayer = {
     return loadedSounds[audioUrl]
   },
 
-  loadAndPlayRemote: async (audioUrl: string, loadingKey: string, shouldPlay = true, isLooping = false): Promise<Sound | undefined | null> => {
-    if (!loadedRemoteSounds[loadingKey]) {
+  loadAndPlayRemote: async (audioUrl: string, shouldPlay = true, isLooping = false): Promise<Sound | null> => {
+    if (!loadedRemoteSounds[audioUrl]) {
       const { sound } = await Audio.Sound.createAsync({ uri: audioUrl }, { isLooping })
       if (sound) {
-        loadedRemoteSounds[loadingKey] = sound
+        loadedRemoteSounds[audioUrl] = sound
       }
     }
-    if (loadedRemoteSounds[loadingKey]) {
-      await loadedRemoteSounds[loadingKey].stopAsync?.()
-      await loadedRemoteSounds[loadingKey].setIsLoopingAsync?.(isLooping)
+    if (loadedRemoteSounds[audioUrl]) {
+      await loadedRemoteSounds[audioUrl].stopAsync?.()
+      await loadedRemoteSounds[audioUrl].setIsLoopingAsync?.(isLooping)
       if (shouldPlay) {
-        await loadedRemoteSounds[loadingKey].playAsync?.()
+        await loadedRemoteSounds[audioUrl].playAsync?.()
       }
     }
-    return loadedRemoteSounds[loadingKey]
+    return loadedRemoteSounds[audioUrl]
   },
 
   play: (): void => {
@@ -52,7 +52,7 @@ const AudioPlayer = {
     }
   },
 
-  stopAllLocalSounds: async () => {
+  stopAllLocalSounds: async (): Promise<void> => {
     try {
       for (const sound of localSounds) {
         await sound.stopAsync()

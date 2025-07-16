@@ -1,15 +1,247 @@
-import { SEAT_SHIFT_PROGRESS } from '@constants'
-import React, { useCallback, useMemo, useRef } from 'react'
+import React, { JSX, useMemo } from 'react'
 import { StyleSheet, View } from 'react-native'
 
 import { CustomButton } from '@components'
 
 import { PokerTableType } from '@models'
-import { Logger } from '@services'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
-import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
+import { PlayerPoints } from './use-game-points'
+
+const userSeats1 = {
+  userSeats: [
+    {
+      seatId: 5,
+      userId: 10709,
+      avatarId: 8,
+      username: 'user709',
+      stake: 10,
+      level: '',
+      device: 'Mobile',
+      location: '',
+      state: 'none',
+      cards: ['CB', '4S']
+    }, {
+      seatId: 4,
+      userId: 10709,
+      avatarId: 8,
+      username: 'user709',
+      stake: 10,
+      level: '',
+      device: 'Mobile',
+      location: '',
+      state: 'none',
+      cards: ['CB', 'CB']
+    }, {
+      seatId: 3,
+      userId: 10709,
+      avatarId: 8,
+      username: 'user709',
+      stake: 10,
+      level: '',
+      device: 'Mobile',
+      location: '',
+      state: 'none',
+      cards: ['CB', 'CB']
+    },
+    {
+      seatId: 2,
+      userId: 10709,
+      avatarId: 8,
+      username: 'user709',
+      stake: 10,
+      level: '',
+      device: 'Mobile',
+      location: '',
+      state: 'none',
+      cards: ['CB', 'CB']
+    },
+    {
+      seatId: 1,
+      userId: 10720,
+      avatarId: 24,
+      username: 'user720',
+      stake: 9,
+      level: '',
+      device: 'Mobile',
+      location: '',
+      state: 'sb',
+      cards: ['CB', 'CB']
+    },
+    {
+      seatId: 0,
+      userId: 10785,
+      avatarId: 24,
+      username: 'user785',
+      stake: 8,
+      level: '',
+      device: 'Mobile',
+      location: 'Goa',
+      state: 'bb',
+      cards: ['2C']
+    }
+  ],
+  userCards: ['2C'],
+  userSeatId: 0,
+  timestamp: 1675846701010
+}
+
+const userSeatsDeal1 = {
+  userSeats: [
+    {
+      seatId: 5,
+      userId: 10709,
+      avatarId: 8,
+      username: 'user709',
+      stake: 10,
+      level: '',
+      device: 'Mobile',
+      location: '',
+      state: 'none',
+      cards: ['CB', 'CB']
+    }, {
+      seatId: 4,
+      userId: 10709,
+      avatarId: 8,
+      username: 'user709',
+      stake: 10,
+      level: '',
+      device: 'Mobile',
+      location: '',
+      state: 'none',
+      cards: ['CB', 'CB']
+    }, {
+      seatId: 3,
+      userId: 10709,
+      avatarId: 8,
+      username: 'user709',
+      stake: 10,
+      level: '',
+      device: 'Mobile',
+      location: '',
+      state: 'none',
+      cards: ['CB', 'CB']
+    },
+    {
+      seatId: 2,
+      userId: 10709,
+      avatarId: 8,
+      username: 'user709',
+      stake: 10,
+      level: '',
+      device: 'Mobile',
+      location: '',
+      state: 'none',
+      cards: ['CB', 'CB']
+    },
+    {
+      seatId: 1,
+      userId: 10720,
+      avatarId: 24,
+      username: 'user720',
+      stake: 9,
+      level: '',
+      device: 'Mobile',
+      location: '',
+      state: 'sb',
+      cards: ['CB', 'CB']
+    },
+    {
+      seatId: 0,
+      userId: 10785,
+      avatarId: 24,
+      username: 'user785',
+      stake: 8,
+      level: '',
+      device: 'Mobile',
+      location: 'Goa',
+      state: 'bb',
+      cards: ['5S', '2C']
+    }
+  ],
+  userCards: ['5S', '2C'],
+  userSeatId: 0,
+  timestamp: 1675846701010
+}
+
+const userSeatsDeal2 = {
+  userSeats: [
+    {
+      seatId: 5,
+      userId: 10709,
+      avatarId: 8,
+      username: 'user709',
+      stake: 10,
+      level: '',
+      device: 'Mobile',
+      location: '',
+      state: 'none',
+      cards: ['4H', '4S']
+    }, {
+      seatId: 4,
+      userId: 10709,
+      avatarId: 8,
+      username: 'user709',
+      stake: 10,
+      level: '',
+      device: 'Mobile',
+      location: '',
+      state: 'none',
+      cards: ['CB', 'CB']
+    }, {
+      seatId: 3,
+      userId: 10709,
+      avatarId: 8,
+      username: 'user709',
+      stake: 10,
+      level: '',
+      device: 'Mobile',
+      location: '',
+      state: 'none',
+      cards: ['CB', 'CB']
+    },
+    {
+      seatId: 2,
+      userId: 10709,
+      avatarId: 8,
+      username: 'user709',
+      stake: 10,
+      level: '',
+      device: 'Mobile',
+      location: '',
+      state: 'none',
+      cards: ['CB', 'CB']
+    },
+    {
+      seatId: 1,
+      userId: 10720,
+      avatarId: 24,
+      username: 'user720',
+      stake: 9,
+      level: '',
+      device: 'Mobile',
+      location: '',
+      state: 'sb',
+      cards: ['CB', 'CB']
+    },
+    {
+      seatId: 0,
+      userId: 10785,
+      avatarId: 24,
+      username: 'user785',
+      stake: 8,
+      level: '',
+      device: 'Mobile',
+      location: 'Goa',
+      state: 'bb',
+      cards: ['9D', 'JH']
+    }
+  ],
+  userCards: ['9D', 'JH'],
+  userSeatId: 0,
+  timestamp: 1675846701010
+}
 
 const styles = StyleSheet.create({
 
@@ -117,401 +349,85 @@ const styles = StyleSheet.create({
 //   />
 // ))
 
-export const useGameTests = (points: PlayerPoints, blocks, modals, table?: PokerTableType) => {
+export interface IUseGameTests {
+  renderButtons: () => JSX.Element
+}
 
-  const seatId = useRef(0)
+export const useGameTests = (_points: PlayerPoints, blocks, modals, table?: PokerTableType): IUseGameTests => {
+
+  // const seatId = useRef(0)
   // const store = useStores()
 
-  const getNextShiftedSeatId = useCallback(() => {
-    const allIds = Array(points.numberOfSeats)
-      .fill(0).map((v, i) => i)
-      .filter(item => item !== seatId.current)
-    const randomIndex = Math.round(Math.random() * (allIds.length - 1))
-    seatId.current = allIds[randomIndex]
-    return seatId.current
-  }, [])
+  // const getNextShiftedSeatId = useCallback(() => {
+  //   const allIds = Array(points.numberOfSeats)
+  //     .fill(0).map((v, i) => i)
+  //     .filter(item => item !== seatId.current)
+  //   const randomIndex = Math.round(Math.random() * (allIds.length - 1))
+  //   seatId.current = allIds[randomIndex]
+  //   return seatId.current
+  // }, [])
 
-  const shiftSeats = useCallback(async (type?: SeatShiftAnimationType) => {
-    try {
-      table && table?.setShiftSeats(SEAT_SHIFT_PROGRESS.IN_PROGRESS)
+  // const shiftSeats = useCallback(async (type?: SeatShiftAnimationType) => {
+  //   try {
+  //     table && table?.setShiftSeats(SEAT_SHIFT_PROGRESS.IN_PROGRESS)
+  //
+  //     await Promise.all([
+  //       blocks.dealCards?.current?.hidePercentage()
+  //     ].concat(
+  //       blocks.emoji?.current?.getAll().map(emoji => emoji?.hide?.())
+  //     ).concat(
+  //       blocks.chatBubble.current?.getAll().map(bubble => bubble?.hide?.())
+  //     ))
+  //
+  //     await points.shiftSeats(getNextShiftedSeatId(), type)
+  //
+  //     table && table?.setShiftSeats(SEAT_SHIFT_PROGRESS.COMPLETED)
+  //
+  //   } catch (err) {
+  //     Logger.error(`Shift Seats: ${JSON.stringify({ err })}`, err)
+  //   }
+  // }, [table])
 
-      await Promise.all([
-        blocks.dealCards?.current?.hidePercentage()
-      ].concat(
-        blocks.emoji?.current?.getAll().map(emoji => emoji?.hide?.())
-      ).concat(
-        blocks.chatBubble.current?.getAll().map(bubble => bubble?.hide?.())
-      ))
+  // const handleTestShiftSeats = useCallback((type?: SeatShiftAnimationType) => () => shiftSeats(type), [])
 
-      await points.shiftSeats(getNextShiftedSeatId(), type)
+  // const openCards = () => {
+  //   // blocks.openCards.current.reset(true)
+  //   blocks.openCards.current.open(true, ['5D', '9H', 'QS'], 'classic', 'classic')
+  //   blocks.openCards.current.open(true, ['5D', '9H', 'QS', '4C'], 'classic', 'classic')
+  //   blocks.openCards.current.open(true, ['5D', '9H', 'QS', '4C', '8H'], 'classic', 'classic')
+  //   blocks.openCards.current.reset(false)
+  //   blocks.openCards.current.open(false, ['2D', 'KH', 'KS', '9C'], 'classic', 'classic')
+  // }
 
-      table && table?.setShiftSeats(SEAT_SHIFT_PROGRESS.COMPLETED)
-
-    } catch (err) {
-      Logger.error(`Shift Seats: ${JSON.stringify({ err })}`, err)
-    }
-  }, [table])
-
-  const handleTestShiftSeats = useCallback((type?: SeatShiftAnimationType) => () => shiftSeats(type), [])
-
-  const openCards = () => {
-    // blocks.openCards.current.reset(true)
-    blocks.openCards.current.open(true, ['5D', '9H', 'QS'], 'classic', 'classic')
-    blocks.openCards.current.open(true, ['5D', '9H', 'QS', '4C'], 'classic', 'classic')
-    blocks.openCards.current.open(true, ['5D', '9H', 'QS', '4C', '8H'], 'classic', 'classic')
-    blocks.openCards.current.reset(false)
-    blocks.openCards.current.open(false, ['2D', 'KH', 'KS', '9C'], 'classic', 'classic')
-  }
-
-  const dealCards = async () => {
+  const dealCards = async (): Promise<void> => {
     await blocks.dealCards?.current?.reset(false)
-    const userSeats1 = {
-      userSeats: [
-        {
-          seatId: 5,
-          userId: 10709,
-          avatarId: 8,
-          username: 'user709',
-          stake: 10,
-          level: '',
-          device: 'Mobile',
-          location: '',
-          state: 'none',
-          cards: ['CB', 'CB']
-        }, {
-          seatId: 4,
-          userId: 10709,
-          avatarId: 8,
-          username: 'user709',
-          stake: 10,
-          level: '',
-          device: 'Mobile',
-          location: '',
-          state: 'none',
-          cards: ['CB', 'CB']
-        }, {
-          seatId: 3,
-          userId: 10709,
-          avatarId: 8,
-          username: 'user709',
-          stake: 10,
-          level: '',
-          device: 'Mobile',
-          location: '',
-          state: 'none',
-          cards: ['CB', 'CB']
-        },
-        {
-          seatId: 2,
-          userId: 10709,
-          avatarId: 8,
-          username: 'user709',
-          stake: 10,
-          level: '',
-          device: 'Mobile',
-          location: '',
-          state: 'none',
-          cards: ['CB', 'CB']
-        },
-        {
-          seatId: 1,
-          userId: 10720,
-          avatarId: 24,
-          username: 'user720',
-          stake: 9,
-          level: '',
-          device: 'Mobile',
-          location: '',
-          state: 'sb',
-          cards: ['CB', 'CB']
-        },
-        {
-          seatId: 0,
-          userId: 10785,
-          avatarId: 24,
-          username: 'user785',
-          stake: 8,
-          level: '',
-          device: 'Mobile',
-          location: 'Goa',
-          state: 'bb',
-          cards: ['5S', '2C']
-        }
-      ],
-      userCards: ['5S', '2C'],
-      userSeatId: 0,
-      timestamp: 1675846701010
-    }
-
-    const userSeats = {
-      userSeats: [
-        {
-          seatId: 5,
-          userId: 10709,
-          avatarId: 8,
-          username: 'user709',
-          stake: 10,
-          level: '',
-          device: 'Mobile',
-          location: '',
-          state: 'none',
-          cards: ['4H', '4S']
-        }, {
-          seatId: 4,
-          userId: 10709,
-          avatarId: 8,
-          username: 'user709',
-          stake: 10,
-          level: '',
-          device: 'Mobile',
-          location: '',
-          state: 'none',
-          cards: ['CB', 'CB']
-        }, {
-          seatId: 3,
-          userId: 10709,
-          avatarId: 8,
-          username: 'user709',
-          stake: 10,
-          level: '',
-          device: 'Mobile',
-          location: '',
-          state: 'none',
-          cards: ['CB', 'CB']
-        },
-        {
-          seatId: 2,
-          userId: 10709,
-          avatarId: 8,
-          username: 'user709',
-          stake: 10,
-          level: '',
-          device: 'Mobile',
-          location: '',
-          state: 'none',
-          cards: ['CB', 'CB']
-        },
-        {
-          seatId: 1,
-          userId: 10720,
-          avatarId: 24,
-          username: 'user720',
-          stake: 9,
-          level: '',
-          device: 'Mobile',
-          location: '',
-          state: 'sb',
-          cards: ['CB', 'CB']
-        },
-        {
-          seatId: 0,
-          userId: 10785,
-          avatarId: 24,
-          username: 'user785',
-          stake: 8,
-          level: '',
-          device: 'Mobile',
-          location: 'Goa',
-          state: 'bb',
-          cards: ['9D', 'JH']
-        }
-      ],
-      userCards: ['9D', 'JH'],
-      userSeatId: 0,
-      timestamp: 1675846701010
-    }
-    await blocks.dealCards?.current?.dealCards(false, userSeats.userSeats, 0, 'classic')
-    await blocks.dealCards?.current?.openCards(false, userSeats.userSeats, 0, 'classic')
+    await blocks.dealCards?.current?.dealCards(false, userSeatsDeal2.userSeats, 0, 'classic')
+    await blocks.dealCards?.current?.openCards(false, userSeatsDeal2.userSeats, 0, 'classic')
     // Promise.all([blocks.dealCards?.current?.reset(false)])
     //
     // await blocks.dealCards?.current?.dealCards(false, userSeats.userSeats, 0, 'classic')
     // await blocks.dealCards?.current?.openCards(false, userSeats.userSeats, 0, 'classic')
     // Promise.all([blocks.dealCards?.current?.reset(false)])
 
-    await blocks.dealCards?.current?.dealCards(false, userSeats1.userSeats, 0, 'classic')
-    await blocks.dealCards?.current?.openCards(false, userSeats1.userSeats, 0, 'classic')
+    await blocks.dealCards?.current?.dealCards(false, userSeatsDeal1.userSeats, 0, 'classic')
+    await blocks.dealCards?.current?.openCards(false, userSeatsDeal1.userSeats, 0, 'classic')
 
   }
 
-  const showCards = async () => {
-    const userSeats1 = {
-      userSeats: [
-        {
-          seatId: 5,
-          userId: 10709,
-          avatarId: 8,
-          username: 'user709',
-          stake: 10,
-          level: '',
-          device: 'Mobile',
-          location: '',
-          state: 'none',
-          cards: ['CB', '4S']
-        }, {
-          seatId: 4,
-          userId: 10709,
-          avatarId: 8,
-          username: 'user709',
-          stake: 10,
-          level: '',
-          device: 'Mobile',
-          location: '',
-          state: 'none',
-          cards: ['CB', 'CB']
-        }, {
-          seatId: 3,
-          userId: 10709,
-          avatarId: 8,
-          username: 'user709',
-          stake: 10,
-          level: '',
-          device: 'Mobile',
-          location: '',
-          state: 'none',
-          cards: ['CB', 'CB']
-        },
-        {
-          seatId: 2,
-          userId: 10709,
-          avatarId: 8,
-          username: 'user709',
-          stake: 10,
-          level: '',
-          device: 'Mobile',
-          location: '',
-          state: 'none',
-          cards: ['CB', 'CB']
-        },
-        {
-          seatId: 1,
-          userId: 10720,
-          avatarId: 24,
-          username: 'user720',
-          stake: 9,
-          level: '',
-          device: 'Mobile',
-          location: '',
-          state: 'sb',
-          cards: ['CB', 'CB']
-        },
-        {
-          seatId: 0,
-          userId: 10785,
-          avatarId: 24,
-          username: 'user785',
-          stake: 8,
-          level: '',
-          device: 'Mobile',
-          location: 'Goa',
-          state: 'bb',
-          cards: ['2C']
-        }
-      ],
-      userCards: ['2C'],
-      userSeatId: 0,
-      timestamp: 1675846701010
-    }
+  const showCards = async (): Promise<void> => {
     await blocks.dealCards?.current?.dealCards(false, userSeats1.userSeats, 0, 'classic')
     await blocks.dealCards?.current?.openCards(false, userSeats1.userSeats, 0, 'classic')
   }
-
-  // const showSplashSharedAmount = (): void => {
-  //   table?.c?.fireAnimationEvent('table-test-shared-amount', { amount: 260 })
-  // }
-
-  // const showWinner = (rank: number, bounty = 0, isTicket = false, isBubble = false) => {
-  //   const winnerDetails: any = {
-  //     rank,
-  //     prize: isTicket ? 0 : (rank <= 50 ? 12500 : 0),
-  //     isBounty: bounty > 0,
-  //     bounty,
-  //     participants: 242,
-  //     isChildTournament: isTicket,
-  //     ticketTournamentName: isTicket ? 'WPT#50 Mini Main Event 5Cr GTD (Q1)' : '',
-  //     ticketTournamentStartTime: Date.now(),
-  //     isSattyTicketRefund: false,
-  //     winnerPopupType: WinnerPopupType.TOURNAMENT_WINNER,
-  //     isPlayerBubbleProtected: isBubble
-  //   }
-  //   table.c?.fireAnimationEvent('table-tournament-winner-popup-show', { ...winnerDetails })
-  // }
-
-  // const showCashPopup = (isMegaSplash = false, isBigPot = true) => {
-  //   const winnerData = {
-  //     userWinType: {
-  //       seatId: 1,
-  //       winType: 'Four of a kind',
-  //       winTypeRIT: 'Four of a kind',
-  //       winTypeRIT2: 'Four of a kind',
-  //       winTypeDoubleBoard: 'Four of a kind'
-  //     },
-  //     noOfWinners: 1,
-  //     winningInBB: isBigPot ? 500 : 1,
-  //     winnerInfo: [{
-  //       userName: 'user664',
-  //       seatId: 1,
-  //       balance: 4000,
-  //       userCards: [],
-  //       winnerProfit: 2556000,
-  //       isWinTheButton: false,
-  //       isSplashPotWinner: true
-  //     }],
-  //     winInfo: {
-  //       isMegaSplash,
-  //       totalPotAmount: 25000,
-  //       splashPotAmount: 20000,
-  //       potWithoutSplash: 5000
-  //     }
-  //   }
-  //   table.c?.fireAnimationEvent('table-winner-popup-show', winnerData)
-  // }
 
   const showTourneyStatistics = (): void => {
     modals.tourneyStatistics.current?.show()
   }
 
-  const iritShow = () => {
-    table?.c?.fireAnimationEvent('table-interactive-rit-actions-show', {
-      id: 'INTERACTIVE_RIT',
-      ritTimer: 15,
-      ritOptions: [1, 2],
-      lastAction: 0
-    })
+  const showItmAnimation = (): void => {
+    table?.c?.fireAnimationEvent('table-tourney-notification-show', { type: 'YOUR_ARE_IN_ITM' })
   }
-
-  const iritShow3 = () => {
-    table?.c?.fireAnimationEvent('table-interactive-rit-actions-show', {
-      id: 'INTERACTIVE_RIT',
-      ritTimer: 15,
-      ritOptions: [0, 1, 2],
-      lastAction: 0
-    })
-  }
-
-  const acceptReject = () => {
-    table?.c?.fireAnimationEvent('table-interactive-rit-actions-show', {
-      id: 'INTERACTIVE_RIT',
-      ritTimer: 15,
-      ritOptions: [3, 4],
-      lastAction: 0
-    })
-  }
-
-  const iritHide = () => {
-    table?.c?.fireAnimationEvent('table-interactive-rit-actions-hide', { id: 'INTERACTIVE_RIT' })
-  }
-
-  const evShow = () => {
-    table?.c?.fireAnimationEvent('table-player-ev-chop-action-show', {
-      id: 'EV_CHOP',
-      displayTime: 10,
-      potAmount: 1000,
-      payOut: 400
-    })
-  }
-
-  const evHide = () => {
-    table?.c?.fireAnimationEvent('table-player-ev-chop-action-hide', { id: 'EV_CHOP' })
+  const hideItmAnimation = (): void => {
+    table?.c?.fireAnimationEvent('tournament-itm-animation-hide', { })
   }
 
   const cachedButtons = useMemo(() => {
@@ -524,24 +440,19 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title="Test Action Buttons" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" /> */}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />*/}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" />*/}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" />*/}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} /> */}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />*/}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />*/}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" />*/}
-          {/*<CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashSharedAmount} title="showSplashSharedAmount" />*/}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" /> */}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showTourneyStatistics} title="Show Tourney Stats" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={iritShow} title="iritShow" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={iritShow3} title="iritShow3" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={acceptReject} title="acceptReject" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={iritHide} title="iritHide" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={evShow} title="evShow" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={evHide} title="evHide" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={hideItmAnimation} title="Hide ITM" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showItmAnimation} title="Show ITM" />
         </View>
-        {/* <TestStaticPoints points={points.seatPoints} color={'red'} />
-      <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}
+        {/* <TestStaticPoints points={points.seatPoints} color={'red'} />*/}
+        {/* <TestStaticPoints points={points.dealerPoints} color={'red'} />*/}
         {/* <TestMovingPoints points={points.seats} color={'#FFFFFF'} /> */}
         {/* <TestMovingPoints points={points.chips} color={'#FFFFFF'} /> */}
         {/* <TestMovingPoints points={points.dealers} color={'#FF0000'} /> */}
