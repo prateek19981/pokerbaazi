@@ -35,7 +35,7 @@ export const PokerShots = observer((props: PokerShotsProps) => {
 
   const enabledV2 = store.AppStaticConfigStore.pokershotConfig?.enabledV2 || false
 
-  const { screenName = '', showBackButton = false} = props.route?.params || {}
+  const { screenName = '', showBackButton = true } = props.route?.params || {}
   const [value, setValue] = useState(showBackButton)
 
   const { colors, isDark } = useTheme()
