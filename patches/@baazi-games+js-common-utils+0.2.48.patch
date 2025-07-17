@@ -1,5 +1,5 @@
 diff --git a/node_modules/@baazi-games/js-common-utils/src/date.ts b/node_modules/@baazi-games/js-common-utils/src/date.ts
-index 3762763..beda407 100644
+index 3762763..3f6b04e 100644
 --- a/node_modules/@baazi-games/js-common-utils/src/date.ts
 +++ b/node_modules/@baazi-games/js-common-utils/src/date.ts
 @@ -39,15 +39,20 @@ export enum COUNTDOWN_FORMAT {
@@ -24,15 +24,26 @@ index 3762763..beda407 100644
    // Jan 24, 2022 08:47
    MMM_DD_YYYY_HHmm = 'MMM DD, YYYY HH:mm',
    // 2022-01-24 08:47:24
-@@ -266,6 +271,7 @@ const DATE_FORMAT_VALUES = {
+@@ -183,6 +188,7 @@ export enum DATE_FORMAT {
+   DD_MMM_H_MM_A = "DD MMM, h:mm A",
+   //10th Jan at 12:00AM
+   DO_MMM_at_H_MMA = 'Do MMM [at] h:mmA',
++  DO_MMM_at_H_MM_A = 'Do MMM [at] h:mm A'
+ }
+ 
+ export enum TIME_HANDS {
+@@ -266,7 +272,9 @@ const DATE_FORMAT_VALUES = {
    "DD/MM/YYYY": 1,
    "DD MMM, h:mm A": 1,
    "DD MMM YYYY": 1,
+-  "Do MMM [at] h:mmA": 1
 +  "D MMMM, YYYY [at] HH:mm": 1,
-   "Do MMM [at] h:mmA": 1
++  "Do MMM [at] h:mmA": 1,
++  "Do MMM [at] h:mm A": 1
  }
  
-@@ -426,6 +432,14 @@ export const formatDateRange = (startDateTime: string, endDateTime: string) => {
+ const errorMsg = 'Invalid date'
+@@ -426,6 +434,14 @@ export const formatDateRange = (startDateTime: string, endDateTime: string) => {
    }
  }
  
@@ -47,7 +58,7 @@ index 3762763..beda407 100644
  export const getCountDownTime = (date: string | number, format = DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) => {
    const timeInMillis = Number(typeof date === 'number' ? date : getMillis(date, format))
    const millisRemaining = timeInMillis - Date.now()
-@@ -620,12 +634,18 @@ export const getCountDownInDHMSFormat = (millis: number,  format = COUNTDOWN_FOR
+@@ -620,12 +636,18 @@ export const getCountDownInDHMSFormat = (millis: number,  format = COUNTDOWN_FOR
    if (format === COUNTDOWN_FORMAT.HM) {
      return `${hours}H:${minutes}M`
    }

@@ -6,8 +6,10 @@ import { useCallback, useEffect, useRef } from 'react'
 import { CURRENT_SEAT_STATE, GAME_ID, GAME_MESSAGES, GameVariants, SEAT_SHIFT_PROGRESS, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES, TourneyMicroNotificationType } from '@constants'
 import { IAICMemberData, PokerTableType, StatsUsersInterface, useStores } from '@models'
 import {
+  DATE_FORMAT,
   ErrorHandler,
   FLOP_STATE,
+  formatDate,
   GAME_TYPE,
   GamePots,
   GameState,
@@ -20,6 +22,7 @@ import {
   ITourneyBreakData,
   IUserDynamicLobbyData,
   Logger,
+  NGE_TOURNEY_MESSAGES,
   RoundName
 } from '@services'
 import { colors } from '@theme'
@@ -1730,7 +1733,11 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             params.gameTableMessagesDetails.message = translate('sitAndGo.sitAndTimesUpDesc')
           }
         }
-
+        if (params.gameTableMessagesDetails?.id === NGE_TOURNEY_MESSAGES.TOURNEY_PAUSED) {
+          const resumeEpoch = params?.gameTableMessagesDetails?.secondaryEpochTime
+          const dateTime = formatDate(resumeEpoch, DATE_FORMAT.DO_MMM_at_H_MM_A)
+          params.gameTableMessagesDetails.message = (params.gameTableMessagesDetails.message as string)?.replace('__RESUME_TIME__', dateTime) ?? ''
+        }
         modals.tourneyMessage?.current?.show(params.gameTableMessagesDetails)
         if (params.gameTableMessagesDetails?.id === TOURNEY_MESSAGES.BLINDS_UP) {
           playRemoteAudio('blindsUp', true, false)

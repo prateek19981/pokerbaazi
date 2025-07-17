@@ -24,6 +24,8 @@ export const getTimeHeading = (status: number): string => {
     return 'Cancelled'
   } else if (status === TOURNEY_LIST_STATUS.LATE_REG) {
     return 'Late Reg Ends In'
+  } else if (status === TOURNEY_LIST_STATUS.PAUSED) {
+    return 'Resuming in'
   }
   return ''
 }
@@ -92,11 +94,20 @@ export const getRemainingTime = (
   lateRegEndTime: number,
   tourneyStartTime: string | number,
   tourneyEndTime: string | number,
-  regStartTime: string | number
+  regStartTime: string | number,
+  resumeTimestamp: number
 ): TGetRemainingTime => {
   if (status === TOURNEY_LIST_STATUS.LATE_REG && lateRegEndTime > 0) {
     const [remainsDays, remainsHours, remainsMinutes, remainsSeconds] = getSplitDateTimeWithSeconds(lateRegEndTime * 1000)
     return { remainsDays, remainsHours, remainsMinutes, remainsSeconds }
+  }
+  if (status === TOURNEY_LIST_STATUS.PAUSED) {
+    if (resumeTimestamp > Date.now()) {
+      const timeDiffForResume = resumeTimestamp - Date.now()
+      const [remainsDays, remainsHours, remainsMinutes] = getSplitDateTime(timeDiffForResume)
+      return { remainsDays, remainsHours, remainsMinutes, remainsSeconds: -1 }
+    }
+    return { remainsDays: 0, remainsHours: 0, remainsMinutes: 0, remainsSeconds: -1 }
   }
 
   const startTime = status === TOURNEY_LIST_STATUS.ANNOUNCED ? regStartTime : tourneyStartTime
@@ -246,6 +257,11 @@ export const getTimeContainerTagValues = (tournamentStatus: TOURNEY_LIST_STATUS)
       result.imageSource = getImage('time_container_tag_red')
       result.color = colors.palette.red49
       result.backgroundColor = colors.palette.redFAF3
+      break
+    case TOURNEY_LIST_STATUS.PAUSED:
+      result.imageSource = getImage('time_container_tag_grey')
+      result.color = colors.palette.grey7C
+      result.backgroundColor = colors.palette.greenF1F
       break
   }
   return result

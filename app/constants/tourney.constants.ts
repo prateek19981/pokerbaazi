@@ -27,6 +27,7 @@ export enum TOURNEY_LIST_STATUS {
   CANCELLED = 6,
   LATE_REG = 8,
   REGISTERED = 9,
+  PAUSED = 13,
   HIGHLIGHTS = 101,
 }
 
@@ -39,9 +40,11 @@ export enum TOURNEY_LISTING_STATUS {
   CANCELLED = 'CANCELLED',
   LATE_REG = 'LATE_REG',
   REGISTERED = 'REGISTERED',
+  PAUSED = 'PAUSED',
 }
 
 export const REGISTERED_TOURNEY_LISTING_STATUS_ORDER = {
+  PAUSED: -1,
   SEATING: 0,
   LATE_REG: 1,
   STARTED: 2,
@@ -121,7 +124,8 @@ export const TourneyListingPresets = {
   'FINISHED': { label: translate('tourney.finished'), backgroundColor: colors.palette.redC5, backgroundColorAlternate: colors.palette.redC5T11, borderColor: colors.palette.redC5T80 },
   'CANCELLED': { label: translate('tourney.cancelled'), backgroundColor: colors.palette.redC5, backgroundColorAlternate: colors.palette.redC5T11, borderColor: colors.palette.redC5T80 },
   'LATE_REG': { label: translate('tourney.lateReg'), backgroundColor: colors.palette.green0F, backgroundColorAlternate: colors.palette.green0FT11, borderColor: colors.palette.green0FT80 },
-  'REGISTERED': { label: translate('tourney.registered'), backgroundColor: colors.palette.blue04, backgroundColorAlternate: colors.palette.blue04T11, borderColor: colors.palette.blue04T80 }
+  'REGISTERED': { label: translate('tourney.registered'), backgroundColor: colors.palette.blue04, backgroundColorAlternate: colors.palette.blue04T11, borderColor: colors.palette.blue04T80 },
+  'PAUSED': { label: translate('tourney.paused'), backgroundColor: colors.palette.grey7C, backgroundColorAlternate: colors.palette.grey7CT11, borderColor: colors.palette.grey7CT80  }
 }
 
 export const TourneyListPresets = {
@@ -132,7 +136,8 @@ export const TourneyListPresets = {
   5: { label: translate('tourney.finished'), backgroundColor: colors.palette.redC5, backgroundColorAlternate: colors.palette.redC5T11, borderColor: colors.palette.redC5T80 },
   6: { label: translate('tourney.cancelled'), backgroundColor: colors.palette.redC5, backgroundColorAlternate: colors.palette.redC5T11, borderColor: colors.palette.redC5T80 },
   8: { label: translate('tourney.lateReg'), backgroundColor: colors.palette.green0F, backgroundColorAlternate: colors.palette.green0FT11, borderColor: colors.palette.green0FT80 },
-  9: { label: translate('tourney.registered'), backgroundColor: colors.palette.blue04, backgroundColorAlternate: colors.palette.blue04T11, borderColor: colors.palette.blue04T80 }
+  9: { label: translate('tourney.registered'), backgroundColor: colors.palette.blue04, backgroundColorAlternate: colors.palette.blue04T11, borderColor: colors.palette.blue04T80 },
+  13: { label: translate('tourney.paused'), backgroundColor: colors.palette.grey7C, backgroundColorAlternate: colors.palette.grey7CT11, borderColor: colors.palette.grey7CT80  }
 }
 
 export const TourneyListPresetsDark = {
@@ -143,7 +148,8 @@ export const TourneyListPresetsDark = {
   5: { label: translate('tourney.finished'), backgroundColor: colors.palette.redC5, backgroundColorAlternate: colors.palette.redC5T20, borderColor: colors.palette.redC5T30 },
   6: { label: translate('tourney.cancelled'), backgroundColor: colors.palette.redC5, backgroundColorAlternate: colors.palette.redC5T20, borderColor: colors.palette.redC5T30 },
   8: { label: translate('tourney.lateReg'), backgroundColor: colors.palette.green0F, backgroundColorAlternate: colors.palette.green0FT40, borderColor: colors.palette.green0FT80 },
-  9: { label: translate('tourney.registered'), backgroundColor: colors.palette.blue04, backgroundColorAlternate: colors.palette.blueA2T30, borderColor: colors.palette.blueA2T20 }
+  9: { label: translate('tourney.registered'), backgroundColor: colors.palette.blue04, backgroundColorAlternate: colors.palette.blueA2T30, borderColor: colors.palette.blueA2T20 },
+  13: { label: translate('tourney.paused'), backgroundColor: colors.palette.grey7C, backgroundColorAlternate: colors.palette.grey7CT11, borderColor: colors.palette.grey7CT80  }
 }
 
 export type TTourneyDetailsPreset = {

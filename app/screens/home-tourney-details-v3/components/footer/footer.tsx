@@ -110,6 +110,9 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
     ? 'Tournament is currently on a break. Seat will be allotted after the break ends'
     : 'Tournament is currently on a break'
 
+  const isPaused = tournamentStatus === TOURNEY_LIST_STATUS.PAUSED
+  const pauseText = store.AppStaticConfigStore?.tournamentConfig?.tournamentPauseFooterLabel ?? ''
+
   if (isLoading || hasStatusError) {
     return (
       <CustomView style={styles.Footer}>
@@ -135,7 +138,7 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
 
   return (
     <>
-      {isBreak
+      {isBreak || isPaused
         ? (
           <CustomLinearGradient
             colors={[colors.palette.redAE, colors.palette.redC2, colors.palette.redC6B]}
@@ -143,8 +146,8 @@ export const Footer: React.FunctionComponent<FooterProps> = (props) => {
             end={{ x: 1, y: 0 }}
             style={styles.BreakContainer}
           >
-            <CustomLottieView style={styles.BreakIcon} source={Lotties.AlarmClock} loop={true} autoPlay={true} speed={0.2} />
-            <CustomFastText style={styles.BreakText}>{breakText}</CustomFastText>
+            {isPaused ? <CustomImage style={styles.PauseIcon} source={getImage('stop_watch')} /> : <CustomLottieView style={styles.BreakIcon} source={Lotties.AlarmClock} loop={true} autoPlay={true} speed={0.2} />}
+            <CustomFastText style={styles.BreakText}>{isPaused ? pauseText : breakText}</CustomFastText>
           </CustomLinearGradient>
         )
         : null}

@@ -24,5 +24,9 @@ export default {
   8: {
     title: 'Late Reg',
     backgroundColor: colors.palette.green0F
+  },
+  13: {
+    title: 'Paused',
+    backgroundColor: colors.palette.grey7C
   }
 }

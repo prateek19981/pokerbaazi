@@ -16,7 +16,7 @@ import { styles } from './poker-modal-tourney-message.styles'
 import { customClearTimeout, Logger, RootNavigation } from '@utils'
 import { TOURNEY_MESSAGES } from '@constants'
 import { View, ViewStyle } from 'react-native'
-import { TourneyMessageInterface } from '@baazi-games/connector-services'
+import { NGE_TOURNEY_MESSAGES, TourneyMessageInterface } from '@baazi-games/connector-services'
 import { CommonModalParamsData, PokerModalCommon, PokerModalCommonRef } from '../poker-modal-common/poker-modal-common'
 import { getImage, Lotties } from '@assets'
 import {
@@ -58,6 +58,9 @@ const getHeroLottieSource = (messageId: number): CustomLottieSource | null => {
     }
     case TOURNEY_MESSAGES.BLIND_ROLLBACK: {
       return Lotties.TourneyMessagesBlindRollback
+    }
+    case NGE_TOURNEY_MESSAGES.TOURNEY_PAUSED: {
+      return Lotties.TourneyMessagesPause
     }
     default: {
       return null

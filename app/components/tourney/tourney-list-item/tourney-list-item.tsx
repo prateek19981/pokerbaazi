@@ -16,7 +16,7 @@ import { BottomContainerData, FeaturedIcon, NGEDebugInfo } from './components'
 
 import { TourneyListItemProps } from './tourney-list-item.props'
 import { makeStyles, TOURNEY_CARD_TOP_HEIGHT, TOURNEY_CARD_BOTTOM_HEIGHT, AIC_STRIP_HEIGHT, AIC_STRIKE_THROUGH_HEIGHT } from './tourney-list-item.styles'
-import { TOURNAMENT_TYPE_MAP } from '@services'
+import { getSplitDateTime, TOURNAMENT_TYPE_MAP } from '@services'
 
 const Container = Device.isIOS ? CustomPressable : CustomTouchableOpacity
 
@@ -120,7 +120,8 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     subscribedMemberBuyin,
     tournamentSubscribedMemberBuyin,
     isTournamentSubscriptionEnabled,
-    tournamentType
+    tournamentType,
+    tournamentResumeTime
   } = tourney
 
   let { isEntryTicket } = tourney
@@ -183,6 +184,17 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     }
   } else if (status === STATUS_ENUM.STARTED) {
     date = 'Running Since'
+  } else if (status === STATUS_ENUM.PAUSED) {
+    date = 'Resuming in'
+    const timeDiffInMinutes = !!tournamentResumeTime && tournamentResumeTime > Date.now() ? Math.floor((tournamentResumeTime - Date.now())) : 0
+    const [ days, hours, minutes ] = getSplitDateTime(timeDiffInMinutes)
+    if (days > 0) {
+      time = appendTextForSingular(days, 'day', 's')
+    } else if (hours > 0) {
+      time = appendTextForSingular(hours, 'hr', 's')
+    } else {
+      time = appendTextForSingular(minutes, 'min', 's')
+    }
   }
 
   const prize = (isMultiDay || !isPrizeTicket)

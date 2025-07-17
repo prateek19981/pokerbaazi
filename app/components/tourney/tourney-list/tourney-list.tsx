@@ -286,6 +286,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = (props) => {
     const startingNext: TourneyType[] = []
     const startingLater: TourneyType[] = []
     const finished: TourneyType[] = []
+    const paused: TourneyType[] = []
 
     tourneyList.forEach((item: TourneyType) => {
       if (item.status === STATUS_ENUM.LATE_REG) {
@@ -301,6 +302,10 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = (props) => {
         }
       }
 
+      if (item.status === STATUS_ENUM.PAUSED) {
+        paused.push({ itemType: ITEM_TYPE.TOURNEY, ...item })
+      }
+
       if (item.status === STATUS_ENUM.ANNOUNCED) {
         startingLater.push({ itemType: ITEM_TYPE.TOURNEY, ...item })
       } else if ([STATUS_ENUM.STARTED, STATUS_ENUM.FINISHED].includes(item.status)) {
@@ -313,6 +318,9 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = (props) => {
     } else {
       finished.sort((a, b) => Number(a.status) - Number(b.status))
     }
+
+    // TO ADD ALL PAUSED TOURNEY AT TOP OF STARTED_SECTION LIST
+    finished.unshift(...paused)
 
     const mergedData: any[] = []
 

@@ -101,6 +101,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 20
   } as ImageStyle,
 
+  PauseIcon: {
+    width: 24,
+    height: 24
+  } as ImageStyle,
+
   BreakText: {
     marginLeft: 6,
     marginHorizontal: 6,

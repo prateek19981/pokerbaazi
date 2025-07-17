@@ -1,4 +1,4 @@
-type TourneyStatusType = 'ANNOUNCED' | 'REGISTERING' | 'SEATING' | 'STARTED' | 'FINISHED' | 'CANCELLED' | 'LATE_REG' | 'REGISTERED' | 'HIGHLIGHTS' | number
+type TourneyStatusType = 'ANNOUNCED' | 'REGISTERING' | 'SEATING' | 'STARTED' | 'FINISHED' | 'CANCELLED' | 'LATE_REG' | 'REGISTERED' | 'HIGHLIGHTS' | 'PAUSED' | number
 
 type TourneyType = {
   itemType?: number
@@ -58,4 +58,5 @@ type TourneyType = {
   tournamentType?: string
   isTournamentSubscriptionEnabled?: boolean
   tournamentSubscribedMemberBuyin: number
+  tournamentResumeTime?: number
 }

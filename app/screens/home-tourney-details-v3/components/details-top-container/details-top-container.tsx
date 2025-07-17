@@ -104,7 +104,8 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     tournamentName,
     prizeType,
     isMultiDay,
-    isFinalDay
+    isFinalDay,
+    pauseResponseData
   } = dynamicLobbyData
 
   const isMultiDayFinalTourney = isMultiDay && isFinalDay
@@ -121,6 +122,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
   const isAICMember = store.AICStore?.aicMemberData?.aicActiveMember
   const isDiscounted = isAICEnabledForTourney && isAICMember && isSubscriptionEnabled && isAicDiscountApplicable
   const isNonAICDiscounted = isAICEnabledForTourney && isSubscriptionEnabled && !isAICMember
+  const resumeTimestamp = pauseResponseData?.nextPauseData?.epochTimeToResume ?? 0
 
   const getTimeValues = useMemo(() => {
     let timeTitle = ''
@@ -144,6 +146,9 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     } else if (tournamentStatus === TOURNEY_LIST_STATUS.FINISHED) {
       timeTitle = 'Finished on '
       timeTitleValue = `${endTime}`
+    } else if (tournamentStatus === TOURNEY_LIST_STATUS.PAUSED) {
+      timeTitle = 'Resuming on '
+      timeTitleValue = `${getFormattedDate(resumeTimestamp, DATE_FORMAT.MMM_DD_YYYY_HHmm)}`
     }
 
     if (tournamentStatus === TOURNEY_LIST_STATUS.ANNOUNCED) {
@@ -152,7 +157,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     }
 
     return { timeTitle, timeTitleValue, timeTitleSecondary, timeTitleValueSecondary }
-  }, [regStartTimestamp, tournamentStatus, tourneyEndTimestamp, tourneyStartTimestamp])
+  }, [regStartTimestamp, tournamentStatus, tourneyEndTimestamp, tourneyStartTimestamp, resumeTimestamp])
 
   const { timeTitle, timeTitleValue, timeTitleSecondary, timeTitleValueSecondary } = getTimeValues
 
@@ -297,6 +302,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
             status={tournamentStatus}
             isTourneyOnBreak={isTourneyOnBreak}
             color={timeContainerTag.color}
+            resumeTimestamp={resumeTimestamp}
           />
         </CustomImageBackground>
         <LateRegClosedTag

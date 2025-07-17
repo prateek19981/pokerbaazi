@@ -1,11 +1,11 @@
 import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity, CustomView, ReanimatedScrollView } from '@components'
-import { TOURNEY_DETAILS_DETAILS_PADDING } from '@constants'
+import { TOURNEY_DETAILS_DETAILS_PADDING, TOURNEY_LIST_STATUS } from '@constants'
 import { useStores } from '@models'
 import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { getDate, getTime } from '@utils'
 import { observer } from 'mobx-react-lite'
-import React, { FC, JSX, useCallback, useRef, useState } from 'react'
+import React, { FC, JSX, useCallback, useMemo, useRef, useState } from 'react'
 import { RefreshControl, View } from 'react-native'
 import Reanimated, { FadeInDown, FadeInLeft, useAnimatedRef } from 'react-native-reanimated'
 import { TOURNEY_REQUESTS, TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2/tourney-details'
@@ -14,7 +14,7 @@ import { DetailsTopContainer } from '../details-top-container/details-top-contai
 import { TabScreenProps } from '../tab-screen.props'
 import { makeStyles } from './details.styles'
 import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
-import { IDynamicLobbyData } from '@services'
+import { DATE_FORMAT, getFormattedDate, IDynamicLobbyData } from '@services'
 import { getImage } from '@assets'
 import { MSITE_PAGES } from '../../../m-site'
 
@@ -104,11 +104,28 @@ interface IPauseMessageDialogProps {
 
 const PauseMessageDialog: FC<IPauseMessageDialogProps> = observer((props): JSX.Element | null => {
   const store = useStores()
-  const { styles, tourneyDetails } = props
+  const { willPausePlaceholderLabel, willResumePlaceholderLabel } = store.AppStaticConfigStore?.tournamentConfig ?? {}
 
-  const tourneyId = (tourneyDetails?.dynamicLobbyData as IDynamicLobbyData)?.tournamentId
-  const dynamicPauseConfig = store.AppStaticConfigStore?.tournamentConfig?.tournamentLobbyDynamicMessage ?? {}
-  const displayText = dynamicPauseConfig?.[tourneyId]?.message
+  const { tourneyDetails, styles } = props
+  const { pauseResponseData, tournamentStatus } = tourneyDetails.dynamicLobbyData as IDynamicLobbyData ?? {}
+
+  const displayText = useMemo(() => {
+    const epochTimeToResume = pauseResponseData?.nextPauseData?.epochTimeToResume ?? 0
+    const location = pauseResponseData?.resumeLocation
+    if (!willPausePlaceholderLabel || !willResumePlaceholderLabel || (!location && epochTimeToResume < Date.now())) return null
+
+    const dateTime = getFormattedDate(epochTimeToResume, DATE_FORMAT.DO_MMM_at_H_MM_A)
+    const playerCount = pauseResponseData?.nextPauseData?.numberOfPlayers ?? 0
+
+    const replaceVariablesInText = (text: string, locationPrefix: string): string =>
+      text.replace('__PLAYER_COUNT__', `${playerCount}`).replace('__RESUME_TIME__', dateTime).replace(' __LOCATION__', `${location ? locationPrefix.concat(location) : '' }`)
+
+    if (tournamentStatus === TOURNEY_LIST_STATUS.PAUSED) {
+      return replaceVariablesInText(willResumePlaceholderLabel, ' in ')
+    } else {
+      return replaceVariablesInText(willPausePlaceholderLabel, ' offline in ')
+    }
+  }, [pauseResponseData, tournamentStatus, willPausePlaceholderLabel, willResumePlaceholderLabel])
 
   if (!displayText) return null
 

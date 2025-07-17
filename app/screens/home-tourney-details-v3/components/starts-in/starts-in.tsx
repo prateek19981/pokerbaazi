@@ -15,10 +15,11 @@ interface IStartsInComponentProps {
   status: TOURNEY_LIST_STATUS
   isTourneyOnBreak: boolean
   color: string
+  resumeTimestamp?: number
 }
 
 export const StartsInComponentNGE = memo((props: IStartsInComponentProps) => {
-  const { tourneyStartTime, tourneyEndTime, regStartTime, status, isTourneyOnBreak, color } = props
+  const { tourneyStartTime, tourneyEndTime, regStartTime, status, isTourneyOnBreak, color, resumeTimestamp = 0 } = props
 
   const lateRegEndTime = props.lateRegEndTime > Date.now() ? Math.floor((props.lateRegEndTime - Date.now()) / 1000) : 0
 
@@ -26,6 +27,7 @@ export const StartsInComponentNGE = memo((props: IStartsInComponentProps) => {
   const styles = makeStyles(colors, isDark)
 
   const [lateRegDisplayValue, setLateRegDisplayValue] = useState<number>(lateRegEndTime || 0)
+
   const countdownIntervalRef = useRef<Timeout>(null)
 
   const reduceNextLevelValue = useRef(() => {
@@ -58,7 +60,8 @@ export const StartsInComponentNGE = memo((props: IStartsInComponentProps) => {
     lateRegDisplayValue,
     tourneyStartTime,
     tourneyEndTime,
-    regStartTime
+    regStartTime,
+    resumeTimestamp
   )
   const displayLabels: string[] = remainsSeconds >= 0 ? ['H', 'M', 'S'] : ['D', 'H', 'M']
 
