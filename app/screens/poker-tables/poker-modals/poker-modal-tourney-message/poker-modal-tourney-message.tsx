@@ -99,8 +99,8 @@ const PokerModalTourneyMessageComponent = forwardRef((_props: PokerModalTourneyM
   const onGraphQLQueryError = useRef(() => {
     Logger.error('PokerModalTourneyMessage::onGraphQLQueryError', new Error('Error in fetching tourney listing from tourney details'))
   }).current
-  const tourneyLobby = (table as PokerTableViewNew).getTourneyLobby()
-  const { parentTourney, fetchParentSattyData } = useParentSattyListGraphQL(table.tourneyId, tourneyLobby, onGraphQLQueryError)
+  const tourneyLobby = (table as PokerTableViewNew)?.getTourneyLobby()
+  const { parentTourney, fetchParentSattyData } = useParentSattyListGraphQL(table?.tourneyId, tourneyLobby, onGraphQLQueryError)
 
   const hideCommonModal = useRef(() => {
     commonModalRef.current?.hide()
