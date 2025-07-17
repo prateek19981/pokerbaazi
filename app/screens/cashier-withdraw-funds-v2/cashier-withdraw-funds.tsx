@@ -79,7 +79,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const withdrawStreakEnableActiveTargets = getWithdrawStreakEnableActiveTargets()
   const { startShowRenewDays } = store.AppStaticConfigStore.aicConfig || {}
 
-  const { instant = {}, normal = {} } = tdsDetails
+  const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, instant = {}, normal = {} } = tdsDetails
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
   const [withdrawState, setWithdrawState] = useState(WithdrawConfig[WithdrawType.EMPTY])
@@ -298,7 +298,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       {
         withdrawal_mode: isInstantWithdraw ? 'instant' : 'standard',
         amount: isInstantWithdraw ? instant.amount : normal.amount,
-        tds: fixedToDecimal(isInstantWithdraw ? instant.tds : normal.tds, 2, true, true),
+        tds: fixedToDecimal(tds, 2, true, true),
         withdrawal_fee: isInstantWithdraw ? instant.discountAmountApplicableOnFee : normal.discountAmountApplicableOnFee,
         taxes_breakup: isTaxesBreakupExpanded ? 'yes' : 'no'
       },
@@ -357,7 +357,22 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     isInstantWithdrawLimitUnavailable: userFlag === 3,
     isInstantWithdrawDisabled,
     isInstantUsed: isInstantUsed(Number(withdrawalAmount)),
-    tdsPercentage: tdsPercentage,
+    taxes: fixedToDecimal(tds, 2, true, true),
+    taxBreakup: [
+      {
+        info: 'TDS Exempted Limit',
+        value: Math.max(0, nonTaxableAmount)
+      },
+      {
+        info: 'Taxable Amount',
+        value: taxableAmount
+      },
+      {
+        info: `TDS on Winnings @${tdsPercentage || 30}%`,
+        value: tds,
+        isNegative: tds > 0
+      }
+    ],
     instantWithdraw: instant,
     normalWithdraw: normal,
     selectedMethod: 'normal',

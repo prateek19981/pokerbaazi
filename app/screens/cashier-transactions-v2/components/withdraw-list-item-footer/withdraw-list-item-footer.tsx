@@ -54,23 +54,42 @@ export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer
           <CustomText style={styles.DeductionTitle}>{feeType || 'Fee Deducted'}</CustomText>
         </CustomView>
         <CustomView style={styles.ColumnContainer}>
-          <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</CustomText>
+          {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status)
+            ? (
+              <CustomText style={styles.DeductionValue}>To be calculated</CustomText>
+            )
+            : (
+              <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</CustomText>
+            )}
           <CustomText style={styles.DeductionTitle}>
-            {'TDS Deducted'}
+            {isTdsDeducted(transaction.status) || transaction.withdrawType === Mode.instant ? 'TDS Deducted' : 'TDS Applicable'}
           </CustomText>
         </CustomView>
-
-        <CustomView style={styles.AmountCreditContainer}>
-          <CustomView>
-            <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.creditedAmount) || 0}</CustomText>
-            <CustomText style={styles.DeductionTitle}>
-              {'Net Paid'}
-            </CustomText>
-          </CustomView>
-        </CustomView>
+        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status)
+          ? (
+            ''
+          )
+          : (
+            <CustomView style={styles.AmountCreditContainer}>
+              <CustomView>
+                <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.creditedAmount) || 0}</CustomText>
+                <CustomText style={styles.DeductionTitle}>
+                  {isTdsDeducted(transaction?.status) || transaction.withdrawType === Mode.instant ? 'Net Paid' : 'Net Payable'}
+                </CustomText>
+              </CustomView>
+            </CustomView>
+          )}
       </CustomView>
       {isAicWithdraw && <AicSavingStrip primartText={'ALL-IN CLUB Benefit'} secondaryText={'You Saved:'} amount={transaction.feeSavedAmount} showNotch={true} containerStyle={styles.AicStrip} />}
       {transaction?.tdsBonus?.isApplied ? <TdsBonus isStandardWithdraw={transaction.withdrawType === Mode.normal} containerStyle={styles.TdsBonusStyle} amountStyle={styles.TdsAmount} bonusAmount={transaction?.tdsBonus?.amount} isSuccess={isTransactionSuccess(status)} isTdsCalculated={isTdsDeducted(transaction.status)}/> : null}
+      {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) && !isWithdrawReverted && (
+        <CustomView style={[styles.TdsApplicable, isAicWithdraw && styles.YellowBackground]}>
+          <Icon name={'info-icon-cashier'} size={18} color={colors.palette.grey} style={styles.TdsApplicableIcon} />
+          <CustomText style={styles.TdsText}>
+            TDS will be calculated as per your tax ledger at the time of processing your request
+          </CustomText>
+        </CustomView>
+      )}
       <CustomView style={[styles.WithdrawBankDetailsContainer, isAicWithdraw && styles.YellowBackground]}>
         <CustomText style={styles.BankDetailsSubText}>
           {isTransactionSuccess(status) ? 'Paid To ' : 'Paying To '}

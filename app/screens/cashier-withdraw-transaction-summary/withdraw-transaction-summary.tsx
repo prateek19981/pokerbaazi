@@ -80,7 +80,7 @@ export const WithdrawTransactionSummary = observer(() => {
 
   const navigation = useNavigation()
 
-  const { instant, normal } = tdsDetails
+  const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, instant, normal } = tdsDetails
 
   const [withdrawStatusData, setWithdrawStatusData] = useState(withdrawStatusInitialData)
   const [withdrawStatus, setWithdrawStatus] = useState(WithdrawStatusConfig[WithdrawPaymentStatus.PROCESSING])
@@ -253,20 +253,20 @@ export const WithdrawTransactionSummary = observer(() => {
           }
           : successInteractionDetail
       }
-      taxes={withdrawStatusData.tds_amount || isInstantWithdraw ? instant.tds : normal.tds}
+      taxes={withdrawStatusData.tds_amount || tds}
       breakup={[
         {
           info: 'TDS Exempted Limit',
-          value: Math.max(0, isInstantWithdraw ? instant.nonTaxableAmount : normal.nonTaxableAmount)
+          value: Math.max(0, nonTaxableAmount)
         },
         {
           info: 'Taxable Amount',
-          value: isInstantWithdraw ? instant.taxableAmount : normal.taxableAmount
+          value: taxableAmount
         },
         {
           info: `TDS on Winnings @${tdsPercentage || 30}%`,
-          value: withdrawStatusData.tds_amount || (isInstantWithdraw ? instant.tds : normal.tds),
-          isNegative: (isInstantWithdraw ? instant.tds : normal.tds) > 0 || withdrawStatusData.tds_amount > 0
+          value: withdrawStatusData.tds_amount || tds,
+          isNegative: tds > 0 || withdrawStatusData.tds_amount > 0
         }
       ]}
       modeType={withdrawStatusData.process_type || (isInstantWithdraw ? 'instant' : 'normal')}

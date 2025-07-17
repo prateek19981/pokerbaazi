@@ -106,45 +106,60 @@ export const Breakup = ({
         <CustomView style={[styles.RowCentered, styles.JustifyBetween, styles.TaxContainer]}>
           <CustomText style={styles.BreakupTexts}>TDS Applicable </CustomText>
           <CustomText style={styles.BreakupTexts}>
-            {`${Number(taxes) > 0 ? '-' : ''} \u20B9${taxes}`}
+            {modeType === WithdrawalType.INSTANT ? `${Number(taxes) > 0 ? '-' : ''} \u20B9${taxes}` : 'To be calculated'}
           </CustomText>
         </CustomView>
 
-        <>
-          <CustomTouchableOpacity style={[styles.RowCentered, styles.TaxesBreakupButton]} onPress={onTaxBreakupPress}>
-            <CustomText style={styles.TaxesBreakupButtonText}>{'See how this is calculated  '}</CustomText>
-            {isDark
-              ? (
-                <SVGS.ArrowDownWhite style={!isTaxCollapsed && styles.Rotate180} />
-              )
-              : (
-                <SVGS.ArrowDown style={!isTaxCollapsed && styles.Rotate180} />
-              )}
-          </CustomTouchableOpacity>
-          <Collapsible collapsed={isTaxCollapsed} style={styles.TaxesContainer}>
-            {breakup.map(({ info, value, isNegative }, index) => (
-              <Fragment key={`info-${index}`}>
-                <CustomView style={styles.TaxesItemContainer}>
-                  <CustomText style={styles.BreakupDetailTexts}>{info}</CustomText>
-                  <CustomText style={styles.BreakupDetailTexts}>
-                    {isNegative ? '-' : ''}
-                    {'\u20B9'}
-                    {addCommasToNumber(fixedToDecimal(value, 2, true, true))}
-                  </CustomText>
-                </CustomView>
-              </Fragment>
-            ))}
-          </Collapsible>
-        </>
+        {modeType === WithdrawalType.INSTANT
+          ? (<>
+            <CustomTouchableOpacity style={[styles.RowCentered, styles.TaxesBreakupButton]} onPress={onTaxBreakupPress}>
+              <CustomText style={styles.TaxesBreakupButtonText}>{'See how this is calculated  '}</CustomText>
+              {isDark
+                ? (
+                  <SVGS.ArrowDownWhite style={!isTaxCollapsed && styles.Rotate180} />
+                )
+                : (
+                  <SVGS.ArrowDown style={!isTaxCollapsed && styles.Rotate180} />
+                )}
+            </CustomTouchableOpacity>
+            <Collapsible collapsed={isTaxCollapsed} style={styles.TaxesContainer}>
+              {breakup.map(({ info, value, isNegative }, index) => (
+                <Fragment key={`info-${index}`}>
+                  <CustomView style={styles.TaxesItemContainer}>
+                    <CustomText style={styles.BreakupDetailTexts}>{info}</CustomText>
+                    <CustomText style={styles.BreakupDetailTexts}>
+                      {isNegative ? '-' : ''}
+                      {'\u20B9'}
+                      {addCommasToNumber(fixedToDecimal(value, 2, true, true))}
+                    </CustomText>
+                  </CustomView>
+                </Fragment>
+              ))}
+            </Collapsible>
+          </>
+          )
+          : null}
       </CustomView>
-      {tdsBonusWithdrawCheck[modeType]?.isApplied &&  <TdsBonus containerStyle={modeType === WithdrawalType.NORMAL ? {} : styles.TdsBonusInstantStyle} isStandardWithdraw={modeType === WithdrawalType.NORMAL} bonusAmount={tdsBonusWithdrawCheck[modeType]?.amount} isSuccess={isWithdrawSuccess} primaryTextStyle={styles.TdsPrimaryTextStyle}/>}
+
+      { tdsBonusWithdrawCheck?.isApplied && !(modeType === WithdrawalType.INSTANT && tdsBonusWithdrawCheck?.amount <= 0) &&  <TdsBonus containerStyle={modeType === WithdrawalType.NORMAL ? {} : styles.TdsBonusInstantStyle} isStandardWithdraw={modeType === WithdrawalType.NORMAL} bonusAmount={tdsBonusWithdrawCheck?.amount} isSuccess={isWithdrawSuccess} primaryTextStyle={styles.TdsPrimaryTextStyle}/>}
+
+      {modeType === WithdrawalType.NORMAL ?
+        <CustomView style={styles.TdsApplicable}>
+          <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} color={colors.palette.greyA2}  />
+          <CustomText style={styles.TdsText}>
+            TDS will be calculated as per your tax ledger at the time of processing your request
+          </CustomText>
+        </CustomView>
+        : null
+      }
       <CustomView style={styles.HorizontalPadding}>
         <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.DottedLine}>
           ------------------------------------------------------------------------------------------------------------------------------
         </CustomText>
+
         <CustomView style={styles.TobePaidContainer}>
-          <CustomText style={styles.BoldText}>{'Net Paid'}</CustomText>
-          <CustomText style={styles.BoldText}>{`${'₹' + amount}`} </CustomText>
+          <CustomText style={styles.BoldText}>{`${modeType !== WithdrawalType.INSTANT ? 'Net Payable' : 'Net Paid'}`}</CustomText>
+          <CustomText style={styles.BoldText}>{`${modeType === WithdrawalType.INSTANT ? '₹' + amount : 'To be calculated'}`} </CustomText>
         </CustomView>
       </CustomView>
     </CustomView>
