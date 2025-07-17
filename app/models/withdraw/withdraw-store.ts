@@ -77,7 +77,6 @@ const withdrawActions = (self) => ({
         consumed_count: consumedCount = 0
       } = data.tds_bonus
       self.tdsBonus = { isActive, validTill, maxAmountLimit, consumedAmount, totalCount, consumedCount }
-      self.tdsExemptedCurrentBalance = data.tds_exempted_current_balance || 0
     }
   },
 
@@ -334,7 +333,6 @@ export const WithdrawModel = types
     isStandardWithdrawalChargable: false,
     normalFreeMonthlyWithdrawCount: 0,
     normalFreeMonthlyWithdrawConsumedCount: 0,
-    tdsExemptedCurrentBalance: 0,
     rateOfNormalWithdrawFee: 0,
     rateOfInstantWithdrawalFee: 0,
     isCohortUser: false,

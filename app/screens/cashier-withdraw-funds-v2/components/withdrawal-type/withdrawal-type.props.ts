@@ -16,5 +16,4 @@ export type WithdrawTypeModalProps = {
   withdrawalAmount?: string
   isInstantUsed: boolean
   isInstantWithdrawDisabled: boolean
-  tdsPercentage: number
 }

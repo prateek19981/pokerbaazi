@@ -30,7 +30,6 @@ import { PtWithdrawStreakModal } from './components/pt-withdraw-streak-modal'
 import { TdsPromotionPopUpModal } from './components/tds-promotion-pop-up-modal'
 import { TdsPromotionProgress } from './components/tds-promotion-progress'
 import TDSPromotionModal from './components/tds-promotion-modal/tds-promotion-modal'
-import TdsFreeWithdrawalInfoModal from './components/tds-free-withdrawal-info-modal/tds-free-withdrawal-info-modal'
 
 const screenId = 'Withdraw.main'
 
@@ -65,8 +64,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     tdsBonus,
     aicWithdrawData,
     normalFreeMonthlyWithdrawCount,
-    normalFreeMonthlyWithdrawConsumedCount,
-    tdsExemptedCurrentBalance
+    normalFreeMonthlyWithdrawConsumedCount
   } = store.WithDrawStore
   const { tdsPromotionPopupViewCount, updateTdsPromotionPopupViewCount } = store.AppStateStore
   const tdsPromotionPopupMaxViewCount = store.AppStaticConfigStore?.cashierConfig.tdsPromotionPopupMaxViewCount || 2
@@ -77,7 +75,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const isTdsBonusActive = tdsBonus.isActive && new Date(tdsBonus.validTill).getTime() > Date.now()
 
   const withdrawStreakEnableActiveTargets = getWithdrawStreakEnableActiveTargets()
-  const { startShowRenewDays } = store.AppStaticConfigStore.aicConfig || {}
+  const {startShowRenewDays} = store.AppStaticConfigStore.aicConfig || {}
 
   const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, instant = {}, normal = {} } = tdsDetails
 
@@ -85,10 +83,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const [withdrawState, setWithdrawState] = useState(WithdrawConfig[WithdrawType.EMPTY])
   const [isLoading, setLoading] = useState(true)
   const timeoutRef = useRef(null)
-  const [showWithdrawSettingsNote, setShowWithdrawSettingsNote] = useState(false)
+  const [showWithdrawSettingsNote, setShowWithdrawSettingsNote] = useState(true)
   const [isVisibleWithdrawalTypeModal, setIisVisibleWithdrawalTypeModal] = useState(false)
   const [isCountModalVisible, setIsCountModalVisible] = useState(false)
-  const [isInfoModalVisible, setIsInfoModalVisible] = useState(false)
 
   const [isVisiblePtActiveStreakModal, setIsVisiblePtActiveStreakModal] = useState(false)
   const [isPaymentModeVisible, setPaymentModeVisible] = useState(false)
@@ -104,7 +101,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const isLessThanMonthPackage = Math.ceil(getDifferenceInDays(aicWithdrawData?.expiryDate, aicWithdrawData?.membershipStartDate)) < 30
 
   useEffect(() => {
-    ; (async () => {
+    ;(async () => {
       setLoading(true)
       if (fetchData) {
         await store.WithDrawStore.getWithdrawData()
@@ -127,12 +124,14 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }, [tdsBonus])
 
   useEffect(() => {
-    if (!isLoading && (isStandardWithdrawalChargable || withdrawalCountLimits)) {
+    if (!isLoading && (isStandardWithdrawalChargable ? false : !withdrawalCountLimits)) {
+      setShowWithdrawSettingsNote(false)
+    }
+    if (!isLoading && (isStandardWithdrawalChargable || withdrawalCountLimits) && withdrawLimitsNoteDisplayedCount) {
       const withdrawLimitConfig = store.AppStaticConfigStore?.cashierConfig.withdrawCountLimitsConfig
       const withdrawLimitsDiscVisitCountLimit = withdrawLimitConfig?.withdrawLimitsNoteDisplayCount || 3
-
-      if (withdrawLimitsNoteDisplayedCount < withdrawLimitsDiscVisitCountLimit) {
-        setShowWithdrawSettingsNote(true)
+      if (withdrawLimitsNoteDisplayedCount > withdrawLimitsDiscVisitCountLimit - 1) {
+        setShowWithdrawSettingsNote(false)
       }
       if (withdrawLimitsNoteDisplayedCount === withdrawLimitsDiscVisitCountLimit - 1) {
         setTimeout(() => {
@@ -391,8 +390,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           setWithdrawalAmount={setWithdrawalAmount}
           screenId={screenId}
           onClickWithdraw={onClickWithdraw}
-          setIsInfoModalVisible={setIsInfoModalVisible}
-          tdsExemptedCurrentBalance={tdsExemptedCurrentBalance}
         />
         {(isAicRenewEnabled || !aicWithdrawData?.aicMember) ? <AicRenewComponent isAicMember={aicWithdrawData?.aicMember} expiryDate={aicWithdrawData?.expiryDate} amountSaved={aicMemberData?.totalBenefits} /> : <AicWithdrawCount totalWithdrawCount={aicWithdrawData?.totalWithdrawCount + normalFreeMonthlyWithdrawCount} availableWithdrawCount={availableFreeWithdrawCount} onInfoPress={() => setIsCountModalVisible(true)} isLessThanMonthPackage={isLessThanMonthPackage} />}
         {isTdsBonusActive && (
@@ -456,13 +453,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         standardAvailableWithdrawCount={normalFreeMonthlyWithdrawCount - normalFreeMonthlyWithdrawConsumedCount}
         monthlyExpiryDate={aicWithdrawData?.validThrough}
         monthlyRenewDate={aicWithdrawData?.monthlyRenewDate}
-      />
-      <TdsFreeWithdrawalInfoModal
-        headerImage={getImage('image_total_savings')}
-        title={'What is TDS free withdrawals?'}
-        subTitle={'TDS-free withdrawals are money withdrawals on which no tax is deducted at source, as they fall within the exempted limit set by the government.'}
-        isVisible={isInfoModalVisible}
-        onModalHide={() => setIsInfoModalVisible(false)}
       />
     </CustomView>
   )
