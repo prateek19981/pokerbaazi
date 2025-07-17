@@ -774,6 +774,7 @@ const newKycActions = (self) => ({
     self.kycIsUnableToFetch = false
     self.isHyperKycFlowVisible = false
     self.isPermissionPopupVisible = false
+    self.forceAadhaar = false
     self.reKycDocDetails = {
       address: {
         documentNumber: '',
@@ -820,7 +821,8 @@ const newKycActions = (self) => ({
       kycExpiry = '',
       reKycDocDetails = {},
       depositLimit,
-      reKycCount = 0
+      reKycCount = 0,
+      forceAadhaar
     } = data
     self.kycDocDetails = kycDocDetails
     self.kycActiveWorkflow = kycActiveWorkflow
@@ -830,6 +832,7 @@ const newKycActions = (self) => ({
     self.kycExpiry = kycExpiry
     self.depositLimit = depositLimit
     self.reKycCount = reKycCount
+    self.forceAadhaar = forceAadhaar
     if (Object.keys(reKycDocDetails).length) self.reKycDocDetails = reKycDocDetails
   },
   getKycStatus: flow(function *() {
@@ -838,11 +841,12 @@ const newKycActions = (self) => ({
       self.updateKycDetails(data.msg)
       const workFlow = self.reKycStatus ? self.reKycWorkflow : self.kycActiveWorkflow
       const docDetails = self.reKycStatus ? self.reKycDocDetails : self.kycDocDetails
+      const forceAadhaar = data.msg?.forceAadhaar || (docDetails.address?.docComment || '').toLowerCase().includes('partial ban state user detected')
 
       if (workFlow === KYC_WORKFLOWS.CONSENT_REQUIRED && !((self.states || []).length > 0)) {
         yield self.getStatesList()
       }
-      self.kycShowManualKyc = workFlow === KYC_WORKFLOWS.ADDRESS_OCR && docDetails.address.type !== 'aadhar'
+      self.kycShowManualKyc = !forceAadhaar && workFlow === KYC_WORKFLOWS.ADDRESS_OCR && docDetails.address.type !== 'aadhar'
       return data.msg
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'getKycStatusFailed', sentryLogText: 'getKycStatus' })

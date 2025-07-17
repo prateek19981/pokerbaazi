@@ -202,6 +202,7 @@ export const userInitialData = {
   reKycStatus: '',
   depositLimit: 125000,
   reKycCount: 0,
+  forceAadhaar: false,
   userPartialBanned: false,
   userPartialBannedState: null,
   userPartialBannedStateId: null

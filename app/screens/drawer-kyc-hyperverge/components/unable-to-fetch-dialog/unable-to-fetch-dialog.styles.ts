@@ -38,6 +38,10 @@ export const makeStyles = (colors: any) =>
       flex: 1,
     } as TextStyle,
 
+    CustomTitleStyle: {
+      fontSize: 18
+    },
+
     InfoDetailText: {
       color: colors.palette.black80,
       fontSize: 12,

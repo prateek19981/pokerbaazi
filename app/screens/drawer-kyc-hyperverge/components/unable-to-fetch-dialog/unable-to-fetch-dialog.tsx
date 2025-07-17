@@ -19,6 +19,8 @@ export enum UNABLE_FETCH_STATES {
   DOCUMENT_DIFFERENT_ADDRESS = 'document_different_address',
   DOCUMENT_DIFFERENT_PAN = 'document_different_pan',
   PAN_IS_NOT_PERSONEL = 'pan_is_not_personal',
+  FORCE_AADHAAR = 'force_aadhaar',
+  PARTIAL_BAN_DETECTED = 'partial_ban_detected'
 }
 
 export const UnableToFetchDialog: React.FC = observer(() => {
@@ -34,6 +36,7 @@ export const UnableToFetchDialog: React.FC = observer(() => {
     reKycStatus,
     reKycWorkflow,
     reKycDocDetails,
+    forceAadhaar,
     reKycCount
   } = store.UserStore
 
@@ -60,7 +63,6 @@ export const UnableToFetchDialog: React.FC = observer(() => {
       button: 'Retry Digilocker',
       kyc_type: reKycStatus ? 'rekyc' : 'new',
       rekyc_count: reKycCount
-
     })
     updateKycShowManualKyc(false)
     onModalHide()
@@ -76,6 +78,27 @@ export const UnableToFetchDialog: React.FC = observer(() => {
       subTitle: 'Don\'t worry! You can either retry or upload the documents manually.',
       secondaryAction: handleUpdateManually,
       secondaryText: 'Upload Manually',
+      primaryAction: handleRetryDigilocker,
+      primaryText: 'Retry Digilocker',
+      disableModalHide: false
+    },
+    [UNABLE_FETCH_STATES.FORCE_AADHAAR]: {
+      title: 'Unable to retrieve Aadhaar from Digilocker',
+      titleStyle: styles.CustomTitleStyle,
+      subTitle: 'Please try again. As per regulatory guidelines, KYC can only be completed using Aadhaar in your state.',
+      secondaryAction: (): void => {},
+      secondaryText: '',
+      primaryAction: handleRetryDigilocker,
+      primaryText: 'Retry Digilocker',
+      disableModalHide: false
+    },
+    [UNABLE_FETCH_STATES.PARTIAL_BAN_DETECTED]: {
+      title: 'Document not supported. Try using Aadhaar via Digilocker',
+      titleStyle: styles.CustomTitleStyle,
+      subTitle:
+        'As per regulatory norms, we cannot accept Driving License, Voter ID, or Passport issued in Tamil Nadu for KYC. Please use Aadhaar via Digilocker if all your documents are from Tamil Nadu.',
+      secondaryAction: (): void => {},
+      secondaryText: '',
       primaryAction: handleRetryDigilocker,
       primaryText: 'Retry Digilocker',
       disableModalHide: false
@@ -127,18 +150,23 @@ export const UnableToFetchDialog: React.FC = observer(() => {
     },
     [UNABLE_FETCH_STATES.PAN_IS_NOT_PERSONEL]: {
       title: 'Unable to verify your PAN',
-      subTitle: 'Only individual PAN cards are accepted for KYC on PokerBaazi. Please ensure the 4th character of your PAN is ‘P’ before retrying.',
+      subTitle:
+        'Only individual PAN cards are accepted for KYC on PokerBaazi. Please ensure the 4th character of your PAN is ‘P’ before retrying.',
       secondaryAction: (): void => navigation.goBack(),
       secondaryText: 'I’ll do it later',
       primaryAction: handlePanRetry,
       primaryText: 'Retry PAN Upload',
       disableModalHide: true
-    },
+    }
   }
 
   const getFailedState = (): string => {
-    if (workFlow === KYC_WORKFLOWS.ADDRESS_OCR) {
-      if (docDetails.address?.docComment?.includes('not matched')) {
+    if (workFlow === KYC_WORKFLOWS.ADDRESS_OCR || workFlow === KYC_WORKFLOWS.DIGILOCKER_WORKFLOW) {
+      if ((docDetails.address?.docComment || '').toLowerCase().includes('partial ban state user detected')) {
+        return UNABLE_FETCH_STATES.PARTIAL_BAN_DETECTED
+      } else if (forceAadhaar) {
+        return UNABLE_FETCH_STATES.FORCE_AADHAAR
+      } else if (docDetails.address?.docComment?.includes('not matched')) {
         return UNABLE_FETCH_STATES.DOCUMENT_DIFFERENT_ADDRESS
       }
       return docDetails.address.type !== 'aadhar' ? UNABLE_FETCH_STATES.MANUAL_ADDRESS : UNABLE_FETCH_STATES.AADHAAR
@@ -175,7 +203,7 @@ export const UnableToFetchDialog: React.FC = observer(() => {
       <CustomView style={styles.DetailsContainer}>
         <CustomView style={styles.Row}>
           <CustomImage source={getImage('image_kyc_unable_to_fetch')} style={styles.UnableToFetchIcon} />
-          <CustomText style={styles.InfoHeading}>{renderData.title}</CustomText>
+          <CustomText style={[styles.InfoHeading, renderData?.titleStyle || {}]}>{renderData.title}</CustomText>
         </CustomView>
         {renderData.subTitle
           ? (
