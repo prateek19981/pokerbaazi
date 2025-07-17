@@ -38,6 +38,9 @@ export const tournamentConfig = {
     enabled: false,
     paidPlacesAway: 5,
     duration: 3000,
+    showStarPlayerJoined: false,
+    showYouAreInITM: false,
+    showLateRegFinished: false,
     stages: {
       TOUR_START: {
         tableNudgeEnabled: true,
@@ -45,7 +48,13 @@ export const tournamentConfig = {
         rankJumpConfig: {
           minRankJump: 10,
           remainingPlayersOdds: 0.10
-        }
+        },
+        showChipLeaderChanged: false,
+        showPlacesLeftForITM: false,
+        showPayJump: false,
+        showRankUp: false,
+        showRankDown: false,
+        showTopTenRank: false
       },
       LATE_REG_FINISHED: {
         tableNudgeEnabled: true,
@@ -53,7 +62,13 @@ export const tournamentConfig = {
         rankJumpConfig: {
           minRankJump: 10,
           remainingPlayersOdds: 0.10
-        }
+        },
+        showChipLeaderChanged: false,
+        showPlacesLeftForITM: false,
+        showPayJump: false,
+        showRankUp: false,
+        showRankDown: false,
+        showTopTenRank: false
       },
       IN_THE_MONEY: {
         tableNudgeEnabled: true,
@@ -61,7 +76,13 @@ export const tournamentConfig = {
         rankJumpConfig: {
           minRankJump: 10,
           remainingPlayersOdds: 0.10
-        }
+        },
+        showChipLeaderChanged: false,
+        showPlacesLeftForITM: false,
+        showPayJump: false,
+        showRankUp: false,
+        showRankDown: false,
+        showTopTenRank: false
       },
       FINAL_TABLE: {
         tableNudgeEnabled: true,
@@ -69,7 +90,13 @@ export const tournamentConfig = {
         rankJumpConfig: {
           minRankJump: 10,
           remainingPlayersOdds: 0.10
-        }
+        },
+        showChipLeaderChanged: false,
+        showPlacesLeftForITM: false,
+        showPayJump: false,
+        showRankUp: false,
+        showRankDown: false,
+        showTopTenRank: false
       }
     }
   },

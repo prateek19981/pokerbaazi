@@ -120,7 +120,13 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
   const { outsTooltipCount = 2 } = store.AppStaticConfigStore.gameTableConfig?.equityConfig || {}
   const megaSplashNotificationThresholdBB = store.AppStaticConfigStore.splashThePotConfig?.megaSplashNotificationThresholdBB || 100
   const { showPlayerEliminationAnimation = false, isITMAnimationEnabled = false, isBubbleAnimationEnabled = false } = store.AppStaticConfigStore.tournamentConfig || {}
-  const { duration: tournamentNudgeDuration = 3000, enabled: isTournamentNudgeEnabled = false } = store.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig || {}
+  const {
+    duration: tournamentNudgeDuration = 3000,
+    enabled: isTournamentNudgeEnabled = false,
+    showStarPlayerJoined = false,
+    showYouAreInITM = false,
+    showLateRegFinished = false
+  } = store.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig || {}
 
   const updateTourneyTheme = useRef((delay: number, from: string, duration?: number) => {
     if (delay > 0) {
@@ -1836,17 +1842,36 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-tourney-start-show') {
         blocks.tournamentStart?.current?.show(params?.countDownTime || 0)
       } else if (event === 'table-tourney-notification-show') {
-        const { type = TourneyMicroNotificationType.NONE, data = {} } = params
+        const { type, data = {} } = params
+
+        if (!type || table?.isTableClosed) {
+          return
+        }
+
         if (type === TourneyMicroNotificationType.YOUR_ARE_IN_ITM && isITMAnimationEnabled) {
           const isWinnerPopupVisible = modals.winnerPopupNew?.current?.isVisible?.()
-          if (!table?.isTableClosed && !isWinnerPopupVisible) {
+          if (!isWinnerPopupVisible) {
             modals.bubbleAnimation?.current?.hide()
             modals.itmAnimation?.current?.show()
           }
         } else {
-          if (isTournamentNudgeEnabled && !table?.isTableClosed) {
+          if (isTournamentNudgeEnabled) {
+            if (type === TourneyMicroNotificationType.STAR_PLAYER_JOINED && !showStarPlayerJoined) {
+              return
+            }
+            if (type === TourneyMicroNotificationType.LATE_REG_FINISHED && !showLateRegFinished) {
+              return
+            }
+            if (type === TourneyMicroNotificationType.YOUR_ARE_IN_ITM && !showYouAreInITM) {
+              return
+            }
             blocks.tourneyMicroNotification?.current?.show(type, data, tournamentNudgeDuration)
-            if ([TourneyMicroNotificationType.PAY_JUMP, TourneyMicroNotificationType.YOUR_ARE_IN_ITM, TourneyMicroNotificationType.LATE_REG_FINISHED].includes(type)) {
+            if ([
+              TourneyMicroNotificationType.PAY_JUMP,
+              TourneyMicroNotificationType.PAY_JUMP_TICKET,
+              TourneyMicroNotificationType.YOUR_ARE_IN_ITM,
+              TourneyMicroNotificationType.LATE_REG_FINISHED
+            ].includes(type)) {
               play('delightWinning', false, true)
             }
           }

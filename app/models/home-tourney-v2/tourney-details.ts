@@ -195,6 +195,8 @@ const tourneyDetailsActions = (self) => ({
       Logger.info(`TourneyDetailsV2::handleDynamicDataMicroInteraction data ${JSON.stringify(data)} oldData ${JSON.stringify(self.dynamicLobbyData)}`)
 
       const paidPlacesAway = self.rootStore.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig?.paidPlacesAway ?? 0 // set 0 if not present
+      const currentStage: TOURNAMENT_STAGE = table?.currentStage || TOURNAMENT_STAGE.UNKNOWN
+      const currentStageConfig = self.rootStore.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig?.stages?.[currentStage] ?? {}
 
       const params = {
         type: '',
@@ -207,7 +209,7 @@ const tourneyDetailsActions = (self) => ({
       const places = remainingPlayerCount - paidPlaces
       const isMultidayChild = self.dynamicLobbyData?.isMultiDay && !self.dynamicLobbyData?.isFinalDay
 
-      if (places > 0 && places <= paidPlacesAway && table.lastShownITMAwayPlace !== places && !isMultidayChild) {
+      if (currentStageConfig?.showPlacesLeftForITM && places > 0 && places <= paidPlacesAway && table.lastShownITMAwayPlace !== places && !isMultidayChild) {
         params.type = TourneyMicroNotificationType.PLACES_LEFT_FOR_ITM
         params.data = {
           rank: places
@@ -221,20 +223,19 @@ const tourneyDetailsActions = (self) => ({
         const newNextPrize = data.nextPrizeAmount
 
         // check for Pay Jump
-        if (oldNextPrize && newNextPrize && oldNextPrize !== newNextPrize && remainingPlayerCount > 1 && data.lateRegistrationEndingTimeStamp < Date.now() && !isMultidayChild) {
-          params.type = TourneyMicroNotificationType.PAY_JUMP
+        if (currentStageConfig?.showPayJump && oldNextPrize && newNextPrize && oldNextPrize !== newNextPrize && remainingPlayerCount > 1 && !isMultidayChild) {
+          params.type = data.nextPrizeCoinTypeId === COIN_TYPE.TICKET ? TourneyMicroNotificationType.PAY_JUMP_TICKET : TourneyMicroNotificationType.PAY_JUMP
           params.data = {
             price: newNextPrize,
             prizeType: data?.prizeType ?? TOURNAMENT_PRIZE_TYPE.MONEY
           }
         }
         // Check for Chips leader
-        else if (oldTopRank?.playerName && newTopRank?.playerName !== oldTopRank?.playerName) {
-          const currentStage: TOURNAMENT_STAGE = table?.currentStage || TOURNAMENT_STAGE.UNKNOWN
+        else if (currentStageConfig?.showChipLeaderChanged && oldTopRank?.playerName && newTopRank?.playerName !== oldTopRank?.playerName) {
           Logger.info(`TourneyDetailsV2:: CHIP_LEADER_CHANGED isLateRegistrationActive: ${data.isLateRegistrationActive} - currentStage: ${currentStage}`)
 
           // show CHIP_LEADER_CHANGED post late reg and IT or Final Table
-          if ([TOURNAMENT_STAGE.IN_THE_MONEY, TOURNAMENT_STAGE.FINAL_TABLE].includes(currentStage) && !data.isLateRegistrationActive) {
+          if (!data.isLateRegistrationActive) {
             params.type = TourneyMicroNotificationType.CHIP_LEADER_CHANGED
             params.data = {
               avatarId: newTopRank?.avatarId,
@@ -257,6 +258,9 @@ const tourneyDetailsActions = (self) => ({
     if (userSeated && !data.isUserBurstout && table.canShowTourneyMicroNotification?.()) {
       Logger.info(`TourneyDetailsV2::handleUserDynamicDataMicroInteraction data ${JSON.stringify(data)} oldData ${JSON.stringify(self.userDynamicLobbyData)}`)
 
+      const currentStage: TOURNAMENT_STAGE = table?.currentStage || TOURNAMENT_STAGE.UNKNOWN
+      const currentStageConfig = self.rootStore.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig?.stages?.[currentStage] ?? {}
+
       const oldRank = self.userDynamicLobbyData.myRank
       const newRank = data.myRank
 
@@ -275,17 +279,19 @@ const tourneyDetailsActions = (self) => ({
           data: { rank: rankDiff }
         }
 
-        if (newRank <= 10 && oldRank > 10) {
+        if (currentStageConfig?.showTopTenRank && newRank <= 10 && oldRank > 10) {
           params.type = TourneyMicroNotificationType.TOP_TEN_RANK
-        } else if (newRank < oldRank) {
+        } else if (currentStageConfig?.showRankUp && newRank < oldRank) {
           params.type = TourneyMicroNotificationType.RANK_UP
-        } else {
+        } else if (currentStageConfig?.showRankDown) {
           params.type = TourneyMicroNotificationType.RANK_DOWN
         }
 
-        table?.tourneyMicroNotificationShown?.()
-        table.c?.fireAnimationEvent('table-tourney-notification-show', params)
-        Logger.info(`TourneyDetailsV2::table-tourney-notification-show params: ${JSON.stringify(params)}`)
+        if (params.type) {
+          table?.tourneyMicroNotificationShown?.()
+          table.c?.fireAnimationEvent('table-tourney-notification-show', params)
+          Logger.info(`TourneyDetailsV2::table-tourney-notification-show params: ${JSON.stringify(params)}`)
+        }
       }
     }
   },
