@@ -92,7 +92,6 @@ type AppStatePropsType = ModelProperties & {
   notificationShowAttempts: number
   isBadBeatsUnlocked: boolean
   badBeatPageVisitCount: number
-  isMiniLobbySelfRowTipVisible: boolean
   isOFPCardTrackerTipVisible: boolean
   showUserInfoPopupTournamentCareerTip: boolean
   showSkillCardTutorial: boolean
@@ -240,7 +239,6 @@ type AppStateActionsType = ModelActions & {
   updateLastSessionDate: (newDate: string) => void
   setShowPendingTransactionModal: (value: boolean) => void
   setIsBadBeatsUnlocked: (value: boolean) => void
-  setIsMiniLobbySelfRowTipVisible: (value: boolean) => void
   setIsOFPCardTrackerTipVisible: (value: boolean) => void
   setShowSkillCardTutorial: (value: boolean) => void
   setShowSkillCardTableTutorial: (value: boolean) => void
@@ -581,12 +579,6 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
   setIsBadBeatsUnlocked: (value: boolean): void => {
     if (self.isBadBeatsUnlocked !== value) {
       self.isBadBeatsUnlocked = value
-    }
-  },
-
-  setIsMiniLobbySelfRowTipVisible: (value: boolean): void => {
-    if (self.isMiniLobbySelfRowTipVisible !== value) {
-      self.isMiniLobbySelfRowTipVisible = value
     }
   },
 
@@ -1140,7 +1132,6 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.notificationShowAttempts = 0
     self.isBadBeatsUnlocked = false
     self.badBeatPageVisitCount = 0
-    self.isMiniLobbySelfRowTipVisible = true
     self.isOFPCardTrackerTipVisible = true
     // States for Tournament Winners Modal
     self.winnerModalSeenDate = ''
@@ -1430,8 +1421,6 @@ export const AppStateModel = types
     isBadBeatsUnlocked: false,
     badBeatPageVisitCount: 0,
     isOFPCardTrackerTipVisible: true,
-    // Tournament Helpers
-    isMiniLobbySelfRowTipVisible: true,
     // Game Career
     showUserInfoPopupTournamentCareerTip: true,
     showSkillCardTutorial: true,

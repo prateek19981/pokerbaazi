@@ -58,7 +58,6 @@ enum ResetCountType {
   BOMB_INFO = 'bomb-info-popup-count',
   AIC_INFO = 'aic-info-popup-count',
   CHIPS_INFO = 'chips-offload-info-popup-count',
-  ML_TIP_SELF_ROW = 'mini-lobby-tip-self-row',
   OFP_TIP_AP = 'ofp-tip-automatic-placement-count',
   OFP_TIP_CT = 'ofp-tip-card-tracker',
   OFP_REWARD_VIEW = 'ofp-reward-count',
@@ -98,7 +97,6 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.OFP_TIP_RF,
   ResetCountType.EV_CASHOUT,
   ResetCountType.AIC_INFO,
-  ResetCountType.ML_TIP_SELF_ROW,
   ResetCountType.OFP_TIP_AP,
   ResetCountType.OFP_TIP_CT,
   ResetCountType.OFP_REWARD_VIEW,
@@ -557,13 +555,6 @@ export const AppDebug = observer(() => {
       value: isM0M3User
     },
     {
-      key: ResetCountType.ML_TIP_SELF_ROW,
-      type: DebugMenuItem.TOGGLE,
-      title: 'Reset MiniLobby Self Row Tip',
-      onPress: onPressMoM3,
-      value: isM0M3User
-    },
-    {
       key: ResetCountType.OFP_TIP_GT,
       type: DebugMenuItem.TOGGLE,
       title: 'Reset OFP TIP GameType Count',
@@ -955,10 +946,6 @@ export const AppDebug = observer(() => {
     store.AppStateStore.setEVCashoutInfoPopupCount(0)
   }
 
-  const resetMiniLobbySelfRowTip = (): void => {
-    store.AppStateStore.setIsMiniLobbySelfRowTipVisible(true)
-  }
-
   const resetOFCTipGameTypeCount = (): void => {
     store.AppStateStore.setOFCTipGameTypeCount(0)
   }
@@ -1043,9 +1030,6 @@ export const AppDebug = observer(() => {
         break
       case ResetCountType.RABBIT_TAP:
         onPress = resetRabbitTapEmoji
-        break
-      case ResetCountType.ML_TIP_SELF_ROW:
-        onPress = resetMiniLobbySelfRowTip
         break
       case ResetCountType.OFP_TIP_RF:
         onPress = resetOFCTipReFantasyCount

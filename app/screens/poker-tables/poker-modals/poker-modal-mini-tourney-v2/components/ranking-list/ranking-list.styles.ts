@@ -187,32 +187,15 @@ export const styles = StyleSheet.create({
     justifyContent: 'center'
   } as ViewStyle,
 
-  SelfPointerLottieContainer: {
-    position: 'absolute',
-    bottom: (Device.insetBottom ? Device.insetBottom : 10) + ITEM_HEIGHT + 4,
-    left: 10,
-    width: 240,
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    backgroundColor: colors.palette.black75,
-    borderRadius: 12,
+  SearchInputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: 21
-  } as ViewStyle,
-
-  SelfPointerLottie: {
-    width: POINTER_LOTTIE_SIZE,
-    height: POINTER_LOTTIE_SIZE,
-    transform: [{ scale: 2 }, { rotate: '180deg' }]
-  },
-
-  TipText: {
-    flex: 1,
-    textAlign: 'center',
-    color: colors.palette.white,
-    fontFamily: fonts.medium,
-    fontSize: 11
-  } as TextStyle
+    borderRadius: 12,
+    borderColor: colors.sideDrawerHeaderBackgroundColorV2,
+    backgroundColor: colors.sideDrawerHeaderBackgroundColorV2,
+    width: TOURNEY_MODAL_WIDTH - 24,
+    marginHorizontal: 12,
+    marginVertical: 8
+  } as ViewStyle
 })

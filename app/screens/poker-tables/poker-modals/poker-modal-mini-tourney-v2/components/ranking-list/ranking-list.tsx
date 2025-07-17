@@ -1,4 +1,3 @@
-import { Lotties } from '@assets'
 import {
   DEFAULT_DYNAMIC_DATA,
   GameState,
@@ -12,12 +11,12 @@ import {
 } from '@baazi-games/connector-services'
 import { Device } from '@baazi-games/rn-utils-device'
 
-import { AnimationType, CustomFastText, CustomLottieView, CustomPressable, GenericErrorLottie, IconHeader } from '@components'
+import { AnimationType, CustomFastText, CustomPressable, FilterSearchInput, GenericErrorLottie, IconHeader } from '@components'
 import { TOURNEY_LIST_STATUS } from '@constants'
 import { useStores } from '@models'
 import { FlashList } from '@shopify/flash-list'
 import { colors } from '@theme'
-import { images } from '@utils'
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import React, { FunctionComponent, JSX, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
 import Reanimated, { FadeIn, FadeInDown, runOnJS } from 'react-native-reanimated'
@@ -28,26 +27,7 @@ import { ITEM_HEIGHT } from '../ranking-list-row/ranking-list-row.styles'
 import { TabLoader } from '../tab-loader/tab-loader'
 import { styles } from './ranking-list.styles'
 import { TTourneyRequestsReturnType } from 'app/models/home-tourney-v2/tourney-details.ts'
-
-const SelfRowTip = (): JSX.Element => (
-  <CustomPressable
-    style={styles.SelfPointerLottieContainer}
-    useRn={false}
-    activeOpacity={1}
-    animated={Device.isIOS}
-    animationType={AnimationType.OPACITY}
-    entering={Device.isIOS ? FadeInDown.delay(750) : undefined}
-  >
-    <CustomLottieView
-      style={styles.SelfPointerLottie}
-      source={Lotties.TutorialFingerGesture}
-      resizeMode={'contain'}
-      loop={true}
-      autoPlay={true}
-    />
-    <CustomFastText style={styles.TipText}>{'Click on your username to scroll to your rank'}</CustomFastText>
-  </CustomPressable>
-)
+import { translate } from '@translate'
 
 const EmptyList = (): JSX.Element => (
   <GenericErrorLottie
@@ -93,16 +73,19 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
   const { openTableWithUserId, tourneyHeaderData } = props
   const store = useStores()
 
+  const { isMiniLobbySearchEnabled = false } = store.AppStaticConfigStore.tournamentConfig || {}
+
   const dynamicLobbyData: IDynamicLobbyData = (tourneyHeaderData.tourneyLobby?.dynamicLobbyData ||
     DEFAULT_DYNAMIC_DATA) as IDynamicLobbyData
 
   const listRef = useRef<FlashList<IRankListData>>(null)
+  const isSearchTappedOnce = useRef(false)
   const [selfItem, setSelfItem] = useState<IRankListData | null | undefined>(null)
   const [loading, setLoading] = useState(true)
-  const [rankList, setRankList] = useState<IRankListData[]>([])
+  const [rankListData, setRankListData] = useState<IRankListData[]>([])
   const [prizeList, setPrizeList] = useState<IPrizeListData[] | IWinnerListData[]>([])
   const [scrollTo, setScrollTo] = useState(0)
-  const [selfRowPointerVisible, setSelfRowPointerVisible] = useState(store.AppStateStore.isMiniLobbySelfRowTipVisible)
+  const [searchInput, setSearchInput] = useState('')
   const isPSL = dynamicLobbyData?.tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
   const prizeType = dynamicLobbyData?.prizeType ?? TOURNAMENT_PRIZE_TYPE.MONEY
   const onScrollListener = (event: NativeSyntheticEvent<NativeScrollEvent>): void => {
@@ -114,6 +97,8 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
       runOnJS(setScrollTo)(0)
     }
   }
+
+  const rankList: IRankListData[] = useMemo(() => rankListData?.filter((item: IRankListData) => (item.userName || '').toLowerCase().startsWith(searchInput.toLowerCase())) || [], [searchInput, rankListData])
 
   const isMultiDayChild = dynamicLobbyData?.isMultiDay && !dynamicLobbyData?.isFinalDay
 
@@ -190,14 +175,11 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
   const StickySelfRow = useMemo(() => {
     if (selfItem) {
       const onPress = (): void => {
-        setSelfRowPointerVisible(false)
-        store.AppStateStore.setIsMiniLobbySelfRowTipVisible(false)
         listRef.current?.scrollToIndex({ animated: true, index: getSelfClickScrollIndex(playerItemUserIndex) })
       }
 
       return (
         <>
-          {selfRowPointerVisible ? <SelfRowTip /> : null }
           <CustomPressable
             useRn={false}
             activeOpacity={0.9}
@@ -213,7 +195,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
       )
     }
     return null
-  }, [renderItem, selfItem, playerItemUserIndex, selfRowPointerVisible])
+  }, [renderItem, selfItem, playerItemUserIndex])
 
   const onViewableItemsChanged = useCallback(({ viewableItems }) => {
     const currentUserIndex = viewableItems?.findIndex((item: { item: { userName: string } }) =>
@@ -245,7 +227,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
       const result = await Promise.all(promiseRequests)
       if (result) {
         const rankListResult = result[0] as IRankListData[]
-        setRankList(rankListResult?.length ? rankListResult : [])
+        setRankListData(rankListResult?.length ? rankListResult : [])
         if (isFinished) {
           const winnerList = result[1] as IWinnerListData[]
           setPrizeList(winnerList?.length ? winnerList : [])
@@ -279,7 +261,39 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
       )
     }
     return null
-  }, [scrollTo])
+  }, [scrollTo, scrollToTop])
+
+  const onSearchFilter = useRef((text: string): void => {
+    const trimmedText = text.trim()
+    setSearchInput(trimmedText)
+  }).current
+
+  const onSearchTapped = useCallback((): boolean => {
+    if (!isSearchTappedOnce.current) {
+      isSearchTappedOnce.current = true
+      trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_PLAYER_SEARCH_MINI_LOBBY, store.AuthStore.userTypeInfo, {
+        tournamentId: dynamicLobbyData?.tournamentId || '',
+        tournamentName: dynamicLobbyData?.tourneyShortName || dynamicLobbyData?.tournamentName || ''
+      })
+    }
+    return false
+  }, [dynamicLobbyData?.tournamentId, dynamicLobbyData?.tournamentName, dynamicLobbyData?.tourneyShortName])
+
+  const SearchFilter = useMemo(() => (
+    isMiniLobbySearchEnabled
+      ? (
+        <View testID={'tournament-mini-lobby-player-search'}>
+          <FilterSearchInput
+            onSearchFilter={onSearchFilter}
+            placeholder={translate('tourney.searchPlaceholderEntries')}
+            searchInputContainer={styles.SearchInputContainer}
+            isForcedDark={true}
+            eventOnSearchTap={onSearchTapped}
+          />
+        </View>
+      )
+      : null
+  ), [onSearchFilter, onSearchTapped])
 
   useEffect(() => {
     getData()
@@ -294,6 +308,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
         )
         : (
           <Reanimated.View entering={FadeIn} style={styles.ListContainer}>
+            {SearchFilter}
             <FlashList
               ref={listRef}
               data={rankList?.length ? rankList : []}

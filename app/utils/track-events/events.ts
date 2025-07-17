@@ -222,7 +222,7 @@ const AIC_EVENTS = {
 
 export const TOTAL_CASHBACK_SAVINGS_EVENTS = {
   TOTAL_GIVEAWAY_WIDGET_CLICKED: 'total_giveaway_widget_clicked',
-  TOTAL_GIVEAWAY_INFO_CLICKED: 'total_giveaway_info_clicked',
+  TOTAL_GIVEAWAY_INFO_CLICKED: 'total_giveaway_info_clicked'
 }
 
 export const TRACK_EVENTS = {
@@ -254,6 +254,7 @@ export const TRACK_EVENTS = {
   POKER_BREAK: 'poker_break',
   PUSH_PERMISSION: 'push_permission',
   TOURNAMENT_PLAYER_SEARCH: 'tournament_player_search',
+  TOURNAMENT_PLAYER_SEARCH_MINI_LOBBY: 'tournament_player_search_mini_lobby',
   DRAWER_OPTION_CLICKED: 'drawer_option_clicked',
   TABLE_AVATAR_CLICK: 'table_avatar_click',
   EXIT_TABLE: 'exit_table_fe',

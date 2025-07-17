@@ -30,7 +30,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   InputStyle: {
     fontSize: 13,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     marginBottom: 1,
     lineHeight: 17,
     height: '100%',

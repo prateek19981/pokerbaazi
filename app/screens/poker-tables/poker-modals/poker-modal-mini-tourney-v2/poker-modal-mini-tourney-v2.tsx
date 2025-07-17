@@ -32,6 +32,7 @@ import {
   TAB_ITEMS
 } from './poker-modal-mini-tourney-v2.props'
 import { styles } from './poker-modal-mini-tourney-v2.styles'
+import Reanimated, { useAnimatedKeyboard, useAnimatedStyle } from 'react-native-reanimated'
 
 const Loader: FC = () => (
   <View style={styles.LoaderContainer}>
@@ -49,6 +50,12 @@ export const PokerModalMiniTourneyV2 = memo(forwardRef((_props: IPokerModalMiniT
   const isModalOpen = useRef<boolean>(false)
   const tourneyHeaderDataRef = useRef<ITourneyHeaderData | null>(null)
   const tourneyLobby = useRef<TTourneyDetailsV2Type | null>(null)
+
+  const keyboard = useAnimatedKeyboard()
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: -keyboard?.height?.value || 0 }]
+  }))
 
   const hide = useRef(() => {
     pokerModalMiniTourneyV2Ref.current?.hide()
@@ -236,7 +243,7 @@ export const PokerModalMiniTourneyV2 = memo(forwardRef((_props: IPokerModalMiniT
           )
           : (
             <View style={styles.FlexOne}>
-              <View style={styles.Container}>
+              <Reanimated.View style={[styles.Container, animatedStyle]}>
                 {TourneyHeaderData}
                 <View style={styles.BottomContainer}>
                   {MiniTourneyTabs}
@@ -245,7 +252,7 @@ export const PokerModalMiniTourneyV2 = memo(forwardRef((_props: IPokerModalMiniT
                   {TableListTabData}
                   {BlindListTabData}
                 </View>
-              </View>
+              </Reanimated.View>
             </View>
           )}
     </SwipeModal>

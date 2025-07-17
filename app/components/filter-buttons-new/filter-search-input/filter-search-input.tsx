@@ -10,6 +10,7 @@ import { makeStyles } from './filter-search-input.styles'
 
 interface FilterSearchInputProps {
   testID?: string
+  isForcedDark?: boolean
   onSearchFilter: (value: string) => void
   placeholder?: string
   eventOnSearchTap?: () => boolean
@@ -20,11 +21,11 @@ interface FilterSearchInputProps {
 }
 
 const FilterSearchInputComponent: FC<FilterSearchInputProps> = (props) => {
-  const { colors, isDark } = useTheme()
+  const { testID = '', onSearchFilter, placeholder = '', eventOnSearchTap, clearButtonStyle = {}, isFilledClearIcon = false, searchInputContainer = {}, inputTextStyle = {}, isForcedDark = false } = props
+  const { colors, isDark: isThemeDark } = useTheme()
+  const isDark = isForcedDark || isThemeDark
   const styles = makeStyles(colors, isDark)
   const isFocused = useIsFocused()
-
-  const { testID = '', onSearchFilter, placeholder = '', eventOnSearchTap, clearButtonStyle = {}, isFilledClearIcon = false, searchInputContainer = {}, inputTextStyle = {} } = props
 
   const searchQueryRef = useRef<TextInput>(null)
   const [clearButtonVisible, setClearButtonVisible] = useState(false)
