@@ -280,6 +280,11 @@ export const GameCareer: FC<LobbyGameProfilePropsProps> = (props) => {
     fetchCareerData()
   }, [fetchCareerData])
 
+  useEffect(() =>  {
+    setActiveTab(initialTab)
+    tabScrollRef.current?.scrollTo({ x: 0, y: 0, animated: true })
+  }, [initialTab, userId])
+
   useEffect(() => {
     trackEventTab(activeTab, selfCareerData.skillScore)
   }, [activeTab])

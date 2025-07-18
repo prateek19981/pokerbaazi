@@ -100,9 +100,9 @@ export const PoyLeaderboardHomeTile: React.FC<PoyLeaderboardHomeTileProps> = (pr
           </>
         )}
         <CustomView style={[styles.FlexRow, styles.JustifyInBetween]}>
-          <CustomView style={styles.FlexRow}>
+          <CustomView style={[styles.FlexRow, styles.FlexContainer]}>
             <IconAvatar icon={getAvatarIcon(avatarImage)} style={styles.Avatar} showRing={true} />
-            <CustomView>
+            <CustomView style={styles.FlexContainer}>
               <CustomFastText style={styles.UserNameText} numberOfLines={1} ellipsizeMode={'tail'}>
                 {userName}
               </CustomFastText>

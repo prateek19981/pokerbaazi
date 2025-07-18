@@ -12,6 +12,9 @@ export const makeStyles = createStyleSheet((colors) => ({
     flexDirection: 'row',
     alignItems: 'center'
   },
+  FlexContainer: {
+    flex: 1
+  },
   PlayerOfYearView: {
     paddingBottom: 12
   },
