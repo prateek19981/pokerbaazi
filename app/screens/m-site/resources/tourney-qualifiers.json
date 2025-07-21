@@ -2,7 +2,7 @@
   "theme": {
     "sectionMargin": 16,
     "containerStyle": {
-      "backgroundColor": "#050505"
+      "backgroundColor": "rgba(255, 255, 255, 0.70)"
     },
     "scrollableHeaderBackgroundStyle": {
       "backgroundColor": "red"
@@ -268,7 +268,7 @@
         },
         {
           "key": "INFO_TAB_2",
-          "itemTextHeader": "Register with cash or tickets before the tournament starts",
+          "itemTextHeader": "Multiple Chances to Qualify",
           "itemText": "Can’t make it in one attempt? Join another Qualifier and try again—without needing to wait for an entire tournament to restart.",
           "itemLeftComponent": {
             "imageSection": {
@@ -292,7 +292,7 @@
         },
         {
           "key": "INFO_TAB_3",
-          "itemTextHeader": "If you bubble, your full buy-in is refunded ",
+          "itemTextHeader": "Play at Your Convenience",
           "itemText": "With Qualifiers spread across days and time slots, players can choose what suits their schedule best.",
           "itemLeftComponent": {
             "imageSection": {
@@ -315,8 +315,8 @@
           "itemRightComponent": null
         },
         {
-          "key": "INFO_TAB_3",
-          "itemTextHeader": "If you bubble, your full buy-in is refunded ",
+          "key": "INFO_TAB_4",
+          "itemTextHeader": "Strategic Depth",
           "itemText": "Players can adopt different strategies across multiple Qualifiers to try and bring their biggest stack to the Final.",
           "itemLeftComponent": {
             "imageSection": {
@@ -339,8 +339,8 @@
           "itemRightComponent": null
         },
         {
-          "key": "INFO_TAB_3",
-          "itemTextHeader": "If you bubble, your full buy-in is refunded ",
+          "key": "INFO_TAB_5",
+          "itemTextHeader": "Lower Buy-in Options",
           "itemText": "Qualifiers often have smaller buy-ins compared to a direct-entry tournament with a similar prize pool.",
           "itemLeftComponent": {
             "imageSection": {
