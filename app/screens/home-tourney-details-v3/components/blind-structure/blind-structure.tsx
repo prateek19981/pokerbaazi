@@ -19,21 +19,25 @@ import { TabScreenProps } from '../tab-screen.props'
 
 import { CURRENT_LEVEL_COLORS, ITEM_HEIGHT, LEVEL_COLORS, makeStyles, MULTI_DAY_LEVEL_COLOR, REBUY_LEVEL_COLORS } from './blind-structure.styles'
 
-const TableHeader = (): JSX.Element => {
+const TableHeader = ({ isMultiDayFinalTourney }: { isMultiDayFinalTourney: boolean }): JSX.Element => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   return (
-    <View style={styles.HeaderBlind}>
+    <View style={[styles.HeaderBlind, isMultiDayFinalTourney ? styles.PaddingRight : {}]}>
       <View style={[styles.Column, styles.ColumnLevel]}>
         <CustomFastText style={styles.Minion}>Level</CustomFastText>
       </View>
       <View style={[styles.Column, styles.ColumnBlinds]}>
         <CustomFastText style={styles.Minion}>Blinds</CustomFastText>
       </View>
-      <View style={[styles.Column, styles.ColumnStartingStack]}>
-        <CustomFastText style={styles.Minion}>Starting Stack</CustomFastText>
-      </View>
+      {
+        !isMultiDayFinalTourney && (
+          <View style={[styles.Column, styles.ColumnLevel]}>
+            <CustomFastText style={styles.Minion}>Level</CustomFastText>
+          </View>
+        )
+      }
     </View>
   )
 }
@@ -53,6 +57,8 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
     : DEFAULT_DYNAMIC_DATA
 
   const { currentBlindLevel = DEFAULT_BLIND_LEVEL, tournamentStatus = 0, lateRegisterFinishLevel = 0, rebuyFinishLevel = 0, startingStack = 0, isMultiDay = false, isFinalDay = false, finalLevelBlinds } = dynamicLobbyData
+
+  const isMultiDayFinalTourney = isMultiDay && isFinalDay
 
   const stakeDetails: ICustomBlindStructureData[] = useMemo(() => {
     if (tourneyDetails?.stakeDetails?.length) {
@@ -125,7 +131,8 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
           styles.TableItemContainer,
           type === 'DATA-SPECIAL' ? styles.TableSpecialItemContainer : {},
           isMultiDayLastLevel ? styles.TableMultiDayItemContainer : {},
-          isCurrentLevel ? styles.TableCurrentItemContainer : (isRebuyLevel || isLateRegLevel) ? styles.TableRebuyItemContainer : {}
+          isCurrentLevel ? styles.TableCurrentItemContainer : (isRebuyLevel || isLateRegLevel) ? styles.TableRebuyItemContainer : {},
+          isMultiDayFinalTourney ? styles.PaddingRight : {}
         ]}
       >
         <View style={styles.TableItemInnerContainer}>
@@ -140,7 +147,7 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
               </CustomFastText>
             </CustomFastText>
           </View>
-          <View style={[styles.Column, styles.ColumnStartingStack]}>
+          {!isMultiDayFinalTourney && <View style={[styles.Column, styles.ColumnStartingStack]}>
             {startingStackBB >= 0
               ? (
                 <>
@@ -158,7 +165,7 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
                 </>
               )
             }
-          </View>
+          </View>}
           {isCurrentLevel
             ? (
               <View style={styles.TableItemCurrentArrow} />
@@ -182,7 +189,7 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
         <View style={styles.ItemSeparator} />
       </View>
     )
-  }, [currentLevelDetailsIndex, rebuyFinishLevel, lateRegisterFinishLevel, startingStack, finalLevelBlinds])
+  }, [currentLevelDetailsIndex, rebuyFinishLevel, lateRegisterFinishLevel, startingStack, finalLevelBlinds, isMultiDayFinalTourney])
 
   const scrollList = useCallback(() => {
     if (currentLevelDetailsIndex > 5 && scrollRef.current) {
@@ -211,9 +218,9 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
   const HeaderComponent = useMemo(() => (
     <View style={styles.HeaderContainer}>
       <ListHeader contents={contents} containerStyle={styles.ListHeaderContainerStyle} />
-      <TableHeader />
+      <TableHeader isMultiDayFinalTourney={isMultiDayFinalTourney} />
     </View>
-  ), [contents])
+  ), [contents, isMultiDayFinalTourney])
 
   const keyExtractor = (item: ICustomBlindStructureData): string => `blind-level-${item.level}-${item.bigBlind}`
 

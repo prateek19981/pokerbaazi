@@ -103,6 +103,10 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
     backgroundColor: colors.screenBackgroundColorHigh
   } as ViewStyle,
 
+  PaddingRight: {
+    paddingRight: 30
+  } as ViewStyle,
+
   TableSpecialItemContainer: {
     height: ITEM_HEIGHT + SPECIAL_LEVEL_LABEL_HEIGHT,
     backgroundColor: colors.screenBackgroundColorHigh
