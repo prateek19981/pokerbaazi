@@ -58,7 +58,7 @@ const withdrawPendingMessageNoFee =
 export const WithdrawTransactionSummary = observer(() => {
   const store = useStores()
   const { lastWithdrawTxnId, isInstantWithdraw, intAmount, tdsPercentage, tdsDetails, tdsBonusWithdrawCheck } = store.WithDrawStore
-
+  const { isNewWithdrawApi } = store.AppStaticConfigStore.cashierConfig
   const { account: bankDetails, personalInformation } = store.UserStore
 
   const withdrawStatusPollingInterval =
@@ -90,6 +90,11 @@ export const WithdrawTransactionSummary = observer(() => {
   const counter = useRef(withdrawStatusPollingInterval)
   const [enablePullDownToRefresh, setEnablePullDownToRefresh] = useState(false)
   const [rndInt, setRndInt] = useState(randomIntFromInterval(0, didYouKnowFacts.length - 1))
+
+  const withdrawTds = isNewWithdrawApi ? isInstantWithdraw ? instant.tds : normal.tds : tds
+
+  const withdrawNonTaxableAmount = isNewWithdrawApi  ? isInstantWithdraw ? instant.nonTaxableAmount : normal.nonTaxableAmount : nonTaxableAmount
+  const withdrawTaxableAmount = isNewWithdrawApi  ? isInstantWithdraw ? instant.taxableAmount : normal.taxableAmount : taxableAmount
 
   const fullName =
     personalInformation.firstName &&
@@ -253,20 +258,20 @@ export const WithdrawTransactionSummary = observer(() => {
           }
           : successInteractionDetail
       }
-      taxes={withdrawStatusData.tds_amount || tds}
+      taxes={withdrawStatusData.tds_amount || withdrawTds }
       breakup={[
         {
           info: 'TDS Exempted Limit',
-          value: Math.max(0, nonTaxableAmount)
+          value: Math.max(0, withdrawNonTaxableAmount)
         },
         {
           info: 'Taxable Amount',
-          value: taxableAmount
+          value: withdrawTaxableAmount
         },
         {
           info: `TDS on Winnings @${tdsPercentage || 30}%`,
-          value: withdrawStatusData.tds_amount || tds,
-          isNegative: tds > 0 || withdrawStatusData.tds_amount > 0
+          value: withdrawStatusData.tds_amount || withdrawTds,
+          isNegative: withdrawTds > 0 || withdrawStatusData.tds_amount > 0
         }
       ]}
       modeType={withdrawStatusData.process_type || (isInstantWithdraw ? 'instant' : 'normal')}
@@ -285,6 +290,7 @@ export const WithdrawTransactionSummary = observer(() => {
       requestedAmount={intAmount}
       onBackButtonPress={onBackButtonPress}
       tdsBonusWithdrawCheck={tdsBonusWithdrawCheck}
+      isNewWithdrawApi={isNewWithdrawApi}
     />
   )
 })

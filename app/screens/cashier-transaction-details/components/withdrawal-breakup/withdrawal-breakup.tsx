@@ -14,9 +14,13 @@ export const WithdrawalBreakup = ({ transaction }) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const store = useStores()
+  const { cashierConfig } = store.AppStaticConfigStore
   const { withdrawLimits } = store.WithDrawStore
   const isAicWithdraw = transaction.feeSavedReason === FEE_SAVED_REASON.AIC
   const isWithdrawlFeeFree = transaction?.discountedFeeRate <= 0 || +transaction?.feeAmount <= 0
+
+  const isNewWithdrawApi = cashierConfig.isNewWithdrawApi
+
   const openDeductionInfo = async () => {
     if (!withdrawLimits.length) await store.WithDrawStore.getWithdrawLimits()
 
@@ -123,19 +127,19 @@ export const WithdrawalBreakup = ({ transaction }) => {
 
         <CustomView style={styles.TaxesContainer}>
           <CustomText style={styles.WithdrawBreakupKey}>
-            {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus)
+            {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus) && !isNewWithdrawApi
               ? 'TDS Applicable'
               : 'TDS Deducted'}
           </CustomText>
           <CustomText style={styles.WithdrawBreakupValue}>
-            {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus)
+            {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus) && !isNewWithdrawApi
               ? 'To be calculated'
               : transaction.tdsDeducted > 0
                 ? '- ₹' + addCommasToNumber(transaction.tdsDeducted)
                 : ' ₹' + addCommasToNumber(transaction.tdsDeducted)}
           </CustomText>
         </CustomView>
-        {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus)
+        {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus) && !isNewWithdrawApi
           ? (
             <CustomView style={styles.TdsApplicable}>
               <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} color={colors.palette.greyA2}  />
@@ -176,9 +180,9 @@ export const WithdrawalBreakup = ({ transaction }) => {
       </CustomView>
       <CustomView style={styles.TotalAmountContainer}>
         <CustomText style={styles.TotalAmountPaidText}>
-          {isTdsDeducted(transaction?.paymentStatus) || transaction.withdrawType === WithdrawalType.INSTANT ? 'Net Paid' : 'Net Payable'}
+          {isTdsDeducted(transaction?.paymentStatus) || transaction.withdrawType === WithdrawalType.INSTANT || isNewWithdrawApi ? 'Net Paid' : 'Net Payable'}
         </CustomText>
-        {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus)
+        {transaction.withdrawType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus) && !isNewWithdrawApi
           ? (
             <CustomText style={styles.ToBeCalculatedText}>To be calculated </CustomText>
           )

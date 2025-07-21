@@ -11,13 +11,14 @@ import { TransactionIconConfig } from '../transaction-list-item'
 import { WithdrawListItemFooter } from '../withdraw-list-item-footer'
 
 interface RevertedAnimationProps {
-    showWithdrawRevertedAnimation: boolean
-    cashierTransactionListItemData: ObjectType
-    transaction
-    transactionType: TransactionType
-    feeType: string
-    status: string
-    setShowWithdrawRevertedAnimationId: FunctionType
+  showWithdrawRevertedAnimation: boolean
+  cashierTransactionListItemData: ObjectType
+  transaction
+  transactionType: TransactionType
+  feeType: string
+  status: string
+  setShowWithdrawRevertedAnimationId: FunctionType
+  isNewWithdrawApi: boolean
 }
 
 const REVERTED_ANIMATION_TIME = 500
@@ -26,29 +27,32 @@ export const WithdrawRevertedAnimation = React.memo((props: RevertedAnimationPro
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
-  const { showWithdrawRevertedAnimation, cashierTransactionListItemData, transaction, transactionType, feeType, status, setShowWithdrawRevertedAnimationId } = props
+  const {
+    showWithdrawRevertedAnimation,
+    cashierTransactionListItemData,
+    transaction,
+    transactionType,
+    feeType,
+    status,
+    setShowWithdrawRevertedAnimationId,
+    isNewWithdrawApi = false
+  } = props
 
   const blurBackgroundOpacity = useSharedValue(0, true)
   const revertedImageScale = useSharedValue(0, true)
   const revertedItemopacity = useSharedValue(0, true)
 
-  const blurBackgroundAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      opacity: blurBackgroundOpacity.value
-    }
-  })
+  const blurBackgroundAnimatedStyle = useAnimatedStyle(() => ({
+    opacity: blurBackgroundOpacity.value
+  }))
 
-  const revertedImageAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      transform: [{ scale: revertedImageScale.value }]
-    }
-  })
+  const revertedImageAnimatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: revertedImageScale.value }]
+  }))
 
-  const revertedItemAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      opacity: revertedItemopacity.value
-    }
-  })
+  const revertedItemAnimatedStyle = useAnimatedStyle(() => ({
+    opacity: revertedItemopacity.value
+  }))
 
   const changeRevertedItemOpacity = useCallback(() => {
     'worklet'
@@ -80,48 +84,56 @@ export const WithdrawRevertedAnimation = React.memo((props: RevertedAnimationPro
   const ImageComponent = showWithdrawRevertedAnimation ? Animated.Image : CustomImage
   const BlurComponent = showWithdrawRevertedAnimation ? Animated.View : CustomView
 
-  return (<>
-    <CustomView>
+  return (
+    <>
       <CustomView>
-        <CashierTransactionListItem
-          title={'Withdraw Inprogress'}
-          transactionTime={cashierTransactionListItemData.time}
-          amountText={cashierTransactionListItemData.amountText}
-          CustomIcon={TransactionIconConfig[transaction.subTypeKey]?.[getTransactionDetailIconType(TransactionStatus.PENDING)]}
-          amountType={TransactionsConfig[transactionType].amountType}
-        />
-        <WithdrawListItemFooter
-          transaction={transaction}
-          feeType={feeType}
-          status={status}
-          setIsStandardTimer={() => {}}
-          refreshTransactionListWithoutLoading={() => {}}
-        />
-        <BlurComponent style={[styles.BlurBackground, showWithdrawRevertedAnimation && blurBackgroundAnimatedStyle]}>
-          {Device.isIOS ? (
-            <BlurView style={styles.BlurView} blurAmount={2} blurType={'light'} />
-          ) : (
+        <CustomView>
+          <CashierTransactionListItem
+            title={'Withdraw Inprogress'}
+            transactionTime={cashierTransactionListItemData.time}
+            amountText={cashierTransactionListItemData.amountText}
+            CustomIcon={TransactionIconConfig[transaction.subTypeKey]?.[getTransactionDetailIconType(TransactionStatus.PENDING)]}
+            amountType={TransactionsConfig[transactionType].amountType}
+          />
+          <WithdrawListItemFooter
+            transaction={transaction}
+            feeType={feeType}
+            status={status}
+            setIsStandardTimer={() => {}}
+            refreshTransactionListWithoutLoading={() => {}}
+            isNewWithdrawApi={isNewWithdrawApi}
+          />
+          <BlurComponent style={[styles.BlurBackground, showWithdrawRevertedAnimation && blurBackgroundAnimatedStyle]}>
+            {Device.isIOS ? (
+              <BlurView style={styles.BlurView} blurAmount={2} blurType={'light'} />
+            ) : (
               <CustomView style={styles.RevertedNormalView} />
-          )}
-        </BlurComponent>
-        <CustomView style={styles.RevertedIconContainer}>
-          <ImageComponent source={getImage("reverted_image")} style={[styles.RevertedImage, showWithdrawRevertedAnimation && revertedImageAnimatedStyle]} />
+            )}
+          </BlurComponent>
+          <CustomView style={styles.RevertedIconContainer}>
+            <ImageComponent
+              source={getImage('reverted_image')}
+              style={[styles.RevertedImage, showWithdrawRevertedAnimation && revertedImageAnimatedStyle]}
+            />
+          </CustomView>
         </CustomView>
+        <BlurComponent style={showWithdrawRevertedAnimation && revertedItemAnimatedStyle}>
+          <CashierTransactionListItem
+            title={cashierTransactionListItemData.title}
+            transactionTime={cashierTransactionListItemData.time}
+            amountText={cashierTransactionListItemData.amountText}
+            amountSubText={cashierTransactionListItemData.amountSubText}
+            CustomIcon={TransactionIconConfig[transaction.subTypeKey]?.[getTransactionDetailIconType(status)]}
+            containerStyle={styles.WithdrawRevertedGap}
+            amountType={''}
+          />
+        </BlurComponent>
+        <Animated.View style={[styles.WithdrawFeeRefundContainer, showWithdrawRevertedAnimation && revertedItemAnimatedStyle]}>
+          <CustomText
+            style={styles.WithdrawRefundText}
+          >{`This withdrawal was reverted by you on ${cashierTransactionListItemData.time}.`}</CustomText>
+        </Animated.View>
       </CustomView>
-      <BlurComponent style={showWithdrawRevertedAnimation && revertedItemAnimatedStyle}>
-        <CashierTransactionListItem
-          title={cashierTransactionListItemData.title}
-          transactionTime={cashierTransactionListItemData.time}
-          amountText={cashierTransactionListItemData.amountText}
-          amountSubText={cashierTransactionListItemData.amountSubText}
-          CustomIcon={TransactionIconConfig[transaction.subTypeKey]?.[getTransactionDetailIconType(status)]}
-          containerStyle={styles.WithdrawRevertedGap}
-          amountType={''}
-        />
-      </BlurComponent>
-      <Animated.View style={[styles.WithdrawFeeRefundContainer, showWithdrawRevertedAnimation && revertedItemAnimatedStyle]}>
-        <CustomText style={styles.WithdrawRefundText}>{`This withdrawal was reverted by you on ${cashierTransactionListItemData.time}.`}</CustomText>
-      </Animated.View>
-    </CustomView>
-  </>)
+    </>
+  )
 })

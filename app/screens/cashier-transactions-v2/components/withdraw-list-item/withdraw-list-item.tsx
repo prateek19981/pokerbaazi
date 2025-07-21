@@ -21,7 +21,7 @@ interface WithdrawTransactionListItemProps {
   setShowWithdrawRevertedAnimationId: FunctionType
   instantWithdrawMessages: ObjectType
   onRevertPress: FunctionType
-
+  isNewWithdrawApi: boolean
 }
 
 const Mode = {
@@ -76,7 +76,7 @@ export const WithdrawListItem = React.memo((props: WithdrawTransactionListItemPr
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
-  const { transaction, cashierTransactionListItemData, status, refreshTransactionListWithoutLoading, showWithdrawRevertedAnimation, transactionType, setShowWithdrawRevertedAnimationId, onRevertPress, instantWithdrawMessages } = props
+  const { transaction, cashierTransactionListItemData, status, refreshTransactionListWithoutLoading, showWithdrawRevertedAnimation, transactionType, setShowWithdrawRevertedAnimationId, onRevertPress, instantWithdrawMessages, isNewWithdrawApi = false } = props
 
   const statusConfig = getTransactionStatusConfig(transactionType, transaction.status, transaction.transType || transaction.creditedAs)
   const isWithdrawReverted = status === TransactionStatus.REVERTED
@@ -116,6 +116,7 @@ export const WithdrawListItem = React.memo((props: WithdrawTransactionListItemPr
             feeType={getFeeType}
             status={status}
             setShowWithdrawRevertedAnimationId={setShowWithdrawRevertedAnimationId}
+            isNewWithdrawApi={isNewWithdrawApi}
           />
         )
         : (
@@ -142,6 +143,7 @@ export const WithdrawListItem = React.memo((props: WithdrawTransactionListItemPr
           refreshTransactionListWithoutLoading={refreshTransactionListWithoutLoading}
           withdrawMessages={withdrawMessages}
           isAicWithdraw={isAicWithdraw}
+          isNewWithdrawApi={isNewWithdrawApi}
         />
       )}
 

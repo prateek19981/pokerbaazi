@@ -59,6 +59,9 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
   const statusConfig = getTransactionStatusConfig(transactionType, transaction.status, transaction.transType || transaction.creditedAs)
   const status = transaction.status?.trim().toUpperCase().replaceAll(/[ -]/g, '_')
 
+  const { cashierConfig } = rootStore.AppStaticConfigStore
+  const isNewWithdrawApi = cashierConfig.isNewWithdrawApi
+
   const { processingFee = 0 } = transaction || {}
   const isReward = transaction.prizeType === PRIZE_TYPES.COMMISSION
   const isSubTypeDeposit = transactionType === TransactionType.DEPOSIT
@@ -162,7 +165,7 @@ export const TransactionListItem = observer((props: TransactionListItemProps) =>
     if (transactionType === TransactionType.DEPOSIT || hasBoughtAicMembership) {
       return <DepositListItem {...commonProps} hasBoughtAicMembership={hasBoughtAicMembership} />
     } else if (transactionType === TransactionType.WITHDRAWALS) {
-      return <WithdrawListItem {...commonProps} onRevertPress={onRevertPress} showWithdrawRevertedAnimation={showWithdrawRevertedAnimation} setShowWithdrawRevertedAnimationId={setShowWithdrawRevertedAnimationId} instantWithdrawMessages={instantWithdrawMessages} />
+      return <WithdrawListItem {...commonProps} onRevertPress={onRevertPress} showWithdrawRevertedAnimation={showWithdrawRevertedAnimation} setShowWithdrawRevertedAnimationId={setShowWithdrawRevertedAnimationId} instantWithdrawMessages={instantWithdrawMessages} isNewWithdrawApi={isNewWithdrawApi} />
     } else if (isTypeOfc) {
       return <OfpListItem {...commonProps} />
     } else if (isTypeLeaderboard) {

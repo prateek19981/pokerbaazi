@@ -1,6 +1,12 @@
+type TaxBreakupItem = {
+  info: string
+  value: number
+  isNegative?: boolean
+};
+
 export type WithdrawTypeModalProps = {
   isVisible: boolean
-  taxBreakup: Array<{ [info: string]: string | number | boolean }>
+  taxBreakup: Array<TaxBreakupItem>
   onConfirm: FunctionType
   onClose: FunctionType
   selectedMethod: string
@@ -16,4 +22,5 @@ export type WithdrawTypeModalProps = {
   withdrawalAmount?: string
   isInstantUsed: boolean
   isInstantWithdrawDisabled: boolean
+  tdsPercentage: number
 }

@@ -19,13 +19,14 @@ interface TransactionItemFooterProps {
   withdrawMessages: ObjectType
   onRevertPress?: FunctionType
   isAicWithdraw: boolean
+  isNewWithdrawApi: boolean
 }
 const Mode = {
   instant: 'instant',
   normal: 'normal'
 }
 
-export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer = false, setIsStandardTimer, refreshTransactionListWithoutLoading, showRevert = false, status, feeType, onRevertPress = () => {}, withdrawMessages, isAicWithdraw }: TransactionItemFooterProps) => {
+export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer = false, setIsStandardTimer, refreshTransactionListWithoutLoading, showRevert = false, status, feeType, onRevertPress = () => {}, withdrawMessages, isAicWithdraw, isNewWithdrawApi }: TransactionItemFooterProps) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const isWithdrawReverted = status === TransactionStatus.REVERTED
@@ -54,7 +55,7 @@ export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer
           <CustomText style={styles.DeductionTitle}>{feeType || 'Fee Deducted'}</CustomText>
         </CustomView>
         <CustomView style={styles.ColumnContainer}>
-          {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status)
+          {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) && !isNewWithdrawApi
             ? (
               <CustomText style={styles.DeductionValue}>To be calculated</CustomText>
             )
@@ -62,10 +63,10 @@ export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer
               <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</CustomText>
             )}
           <CustomText style={styles.DeductionTitle}>
-            {isTdsDeducted(transaction.status) || transaction.withdrawType === Mode.instant ? 'TDS Deducted' : 'TDS Applicable'}
+            {isTdsDeducted(transaction.status) || transaction.withdrawType === Mode.instant || isNewWithdrawApi ? 'TDS Deducted' : 'TDS Applicable'}
           </CustomText>
         </CustomView>
-        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status)
+        {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) && !isNewWithdrawApi
           ? (
             ''
           )
@@ -74,7 +75,7 @@ export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer
               <CustomView>
                 <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.creditedAmount) || 0}</CustomText>
                 <CustomText style={styles.DeductionTitle}>
-                  {isTdsDeducted(transaction?.status) || transaction.withdrawType === Mode.instant ? 'Net Paid' : 'Net Payable'}
+                  {isTdsDeducted(transaction?.status) || transaction.withdrawType === Mode.instant || isNewWithdrawApi ? 'Net Paid' : 'Net Payable'}
                 </CustomText>
               </CustomView>
             </CustomView>
@@ -82,7 +83,7 @@ export const WithdrawListItemFooter = React.memo(({ transaction, isStandardTimer
       </CustomView>
       {isAicWithdraw && <AicSavingStrip primartText={'ALL-IN CLUB Benefit'} secondaryText={'You Saved:'} amount={transaction.feeSavedAmount} showNotch={true} containerStyle={styles.AicStrip} />}
       {transaction?.tdsBonus?.isApplied ? <TdsBonus isStandardWithdraw={transaction.withdrawType === Mode.normal} containerStyle={styles.TdsBonusStyle} amountStyle={styles.TdsAmount} bonusAmount={transaction?.tdsBonus?.amount} isSuccess={isTransactionSuccess(status)} isTdsCalculated={isTdsDeducted(transaction.status)}/> : null}
-      {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) && !isWithdrawReverted && (
+      {transaction.withdrawType === Mode.normal && !isTdsDeducted(transaction.status) && !isWithdrawReverted && !isNewWithdrawApi && (
         <CustomView style={[styles.TdsApplicable, isAicWithdraw && styles.YellowBackground]}>
           <Icon name={'info-icon-cashier'} size={18} color={colors.palette.grey} style={styles.TdsApplicableIcon} />
           <CustomText style={styles.TdsText}>

@@ -254,5 +254,6 @@ export const cashierConfig = {
       title: 'What is Total Giveaway?',
       subTitle: 'Your Total Giveaway is the combined value of all rewards, bonuses, and promotional benefits you’ve received on PokerBaazi in the financial year. This includes rakeback, bonuses, leaderboard winnings, free tickets, and more — all in one place for easy tracking.'
     }
-  }
+  },
+  isNewWithdrawApi: false
 }

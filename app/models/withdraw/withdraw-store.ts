@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { SNACKBAR_STATUS } from '@constants'
+import { SNACKBAR_STATUS, WithdrawalType } from '@constants'
 import { Api, Logger } from '@services'
 import { BannedType, formatNumber } from '@utils'
 
@@ -77,6 +77,7 @@ const withdrawActions = (self) => ({
         consumed_count: consumedCount = 0
       } = data.tds_bonus
       self.tdsBonus = { isActive, validTill, maxAmountLimit, consumedAmount, totalCount, consumedCount }
+      self.tdsExemptedCurrentBalance = data.tds_exempted_current_balance || 0
     }
   },
 
@@ -87,7 +88,8 @@ const withdrawActions = (self) => ({
 
   getWithdrawData: flow(function *() {
     try {
-      const result = yield Api.withdrawData()
+      const { isNewWithdrawApi } = self.rootStore.AppStaticConfigStore.cashierConfig
+      const result = yield isNewWithdrawApi ? Api.withdrawDataV2() :  Api.withdrawData()
       const { account, kycStatus, balances, aic } = result.msg
       self.rootStore.UserStore.updateAccount(account)
       self.rootStore.UserStore.updateKycStatus(kycStatus)
@@ -157,8 +159,8 @@ const withdrawActions = (self) => ({
         mode,
         ...locationCheckPayload
       }
-
-      const result = yield Api.withdrawAmountV2(payload)
+      const isNewWithdrawApi = self.rootStore?.AppStaticConfigStore?.cashierConfig?.isNewWithdrawApi
+      const result = yield isNewWithdrawApi ? Api.withdrawAmountV4(payload) : Api.withdrawAmountV2(payload)
       self.isWithdrawAmountLoading = false
       const { msg } = result
       self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
@@ -207,8 +209,9 @@ const withdrawActions = (self) => ({
     }
     self.rootStore.OtpStore.setOtpError(false)
     try {
+      const isNewWithdrawApi = self.rootStore?.AppStaticConfigStore?.cashierConfig?.isNewWithdrawApi
       self.isWithdrawAmountLoading = true
-      yield Api.withdrawAmountV2(payload)
+      yield isNewWithdrawApi ? Api.withdrawAmountV4(payload) : Api.withdrawAmountV2(payload)
       self.isWithdrawAmountLoading = false
       self.toggleTransferSuccessModal(true)
       return { success: true }
@@ -251,14 +254,22 @@ const withdrawActions = (self) => ({
           txn_type: 'withdraw'
         }
         self.isPostWithdrawAmountLoading = true
-        const result = yield Api.postWithdrawAmountV2(payload)
+        const isNewWithdrawApi = self.rootStore.AppStaticConfigStore.cashierConfig.isNewWithdrawApi
+        const result = yield isNewWithdrawApi ? Api.postWithdrawAmountV4(payload) : Api.postWithdrawAmountV2(payload)
         const { msg } = result
         self.toggleTDSDialog(true)
 
         self.updateTdsDetails(msg)
         self.amount = ''
         self.isPostWithdrawAmountLoading = false
-        self.tdsBonusWithdrawCheck = { isApplied: msg.tdsBonus.isApplied, amount: msg.tdsBonus.amount }
+
+        self.tdsBonusWithdrawCheck = {
+          [WithdrawalType.NORMAL]: { isApplied: msg.normal?.tdsBonus?.isApplied, amount: msg.normal?.tdsBonus?.amount },
+          [WithdrawalType.INSTANT]: { isApplied: msg.instant?.tdsBonus?.isApplied, amount: msg.instant?.tdsBonus?.amount },
+          isApplied: msg.tdsBonus.isApplied,
+          amount: msg.tdsBonus.amount
+        }
+
       } catch (error) {
         self.isPostWithdrawAmountLoading = false
         self.rootStore.onApiError({ error, defaultError: 'postWithdrawAmountFailed', sentryLogText: 'postWithdrawAmount' })
@@ -299,12 +310,20 @@ export const WithdrawModel = types
     winBalance: 0,
     tdsPercentage: 0,
     tdsDetails: {
+      tdsRequired: false,
       taxableAmount: 0,
       nonTaxableAmount: 0,
       tds: 0,
       fee: 0,
+      exemptedAmount: 0,
+      tdsPercent: 0,
+      feePercent: 0,
       feeApplicableAmount: 0,
       intAmount: 0,
+      tdsBonus: {
+        isApplied: false,
+        amount: 0
+      },
       instant: {
         discountRateApplicableOnFee: 0,
         rateOfFee: 0,
@@ -312,7 +331,14 @@ export const WithdrawModel = types
         isFeeWaived: false,
         amount: 0,
         discountAmountApplicableOnFee: 0,
-        isEligibleForFtw: false
+        isEligibleForDailyFirstFreeWithdrawal: false,
+        tdsBonus: {
+          isApplied: false,
+          amount: 0
+        },
+        tds: 0,
+        taxableAmount: 0,
+        nonTaxableAmount: 0
       },
       normal: {
         discountRateApplicableOnFee: 0,
@@ -320,7 +346,15 @@ export const WithdrawModel = types
         feeAmount: 0,
         isFeeWaived: false,
         amount: 0,
-        discountAmountApplicableOnFee: 0
+        discountAmountApplicableOnFee: 0,
+        tdsBonus: {
+          isApplied: false,
+          amount: 0
+        },
+        tds: 0,
+        taxableAmount: 0,
+        nonTaxableAmount: 0,
+        isEligibleForDailyFirstFreeWithdrawal: false
       }
     },
     isInstantWithdraw: false,
@@ -333,6 +367,7 @@ export const WithdrawModel = types
     isStandardWithdrawalChargable: false,
     normalFreeMonthlyWithdrawCount: 0,
     normalFreeMonthlyWithdrawConsumedCount: 0,
+    tdsExemptedCurrentBalance: 0,
     rateOfNormalWithdrawFee: 0,
     rateOfInstantWithdrawalFee: 0,
     isCohortUser: false,
@@ -347,7 +382,9 @@ export const WithdrawModel = types
     },
     tdsBonusWithdrawCheck: {
       isApplied: false,
-      amount: 0
+      amount: 0,
+      [WithdrawalType.NORMAL]: { isApplied: false, amount: 0 },
+      [WithdrawalType.INSTANT]: { isApplied: false, amount: 0 }
     },
     aicWithdrawData: {
       aicMember: false,

@@ -29,6 +29,8 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const isNewWithdrawApi = store.AppStaticConfigStore.cashierConfig.isNewWithdrawApi
+
   const { account: bankDetails } = store.UserStore
   const { withdrawLimits } = store.WithDrawStore
 
@@ -225,15 +227,15 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
 
               <CustomView style={[styles.TextContainer, styles.AlignCenter]}>
                 <CustomText style={[styles.feeApplicableText, styles.FeeApplicableColor]}>
-                  {isTdsDeducted(transaction?.paymentStatus) ? 'TDS Deducted' : 'TDS Applicable'}
+                  {isTdsDeducted(transaction?.paymentStatus) || isNewWithdrawApi ? 'TDS Deducted' : 'TDS Applicable'}
                 </CustomText>
                 <CustomText style={styles.feeAmountText}>
-                  {transaction?.processType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus)
+                  {transaction?.processType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus) && !isNewWithdrawApi
                     ? 'To be calculated'
                     : '\u20B9' + transaction?.tdsAmount}
                 </CustomText>
               </CustomView>
-              {transaction?.processType === WithdrawalType.INSTANT || isSuccess || isTdsDeducted(transaction?.paymentStatus)
+              {transaction?.processType === WithdrawalType.INSTANT || isSuccess || isTdsDeducted(transaction?.paymentStatus) || isNewWithdrawApi
                 ? (
                   <CustomView style={styles.TDSDetails}>
                     <CustomView style={[styles.TDSDetailsWrapper, styles.MarginBottom10]}>
@@ -253,7 +255,7 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
                 : null}
             </CustomView>
             {transaction?.tdsBonus?.isApplied && <TdsBonus isStandardWithdraw={transaction?.processType === WithdrawalType.NORMAL} containerStyle={styles.TdsBonusInstantStyle} bonusAmount={transaction?.tdsBonus?.amount} isSuccess={isSuccess} isTdsCalculated={isTdsDeducted(transaction?.paymentStatus)}/>}
-            {transaction?.processType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus)
+            {transaction?.processType === WithdrawalType.NORMAL && !isTdsDeducted(transaction?.paymentStatus) && !isNewWithdrawApi
               ? (
                 <CustomView style={[styles.TdsApplicable, transaction?.tdsBonus?.isApplied && styles.MarginTopNone]}>
                   <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} color={colors.palette.greyA2} />
@@ -264,7 +266,7 @@ export const RenderAmountDetails = ({ transaction, isReverted, isFailed, isSucce
               )
               : null}
 
-            {isTdsDeducted(transaction?.paymentStatus) || transaction?.processType === WithdrawalType.INSTANT
+            {isTdsDeducted(transaction?.paymentStatus) || transaction?.processType === WithdrawalType.INSTANT || isNewWithdrawApi
               ? (
                 <CustomView style={[styles.TextContainer, styles.TotalAmountContainer, transaction?.tdsBonus?.isApplied && styles.MarginTopNone]}>
                   <CustomText style={[styles.feeApplicableText, styles.TotalAmountPaid]}>

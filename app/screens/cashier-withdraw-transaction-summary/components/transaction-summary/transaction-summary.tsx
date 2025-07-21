@@ -54,7 +54,10 @@ interface TransactionSummaryProps {
   tdsBonusWithdrawCheck: {
     isApplied: boolean
     amount: number
+    [WithdrawalType.NORMAL]: { isApplied: boolean; amount: number }
+    [WithdrawalType.INSTANT]: { isApplied: boolean; amount: number }
   }
+  isNewWithdrawApi: boolean
 }
 
 export const TransactionSummary = (props: TransactionSummaryProps) => {
@@ -83,7 +86,8 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
     onPressNeedHelp,
     requestedAmount,
     onBackButtonPress,
-    tdsBonusWithdrawCheck
+    tdsBonusWithdrawCheck,
+    isNewWithdrawApi
   } = props
   const [showBreakup, setShowBreakup] = useState(false)
   const scrollViewRef = useRef()
@@ -93,6 +97,12 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
   const isViewDetailsClicked = useRef(false)
   const [isFetchingStatus, setIsFetchingStatus] = useState(false)
   const lottieRef = useRef(null)
+
+  const showTdsRefundStrip = isNewWithdrawApi
+    ? tdsBonusWithdrawCheck[modeType]?.isApplied
+    : tdsBonusWithdrawCheck?.isApplied && !(modeType === WithdrawalType.INSTANT && tdsBonusWithdrawCheck?.amount <= 0)
+
+  const showTdsAnimation = isNewWithdrawApi ? tdsBonusWithdrawCheck[modeType]?.isApplied && tdsBonusWithdrawCheck[modeType]?.amount > 0 : tdsBonusWithdrawCheck.isApplied && tdsBonusWithdrawCheck.amount > 0
 
   const navigation = useNavigation()
   const store = useStores()
@@ -225,7 +235,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
           </CustomView>
         </CustomView>
       </CustomView>
-      {tdsBonusWithdrawCheck?.isApplied && !(modeType === WithdrawalType.INSTANT && tdsBonusWithdrawCheck?.amount <= 0) && <TdsBonus containerStyle={styles.TdsBonusStyle} isStandardWithdraw={modeType === WithdrawalType.NORMAL} bonusAmount={tdsBonusWithdrawCheck.amount} isSuccess={statusType === WithdrawPaymentStatus.SUCCESS} primaryTextStyle={styles.TdsPrimaryTextStyle}/>}
+      { showTdsRefundStrip && <TdsBonus containerStyle={styles.TdsBonusStyle} isStandardWithdraw={modeType === WithdrawalType.NORMAL} bonusAmount={isNewWithdrawApi ? tdsBonusWithdrawCheck[modeType]?.amount :  tdsBonusWithdrawCheck.amount} isSuccess={statusType === WithdrawPaymentStatus.SUCCESS} primaryTextStyle={styles.TdsPrimaryTextStyle}/>}
     </CustomView>
   )
 
@@ -312,7 +322,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
             )}
           </CustomView>
           <CustomText style={styles.Description}>{statusSubTitle}</CustomText>
-          {modeType !== WithdrawalType.NORMAL && tdsBonusWithdrawCheck.isApplied && statusType === WithdrawPaymentStatus.SUCCESS && tdsBonusWithdrawCheck.amount > 0 && <TdsBonusAnimation bonusAmount={tdsBonusWithdrawCheck.amount}/>}
+          {modeType !== WithdrawalType.NORMAL && statusType === WithdrawPaymentStatus.SUCCESS && showTdsAnimation && <TdsBonusAnimation bonusAmount={isNewWithdrawApi ? tdsBonusWithdrawCheck[modeType].amount : tdsBonusWithdrawCheck.amount}/>}
           {RenderAmountDetails()}
 
           <CustomTouchableOpacity onPress={onClickViewDetails} style={styles.ViewDetailsContainer}>

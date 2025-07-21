@@ -7,7 +7,7 @@ import { useTheme } from '@theme'
 import { makeStyles } from './withdrawal-type.styles'
 import { observer } from 'mobx-react-lite'
 
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { fixedToDecimal, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { WithdrawLimitTable } from '../withdraw-limits-table'
 import { SVGS } from '@assets'
@@ -34,7 +34,8 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     taxes,
     withdrawalCountLimits,
     isInstantUsed,
-    isInstantWithdrawDisabled
+    isInstantWithdrawDisabled,
+    tdsPercentage
   } = props
 
   const instantLimits = withdrawalCountLimits?.instant
@@ -49,6 +50,29 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const [isWithdrawLimitTableCollapsed, setIsWithdrawLimitTableCollapsed] = useState(true)
 
   const store = useStores()
+
+  const isNewWithdrawApi =  store.AppStaticConfigStore.cashierConfig.isNewWithdrawApi
+
+  const newApiTaxes = fixedToDecimal( mode === WithdrawalType.INSTANT ? instantWithdraw.tds : normalWithdraw.tds, 2, true, true)
+  const newApiTaxBreakup = [
+    {
+      info: 'TDS Exempted Limit',
+      value: Math.max(0, mode === WithdrawalType.INSTANT ? instantWithdraw.nonTaxableAmount : normalWithdraw.nonTaxableAmount)
+    },
+    {
+      info: 'Taxable Amount',
+      value: mode === WithdrawalType.INSTANT ? instantWithdraw.taxableAmount : normalWithdraw.taxableAmount
+    },
+    {
+      info: `TDS on Winnings @${tdsPercentage || 30}%`,
+      value: mode === WithdrawalType.INSTANT ? instantWithdraw.tds : normalWithdraw.tds,
+      isNegative: (mode === WithdrawalType.INSTANT ? instantWithdraw.tds : normalWithdraw.tds) > 0
+    }
+  ]
+
+  const withdrawTaxes = isNewWithdrawApi ? newApiTaxes : taxes
+  const withdrawTaxBreakup = isNewWithdrawApi ? newApiTaxBreakup : taxBreakup
+
   const withdrawCountLimitThreshold = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawCountLimitThreshold || 3
   const standardWithdrawDesc =
     store.AppStaticConfigStore.cashierConfig?.withdrawFlowMessages?.standard?.desc || 'Processed by the end of next calendar day'
@@ -72,7 +96,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     const applicableFeeAmount = instantWithdraw.feeAmount
     let finalFeeRate = instantWithdraw.discountRateApplicableOnFee
     let finalFeeAmount = instantWithdraw.discountAmountApplicableOnFee
-    if (instantWithdraw.isFeeWaived || instantWithdraw.isEligibleForFtw) {
+    if (instantWithdraw.isFeeWaived || instantWithdraw.isEligibleForDailyFirstFreeWithdrawal) {
       finalFeeRate = 0
       finalFeeAmount = 0
     } else if (instantWithdraw.discountRateApplicableOnFee) {
@@ -87,7 +111,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     const applicableFeeAmount = normalWithdraw.feeAmount
     let finalFeeRate = normalWithdraw.discountRateApplicableOnFee
     let finalFeeAmount = normalWithdraw.discountAmountApplicableOnFee
-    if (normalWithdraw.isFeeWaived || normalWithdraw.isEligibleForFtw) {
+    if (normalWithdraw.isFeeWaived || normalWithdraw.isEligibleForDailyFirstFreeWithdrawal) {
       finalFeeRate = 0
       finalFeeAmount = 0
     }
@@ -199,19 +223,20 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
         <Breakup
           onPressTaxes={onPressTaxes}
           mode={mode}
-          taxes={taxes}
+          taxes={withdrawTaxes}
           isTaxCollapsed={isTaxCollapsed}
-          taxBreakup={taxBreakup}
+          taxBreakup={withdrawTaxBreakup}
           withdrawDetails={withdrawDetails}
           withdrawalAmount={withdrawalAmount}
           tdsBonusWithdrawCheck={tdsBonusWithdrawCheck}
+          isNewWithdrawApi={isNewWithdrawApi}
         />
       </CustomScrollView>
 
       <CustomButton
         testID={'withdraw-type-withdraw-button'}
         onPress={onProceed}
-        title={`WITHDRAW ${mode === WithdrawalType.INSTANT ? '₹' + withdrawDetails.amount : ''}`}
+        title={`WITHDRAW ${mode === WithdrawalType.INSTANT || isNewWithdrawApi ? '₹' + withdrawDetails.amount : ''}`}
         type="solid"
         style={styles.WithdrawButton}
         titleStyle={styles.WithdrawButtonText}

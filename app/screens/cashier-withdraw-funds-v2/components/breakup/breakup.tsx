@@ -9,10 +9,14 @@ import { makeStyles } from './breakup.styles'
 import { useStores } from '@models'
 
 const screenId = 'Withdraw.main'
-export const Breakup = ({ withdrawalAmount, mode, taxes, onPressTaxes, isTaxCollapsed, taxBreakup, withdrawDetails, tdsBonusWithdrawCheck }) => {
+export const Breakup = ({ withdrawalAmount, mode, taxes, onPressTaxes, isTaxCollapsed, taxBreakup, withdrawDetails, tdsBonusWithdrawCheck, isNewWithdrawApi = false }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
+
+  const showTdsRefundStrip = isNewWithdrawApi
+    ? tdsBonusWithdrawCheck[mode]?.isApplied
+    : tdsBonusWithdrawCheck?.isApplied && !(mode === WithdrawalType.INSTANT && tdsBonusWithdrawCheck?.amount <= 0)
 
   const openDeductionInfo = () => {
     store.ToasterStore.showDialogWithView({
@@ -81,7 +85,7 @@ export const Breakup = ({ withdrawalAmount, mode, taxes, onPressTaxes, isTaxColl
         </CustomView>
         <CustomView style={[styles.RowCentered, styles.JustifyBetween, styles.TaxContainer]}>
           <CustomText style={styles.BreakupTexts}>TDS Applicable </CustomText>
-          {mode === WithdrawalType.NORMAL
+          {mode === WithdrawalType.NORMAL && !isNewWithdrawApi
             ? (
               <CustomText style={styles.BlackMediumText}>To be calculated</CustomText>
             )
@@ -93,7 +97,7 @@ export const Breakup = ({ withdrawalAmount, mode, taxes, onPressTaxes, isTaxColl
             )}
         </CustomView>
 
-        {mode === WithdrawalType.INSTANT
+        {(mode === WithdrawalType.INSTANT || isNewWithdrawApi)
           ? (<>
             <CustomTouchableOpacity style={[styles.RowCentered, styles.TaxesBreakupButton]} onPress={onPressTaxes}>
               <CustomText style={styles.TaxesBreakupButtonText}>{'See how this is calculated  '}</CustomText>
@@ -122,8 +126,8 @@ export const Breakup = ({ withdrawalAmount, mode, taxes, onPressTaxes, isTaxColl
           </>
           )
           : null}
-        {tdsBonusWithdrawCheck?.isApplied && !(mode === WithdrawalType.INSTANT && tdsBonusWithdrawCheck?.amount <= 0) && <TdsBonus containerStyle={mode === WithdrawalType.NORMAL ? styles.TdsBonusNormalStyle : styles.TdsBonusInstantStyle} isStandardWithdraw={mode === WithdrawalType.NORMAL} bonusAmount={tdsBonusWithdrawCheck?.amount} primaryTextStyle={styles.TdsPrimaryTextStyle}/>}
-        {mode === WithdrawalType.NORMAL
+        {showTdsRefundStrip && <TdsBonus containerStyle={mode === WithdrawalType.NORMAL ? styles.TdsBonusNormalStyle : styles.TdsBonusInstantStyle} isStandardWithdraw={mode === WithdrawalType.NORMAL} bonusAmount={isNewWithdrawApi ? tdsBonusWithdrawCheck[mode]?.amount : tdsBonusWithdrawCheck?.amount } primaryTextStyle={styles.TdsPrimaryTextStyle}/>}
+        {mode === WithdrawalType.NORMAL && !isNewWithdrawApi
           ? (
             <CustomView style={styles.TdsApplicable}>
               <Icon name={'info-icon-cashier'} size={18} style={styles.TdsApplicableIcon} color={colors.palette.greyA2}  />
@@ -144,7 +148,7 @@ export const Breakup = ({ withdrawalAmount, mode, taxes, onPressTaxes, isTaxColl
 
         <CustomView style={styles.TobePaidContainer}>
           <CustomText style={styles.BoldText}>{'Net Payable'}</CustomText>
-          <CustomText style={styles.BoldText}>{`${mode === WithdrawalType.INSTANT ? '₹' + withdrawDetails.amount : 'To be calculated'}`}</CustomText>
+          <CustomText style={styles.BoldText}>{`${mode === WithdrawalType.INSTANT || isNewWithdrawApi ? '₹' + withdrawDetails.amount : 'To be calculated'}`}</CustomText>
         </CustomView>
       </CustomView>
     </CustomView>

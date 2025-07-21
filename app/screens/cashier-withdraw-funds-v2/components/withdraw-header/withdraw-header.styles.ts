@@ -148,7 +148,23 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       paddingHorizontal: 5,
       paddingVertical: 10,
       paddingTop: 5,
-      backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue733,
+      backgroundColor: isDark ? colors.palette.black00 : colors.palette.blueEFF6
+    } as ViewStyle,
+    WithdrawInputSubContainer: {
+      borderTopLeftRadius: 8,
+      borderTopRightRadius: 8,
+      borderBottomLeftRadius: 12,
+      borderBottomRightRadius: 12,
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      padding: 0,
+      marginHorizontal: 8,
+      marginTop: 8,
+      backgroundColor: isDark ? colors.palette.black00 : colors.palette.blueDAE
+    } as ViewStyle,
+    WithdrawInputSubContainerNoTDS: {
+      backgroundColor: isDark ? colors.palette.black81C : colors.palette.white
     } as ViewStyle,
     placeHolderStyle: {
       fontSize: 20,
@@ -157,7 +173,33 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       paddingHorizontal: 14,
       color: colors.palette.grey909,
     } as TextStyle,
+    TDSNoteContainer: {
+      display: 'flex',
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      paddingHorizontal: 16,
+      paddingVertical: 10
+    },
+    TDSNoteTextContainer: {
+      display: 'flex',
+      flexDirection: 'row',
+      alignItems: 'center'
+    } as ViewStyle,
+    TDSNoteText: {
+      fontSize: 12,
+      fontFamily: fonts.regular,
+      marginRight: 4,
+      color: colors.palette.black212
+    },
+    TDSBalance: {
+      fontSize: 14,
+      fontFamily: fonts.medium,
+      color: colors.palette.black00
+    },
     WithdrawInput: {
+      marginTop: 1,
+      marginHorizontal: 1,
       backgroundColor: isDark ? colors.palette.black81C : colors.palette.white,
       borderWidth: 1,
       borderColor: colors.palette.blue733,
@@ -208,5 +250,5 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: colors.palette.white,
       fontFamily: fonts.medium,
       fontSize: 14,
-    } as TextStyle,
+    } as TextStyle
   })
