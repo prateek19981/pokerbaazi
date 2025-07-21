@@ -10,7 +10,7 @@ import {
 } from '@components'
 
 import { styles } from './discover-by-tags.styles'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
@@ -27,14 +27,14 @@ const Tag: React.FC<{ item;testID;logEvent }> = ({ item, testID, logEvent }) => 
   const store = useStores()
   const selectedTab = store.PokerTvStore.selectedTab
 
-  const handlePress = () => {
+  const handlePress = (): void => {
     logEvent?.(item?.name)
-    navigation.navigate('PokerTvSeriesGroup', {
+    navigation.dispatch(StackActions.push('PokerTvSeriesGroup', {
       groupId: item.id,
       title: item?.name,
       groupType: 'tag',
       from: selectedTab
-    })
+    }))
   }
   return (
     <CustomPressable
@@ -75,7 +75,7 @@ export const DiscoverByTag: React.FunctionComponent<DiscoverByTagProps> = observ
       source: screenName,
       button: 'explore_more'
     })
-    navigation.navigate('PokerTvDiscover', { navigationFrom: store.PokerTvStore?.selectedTab })
+    navigation.dispatch(StackActions.push('PokerTvDiscover', { navigationFrom: store.PokerTvStore?.selectedTab }))
   }
 
   if (tags.length === 0)  return null

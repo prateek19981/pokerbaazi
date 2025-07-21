@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { CustomView, PokerTvNetworkError } from '@components'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { PokerTvVideoListCard } from '../../../poker-tv-home/components'
 import { POKER_TV_SERIES_CONTENT_TYPE } from '@constants'
@@ -88,7 +88,7 @@ export const VideoSeries: React.FC<VideoSeriesProps> = observer((props) => {
     // setRefreshing(false)
   }
 
-  const onPressViewMore = () => {
+  const onPressViewMore = (): void => {
     const params = {
       navigationType: 'series',
       groupType, // this is specific to handle player and tag list.
@@ -100,7 +100,8 @@ export const VideoSeries: React.FC<VideoSeriesProps> = observer((props) => {
       subSeriesId: selectedSubSeries?.id,
       showViewLess: true
     }
-    navigation.navigate('PokerTvSeriesDetails', params)
+    const pushAction = StackActions.push('PokerTvSeriesDetails', params)
+    navigation.dispatch(pushAction)
   }
 
   const renderItem = ({ item }: { item: Video }) => {
@@ -112,7 +113,8 @@ export const VideoSeries: React.FC<VideoSeriesProps> = observer((props) => {
           groupId,
           groupType
         }
-        navigation.navigate('PokerTvVideoDetails', params)
+        const pushAction = StackActions.push('PokerTvVideoDetails', params)
+        navigation.dispatch(pushAction)
       } else {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,
@@ -172,32 +174,36 @@ export const VideoSeries: React.FC<VideoSeriesProps> = observer((props) => {
 
   return (
     <CustomView style={styles.Container}>
-      {isLoading ? (
-        <ListingLoaderScreen isGroup={true} />
-      ) : !videoData?.length ? (
-        <PokerTvNoContent />
-      ) : (
-        <CustomView style={styles.ListContainer}>
-          {isFilterPresent && (
-            <ListFilterComponent
-              onFilterPress={onFilterPress}
-              data={pokerTvSeriesVideosList?.videosList || []}
-              selectedSubSeries={selectedSubSeries}
-            />
-          )}
-          <CustomView style={isFilterPresent ? styles.ListPaddingTopOffeset : {}}>
-            {videoData.map((item: Video) => (
-              <CustomView key={`${item?.id}`} style={styles.VideoList}>
-                {renderItem({ item })}
+      {isLoading
+        ? (
+          <ListingLoaderScreen isGroup={true} />
+        )
+        : !videoData?.length
+          ? (
+            <PokerTvNoContent />
+          )
+          : (
+            <CustomView style={styles.ListContainer}>
+              {isFilterPresent && (
+                <ListFilterComponent
+                  onFilterPress={onFilterPress}
+                  data={pokerTvSeriesVideosList?.videosList || []}
+                  selectedSubSeries={selectedSubSeries}
+                />
+              )}
+              <CustomView style={isFilterPresent ? styles.ListPaddingTopOffeset : {}}>
+                {videoData.map((item: Video) => (
+                  <CustomView key={`${item?.id}`} style={styles.VideoList}>
+                    {renderItem({ item })}
+                  </CustomView>
+                ))}
               </CustomView>
-            ))}
-          </CustomView>
-          <ViewMoreWithFooter
-            onViewMore={onPressViewMore}
-            showViewMore={selectedSubSeries?.videos?.length > 4}
-          />
-        </CustomView>
-      )}
+              <ViewMoreWithFooter
+                onViewMore={onPressViewMore}
+                showViewMore={selectedSubSeries?.videos?.length > 4}
+              />
+            </CustomView>
+          )}
     </CustomView>
   )
 })

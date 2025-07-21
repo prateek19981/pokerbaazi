@@ -3,7 +3,7 @@ import React from 'react'
 import { CustomFastText, CustomFlatList, CustomImage, CustomLinearGradient, CustomTouchableOpacity, CustomView } from '@components'
 import { translate } from '@translate'
 import { styles } from './static-search-placeholder.styles'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -54,12 +54,12 @@ export const StaticSearchPlaceholder: React.FC<StaticSearchPlaceholderProps> = o
 
     const onCategoryPress = (id: number, title: string): void => {
       logEvent(translate('pokerTv.featuredCategories') || null, title, false)
-      navigation.navigate('PokerTvSeriesGroup', {
+      navigation.dispatch(StackActions.push('PokerTvSeriesGroup', {
         groupId: id,
         title: title,
         groupType: 'category',
         from: isLearnTab ? 'learn' : 'poker_tv'
-      })
+      }))
     }
     return (
       <CustomLinearGradient
@@ -89,23 +89,21 @@ export const StaticSearchPlaceholder: React.FC<StaticSearchPlaceholderProps> = o
 
   const onPlaceholderItemPress = (id: number, title: string, groupType: 'category'| 'player' | 'tag', eventTitle?: string ): void => {
     logEvent(eventTitle || null, title, false)
-    navigation.navigate('PokerTvSeriesGroup', {
+    navigation.dispatch(StackActions.push('PokerTvSeriesGroup', {
       groupId: id,
       title,
       groupType,
       from: store?.PokerTvStore.selectedTab
-    })
+    }))
   }
 
   const onViewAllPress = (): void => {
     logEvent(null, null, true)
-    navigation.navigate('PokerTvCategories',
-      {
-        categories: categoryList,
-        from: store?.PokerTvStore.selectedTab,
-        title: store?.PokerTvStore.selectedTab === 'learn' ? 'Explore More' : 'Featured Categories'
-      }
-    )
+    navigation.dispatch(StackActions.push('PokerTvCategories', {
+      categories: categoryList,
+      from: store?.PokerTvStore.selectedTab,
+      title: store?.PokerTvStore.selectedTab === 'learn' ? 'Explore More' : 'Featured Categories'
+    }))
   }
 
   return (

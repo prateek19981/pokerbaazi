@@ -10,6 +10,7 @@ import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { Portal } from '@gorhom/portal'
 import Animated, { FadeOut } from 'react-native-reanimated'
+import { observer } from 'mobx-react-lite'
 
 interface VideoBannerInterface {
   tab: 'poker_tv' | 'learn' // for test id.
@@ -23,11 +24,13 @@ interface VideoBannerInterface {
  * @param props - thumbnailUri and videoUri
  * @returns Video Banner with autoplay.
  */
-export const VideoBanner: React.FC<VideoBannerInterface> = (props) => {
+export const VideoBanner: React.FC<VideoBannerInterface> = observer((props) => {
   const logParams = props.logParams || {}
   const isInitialEventLogged = useRef(false)
   const videoRef = useRef<ExpoVideo>(null)
   const playbackStatusRef = useRef<boolean>(false)
+  const [videoKey, setVideoKey] = useState(Date.now())
+  const isFirstRun = useRef(true)
   const store = useStores()
   const isFocused = useIsFocused()
   const [isLoaded, setIsLoaded] = useState(false)
@@ -107,10 +110,22 @@ export const VideoBanner: React.FC<VideoBannerInterface> = (props) => {
     }
   }, [])
 
+  useEffect(() => {
+    if (isFirstRun.current) {
+      isFirstRun.current = false
+      return
+    }
+
+    if (store.PokerTvStore.hasInternet) {
+      setVideoKey(Date.now())
+    }
+  }, [store.PokerTvStore.hasInternet])
+
   return (
     <CustomView testID={`top-hero-banner-video-${props.tab}`} style={styles.SectionContainer}>
       <CustomView style={styles.PlayerContainer}>
         <ExpoVideo
+          key={videoKey}
           ref={videoRef}
           source={{ uri: props.videoUri }}
           style={styles.PlayerContainer}
@@ -146,4 +161,4 @@ export const VideoBanner: React.FC<VideoBannerInterface> = (props) => {
       </CustomView>
     </CustomView>
   )
-}
+})

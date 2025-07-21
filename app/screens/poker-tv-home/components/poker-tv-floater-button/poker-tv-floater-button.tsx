@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Text, CustomView, CustomTouchableOpacity, Icon, CustomImage } from '@components'
 import { styles } from './poker-tv-floater-button.styles'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { colors } from '@theme'
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs'
@@ -40,7 +40,7 @@ export const PokerTvFloaterButton: React.FC = observer(() => {
     if (button?.subSeriesId) {
       params.subSeriesId = button?.subSeriesId
     }
-    navigation.navigate('PokerTvSeriesDetails', params)
+    navigation.dispatch(StackActions.push('PokerTvSeriesDetails', params))
   }
   const showButton = store?.PokerTvStore?.showFloaterButton && seriesList?.length >= 1
   // seriesList length is mandatory, without it, there is no logic to show button

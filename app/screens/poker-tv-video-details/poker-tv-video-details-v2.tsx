@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/core'
+import { useNavigation, StackActions } from '@react-navigation/core'
 import { styles } from './poker-tv-video-details.styles'
 import {
   CustomView,
@@ -287,17 +287,22 @@ export const PokerTvVideoDetails: React.FC<PokerTvVideoDetailsProps> = observer(
   }
 
   const onPressUpcomingVideo = (item): void => {
-    navigation.navigate('PokerTvVideoDetails', {
+    const pushAction = StackActions.push('PokerTvVideoDetails', {
       video: { id: item?.id },
       subSeriesId: subSeriesIdToUse,
       groupType: groupTypeToUse,
       groupId: groupIdToUse
     })
+    navigation.dispatch(pushAction)
   }
 
   const stopAppLaunchSound = async (): Promise<void> => {
-    await ExpoAudioPlayer.stop()
-    await ExpoAudioPlayer.stopAllLocalSounds()
+    try {
+      await ExpoAudioPlayer.stop()
+      await ExpoAudioPlayer.stopAllLocalSounds()
+    } catch (e) {
+      Logger.log('Error in stopping audio', JSON.stringify(e))
+    }
   }
 
   const getVideoDetails = async (videoId, subSeriesIdToUse, groupIdToUse, groupTypeToUse, isBannerVideo): Promise<void> => {
@@ -437,7 +442,10 @@ export const PokerTvVideoDetails: React.FC<PokerTvVideoDetailsProps> = observer(
                             subseriesName: '',
                             seriesName: '',
                             videoName: '',
-                            videoUrl: ''
+                            videoUrl: '',
+                            thumbnailUrl: video?.thumbnailUrl,
+                            title: video?.title,
+                            videoDuration: video?.videoDuration
                           }}
                         />)
                   }

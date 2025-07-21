@@ -2,7 +2,7 @@ import React from 'react'
 import { CustomFastText, CustomImage, CustomLinearGradient, CustomTouchableOpacity, CustomView } from '@components'
 import { styles } from './poker-tv-learn-category.styles'
 import { colors } from '@theme'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -23,12 +23,12 @@ const CategoryItem = ({ index, category, tab, isFromSeriesGroup, logEvent }) => 
   const selectedTab = store.PokerTvStore.selectedTab
   const onCategoryPress = (id: number, title: string): void => {
     logEvent?.(title)
-    navigation.navigate('PokerTvSeriesGroup', {
+    navigation.dispatch(StackActions.push('PokerTvSeriesGroup', {
       groupId: id,
       title: title,
       groupType: 'category',
       from: selectedTab
-    })
+    }))
   }
   return (
     <CustomLinearGradient
@@ -63,12 +63,12 @@ export const PokerTvLearnCategory: React.FC<PTVLearnCategoryProps> = observer((p
   const selectedTab = store.PokerTvStore.selectedTab
   const list = category.slice(0, (configData.count as number) ?? 2)
   const navigation = useNavigation()
-  const onViewAllPress = () => {
-    navigation.navigate('PokerTvCategories', {
+  const onViewAllPress = (): void => {
+    navigation.dispatch(StackActions.push('PokerTvCategories', {
       categories: category,
       from: selectedTab,
       title: 'Explore More'
-    })
+    }))
   }
   const logEvent = (name): void => {
     trackEventCleverTap(TRACK_EVENTS.CATEGORY_CLICKED, store.AuthStore, {

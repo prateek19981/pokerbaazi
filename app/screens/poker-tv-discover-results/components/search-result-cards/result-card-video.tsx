@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import { ProgressProps, ResultCardProps } from '../../poker-tv-discover-results.props'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { CustomFastText, CustomImage, CustomImageBackground, CustomTouchableOpacity, CustomView } from '@components'
 import { styles } from './result-card.styles'
 import { getImage, SVGS } from '@assets'
@@ -26,11 +26,11 @@ export const ResultCardVideo: React.FC<ResultCardProps> = memo((props) => {
   const navigation = useNavigation()
   const store = useStores()
   const onPress = (): void => {
-    navigation.navigate('PokerTvVideoDetails', {
+    navigation.dispatch(StackActions.push('PokerTvVideoDetails', {
       video: { id: item?.id },
       subSeriesId: item?.subSeriesId,
       selectedTabSection: store?.PokerTvStore.selectedTab
-    })
+    }))
   }
   return (
     <CustomTouchableOpacity style={styles.VideoCardContainer} onPress={onPress}>

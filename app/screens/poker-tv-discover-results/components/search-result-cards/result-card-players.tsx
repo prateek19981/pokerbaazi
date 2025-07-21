@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import { ResultCardProps } from '../../poker-tv-discover-results.props'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { CustomFastText, CustomImage, CustomImageBackground, CustomTouchableOpacity, CustomView } from '@components'
 import { styles } from './result-card.styles'
 import { getImage } from '@assets'
@@ -11,12 +11,12 @@ export const ResultCardPlayer: React.FC<ResultCardProps> =  memo((props) => {
   const navigation = useNavigation()
   const store = useStores()
   const onPress = (): void => {
-    navigation.navigate('PokerTvSeriesGroup', {
+    navigation.dispatch(StackActions.push('PokerTvSeriesGroup', {
       groupId: item?.id,
       title: item?.name,
       groupType: 'player',
       from: store?.PokerTvStore.selectedTab
-    })
+    }))
   }
   return (
     selectedFilter === 'All'

@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import { ResultCardProps } from '../../poker-tv-discover-results.props'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { POKER_TV_SERIES_NAVIGATION_TYPE } from '@constants'
 import { CustomFastText, CustomImage, CustomImageBackground, CustomTouchableOpacity, CustomView } from '@components'
 import { styles } from './result-card.styles'
@@ -13,12 +13,12 @@ export const ResultCardCollection: React.FC<ResultCardProps> = memo((props) => {
   const store = useStores()
 
   const onPressCategory = (): void => {
-    navigation.navigate('PokerTvSeriesGroup', {
+    navigation.dispatch(StackActions.push('PokerTvSeriesGroup', {
       groupId: item?.id,
       from: store?.PokerTvStore.selectedTab,
       groupType: 'category',
       title: item?.name
-    })
+    }))
   }
 
   const onPressSeries = (): void => {
@@ -30,7 +30,7 @@ export const ResultCardCollection: React.FC<ResultCardProps> = memo((props) => {
         tab: (item?.shortsCount && !item?.videosCount) ? 'ShortsSeries' : 'VideosSeries'
       }
       if (item?.subSeriesId) params.defaultSubSeriesId = item?.subSeriesId
-      navigation.navigate('PokerTvSeriesGroup', params)
+      navigation.dispatch(StackActions.push('PokerTvSeriesGroup', params))
     } else {
       const params: ObjectType = {
         navigationType: POKER_TV_SERIES_NAVIGATION_TYPE.SERIES,
@@ -39,7 +39,7 @@ export const ResultCardCollection: React.FC<ResultCardProps> = memo((props) => {
         tab: (item?.shortsCount && !item?.videosCount) ? 'ShortsSeries' : 'VideosSeries'
       }
       if (item?.subSeriesId) params.subSeriesId = item?.subSeriesId
-      navigation.navigate('PokerTvSeriesDetails', params)
+      navigation.dispatch(StackActions.push('PokerTvSeriesDetails', params))
     }
   }
 
@@ -52,14 +52,14 @@ export const ResultCardCollection: React.FC<ResultCardProps> = memo((props) => {
         defaultSubSeriesId: item?.id,
         tab: (item?.shortsCount && !item?.videosCount) ? 'ShortsSeries' : 'VideosSeries'
       }
-      navigation.navigate('PokerTvSeriesGroup', params)
+      navigation.dispatch(StackActions.push('PokerTvSeriesGroup', params))
     } else {
       const params: ObjectType = {
         subSeriesId: item?.id,
         navigationType: 'subseries',
         fromSeriesGroup: false
       }
-      navigation.navigate((item?.shortsCount && !item?.videosCount) ? 'PokerTvShortsList' : 'PokerTvVideosList', params)
+      navigation.dispatch(StackActions.push((item?.shortsCount && !item?.videosCount) ? 'PokerTvShortsList' : 'PokerTvVideosList', params))
     }
   }
   const name = contentType === 'category' ? item?.name : item?.title

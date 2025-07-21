@@ -71,7 +71,8 @@ const PokerTvPlayer = React.forwardRef<PokerTvYoutubeIframeRef, PokerTvYoutubeIf
           subseriesName: eventData?.subseriesName,
           seriesName: eventData?.sectionTitle,
           videoName: title,
-          videoUrl: eventData?.videoUrl
+          videoUrl: eventData?.videoUrl,
+          percentageCompleted: videoProgressPercent
         })
 
         if (elapsedSec < lastDuration.current - 10) {

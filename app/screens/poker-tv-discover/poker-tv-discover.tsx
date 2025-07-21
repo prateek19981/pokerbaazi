@@ -8,7 +8,7 @@ import { useTheme } from '@theme'
 import * as Loader from './components/loader'
 import { styles } from './poker-tv-discover.styles.ts'
 import debounce from 'lodash/debounce'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { PokerTvDiscoverDefaultScreen } from './components/poker-tv-discover-default-screen'
 import { getImage, SVGS } from '@assets'
 import { NoResultsFound, SuggestAVideo } from '../poker-tv-discover-results/components'
@@ -56,16 +56,16 @@ export const PokerTvDiscover: FC<PokerTvDiscoverProps> = observer((props) => {
     }
     Keyboard.dismiss()
     isLearnTab ? addLearnRecentSearch(searchText) : addPokerTvRecentSearch(searchText)
-    navigation.navigate('PokerTvDiscoverResults', { query: searchText, navigationFrom })
+    navigation.dispatch(StackActions.push( 'PokerTvDiscoverResults', { query: searchText, navigationFrom }))
   }
 
   const onPressCategory = (item): void => {
-    navigation.navigate('PokerTvSeriesGroup', {
+    navigation.dispatch(StackActions.push( 'PokerTvSeriesGroup', {
       groupId: item?.groupId,
       from: store?.PokerTvStore.selectedTab,
       groupType: 'category',
       title: item?.title
-    })
+    }))
   }
 
   const onPressSeries = (item): void => {
@@ -78,7 +78,7 @@ export const PokerTvDiscover: FC<PokerTvDiscoverProps> = observer((props) => {
         tab: (item?.shortsCount && !item?.videosCount) ? 'ShortsSeries' : 'VideosSeries'
       }
       item?.subSeriesId && (params.defaultSubSeriesId = item?.subSeriesId)
-      navigation.navigate('PokerTvSeriesGroup', params)
+      navigation.dispatch(StackActions.push('PokerTvSeriesGroup', params))
     } else {
       const params: ObjectType = {
         navigationType: POKER_TV_SERIES_NAVIGATION_TYPE.SERIES,
@@ -87,7 +87,7 @@ export const PokerTvDiscover: FC<PokerTvDiscoverProps> = observer((props) => {
         tab: (item?.shortsCount && !item?.videosCount)  ? 'ShortsSeries' : 'VideosSeries'
       }
       if (item?.subSeriesId) params.subSeriesId = item?.subSeriesId
-      navigation.navigate('PokerTvSeriesDetails', params)
+      navigation.dispatch(StackActions.push('PokerTvSeriesDetails', params))
     }
   }
 
@@ -101,14 +101,14 @@ export const PokerTvDiscover: FC<PokerTvDiscoverProps> = observer((props) => {
         from: store.PokerTvStore.selectedTab,
         tab: (item?.shortsCount && !item?.videosCount) ? 'ShortsSeries' : 'VideosSeries'
       }
-      navigation.navigate('PokerTvSeriesGroup', params)
+      navigation.dispatch(StackActions.push('PokerTvSeriesGroup', params))
     } else {
       const params: ObjectType = {
         subSeriesId: item?.subSeriesId,
         fromSeriesGroup: false,
         navigationType: 'subseries'
       }
-      navigation.navigate((item?.shortsCount && !item?.videosCount) ? 'PokerTvShortsList' : 'PokerTvVideosList', params)
+      navigation.dispatch(StackActions.push((item?.shortsCount && !item?.videosCount) ? 'PokerTvShortsList' : 'PokerTvVideosList', params))
     }
   }
 
@@ -118,33 +118,33 @@ export const PokerTvDiscover: FC<PokerTvDiscoverProps> = observer((props) => {
       subSeriesId: item?.subSeriesId,
       selectedTabSection: store?.PokerTvStore.selectedTab
     }
-    navigation.navigate('PokerTvShorts', params)
+    navigation.dispatch(StackActions.push('PokerTvShorts', params))
   }
 
   const onPressVideo = (item): void => {
-    navigation.navigate('PokerTvVideoDetails', {
+    navigation.dispatch(StackActions.push('PokerTvVideoDetails', {
       video: { id: item?.videoId },
       subSeriesId: item?.subSeriesId,
       selectedTabSection: store?.PokerTvStore.selectedTab
-    })
+    }))
   }
 
   const onPressPlayer = (item): void => {
-    navigation.navigate('PokerTvSeriesGroup', {
+    navigation.dispatch(StackActions.push('PokerTvSeriesGroup', {
       groupId: item?.groupId,
       title: item?.title,
       groupType: 'player',
       from: store?.PokerTvStore.selectedTab
-    })
+    }))
   }
 
   const onPressTag = (item): void => {
-    navigation.navigate('PokerTvSeriesGroup', {
+    navigation.dispatch(StackActions.push('PokerTvSeriesGroup', {
       groupId: item?.groupId,
       from: store?.PokerTvStore.selectedTab,
       groupType: 'tag',
       title: item?.title
-    })
+    }))
   }
 
   const renderItem = ({ item, section }): React.JSX.Element => {

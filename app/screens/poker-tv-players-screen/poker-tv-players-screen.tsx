@@ -7,7 +7,7 @@ import { CustomFastText, CustomFlatList, CustomImage, CustomPressable, CustomTex
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { styles } from './poker-tv-players-screen.styles.ts'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { getImage, SVGS } from '@assets'
 import * as Loader from './components/player-screen-loader'
 import { PokerTvError } from '../poker-tv-home/components'
@@ -85,12 +85,13 @@ export const PokerTvPlayersScreen: FC<PokerTvPlayersScreenProps> = observer((pro
         source: 'PokerTvPlayersScreen',
         player_name: item?.name
       })
-      navigation.navigate('PokerTvSeriesGroup', {
+      const pushAction = StackActions.push('PokerTvSeriesGroup', {
         groupId: item.id,
         title: item?.name,
         groupType: 'player',
         from: selectedTab
       })
+      navigation.dispatch(pushAction)
     }
     return (
       <CustomPressable style={styles.ItemContainer} onPress={handlePress}>

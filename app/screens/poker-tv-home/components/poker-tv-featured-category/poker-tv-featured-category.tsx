@@ -2,7 +2,7 @@ import React from 'react'
 import { CustomFastText, CustomImage, CustomLinearGradient, CustomTouchableOpacity, CustomView } from '@components'
 import { styles } from './poker-tv-featured-category.styles'
 import { colors } from '@theme'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -22,12 +22,12 @@ const CategoryItem: React.FC<{ index;category;tab;logEvent }> = ({ index, catego
   const selectedTab = store.PokerTvStore.selectedTab
   const onCategoryPress = (id: number, title: string): void => {
     logEvent?.(title)
-    navigation.navigate('PokerTvSeriesGroup', {
+    navigation.dispatch(StackActions.push('PokerTvSeriesGroup', {
       groupId: id,
       title: title,
       groupType: 'category',
       from: selectedTab
-    })
+    }))
   }
 
   return (
@@ -74,11 +74,11 @@ export const PokerTvFeaturedCategory: React.FC<PTVFeaturedCategoryProps> = obser
       section: 'Featured Category',
       section_title: title
     })
-    navigation.navigate('PokerTvCategories', {
+    navigation.dispatch(StackActions.push('PokerTvCategories', {
       categories: category,
       from: selectedTab,
       title: 'Featured Categories'
-    })
+    }))
   }
   const logEvent = (name): void => {
     trackEventCleverTap(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {

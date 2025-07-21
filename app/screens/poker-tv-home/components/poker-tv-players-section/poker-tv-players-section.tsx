@@ -1,4 +1,4 @@
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, StackActions } from '@react-navigation/native'
 import React from 'react'
 import {
   CustomFlatList,
@@ -52,7 +52,8 @@ export const PokerTvPlayers: React.FC<PokerTvPlayersProps> = observer((props) =>
     }
     if (groupId) { params.groupId = groupId}
     if (groupType) { params.groupType = groupType}
-    navigation.navigate('PokerTvPlayersScreen', params )
+    const pushAction = StackActions.push('PokerTvPlayersScreen', params)
+    navigation.dispatch(pushAction)
   }
 
   const renderItem = ({ item, index }): React.ReactElement => {
@@ -67,12 +68,13 @@ export const PokerTvPlayers: React.FC<PokerTvPlayersProps> = observer((props) =>
         player_name: item?.name,
         player_id: item?.id
       })
-      navigation.navigate('PokerTvSeriesGroup', {
+      const pushAction = StackActions.push('PokerTvSeriesGroup', {
         groupId: item.id,
         title: item?.name,
         groupType: 'player',
         from: selectedTab
       })
+      navigation.dispatch(pushAction)
     }
 
     return (

@@ -69,11 +69,13 @@ const pokerTvActions = (self) => ({
         if (section) {
           if (section === POKER_TV_SECTIONS.pokerTv) self.pokerTvSectionData = sections
           else if (section === POKER_TV_SECTIONS.learn) self.learnSectionData = sections
+          self.updateHomepageContinueWatchingData(section)
         } else {
           self.pokerTvSectionData = pokerTv
           self.learnSectionData = learn
+          self.updateHomepageContinueWatchingData('poker_tv')
+          self.updateHomepageContinueWatchingData('learn')
         }
-
         // updating the featured categories
         self.pokerTvFeaturedCategories = (self.pokerTvSectionData.find((item) => item.id === 'category') || {})?.data?.categoryData || []
         self.learnFeaturedCategories = (self.learnSectionData.find((item) => item.id === 'category') || {})?.data?.categoryData || []
@@ -358,7 +360,8 @@ const pokerTvActions = (self) => ({
             series_id: lastVideoPlayed.seriesId,
             sub_series_id: lastVideoPlayed.subSeriesId,
             video_duration_watched: lastVideoPlayed.videoDurationWatched,
-            finished_video: lastVideoPlayed.finishedVideo
+            finished_video: lastVideoPlayed.finishedVideo,
+            last_watched_timestamp: Date.now()
           }
           trackEventCleverTap(TRACK_EVENTS.WATCH_TIME_ENDED, self.rootStore.AuthStore, {
             video_name: lastVideoPlayed.videoName,
@@ -368,11 +371,19 @@ const pokerTvActions = (self) => ({
             end_time: formatSecToHMS(lastVideoPlayed.videoDurationWatched ?? 0)
           })
 
+          !payload.finished_video && self.setLastRecentVideo({
+            ...lastVideoPlayed,
+            id: payload?.video_id,
+            lastWatchedTimestamp: payload.last_watched_timestamp,
+            homeSection: self.selectedTab
+          })
+
           const response = yield Api.postVideoWatchedActivityPokerTv(payload)
           const { kind } = response
-          if (kind === 'ok') {
+          if (kind === API_OK) {
             // api success
           } else {
+            self.clearLastRecentVideo()
             // api failure
           }
         }
@@ -380,6 +391,7 @@ const pokerTvActions = (self) => ({
         self.videosWatched = {}
       }
     } catch (error) {
+      self.clearLastRecentVideo()
       Logger.log('Poker Tv post video watched error', error)
       Logger.error(JSON.stringify({ error, defaultError: 'somethingWentWrong', sentryLogText: 'postVideoWatchedActivityPokerTv' }), error)
     }
@@ -396,6 +408,7 @@ const pokerTvActions = (self) => ({
     seriesName?: string
     videoName?: string
     videoUrl?: string
+    percentageCompleted?: number
   }): void {
     if (videoData?.videoId) {
       self.videosWatched[videoData.videoId] = videoData
@@ -421,6 +434,57 @@ const pokerTvActions = (self) => ({
 
   setHasInternet: function (flag: boolean): void {
     self.hasInternet = flag
+  },
+
+  setLastRecentVideo: function (video: object): void {
+    self.lastRecentVideo = video
+  },
+
+  clearLastRecentVideo: function (): void {
+    self.lastRecentVideo = null
+  },
+
+  updateHomepageContinueWatchingData: function(section: 'poker_tv'| 'learn'): void {
+    const sectionData = section === 'learn' ? self.learnSectionData :  self.pokerTvSectionData
+    if (sectionData.length &&  self.lastRecentVideo?.homeSection === section) {
+      const clonedSectionData = [...sectionData]
+      const continueWatchingSectionIndex = clonedSectionData?.findIndex(item => item?.id === -99)
+      const continueWatchingSection = clonedSectionData[continueWatchingSectionIndex]
+      const continueWatchingVideosData = continueWatchingSection.data.subSeries[0].videos
+
+      if (self.lastRecentVideo?.id && continueWatchingVideosData?.length) {
+
+        const lastRecentVideoInHomeDataIndex = continueWatchingVideosData.findIndex(item => item?.id === self.lastRecentVideo.id)
+        const lastRecentVideoInHomeData = continueWatchingVideosData?.[lastRecentVideoInHomeDataIndex]
+
+        if (lastRecentVideoInHomeData) {
+          const isLastRecentVideoInDeviceLatest = self.lastRecentVideo?.lastWatchedTimestamp > lastRecentVideoInHomeData.lastWatchedTimestamp
+          if (isLastRecentVideoInDeviceLatest) {
+            lastRecentVideoInHomeData.videoDurationWatched = self.lastRecentVideo.videoDurationWatched
+            lastRecentVideoInHomeData.percentageCompleted = self.lastRecentVideo.percentageCompleted
+          }
+
+          const newContinueWatchingVideos = [
+            lastRecentVideoInHomeData,
+            ...continueWatchingVideosData.slice(0, lastRecentVideoInHomeDataIndex),
+            ...continueWatchingVideosData.slice(lastRecentVideoInHomeDataIndex + 1)
+          ]
+          clonedSectionData[continueWatchingSectionIndex].data.subSeries[0].videos = newContinueWatchingVideos
+        } else {
+
+          const isLastRecentVideoInDeviceLatest = self.lastRecentVideo?.lastWatchedTimestamp > continueWatchingVideosData[0]?.lastWatchedTimestamp
+          if (isLastRecentVideoInDeviceLatest) {
+            continueWatchingVideosData.unshift(self.lastRecentVideo)
+          }
+        }
+
+        if (section === 'learn') {
+          self.learnSectionData = clonedSectionData
+        } else {
+          self.pokerTvSectionData = clonedSectionData
+        }
+      }
+    }
   }
 })
 
@@ -447,6 +511,7 @@ export const PokerTvModel = types
     pokerTvHomeConfig: [],
     learnHomeConfig: [],
     buttonList: [],
-    hasInternet: false
+    hasInternet: false,
+    lastRecentVideo: null
   }))
   .actions(pokerTvActions)

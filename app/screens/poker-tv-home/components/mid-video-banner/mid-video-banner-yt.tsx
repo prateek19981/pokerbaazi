@@ -3,7 +3,7 @@ import { AppState, StyleSheet } from 'react-native'
 import { CustomView, CustomImage, CustomTouchableOpacity, Icon, CustomFastText } from '@components'
 import { palette } from '@theme'
 import { PLAYER_WIDTH, PLAYER_YT_HEIGHT, styles } from './mid-video-banner.styles'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { StackActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -34,7 +34,7 @@ export const MidBannerYT: React.FC<VideoBannerInterface> = (props) => {
       section: 'Mid Video Banner',
       section_title: props.title
     })
-    props.params?.screenName && navigation.navigate(props.params?.screenName, { ...props.params.extraParams })
+    props.params?.screenName && navigation.dispatch(StackActions.push(props.params?.screenName, { ...props.params.extraParams }))
   }
 
   const onLoad = (): void => {

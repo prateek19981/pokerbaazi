@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState, forwardRef, ForwardedRef } from 're
 import { ActivityIndicator, FlatList, Pressable, TouchableOpacity, View, AppState } from 'react-native'
 
 import RNShare from 'react-native-share'
-import { useNavigation } from '@react-navigation/core'
+import { StackActions, useNavigation } from '@react-navigation/core'
 import YoutubeIframe, { YoutubeIframeRef } from 'react-native-youtube-iframe'
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated'
 
@@ -42,12 +42,12 @@ const TagsRow: React.FC<TagsRowProps> = (props) => {
             hash_tag: item?.name
           })
 
-          item?.id && navigation.navigate('PokerTvSeriesGroup', {
+          item?.id && navigation.dispatch(StackActions.push('PokerTvSeriesGroup', {
             groupId: item?.id,
             from: selectedTab,
             groupType: 'tag',
             title: item?.name
-          })
+          }))
         }
         return (
           <CustomTouchableOpacity key={`${item?.id}-${index}`} style={styles.SingleTagContainer} onPress={onPress}>

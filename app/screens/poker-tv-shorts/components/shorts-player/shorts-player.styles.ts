@@ -3,7 +3,7 @@ import { colors, fonts, palette } from '@theme'
 import { Device } from '@utils'
 import { ViewStyle, StyleSheet, TextStyle, ImageStyle } from 'react-native'
 
-const BOTTOM_THUMBNAIL_OFFSET = 16 + (Device.windowHeight - (Device.windowWidth * 16) / 9) / 2 - Device.statusBarHeight / 2
+const BOTTOM_THUMBNAIL_OFFSET = (16 + ((Device.screenHeight - (Device.windowWidth * 16) / 9) / 2 ) - (Device.statusBarHeight / 2))
 
 export const styles = StyleSheet.create({
   WebViewContent: {

@@ -157,8 +157,12 @@ export const PokerTvSeriesGroup: React.FC<PokerTvSeriesGroupProps> = observer((p
   }
 
   const stopAppLaunchSound = async (): Promise<void> => {
-    await ExpoAudioPlayer.stop()
-    await ExpoAudioPlayer.stopAllLocalSounds()
+    try {
+      await ExpoAudioPlayer.stop()
+      await ExpoAudioPlayer.stopAllLocalSounds()
+    } catch (e) {
+      Logger.log('Error in stopping audio', JSON.stringify(e))
+    }
   }
 
   const onPressTabs = (i: number): void => {

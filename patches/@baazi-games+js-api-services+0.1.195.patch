@@ -1,0 +1,12 @@
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-home-data-v2.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-home-data-v2.ts
+index df783bb..ed4b03d 100644
+--- a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-home-data-v2.ts
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-home-data-v2.ts
+@@ -65,6 +65,7 @@ function transformVideos(videos: PokerTvVideos) {
+     isSeen: item?.is_seen,
+     publishedAt: item?.published_at,
+     isNew: !!item?.is_new,
++    lastWatchedTimestamp: item?.last_watched_timestamp || null,
+   }))
+ }
+ 

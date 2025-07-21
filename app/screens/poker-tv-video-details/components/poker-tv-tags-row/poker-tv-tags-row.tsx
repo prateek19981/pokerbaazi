@@ -1,6 +1,6 @@
 import React, {  } from 'react'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/core'
+import { StackActions, useNavigation } from '@react-navigation/core'
 import { styles } from './poker-tv-tags-row.styles'
 import { CustomText, CustomScrollView, CustomTouchableOpacity } from '@components'
 
@@ -34,13 +34,12 @@ export const TagsRow: React.FC<TagsRowProps> = observer((props) => {
             hash_tag: item?.name
           })
 
-          item?.id &&
-            navigation.navigate('PokerTvSeriesGroup', {
-              groupId: item?.id,
-              from: selectedTab,
-              groupType: 'tag',
-              title: item?.name
-            })
+          item?.id && navigation.dispatch(StackActions.push('PokerTvSeriesGroup', {
+            groupId: item?.id,
+            from: selectedTab,
+            groupType: 'tag',
+            title: item?.name
+          }))
         }
         return (
           <CustomTouchableOpacity key={`${item?.id}-${index}`} style={styles.SingleTagContainer} onPress={onPress}>

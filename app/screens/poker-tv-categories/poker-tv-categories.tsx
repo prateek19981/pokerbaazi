@@ -3,7 +3,7 @@ import { CustomFastText, CustomImage, CustomLinearGradient, CustomText, CustomTo
 import { ScrollView, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { styles } from './poker-tv-categories.styles'
 import { colors } from '@theme'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { POKER_TV_SECTIONS } from '@constants'
 
@@ -23,12 +23,12 @@ const CategoryItem = ({ index, category, isLearnCategories, logEvent }) => {
   const selectedTab = store.PokerTvStore.selectedTab
   const onCategoryPress = (id: number, title: string): void => {
     logEvent?.(title)
-    navigation.navigate('PokerTvSeriesGroup', {
+    navigation.dispatch(StackActions.push( 'PokerTvSeriesGroup', {
       groupId: id,
       title: title,
       groupType: 'category',
       from: selectedTab
-    })
+    }))
   }
 
   return (

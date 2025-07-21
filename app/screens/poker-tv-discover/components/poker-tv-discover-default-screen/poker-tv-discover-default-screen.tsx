@@ -3,7 +3,7 @@ import { Keyboard, ScrollView } from 'react-native'
 
 import { CustomFastText, CustomTouchableOpacity, CustomView } from '@components'
 import { styles } from './poker-tv-discover-default-screen.styles'
-import { useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { StaticSearchPlaceholder } from '../static-search-placeholder'
@@ -43,7 +43,7 @@ export const PokerTvDiscoverDefaultScreen: React.FC<PokerTvSearchDefaultScreenPr
       view_all: false,
       source: isLearnTab ? POKER_TV_SECTIONS.learn : POKER_TV_SECTIONS.pokerTv
     })
-    navigation.navigate('PokerTvDiscoverResults', { query })
+    navigation.dispatch(StackActions.push('PokerTvDiscoverResults', { query }))
   }
 
   return (

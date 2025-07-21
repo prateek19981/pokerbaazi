@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useRef, useState } from 'react'
 import { FlatList, ListRenderItem, RefreshControl } from 'react-native'
 import { CustomText, CustomView, PokerTvNetworkError, ScreenHeader } from '@components'
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, StackActions } from '@react-navigation/native'
 import { HEADER_HEIGHT, CARD_LAYOUT_TYPE, POKER_TV_SERIES_NAVIGATION_TYPE, SNACKBAR_STATUS, POKER_TV_TABS } from '@constants'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -154,7 +154,8 @@ export const PokerTvVideosList: React.FC<PokerTvSeriesInterface> = observer((pro
           video_category: selectedSubSeries?.title,
           video_length: item?.videoDuration
         })
-        navigation.navigate('PokerTvVideoDetails', params)
+        const pushAction = StackActions.push('PokerTvVideoDetails', params)
+        navigation.dispatch(pushAction)
       } else {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,

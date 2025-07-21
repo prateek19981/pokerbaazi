@@ -6,7 +6,7 @@ import { SVGS } from '@assets'
 import { palette } from '@theme'
 import { Logger } from '@services'
 import { styles } from './mid-video-banner.styles'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { StackActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -95,7 +95,7 @@ export const MidBannerDefault: React.FC<VideoBannerInterface> = (props) => {
       section: 'Mid Video Banner',
       section_title: props.title
     })
-    props.params?.screenName && navigation.navigate(props.params?.screenName, { ...props.params.extraParams })
+    props.params?.screenName && navigation.dispatch(StackActions.push(props.params?.screenName, { ...props.params.extraParams }))
   }
 
   Logger.log(`[pokerTv] [videoBanner] playingState ${JSON.stringify({ isMute, isPlaying })}`)
