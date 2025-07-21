@@ -1,3 +1,4 @@
+import { MY_TICKETS_MAX_BAR_HEIGHT } from '@constants'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { TextStyle, ViewStyle, ImageStyle, StyleSheet } from 'react-native'
@@ -12,7 +13,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     backgroundColor: colors.palette.white,
-    height: '78%'
+    flex: 1
   } as ViewStyle,
 
   ShimmerPlaceholder: {
@@ -24,7 +25,8 @@ export const styles = StyleSheet.create({
   ShimmerPlaceholderContainer: {
     position: 'absolute',
     backgroundColor: colors.screenBackgroundColorHigh,
-    paddingHorizontal: 20
+    paddingHorizontal: 20,
+    top: MY_TICKETS_MAX_BAR_HEIGHT + 48
   } as ViewStyle,
 
   TopContainer: {
@@ -82,7 +84,8 @@ export const styles = StyleSheet.create({
     shadowColor: colors.palette.grey200,
     shadowRadius: 4,
     shadowOpacity: 0.4,
-    borderRadius: 8
+    borderRadius: 8,
+    elevation: 2
   } as ViewStyle,
 
   LeftSection: {

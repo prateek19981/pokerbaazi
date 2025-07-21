@@ -96,10 +96,10 @@ export const TOURNEY_FILTERS = [
   { title: 'Buy In', key: 'buyIn', enabled: true, order: 1 },
   // { title: 'My Tourneys', key: 'categoryMyTourneys', enabled: true, order: 2 },
   { title: 'Featured', key: 'categoryFeatured', enabled: true, icon: images.image_filter_featured, iconStyle: { height: 18, width: 18 }, order: 3 },
-  { title: 'Upcoming', key: 'categoryUpcoming', enabled: true, order: 4 },
-  { title: 'Hide Satellites', key: 'categoryHideSatellites', enabled: true, order: 5 },
-  { title: 'Started', key: 'categoryStarted', enabled: true, order: 6 },
-  { title: 'Finished', key: 'categoryFinished', enabled: true, order: 7 }
+  { title: 'Upcoming', key: 'categoryUpcoming', enabled: true, order: 5 },
+  { title: 'Hide Satellites', key: 'categoryHideSatellites', enabled: true, order: 6 },
+  { title: 'Started', key: 'categoryStarted', enabled: true, order: 7 },
+  { title: 'Finished', key: 'categoryFinished', enabled: true, order: 8 }
 ]
 
 export const TOURNEY_FINISHED_FILTERS = [

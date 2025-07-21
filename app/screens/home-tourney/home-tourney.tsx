@@ -115,6 +115,20 @@ export const HomeTourney: FC<HomeTourneyProps> = observer((props) => {
   const showBanners = store.AppStaticConfigStore.tournamentConfig?.showBanners
 
   const { isFilterModalVisible } = store.HomeTourneysListStore
+  const { myTicketsV2Enabled } = store.AppStaticConfigStore?.myTicketsConfig || {}
+  const UPDATED_TOURNEY_FILTERS = myTicketsV2Enabled
+    ? [
+      ...TOURNEY_FILTERS,
+      {
+        title: 'My Tickets',
+        key: 'myTickets',
+        enabled: true,
+        icon: images.image_filter_my_ticket,
+        iconStyle: { height: 18, width: 18 },
+        order: 4
+      }
+    ]
+    : [...TOURNEY_FILTERS]
 
   const tooltipRef = useRef(null)
   const tourneyRef = useRef<TourneyComponentRef>(null)
@@ -277,7 +291,7 @@ export const HomeTourney: FC<HomeTourneyProps> = observer((props) => {
           <FilterButtonsNew
             filterDetails={store.HomeTourneysListStore.filterDetails}
             onViewAllFiltersPress={onViewAllFiltersPress}
-            filters={TOURNEY_FILTERS}
+            filters={UPDATED_TOURNEY_FILTERS}
             eventName={TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED}
             lobbyType={LOBBY_TYPE.TOURNEY}
           />

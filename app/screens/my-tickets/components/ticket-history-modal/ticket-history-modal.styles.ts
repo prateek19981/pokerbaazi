@@ -1,5 +1,4 @@
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
@@ -40,7 +39,8 @@ export const styles = StyleSheet.create({
 
   ListContainer: {
     paddingTop: 10,
-    marginBottom: 10
+    marginBottom: 10,
+    maxHeight: 400
   } as ViewStyle,
 
   Separator: {

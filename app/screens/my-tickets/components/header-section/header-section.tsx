@@ -10,7 +10,7 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 import { CustomImageBackground, CustomText, CustomView, CustomTouchableOpacity, Icon, ScreenHeaderScrollable } from '@components'
 import { config } from '@config'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { HEADER_HEIGHT, MY_TICKETS_ACTIVE_TAB, MY_TICKETS_MAX_BAR_HEIGHT } from '@constants'
+import { HEADER_HEIGHT, MY_TICKETS_MAX_BAR_HEIGHT } from '@constants'
 
 interface HeaderSectionProps {
   heading: string
@@ -23,10 +23,6 @@ export const HeaderSection: React.FC<HeaderSectionProps> = observer(({ heading, 
 
   const navigation = useNavigation()
   const store = useStores()
-
-  const { activeTab, activeFilteredTickets, pastFilteredTickets } = store.UserTicketsV2Store
-
-  const isScrollEnable = (activeFilteredTickets?.length > 2 && activeTab === MY_TICKETS_ACTIVE_TAB.CURRENT) || (pastFilteredTickets?.length > 2 && activeTab === MY_TICKETS_ACTIVE_TAB.PAST)
 
   const openWebview = (): void => {
     trackEventCleverTap(TRACK_EVENTS.MY_TICKETS_HOME_QUESTION_MARK_CLICKED, store.AuthStore)
@@ -46,13 +42,12 @@ export const HeaderSection: React.FC<HeaderSectionProps> = observer(({ heading, 
   }
 
   const largeHeaderStyle = useAnimatedStyle(() => {
-    const scroll = isScrollEnable ? scrollY.value : 0
-    const clampedScroll = Math.min(Math.max(scroll, 0), MY_TICKETS_MAX_BAR_HEIGHT - HEADER_HEIGHT)
+    const clampedScroll = Math.min(Math.max(scrollY.value || 0, 0), MY_TICKETS_MAX_BAR_HEIGHT - HEADER_HEIGHT)
 
     return {
       height: MY_TICKETS_MAX_BAR_HEIGHT,
       transform: [
-        { translateY: - clampedScroll }
+        { translateY: -clampedScroll }
       ]
     }
   })
@@ -67,11 +62,11 @@ export const HeaderSection: React.FC<HeaderSectionProps> = observer(({ heading, 
         onBackButtonPress={onBackButtonPress}
         fadeTitleOnScroll={true}
         fadeBackground={true}
-        scrollableHeaderBackgroundStyle={{ backgroundColor: isScrollEnable ? colors.palette.blue04 : colors.palette.transparent }}
-        containerBackgroundColor={isScrollEnable ? colors.palette.blue04 : colors.palette.transparent}
-        title={isScrollEnable ? 'My Tickets' : ''}
+        scrollableHeaderBackgroundStyle={{ backgroundColor: colors.palette.blue04 }}
+        containerBackgroundColor={ colors.palette.blue04}
+        title={'My Tickets'}
       />
-      <Animated.View style={largeHeaderStyle}>
+      <Animated.View style={[largeHeaderStyle, styles.Container]}>
         <CustomImageBackground source={getImage('image_active_tickets_bg')} style={styles.MainContainer} resizeMode="cover">
           <CustomView style={styles.BodyStyle}>
             <CustomText style={styles.Heading}>{heading}</CustomText>

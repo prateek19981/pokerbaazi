@@ -5,7 +5,6 @@ import React, { forwardRef, JSX, useCallback, useRef } from 'react'
 import { styles } from './ticket-history-modal.styles'
 import { FlatList } from 'react-native'
 import { translate } from '@translate'
-import { Device } from '@utils'
 
 interface TicketHistoryPayload {
   ticketHistory: MyTicketsHistoryProp[]
@@ -62,7 +61,7 @@ const ModalComponent = forwardRef<SwipeModalRef, TicketHistoryProps>((props, ref
           <CustomFastText style={styles.ModalHeaderTitle}>{translate('myTickets.ticketHistory')}</CustomFastText>
           <CustomFastText style={styles.SourceText}>Source: {data?.source}</CustomFastText>
         </CustomView>
-        <CustomView style={[styles.ListContainer, { maxHeight: Device.screenWidth / 1.18, height: data?.ticketHistory?.length * 110 }]}>
+        <CustomView style={styles.ListContainer}>
           <FlatList
             data={data?.ticketHistory}
             renderItem={renderHistoryCard}

@@ -2511,6 +2511,7 @@ export const remoteImageMap: Record<string, { uri: string } | null> = {
   'image_filter_fast': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-fast.webp`),
   'image_filter_aof': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-aof.webp`),
   'image_filter_featured': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-featured.webp`),
+  'image_filter_my_ticket': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-nudge.webp`),
   'image_filter_finished': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-finished.webp`),
   'image_filter_started': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-started.webp`),
   'image_filter_satellite': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/filter-buttons-new/filter-icon-satellite.webp`),

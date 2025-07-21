@@ -2,8 +2,10 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { MY_TICKETS_MAX_BAR_HEIGHT, MY_TICKETS_TOP_PADDING, MY_TICKETS_PADDING_RATIO } from '@constants'
 
 const IMAGE_SIZE = 16
+const Z_INDEX_FILTER_SEARCH = 2
 
 export const styles = StyleSheet.create({
 
@@ -12,16 +14,35 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white
   } as ViewStyle,
 
+  MarginTop: {
+    marginTop: MY_TICKETS_MAX_BAR_HEIGHT
+  } as ViewStyle,
+
+  TicketImage: {
+    width: IMAGE_SIZE * 7,
+    height: IMAGE_SIZE * 7
+  } as ImageStyle,
+
   ShimmerPlaceholder: {
     width: Device.screenWidth - 40,
     borderRadius: 16,
     marginVertical: 8
   } as ViewStyle,
 
+  FilterAndSearch: {
+    position: 'absolute',
+    top: MY_TICKETS_MAX_BAR_HEIGHT + 24,
+    paddingTop: MY_TICKETS_PADDING_RATIO * 2,
+    paddingBottom: MY_TICKETS_PADDING_RATIO / 2,
+    zIndex: Z_INDEX_FILTER_SEARCH,
+    backgroundColor: colors.palette.white
+  } as ViewStyle,
+
   ShimmerPlaceholderContainer: {
     position: 'absolute',
     backgroundColor: colors.screenBackgroundColorHigh,
-    paddingHorizontal: 20
+    paddingHorizontal: 20,
+    paddingTop: MY_TICKETS_MAX_BAR_HEIGHT + 48
   } as ViewStyle,
 
   Separator: {
@@ -30,13 +51,12 @@ export const styles = StyleSheet.create({
 
   List: {
     flexGrow: 1,
-    paddingBottom: 60
+    paddingBottom: 60,
+    paddingTop: MY_TICKETS_MAX_BAR_HEIGHT + MY_TICKETS_TOP_PADDING
   } as ViewStyle,
 
   ListContainer: {
-    flex: 1,
-    marginBottom: 10,
-    paddingBottom: 60
+    flex: 1
   } as ViewStyle,
 
   SectionContainer: {

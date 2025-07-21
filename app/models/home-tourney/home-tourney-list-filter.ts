@@ -1,6 +1,7 @@
 import { checkUpcomingTourney } from '@baazi-games/js-common-utils'
 import { GAME_ID, LOBBY_TYPE, TOURNEY_LIST_STATUS, TOURNEY_LISTING_STATUS } from '@constants'
 import { Instance, types } from 'mobx-state-tree'
+import { StoreRef } from '../root-store/init-store'
 
 const buyInLow = { min: 0, max: 100 }
 const buyInMid = { min: 100, max: 1000 }
@@ -32,6 +33,7 @@ export const defaultTourneyFilterValues = {
   formatLiveTournaments: false,
 
   categoryFeatured: false,
+  myTickets: false,
   categoryUpcoming: false,
   categoryHideSatellites: false,
   categoryStarted: false,
@@ -67,6 +69,7 @@ export const HomeTourneyFilterModel = types
 
     categoryFeatured: false,
     categoryUpcoming: false,
+    myTickets: false,
     categoryHideSatellites: false,
     categoryStarted: false,
     categoryFinished: false,
@@ -100,6 +103,11 @@ export const HomeTourneyFilterModel = types
     },
     get isFeaturedFilterEnabled(): boolean {
       return self.categoryFeatured
+    },
+
+    get isMyTicketsFilterEnabled(): boolean {
+      const isEnabled = StoreRef.store?.AppStaticConfigStore.myTicketsConfig?.myTicketsV2Enabled || false
+      return self.myTickets && isEnabled
     },
     get isHideSatellitesFilterEnabled(): boolean {
       return self.categoryHideSatellites
@@ -168,6 +176,14 @@ export const HomeTourneyFilterModel = types
       return true
     },
 
+    getMyTicketsFilteredResult(item: TourneyType): boolean {
+      const allActiveTickets = StoreRef.store?.UserTicketsV2Store?.activeTickets ?? []
+      const allEligibleTourneys = allActiveTickets.flatMap(ticket => ticket.eligibleTournaments || [])
+      const matchedTourney = allEligibleTourneys.find(t => t.tourneyId === item.tourneyId)
+
+      return Boolean(matchedTourney)
+    },
+
     getHideSatellitesFilteredResult(item: TourneyType): boolean {
       if (self.categoryHideSatellites) {
         return !item.isSatellite
@@ -212,6 +228,7 @@ export const HomeTourneyFilterModel = types
       self.categoryStarted && counter++
       self.categoryFinished && counter++
       self.categoryHideSatellites && counter++
+      self.myTickets && counter++
       return counter
     }
   }))
@@ -242,6 +259,7 @@ export const HomeTourneyFilterModel = types
       const isFormatFilterEnabled = self.isFormatFilterEnabled
       const isCategoryFilterEnabled = self.isCategoryFilterEnabled
       const isFeaturedFilterEnabled = self.isFeaturedFilterEnabled
+      const isMyTicketsFilterEnabled = self.isMyTicketsFilterEnabled
       const isHideSatellitesFilterEnabled = self.isHideSatellitesFilterEnabled
       const isBuyInFilterEnabled = self.isBuyInFilterEnabled
       const isSearchFilterEnabled = self.isSearchFilterEnabled
@@ -254,6 +272,7 @@ export const HomeTourneyFilterModel = types
         if (isAllowed && isFormatFilterEnabled && !onlyCompleted && !isFreeRolls) isAllowed = self.getFormatFilteredResult(item)
         if (isAllowed && isCategoryFilterEnabled && !onlyCompleted) isAllowed = self.getCategoryFilteredResult(item)
         if (isAllowed && isFeaturedFilterEnabled) isAllowed = self.getFeaturedFilteredResult(item)
+        if (isAllowed && isMyTicketsFilterEnabled) isAllowed = self.getMyTicketsFilteredResult(item)
         if (isAllowed && isHideSatellitesFilterEnabled && !isFreeRolls) isAllowed = self.getHideSatellitesFilteredResult(item)
         if (isAllowed && isBuyInFilterEnabled && !isFreeRolls) isAllowed = self.getBuyInFilteredResult(item)
         if (isAllowed && isSearchFilterEnabled) isAllowed = self.getSearchFilteredResult(item)

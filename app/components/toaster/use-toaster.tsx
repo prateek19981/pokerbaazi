@@ -3,11 +3,11 @@ import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 
-import { BottomSheetDialog, BottomSheetDialogProps, Dialog, DialogProps, DialogWithView, DialogWithViewProps, Notification, NotificationDataType, Snackbar, SnackbarProps } from './component'
+import { BottomSheetDialog, BottomSheetDialogProps, Dialog, DialogProps, DialogWithView, DialogWithViewProps, MyTicketsNudge, Notification, NotificationDataType, Snackbar, SnackbarProps } from './component'
 
 export const Toaster = observer(() => {
   const store = useStores()
-  const { snackbars, dialogs, dialogsWithView, notifications, bottomSheetDialogs } = store.ToasterStore
+  const { snackbars, dialogs, dialogsWithView, notifications, bottomSheetDialogs, myTicketsNudge  } = store.ToasterStore
   return (
     <>
       {snackbars.map((snackbar: SnackbarProps) => (
@@ -22,6 +22,9 @@ export const Toaster = observer(() => {
       {notifications.map((notification: NotificationDataType) => (
         <Notification key={notification.messageId} notificationData={notification} />
       ))}
+      {
+        myTicketsNudge && <MyTicketsNudge />
+      }
       {bottomSheetDialogs.map((dialog: BottomSheetDialogProps) => (
         <BottomSheetDialog key={dialog.id} onClose={() => store.ToasterStore.removeBottomSheetDialog(dialog.id)} {...dialog} />
       ))}

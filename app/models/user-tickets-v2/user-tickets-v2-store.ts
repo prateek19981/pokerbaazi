@@ -135,7 +135,7 @@ const ticketActions = (self) => ({
       return { status: 'success', ticketData: data }
     } catch (error) {
       Logger.error(`MyTicketsV2Store::updateTicketRefundStatus - Error in updating Refund Data: ${error}`, error)
-      return { status: 'failure', ticketData: [] }
+      return { status: 'failure', ticketData: {} as MyTicketsGroupTicketType }
     }
   }),
 
@@ -345,10 +345,12 @@ export const UserTicketsV2Modal = types
       const dateRange = self.pastFilters[MY_TICKETS_FILTER_TYPE.DATE_RANGE]
       const source = self.pastFilters[MY_TICKETS_FILTER_TYPE.SOURCE]
       const type = self.pastFilters[MY_TICKETS_FILTER_TYPE.TYPE]
+      const sort = self.pastFilters[MY_TICKETS_FILTER_TYPE.SORT]
 
       if (dateRange !== DEFAULT_PAST_FILTERS[MY_TICKETS_FILTER_TYPE.DATE_RANGE]) count++
       if (source !== DEFAULT_PAST_FILTERS[MY_TICKETS_FILTER_TYPE.SOURCE]) count++
       if (type !== DEFAULT_PAST_FILTERS[MY_TICKETS_FILTER_TYPE.TYPE]) count++
+      if (sort !== DEFAULT_PAST_FILTERS[MY_TICKETS_FILTER_TYPE.SORT]) count++
 
       const buyIn = self.pastFilters[MY_TICKETS_FILTER_TYPE.BUY_IN] || {}
 

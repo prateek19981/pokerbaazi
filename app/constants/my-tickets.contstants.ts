@@ -159,6 +159,7 @@ export interface MyTicketsRefundConfig {
   code: ResponseType | string
   numberOfTickets: number
   totalAmount: number | string
+  showViewPastBtn: boolean
 }
 
 export interface TicketDetailsParams {
@@ -300,11 +301,22 @@ export const MY_TICKETS_SORT_FILTER: MyTicketFilterType[] = [
   },
   {
     key: MY_TICKET_SORT_FILTER_OPTIONS.EXPIRY_NEWEST,
-    title: 'Expiry: Newest First'
+    title: 'Expiring Soon'
   },
   {
     key: MY_TICKET_SORT_FILTER_OPTIONS.EXPIRY_OLDEST,
-    title: 'Expiry: Oldest First'
+    title: 'Expiring Later'
+  }
+]
+
+export const MY_TICKETS_PAST_SORT_FILTER: MyTicketFilterType[] = [
+  {
+    key: MY_TICKET_SORT_FILTER_OPTIONS.BUY_IN_LOW_TO_HIGH,
+    title: 'Buy In: Low to High'
+  },
+  {
+    key: MY_TICKET_SORT_FILTER_OPTIONS.BUY_IN_HIGH_TO_LOW,
+    title: 'Buy In: High to Low'
   }
 ]
 

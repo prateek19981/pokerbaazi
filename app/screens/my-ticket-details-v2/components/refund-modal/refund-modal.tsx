@@ -138,11 +138,14 @@ const RefundModalComponent = forwardRef<SwipeModalRef, IRefundModal>((props, ref
       ticketRefundCount: refundData.noOfTickets
     }
     const res = await store.UserTicketsV2Store.updateTicketRefundStatus(payload)
+    const { totalTicketCount: totalCount, usedTicketCount: usedCount, refundedTicketCount: refundedCount, expiredTicketCount: expiredCount } = res.ticketData
+    const showBtn = totalCount === (usedCount + refundedCount + expiredCount)
     hide()
     onUpdate({
       code: res.status as MyTicketsResponseType,
       numberOfTickets: refundData.noOfTickets,
-      totalAmount: refundData.refundAmount
+      totalAmount: refundData.refundAmount,
+      showViewPastBtn: showBtn
     })
     setTimeout(() => {
       setLoading(false)

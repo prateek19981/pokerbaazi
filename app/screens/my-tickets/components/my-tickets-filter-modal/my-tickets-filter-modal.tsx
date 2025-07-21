@@ -97,7 +97,7 @@ const FilterModalComponent = observer(forwardRef<SwipeModalRef, IFilterModal>((p
     const newLabel = key === MY_TICKETS_FILTER_TYPE.DATE_RANGE ? timeKey : label
     return (
       <CustomTouchableOpacity
-        key={key}
+        key={`filter-${newLabel}`}
         onPress={() => setFilterColumn(key)}
         style={[styles.FilterHeading, isSelected && styles.SelectedFilter]}
       >
@@ -165,7 +165,7 @@ const FilterModalComponent = observer(forwardRef<SwipeModalRef, IFilterModal>((p
     const isSelected = key === filterValues[filterColumn]
 
     return (
-      <CustomView key={key}>
+      <CustomView key={`filter-row-${item}-${index}`}>
         <CustomTouchableOpacity
           onPress={() => onClickFilterRow(item)}
           style={[styles.FilterRow, index !== length - 1 && styles.BottomBorder]}

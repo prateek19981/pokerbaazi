@@ -6,10 +6,10 @@ import {
   CustomImage,
   CustomTicketCard,
   FilterSearchInput,
-  CustomReanimatedLinearGradient,
   CustomShimmerPlaceholder,
   ReanimatedFlatList,
-  CustomFastText
+  CustomFastText,
+  CustomLinearGradient
 } from '@components'
 import { colors } from '@theme'
 import { getImage } from '@assets'
@@ -18,11 +18,10 @@ import { DATE_FORMAT, getFormattedDate, TicketListType } from '@services'
 import { styles } from './active-tickets.styles'
 import { MyTicketsFilter } from '../my-tickets-filter'
 import { EmptyComponent } from '../../../my-ticket-details-v2/components'
-import { MY_TICKETS_FILTER_TYPE, MY_TICKETS_SECTION_TYPE, MY_TICKETS_ACTIVE_TAB, MyTicketsActiveTicketGroup, MY_TICKETS_FILTER_TICKET_TYPE, MyTicketsOpenFilterType } from '@constants'
+import { MY_TICKETS_FILTER_TYPE, MY_TICKETS_SECTION_TYPE, MyTicketsActiveTicketGroup, MY_TICKETS_FILTER_TICKET_TYPE, MyTicketsOpenFilterType, MY_TICKETS_MAX_BAR_HEIGHT, HEADER_HEIGHT } from '@constants'
 import { observer } from 'mobx-react-lite'
-import { useAnimatedScrollHandler } from 'react-native-reanimated'
-import { useScroll } from '../../hooks/scroll-context'
-import { FlatList, Keyboard } from 'react-native'
+import { NativeScrollEvent, FlatList, Keyboard, NativeSyntheticEvent } from 'react-native'
+import Reanimated, { SharedValue, useAnimatedStyle, withTiming } from 'react-native-reanimated'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { translate } from '@translate'
 export interface FilterType {
@@ -31,11 +30,9 @@ export interface FilterType {
 }
 
 export interface ActiveTicketProps {
-  route: {
-    params: {
-      openFilterModal: (type: MyTicketsOpenFilterType) => void
-    }
-  }
+  openFilterModal: (type: MyTicketsOpenFilterType) => void
+  onScrollListener: (e: NativeSyntheticEvent<NativeScrollEvent>) => void
+  scrollY: SharedValue<number>
 }
 
 const GRADIENT_START = { x: 0, y: 0 }
@@ -43,19 +40,22 @@ const GRADIENT_END = { x: 1, y: 0 }
 const OTHER_CONTAINER_GRADIENT_COLORS = [colors.palette.blueF4, colors.palette.blueF4F]
 const EXPIRE_SOON_GRADIENT_COLORS = [colors.palette.redFAF3, colors.palette.redFAF300]
 
-export const TabActiveTickets: React.FunctionComponent<ActiveTicketProps> = observer(({ route }) => {
-  const { openFilterModal } = route?.params || {}
+export const TabActiveTickets: React.FunctionComponent<ActiveTicketProps> = observer((props) => {
+  const { openFilterModal, onScrollListener, scrollY } = props
   const store = useStores()
-  const { setActiveTicketDetailId, setActiveTab, activeFilteredTickets, activeTickets } = store.UserTicketsV2Store || {}
+  const { setActiveTicketDetailId, activeFilteredTickets, activeTickets } = store.UserTicketsV2Store || {}
   const navigation = useNavigation()
-  const isFocused = useIsFocused()
   const [loading, setLoading] = useState(true)
-  const { scrollY } = useScroll()
   const listRef = useRef<FlatList>(null)
+  const isFocused = useIsFocused()
 
   useEffect(() => {
-    if (isFocused) {
-      setActiveTab(MY_TICKETS_ACTIVE_TAB.CURRENT)
+    store.UserTicketsV2Store.getPastTickets()
+  }, [])
+
+  useEffect(() => {
+    if ( isFocused) {
+      scrollY.value = withTiming(0, { duration: 200 })
     }
   }, [isFocused])
 
@@ -74,12 +74,6 @@ export const TabActiveTickets: React.FunctionComponent<ActiveTicketProps> = obse
     })
   }
 
-  const onScroll = useAnimatedScrollHandler({
-    onScroll: (event) => {
-      scrollY.value = event.contentOffset.y
-    }
-  })
-
   const handleSearch = (text: string): void => {
     trackEventCleverTap(TRACK_EVENTS.MY_TICKETS_SEARCH_CLICKED, store.AuthStore)
     store.UserTicketsV2Store.setActiveFilters({ [MY_TICKETS_FILTER_TYPE.SEARCH_TEXT]: text || '' })
@@ -91,7 +85,7 @@ export const TabActiveTickets: React.FunctionComponent<ActiveTicketProps> = obse
 
     return isExpireSoon || isOtherTourney
       ? (
-        <CustomReanimatedLinearGradient
+        <CustomLinearGradient
           start={GRADIENT_START}
           end={GRADIENT_END}
           colors={isExpireSoon ? EXPIRE_SOON_GRADIENT_COLORS : OTHER_CONTAINER_GRADIENT_COLORS}
@@ -103,11 +97,11 @@ export const TabActiveTickets: React.FunctionComponent<ActiveTicketProps> = obse
             resizeMode="contain"
           />
           <CustomText style={styles.OtherTourneyText}>{isExpireSoon ? 'About to expire' : 'Other available tickets'}</CustomText>
-        </CustomReanimatedLinearGradient>
+        </CustomLinearGradient>
       )
       : (
         <CustomView style={styles.TourneyCardWrapper}>
-          <CustomTicketCard key={index} {...item} ticketStatus={TicketListType.ACTIVE} onNavigate={() => onPress(item)} />
+          <CustomTicketCard key={`${index} - ${item?.title}`} {...item} ticketStatus={TicketListType.ACTIVE} onNavigate={() => onPress(item)} />
         </CustomView>
       )
   }, [])
@@ -116,6 +110,7 @@ export const TabActiveTickets: React.FunctionComponent<ActiveTicketProps> = obse
 
   const ListEmptyComponent = (): JSX.Element => (
     <CustomView style={styles.EmptyView}>
+      <CustomImage source={getImage('image_empty_section')} resizeMode="contain" style={styles.TicketImage} />
       <CustomFastText style={styles.NoResults}>{translate('myTickets.noResultsFound')}</CustomFastText>
     </CustomView>
   )
@@ -148,15 +143,22 @@ export const TabActiveTickets: React.FunctionComponent<ActiveTicketProps> = obse
     }, [])
   )
 
+  const translateStyle = useAnimatedStyle(() => {
+    const clampedScroll = Math.min(Math.max(scrollY.value || 0, 0), MY_TICKETS_MAX_BAR_HEIGHT - HEADER_HEIGHT)
+    return {
+      transform: [{ translateY: -clampedScroll }]
+    }
+  })
+
   if (loading) {
     return <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
   }
 
   return (
     <CustomView style={styles.Container}>
-      {activeTickets?.length
+      {activeTickets?.length > 0
         ? (
-          <>
+          <Reanimated.View style={[translateStyle, styles.FilterAndSearch]}>
             <MyTicketsFilter filters={MY_TICKETS_FILTER_TICKET_TYPE} type={MyTicketsOpenFilterType.ACTIVE} openFilters={() => {
               Keyboard.dismiss()
               openFilterModal(MyTicketsOpenFilterType.ACTIVE)
@@ -165,7 +167,7 @@ export const TabActiveTickets: React.FunctionComponent<ActiveTicketProps> = obse
               <FilterSearchInput onSearchFilter={handleSearch} placeholder={'Search Tickets'} />
             </CustomView>
 
-          </>
+          </Reanimated.View>
         )
         : null}
       <CustomView style={styles.ListContainer}>
@@ -174,17 +176,23 @@ export const TabActiveTickets: React.FunctionComponent<ActiveTicketProps> = obse
             <ReanimatedFlatList
               ref={listRef}
               data={sortedList}
-              onScroll={onScroll}
-              keyExtractor={(item) => `ticket-${item.ticketGroupId}`}
+              onScroll={onScrollListener}
               renderItem={renderItem}
               contentContainerStyle={styles.List}
               showsVerticalScrollIndicator={false}
               ItemSeparatorComponent={ItemSeparator}
               ListEmptyComponent={ListEmptyComponent}
+              decelerationRate={0.8}
+              scrollEventThrottle={16}
+              initialNumToRender={6}
+              maxToRenderPerBatch={6}
+              updateCellsBatchingPeriod={6}
+              windowSize={2}
+              keyExtractor={(item, index) => `${item?.title}-${index}`}
             />
           )
           : (
-            <EmptyComponent title={translate('myTickets.noActiveTickets')} subTitle={translate('myTickets.noPastTicketsDesc')} showNavigationOptions={true} />
+            <EmptyComponent title={translate('myTickets.noActiveTickets')} subTitle={translate('myTickets.noPastTicketsDesc')} showNavigationOptions={true} viewStyle={styles.MarginTop} />
           )}
       </CustomView>
     </CustomView>

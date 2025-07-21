@@ -178,6 +178,14 @@ const toasterActions = (self) => ({
     self.addNotification(notificationData)
   },
 
+  showMyTicketsNudge: () => {
+    self.myTicketsNudge = true
+  },
+
+  removeMyTicketsNudge: () => {
+    self.myTicketsNudge = false
+  },
+
   showDialogWithView: (data: DialogWithViewData, option: DialogWithViewOptions = {}) => {
     let { header, note } = data || {}
     const { status, buttons, style = {}, dynamicValues = {}, renderCustomView = null } = data || {}
@@ -274,7 +282,7 @@ const toasterActions = (self) => ({
     const activeTable = self.rootStore?.PokerTables?.activeTable?.c?.gameState
     const { blackListingScreens, enable } = self.rootStore?.AppStaticConfigStore?.tourneyNotificationConfig || {}
 
-    Logger.log('showTourneyNotification', {data, currentRoute, activeTable, blackListingScreens})
+    Logger.log('showTourneyNotification', { data, currentRoute, activeTable, blackListingScreens })
 
     if (self.tourneyNotification.messageId === messageId &&
       self.tourneyNotification.notification_trigger_time === notification_trigger_time) return ''
@@ -305,6 +313,7 @@ export const ToasterModel = types.model('ToasterStore')
     dialogs: [],
     dialogsWithView: [],
     notifications: [],
+    myTicketsNudge: false,
     bottomSheetDialogs: [],
     tourneyNotification: {} as TourneyNotificationType
   }))

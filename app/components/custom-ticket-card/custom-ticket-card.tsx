@@ -12,8 +12,6 @@ import { styles } from './custom-ticket-card.styles'
 import { colors } from '@theme'
 import { MY_TICKETS_SOURCE_LABEL, MY_TICKETS_TICKET_SOURCE, TOURNEY_LISTING_STATUS, MyTicketsGroupTicketType, TICKET_TYPE } from '@constants'
 import { CustomImage, CustomText, CustomPressable, CustomView, Icon } from '@components'
-import { useStores } from '@models'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 interface CustomTicketCardProps extends MyTicketsGroupTicketType {
   onNavigate: () => void
@@ -53,7 +51,6 @@ export const CustomTicketCard = memo((props: CustomTicketCardProps): JSX.Element
     ticketHistory
   } = props
 
-  const store = useStores()
   const remainingTicketCount = (totalTicketCount ?? 0) - ((usedTicketCount ?? 0) + (refundedTicketCount ?? 0) + (expiredTicketCount ?? 0))
   const ticketInfoText =  remainingTicketCount !== totalTicketCount
     ? `${remainingTicketCount}/${totalTicketCount} Tickets remaining`
@@ -158,7 +155,7 @@ export const CustomTicketCard = memo((props: CustomTicketCardProps): JSX.Element
           <CustomView style={styles.TicketBodyLeft}>
             <CustomImage style={styles.TicketIcon} source={ticketType === TICKET_TYPE.TICKET_TYPE_PSL ? getImage('image_psl_icon') : getImage('default_tourney_icon')} />
             <CustomView style={styles.TicketBodyTextWrap}>
-              <CustomText style={styles.TicketBodyTitle}>{title}</CustomText>
+              <CustomText style={styles.TicketBodyTitle}>{ticketType === TICKET_TYPE.TICKET_TYPE_PSL ? 'PSL Qualifier Tickets' : title}</CustomText>
               {isActiveTicket && !isGroupTicket
                 ?  (
                   <CustomText style={[styles.TicketBodySubtitle, isEnded ? styles.EndedText :  isLateReg ? styles.LateRegColor : {}]}>

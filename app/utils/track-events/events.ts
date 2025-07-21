@@ -767,7 +767,6 @@ export const TRACK_EVENTS = {
   MY_TICKETS_NUDGE_CLICKED: 'ticket_nudge_clicked',
   MY_TICKETS_HOMEPAGE_CLICKED: 'ticket_homepage_clicked',
   MY_TICKETS_HOME_QUESTION_MARK_CLICKED: 'ticket_home_question_mark_clicked',
-  MY_TICKETS_TAB_CLICKED: 'ticket_tabs_clicked',
   MY_TICKETS_FILTERS_CLICKED: 'ticket_filters_clicked',
   MY_TICKETS_FILTERS_APPLIED: 'ticket_filters_applied',
   MY_TICKETS_SEARCH_CLICKED: 'ticket_search_clicked',

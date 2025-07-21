@@ -6,7 +6,7 @@ import { getImage } from '@assets'
 import { RemainingTime } from '..'
 import { styles } from './ticket-details.styles'
 import { InfoSection, InfoSectionType, HorizontalLine } from './components'
-import { GAME_LIST_TYPE, LOBBY_TYPE, MY_TICKETS_SOURCE_LABEL, TOURNEY_LISTING_STATUS, TourneyDetailsTabName, MyTicketsActiveTicketGroup, TicketDetailsParams } from '@constants'
+import { GAME_LIST_TYPE, LOBBY_TYPE, MY_TICKETS_SOURCE_LABEL, TOURNEY_LISTING_STATUS, TourneyDetailsTabName, MyTicketsActiveTicketGroup, TicketDetailsParams, MY_TICKETS_TICKET_TYPE, TICKET_TYPE } from '@constants'
 import Animated, { useSharedValue, useAnimatedStyle, withTiming, LinearTransition, FadeIn, FadeOut } from 'react-native-reanimated'
 import {
   CustomFastText,
@@ -204,7 +204,6 @@ export const TabTicketsDetails: React.FunctionComponent<TicketDetailsProps> = ob
       UserTicketsV2Store.updateRefundableInfoCount()
       animationProgress.value = withTiming(0, { duration: 300 })
     }
-
     return (
       <Animated.View entering={FadeIn.springify()} exiting={FadeOut.springify()} style={styles.ListHeaderWrapper}>
         {infoType !== null
@@ -216,7 +215,13 @@ export const TabTicketsDetails: React.FunctionComponent<TicketDetailsProps> = ob
           : null}
 
         <CustomView style={styles.SourceContainer}>
-          <CustomFastText style={styles.SourceText}>{`Source: ${MY_TICKETS_SOURCE_LABEL[source]}`}</CustomFastText>
+          {item?.ticketType === TICKET_TYPE.TICKET_TYPE_PSL
+            ? (
+              <CustomFastText style={styles.SourceText}>{'Source: PSL'}</CustomFastText>
+            )
+            : (
+              <CustomFastText style={styles.SourceText}>{`Source: ${MY_TICKETS_SOURCE_LABEL[source]}`}</CustomFastText>
+            )}
         </CustomView>
         <CustomView style={styles.PlayTourneyWrapper}>
           <CustomView>
@@ -242,8 +247,9 @@ export const TabTicketsDetails: React.FunctionComponent<TicketDetailsProps> = ob
   }
 
   const FooterComponent = (): JSX.Element | null => {
+    const infoType = getInfoType(item, remainingTicketCount)
     if (!item.isRefundable) return null
-    const isValid = !isOtherTournamentPlayable || isActiveBtn
+    const isValid = !isOtherTournamentPlayable || isActiveBtn || infoType === InfoSectionType.USED
     return (
       <CustomView style={styles.ListFooterWrapper}>
         <CustomView style={styles.SeparatorSection}>
@@ -253,7 +259,7 @@ export const TabTicketsDetails: React.FunctionComponent<TicketDetailsProps> = ob
         </CustomView>
         <CustomPressable
           style={[styles.OtherTournamentsCTA, isValid && styles.DisabledCTA]}
-          disabled={!isOtherTournamentPlayable || isActiveBtn}
+          disabled={isValid}
           onPress={navigateToOtherTourney}
         >
           <CustomView style={styles.CTALeftSection}>

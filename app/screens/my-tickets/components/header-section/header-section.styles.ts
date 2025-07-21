@@ -5,6 +5,12 @@ import { HEADER_HEIGHT } from '@constants'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
+
+  Container: {
+    position: 'absolute',
+    top: 0
+  } as ViewStyle,
+
   MainContainer: {
     alignItems: 'center',
     justifyContent: 'flex-end',

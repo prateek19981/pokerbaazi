@@ -23,7 +23,7 @@ import {
   TRACE_TYPE,
   trackScreenView
 } from '@utils'
-import { useStores } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { CleverTap, getFirebaseNotificationToken, Logger, PubSubService, RNChangeIconService } from '@services'
@@ -54,7 +54,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const isInitialDataFetched = useRef(false)
   const isExitingApp = useRef(false)
   const isFocused = useIsFocused()
-  const { homeMusicConfig, fullHomeConfig, missionsConfig } = store.AppStaticConfigStore
+  const { homeMusicConfig, fullHomeConfig, missionsConfig, myTicketsConfig } = store.AppStaticConfigStore
   const homeConfigTheme = fullHomeConfig?.homeConfig?.theme?.lightTheme || {}
   const { isBiometricVerified } = store.BiometricsStore
   const { isTournamentsDataAvailable } = store.TrophyCabinetStore
@@ -307,8 +307,13 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         // subscribe Centrifuge notification
         PubSubService.subscribeEvent('common:pb_app_notifications', ({ data }) => store.ToasterStore.showTourneyNotification(data))
         PubSubService.subscribeEvent(`in_app_notifications:TK#${userId}`, ({ data }) => {
-          if (data.userId === userId) {
+          if (data.userId === userId && myTicketsConfig?.myTicketsV2Enabled) {
             store.UserTicketsV2Store.updateNewTicketNudge(true)
+            const isActive = store.PokerTables?.activeTable?.isActive
+            if (isActive) {
+              store.ToasterStore.showMyTicketsNudge()
+            }
+
           }
         })
       } catch (error) {

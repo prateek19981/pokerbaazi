@@ -498,6 +498,11 @@ export enum PSLHomeTabName {
   League = 'Matches',
 }
 
+export enum MyTicketsTabName {
+  ActiveTicketsTab = 'Active Tickets',
+  PastTicketsTab = 'Past Tickets'
+}
+
 export interface IPSLHomeTabs {
   name: PSLHomeTabName
   component: FC<PSLTabScreenProps>
@@ -509,6 +514,8 @@ export const MY_TICKETS_MAX_BAR_HEIGHT = 240
 export const TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT = 100
 export const TOURNEY_DETAILS_TAB_OUTER_HEIGHT = 56
 export const TOURNEY_DETAILS_TAB_INNER_HEIGHT = 32
+export const MY_TICKETS_PADDING_RATIO = 10
+export const MY_TICKETS_TOP_PADDING = 155
 export const TOURNEY_DETAILS_SCREENS_PADDING = HEADER_HEIGHT + TOURNEY_DETAILS_TAB_OUTER_HEIGHT
 export const TOURNEY_DETAILS_DETAILS_PADDING = HEADER_HEIGHT + TOURNEY_DETAILS_NAME_CONTAINER_HEIGHT + TOURNEY_DETAILS_TAB_OUTER_HEIGHT
 export const TOURNEY_DETAILS_IMAGE_CONTAINER_HEIGHT =

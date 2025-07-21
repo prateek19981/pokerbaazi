@@ -134,6 +134,11 @@ export const viewStyles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'center',
     marginTop: Device.isIOS ? -2 : -3
-  } as ViewStyle
+  } as ViewStyle,
+
+  InitialLayout: {
+    height: 44,
+    width: Device.screenWidth
+  }
 
 })

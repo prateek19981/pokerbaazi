@@ -3,15 +3,17 @@ import { colors } from '@theme'
 import { getImage } from '@assets'
 import { styles } from './empty-component.styles'
 import { CustomFastText, CustomImage, CustomShimmerPlaceholder, CustomTouchableOpacity, CustomView, Icon } from '@components'
-import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/core'
 import { useStores } from '@models'
 import { PtActiveTargetItemType } from '../../../../types/personalised-targets'
+import { StyleProp, ViewStyle } from 'react-native'
+import { Logger } from '@services'
 
 interface EmptyComponentProps {
   title: string
   subTitle?: string
   showNavigationOptions: boolean
+  viewStyle?: StyleProp<ViewStyle>
 }
 
 interface ButtonConfigMap {
@@ -19,6 +21,19 @@ interface ButtonConfigMap {
   imageUrl: string
   screenName: string
   visible: boolean
+}
+
+if (!Promise.allSettled) {
+  Promise.allSettled = function (promises) {
+    return Promise.all(
+      promises.map(p =>
+        Promise.resolve(p).then(
+          value => ({ status: 'fulfilled', value }),
+          reason => ({ status: 'rejected', reason })
+        )
+      )
+    )
+  }
 }
 
 interface ButtonDataProps {
@@ -66,53 +81,78 @@ const Button: FunctionComponent<ButtonDataProps> = (props) => {
 }
 
 export const EmptyComponent: FunctionComponent<EmptyComponentProps> = (props) => {
-  const { title, subTitle, showNavigationOptions } = props
+  const { title, subTitle, showNavigationOptions, viewStyle } = props
   const navigation = useNavigation()
   const store = useStores()
   const [btnConfigMap, setBtnConfigMap] = useState<ButtonConfigMap[]>([])
   const [loading, setLoading] = useState<boolean>(false)
 
   useEffect(() => {
-    if (!showNavigationOptions) return;
-    (async (): Promise<void> => {
+    if (!showNavigationOptions) return
+
+    const fetchButtonData = async () => {
+      setLoading(true)
+
       const updatedBtnConfigMap = defaultBtnConfig.map(btn => ({
         ...btn,
         visible: false
       }))
-      setLoading(true)
-      const [result, activeMissions, promoCodes] = await Promise.all([
-        store.PersonalisedTargetStoreV2.getPersonalisedTargets('active'),
-        store.MissionsStore.fetchActiveMissions(),
-        store.PromoCardStore.getPromoCodes('MyTicketDetailsV2', 'all', true)
-      ])
-
-      const activeTargets = result?.activeTargets as PtActiveTargetItemType[]
 
       updatedBtnConfigMap[1].visible = true
 
-      if (activeTargets?.some(target => target.totalPrize?.ticketAmount > 0)) {
-        updatedBtnConfigMap[0].visible = true
-      }
+      try {
+        const [targetsRes, missionsRes, promoCodesRes] = await Promise.allSettled([
+          store.PersonalisedTargetStoreV2.getPersonalisedTargets('active'),
+          store.MissionsStore.fetchActiveMissions(),
+          store.PromoCardStore.getPromoCodes('MyTicketDetailsV2', 'all', true)
+        ])
 
-      if (activeMissions?.some(mission => mission.tournamentTypeId)) {
-        updatedBtnConfigMap[3].visible = true
-      }
+        if (targetsRes.status === 'fulfilled') {
+          const activeTargets = targetsRes.value?.activeTargets as PtActiveTargetItemType[]
+          if (activeTargets?.some(target => target.totalPrize?.ticketAmount > 0)) {
+            updatedBtnConfigMap[0].visible = true
+          }
+        }
 
-      if (promoCodes?.some(code => code.tournamentName)) {
-        updatedBtnConfigMap[2].visible = true
+        if (missionsRes.status === 'fulfilled') {
+          const activeMissions = missionsRes.value
+          if (Array.isArray(activeMissions) && activeMissions.some(m => m.tournamentTypeId)) {
+            updatedBtnConfigMap[3].visible = true
+          }
+        }
+
+        if (promoCodesRes.status === 'fulfilled') {
+          const promoCodes = promoCodesRes.value
+          if (Array.isArray(promoCodes) && promoCodes.some(code => code.tournamentName)) {
+            updatedBtnConfigMap[2].visible = true
+          }
+        }
+
+      } catch (error) {
+        Logger.error('MyTicketsV2Error::fetchButtonData - Error fetching button config data:', error)
       }
 
       setBtnConfigMap(updatedBtnConfigMap)
       setLoading(false)
-    })()
+    }
+
+    fetchButtonData()
   }, [showNavigationOptions])
+
+  const navigate = (data) => {
+    if (data === 'HomeTourney') {
+      navigation.navigate('HomeTourney', { screen: 'TAB2', shouldGoBack: true })
+    } else {
+      navigation.navigate(data)
+    }
+  }
 
   if (loading) {
     return <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
   }
 
   return (
-    <CustomView style={styles.Container}>
+    <CustomView style={[styles.Container, viewStyle]}>
       <CustomView style={styles.TopContainer}>
         <CustomImage source={getImage('image_empty_section')} resizeMode="contain" style={styles.TicketImage} />
         <CustomView style={styles.EmptyTextContainer}>
@@ -129,7 +169,7 @@ export const EmptyComponent: FunctionComponent<EmptyComponentProps> = (props) =>
               <Button
                 key={idx}
                 data={item}
-                navigateToSections={(data: string) => navigation.navigate(data)}
+                navigateToSections={(data: string) => navigate(data)}
               />
             ))}
           </CustomView>

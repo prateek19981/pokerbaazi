@@ -12,7 +12,8 @@ export const InitialConfig: MyTicketsRefundConfig = {
   ticketData: InitialTicketData,
   code: '',
   numberOfTickets: 0,
-  totalAmount: 0
+  totalAmount: 0,
+  showViewPastBtn: false
 }
 
 export const MyTicketDetailsV2: React.FunctionComponent<MyTicketDetailsProps> = observer(({ route }) => {
@@ -43,20 +44,23 @@ export const MyTicketDetailsV2: React.FunctionComponent<MyTicketDetailsProps> = 
     refundModalRef.current?.show()
   }
 
-  const showResponseModal = ({ code, numberOfTickets, totalAmount }: UpdateParams): void => {
+  const showResponseModal = ({ code, numberOfTickets, totalAmount, showViewPastBtn }: UpdateParams): void => {
     setRefundModalConfig({
       ...refundModalConfig,
       code,
       numberOfTickets,
-      totalAmount
+      totalAmount,
+      showViewPastBtn
     })
     responseModalRef.current?.show()
   }
 
   const onModalClose = (): void => {
+    if (refundModalConfig?.showViewPastBtn) {
+      updatePastTicketButton(true)
+    }
     updateTicketHistoryBadge(true)
     updateTicketHistoryNudge(true)
-    updatePastTicketButton(true)
   }
 
   const onBackPress = (): void => {

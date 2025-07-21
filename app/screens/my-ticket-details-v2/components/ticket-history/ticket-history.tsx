@@ -68,7 +68,9 @@ export const TabTicketsHistory: React.FunctionComponent<ITabTicketsHistoryProp> 
   }, [showTicketHistoryBadge, updateTicketHistoryBadge, updateTicketHistoryNudge])
 
   const navigateToPastTickets = (): void => {
-    navigation.navigate('Past Tickets')
+    navigation.navigate('Past Tickets', {
+      resetScroll: true
+    })
     updatePastTicketButton(false)
   }
 

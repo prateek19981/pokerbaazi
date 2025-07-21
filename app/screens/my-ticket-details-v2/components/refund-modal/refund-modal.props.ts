@@ -5,6 +5,7 @@ export interface UpdateParams {
   code: MyTicketsResponseType | string
   numberOfTickets: number
   totalAmount: number | string
+  showViewPastBtn: boolean
 }
 
 export interface RefundModalProps extends ILazyLoadedModalChildProps {
@@ -12,7 +13,8 @@ export interface RefundModalProps extends ILazyLoadedModalChildProps {
   onUpdate: ({
     code,
     numberOfTickets,
-    totalAmount
+    totalAmount,
+    showViewPastBtn
   }: UpdateParams) => void
 }
 export interface IRefundModal extends RefundModalProps {

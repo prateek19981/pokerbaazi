@@ -10,12 +10,12 @@ import {
   MyTicketsGroupTicketType,
   ITicketHistory,
   MyTicketsOpenFilterType,
-  MY_TICKETS_FILTER_TICKET_TYPE
+  MY_TICKETS_FILTER_TICKET_TYPE,
+  MY_TICKETS_PAST_SORT_FILTER
 } from '@constants'
 import { useStores } from '@models'
 import { TicketHistoryModal, TicketHistoryModalRef, FilterModalRefProps, MyTicketsFilterModal } from './components'
-import { ScrollProvider } from './hooks/scroll-context'
-import { MyTicketsNavigator, NavigatorVariant } from '@navigation'
+import { IMyTicketsTabs, MyTicketsNavigator, MyTicketsTabs, NavigatorVariant } from '@navigation'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 export const MyTickets: React.FunctionComponent = () => {
@@ -25,6 +25,7 @@ export const MyTickets: React.FunctionComponent = () => {
   const [ticketHistory, setTicketHistory] = useState<ITicketHistory[]>([])
   const [showState, setShowState] = useState<boolean>(false)
   const [source, setSource] = useState<string>('')
+  const [tabs, setTabs] = useState<IMyTicketsTabs[]>([...MyTicketsTabs])
   const store = useStores()
 
   const payload = {
@@ -53,40 +54,48 @@ export const MyTickets: React.FunctionComponent = () => {
 
   return (
     <CustomView style={styles.Container}>
-      <ScrollProvider>
-        <CustomView style={styles.NavigationContainer}>
-          <MyTicketsNavigator
-            variant={NavigatorVariant.MAIN}
-            state={showState}
-            openFilterModal={openFilterModal}
-            openTicketHistoryModal={openTicketHistoryModal}
-          />
-          <MyTicketsFilterModal
-            onModalClose={onModalClose}
-            data={{
-              ...MY_TICKETS_FILTER_OPTIONS,
-              [MY_TICKETS_FILTER_TYPE.TYPE]: {
-                ...MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.TYPE],
-                key: MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.TYPE]?.key ?? '',
-                label: MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.TYPE]?.label ?? '',
-                filters: currentType === MyTicketsOpenFilterType.PAST ? PAST_TICKET_TYPE : MY_TICKETS_FILTER_TICKET_TYPE
-              },
-              [MY_TICKETS_FILTER_TYPE.DATE_RANGE]: {
-                ...MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.DATE_RANGE],
-                key: MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.DATE_RANGE]?.key ?? '',
-                label: MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.DATE_RANGE]?.label ?? '',
-                filters:
+      <CustomView style={styles.NavigationContainer}>
+        <MyTicketsNavigator
+          variant={NavigatorVariant.MAIN}
+          state={showState}
+          tabs={tabs}
+          openFilterModal={openFilterModal}
+          openTicketHistoryModal={openTicketHistoryModal}
+        />
+        <MyTicketsFilterModal
+          onModalClose={onModalClose}
+          data={{
+            ...MY_TICKETS_FILTER_OPTIONS,
+            [MY_TICKETS_FILTER_TYPE.TYPE]: {
+              ...MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.TYPE],
+              key: MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.TYPE]?.key ?? '',
+              label: MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.TYPE]?.label ?? '',
+              filters: currentType === MyTicketsOpenFilterType.PAST ? PAST_TICKET_TYPE : MY_TICKETS_FILTER_TICKET_TYPE
+            },
+            [MY_TICKETS_FILTER_TYPE.DATE_RANGE]: {
+              ...MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.DATE_RANGE],
+              key: MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.DATE_RANGE]?.key ?? '',
+              label: MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.DATE_RANGE]?.label ?? '',
+              filters:
                   currentType === MyTicketsOpenFilterType.PAST
                     ? PAST_TICKETS_DATE_RANGE
                     : (MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.DATE_RANGE]?.filters ?? [])
-              }
-            }}
-            ref={modalRef}
-            type={currentType}
-          />
-          <TicketHistoryModal ref={ticketHistoryRef} data={payload} onModalClose={onModalClose} />
-        </CustomView>
-      </ScrollProvider>
+            },
+            [MY_TICKETS_FILTER_TYPE.SORT]: {
+              ...MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.SORT],
+              key: MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.SORT]?.key ?? '',
+              label: MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.SORT]?.label ?? '',
+              filters:
+                currentType === MyTicketsOpenFilterType.PAST
+                  ? MY_TICKETS_PAST_SORT_FILTER
+                  : (MY_TICKETS_FILTER_OPTIONS[MY_TICKETS_FILTER_TYPE.SORT]?.filters ?? [])
+            }
+          }}
+          ref={modalRef}
+          type={currentType}
+        />
+        <TicketHistoryModal ref={ticketHistoryRef} data={payload} onModalClose={onModalClose} />
+      </CustomView>
     </CustomView>
   )
 }
