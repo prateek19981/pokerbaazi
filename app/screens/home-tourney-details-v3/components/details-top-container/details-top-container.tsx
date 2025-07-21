@@ -1,6 +1,6 @@
 import { getImage } from '@assets'
 import { DEFAULT_BLIND_LEVEL, DEFAULT_DYNAMIC_DATA, IBlindStructureData, IDynamicLobbyData } from '@baazi-games/connector-services'
-import { EBuyinBreakupTypes, IBuyinBreakupData, ITourneySubscriptionData, IUserTourneyStatus, TOURNAMENT_PRIZE_TYPE } from '@baazi-games/connector-services/connector-sfs/constants.ts'
+import { EBuyinBreakupTypes, IBuyinBreakupData, ITableListData, ITourneySubscriptionData, IUserTourneyStatus, TOURNAMENT_PRIZE_TYPE } from '@baazi-games/connector-services/connector-sfs/constants.ts'
 import { AICBuyinModal, AicDiscountChip, CustomFastText, CustomImage, CustomImageBackground, CustomPressable, CustomShadowedView, CustomText, CustomTouchableOpacity, CustomView, Icon, onPressInfo } from '@components'
 import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
@@ -245,33 +245,34 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
 
   const timeContainerTag = getTimeContainerTagValues(tournamentStatus)
 
-  const EntriesModal = () => {
-    const entriesData = [
-      { label: 'Total Entries', value: uniquePlayerCount + reentryRebuyCount },
-      { label: 'Unique Entries', value: uniquePlayerCount },
-      { label: 'Re-entries', value: reentryRebuyCount }
-    ]
+  const entriesData = [
+    { label: 'Total Entries', value: uniquePlayerCount + reentryRebuyCount },
+    { label: 'Unique Entries', value: uniquePlayerCount },
+    { label: 'Re-entries', value: reentryRebuyCount }
+  ]
 
-    if (isMultiDay && isFinalDay) {
+  const EntriesModal = () => entriesData.map((entriesValue) =>
+    <CustomView style={styles.EntriesModalRowContainer} key={entriesValue.label}>
+      <CustomView style={styles.LabelContainer}>
+        <CustomFastText style={styles.EntriesLabel}>{entriesValue.label}</CustomFastText>
+      </CustomView>
+      <CustomView style={styles.EntriesModalRowValue}>
+        <CustomFastText style={styles.EntriesValue}>{entriesValue.value}
+        </CustomFastText>
+      </CustomView>
+    </CustomView>
+  )
+
+  const showEntriesModal = async () => {
+    const rankList = await tourneyDetails?.getRankListNew()
+    if (rankList?.length) {
+      entriesData.unshift({ label: 'Qualified', value: rankList?.length })
+    } else {
       entriesData.unshift({ label: 'Qualified', value: entriesCount })
     }
     if (tournamentStatus === TOURNEY_LIST_STATUS.STARTED) {
       entriesData.unshift({ label: 'Players Left', value: remainingPlayerCount })
     }
-
-    return entriesData.map((entriesValue) =>
-      <CustomView style={styles.EntriesModalRowContainer} key={entriesValue.label}>
-        <CustomView style={styles.LabelContainer}>
-          <CustomFastText style={styles.EntriesLabel}>{entriesValue.label}</CustomFastText>
-        </CustomView>
-        <CustomView style={styles.EntriesModalRowValue}>
-          <CustomFastText style={styles.EntriesValue}>{entriesValue.value}
-          </CustomFastText>
-        </CustomView>
-      </CustomView>
-    )}
-
-  const showEntriesModal = () => {
     onPressInfo(EntriesModal, false, 'Entries', ENTRIES_MODAL_ID)
   }
 
