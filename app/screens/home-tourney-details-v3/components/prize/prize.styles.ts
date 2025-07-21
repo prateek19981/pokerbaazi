@@ -1,6 +1,7 @@
 import { TOURNEY_DETAILS_SCREENS_PADDING } from '@constants'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
 
 export const ITEM_HEIGHT = 62
 
@@ -36,13 +37,33 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   PrizeDialogContainer: {
-    backgroundColor: colors.palette.greyE9E,
-    margin: 16,
-    borderRadius: 16,
-    borderCurve: 'circular',
-    borderWidth: 1,
-    borderColor: isDark ? colors.palette.black0E : colors.palette.blueF4
+    backgroundColor: colors.palette.blueF4,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.blueF4,
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0
   } as ViewStyle,
+
+  ParentNameView: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: 8
+  } as ViewStyle,
+
+  PrizePoolView: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: 8
+  } as ViewStyle,
+
+  RotatedImage: {
+    transform: [{ rotate: '180deg' }]
+  } as ImageStyle,
 
   PrizeView: {
     flexDirection: 'row',
@@ -53,13 +74,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     fontFamily: fonts.regular,
     fontSize: 12,
-    color: colors.palette.grey7C,
+    lineHeight: 18,
+    color: colors.palette.gray5B,
     textAlign: 'center'
   } as TextStyle,
 
   MDTPrizeIcon: {
     width: 190,
     height: 200
+  } as ImageStyle,
+
+  PrizePoolIcon: {
+    height: 36,
+    width: 33,
+    marginRight: 10
   } as ImageStyle,
 
   CardContainer: {
@@ -91,33 +119,36 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   MDTImageBG: {
-    height: 220,
-    width: 320
+    width: Device.screenWidth - 32,
+    height: 0.62 * (Device.screenWidth - 32)
   } as ImageStyle,
 
   MDTInnerContainer: {
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 32
+    marginTop: 42
   } as ViewStyle,
 
   ParentName: {
     fontFamily: fonts.medium,
     color: colors.palette.grey7C,
-    fontSize: 16
+    fontSize: 16,
+    marginHorizontal: 8
   } as TextStyle,
 
   ParentTime: {
     fontFamily: fonts.medium,
     color: colors.palette.grey9D,
-    fontSize: 12,
-    paddingTop: 8
+    fontSize: 12
   } as TextStyle,
 
   ParentPrize: {
     fontFamily: fonts.bold,
-    color: colors.palette.green036,
-    fontSize: 44
+    color: colors.palette.orangeFC,
+    fontSize: 44,
+    textShadowColor: colors.palette.greenF1F,
+    textShadowOffset: { width: 3, height: 3 },
+    textShadowRadius: 4
   } as TextStyle,
 
   InfoIcon: {
@@ -134,17 +165,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   InfoContainer: {
     backgroundColor: colors.palette.yellowF729,
     borderRadius: 8,
-    maxHeight: 60,
     flexDirection: 'row',
     alignItems: 'center',
-    marginHorizontal: 24
+    marginHorizontal: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 24
   } as ViewStyle,
+
+  ParentNameAdder: {
+    width: 41,
+    height: 10
+  } as ImageStyle,
+
+  ParentPrizeAdder: {
+    width: 24,
+    height: 24,
+    marginHorizontal: 8
+  } as ImageStyle,
 
   BlindLevelText: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.black212,
-    margin: 8
+    textAlign: 'center'
   } as TextStyle,
 
   EmptyListText: {

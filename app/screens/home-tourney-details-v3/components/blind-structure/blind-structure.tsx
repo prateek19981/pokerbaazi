@@ -116,7 +116,7 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
           : isCurrentLevel
             ? 'Current Level' :
             isMultiDayLastLevel
-              ? 'Qualifier concludes here'
+              ? 'Final level of Qualifier'
               : ''
 
     return (
@@ -124,6 +124,7 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
         style={[
           styles.TableItemContainer,
           type === 'DATA-SPECIAL' ? styles.TableSpecialItemContainer : {},
+          isMultiDayLastLevel ? styles.TableMultiDayItemContainer : {},
           isCurrentLevel ? styles.TableCurrentItemContainer : (isRebuyLevel || isLateRegLevel) ? styles.TableRebuyItemContainer : {}
         ]}
       >
@@ -158,9 +159,9 @@ export const BlindStructure: FC<TabScreenProps> = (props) => {
               )
             }
           </View>
-          {isCurrentLevel || isRebuyLevel || isLateRegLevel
+          {isCurrentLevel
             ? (
-              <View style={[styles.TableItemCurrentArrow, (isRebuyLevel || isLateRegLevel) && !isCurrentLevel ? styles.TableItemCurrentArrowRebuy : {}]} />
+              <View style={styles.TableItemCurrentArrow} />
             )
             : null}
         </View>

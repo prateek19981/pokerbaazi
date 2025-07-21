@@ -12,10 +12,11 @@ import { TOURNAMENT_TYPE_MAP } from '@services'
 export interface TourneyRankWinnerProps {
   winnerData: WinnerDataInterface
   onPress: (tourney: WinnerTicket) => void
+  multidayWinnerInfo: string
 }
 
 const TourneyRankWinnerComponent: FC<TourneyRankWinnerProps> = (props) => {
-  const { winnerData, onPress } = props
+  const { winnerData, onPress, multidayWinnerInfo } = props
   const isPSLTourney = winnerData?.tournamentType === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
   const Content = (): JSX.Element | null => {
     if (winnerData.winnerPopupType === WinnerPopupType.TOURNAMENT_WINNER) {
@@ -43,7 +44,7 @@ const TourneyRankWinnerComponent: FC<TourneyRankWinnerProps> = (props) => {
             </CustomTouchableOpacity>
             {winnerData.isMultiDay
               ?
-              <CustomFastText style={styles.Asterisk}>*Stack will update in the Final Event lobby within a minute.</CustomFastText>
+              <CustomFastText style={styles.Asterisk}>{multidayWinnerInfo}</CustomFastText>
               : null}
           </>
         )

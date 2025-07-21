@@ -128,7 +128,7 @@ const PopupText = memo(({ winnerData }: { winnerData: WinnerDataInterface }): JS
 
 const FooterTextComponent = memo(({ winnerData }: { winnerData: WinnerDataInterface }): JSX.Element | null => {
   let text: string = ''
-  if (winnerData?.winnerPopupType === WinnerPopupType.TOURNAMENT_WINNER) {
+  if (winnerData?.winnerPopupType === WinnerPopupType.TOURNAMENT_WINNER && winnerData.tournamentName) {
     text = winnerData.tournamentName
   } else if (winnerData?.winnerPopupType === WinnerPopupType.BIG_POT) {
     text = 'You just made it look so easy, what a player!'
@@ -152,6 +152,8 @@ const ReanimatedViewShot = Reanimated.createAnimatedComponent(ViewShot)
 export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopupNewProps, ref: ForwardedRef<PokerModalWinnerPopupNewRef>) => {
   const { table } = props
   const store = useStores()
+
+  const { multidayWinnerInfo = '' } = store.AppStaticConfigStore?.messageConfig?.tableTourneyMessages ?? {}
 
   const winnerModalRef = useRef<SwipeModalRef>(null)
 
@@ -433,13 +435,13 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
     } else if (potAmount && winnerPopupType === WinnerPopupType.BIG_POT) {
       return <PotWinner winnerData={winnerData} />
     } else if (winnerPopupType === WinnerPopupType.TOURNAMENT_WINNER) {
-      return <TourneyRankWinner winnerData={winnerData} onPress={navigateToTournament} />
+      return <TourneyRankWinner winnerData={winnerData} onPress={navigateToTournament} multidayWinnerInfo={multidayWinnerInfo} />
     } else if (winnerPopupType === WinnerPopupType.MEGA_SPLASH) {
       return <MegaSplash winnerData={winnerData} />
     }
 
     return null
-  }, [winnerData])
+  }, [winnerData, multidayWinnerInfo])
 
   const POPUP_IMAGE = useMemo(() => {
     const result: { imageSource: CustomImageSource | null; trophyImage: CustomImageSource | null; imageStyle: ImageStyle } = {
@@ -463,7 +465,7 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
           result.trophyImage = getImage('winner_bubble')
         } else if (isMultiDay) {
           result.imageSource = getImage('winner_congrats_multiday')
-          result.trophyImage = getImage('winner_ticket_gold')
+          result.trophyImage = getImage('winner_multiday')
         } else if (winnerData.rank === 1) {
           result.imageSource = getImage('winner_congrats_won_gold')
           result.trophyImage = isTicket ? getImage('winner_ticket_gold') : getImage('winner_trophy_gold')

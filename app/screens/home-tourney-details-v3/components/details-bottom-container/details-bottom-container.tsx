@@ -18,6 +18,7 @@ import { View } from 'react-native'
 import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { getBreakDetails, getRebuyLevel, getRunTimeValues, IDetailsBottomRowObject } from '../../utils/helper'
 import { makeStyles } from './details-bottom-container.styles'
+import { useStores } from '@models'
 
 const RUN_TIME_MODAL_ID = 'RUN_TIME_MODAL'
 const QUALIFYING_STACK_MODAL_ID = 'QUALIFYING_STACK_MODAL_ID'
@@ -30,6 +31,9 @@ interface IDetailsBottomContainerProps {
 export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const store = useStores()
+
+  const messageConfig = store.AppStaticConfigStore.messageConfig
 
   const { tourneyDetails, showBubbleProtectionModal } = props
 
@@ -147,8 +151,8 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     <CustomView style={styles.QualifyingStackModalContainer}>
       <CustomText style={styles.QualifyingStackModalText}>
         {multiDayType === 1
-          ? 'If you qualify with multiple stacks from different qualifiers, only the highest stack will be carried forward to the Final.'
-          : multiDayType === 2 ? 'All qualified stacks from different qualifiers will be merged and carried forward to the Final.' : ''}
+          ? messageConfig?.tourney?.multidayDayType1
+          : multiDayType === 2 ? messageConfig?.tourney?.multidayDayType2 : ''}
       </CustomText>
     </CustomView>
   ), [multiDayType])

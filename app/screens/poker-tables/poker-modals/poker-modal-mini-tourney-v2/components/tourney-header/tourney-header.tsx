@@ -19,6 +19,7 @@ import { styles } from './tourney-header.styles'
 interface GameTableTournamentHeaderProps {
   tourneyDetails: TTourneyDetailsV2Type | null
   table: PokerTableViewNew | null
+  multiDayFinalLevelMsg: string
 }
 
 const HEADER_LABELS = {
@@ -86,7 +87,7 @@ const getPaidPlacesTexts = (
 const NO_RANK_TEXT = '-'
 
 export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) => {
-  const { tourneyDetails, table } = props
+  const { tourneyDetails, table, multiDayFinalLevelMsg = '' } = props
   Logger.log(`TourneyHeader::render - tourneyDetails: ${JSON.stringify(tourneyDetails)}`)
 
   const dynamicLobbyData: IDynamicLobbyData | null = (tourneyDetails?.dynamicLobbyData as IDynamicLobbyData) || null
@@ -306,7 +307,7 @@ export const TourneyHeader = observer((props: GameTableTournamentHeaderProps) =>
             endsAtLevel
               ? <View style={styles.MultiDayContainer}>
                 <CustomImage source={getImage('final_level_multiday')} style={styles.FinalLevelImage} />
-                <CustomFastText style={styles.FinalLevlText}>{`Players must survive until the end of Blind Level ${endsAtLevel} to secure their spot in the Final Event`}</CustomFastText>
+                <CustomFastText style={styles.FinalLevlText}>{multiDayFinalLevelMsg?.replace('__BLIND_LEVEL__', String(endsAtLevel))}</CustomFastText>
               </View>
               : <View style={styles.InnerContainer}>
                 <View style={styles.PrizeRowContainer}>

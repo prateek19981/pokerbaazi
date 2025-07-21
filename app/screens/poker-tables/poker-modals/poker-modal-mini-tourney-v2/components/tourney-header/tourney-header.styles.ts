@@ -27,8 +27,8 @@ export const styles = StyleSheet.create({
   },
 
   FinalLevelImage: {
-    width: 45,
-    height: 30
+    width: 30,
+    height: 40
   },
 
   ClockImage: {
@@ -247,6 +247,7 @@ export const styles = StyleSheet.create({
 
   FinalLevlText: {
     fontSize: 10,
+    lineHeight: 14,
     color: colors.palette.white,
     fontFamily: fonts.regular,
     paddingHorizontal: 30,

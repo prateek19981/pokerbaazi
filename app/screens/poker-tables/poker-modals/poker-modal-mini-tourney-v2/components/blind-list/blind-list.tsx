@@ -78,7 +78,7 @@ export const BlindList: FunctionComponent<BlindListProps> = observer((props) => 
           ? (
             <View style={styles.SubInnerContainerQualifier}>
               <CustomFastText style={styles.SubInnerContainerQualifierText}>
-                Qualifier concludes here
+                Final level of Qualifier
               </CustomFastText>
             </View>
           )

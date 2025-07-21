@@ -43,6 +43,8 @@ const Loader: FC = () => (
 export const PokerModalMiniTourneyV2 = memo(forwardRef((_props: IPokerModalMiniTourneyV2Props, ref: Ref<IPokerModalMiniTourneyV2Ref>) => {
   const store = useStores()
 
+  const { multiDayFinalLevelMsg = '' } = store.AppStaticConfigStore?.messageConfig?.tourney ?? {}
+
   const [selectedTab, setSelectedTab] = useState<TAB_ITEMS>(TAB_ITEMS.NONE)
   const [tourneyHeaderData, setTourneyHeaderData] = useState<ITourneyHeaderData>(InitialTourneyHeaderData)
 
@@ -177,9 +179,9 @@ export const PokerModalMiniTourneyV2 = memo(forwardRef((_props: IPokerModalMiniT
       return null
     }
     return (
-      <PrizeList tourneyLobby={tourneyHeaderData.tourneyLobby} />
+      <PrizeList tourneyLobby={tourneyHeaderData.tourneyLobby} multiDayFinalLevelMsg={multiDayFinalLevelMsg} />
     )
-  }, [selectedTab, tourneyHeaderData.tourneyLobby])
+  }, [multiDayFinalLevelMsg, selectedTab, tourneyHeaderData.tourneyLobby])
 
   const TableListTabData = useMemo(() => {
     if (selectedTab !== TAB_ITEMS.TABLES) {
@@ -200,8 +202,8 @@ export const PokerModalMiniTourneyV2 = memo(forwardRef((_props: IPokerModalMiniT
   }, [selectedTab, tourneyHeaderData.tourneyLobby])
 
   const TourneyHeaderData = useMemo(() => (
-    <TourneyHeader tourneyDetails={tourneyHeaderData.tourneyLobby} table={tourneyHeaderData.table} />
-  ), [tourneyHeaderData.table, tourneyHeaderData.tourneyLobby])
+    <TourneyHeader tourneyDetails={tourneyHeaderData.tourneyLobby} table={tourneyHeaderData.table} multiDayFinalLevelMsg={multiDayFinalLevelMsg} />
+  ), [multiDayFinalLevelMsg, tourneyHeaderData.table, tourneyHeaderData.tourneyLobby])
 
   if (selectedTab === TAB_ITEMS.NONE) {
     return null

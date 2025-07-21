@@ -36,8 +36,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   MDTImageBG: {
-    height: 245,
-    width: 222
+    height: 0.85 * (TOURNEY_MODAL_WIDTH - 24),
+    width: TOURNEY_MODAL_WIDTH - 24,
+    marginTop: -16
   } as ImageStyle,
 
   MDTInnerContainer: {
@@ -49,20 +50,47 @@ export const styles = StyleSheet.create({
   ParentName: {
     fontFamily: fonts.medium,
     color: colors.palette.grey808,
-    fontSize: 14
+    fontSize: 14,
+    marginHorizontal: 8
   } as TextStyle,
+
+  PrizePoolView: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: 8
+  } as ViewStyle,
+
+  PrizePoolIcon: {
+    height: 36,
+    width: 33,
+    marginRight: 10
+  } as ImageStyle,
+
+  ParentPrizeAdder: {
+    width: 24,
+    height: 24,
+    marginHorizontal: 8,
+    tintColor: colors.palette.grey808
+  } as ImageStyle,
+
+  RotatedImage: {
+    transform: [{ rotate: '180deg' }]
+  } as ImageStyle,
 
   ParentTime: {
     fontFamily: fonts.medium,
     color: colors.palette.grey808,
-    fontSize: 12,
-    paddingTop: 8
+    fontSize: 12
   } as TextStyle,
 
   ParentPrize: {
     fontFamily: fonts.bold,
-    color: colors.palette.white,
-    fontSize: 44
+    color: colors.palette.orangeFC,
+    fontSize: 44,
+    textShadowColor: colors.palette.greenF1F,
+    textShadowOffset: { width: 1, height: 1 },
+    textShadowRadius: 4
   } as TextStyle,
 
   InfoIcon: {
@@ -76,18 +104,26 @@ export const styles = StyleSheet.create({
   InfoContainer: {
     backgroundColor: colors.palette.whiteTransparent,
     borderRadius: 8,
-    maxHeight: 75,
     flexDirection: 'row',
     alignItems: 'center',
-    marginHorizontal: 24
+    marginHorizontal: 12,
+    padding: 8
   } as ViewStyle,
 
   BlindLevelText: {
     fontSize: 12,
+    lineHeight: 18,
     fontFamily: fonts.medium,
     color: colors.palette.gre7A7,
-    margin: 8
+    textAlign: 'center'
   } as TextStyle,
+
+  ParentNameContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 16
+  } as ViewStyle,
 
   MoneyIconStyle: {
     width: 16,

@@ -112,7 +112,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SubContainerMtd: {
-    height: ITEM_HEIGHT_MTD
+    height: ITEM_HEIGHT_SPECIAL,
+    borderWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: colors.palette.goldC6,
+    borderRadius: 8
   } as ViewStyle,
 
   SubInnerContainer: {
@@ -128,7 +132,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.palette.gray3A,
+    backgroundColor: colors.palette.goldC6,
     borderRadius: 0,
     height: 15
   } as ViewStyle,
@@ -137,7 +141,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 11,
     fontFamily: fonts.medium,
-    color: colors.palette.grey9D
+    color: colors.palette.black00
   } as TextStyle,
 
   SubInnerContainerSpecial: {
@@ -168,7 +172,7 @@ export const styles = StyleSheet.create({
     borderBottomWidth: ARROW_WIDTH,
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.yellow85,
+    borderBottomColor: colors.palette.blue33A,
     transform: [{ rotate: '90deg' }]
   } as ViewStyle,
 
@@ -183,7 +187,7 @@ export const styles = StyleSheet.create({
 
   HighlightText: {
     fontFamily: fonts.semibold,
-    color: colors.palette.yellow85
+    color: colors.palette.blue33A
   } as TextStyle,
 
   ItemSeparator: {

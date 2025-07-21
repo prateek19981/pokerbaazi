@@ -37,7 +37,11 @@ export const messageConfig = {
     somethingWentWrong: 'Something went wrong. Please try again later.',
     tourneyMetaNaCta: 'Back to Lobby',
     tourneyMetaNA: 'We couldn\'t find this tournament. It might have concluded or expired.',
-    tournamentPromoDeductionMessage: 'Discount/Promo ticket value will be deducted from winnings, except on rebuy with cash or satty tickets'
+    tournamentPromoDeductionMessage: 'Discount/Promo ticket value will be deducted from winnings, except on rebuy with cash or satty tickets',
+    multidayDayType1: 'If you qualify multiple times  through different qualifiers, only your highest stack from any single qualifier will carry forward to the Final Event. ',
+    multidayDayType2: 'All qualified stacks from different qualifiers will be merged and carried forward to the Final.',
+    multiDayFinalLevelMsg: 'Players must survive until the end of Level __BLIND_LEVEL__ to secure their spot in the Final Event',
+    finalDayPrizeLabel: 'Payouts for the specified ranks are final.\nRemaining payouts will be announced later.'
   },
   tableTourneyMessages: {
     normalBlindsUp: 'Blinds Up',
@@ -76,6 +80,8 @@ export const messageConfig = {
     tourneyDealInfo:
       'Deal option is only available on the final table. You may opt in for a deal by clicking the \'Agree ICM Chop Deal\'.\n\nICM (Independent Chip Model) is a mathematical model used to approximately calculate a player\'s overall equity in a tournament. This model uses stack sizes to determine how often a player will finish in each position.\n\nOnce all the players agree for ICM Chop Deal, tournament will go on a break for 30s where you will have an option to give a final confirmation for the deal',
     tournamentRebuySuccess: 'Re-buy successful',
-    tournamentDoubleRebuySuccess: 'Double re-buy successful'
+    tournamentDoubleRebuySuccess: 'Double re-buy successful',
+    multidayWinnerInfo: '*Your final stack will shortly reflect in the Final Event lobby.',
+    waitingForMutiDayFinal: 'Qualifier ended! Waiting for the hands to finish on other active tables.'
   }
 }

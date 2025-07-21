@@ -108,6 +108,8 @@ export const AllImages = [
   'blind_level_icon',
   'blinds_up_icon',
   'stop_watch',
+  'parent_name_adder',
+  'parent_prize_adder',
 
   // Splash the pot
   'splash_icon',
@@ -248,6 +250,7 @@ export const AllImages = [
   'winner_trophy_big_rank',
   'winner_trophy_mega_splash',
   'winner_bubble',
+  'winner_multiday',
   'star_gold',
   'star_line_silver',
   'winner_bubble_refunded',
@@ -1138,7 +1141,8 @@ export const AllImages = [
   'image_target_icon',
   'image_ticket_icon',
   'image_disabled_ticket',
-  'image_empty_section'
+  'image_empty_section',
+  'time_container_tag_grey'
 
 ] as const
 export type ImageType = (typeof AllImages)[number]
@@ -1188,11 +1192,14 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'time_container_tag_green': return getSource(require('./tournament-details/time-container-tag-green.webp'))
     case 'blind_level_icon': return getSource(require('./tournament-details/blind-level-icon.webp'))
     case 'blinds_up_icon': return getSource(require('./tournament-details/blinds-up-icon.webp'))
+    case 'parent_name_adder': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-details/parent-name-adder.webp`)
+    case 'parent_prize_adder': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-details/parent-prize-adder.webp`)
     case 'mdt_prize_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-details/multiday-prize-icon.webp`)
     case 'mdt_prize_container': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-details/multiday-prize-container.webp`)
     case 'mdt_prize_container_dark': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-details/multiday-prize-container-dark.webp`)
     case 'time_container_tag_grey': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-details/time-container-tag-grey.webp`)
     case 'stop_watch': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/stop-watch.webp`)
+    case 'final_level_multiday': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tournament-icons/final-level.webp`)
 
     // Poker Table
     case 'table_switch_active': return getSource(require('./poker-table/table-switch-active.webp'))
@@ -1262,6 +1269,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'winner_trophy_silver': return getSource(require('./winner-popups/winner-trophy-silver.webp'))
     case 'winner_ticket_bronze': return getSource(require('./winner-popups/winner-ticket-bronze.webp'))
     case 'winner_ticket_gold': return getSource(require('./winner-popups/winner-ticket-gold.webp'))
+    case 'winner_multiday': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/winner-popups/winner-multiday.webp`)
     case 'winner_ticket_others': return getSource(require('./winner-popups/winner-ticket-others.webp'))
     case 'winner_ticket_silver': return getSource(require('./winner-popups/winner-ticket-silver.webp'))
     case 'winner_ticket_bg': return getSource(require('./winner-popups/winner-ticket-bg.webp'))
@@ -1677,7 +1685,6 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'money_coins_green_yellow_icon_24px': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/money-coins-green-yellow-icon-24px.webp`)
     case 'table_green_icon_24px': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/table-green-icon-24px.webp`)
     case 'trophy_yellow_icon_24px': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/trophy-yellow-icon-24px.webp`)
-    case 'final_level_multiday': return getSource(require('./tournament-icons/final-level.webp'))
     case 'entries_icon_v2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/entries-icon-v2.webp`)
     case 'money_icon_v2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/money-icon-v2.webp`)
     case 'paid_icon_v2': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/icons/paid-icon-v2.webp`)

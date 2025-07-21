@@ -26,6 +26,7 @@ const ItemSeparator = (): JSX.Element => (
 
 export interface PrizeListProps {
   tourneyLobby: TTourneyDetailsV2Type | null
+  multiDayFinalLevelMsg: string
 }
 
 const onGraphQLQueryError = () => {
@@ -33,7 +34,7 @@ const onGraphQLQueryError = () => {
 }
 
 export const PrizeList: FunctionComponent<PrizeListProps> = memo((props) => {
-  const { tourneyLobby } = props
+  const { tourneyLobby, multiDayFinalLevelMsg = '' } = props
 
   const [loading, setLoading] = useState(true)
   const [clubbedPrizeList, setClubbedPrizeList] = useState<IClubbedPrizeListData[]>([])
@@ -42,8 +43,8 @@ export const PrizeList: FunctionComponent<PrizeListProps> = memo((props) => {
 
   const isPSLTourney = dynamicLobbyData?.tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT
   const prizeType = dynamicLobbyData?.prizeType ?? TOURNAMENT_PRIZE_TYPE.MONEY
-  const EmptyComponent = (): JSX.Element => {
-    if (!(dynamicLobbyData.isMultiDay && !dynamicLobbyData?.isFinalDay))
+  const EmptyComponent = useCallback((): JSX.Element => {
+    if (!(dynamicLobbyData.isMultiDay && !dynamicLobbyData?.isFinalDay) || !parentTourney)
       return <CustomView style={styles.EmptyListContainer}>
         <CustomFastText style={styles.EmptyListText}>Survivors will qualify for the Final</CustomFastText>
       </CustomView>
@@ -53,20 +54,27 @@ export const PrizeList: FunctionComponent<PrizeListProps> = memo((props) => {
           <CustomImage style={styles.MDTPrizeIcon} source={getImage('mdt_prize_icon')} contentFit={'contain'} />
           <CustomImageBackground style={styles.MDTImageBG} source={getImage('mdt_prize_container_dark')} contentFit={'fill'} >
             <CustomView style={styles.MDTInnerContainer}>
-              <CustomFastText style={styles.ParentName}>{parentTourney?.tourneyShortName || parentTourney?.tourneyName}</CustomFastText>
+              <CustomView style={styles.ParentNameContainer}>
+                <Icon name="star-solid" size={12} color={colors.palette.greyD9} />
+                <CustomFastText style={styles.ParentName}>{parentTourney?.tourneyShortName || parentTourney?.tourneyName}</CustomFastText>
+                <Icon name="star-solid" size={12} color={colors.palette.greyD9} />
+              </CustomView>
               <CustomFastText style={styles.ParentTime}>{`Starts on ${formatDate(parentTourney?.startTime, DATE_FORMAT.DO_MMM_at_H_MMA) }`}</CustomFastText>
-              <CustomFastText style={styles.ParentPrize}>{convertNumberToCommasKLC(parentTourney?.winAmount, true, false, true)}</CustomFastText>
+              <CustomView style={styles.PrizePoolView}>
+                <CustomImage source={getImage('parent_prize_adder')} style={styles.ParentPrizeAdder} />
+                <CustomImage style={styles.PrizePoolIcon} source={getImage('prize_icon_v2')} />
+                <CustomFastText style={styles.ParentPrize}>{`₹${convertNumberToCommasKLC(parentTourney?.winAmount, true, false, true)}`}</CustomFastText>
+                <CustomImage source={getImage('parent_prize_adder')} style={[styles.ParentPrizeAdder, styles.RotatedImage]} />
+              </CustomView>
               <CustomView style={styles.InfoContainer}>
-                <CustomView style={styles.InfoIcon}>
-                  <Icon name={'info-circle'} size={16} color={colors.palette.gre7A7} />
-                </CustomView>
-                <CustomFastText style={styles.BlindLevelText}>{`Players must survive until the end of Blind Level ${dynamicLobbyData?.finalLevelBlinds?.level} to secure their spot in the Final Event`}</CustomFastText>
+                <CustomFastText style={styles.BlindLevelText}>{multiDayFinalLevelMsg?.replace('__BLIND_LEVEL__', String(dynamicLobbyData?.finalLevelBlinds?.level))}</CustomFastText>
               </CustomView>
             </CustomView>
           </CustomImageBackground>
         </CustomView>
       )
-  }
+  }, [dynamicLobbyData, parentTourney])
+
   const renderItem = useCallback(({ item }: { item: IClubbedPrizeListData }): JSX.Element => {
     const { rank, amount, isPrizeTicket } = item
     return (
