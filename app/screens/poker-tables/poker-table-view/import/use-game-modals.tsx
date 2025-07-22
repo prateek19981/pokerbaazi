@@ -70,7 +70,9 @@ import {
   PokerModalITMAnimation,
   IPokerModalITMAnimationRef,
   PokerModalBubbleAnimation,
-  IPokerModalBubbleAnimationRef
+  IPokerModalBubbleAnimationRef,
+  IPokerModalFTAnimationRef,
+  PokerModalFTAnimation
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { PokerTableType, useStores } from '@models'
@@ -128,6 +130,7 @@ export interface Modals {
   interactiveMessage: RefObject<PokerModalInteractiveMessageRef>
   itmAnimation: RefObject<IPokerModalITMAnimationRef>
   bubbleAnimation: RefObject<IPokerModalBubbleAnimationRef>
+  ftAnimation: RefObject<IPokerModalFTAnimationRef>
 }
 
 export interface IuseGameModals extends Modals {
@@ -184,7 +187,8 @@ export const useGameModals = function(table: PokerTableType, points: PlayerPoint
     interactiveActionButton: useRef<InteractiveActionRef>(null),
     interactiveMessage: useRef<PokerModalInteractiveMessageRef>(null),
     itmAnimation: useRef<IPokerModalITMAnimationRef>(null),
-    bubbleAnimation: useRef<IPokerModalBubbleAnimationRef>(null)
+    bubbleAnimation: useRef<IPokerModalBubbleAnimationRef>(null),
+    ftAnimation: useRef<IPokerModalFTAnimationRef>(null)
   }
 
   const showRaiseActions = useRef(() => {
@@ -287,6 +291,7 @@ export const useGameModals = function(table: PokerTableType, points: PlayerPoint
       {/** Tournament Experience Modals */}
       {(Device.isRelease || gameTableComponentsConfig.modalITMAnimation) && (table.newGameEngine && table.isTourney) && <PokerModalITMAnimation ref={modals.itmAnimation} table={table as PokerTableViewNew} points={points} />}
       {(Device.isRelease || gameTableComponentsConfig.modalBubbleAnimation) && (table.newGameEngine && table.isTourney) && <PokerModalBubbleAnimation ref={modals.bubbleAnimation} table={table as PokerTableViewNew} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalFTAnimation) && (table.newGameEngine && table.isTourney) && <PokerModalFTAnimation ref={modals.ftAnimation} table={table as PokerTableViewNew} />}
     </>
   ), [])
 

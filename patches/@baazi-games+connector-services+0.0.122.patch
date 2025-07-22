@@ -1,0 +1,40 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
+index c41a388..ab580fd 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/connector.ts
+@@ -119,6 +119,7 @@ import getDealDetails from './methods/tourney/get-deal-details'
+ import makeDeal from './methods/tourney/make-deal'
+ import autoOpenTournamentTables from './methods/tourney/user-joined-rooms'
+ import tourneySubscriptionData from './methods/tourney/tourney-subscription-data'
++import { handleNGETourneyTheme } from '../utils'
+ 
+ const RESPONSE_TIMEOUT = 5000
+ export const joinedZoomLobby = new Map()
+@@ -644,6 +645,10 @@ export class RoomHandler extends SfSBaseConnector {
+     return result
+   }
+ 
++  updateTourneyTheme(from: string, duration?: number): void {
++    handleNGETourneyTheme.call(this, from, duration)
++  }
++
+   reserveSeat = reserveSeat.requestMethod
+   joinGame = takeSeat.requestMethod
+   leaveSeatRequest = leaveSeat.requestMethod
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts
+index da0db20..cf3a14c 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/tourney/tourney-message.ts
+@@ -72,7 +72,11 @@ async function processTableMessage(this: RoomHandler, response: any) {
+     handleNGETourneyTheme.call(this, 'TourneyMessage::InTheMoney')
+   } else if (messageId === NGE_TOURNEY_MESSAGES.FINAL_TABLE) {
+     this.fireAnimationEvent('tournament-table-bubble-hide', {})
+-    handleNGETourneyTheme.call(this, 'TourneyMessage::FinalTable')
++    // NOTE
++    // Commented below so that FT theme does not change as soon as FT Event is received
++    // Instead, we will change theme when FT break event is received with a slight delay so that it syncs with FT animation
++    // For tournaments with no break, anyways next hand's game.pre_hand_start_info will come in which it handles theme change
++    // handleNGETourneyTheme.call(this, 'TourneyMessage::FinalTable')
+   } else if (messageId === NGE_TOURNEY_MESSAGES.LATE_REG_FINISHED) {
+     handleNGETourneyTheme.call(this, 'TourneyMessage::LateRegFinished')
+   } else if (messageId === NGE_TOURNEY_MESSAGES.TOUR_START) {

@@ -8,6 +8,7 @@ import { colors } from '@theme'
 import { Device } from '@utils'
 
 import { PlayerPoints } from './use-game-points'
+import { ITourneyBreakData } from '@baazi-games/connector-services'
 
 const userSeats1 = {
   userSeats: [
@@ -436,6 +437,21 @@ export const useGameTests = (_points: PlayerPoints, blocks, modals, table?: Poke
     table?.c?.fireAnimationEvent('tournament-bubble-animation-hide', { })
   }
 
+  const showFTAnimation = (): void => {
+    const breakTimer: ITourneyBreakData = {
+      showTourneyStats: false,
+      isAddon: false,
+      isFinalTableBreak: true,
+      breakStartTimeStamp: Date.now() - (5 * 1000),
+      timeLeft: 45
+    }
+    table?.c?.fireAnimationEvent('table-tourney-break-new-show', { breakTimer })
+  }
+  const hideFTAnimation = (): void => {
+    table?.c?.fireAnimationEvent('tournament-ft-animation-hide', { })
+    table?.c?.fireAnimationEvent('table-tourney-break-new-hide', { })
+  }
+
   const cachedButtons = useMemo(() => {
     if (table?.isTutorial) {
       return <></>
@@ -458,6 +474,8 @@ export const useGameTests = (_points: PlayerPoints, blocks, modals, table?: Poke
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showItmAnimation} title="Show ITM" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={hideBubbleAnimation} title="Hide Bubble" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showBubbleAnimation} title="show Bubble" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={hideFTAnimation} title="Hide FT" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showFTAnimation} title="Show FT" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />*/}
         {/* <TestStaticPoints points={points.dealerPoints} color={'red'} />*/}

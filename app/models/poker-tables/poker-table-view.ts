@@ -387,6 +387,10 @@ const pokerTableEventActions = (self) => ({
 
   quitLobby(seatId: number): void {
     self.c.leaveSeat(seatId)
+  },
+
+  updateTourneyTheme: (_from: string, _duration?: number): void => {
+    // Note: Not applicable for OGE
   }
 })
 

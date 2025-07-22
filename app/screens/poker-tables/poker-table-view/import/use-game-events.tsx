@@ -31,6 +31,7 @@ import {
   AppHaptics,
   AudioPlayer,
   convertNumberToCommasKLC,
+  customClearTimeout,
   ExpoAudioPlayer,
   GameLobbyUtils,
   getGameListType,
@@ -113,12 +114,24 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
   const chipsRef = useRef<ChipsRef[]>([])
   const currentUserSeatedRef = useRef<boolean>(false)
   const playShowdownSoundRef = useRef<boolean>(true)
+  const ftThemeChangeTimeoutRef = useRef<Timeout>(null)
 
   const isOutsEnabled = store.AppStaticConfigStore.isOutsEnabled(table.newGameEngine)
   const { outsTooltipCount = 2 } = store.AppStaticConfigStore.gameTableConfig?.equityConfig || {}
   const megaSplashNotificationThresholdBB = store.AppStaticConfigStore.splashThePotConfig?.megaSplashNotificationThresholdBB || 100
   const { showPlayerEliminationAnimation = false, isITMAnimationEnabled = false, isBubbleAnimationEnabled = false } = store.AppStaticConfigStore.tournamentConfig || {}
   const { duration: tournamentNudgeDuration = 3000, enabled: isTournamentNudgeEnabled = false } = store.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig || {}
+
+  const updateTourneyTheme = useRef((delay: number, from: string, duration?: number) => {
+    if (delay > 0) {
+      customClearTimeout(ftThemeChangeTimeoutRef.current)
+      ftThemeChangeTimeoutRef.current = setTimeout(() => {
+        table?.updateTourneyTheme(from, duration)
+      }, delay)
+    } else {
+      table?.updateTourneyTheme(from, duration)
+    }
+  }).current
 
   const play = useCallback((sound: SoundType, force = false, allowInactiveTable = false) => {
     try {
@@ -1788,10 +1801,35 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-tourney-break-timer-set') {
         modals.tourneyBreak?.current?.setTimer(params.tourneyBreakTimer)
       } else if (event === 'table-tourney-break-new-show') {
-        if (params.breakTimer?.showTourneyStats && showTourneyStatsOnBreak) {
-          modals.tourneyStatistics.current?.show((params.breakTimer as ITourneyBreakData)?.timeLeft || 0)
+        const tourneyBreakData: ITourneyBreakData = params.breakTimer
+        modals.tourneyBreakNew?.current?.show(tourneyBreakData)
+        if (tourneyBreakData?.showTourneyStats && showTourneyStatsOnBreak) {
+          modals.tourneyStatistics.current?.show(tourneyBreakData?.timeLeft || 0)
         }
-        modals.tourneyBreakNew?.current?.show(params.breakTimer as ITourneyBreakData)
+
+        Logger.log(`DEBUG::table-tourney-break-new-show::1 - isTableClosed - ${table?.isTableClosed} - isFinalTableBreak - ${tourneyBreakData?.isFinalTableBreak}`)
+
+        if (!table?.isTableClosed && tourneyBreakData?.isFinalTableBreak) {
+          const {
+            enabled: isFTAnimationEnabled = false,
+            animationThreshold: ftAnimationThreshold = 15000,
+            themeChangeDelay: ftThemeChangeDelay = 2000
+          } = store.AppStaticConfigStore.tournamentConfig?.ftAnimationConfig || {}
+          Logger.log(`DEBUG::table-tourney-break-new-show::2 - isFTAnimationEnabled - ${isFTAnimationEnabled} - ftThemeChangeDelay - ${ftThemeChangeDelay} - ftThemeChangeDelay - ${ftThemeChangeDelay}`)
+          if (isFTAnimationEnabled) {
+            const currentTimestamp = Date.now()
+            const timeElapsed = currentTimestamp - (tourneyBreakData?.breakStartTimeStamp || 0)
+            Logger.log(`DEBUG::table-tourney-break-new-show::3 - currentTimestamp - ${currentTimestamp} - breakStartTimeStamp - ${tourneyBreakData?.breakStartTimeStamp} - timeElapsed - ${timeElapsed}`)
+            if (timeElapsed < ftAnimationThreshold) {
+              modals.ftAnimation?.current?.show()
+              updateTourneyTheme(ftThemeChangeDelay, 'UseGameEvents::table-tourney-break-new-show')
+            } else {
+              updateTourneyTheme(0, 'UseGameEvents::table-tourney-break-new-show')
+            }
+          } else {
+            updateTourneyTheme(0, 'UseGameEvents::table-tourney-break-new-show')
+          }
+        }
       } else if (event === 'table-tourney-break-new-hide') {
         modals.tourneyBreakNew?.current?.hide()
         modals.tourneyStatistics.current?.hide()
@@ -2288,6 +2326,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
       } else if (event === 'tournament-bubble-animation-hide') {
         modals.bubbleAnimation?.current?.hide()
+      } else if (event === 'tournament-ft-animation-hide') {
+        modals.ftAnimation?.current?.hide()
       } else if (event === 'tournament-table-bubble-hide') {
         modals.tourneyBubble?.current?.hide()
       } else if (event === 'table-player-current-rank-update') {

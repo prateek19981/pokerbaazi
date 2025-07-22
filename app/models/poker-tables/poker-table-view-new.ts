@@ -1378,6 +1378,10 @@ const pokerTableEventActions = (self) => ({
       self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: title.replace('__TIME__', String(minutesPlayed)) }, STATE_RESTRICTION_TOASTER_OPTIONS)
       trackCustomEventFirebase(TRACK_EVENTS.GAME_STATE_RESTRICTION_TOAST_SHOWN, self.rootStore.AuthStore, { minutesPlayed })
     }
+  },
+
+  updateTourneyTheme: (from: string, duration?: number): void => {
+    self.room?.updateTourneyTheme?.(from, duration)
   }
 
 })

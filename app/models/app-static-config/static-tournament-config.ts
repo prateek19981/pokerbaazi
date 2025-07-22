@@ -77,5 +77,10 @@ export const tournamentConfig = {
   dynamicTournamentLobbyConfig: {},
   isMiniLobbySearchEnabled: false,
   isITMAnimationEnabled: false,
-  isBubbleAnimationEnabled: false
+  isBubbleAnimationEnabled: false,
+  ftAnimationConfig: {
+    enabled: false,
+    animationThreshold: 15000,
+    themeChangeDelay: 2000
+  }
 }
