@@ -1612,18 +1612,18 @@ PODS:
   - hyper-sdk-react (3.0.41):
     - HyperSDK (= 2.2.1.4)
     - React-Core
-  - HyperKYC (0.32.0):
-    - HyperKYC/Core (= 0.32.0)
-  - HyperKYC/Core (0.32.0):
-    - HyperSnapSDK (= 4.25.0)
+  - HyperKYC (0.48.0):
+    - HyperKYC/Core (= 0.48.0)
+  - HyperKYC/Core (0.48.0):
+    - HyperSnapSDK (= 4.39.0)
     - "MaterialComponents/TextControls+OutlinedTextAreas"
     - "MaterialComponents/TextControls+OutlinedTextFields"
   - HyperSDK (2.2.1.4):
     - JuspaySafeBrowser (= 0.1.84)
     - Salvator (= 1.0.6)
-  - HyperSnapSDK (4.25.0):
-    - HyperSnapSDK/Core (= 4.25.0)
-  - HyperSnapSDK/Core (4.25.0)
+  - HyperSnapSDK (4.39.0):
+    - HyperSnapSDK/Core (= 4.39.0)
+  - HyperSnapSDK/Core (4.39.0)
   - JuspaySafeBrowser (0.1.84)
   - leveldb-library (1.22.6)
   - libwebp (1.5.0):
@@ -3064,8 +3064,8 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - react-native-hyperkyc-sdk (0.32.0):
-    - HyperKYC (= 0.32.0)
+  - react-native-hyperkyc-sdk (0.48.0):
+    - HyperKYC (= 0.48.0)
     - React-Core
   - react-native-image-picker (7.1.2):
     - DoubleConversion
@@ -4486,9 +4486,9 @@ SPEC CHECKSUMS:
   hermes-engine: 2771b98fb813fdc6f92edd7c9c0035ecabf9fee7
   HPWebKit: 1ff514c0ea8007f4778a9a14753c30bd1715874f
   hyper-sdk-react: bfd74c9e0f2e9b5be3700f4085b647e68abc1ceb
-  HyperKYC: f4ccf20080a0bef3f0a1f8394bc162a0ab65a91d
+  HyperKYC: b219d33694602163f478e9b9b0895f55e9158414
   HyperSDK: 5ea42ab6795ea239d449d1803e72968521cce198
-  HyperSnapSDK: 30507e42fa6e4f9b90abfd5d7910a159dbd4e47d
+  HyperSnapSDK: d4b95cc4cabc76f81baea07d0e5047b1433f0524
   JuspaySafeBrowser: caa2c1a54405f30210ba9d324cf79224e719134d
   leveldb-library: cc8b8f8e013647a295ad3f8cd2ddf49a6f19be19
   libwebp: 02b23773aedb6ff1fd38cec7a77b81414c6842a8
@@ -4549,7 +4549,7 @@ SPEC CHECKSUMS:
   react-native-document-picker: 9fe44132bf7c20a1b61fefb74c406210267f359e
   react-native-fbsdk-next: 84746ea062dc3b1a422154d7674ba4c5836b6d82
   react-native-geolocation: 61d88937598104e531a1053481fbd2a236b290b5
-  react-native-hyperkyc-sdk: 420da3cc5b3c00b267e174688280b5e48dfe0e92
+  react-native-hyperkyc-sdk: 495ff628d31c4c6f197d32126d987ef1fa81cca9
   react-native-image-picker: 6ecbd985983480d7cc8f3f7b6f4c8c962c66c0d9
   react-native-mmkv: 3c0891cce2d6a496b8cb4757c6399d2ea2548ad2
   react-native-netinfo: f0a9899081c185db1de5bb2fdc1c88c202a059ac
@@ -4634,7 +4634,7 @@ SPEC CHECKSUMS:
   SSZipArchive: c69881e8ac5521f0e622291387add5f60f30f3c4
   TrueSDK: b6f116762c5c33e4a8216e84a2da758a86941eff
   TweetNacl: 3abf4d1d2082b0114e7a67410e300892448951e6
-  Yoga: 6eb60fc2c0eef63e7d2ef4a56e0a3353534143a2
+  Yoga: 0c521d2eddeeff54ba1126068140b6e970a77fc0
 
 PODFILE CHECKSUM: ea54083075d1ce6533ef3758f4170ef65410b2b0
 
