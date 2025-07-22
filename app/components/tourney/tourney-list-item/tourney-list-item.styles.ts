@@ -367,9 +367,9 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
 
   FeaturedText: {
     position: 'absolute',
-    top: 11,
+    top: 8,
     left: 18,
-    // lineHeight: 8,
+    lineHeight: 12,
     fontFamily: fonts.medium,
     fontSize: 8,
     color: colors.palette.greyF2
