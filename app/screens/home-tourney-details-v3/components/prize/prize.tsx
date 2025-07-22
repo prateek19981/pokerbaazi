@@ -1,8 +1,8 @@
 import { getImage, getLbRankImage } from '@assets'
 import { DEFAULT_DYNAMIC_DATA, IClubbedPrizeListData, IDynamicLobbyData, TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services'
-import { CustomFastText, CustomFlashList, CustomImage, CustomImageBackground, CustomShadowedView, CustomView, Icon } from '@components'
+import { CustomFastText, CustomFlashList, CustomImage, CustomImageBackground, CustomShadowedView, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { TOURNEY_LIST_STATUS } from '@constants'
-import { useFocusEffect } from '@react-navigation/native'
+import { StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getFormattedPrize } from '@utils'
@@ -22,6 +22,8 @@ export const Prize: FC<TabScreenProps> = (props) => {
   const { finalDayPrizeLabel = '', multiDayFinalLevelMsg = '' } = store.AppStaticConfigStore?.messageConfig?.tourney ?? {}
 
   const { tourneyDetails } = props
+
+  const navigation = useNavigation()
 
   const parentTourney: TourneyType | undefined = tourneyDetails?.parentTourney || (undefined as unknown as TourneyType)
 
@@ -64,6 +66,17 @@ export const Prize: FC<TabScreenProps> = (props) => {
   } else {
     contents.push({ value: String(totalEntriesFormatted), label: 'Total Entries', image: getImage('entries_icon_v2') })
   }
+
+  const onParentTourneyPress = useRef((pressedParentTourney: TourneyType) => {
+    const pushAction = StackActions.push('HomeTourneyDetails', { tourney: pressedParentTourney })
+    navigation.dispatch(pushAction)
+  }).current
+
+  const openParentTourney = useCallback(() => {
+    if (!!onParentTourneyPress && parentTourney) {
+      onParentTourneyPress(parentTourney)
+    }
+  }, [parentTourney, onParentTourneyPress])
 
   // const totalPrizeAmount = convertNumberToCommasKLC(totalPrizePool || '-', true, false, true, false)
   const totalPrizeAmount = getFormattedPrize(totalPrizePool || '-', prizeType, false, true, false)
@@ -165,25 +178,27 @@ export const Prize: FC<TabScreenProps> = (props) => {
       return (
         <CustomView style={styles.MDTPrizeContainer}>
           <CustomImage style={styles.MDTPrizeIcon} source={getImage('mdt_prize_icon')} contentFit={'contain'} />
-          <CustomImageBackground style={styles.MDTImageBG} source={getImage('mdt_prize_container')} contentFit={'fill'} >
-            <CustomView style={styles.MDTInnerContainer}>
-              <CustomView style={styles.ParentNameView}>
-                <CustomImage source={getImage('parent_name_adder')} style={styles.ParentNameAdder} />
-                <CustomFastText style={styles.ParentName}>{parentTourney?.tourneyShortName || parentTourney?.tourneyName}</CustomFastText>
-                <CustomImage source={getImage('parent_name_adder')} style={[styles.ParentNameAdder, styles.RotatedImage]} />
+          <CustomTouchableOpacity onPress={openParentTourney} >
+            <CustomImageBackground style={styles.MDTImageBG} source={getImage('mdt_prize_container')} contentFit={'fill'} >
+              <CustomView style={styles.MDTInnerContainer}>
+                <CustomView style={styles.ParentNameView}>
+                  <CustomImage source={getImage('parent_name_adder')} style={styles.ParentNameAdder} />
+                  <CustomFastText style={styles.ParentName}>{parentTourney?.tourneyShortName || parentTourney?.tourneyName}</CustomFastText>
+                  <CustomImage source={getImage('parent_name_adder')} style={[styles.ParentNameAdder, styles.RotatedImage]} />
+                </CustomView>
+                <CustomFastText style={styles.ParentTime}>{`Starts on ${formatDate(parentTourney?.startTime, DATE_FORMAT.DD_MMM_YYY_HH_MM_A)}`}</CustomFastText>
+                <CustomView style={styles.PrizePoolView}>
+                  <CustomImage source={getImage('parent_prize_adder')} style={styles.ParentPrizeAdder} />
+                  <CustomImage style={styles.PrizePoolIcon} source={getImage('prize_icon_v2')} />
+                  <CustomFastText style={styles.ParentPrize}>{`₹${convertNumberToCommasKLC(parentTourney?.winAmount, true, false, true)}`}</CustomFastText>
+                  <CustomImage source={getImage('parent_prize_adder')} style={[styles.ParentPrizeAdder, styles.RotatedImage]} />
+                </CustomView>
+                <CustomView style={styles.InfoContainer}>
+                  <CustomFastText style={styles.BlindLevelText}>{multiDayFinalLevelMsg?.replace('__BLIND_LEVEL__', String(finalLevelBlinds.level))}</CustomFastText>
+                </CustomView>
               </CustomView>
-              <CustomFastText style={styles.ParentTime}>{`Starts on ${formatDate(parentTourney?.startTime, DATE_FORMAT.DD_MMM_YYY_HH_MM_A)}`}</CustomFastText>
-              <CustomView style={styles.PrizePoolView}>
-                <CustomImage source={getImage('parent_prize_adder')} style={styles.ParentPrizeAdder} />
-                <CustomImage style={styles.PrizePoolIcon} source={getImage('prize_icon_v2')} />
-                <CustomFastText style={styles.ParentPrize}>{`₹${convertNumberToCommasKLC(parentTourney?.winAmount, true, false, true)}`}</CustomFastText>
-                <CustomImage source={getImage('parent_prize_adder')} style={[styles.ParentPrizeAdder, styles.RotatedImage]} />
-              </CustomView>
-              <CustomView style={styles.InfoContainer}>
-                <CustomFastText style={styles.BlindLevelText}>{multiDayFinalLevelMsg?.replace('__BLIND_LEVEL__', String(finalLevelBlinds.level))}</CustomFastText>
-              </CustomView>
-            </CustomView>
-          </CustomImageBackground>
+            </CustomImageBackground>
+          </CustomTouchableOpacity>
         </CustomView>
       )
   }, [finalDayPrizeLabel, isMultiDay, isFinalDay, finalLevelBlinds, parentTourney])

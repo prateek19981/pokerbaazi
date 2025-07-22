@@ -16,7 +16,6 @@ import {
   PSLHomeTabName,
   TOURNEY_DETAILS_STATUS,
   TOURNEY_LIST_STATUS,
-  TOURNEY_LISTING_STATUS,
   TourneyDetailsPresets,
   TourneyDetailsTabName
 } from '@constants'
@@ -334,7 +333,7 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     useCallback(() => {
       if (tourneyDetails?.serverUrl) {
         getTourneyDetails()
-        getTourneyDetails([TOURNEY_REQUESTS.USER_TOURNEY_STATUS, TOURNEY_REQUESTS.TOURNAMENT_SUBSCRIPTION_DATA])
+        getTourneyDetails([TOURNEY_REQUESTS.RANK_LIST, TOURNEY_REQUESTS.USER_TOURNEY_STATUS, TOURNEY_REQUESTS.TOURNAMENT_SUBSCRIPTION_DATA])
         tourneyDetails?.getTourneyTickets?.()
         fetchParentSattyData()
       }

@@ -35,6 +35,14 @@ interface ILateRegClosedTagProps {
   isMultiDayFinalTourney: boolean
 }
 
+enum EntriesLabel {
+  QUALIFIED = 'Qualified',
+  PLAYERS_LEFT = 'Players Left',
+  TOTAL = 'Total Entries',
+  UNIQUE = 'Unique Entries',
+  RE_ENTRIES = 'Re-entries'
+}
+
 const LateRegClosedTag: FC<ILateRegClosedTagProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -63,7 +71,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     [tourneyDetails?.stakeDetails]
   )
 
-  const entriesCount = tourneyDetails?.playerEntriesList?.length
+  const entriesCount = tourneyDetails?.playerEntriesList?.length || 0
 
   const dynamicLobbyData: IDynamicLobbyData = tourneyDetails?.dynamicLobbyData
     ? (tourneyDetails.dynamicLobbyData as IDynamicLobbyData)
@@ -246,9 +254,9 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
   const timeContainerTag = getTimeContainerTagValues(tournamentStatus)
 
   const entriesData = [
-    { label: 'Total Entries', value: uniquePlayerCount + reentryRebuyCount },
-    { label: 'Unique Entries', value: uniquePlayerCount },
-    { label: 'Re-entries', value: reentryRebuyCount }
+    { label: EntriesLabel.TOTAL, value: uniquePlayerCount + reentryRebuyCount },
+    { label: EntriesLabel.UNIQUE, value: uniquePlayerCount },
+    { label: EntriesLabel.RE_ENTRIES, value: reentryRebuyCount }
   ]
 
   const EntriesModal = () => entriesData.map((entriesValue) =>
@@ -263,15 +271,12 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     </CustomView>
   )
 
-  const showEntriesModal = async () => {
-    const rankList = await tourneyDetails?.getRankListNew()
-    if (rankList?.length) {
-      entriesData.unshift({ label: 'Qualified', value: rankList?.length })
-    } else {
-      entriesData.unshift({ label: 'Qualified', value: entriesCount })
+  const showEntriesModal = () => {
+    if (![entriesData[0]?.label, entriesData[1]?.label].includes(EntriesLabel.QUALIFIED)) {
+      entriesData.unshift({ label: EntriesLabel.QUALIFIED, value: entriesCount })
     }
-    if (tournamentStatus === TOURNEY_LIST_STATUS.STARTED) {
-      entriesData.unshift({ label: 'Players Left', value: remainingPlayerCount })
+    if (tournamentStatus === TOURNEY_LIST_STATUS.STARTED && entriesData[0]?.label !== EntriesLabel.PLAYERS_LEFT) {
+      entriesData.unshift({ label: EntriesLabel.PLAYERS_LEFT, value: remainingPlayerCount })
     }
     onPressInfo(EntriesModal, false, 'Entries', ENTRIES_MODAL_ID)
   }
@@ -410,7 +415,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
               <CustomPressable onPress={showEntriesModal} disabled={!isMultiDayFinalTourney} style={styles.TimeSecondItemRight}>
                 <View style={styles.BuyinPrizeInfoInnerContainer}>
                   <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[2].imageStyle]} source={buyInContent[2].image} />
-                  <CustomFastText style={[styles.TextParagraph, buyInContent[2].valueStyle]}>{`${buyInContent[2].value}`}</CustomFastText>
+                  <CustomFastText style={[styles.TextParagraph, buyInContent[2].valueStyle]}>{isMultiDayFinalTourney ? entriesCount : `${buyInContent[2].value}`}</CustomFastText>
                 </View>
                 <View style={styles.BuyinLabelContainer}>
                   <CustomFastText style={styles.TextMinion}>{isMultiDayFinalTourney ? `${uniquePlayerCount + reentryRebuyCount} Total` : `${buyInContent[2].label}`}</CustomFastText>

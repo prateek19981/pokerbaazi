@@ -33,8 +33,8 @@ const TableHeader = ({ isMultiDayFinalTourney }: { isMultiDayFinalTourney: boole
       </View>
       {
         !isMultiDayFinalTourney && (
-          <View style={[styles.Column, styles.ColumnLevel]}>
-            <CustomFastText style={styles.Minion}>Level</CustomFastText>
+          <View style={[styles.Column, styles.ColumnStartingStack]}>
+            <CustomFastText style={styles.Minion}>Starting Stack</CustomFastText>
           </View>
         )
       }
