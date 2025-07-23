@@ -36,9 +36,9 @@
       "key": "MAIN_TEXT",
       "header": {
         "headerContainer": {},
-        "headerText": "What is Final Table Rollback or Roll Forward?",
+        "headerText": "What is Blind Rollback or Roll Forward?",
         "headerTextContainerStyle": {
-          "paddingTop": 30,
+          "paddingTop": 32,
           "paddingBottom": 0
         },
         "headerTextStyle": {
@@ -53,10 +53,11 @@
         "sectionRedirection": null
       },
       "containerStyle": {
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#ffffff",
+        "paddingBottom": 24
       },
       "body": {
-        "bodyText": "When players reach the Final Table, the blind level may be adjusted—either rolled back (to a lower blind level) or rolled forward (to a higher one).\nThis helps keep gameplay balanced, competitive, and fun by maintaining a healthy ratio between average chip stacks and blind levels.",
+        "bodyText": "Blind Rollback (reducing the blinds) or Roll Forward (increasing the blinds) refers to the adjustment of blinds, which is done to keep the gameplay balanced and competitive by maintaining a healthy ratio between average chip stacks and the blinds.",
         "bodyImage": null,
         "bodyTextContainerStyle": {
           "paddingTop": 0
@@ -72,28 +73,6 @@
         "bodyListLeftComponent": null
       },
       "sectionRedirection": null
-    },
-    {
-      "key": "VIDEO_TAB",
-      "thumbnailUrl": "https://mobile.pokerbaazi.com/config/assets/blind-rollback/blind-rollback-thumbnail.webp",
-      "videoStyle": {
-        "container": {
-          "backgroundColor": "#ffffff",
-          "paddingTop": 16,
-          "paddingBottom": 32
-        },
-        "videoImage": {}
-      },
-      "sectionRedirection": {
-        "redirectionType": "WEBLINK",
-        "redirectionParams": {
-          "redirectionUrl": "https://www.youtube.com/embed/UUiWLdLJ_J0",
-          "browserRedirection": "internal",
-          "showHeader": true,
-          "headerColor": "#000000",
-          "browserHeaderName": "Blind Rollback"
-        }
-      }
     },
     {
       "key": "MAIN_TEXT",
@@ -120,7 +99,7 @@
         "paddingVertical": 32
       },
       "body": {
-        "bodyText": "We perform a blind adjustment at the Final Table only if:\n\n• The total number of tournament entries is 100 or more\n\n• The average stack at the Final Table is outside the ideal range of 40-100 big blinds",
+        "bodyText": "These adjustments are done only at the Final Table when:\n\n• The total number of tournament entries is 100 or more\n\n• The average stack at the Final Table is outside the range of 40-100 big blinds",
         "bodyImage": null,
         "bodyTextContainerStyle": {
           "paddingTop": 0
@@ -137,7 +116,7 @@
       "key": "MAIN_TEXT",
       "header": {
         "headerContainer": {},
-        "headerText": "Why do we do it?",
+        "headerText": "How Is It Done?",
         "headerTextContainerStyle": {
           "paddingTop": 0,
           "paddingBottom": 0
@@ -155,20 +134,20 @@
       },
       "containerStyle": {
         "backgroundColor": "#ffffff",
-        "paddingTop": 32,
+        "paddingTop": 24,
         "paddingBottom": 24
       },
       "body": {
-        "headerText": "Rollback - (Blinds go lower):",
+        "headerText": "Blind Rollback (Blinds Go Lower)",
         "headerTextStyle": {
           "flex": 1,
-          "fontSize": 12,
-          "lineHeight": 16,
-          "fontFamily": "Inter-Bold",
+          "fontSize": 16,
+          "lineHeight": 24,
+          "fontFamily": "Inter-Medium",
           "color": "#212427",
           "marginBottom": 8
         },
-        "bodyText": "To give players deeper stacks, allowing for more thoughtful strategy, fewer all-ins, and better overall gameplay.\nExample: At the Final Table, the average stack is 200,000, and the big blind is 10,000 - just 20 big blinds.\n\nTo improve the playability, blinds are rolled back to 5,000, making the average stack 40 big blinds.",
+        "bodyText": "A rollback will be applied if the average chip stack at the Final Table is below 40 big blinds.\n\nTo correct this, the blind level is reduced so the average stack of the table increases to just above 40 big blinds — improving strategic depth and reducing all-in play.\n\nExample:\nIf the average stack is 200,000 and the big blind is 10,000 (i.e., 20 big blinds) the blind will be rolled back to 5,000 to increases the average stack to 40 big blinds.",
         "bodyImage": null,
         "bodyTextContainerStyle": {
           "marginTop": 0,
@@ -193,14 +172,14 @@
         "backgroundColor": "#ffffff"
       },
       "body": {
-        "headerText": "Roll Forward - (Blinds go higher)",
-        "bodyText": "To speed up the game when players have too many chips compared to the blinds, keeping the action flowing and the match competitive.\nExample: At the Final Table, the average chip stack is 1,500,000, and the big blind is only 10,000 - that's 150 big blinds.\n\n To ensure a more dynamic game, blinds are rolled forward to 15,000, bringing the average stack to 100 big blinds.",
+        "headerText": "Blind Roll Forward (Blinds Go Higher)",
+        "bodyText": "A roll forward occurs if the average chip stack at the Final Table is above 100 big blinds.\n\nIn such cases, the blind level is increased to bring the average stack to just below 100 big blinds — creating a more competitive gameplay environment.\n\nExample: \nIf the average stack is 15,00,000 and the big blind is 10,000 (i.e., 150 big blinds), the blinds will be rolled forward to 15,000, reducing the average stack to 100 big blinds.",
         "bodyImage": null,
         "headerTextStyle": {
           "flex": 1,
-          "fontSize": 12,
-          "lineHeight": 18,
-          "fontFamily": "Inter-Bold",
+          "fontSize": 16,
+          "lineHeight": 24,
+          "fontFamily": "Inter-Medium",
           "color": "#212427",
           "marginBottom": 8
         },
@@ -224,23 +203,22 @@
       "key": "MAIN_TEXT",
       "header": {},
       "containerStyle": {
-        "paddingTop": 32,
-        "paddingBottom": 16
+        "marginTop": 32,
+        "marginBottom": 16,
+        "paddingVertical": 24,
+        "backgroundColor": "#FDF6F0"
       },
       "body": {
-        "bgImageUri": "https://mobile.pokerbaazi.com/config/assets/blind-rollback/blind-rollback-bg-image.webp",
-        "bgImageStyle": {
-          "paddingVertical": 24
-        },
-        "headerText": "Why It Matters",
-        "bodyText": "Adjusting the blind level at the Final Table helps:\n• Keep the game fair for all finalists\n• Improve play quality (not just all-ins!)\n• Maintain a good pace, avoiding overly long or overly short final tables\n• Make your deep run feel truly rewarding",
+        "headerText": "How It Helps:",
+        "bodyText": "Adjusting the blind level at the Final Table helps:\n• Encourages strategic play (reduces all-ins)\n• Prevents excessively long/short play\n• Make your deep run feel truly rewarding\n• Optimizes competitive playability\n• Balances fairness for all finalists",
         "bodyImage": null,
         "headerTextStyle": {
           "flex": 1,
           "fontSize": 16,
           "lineHeight": 24,
+          "marginBottom": 14,
           "fontFamily": "Inter-Bold",
-          "color": "#FFFFFF"
+          "color": "#212427"
         },
         "bodyTextContainerStyle": {
           "marginTop": 0,
@@ -249,7 +227,7 @@
         "bodyTextStyle": {
           "fontSize": 14,
           "lineHeight": 20,
-          "color": "#FFFFFF"
+          "color": "#4D5052"
         },
         "bodyListContainerStyle": null,
         "bodyListItemStyle": null,

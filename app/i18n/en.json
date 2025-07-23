@@ -392,11 +392,11 @@
     "tournamentRebuySuccess": "Re-buy successful",
     "tournamentDoubleRebuySuccess": "Double re-buy successful",
     "tourneyBubbleInfo": "During this period, hand-for-hand is in progress. Hands on every table are dealt at the same time",
-    "tourneyBlindRollback": "Blind Rollback",
-    "tourneyBlindRollbackDesc" : "At the Final Table, blind levels may be adjusted — rolled back or forward — to maintain balance. This keeps chip-to-blind ratios healthy and the gameplay competitive, making the Final Table more engaging and rewarding.",
+    "tourneyBlindRollback": "Blind Rollback/Forward",
+    "tourneyBlindRollbackDesc" : "Blind levels may be adjusted at the Final Table, either rolled back or forward, to maintain balance. This keeps chip-to-blind ratios healthy and the gameplay competitive, making the Final Table more engaging and rewarding.",
     "finalTableResumesIn": "Final Table Resumes in",
-    "finalTableTimerHeader": "Congratulations",
-    "finalTableTimerDesc": "You have made it to the Final Table"
+    "finalTableTimerHeader": "The final table is set",
+    "finalTableTimerDesc": "Let the battle for the title begin"
   },
 
   "sitAndGo": {
