@@ -50,6 +50,18 @@ export const styles = StyleSheet.create({
   StatsMenuIcon: {
     width: TABS_BUTTON_ICON_SIZE,
     height: TABS_BUTTON_ICON_SIZE
-  } as ImageStyle
+  } as ImageStyle,
+
+  RedDot: {
+    height: 10,
+    width: 10,
+    borderRadius: 5,
+    borderWidth: 2.5,
+    borderColor: colors.palette.black00,
+    backgroundColor: colors.palette.redD5,
+    position: 'absolute',
+    right: 0,
+    top: 0
+  } as ViewStyle
 
 })

@@ -9,6 +9,8 @@ export type FirestoreUserDataType = {
   wptWinnerModalSeenCount?: number
   evCashoutInfoPopupCount?: number
   aicInfoPopUpCount?: number
+  showNewEvConfig?: boolean
+  showNewIRitConfig?: boolean
   ofcRewardViewCount?: number
   ofcTipEnterFantasyCount?: number
   ofcTipReFantasyCount?: number
@@ -40,7 +42,7 @@ export type FirestoreUserDataType = {
     user_rank: number
     winnings: number
   }[]
-  trophiesTutorialCount: number
+  trophiesTutorialCount?: number
   npc_freeroll_prize?: {
     tournament_id: number
     tournament_name: string

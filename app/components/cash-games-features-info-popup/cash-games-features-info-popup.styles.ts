@@ -80,6 +80,18 @@ export const styles = StyleSheet.create({
     width: 38
   } as ImageStyle,
 
+  FeatureContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginLeft: -50,
+    gap: 26
+  } as ViewStyle,
+
+  SubFeatureIcon: {
+    height: 24,
+    width: 24
+  } as ImageStyle,
+
   FeatureContentContainer: {
     flex: 1,
     marginLeft: 12

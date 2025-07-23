@@ -46,6 +46,8 @@ type TabType = {
 }
 
 enum ResetCountType {
+  NEW_EV_CONFIG = 'new-ev-config',
+  NEW_IRIT_CONFIG = 'new-irit-config',
   SESSION = 'app-session-count',
   AOF_INFO = 'aof-info-popup-count',
   RABBIT_TAP = 'rabbit-tap-count',
@@ -97,6 +99,9 @@ const ResetCountItems: ResetCountType[] = [
   ResetCountType.OFP_TIP_RF,
   ResetCountType.EV_CASHOUT,
   ResetCountType.AIC_INFO,
+  ResetCountType.NEW_EV_CONFIG,
+  ResetCountType.NEW_IRIT_CONFIG,
+  ResetCountType.ML_TIP_SELF_ROW,
   ResetCountType.OFP_TIP_AP,
   ResetCountType.OFP_TIP_CT,
   ResetCountType.OFP_REWARD_VIEW,
@@ -495,6 +500,20 @@ export const AppDebug = observer(() => {
       key: ResetCountType.SESSION,
       type: DebugMenuItem.TOGGLE,
       title: 'App Session Count',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.NEW_EV_CONFIG,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Reset New EV Dot',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.NEW_IRIT_CONFIG,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Reset New I-RIT Dot',
       onPress: onPressMoM3,
       value: isM0M3User
     },
@@ -942,6 +961,14 @@ export const AppDebug = observer(() => {
     store.AppStateStore.setAicInfoPopUpCount(0)
   }
 
+  const resetNewEvConfig = (): void => {
+    store.AppStateStore.setShowNewEvConfig(true)
+  }
+
+  const resetNewIRitConfig = (): void => {
+    store.AppStateStore.setShowNewIRitConfig(true)
+  }
+
   const resetEvCashoutSheet = (): void => {
     store.AppStateStore.setEVCashoutInfoPopupCount(0)
   }
@@ -1027,6 +1054,12 @@ export const AppDebug = observer(() => {
         break
       case ResetCountType.AIC_INFO:
         onPress = resetAicPopUpCount
+        break
+      case ResetCountType.NEW_EV_CONFIG:
+        onPress = resetNewEvConfig
+        break
+      case ResetCountType.NEW_IRIT_CONFIG:
+        onPress = resetNewIRitConfig
         break
       case ResetCountType.RABBIT_TAP:
         onPress = resetRabbitTapEmoji

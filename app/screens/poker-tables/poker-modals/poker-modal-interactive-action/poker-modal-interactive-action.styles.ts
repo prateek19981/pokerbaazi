@@ -2,9 +2,11 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { actionBottomPlacement } from '../constants'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-  Container: {
+
+  ContainerOld: {
     position: 'absolute',
     bottom: actionBottomPlacement,
     zIndex: Z_INDEX_MODALS.RIT_ACTION,
@@ -14,7 +16,17 @@ export const styles = StyleSheet.create({
     gap: 10
   } as ViewStyle,
 
-  ButtonContainer: {
+  Container: {
+    position: 'absolute',
+    bottom: actionBottomPlacement - 10,
+    zIndex: Z_INDEX_MODALS.RIT_ACTION,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%',
+    gap: 4
+  } as ViewStyle,
+
+  ButtonContainerOld: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -24,25 +36,61 @@ export const styles = StyleSheet.create({
     zIndex: Z_INDEX_MODALS.RIT_ACTION
   } as ViewStyle,
 
+  ButtonContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+    gap: 8,
+    width: '90%',
+    zIndex: Z_INDEX_MODALS.RIT_ACTION
+  } as ViewStyle,
+
+  ActionLessButtons: {
+    gap: 16,
+    width: '80%'
+  } as ViewStyle,
+
+  EvActionInfoButton: {
+    gap: 90,
+    width: '90%'
+  } as ViewStyle,
+
   ActionInfoButton: {
+    flexDirection: 'row-reverse'
+  } as ViewStyle,
+
+  ActionInfoButtonOld: {
     gap: 122,
     flexDirection: 'row-reverse'
   } as ViewStyle,
 
-  ActionInfoContainer: {
+  ActionInfoContainerOld: {
     position: 'absolute',
     justifyContent: 'center',
     alignItems: 'center',
     bottom: 0.5
   } as ViewStyle,
 
-  ActionText: {
+  ActionInfoContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: -2
+  } as ViewStyle,
+
+  ActionTextOld: {
     position: 'absolute',
     backgroundColor: colors.palette.grey25,
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 14,
     paddingHorizontal: 24
+  } as TextStyle,
+
+  ActionText: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 13
   } as TextStyle,
 
   EvCashoutText: {
@@ -59,7 +107,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center'
   } as TextStyle,
 
-  EvCashoutInfoContainer: {
+  EvCashoutInfoContainerOld: {
     position: 'absolute',
     flexDirection: 'row',
     alignItems: 'center',
@@ -70,6 +118,14 @@ export const styles = StyleSheet.create({
 
   EvCashoutPotInfo: {
     flexDirection: 'row',
+    gap: 2
+  } as ViewStyle,
+
+  EvCashoutInfoContainer: {
+    position: 'absolute',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     gap: 2
   } as ViewStyle,
 
@@ -89,10 +145,39 @@ export const styles = StyleSheet.create({
     width: 156
   } as ImageStyle,
 
-  RitCommonBackground: {
+  RitCommonBackgroundOld: {
     zIndex: -1,
     height: 36,
     width: 156
-  } as ImageStyle
+  } as ImageStyle,
+
+  RitCommonBackground: {
+    zIndex: -1,
+    height: 38,
+    width: Device.tableWidth * 0.8
+  } as ImageStyle,
+
+  ActionContainer: {
+    position: 'absolute',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7
+  } as ViewStyle,
+
+  ActionIcon: {
+    height: 19,
+    width: 19
+  } as ImageStyle,
+
+  EVIcon: {
+    height: 17,
+    width: 17
+  } as ImageStyle,
+
+  InteractiveTimer: {
+    width: Device.tableWidth * 0.8,
+    height: 30,
+    marginVertical: -8
+  } as ViewStyle
 
 })

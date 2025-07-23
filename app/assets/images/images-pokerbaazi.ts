@@ -154,6 +154,7 @@ export const AllImages = [
 
   // Interactive-RIT
   'rit_interactive',
+  'run_it_once',
   'rit',
   'rit_plus_one',
   'image_rit_action_background',
@@ -193,6 +194,11 @@ export const AllImages = [
   'image_action_red',
   'image_action_green',
   'image_interactive_timer_background',
+
+  'image_interactive_run_multiple',
+  'image_interactive_run_twice',
+  'image_interactive_run_twice_plus',
+  'image_interactive_background',
 
   // Poker Table
   'table_switch_active',
@@ -1282,37 +1288,37 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
 
     //My Tickets
     case 'image_ticket_details_time_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/expiry-timer.webp`)
-    case 'image_ticket_details_info_icon':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/info-icon.webp`)
-    case 'image_ticket_details_warn_icon':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/warning-icon.webp`)
-    case 'image_ticket_details_ticket_icon':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/other-tournament-ticket.webp`)
-    case 'image_ticket_history_default_icon':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-grayed.webp`)
-    case 'image_ticket_details_refund_icon':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/refund-modal-icon.webp`)
-    case 'image_ticket_refund_success':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/refund-success.webp`)
-    case 'image_ticket_refund_failure':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/refund-failure.webp`)
-    case 'image_ticket_nudge_ticket':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-nudge.webp`)
-    case 'image_ticket_nudge_right_icon':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/right-arrow-icon.webp`)
-    case 'image_ticket_home_bg':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-home-bg.webp`)
-    case 'image_ticket_home_next_icon':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-home-next-icon.webp`)
-    case 'image_ticket_home_ticket':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-home-ticket.webp`)
-    case 'image_active_tickets_bg':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-bg.webp`)
-    case 'image_active_tickets':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/active-ticket-bg.webp`)
-    case 'image_active_tickets_deposit_icon':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/deposit-icon.webp`)
-    case 'image_active_tickets_missions_icon':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/missions-icon.webp`)
-    case 'image_active_tickets_rewards_icon':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/rewards-icon.webp`)
-    case 'image_active_tickets_satty_icon':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-icon.webp`)
-    case 'ticket_card_buyin_worth':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-card-buyin-worth.webp`)
-    case 'ticket_card_deposit_code':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-card-deposit-code.webp`)
-    case 'ticket_card_expiry':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-card-expiry.webp`)
-    case 'default_tourney_icon':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/default-tourney-icon.webp`)
-    case 'image_expire_soon_section_icon':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/expire-soon-section-icon.webp`)
-    case 'other_ticket_section_icon':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/other-ticket-section-icon.webp`)
-    case 'image_history_box':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/history-box.webp`)
-    case 'image_trophy_dimmed':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/trophy-dimmed.webp`)
-    case 'image_user_dimmed':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/user-dimmed.webp`)
-    case 'image_prize_icon_dimmed':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/prize-icon-dimmed.webp`)
-    case 'image_cash_icon_dimmed':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/cash-dimmed.webp`)
-    case 'image_psl_icon':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/psl-icon.webp`)
-    case 'image_ticket_background':return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/image-ticket-background.webp`)
+    case 'image_ticket_details_info_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/info-icon.webp`)
+    case 'image_ticket_details_warn_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/warning-icon.webp`)
+    case 'image_ticket_details_ticket_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/other-tournament-ticket.webp`)
+    case 'image_ticket_history_default_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-grayed.webp`)
+    case 'image_ticket_details_refund_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/refund-modal-icon.webp`)
+    case 'image_ticket_refund_success': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/refund-success.webp`)
+    case 'image_ticket_refund_failure': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/refund-failure.webp`)
+    case 'image_ticket_nudge_ticket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-nudge.webp`)
+    case 'image_ticket_nudge_right_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/right-arrow-icon.webp`)
+    case 'image_ticket_home_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-home-bg.webp`)
+    case 'image_ticket_home_next_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-home-next-icon.webp`)
+    case 'image_ticket_home_ticket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-home-ticket.webp`)
+    case 'image_active_tickets_bg': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-bg.webp`)
+    case 'image_active_tickets': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/active-ticket-bg.webp`)
+    case 'image_active_tickets_deposit_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/deposit-icon.webp`)
+    case 'image_active_tickets_missions_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/missions-icon.webp`)
+    case 'image_active_tickets_rewards_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/rewards-icon.webp`)
+    case 'image_active_tickets_satty_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-icon.webp`)
+    case 'ticket_card_buyin_worth': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-card-buyin-worth.webp`)
+    case 'ticket_card_deposit_code': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-card-deposit-code.webp`)
+    case 'ticket_card_expiry': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-card-expiry.webp`)
+    case 'default_tourney_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/default-tourney-icon.webp`)
+    case 'image_expire_soon_section_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/expire-soon-section-icon.webp`)
+    case 'other_ticket_section_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/other-ticket-section-icon.webp`)
+    case 'image_history_box': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/history-box.webp`)
+    case 'image_trophy_dimmed': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/trophy-dimmed.webp`)
+    case 'image_user_dimmed': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/user-dimmed.webp`)
+    case 'image_prize_icon_dimmed': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/prize-icon-dimmed.webp`)
+    case 'image_cash_icon_dimmed': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/cash-dimmed.webp`)
+    case 'image_psl_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/psl-icon.webp`)
+    case 'image_ticket_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/image-ticket-background.webp`)
     case 'image_satellite_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/satellite-icon.webp`)
     case 'image_target_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/ticket-icon.webp`)
     case 'image_disabled_ticket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/disabled-ticket.webp`)
@@ -1340,6 +1346,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
 
     // Interactive-RIT
     case 'rit_interactive': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/rit-interactive.webp`)
+    case 'run_it_once': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive/run-it-once.webp`)
     case 'rit': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/rit.webp`)
     case 'rit_plus_one': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/rit-plus-one.webp`)
     case 'image_rit_badge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/run-it-twice-badge.webp`)
@@ -1379,6 +1386,11 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'image_action_red': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/action-red.webp`)
     case 'image_action_green': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/action-green.webp`)
     case 'image_interactive_timer_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/common/interactive-timer-background.webp`)
+
+    case 'image_interactive_run_multiple': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive/interactive-run-multiple.webp`)
+    case 'image_interactive_run_twice': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive/interactive-run-twice.webp`)
+    case 'image_interactive_run_twice_plus': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive/interactive-run-twice-plus.webp`)
+    case 'image_interactive_background': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/interactive-action-background.webp`)
 
     case 'outs_drawing_dead_icon': return getSource(require('./poker-table/outs-drawing-dead-icon.webp'))
 
@@ -2192,7 +2204,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'psl_auction_stream': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-auction-stream.webp`)
     case 'psl_down_rank': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-down-rank.webp`)
     case 'psl_golden_ticket': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-golden-ticket.webp`)
-    case 'psl_gradient_title':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-gradient-title.webp`)
+    case 'psl_gradient_title': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-gradient-title.webp`)
     case 'psl_leaderboard_badge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-leaderboard-badge.webp`)
     case 'psl_pillar': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-pillar.webp`)
     case 'psl_same_rank': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-same-rank.webp`)
@@ -2223,9 +2235,9 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'psl_league': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-league.webp`)
     case 'psl_teams': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-teams.webp`)
     case 'psl_virtual_matches': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-virtual-matches.webp`)
-    case 'psl_bengaluru':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-bengaluru.webp`)
-    case 'psl_deccan':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-deccan.webp`)
-    case 'psl_mumbai':  return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-mumbai.webp`)
+    case 'psl_bengaluru': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-bengaluru.webp`)
+    case 'psl_deccan': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-deccan.webp`)
+    case 'psl_mumbai': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-mumbai.webp`)
     case 'psl_lucknow': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-lucknow.webp`)
     case 'psl_gujarat': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-gujarat.webp`)
     case 'psl_kolkata': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/psl/psl-kolkata.webp`)

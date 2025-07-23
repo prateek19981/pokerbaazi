@@ -410,6 +410,7 @@ export const PokerGameUtils = {
         imageWidth: desc.imageWidth || 0
       }))
     }
+
     modalConfig.headerBackground = infoTypeConfig.headerBackground ? images[infoTypeConfig.headerBackground as string] : null
     modalConfig.headerStyle = infoTypeConfig.headerStyle || { backgroundColor: colors.sideDrawerBackgroundColorV2 }
     modalConfig.noteContainerStyle = infoTypeConfig.noteContainerStyle || {}
@@ -473,9 +474,14 @@ export const PokerGameUtils = {
 
   showInfoPopup: (sharedComponents: SharedComponentsRef, modals: Modals | null, table: PokerTableType, infoModalType?: InfoType): void => {
     const tableInfoModalConfig = StoreRef.store?.AppStaticConfigStore?.tableInfoModalConfig ?? ({} as TableInfoModalConfig)
-    if (!tableInfoModalConfig) return
+
+    const tableInfoModalConfigV2 = StoreRef.store?.AppStaticConfigStore?.tableInfoModalConfigV2 ?? ({} as TableInfoModalConfig)
+    const isNewEvIRitUiEnabled = StoreRef.store?.AppStaticConfigStore?.newEvIRitConfig?.isNewEvIRitUiEnabled ?? false
+
+    if ((!tableInfoModalConfig && !isNewEvIRitUiEnabled) || (isNewEvIRitUiEnabled && !tableInfoModalConfigV2)) return
+
     const showInfoPopupConfig = PokerGameUtils.getInfoPopup(
-      tableInfoModalConfig as TableInfoModalConfig,
+      (isNewEvIRitUiEnabled ? tableInfoModalConfigV2 : tableInfoModalConfig) as TableInfoModalConfig,
       table,
       sharedComponents,
       modals,
@@ -577,7 +583,7 @@ export const PokerGameUtils = {
     !tourney.parentTournamentId && specialTrophyIdentifiers.some(
       (wptTrophyIdentifier: string) =>
         wptTrophyIdentifier &&
-        matchStartsWith
+          matchStartsWith
           ? (
             tourney.tourneyShortName?.toLowerCase()?.startsWith(wptTrophyIdentifier?.toLowerCase() || '') ||
             tourney.tourneyName?.toLowerCase()?.startsWith(wptTrophyIdentifier?.toLowerCase() || '')
@@ -607,7 +613,7 @@ export const PokerGameUtils = {
     }
   },
 
-  getTourneyIcon: (tourney: TourneyType, specialTourneyData?: { specialTourneyIdentifier?: string; specialTrophyIdentifiers?: string[]; specialTourneyImageUrls?: { [key: string]: string }; matchStartsWith: boolean }, isTrophyCabinetEnabled = false, isLobbyDetails = false ): CustomImageSource => {
+  getTourneyIcon: (tourney: TourneyType, specialTourneyData?: { specialTourneyIdentifier?: string; specialTrophyIdentifiers?: string[]; specialTourneyImageUrls?: { [key: string]: string }; matchStartsWith: boolean }, isTrophyCabinetEnabled = false, isLobbyDetails = false): CustomImageSource => {
 
     if (isTrophyCabinetEnabled && tourney?.listingImg) return ({ uri: tourney.listingImg })
 
@@ -615,7 +621,7 @@ export const PokerGameUtils = {
 
     const isSpecialTourneyEvent = PokerGameUtils.isSpecialTourney(tourney, specialTourneyIdentifier, matchStartsWith)
     const isSpecialTrophyEvent = specialTrophyIdentifiers?.length && PokerGameUtils.isSpecialTrophy(tourney, specialTrophyIdentifiers, matchStartsWith)
-    const specialTourneyImages = isSpecialTourneyEvent ? specialTourneyImageUrls : { }
+    const specialTourneyImages = isSpecialTourneyEvent ? specialTourneyImageUrls : {}
 
     if (tourney.tournamentType === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT) {
       if (isLobbyDetails) return specialTourneyImageUrls.pslIconLight ? { uri: specialTourneyImageUrls.pslIconLight } : getImage('psl_icon_light')

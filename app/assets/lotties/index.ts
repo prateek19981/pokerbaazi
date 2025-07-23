@@ -313,6 +313,8 @@ export const Lotties = {
   ButtonRocket: { uri: 'button_rocket.lottie' },
   GoldenConfetti: require('./json/golden_confetti.json'),
 
+  InteractiveTimer: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/interactive-rit/interactive_timer.lottie` },
+
   MoneyMakerSelected: { uri: 'money_maker_selected.lottie' },
   MoneyMakerUnSelected: { uri: 'money_maker_unselected.lottie' },
 

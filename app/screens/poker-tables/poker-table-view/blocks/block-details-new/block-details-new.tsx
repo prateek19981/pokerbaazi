@@ -4,9 +4,9 @@ import { View } from 'react-native'
 import { IDynamicLobbyData, INGEGameConfig, IUserDynamicLobbyData } from '@baazi-games/connector-services'
 
 import { CustomFastText, CustomImage } from '@components'
-import { GameVariants, LOBBY_ID } from '@constants'
+import { GameVariants, LOBBY_ID, RIT_TYPES } from '@constants'
 import { convertNumberToCommasKLC } from '@utils'
-import { PokerTableType } from '@models'
+import { PokerTableType, useStores } from '@models'
 import { getImage } from '@assets'
 
 import { TableRankAndPrize, TableRankAndPrizeRef } from '../../components/table-rank-and-prize/table-rank-and-prize'
@@ -36,6 +36,9 @@ interface BlockDetailsNewProps {
 export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref<BlockDetailsNewRef>) => {
   const { table } = props
 
+  const store = useStores()
+  const isNewEvIRitUiEnabled = store.AppStaticConfigStore?.newEvIRitConfig?.isNewEvIRitUiEnabled ?? false
+
   const rankAndPaidPrizeRef = useRef<TableRankAndPrizeRef>(null)
   const dynamicInfoTournamentRef = useRef<TableTournamentDynamicInfoRef>(null)
 
@@ -47,6 +50,7 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
   const [level, setLevel] = useState<number>(1)
   const [isRIT, setIsRIT] = useState<boolean>(false)
   const [isRIT2, setIsRIT2] = useState<boolean>(false)
+  const [iRitOptions, setIRitOptions] = useState<string[]>([])
   // const [isDoubleBoard, setIsDoubleBoard] = useState<boolean>(true)
   const [isBombpot, setIsBombpot] = useState<boolean>(false)
   const [isFixedHandBombpot, setIsFixedHandBombpot] = useState<boolean>(false)
@@ -97,11 +101,16 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
     if ([LOBBY_ID.TOURNAMENT, LOBBY_ID.FREEROLL].includes(lobbyId)) {
       text = `Level ${level}: ${convertedSmallBlind}/${convertedBigBlind}${anteAmount > 0 ? ` (${convertedAnteAmount})` : ''}`
     } else {
-      text = `${GameVariants[miniGameTypeId]} - ${convertedSmallBlind}/${convertedBigBlind}${isRIT2 ? ' (RIT⁺¹)' : isRIT ? ' (RIT)' : ''}`
+      if (isNewEvIRitUiEnabled) {
+        text = `${GameVariants[miniGameTypeId]} - ${convertedSmallBlind}/${convertedBigBlind}${isRIT2 ? ' - RIT⁺¹' : isRIT ? ' - RIT'
+          : iRitOptions.length === 2 && !iRitOptions.includes('0') ? ` - ${iRitOptions.map(option => RIT_TYPES[option]).join('/')}` : ''}`
+      } else {
+        text = `${GameVariants[miniGameTypeId]} - ${convertedSmallBlind}/${convertedBigBlind}${isRIT2 ? ' (RIT⁺¹)' : isRIT ? ' (RIT)' : ''}`
+      }
     }
 
     return text ? <CustomFastText style={styles.TableName}>{text}</CustomFastText> : null
-  }, [smallBlind, bigBlind, anteAmount, level, lobbyId, miniGameTypeId, isRIT, isRIT2])
+  }, [smallBlind, bigBlind, anteAmount, level, lobbyId, miniGameTypeId, isRIT, isRIT2, iRitOptions, isNewEvIRitUiEnabled])
 
   const setNGEGameConfig = (tableConfig: INGEGameConfig): void => {
     if (!tableConfig) {
@@ -117,6 +126,7 @@ export const BlockDetailsNew = forwardRef((props: BlockDetailsNewProps, ref: Ref
       level: setLevel,
       isRit: setIsRIT,
       isRit2: setIsRIT2,
+      iRitOptions: setIRitOptions,
       // isDoubleBoard: setIsDoubleBoard,
       isBombpot: setIsBombpot,
       isFixedHandBombpot: setIsFixedHandBombpot,

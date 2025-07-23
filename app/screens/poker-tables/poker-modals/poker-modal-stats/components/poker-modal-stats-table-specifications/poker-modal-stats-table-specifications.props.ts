@@ -98,6 +98,7 @@ export enum TABLE_SPECIFICATION_STATUS {
 }
 
 interface Content {
+  icon?: string
   header?: string
   description: string
   isSubHeader?: boolean
@@ -107,13 +108,7 @@ interface ExtraInfo {
   [key: string]: {
     key: string
     value: string
-  }
-}
-
-interface PotInfo {
-  [key: string]: {
-    key: string
-    value: string
+    desc?: string
   }
 }
 
@@ -132,7 +127,9 @@ export interface TableSpecificationInterface {
   status?: string
   extraInfo: ExtraInfo | null
   knowMore?: KnowMore
-  potInfo?: PotInfo | null
+  potInfo?: ExtraInfo | null
+  upperThreshold?: ExtraInfo | null
+  isNewSpecification?: boolean
 }
 
 export interface LobbyFeatureSpecificationsInterface {
@@ -148,8 +145,12 @@ export interface ExtraInfoProps {
     [key: string]: {
       key: string
       value: string
+      desc?: string
     }
   }
+  showNewTag?: boolean
+  isMinPot?: boolean
+  isUpperThreshold?: boolean
 }
 
 export interface State extends GameState {
@@ -158,15 +159,10 @@ export interface State extends GameState {
   gameTableTypeValue?: string
   isInteractiveRitEnabled?: boolean
   isEvCashoutEnabled?: boolean
+  isNewEvIRitUiEnabled?: boolean
 }
 
 export interface TableSpecificationsProps {
   onAntiBankingInfoIconPress: () => void
   sharedComponents: SharedComponentsRef
-}
-
-export enum RIT_TYPE {
-  RIT_PLUS_1 = 'Run It Twice⁺¹',
-  RIT = 'Run It Twice',
-  INTERACTIVE = 'Interactive'
 }

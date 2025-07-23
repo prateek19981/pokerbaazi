@@ -34,4 +34,5 @@ export enum TAB_ITEMS {
 export interface HeaderComponentProps {
   selectedTab: TAB_ITEMS
   onPress: (item: TAB_ITEMS) => void
+  isNew?: boolean
 }

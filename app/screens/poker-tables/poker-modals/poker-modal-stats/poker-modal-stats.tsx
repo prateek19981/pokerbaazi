@@ -27,16 +27,19 @@ const Loader = (): React.JSX.Element => (
 )
 
 const HeaderContainer = (props: HeaderComponentProps): JSX.Element => {
-  const { selectedTab, onPress } = props
-  const TABS = [TAB_ITEMS.GAME_RESULTS, TAB_ITEMS.TABLE_SPECIFICATIONS]
+  const { selectedTab, onPress, isNew } = props
+  const TABS = [{ name: TAB_ITEMS.GAME_RESULTS }, { name: TAB_ITEMS.TABLE_SPECIFICATIONS, isTabNew: true }]
 
   const StatsTabs = useMemo(
     () => (
       <View style={styles.TabContainer}>
         {Object.values(TABS).map((item) => (
-          <CustomTouchableOpacity key={`stats-modal-${item}`} onPress={() => onPress(item)} style={styles.TabBar} activeOpacity={1}>
-            <View style={[styles.TabLabelContainer, selectedTab === item ? styles.ActiveTabBar : {}]}>
-              <CustomFastText style={styles.TabLabelText}>{item}</CustomFastText>
+          <CustomTouchableOpacity key={`stats-modal-${item.name}`} onPress={() => onPress(item.name)} style={styles.TabBar} activeOpacity={1}>
+            <View style={[styles.TabLabelContainer, selectedTab === item.name ? styles.ActiveTabBar : {}]}>
+              <View style={styles.TabLabelTextContainer}>
+                <CustomFastText style={styles.TabLabelText}>{item.name}</CustomFastText>
+                {isNew && item.isTabNew ? <View style={styles.RedDot} /> : null}
+              </View>
             </View>
           </CustomTouchableOpacity>
         ))}
@@ -57,6 +60,16 @@ export const PokerModalStats = memo(
     const [selectedTab, setSelectedTab] = useState<TAB_ITEMS>(TAB_ITEMS.GAME_RESULTS)
     const store = useStores()
     const { commonModal } = props.componentsRef
+
+    const table = store.PokerTables?.activeTable as PokerTableType
+    const gameState = table?.c?.gameState as GameState
+    const displayNewDot = selectedTab !== TAB_ITEMS.TABLE_SPECIFICATIONS && store.AppStaticConfigStore?.newEvIRitConfig?.isNewEvIRitUiEnabled
+      && (
+        (store.AppStateStore?.showNewEvConfig && gameState?.ngeGameConfig?.upperThresholdPotEv)
+        ||
+        (store.AppStateStore?.showNewIRitConfig && gameState?.ngeGameConfig?.upperThresholdPotRit)
+      )
+      && new Date(store.AppStaticConfigStore?.newEvIRitConfig?.newSpecsDeadlineDate).getTime() >= Date.now()
 
     const [isVisible, setIsVisible] = useState<boolean>(false)
     const [data, setData] = useState<StatsDataRef>(InitialStatsData)
@@ -169,7 +182,7 @@ export const PokerModalStats = memo(
           )
           : (
             <View style={styles.StatsContainer}>
-              <HeaderContainer onPress={onPress} selectedTab={selectedTab} />
+              <HeaderContainer onPress={onPress} selectedTab={selectedTab} isNew={displayNewDot as boolean} />
               {selectedTab === TAB_ITEMS.GAME_RESULTS
                 ? (
                   <PokerModalStatsGameResults data={data} />

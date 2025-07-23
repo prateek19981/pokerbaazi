@@ -22,10 +22,10 @@ import { IAICMemberData, PokerTableType, useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, LOBBY_ID, TOURNEY_TYPE } from '@constants'
-import { EVENT_CONSTANTS, ErrorHandler, PubSubService } from '@services'
+import { EVENT_CONSTANTS, ErrorHandler, GameState, PubSubService } from '@services'
 
 import { CustomTabView } from '../../../components/custom-tab-view'
-import { Environment } from '../../../models/environment.ts'
+import { Environment } from '../../../models/environment'
 
 import { PokerTableViewOFC } from '../poker-table-view-ofc/poker-table-view-ofc'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
@@ -39,7 +39,7 @@ import { PokerTableMainProps } from './poker-table-main.props'
 import { styles } from './poker-table-main.styles'
 import { FestivalIcon } from '../poker-table-view/components/festival-icon'
 import { AicPowerUpRocket } from '../poker-table-view/blocks/block-all-in-club'
-import { POWER_UP_FINISH_DURATION } from '../poker-modals/poker-modal-power-up/poker-modal-power-up.tsx'
+import { POWER_UP_FINISH_DURATION } from '../poker-modals/poker-modal-power-up/poker-modal-power-up'
 
 interface TabViewRef {
   setActiveTabIndex: (index: number, animated: boolean) => void
@@ -56,6 +56,16 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const { isEnabled: areFestivitiesEnabled, enabledLobbyTypes } = store.AppStaticConfigStore?.festivitiesConfig || {}
   const displayFestivities = areFestivitiesEnabled && enabledLobbyTypes && enabledLobbyTypes.includes(store.PokerTables.activeTable?.lobbyId as number)
+
+  const table = store.PokerTables?.activeTable as PokerTableType
+  const gameState = table?.c?.gameState as GameState
+  const displayNewDot = store.AppStaticConfigStore?.newEvIRitConfig?.isNewEvIRitUiEnabled
+    && (
+      (store.AppStateStore?.showNewEvConfig && gameState?.ngeGameConfig?.upperThresholdPotEv)
+      ||
+      (store.AppStateStore?.showNewIRitConfig && gameState?.ngeGameConfig?.upperThresholdPotRit)
+    )
+    && new Date(store.AppStaticConfigStore?.newEvIRitConfig?.newSpecsDeadlineDate).getTime() >= Date.now()
 
   const blockerRef = useRef<ScreenBlockerRef>(null)
   const tableTabViewRef = useRef<TabViewRef>(null)
@@ -112,6 +122,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     } else {
       sharedComponents?.componentsRef?.stats?.current?.show()
     }
+
     trackCustomEventFirebase(TRACK_EVENTS.GAME_STATS_CLICKED, store.AuthStore, {
       miniGameTypeId: table?.gameId,
       bigBlind: gameState?.gameBigBlind,
@@ -135,7 +146,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const handleOpenTable = useCallback((table: PokerTableType): void => {
     requestAnimationFrame(() => {
       const tableIndex = store.PokerTables.openTables.findIndex((openTable: PokerTableType) => openTable.id === table?.id)
-      activeTableIndex.current =  tableIndex
+      activeTableIndex.current = tableIndex
       tableTabViewRef.current?.setActiveTabIndex(tableIndex, false)
     })
   }, [])
@@ -572,6 +583,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
                 <CustomTouchableOpacity testID={'game-table-stats-icon'} style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
                   {displayFestivities && <FestivalIcon />}
                   <CustomImage source={getImage('game_table_stats_icon')} style={styles.StatsMenuIcon} />
+                  {displayNewDot ? <View style={styles.RedDot} /> : null}
                 </CustomTouchableOpacity>
               )
               : null}

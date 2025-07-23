@@ -693,8 +693,6 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         sharedComponents.tableTabs?.current?.updateSplashTab(table.tableIndex, SPLASH_TAB_TYPE.NONE)
         blocks.splashThePot?.current?.reset()
         modals.bombPot.current?.reset()
-        modals.interactiveActionButton.current?.hide()
-        modals.interactiveMessage.current?.hide()
         if (!syncTable) {
           const updateTableConfig: INGEGameConfig = {
             isCurrentHandBombPot: false
@@ -726,7 +724,11 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.handStrength.current?.reset()
         modals.hideAllActions()
 
-        if (prvHandId && event === 'table-reset') gameState?.setState({ lastGameResetHandId: prvHandId, openCards: [] })
+        if (prvHandId && event === 'table-reset') {
+          modals.interactiveActionButton.current?.hide()
+          modals.interactiveMessage.current?.hide()
+          gameState?.setState({ lastGameResetHandId: prvHandId, openCards: [] })
+        }
         if (syncTable) table.initialize() // Sending initRequest again here, because we missed last 'table-reset' event
 
         if (event === 'table-closed') {

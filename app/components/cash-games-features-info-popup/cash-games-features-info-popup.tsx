@@ -50,9 +50,12 @@ const FeatureRow = memo((props: IFeatureRowProps) => {
           ? (
             <CustomView style={styles.FeatureContentsContainer}>
               {feature.contents?.map((content) => (
-                <CustomView key={`${content.header}`}>
-                  <CustomFastText style={[styles.FeatureTitle, content.isSubHeader && styles.SubFeatureTitle]}>{content.header}</CustomFastText>
-                  <CustomFastText style={styles.FeatureContent}>{content.description}</CustomFastText>
+                <CustomView style={content.icon ? styles.FeatureContainer : {}} key={`${content.header}`}>
+                  {content.icon ? <CustomImage source={getImage(content.icon)} style={styles.SubFeatureIcon} contentFit={'contain'} /> : null}
+                  <CustomView style={styles.ParentContainer}>
+                    <CustomFastText style={[styles.FeatureTitle, content.isSubHeader && styles.SubFeatureTitle]}>{content.header}</CustomFastText>
+                    <CustomFastText style={styles.FeatureContent}>{content.description}</CustomFastText>
+                  </CustomView>
                 </CustomView>
               ))}
             </CustomView>
@@ -67,6 +70,10 @@ const StatsItemSeparator = (): JSX.Element => <View style={styles.InfoContainerS
 const CashGamesFeaturesInfoPopup = memo(() => {
   const store = useStores()
   const lobbyFeatureSpecifications = store.AppStaticConfigStore?.lobbyFeatureSpecifications as LobbyFeatureSpecificationsInterface[]
+  const lobbyFeatureSpecificationsV2 = store.AppStaticConfigStore?.lobbyFeatureSpecificationsV2 as LobbyFeatureSpecificationsInterface[]
+
+  const { isNewEvIRitUiEnabled } = store.AppStaticConfigStore?.newEvIRitConfig || {}
+
   const renderItem = useCallback(({ item }) => <FeatureRow feature={item} />, [])
 
   return (
@@ -76,7 +83,7 @@ const CashGamesFeaturesInfoPopup = memo(() => {
       </View>
       <View style={styles.Container}>
         <BottomSheetFlatList
-          data={lobbyFeatureSpecifications}
+          data={isNewEvIRitUiEnabled ? lobbyFeatureSpecificationsV2 : lobbyFeatureSpecifications}
           renderItem={renderItem}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.ContentContainer}

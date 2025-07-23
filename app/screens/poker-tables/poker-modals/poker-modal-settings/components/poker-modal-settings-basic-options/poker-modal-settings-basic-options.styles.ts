@@ -42,11 +42,21 @@ export const styles = StyleSheet.create({
     opacity: 0.4
   } as ViewStyle,
 
+  DescContainer: {
+    flexDirection: 'row',
+    alignSelf: 'flex-start'
+  } as ViewStyle,
+
   ItemDesc: {
     color: colors.palette.greyBA1,
-    fontFamily: fonts.medium,
-    marginTop: 4,
-    fontSize: 11
+    fontFamily: fonts.regular,
+    marginTop: 3,
+    fontSize: 11,
+    lineHeight: 14
+  } as TextStyle,
+
+  ItemKey: {
+    fontFamily: fonts.bold
   } as TextStyle
 
 })

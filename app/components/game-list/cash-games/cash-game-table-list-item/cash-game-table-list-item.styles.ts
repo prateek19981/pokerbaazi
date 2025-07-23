@@ -98,5 +98,11 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
   SpecsIcon: {
     height: 19,
     width: 19
+  } as ImageStyle,
+
+  EVSpecsIcon: {
+    height: 17,
+    width: 17
   } as ImageStyle
+
 }))

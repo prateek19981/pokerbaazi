@@ -10,6 +10,11 @@ import { colors } from '@theme'
 import { styles } from './poker-modal-settings-basic-options.styles'
 import { Logger } from '@baazi-games/rn-services-logger'
 
+type DescriptionType = {
+  key?: string
+  value?: string
+}
+
 type SettingsMenuItemType = {
   key: BASIC_SETTINGS_OPTIONS
   title: string
@@ -18,6 +23,9 @@ type SettingsMenuItemType = {
   isDisabled?: boolean
   onStateDesc?: string
   offStateDesc?: string
+  descriptions?: DescriptionType[]
+  onStateNote?: DescriptionType
+  offStateNote?: DescriptionType
 }
 
 type BasicSettingItemProps = {
@@ -41,6 +49,7 @@ const BasicSettingItem = observer((props: BasicSettingItemProps) => {
   const [isSelected, setSelected] = useState<boolean>(props.isSelected)
 
   const description = item.desc ?? (item.onStateDesc && isSelected ? item.onStateDesc : item.offStateDesc)
+  const descriptions = item.descriptions ?? (item.onStateNote && isSelected ? [item.onStateNote] : item.offStateNote ? [item.offStateNote] : [])
 
   const onItemPress = (): void => {
     const newValue = !isSelected
@@ -57,6 +66,10 @@ const BasicSettingItem = observer((props: BasicSettingItemProps) => {
       <CustomView style={styles.ItemTextContainer}>
         <CustomText style={[styles.ItemText, item.isDisabled && { color: colors.palette.white86 }]}>{item.title}</CustomText>
         {description ? <CustomText style={styles.ItemDesc}>{description}</CustomText> : null}
+        {descriptions?.map((description, index) => <CustomText key={index} style={styles.ItemDesc}>
+          {description.key ? <CustomText style={styles.ItemKey}>{description.key + ' '}</CustomText> : ''}
+          {description.value}
+        </CustomText>)}
       </CustomView>
       <Switch
         disabled={true}
@@ -82,6 +95,31 @@ export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOpt
   const isEvDisabledForTable = !state?.ngeGameConfig?.isEvChop
   const isRitmMDisabledForTable = table?.isTourney || state?.ngeGameConfig?.isRit || state?.ngeGameConfig?.isRit2 || state?.ngeGameConfig?.isRunItOnce || state?.ngeGameConfig?.isDoubleBoard || (state?.ngeGameConfig?.handsInBombpot === 1 && state?.ngeGameConfig.isFixedHandBombpot && state?.ngeGameConfig.bombpotInducesDoubleBoard)
 
+  let vibrationSetting: { desc: string } | null = null
+  let runItMultipleTimesSetting: { offStateNote: { key?: string; value?: string }; onStateNote: { key?: string; value?: string } } | null = null
+  let evCashoutSetting: { desc: string; offStateNote: { key?: string; value?: string }; onStateNote: { key?: string; value?: string } } | null = null
+
+  if (store.AppStaticConfigStore?.newEvIRitConfig?.isNewEvIRitUiEnabled) {
+    vibrationSetting = { desc: 'Turning this off will hide the choice in the table until you decide to turn it back on.' }
+    const offStateNote = {
+      key: 'Note:',
+      value: 'For pots above a certain value, options will be presented irrespective of your setting'
+    }
+    const onStateNote = {
+      key: 'Note:',
+      value: 'For pots below a certain value, options will not be presented irrespective of your setting'
+    }
+    runItMultipleTimesSetting = {
+      offStateNote,
+      onStateNote
+    }
+    evCashoutSetting = {
+      desc: 'Turning this off will hide the choice in the table until you decide to turn it back on.',
+      offStateNote,
+      onStateNote
+    }
+  }
+
   const basicSettingsMenu = table?.isOFC
     ? [
       { key: BASIC_SETTINGS_OPTIONS.SOUNDS, title: 'Sounds', isVisible: true },
@@ -97,9 +135,9 @@ export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOpt
       { key: BASIC_SETTINGS_OPTIONS.SOUNDS, title: 'Sounds', isVisible: true },
       { key: BASIC_SETTINGS_OPTIONS.EMOJI_SOUNDS, title: 'Emoji Sounds', isVisible: true },
       { key: BASIC_SETTINGS_OPTIONS.DEALER_VOICE, title: 'Dealer Voice', isVisible: true },
-      { key: BASIC_SETTINGS_OPTIONS.VIBRATION, title: 'Vibration', isVisible: true },
-      { key: BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES, title: 'Run It Multiple Times', onStateDesc: 'Turning this off will run the board once', offStateDesc: 'Turning this on will give you option to run the board once, twice or twice⁺¹ if you are ahead', isDisabled: isRitmMDisabledForTable, isVisible: isInteractiveRitEnabled },
-      { key: BASIC_SETTINGS_OPTIONS.EV_CHOP, title: 'EV Cashout', isVisible: isEvCashoutEnabled, isDisabled: isEvDisabledForTable },
+      { key: BASIC_SETTINGS_OPTIONS.VIBRATION, title: 'Vibration', isVisible: true, ...vibrationSetting },
+      { key: BASIC_SETTINGS_OPTIONS.RUN_IT_MULTIPLE_TIMES, title: 'Run It Multiple Times', onStateDesc: 'Turning this off will run the board once', offStateDesc: 'Turning this on will give you option to run the board once, twice or twice⁺¹ if you are ahead', isDisabled: isRitmMDisabledForTable, isVisible: isInteractiveRitEnabled, ...runItMultipleTimesSetting },
+      { key: BASIC_SETTINGS_OPTIONS.EV_CHOP, title: 'EV Cashout', isVisible: isEvCashoutEnabled, isDisabled: isEvDisabledForTable, ...evCashoutSetting },
       { key: BASIC_SETTINGS_OPTIONS.SORT_BY_SUIT, title: 'Sort By Suit', isVisible: isCardSortingEnabled },
       { key: BASIC_SETTINGS_OPTIONS.SORT_BY_RANK, title: 'Sort By Rank', isVisible: isCardSortingEnabled }
     ]

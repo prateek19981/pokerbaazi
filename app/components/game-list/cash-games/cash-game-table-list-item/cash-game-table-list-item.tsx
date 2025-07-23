@@ -29,7 +29,10 @@ export interface GameTableListItemProps {
   isBombPotAndDoubleBoard?: boolean
   isDoubleBoard?: boolean
   runItOnce?: boolean
+  iRitOptions?: number[]
 }
+
+const RIT_OPTIONS = ['run_it_once', 'rit', 'rit_plus_one']
 
 const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps> = (props) => {
 
@@ -37,6 +40,7 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
+  const { isNewEvIRitUiEnabled } = store.AppStaticConfigStore?.newEvIRitConfig || {}
   const { isEvCashoutEnabled } = store.AppStaticConfigStore?.evCashoutConfig || {}
   const { showDebugInfo } = store.DebuggerStore
 
@@ -58,8 +62,21 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
     runItOnce = false,
     isFixedBombPot = false,
     fixedHandsFrequency = 0,
-    isBombPotAndDoubleBoard = false
+    isBombPotAndDoubleBoard = false,
+    iRitOptions = []
   } = props
+
+  const isRitVariant = !(isFixedBombPot && isBombPotAndDoubleBoard && fixedHandsFrequency === 1) && !isDoubleBoard && !runItOnce
+
+  const InteractiveIcon = () => <CustomImage source={getImage(
+    isRitVariant
+      ? runItTwice
+        ? runItTwicePlusOne
+          ? 'rit_plus_one'
+          : 'rit'
+        : 'rit_interactive'
+      : 'icon_interactive_rit_disabled'
+  )} contentFit={'contain'} style={styles.SpecsIcon} />
 
   return (
     <CustomShadowedView style={styles.CardContainerWrapper}>
@@ -102,9 +119,21 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
           <CustomView style={styles.TableSpecsContainer}>
             <CustomImage source={getImage(isTurbo ? 'icon_turbo' : 'icon_turbo_disabled')} contentFit={'contain'} style={styles.SpecsIcon} />
             <CustomImage source={getImage(isBombPot ? isFixedBombPot ? 'icon_bomb_pot' : 'icon_bomb_pot_random' : 'icon_bomb_pot_disabled')} contentFit={'contain'} style={styles.SpecsIcon} />
-            <CustomImage source={getImage(!(isFixedBombPot && isBombPotAndDoubleBoard && fixedHandsFrequency === 1) && !isDoubleBoard && !runItOnce ? runItTwice ? runItTwicePlusOne ? 'rit_plus_one' : 'rit' : 'rit_interactive' : 'icon_interactive_rit_disabled')} contentFit={'contain'} style={styles.SpecsIcon} />
+            {!isNewEvIRitUiEnabled ? <InteractiveIcon /> : null}
             <CustomImage source={getImage(isAnonymous ? 'icon_anonymous' : 'icon_anonymous_disabled')} contentFit={'contain'} style={styles.SpecsIcon} />
-            {isEvCashoutEnabled ? <CustomImage source={getImage(isEvChopAllowed ? 'ev_cashout' : 'ev_cashout_disabled')} contentFit={'contain'} style={styles.SpecsIcon} /> : null}
+            {isEvCashoutEnabled ? <CustomImage source={getImage(isEvChopAllowed ? 'ev_cashout' : 'ev_cashout_disabled')} contentFit={'contain'} style={styles.EVSpecsIcon} /> : null}
+            {isNewEvIRitUiEnabled
+              ? isRitVariant && !runItTwice && !runItTwicePlusOne && iRitOptions?.length === 2
+                ? iRitOptions.map(ritOption => (
+                  <CustomImage
+                    key={ritOption}
+                    source={getImage(RIT_OPTIONS[ritOption])}
+                    contentFit={'contain'}
+                    style={styles.SpecsIcon}
+                  />
+                ))
+                : <InteractiveIcon />
+              : null}
           </CustomView>
         </CustomView>
       </CustomTouchableOpacity>

@@ -55,20 +55,23 @@ export const pokerTableSpecificationsV2 = {
       iconWidth: 12,
       contents: [
         {
-          description: 'When players are all-in, the remaining community cards can be dealt in the following ways:'
+          description: 'When two players are all-in before the river, the remaining community cards can be dealt in the following ways:'
         },
         {
-          header: 'Run It Once',
+          header: 'Once',
           description: 'One board is dealt, the winner takes the whole pot.'
         },
         {
-          header: 'Run It Twice',
+          header: 'Twice',
           description: 'Two boards are dealt, with each half of the pot going to the winner of each board.'
         },
         {
-          header: 'Run It Twice⁺¹',
+          header: 'Twice⁺¹',
           description: 'A third board is dealt only if one player wins the main pot after the first two boards.'
-        }
+        },
+        {
+          description: 'By default, the board will run once.'
+        },
       ],
       status: 'Inactive',
       extraInfo: {

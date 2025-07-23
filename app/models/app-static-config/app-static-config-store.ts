@@ -88,34 +88,37 @@ import { tutorialEnableConfig } from './tutorial-enable-config'
 import { userSegmentConfig } from './user-segment-config'
 import { pubSubEventsConfig } from './pubsub-events-config'
 import { tableInfoModalConfig } from './table-info-modal-config'
+import { tableInfoModalConfigV2 } from './table-info-modal-config-v2'
 import { wptTournamentWinnersConfig } from './wpt-tournament-winners.config'
 import { pokerTeamProConfig } from './pokerteampro-config'
 import { npsUserConfig } from './nps-user-config'
 import { personalisedTargetConfig } from './personalised-target-config'
 import { trophyCabinetConfig } from './trophy-cabinet-config'
-import { npcConfig } from './npc-config.ts'
-import { aicConfig } from './aic-config.ts'
+import { npcConfig } from './npc-config'
+import { aicConfig } from './aic-config'
 import { npcGlorifyConfig } from './npc-glorify-config'
 import { tourneyNotificationConfig } from './tourney-notification-config'
-import { winnersModuleConfig } from './winners-config.ts'
-import { npsMusicConfig } from './nps-music-config.ts'
-import { headerUpgradeButtonConfig } from './header-upgrade-button-config.ts'
+import { winnersModuleConfig } from './winners-config'
+import { npsMusicConfig } from './nps-music-config'
+import { headerUpgradeButtonConfig } from './header-upgrade-button-config'
 import { stateRestrictionConfig } from './state-restriction-config'
 import { pokershotConfig } from './poker-shot-config'
 import { pokerTableSpecifications } from './table-specifications-config'
 import { pokerTableSpecificationsV2 } from './table-specifications-config-v2'
 import { lobbyFeatureSpecifications } from './lobby-feature-specifications-config'
-import { ticketRefundConfig } from './ticket-refund-config.ts'
+import { lobbyFeatureSpecificationsV2 } from './lobby-feature-specifications-config-v2'
+import { ticketRefundConfig } from './ticket-refund-config'
 import { moneyMakerConfig } from './money-maker-config'
-import { messageConfig } from './message-config.ts'
-import { pbUpgradeConfig } from './pb-upgrade-config.ts'
-import { splashThePotV2Config } from './splash-the-pot-v2-config.ts'
+import { messageConfig } from './message-config'
+import { pbUpgradeConfig } from './pb-upgrade-config'
+import { splashThePotV2Config } from './splash-the-pot-v2-config'
 import { lobbyDrawerConfig } from './static-lobby-drawer-config'
-import { tableThemeConfig } from './table-theme-config.ts'
-import { pslConfig } from './psl-config.ts'
-import { appIconConfig } from './app-icon-config.ts'
-import { pokerTvFeedbackConfig } from './poker-tv-feedback-config.ts'
-import { myTicketsConfig } from './my-tickets-config.ts'
+import { tableThemeConfig } from './table-theme-config'
+import { pslConfig } from './psl-config'
+import { appIconConfig } from './app-icon-config'
+import { pokerTvFeedbackConfig } from './poker-tv-feedback-config'
+import { myTicketsConfig } from './my-tickets-config'
+import { newEvIRitConfig } from './new-ev-irit-config'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -214,6 +217,7 @@ export const AppStaticConfigData = {
   personalisedTargetConfig,
   statesConfig,
   tableInfoModalConfig,
+  tableInfoModalConfigV2,
   npsUserConfig,
   trophyCabinetConfig,
   npcConfig,
@@ -227,6 +231,7 @@ export const AppStaticConfigData = {
   pokerTableSpecifications,
   pokerTableSpecificationsV2,
   lobbyFeatureSpecifications,
+  lobbyFeatureSpecificationsV2,
   ticketRefundConfig,
   messageConfig,
   pbUpgradeConfig,
@@ -234,7 +239,8 @@ export const AppStaticConfigData = {
   pslConfig,
   appIconConfig,
   pokerTvFeedbackConfig,
-  myTicketsConfig
+  myTicketsConfig,
+  newEvIRitConfig
 }
 
 export enum AppTheme {
@@ -268,7 +274,7 @@ const DefaultAvatarGroups: TAvatarGroups = {
 }
 
 const staticConfigActions = (self): ModelActions => ({
-  fetchConfig: flow(function *(segmentKey = DEFAULT_SEGMENT_KEY) {
+  fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
       const response = yield Api.getAppStaticConfig({ segmentKey, isRelease: Device.isRelease })
       const data = JSON.parse(JSON.stringify(response?.msg).replace(/\\\\n/g, '\\n'))
@@ -295,7 +301,7 @@ const staticConfigActions = (self): ModelActions => ({
     }
   }),
 
-  fetchErrorsConfig: flow(function *(segmentKey = DEFAULT_SEGMENT_KEY) {
+  fetchErrorsConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
       const response = yield Api.getErrorsConfig({ segmentKey, isRelease: Device.isRelease })
       const data = response?.msg
@@ -307,7 +313,7 @@ const staticConfigActions = (self): ModelActions => ({
     }
   }),
 
-  fetchDefaultAppStaticConfig: flow(function *() {
+  fetchDefaultAppStaticConfig: flow(function* () {
     yield Promise.all([
       new Promise((resolve) => self.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve)),
       new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve))
@@ -322,7 +328,7 @@ const staticConfigActions = (self): ModelActions => ({
     self.isDefaultConfigFetched = true
   }),
 
-  fetchAppStaticConfig: flow(function *(force = false, forceUserConfigSegment = '', forceUserBannerSegment = '') {
+  fetchAppStaticConfig: flow(function* (force = false, forceUserConfigSegment = '', forceUserBannerSegment = '') {
     try {
       if (!self.isDefaultConfigFetched || force) {
         yield self.fetchDefaultAppStaticConfig()
@@ -389,7 +395,7 @@ const staticConfigActions = (self): ModelActions => ({
     ).replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)
   },
 
-  getMSiteConfig: flow(function *(mSiteConfigFileName) {
+  getMSiteConfig: flow(function* (mSiteConfigFileName) {
     try {
       const response = yield Api.getMSiteStaticConfig({ mSiteConfigFileName })
       return response?.msg
@@ -501,6 +507,7 @@ export const AppStaticConfigModel = types
     personalisedTargetConfig: types.frozen(AppStaticConfigData.personalisedTargetConfig),
     statesConfig: types.frozen(AppStaticConfigData.statesConfig),
     tableInfoModalConfig: types.frozen(AppStaticConfigData.tableInfoModalConfig),
+    tableInfoModalConfigV2: types.frozen(AppStaticConfigData.tableInfoModalConfigV2),
     pokerTeamProConfig: types.frozen(AppStaticConfigData.pokerTeamProConfig),
     npsUserConfig: types.frozen(AppStaticConfigData.npsUserConfig),
     trophyCabinetConfig: types.frozen(AppStaticConfigData.trophyCabinetConfig),
@@ -513,6 +520,7 @@ export const AppStaticConfigModel = types
     pokershotConfig: types.frozen(AppStaticConfigData.pokershotConfig),
     // shuffledConfig: types.frozen(AppStaticConfigData.shuffledConfig),
     lobbyFeatureSpecifications: types.frozen(AppStaticConfigData.lobbyFeatureSpecifications),
+    lobbyFeatureSpecificationsV2: types.frozen(AppStaticConfigData.lobbyFeatureSpecificationsV2),
     pokerTableSpecifications: types.frozen(AppStaticConfigData.pokerTableSpecifications),
     pokerTableSpecificationsV2: types.frozen(AppStaticConfigData.pokerTableSpecificationsV2),
     ticketRefundConfig: types.frozen(AppStaticConfigData.ticketRefundConfig),
@@ -523,7 +531,8 @@ export const AppStaticConfigModel = types
     pslConfig: types.frozen(AppStaticConfigData.pslConfig),
     appIconConfig: types.frozen(AppStaticConfigData.appIconConfig),
     pokerTvFeedbackConfig: types.frozen(AppStaticConfigData.pokerTvFeedbackConfig),
-    myTicketsConfig: types.frozen(AppStaticConfigData.myTicketsConfig)
+    myTicketsConfig: types.frozen(AppStaticConfigData.myTicketsConfig),
+    newEvIRitConfig: types.frozen(AppStaticConfigData.newEvIRitConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

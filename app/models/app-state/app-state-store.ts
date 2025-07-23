@@ -174,6 +174,8 @@ type AppStateViewsType = {
   showEvCashoutInfoPopup: boolean
   showAicInfoPopUp: boolean
   aicInfoPopUpCount: number
+  showNewEvConfig: boolean
+  showNewIRitConfig: boolean
   showChipsOffloadInfoTooltip: boolean
   isLastNotificationShownToday: boolean
   showOFCTipEnterFantasy: boolean
@@ -262,6 +264,8 @@ type AppStateActionsType = ModelActions & {
   updateEVCashoutInfoPopupCount: () => void
   setEVCashoutInfoPopupCount: (value: number) => void
   setAicInfoPopUpCount: (value: number) => void
+  setShowNewEvConfig: (value: boolean) => void
+  setShowNewIRitConfig: (value: boolean) => void
   updateOFCTipEnterFantasyCount: () => void
   setOFCTipEnterFantasyCount: (value: number) => void
   updateOFCTipReFantasyCount: () => void
@@ -333,23 +337,23 @@ export type AppStateModelType = RootViewsType & AppStatePropsType & AppStateVola
 const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
 
   onModalOpen: (tag?: string): void => {
-    if (tag === 'ToasterSnackbar'){
+    if (tag === 'ToasterSnackbar') {
       return
     }
     self.openModalCount += 1
     clearTimeout(self.timerid)
-    if (self.openModalCount >= 1){
+    if (self.openModalCount >= 1) {
       Plotline.setShouldDisablePlotline(true)
     }
   },
   onModalClose: (tag?: string): void => {
-    if (tag === 'ToasterSnackbar'){
+    if (tag === 'ToasterSnackbar') {
       return
     }
     self.openModalCount = Math.max(0, self.openModalCount - 1)
     clearTimeout(self.timerid)
-    if (self.openModalCount == 0){
-      self.timerid =  setTimeout(() => {
+    if (self.openModalCount == 0) {
+      self.timerid = setTimeout(() => {
         Plotline.setShouldDisablePlotline(false)
       }, 1000)
     }
@@ -402,7 +406,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
       })
     }
 
-    if (data.tableSettingsMobile){
+    if (data.tableSettingsMobile) {
       self.rootStore.PokerTables.setSettingsData(data.tableSettingsMobile)
     }
     self.fsUserData = data
@@ -660,6 +664,22 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
       self.updateUserFireStoreData({ aicInfoPopUpCount: value })
     } catch (error) {
       Logger.error(`AppStateStore::setAicInfoPopUpCount - error: ${error}`, error)
+    }
+  },
+
+  setShowNewEvConfig: (value: boolean): void => {
+    try {
+      self.updateUserFireStoreData({ showNewEvConfig: value })
+    } catch (error) {
+      Logger.error(`AppStateStore::setShowNewEvConfig - error: ${error}`, error)
+    }
+  },
+
+  setShowNewIRitConfig: (value: boolean): void => {
+    try {
+      self.updateUserFireStoreData({ showNewIRitConfig: value })
+    } catch (error) {
+      Logger.error(`AppStateStore::setShowNewIRitConfig - error: ${error}`, error)
     }
   },
 
@@ -1249,6 +1269,14 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
 
   get aicInfoPopUpCount(): number {
     return self.fsUserData?.aicInfoPopUpCount ?? 0
+  },
+
+  get showNewEvConfig(): boolean {
+    return self.fsUserData?.showNewEvConfig ?? false
+  },
+
+  get showNewIRitConfig(): boolean {
+    return self.fsUserData?.showNewIRitConfig ?? false
   },
 
   get evCashoutInfoPopupCount(): number {

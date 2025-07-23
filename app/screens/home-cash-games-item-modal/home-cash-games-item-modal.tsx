@@ -156,6 +156,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         roomId={item?.roomId}
         isDoubleBoard={item?.isDoubleBoard}
         isBombPot={item?.isBombpot}
+        iRitOptions={item?.iRitOptions}
         isFixedBombPot={item?.isFixedHandBombpot}
         fixedHandsFrequency={item?.handsInBombpot}
         isBombPotAndDoubleBoard={item?.bombpotInducesDoubleBoard}

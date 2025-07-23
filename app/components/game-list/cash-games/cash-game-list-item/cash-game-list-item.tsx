@@ -13,7 +13,7 @@ import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 
 import { makeStyles } from './cash-game-list-item.styles'
 
-export type ListItemProps  ={
+export type ListItemProps = {
   onPress: (item: object) => void
   onLongPress: (item: object) => void
   item: CashGameGroupType
@@ -102,7 +102,7 @@ const CashGameListDataItem: FC<DataItemProps> = (props) => {
   }
 }
 
-const CashGameListGameTypeBadge: FC<{ gameId: number; testID: string }> = ({ gameId = 1, testID }) =>  {
+const CashGameListGameTypeBadge: FC<{ gameId: number; testID: string }> = ({ gameId = 1, testID }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   return (
@@ -124,7 +124,8 @@ const CashGameListBombPotBadge: FC<{ testID: string }> = ({ testID }) => {
     <View testID={`${testID}-bomb-pot-badge`} style={styles.BombPotBadge}>
       <CustomFastText style={styles.BombPotBadgeText}>Bomb Pot</CustomFastText>
     </View>
-  )}
+  )
+}
 
 const CashGameListPracticeGameBadge: FC = () => {
 
@@ -338,7 +339,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
         {isFlash ? <CashGameListFlashBadge /> : null}
         {isFlash && isRit ? <CashGameListRITBadge gameId={gameId} isInteractiveRit={isInteractiveRitEnabled} /> : null}
-        <CashGameListGameTypeBadge testID={testID} gameId={gameId}/>
+        <CashGameListGameTypeBadge testID={testID} gameId={gameId} />
 
         {isBombpot && isBombPotList && <CashGameListBombPotBadge testID={testID} />}
 

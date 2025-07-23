@@ -4,7 +4,11 @@ import { PokerTableType } from '@models'
 export interface InteractiveActionButtonData {
   id: number
   name: string
-  image: ImageType
+  image?: ImageType
+  action?: string
+  icon?: string
+  color?: string
+  shadowColor?: string
 }
 
 export interface EVCashoutDetails {

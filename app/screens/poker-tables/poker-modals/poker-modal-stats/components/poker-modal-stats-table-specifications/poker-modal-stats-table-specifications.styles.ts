@@ -132,7 +132,29 @@ export const styles = StyleSheet.create({
 
   ExtraInfoRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  CombinedInfoKey: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  ExtraInfoView: {
+    padding: 6,
+    maxWidth: 300,
+    height: 'auto'
+  } as ViewStyle,
+
+  ExtraInfoText: {
+    color: colors.palette.greyE6E,
+    fontSize: 10,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  ExtraInfoIcon: {
+    marginHorizontal: 6
   } as ViewStyle,
 
   ExtraInfoKey: {
@@ -140,6 +162,27 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.greyF2
   } as TextStyle,
+
+  NewDot: {
+    height: 5,
+    width: 5,
+    borderRadius: 2.5,
+    backgroundColor: colors.palette.redD5,
+    left: -5
+  } as ViewStyle,
+
+  NewTagLottieContainer: {
+    height: 16,
+    width: 32,
+    overflow: 'hidden'
+  } as ViewStyle,
+
+  NewTagLottie: {
+    width: 44,
+    height: 44,
+    left: -8,
+    top: -14
+  } as ViewStyle,
 
   ExtraInfoValue: {
     fontSize: 12,

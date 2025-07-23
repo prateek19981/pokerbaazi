@@ -87,6 +87,7 @@ interface CashGameTableType {
   showFlashFooter?: boolean
   tableName?: string
   coinType?: number
+  iRitOptions: number[]
 }
 
 interface OFPGameTableType {

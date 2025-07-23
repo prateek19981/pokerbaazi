@@ -1,5 +1,5 @@
 import React, { FC, memo, useCallback, useRef, useState } from 'react'
-import { CustomFastText, CustomImage, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { CustomFastText, CustomImage, CustomLottieView, CustomTouchableOpacity, CustomView, Icon, Tooltip } from '@components'
 import { styles } from './poker-modal-stats-table-specifications.styles'
 import { colors } from '@theme'
 import { PokerTableType, useStores } from '@models'
@@ -13,17 +13,44 @@ import {
   POKER_TABLE_SPECIFICATIONS_KEY
 } from './poker-modal-stats-table-specifications.props'
 import { getTableSpecifications } from '../../poker-modal-stats-utils'
-import { ImageType, getImage } from '@assets'
+import { ImageType, Lotties, getImage } from '@assets'
 import { InfoType, PokerGameUtils } from '../../../../poker-table-main/utils'
 
 const ExtraInfo: FC<ExtraInfoProps> = (props) => {
-  const { extraInfoData } = props
+  const { extraInfoData, showNewTag = false, isMinPot = false, isUpperThreshold = false } = props
+
+  const notExtraInfo = isMinPot || isUpperThreshold
 
   return (
     <>
       {Object.keys(extraInfoData).map((itemKey, index) => (
         <CustomView key={itemKey} style={[styles.ExtraInfoRow, index !== 0 && styles.ExtraInfoMarginTop]}>
-          <CustomFastText style={styles.ExtraInfoKey}>{`${extraInfoData[itemKey].key}:`}</CustomFastText>
+          <CustomView style={styles.CombinedInfoKey}>
+            <CustomFastText style={styles.ExtraInfoKey}>{extraInfoData[itemKey].key}</CustomFastText>
+            {notExtraInfo && extraInfoData[itemKey].desc
+              ? (
+                <Tooltip
+                  skipAndroidStatusBar={true}
+                  pointerColor={colors.palette.grey744}
+                  containerStyle={styles.ExtraInfoView}
+                  backgroundColor={colors.palette.grey744}
+                  overlayColor={colors.palette.transparent}
+                  popover={<CustomFastText style={styles.ExtraInfoText}>{extraInfoData[itemKey].desc}</CustomFastText>}
+                >
+                  <Icon style={styles.ExtraInfoIcon} name={'info-icon-big'} color={colors.sideDrawerLabelColorV2} size={14} />
+                </Tooltip>
+
+              )
+              : <CustomFastText style={styles.ExtraInfoKey}>:</CustomFastText>
+            }
+            {showNewTag
+              ? (
+                <CustomView style={styles.NewTagLottieContainer}>
+                  <CustomLottieView source={Lotties.NewTag} style={styles.NewTagLottie} autoPlay={true} loop={true} />
+                </CustomView>
+              )
+              : null}
+          </CustomView>
           <CustomFastText style={styles.ExtraInfoValue}>{extraInfoData[itemKey].value}</CustomFastText>
         </CustomView>
       ))}
@@ -43,7 +70,9 @@ export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = 
   const pokerTableSpecifications = store.AppStaticConfigStore?.pokerTableSpecificationsV2?.specifications as TableSpecificationInterface[] ?? []
   const isEvCashoutEnabled = store.AppStaticConfigStore?.evCashoutConfig?.isEvCashoutEnabled ?? false
   const { isSplashV2Enabled } = store.AppStaticConfigStore?.splashThePotV2Config || {}
-  const state = { ...gameState, chipsOffloadEnabled, isInteractiveRitEnabled, isEvCashoutEnabled } as State
+  const isNewEvIRitUiEnabled = store.AppStaticConfigStore?.newEvIRitConfig?.isNewEvIRitUiEnabled ?? false
+
+  const state = { ...gameState, chipsOffloadEnabled, isInteractiveRitEnabled, isEvCashoutEnabled, isNewEvIRitUiEnabled } as State
 
   const data = useRef(getTableSpecifications(pokerTableSpecifications, state)).current
 
@@ -53,6 +82,28 @@ export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = 
       PokerGameUtils.showInfoPopup(sharedComponents, null, table, key)
     }
   }, [table])
+
+  const displayNewDot = useRef((section: TableSpecificationInterface, isActive?: boolean): boolean => {
+    const showNewDot = (isNewEvIRitUiEnabled
+      && section.isNewSpecification
+      && new Date(store.AppStaticConfigStore?.newEvIRitConfig?.newSpecsDeadlineDate).getTime() >= Date.now()
+      && section.status === TABLE_SPECIFICATION_STATUS.ACTIVE
+      && section.upperThreshold
+      && ((section.key === POKER_TABLE_SPECIFICATIONS_KEY.RUN_IT_MULTIPLE_TIMES
+        && store.AppStateStore?.showNewIRitConfig)
+        || (section.key === POKER_TABLE_SPECIFICATIONS_KEY.EV_CASHOUT
+          && store.AppStateStore?.showNewEvConfig))) ?? false
+
+    if (showNewDot && section.upperThreshold && isActive) {
+      if (section.key === POKER_TABLE_SPECIFICATIONS_KEY.RUN_IT_MULTIPLE_TIMES && store.AppStateStore?.showNewIRitConfig) {
+        store.AppStateStore?.setShowNewIRitConfig(false)
+      } else if (section.key === POKER_TABLE_SPECIFICATIONS_KEY.EV_CASHOUT && store.AppStateStore?.showNewEvConfig) {
+        store.AppStateStore?.setShowNewEvConfig(false)
+      }
+    }
+
+    return showNewDot
+  }).current
 
   const renderHeader = useCallback(
     (section: TableSpecificationInterface, index: number, isActive: boolean) => {
@@ -95,6 +146,7 @@ export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = 
                 <CustomImage contentFit={'contain'} source={getImage(section?.icon as ImageType)} style={styles.FeatureIcon} />
               </CustomView>
               <CustomFastText style={styles.FeatureNameText}>{section?.title}</CustomFastText>
+              {displayNewDot(section, isActive) && !isActive ? <CustomView style={styles.NewDot} /> : null}
             </CustomView>
             <CustomView style={styles.FlexRow}>
               <CustomView
@@ -125,13 +177,29 @@ export const PokerModalStatsTableSpecifications: FC<TableSpecificationsProps> = 
     (section: TableSpecificationInterface) => (
       <CustomView style={styles.ActiveSectionContainer}>
         <CustomView style={styles.ActiveSectionInfoContainer}>
-          {section?.extraInfo && section.status === TABLE_SPECIFICATION_STATUS.ACTIVE
+          {(section?.extraInfo || section?.potInfo) && section.status === TABLE_SPECIFICATION_STATUS.ACTIVE
             ? (
               <CustomView style={styles.SectionExtraInfoContainer}>
-                <ExtraInfo extraInfoData={section?.extraInfo} />
+                {section?.extraInfo
+                  ? (
+                    <ExtraInfo extraInfoData={section?.extraInfo} />
+                  )
+                  : null}
                 {section.potInfo
                   ? (
-                    <ExtraInfo extraInfoData={section.potInfo} />
+                    <ExtraInfo
+                      extraInfoData={section.potInfo}
+                      isMinPot={true}
+                    />
+                  )
+                  : null}
+                {section.upperThreshold
+                  ? (
+                    <ExtraInfo
+                      extraInfoData={section.upperThreshold}
+                      isUpperThreshold={true}
+                      showNewTag={displayNewDot(section)}
+                    />
                   )
                   : null}
               </CustomView>

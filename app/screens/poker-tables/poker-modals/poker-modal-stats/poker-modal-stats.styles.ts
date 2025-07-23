@@ -56,6 +56,21 @@ export const styles = StyleSheet.create({
     borderBottomColor: colors.palette.transparent
   } as ViewStyle,
 
+  TabLabelTextContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4
+  } as ViewStyle,
+
+  RedDot: {
+    height: 5,
+    width: 5,
+    borderRadius: 2.5,
+    backgroundColor: colors.palette.redD5,
+    position: 'absolute',
+    right: -10
+  } as ViewStyle,
+
   TabLabelText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,

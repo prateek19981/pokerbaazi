@@ -63,6 +63,7 @@ export const APP_LAUNCH_PRELOAD_REMOTE_IMAGES: { [s: string]: ImageType[] } = {
   ],
   'pokertable': [
     'rit_interactive',
+    'run_it_once',
     'rit',
     'rit_plus_one',
     'image_rit_action_background',
@@ -97,6 +98,10 @@ export const APP_LAUNCH_PRELOAD_REMOTE_IMAGES: { [s: string]: ImageType[] } = {
     'image_action_red',
     'image_action_green',
     'image_interactive_timer_background',
+    'image_interactive_run_multiple',
+    'image_interactive_run_twice',
+    'image_interactive_run_twice_plus',
+    'image_interactive_background',
     'aic_member_icon',
     'aic_member_background',
     'aic_power_up_icon',

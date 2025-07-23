@@ -55,9 +55,9 @@ export const HomeCashGamesTablesFilterModel = types
 
     getBombPotTablesFilteredResult: (item: CashGameTableType): boolean => item.isBombpot,
 
-    getRunItTwiceFilteredResult: (item: CashGameTableType): boolean => (item.runItTwice || item.isRit) && item.runId !== RIT_RUN_ID.RunItTwoPlusOne,
+    getRunItTwiceFilteredResult: (item: CashGameTableType): boolean => ((item.runItTwice || item.isRit) && item.runId !== RIT_RUN_ID.RunItTwoPlusOne) || (item.iRitOptions?.length === 2 && item.iRitOptions?.includes(1)),
 
-    getRunItTwicePlusOneFilteredResult: (item: CashGameTableType): boolean => item.runId === RIT_RUN_ID.RunItTwoPlusOne && item.isRit,
+    getRunItTwicePlusOneFilteredResult: (item: CashGameTableType): boolean => (item.runId === RIT_RUN_ID.RunItTwoPlusOne && item.isRit) || (item.iRitOptions?.length === 2 && item.iRitOptions?.includes(2)),
 
     getEvCashoutFilteredResult: (item: CashGameTableType): boolean => item.isEVChopAllowed,
 
