@@ -44,9 +44,7 @@ export const PokerModalTourneyBubble = memo(forwardRef((props: PokerModalBubbleP
   }).current
 
   const setTournamentDynamicData = useRef((data: IDynamicLobbyData) => {
-    if (data) {
-      setShowBubbleIcon(Boolean(data.isBubbleActive))
-    }
+    setShowBubbleIcon(data?.isBubbleActive ?? false)
   }).current
 
   const hide = useRef(() => {

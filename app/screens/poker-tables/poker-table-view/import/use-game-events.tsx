@@ -2260,13 +2260,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         modals.itmAnimation?.current?.hide()
       } else if (event === 'tournament-bubble-animation-show') {
         if (isBubbleAnimationEnabled && !table?.isTableClosed) {
-          try {
-            const dynamicLobbyData: IDynamicLobbyData = await table?.getDynamicLobbyData?.()
-            if (dynamicLobbyData?.isBubbleActive) modals.tourneyBubble?.current?.setTournamentDynamicData(dynamicLobbyData as IDynamicLobbyData)
-            modals.bubbleAnimation?.current?.show()
-          } catch (error) {
-            Logger.error(`UseGameEvents::tournament-bubble-animation-show - error: ${error}`, error)
-          }
+          modals.bubbleAnimation?.current?.show()
         }
       } else if (event === 'tournament-bubble-animation-hide') {
         modals.bubbleAnimation?.current?.hide()
