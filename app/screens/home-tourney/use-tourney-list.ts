@@ -242,7 +242,7 @@ interface IParentSattyQueryDataResponse {
 interface UseParentSattyListGraphQLType {
   satelliteList: TourneyType[]
   parentTourney?: TourneyType
-  fetchParentSattyData: () => Promise<ApolloQueryResult<IParentSattyQueryDataResponse>>
+  fetchParentSattyData: (tournamentId?: number) => Promise<ApolloQueryResult<IParentSattyQueryDataResponse>>
 }
 
 export const useParentSattyListGraphQL = (tourneyId: number, tourneyDetails: TTourneyDetailsV2Type | null, onError: FunctionType): UseParentSattyListGraphQLType => {
@@ -266,7 +266,7 @@ export const useParentSattyListGraphQL = (tourneyId: number, tourneyDetails: TTo
     }
   }, [data?.listLinkedTournaments])
 
-  const fetchParentSattyData = useRef(async () => await refetch({ TournamentId: tourneyId, ...getQueryVariables(false) })).current
+  const fetchParentSattyData = useRef(async (tournamentId?: number) => await refetch({ TournamentId: tournamentId || tourneyId, ...getQueryVariables(false) })).current
 
   useEffect(() => {
     if (error) {

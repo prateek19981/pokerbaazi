@@ -251,7 +251,7 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
       if (data?.isChildTournament || data?.ticketId) {
         let parentTourneyCustom: TourneyType | undefined = parentTourney
         if (!parentTourney) {
-          const response = await fetchParentSattyData()
+          const response = await fetchParentSattyData(table.tourneyId)
           parentTourneyCustom = response?.data?.listLinkedTournaments?.parent
         }
         const parentServerUrl = parentTourneyCustom && parentTourneyCustom.serverUrl ? parentTourneyCustom?.serverUrl.split(';')[0] : ''
