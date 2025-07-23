@@ -49,6 +49,10 @@ interface MyTicketMainTabProps {
 }
 
 const onTabChangeListener = (eventName: string, tabName: string, store: RootStore): void => {
+  if (tabName === 'History') {
+    store.UserTicketsV2Store.updateTicketHistoryNudge(false)
+    store.UserTicketsV2Store.updateTicketHistoryBadge(false)
+  }
   trackEventCleverTap(eventName, store.AuthStore, {
     tab_name: tabName
   })

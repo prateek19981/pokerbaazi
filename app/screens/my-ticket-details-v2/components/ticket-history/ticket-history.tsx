@@ -1,5 +1,5 @@
 import { observer } from 'mobx-react-lite'
-import React, { JSX, useCallback, useEffect, useMemo } from 'react'
+import React, { JSX, useCallback, useMemo } from 'react'
 import { useTheme } from '@theme'
 import { RemainingTime } from '../remaining-time'
 import { EmptyComponent } from '../empty-component'
@@ -30,8 +30,7 @@ export const TabTicketsHistory: React.FunctionComponent<ITabTicketsHistoryProp> 
     [UserTicketsV2Store.activeTickets, ticketGroupId]
   )
 
-  const { showTicketHistoryBadge, updateTicketHistoryBadge, updateTicketHistoryNudge, updatePastTicketButton, showPastTicketButton } =
-    UserTicketsV2Store
+  const { updatePastTicketButton, showPastTicketButton } = UserTicketsV2Store
 
   const ticketHistory = item?.ticketHistory || []
   const { colors } = useTheme()
@@ -59,13 +58,6 @@ export const TabTicketsHistory: React.FunctionComponent<ITabTicketsHistoryProp> 
     ({ item, index }: { item: MyTicketsHistoryProp; index: number }) => <TicketHistoryCard item={item} index={index} />,
     []
   )
-
-  useEffect(() => {
-    if (showTicketHistoryBadge) {
-      updateTicketHistoryBadge(false)
-      updateTicketHistoryNudge(false)
-    }
-  }, [showTicketHistoryBadge, updateTicketHistoryBadge, updateTicketHistoryNudge])
 
   const navigateToPastTickets = (): void => {
     navigation.navigate('Past Tickets', {

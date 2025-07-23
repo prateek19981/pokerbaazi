@@ -6,7 +6,6 @@ import {
   MY_TICKETS_FILTER_TYPE,
   PAST_TICKET_TYPE,
   PAST_TICKETS_DATE_RANGE,
-  MY_TICKETS_SOURCE_LABEL,
   MyTicketsGroupTicketType,
   ITicketHistory,
   MyTicketsOpenFilterType,
@@ -24,18 +23,18 @@ export const MyTickets: React.FunctionComponent = () => {
   const [currentType, setCurrentType] = useState<MyTicketsOpenFilterType>(MyTicketsOpenFilterType.ACTIVE)
   const [ticketHistory, setTicketHistory] = useState<ITicketHistory[]>([])
   const [showState, setShowState] = useState<boolean>(false)
-  const [source, setSource] = useState<string>('')
+  const [ticketData, setTicketData] = useState<MyTicketsGroupTicketType>({} as MyTicketsGroupTicketType)
   const [tabs, setTabs] = useState<IMyTicketsTabs[]>([...MyTicketsTabs])
   const store = useStores()
 
   const payload = {
     ticketHistory,
-    source: MY_TICKETS_SOURCE_LABEL[source]
+    data: ticketData
   }
 
   const openTicketHistoryModal = (item: MyTicketsGroupTicketType): void => {
     setTicketHistory(item?.ticketHistory)
-    setSource(item?.source)
+    setTicketData(item)
     ticketHistoryRef.current?.show()
   }
 
