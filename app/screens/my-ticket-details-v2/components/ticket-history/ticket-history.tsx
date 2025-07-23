@@ -71,7 +71,7 @@ export const TabTicketsHistory: React.FunctionComponent<ITabTicketsHistoryProp> 
   return (
     <CustomView style={styles.Container}>
       <RemainingTime timeLeft={expiryTime} />
-      <CustomView style={styles.ListContainer}>
+      <CustomView style={[styles.ListContainer, showPastTicketButton && styles.MarginBottom]}>
         <ReanimatedFlatList
           data={ticketHistory}
           renderItem={renderHistoryCard}

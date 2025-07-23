@@ -6,7 +6,7 @@ import { ModalAnimation, ModalType, SwipeModal, SwipeModalRef } from '@baazi-gam
 import { useStores } from '@models'
 import { styles } from './my-tickets-nudge.styles'
 import { colors } from '@theme'
-import { CustomFastText, CustomImage, CustomTouchableOpacity } from '@components'
+import { CustomFastText, CustomImage, CustomTouchableOpacity, CustomView } from '@components'
 import { getImage } from '@assets'
 import { translate } from '@translate'
 
@@ -23,7 +23,6 @@ export const MyTicketsNudge = (props: MyTicketsNudgeProps): JSX.Element => {
 
   const store = useStores()
   const [isVisible, setVisible] = useState<boolean>(true)
-
   const onModalHide = useRef(() => {
     clearTimeout(timeoutRef.current)
     timeoutRef.current = null
@@ -59,7 +58,7 @@ export const MyTicketsNudge = (props: MyTicketsNudgeProps): JSX.Element => {
       tag={'ToasterNotification'}
       slideDirection={'top'}
       backdropColor={colors.palette.transparent}
-      contentContainerStyle={[styles.ContentContainer, Device.isAndroid && styles.ContentContainerAndroid] as ViewStyle}
+      contentContainerStyle={styles.ContentContainer}
       containerStyle={styles.ModalContainerStyle}
       isVisible={isVisible}
       showHeader={false}
@@ -71,14 +70,15 @@ export const MyTicketsNudge = (props: MyTicketsNudgeProps): JSX.Element => {
       inOutAnimation={ModalAnimation.SPRING}
       springConfig={{ mass: 0.5 }}
     >
-
-      <CustomBlurView style={styles.InnerContainer}>
-        <CustomTouchableOpacity onPress={handlePress} style={styles.ContainerPress}>
-          <CustomImage source={getImage('image_ticket_nudge_ticket')} resizeMode='contain' style={styles.Image} />
-          <View style={styles.Line} />
-          <CustomFastText style={styles.Message}>{translate('myTickets.nudgeTitle')}</CustomFastText>
-        </CustomTouchableOpacity>
-      </CustomBlurView>
+      <CustomTouchableOpacity onPress={handlePress}>
+        <CustomView style={[styles.NotificationContainer, Device.isAndroid && styles.ContentContainerAndroid]}>
+          <CustomBlurView style={styles.InnerContainer}>
+            <CustomImage source={getImage('image_ticket_nudge_ticket')} resizeMode='contain' style={styles.Image} />
+            <View style={styles.Line} />
+            <CustomFastText style={styles.Message}>{translate('myTickets.nudgeTitle')}</CustomFastText>
+          </CustomBlurView>
+        </CustomView>
+      </CustomTouchableOpacity>
     </SwipeModal>
   )
 

@@ -5,6 +5,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const TAB_BAR_TOURNEY_DETAILS_HEIGHT = 55
 export const TAB_BAR_DEFAULT_HEIGHT = 46
+const TOP_MARGIN = 40
 
 type MyTicketsNavColors = {
   tabBarActiveIndicatorColor: string
@@ -139,6 +140,30 @@ export const viewStyles = StyleSheet.create({
   InitialLayout: {
     height: 44,
     width: Device.screenWidth
-  }
+  },
+
+  NudgeContainer: {
+    position: 'absolute',
+    top: TOP_MARGIN,
+    alignItems: 'flex-end',
+    width: Device.screenWidth,
+    paddingHorizontal: Device.screenAspectRatio * 18
+  } as ViewStyle,
+
+  TooltipContainer: {
+    width: 180,
+    height: 66,
+    justifyContent: 'center',
+    paddingHorizontal: 12,
+    paddingTop: 10,
+    shadowOffset: {
+      width: 0,
+      height: 0
+    },
+    shadowColor: colors.palette.black00,
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    elevation: 2
+  } as ImageStyle
 
 })

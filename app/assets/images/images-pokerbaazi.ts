@@ -1314,7 +1314,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
     case 'default_tourney_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/default-tourney-icon.webp`)
     case 'image_expire_soon_section_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/expire-soon-section-icon.webp`)
     case 'other_ticket_section_icon': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/other-ticket-section-icon.webp`)
-    case 'image_history_box': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/history-box.webp`)
+    case 'image_history_box': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/image-tooltip.webp`)
     case 'image_trophy_dimmed': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/trophy-dimmed.webp`)
     case 'image_user_dimmed': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/user-dimmed.webp`)
     case 'image_prize_icon_dimmed': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/my-tickets/prize-icon-dimmed.webp`)

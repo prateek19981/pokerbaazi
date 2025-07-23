@@ -1,13 +1,11 @@
 import {  fonts, colors } from '@theme'
+import { Device } from '@utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-
-const cutOutSize = 12
 
 export const styles = StyleSheet.create({
   Container: {
     width: '100%',
     borderRadius: 16,
-    overflow: 'hidden',
     zIndex: 1
   } as ViewStyle,
 
@@ -23,7 +21,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     backgroundColor: colors.palette.white,
     borderColor: colors.palette.grey200,
-    borderWidth: 1,
+    borderWidth: 0.5,
     borderRadius: 16,
     zIndex: 2,
     top: 6
@@ -39,10 +37,18 @@ export const styles = StyleSheet.create({
     width: '100%',
     backgroundColor: colors.palette.white,
     borderColor: colors.palette.grey200,
-    borderWidth: 1,
+    borderWidth: 0.5,
     borderRadius: 16,
     padding: 16,
-    gap: 16
+    gap: 16,
+    shadowOffset: {
+      width: 0,
+      height: 2
+    },
+    shadowColor: Device.isIOS ? colors.palette.black00 : colors.palette.greyD3D1,
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 8
   } as ViewStyle,
 
   TicketHeader: {
@@ -176,28 +182,6 @@ export const styles = StyleSheet.create({
   TicketExpiry: {
     color: colors.palette.redC1
   } as TextStyle,
-
-  cutOut: {
-    position: 'absolute',
-    top: '50%',
-    width: cutOutSize,
-    height: cutOutSize,
-    borderRadius: cutOutSize / 2,
-    backgroundColor: colors.palette.greyEBE,
-    borderWidth: 1,
-    borderColor: colors.palette.grey200,
-    zIndex: 10
-  } as ViewStyle,
-
-  leftCut: {
-    left: -cutOutSize / 2,
-    marginTop: -cutOutSize / 2
-  } as ViewStyle,
-
-  rightCut: {
-    right: -cutOutSize / 2,
-    marginTop: -cutOutSize / 2
-  } as ViewStyle,
 
   LateRegColor: {
     color: colors.palette.green0F

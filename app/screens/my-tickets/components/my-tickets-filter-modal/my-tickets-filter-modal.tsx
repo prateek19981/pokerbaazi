@@ -21,7 +21,9 @@ import {
   InitialBuyIn,
   SelectedFilters,
   BuyInValueProps,
-  MyTicketsOpenFilterType
+  MyTicketsOpenFilterType,
+  DEFAULT_ACTIVE_FILTERS,
+  DEFAULT_PAST_FILTERS
 } from '@constants'
 import { colors } from '@theme'
 import { DATE_FORMAT, formatDate, getTimeStamp } from '@services'
@@ -94,7 +96,17 @@ const FilterModalComponent = observer(forwardRef<SwipeModalRef, IFilterModal>((p
   const renderFilterHeading = ({ label, key }): JSX.Element => {
     const isSelected = key === filterColumn
     const timeKey = isActive ? 'Start Time' : 'Updated Date'
+    const defaultFilters = isActive ? DEFAULT_ACTIVE_FILTERS : DEFAULT_PAST_FILTERS
     const newLabel = key === MY_TICKETS_FILTER_TYPE.DATE_RANGE ? timeKey : label
+
+    let showTick = false
+    if (key === MY_TICKETS_FILTER_TYPE.BUY_IN) {
+      showTick = buyInValues.min !== (isActive ? activeBuyInValues.min : pastBuyInValues.min) ||
+                 buyInValues.max !== (isActive ? activeBuyInValues.max : pastBuyInValues.max)
+    } else {
+      showTick = filterValues[key] !== defaultFilters[key]
+    }
+
     return (
       <CustomTouchableOpacity
         key={`filter-${newLabel}`}
@@ -103,6 +115,11 @@ const FilterModalComponent = observer(forwardRef<SwipeModalRef, IFilterModal>((p
       >
         {isSelected && <CustomView style={styles.SelectedFilterLine} />}
         <CustomFastText style={[styles.FilterHeadingText, isSelected && styles.SelectedFilterHeadingText]}>{newLabel}</CustomFastText>
+        {showTick && (
+          <CustomView style={styles.TickIcon}>
+            <Icon name={'tick'} color={colors.palette.green0F} size={18}/>
+          </CustomView>
+        )}
       </CustomTouchableOpacity>
     )
   }

@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useRef } from 'react'
+import React, { FC, useEffect, useRef, useState } from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { Device, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { myTicketsNavStyles, viewStyles } from './my-tickets-navigator.styles'
@@ -6,13 +6,14 @@ import { MyTicketsOpenFilterType, TicketDetailsParams, MyTicketsGroupTicketType,
 import { useAnimatedScrollHandler, useSharedValue, withTiming } from 'react-native-reanimated'
 import { TabPastTickets, TabActiveTickets } from '../../screens/my-tickets/components'
 import { TabTicketsHistory, TabTicketsDetails } from '../../screens/my-ticket-details-v2/components'
-import { useTheme } from '@theme'
+import { colors, useTheme } from '@theme'
 import { useStores, RootStore } from '@models'
-import { CustomFastText, CustomView, Icon, TooltipRef, Tooltip } from '@components'
+import { CustomFastText, CustomView, Icon, CustomImageBackground, CustomPressable } from '@components'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
 import { IMyTicketsRef, MyTicketsTabBar, ITabBarLogicalRef, TabBarLogical } from './components'
+import { getImage } from '@assets'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -49,9 +50,12 @@ interface MyTicketMainTabProps {
 }
 
 const onTabChangeListener = (eventName: string, tabName: string, store: RootStore): void => {
+
+  const { updateTicketHistoryBadge, updateTicketHistoryNudge, updateTicketHistoryNudgeCount } = store.UserTicketsV2Store || {}
   if (tabName === 'History') {
-    store.UserTicketsV2Store.updateTicketHistoryNudge(false)
-    store.UserTicketsV2Store.updateTicketHistoryBadge(false)
+    updateTicketHistoryNudge(false)
+    updateTicketHistoryBadge(false)
+    updateTicketHistoryNudgeCount()
   }
   trackEventCleverTap(eventName, store.AuthStore, {
     tab_name: tabName
@@ -138,24 +142,8 @@ const TicketsMainTabs = ({ openFilterModal, openTicketHistoryModal, tabs }: MyTi
 const TicketsDetailsTabs = observer(({ ticketGroupId, openRefundModal }: MyTicketsDetailsTabsProps): React.ReactElement => {
   const { colors } = useTheme()
   const store = useStores()
-  const { myTicketsConfig } = store.AppStaticConfigStore
   const topTabBarScreenOptions = myTicketsNavStyles(colors, true, 2)
-
-  const { showTicketHistoryBadge, ticketHistoryNudgeCount, showTicketHistoryNudge } = store.UserTicketsV2Store
-  const tooltipRef = useRef<TooltipRef>(null)
-
-  const showNudge = (ticketHistoryNudgeCount < myTicketsConfig?.maxTicketHistoryNudgeCount) && showTicketHistoryNudge
-
-  useEffect(() => {
-    if (showNudge) {
-      tooltipRef.current?.toggleTooltip()
-    }
-  }, [showNudge])
-
-  const closeHistoryDescriptionModal = (): void => {
-    store.UserTicketsV2Store.updateTicketHistoryNudgeCount()
-    store.UserTicketsV2Store.updateTicketHistoryNudge(false)
-  }
+  const { showTicketHistoryBadge } = store.UserTicketsV2Store || {}
 
   return (
     <Tab.Navigator
@@ -174,31 +162,12 @@ const TicketsDetailsTabs = observer(({ ticketGroupId, openRefundModal }: MyTicke
           <CustomView style={[viewStyles.HistoryTab, focused && viewStyles.ActiveTabText]}>
             <CustomFastText style={[viewStyles.TabText, focused && viewStyles.ActiveTabText]}>History</CustomFastText>
             <CustomView>
-              <Tooltip
-                ref={tooltipRef}
-                backgroundColor={colors.palette.white}
-                skipAndroidStatusBar={true}
-                pointerColor={colors.palette.white}
-                overlayColor={colors.palette.transparent}
-                width={200}
-                height={50}
-                withPointer={true}
-                containerStyle={viewStyles.HistoryDescriptionContainer}
-                toggleOnPress={true}
-                onClose={closeHistoryDescriptionModal}
-                popover={
-                  <View style={viewStyles.HistoryDescriptionView}>
-                    <CustomFastText style={viewStyles.HistoryDescriptionText}>{translate('myTickets.nudgeDescription')}</CustomFastText>
-                    <Icon name={'header-cross-filled'} size={12} color={colors.palette.greyA6A} style={viewStyles.CrossIcon} />
-                  </View>
-                }
-              >
-                {showTicketHistoryBadge ?
-                  <CustomView style={viewStyles.TabBadgeContainer}>
-                    <CustomFastText style={viewStyles.TabBadge}>1</CustomFastText>
-                  </CustomView>
-                  : null}
-              </Tooltip>
+
+              {showTicketHistoryBadge ?
+                <CustomView style={viewStyles.TabBadgeContainer}>
+                  <CustomFastText style={viewStyles.TabBadge}>1</CustomFastText>
+                </CustomView>
+                : null}
             </CustomView>
 
           </CustomView>
@@ -219,7 +188,26 @@ export const MyTicketsNavigator: React.FC<MyTicketsNavigatorProps> = observer((p
     state = false
   } = props
 
+  const store = useStores()
+  const { myTicketsConfig } = store.AppStaticConfigStore || {}
+  const { ticketHistoryNudgeCount, showTicketHistoryNudge } = store.UserTicketsV2Store || {}
+  const [showTooltip, setShowTooltip] = useState<boolean>(false)
+
+  const closeHistoryDescriptionModal = (): void => {
+    store.UserTicketsV2Store.updateTicketHistoryNudgeCount()
+    store.UserTicketsV2Store.updateTicketHistoryNudge(false)
+    setShowTooltip(false)
+  }
+
+  const showNudge = (ticketHistoryNudgeCount < myTicketsConfig?.maxTicketHistoryNudgeCount) && showTicketHistoryNudge
   const customRef = React.useRef<View>(null)
+  useEffect(() => {
+    if (showNudge) {
+      setShowTooltip(true)
+    } else {
+      setShowTooltip(false)
+    }
+  }, [showNudge])
 
   useEffect(() => {
     if (state) {
@@ -234,6 +222,23 @@ export const MyTicketsNavigator: React.FC<MyTicketsNavigatorProps> = observer((p
           ? <TicketsMainTabs openFilterModal={openFilterModal} openTicketHistoryModal={openTicketHistoryModal} tabs={tabs}/>
           : <TicketsDetailsTabs ticketGroupId={ticketGroupId} openRefundModal={openRefundModal}/>
       }
+      {
+        variant === NavigatorVariant.DETAILS && showTooltip
+          ? (
+            <CustomView style={viewStyles.NudgeContainer}>
+              <CustomImageBackground source={getImage('image_history_box')} resizeMode='contain'  style={viewStyles.TooltipContainer}>
+                <CustomPressable onPress={closeHistoryDescriptionModal} animated={false}>
+                  <View style={viewStyles.HistoryDescriptionView}>
+                    <CustomFastText style={viewStyles.HistoryDescriptionText}>{translate('myTickets.nudgeDescription')}</CustomFastText>
+                    <Icon name={'header-cross-filled'} size={12} color={colors.palette.greyA6A} style={viewStyles.CrossIcon} />
+                  </View>
+                </CustomPressable>
+              </CustomImageBackground>
+            </CustomView>
+          )
+          : null
+      }
+
     </CustomView>
   )
 })

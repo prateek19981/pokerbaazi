@@ -112,7 +112,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 8,
-    width: Device.screenWidth / 2.6,
+    width: Device.screenWidth / 2.34,
     paddingVertical: 12
   } as ViewStyle,
 
@@ -127,6 +127,14 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.medium
   } as TextStyle,
+
+  TickIcon: {
+    position: 'absolute',
+    right: 8,
+    top: 0,
+    bottom: 0,
+    justifyContent: 'center'
+  } as ImageStyle,
 
   FilterRowText: {
     marginLeft: 12,

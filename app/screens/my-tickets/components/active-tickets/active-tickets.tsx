@@ -69,6 +69,9 @@ export const TabActiveTickets: React.FunctionComponent<ActiveTicketProps> = obse
       is_group_ticket: item?.isGroupTicket
     })
     setActiveTicketDetailId(true)
+    store.UserTicketsV2Store.updateTicketHistoryNudge(false)
+    store.UserTicketsV2Store.updateTicketHistoryBadge(false)
+    store.UserTicketsV2Store.updatePastTicketButton(false)
     navigation.navigate('MyTicketDetails', {
       ticketGroupId: item.ticketGroupId
     })

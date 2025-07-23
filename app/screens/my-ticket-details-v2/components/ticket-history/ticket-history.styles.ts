@@ -15,13 +15,17 @@ export const makeStyles = createStyleSheet((colors) => ({
 
   List: {
     margin: 14,
-    paddingBottom: 32,
+    paddingBottom: 40,
     flexGrow: 1
   } as ViewStyle,
 
   ListContainer: {
-    flexGrow: 1,
+    flex: 1,
     marginBottom: 8
+  } as ViewStyle,
+
+  MarginBottom: {
+    marginBottom: 72
   } as ViewStyle,
 
   EmptyTextContainer: {
@@ -55,7 +59,9 @@ export const makeStyles = createStyleSheet((colors) => ({
     },
     shadowColor: colors.palette.black00,
     shadowOpacity: 0.4,
-    shadowRadius: 4
+    shadowRadius: 4,
+    position: 'absolute',
+    bottom: 0
   } as ViewStyle,
 
   PastBtn: {

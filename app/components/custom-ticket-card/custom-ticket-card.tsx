@@ -46,7 +46,6 @@ export const CustomTicketCard = memo((props: CustomTicketCardProps): JSX.Element
     source = MY_TICKETS_TICKET_SOURCE.BACK_OFFICE,
     ticketAmount = 0,
     onNavigate,
-    cutOutBgColor = colors.palette.white,
     ticketType,
     ticketHistory
   } = props
@@ -89,8 +88,6 @@ export const CustomTicketCard = memo((props: CustomTicketCardProps): JSX.Element
 
   return (
     <CustomPressable animated={false} style={styles.Container} onPress={onTicketCardPress}>
-      <CustomView style={[styles.cutOut, styles.leftCut, { backgroundColor: cutOutBgColor }]} />
-      <CustomView style={[styles.cutOut, styles.rightCut, { backgroundColor: cutOutBgColor }]} />
       {isGroupTicket && (
         <CustomView style={styles.StackContainer}>
           <CustomView style={styles.FirstStack} />
@@ -165,7 +162,7 @@ export const CustomTicketCard = memo((props: CustomTicketCardProps): JSX.Element
                 : null}
             </CustomView>
           </CustomView>
-          <Icon name={'ios-arrow-forward'} color={colors.palette.blue04} size={20} />
+          <Icon name={'ios-arrow-forward'} color={colors.palette.black00} size={20} />
         </CustomView>
         <CustomView style={styles.TicketFooterContainer}>
           <CustomView style={styles.TicketFooterContent}>
