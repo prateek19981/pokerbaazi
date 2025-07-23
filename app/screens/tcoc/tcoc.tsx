@@ -202,7 +202,7 @@ export const TCOC: React.FunctionComponent<NPSProps> = observer((props) => {
       <ScreenHeaderScrollable
         scrollY={scrollY}
         dividerOffset={120}
-        title={'TCOC'}
+        title={'The Circuit Online'}
         scrollableHeaderBackgroundStyle={styles.ScrollableHeaderStyle}
         showBackButton={showBackButton}
         fadeTitleOnScroll={true}
