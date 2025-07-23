@@ -429,6 +429,12 @@ export const useGameTests = (_points: PlayerPoints, blocks, modals, table?: Poke
   const hideItmAnimation = (): void => {
     table?.c?.fireAnimationEvent('tournament-itm-animation-hide', { })
   }
+  const showBubbleAnimation = (): void => {
+    table?.c?.fireAnimationEvent('tournament-bubble-animation-show', { })
+  }
+  const hideBubbleAnimation = (): void => {
+    table?.c?.fireAnimationEvent('tournament-bubble-animation-hide', { })
+  }
 
   const cachedButtons = useMemo(() => {
     if (table?.isTutorial) {
@@ -450,6 +456,8 @@ export const useGameTests = (_points: PlayerPoints, blocks, modals, table?: Poke
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showTourneyStatistics} title="Show Tourney Stats" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={hideItmAnimation} title="Hide ITM" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showItmAnimation} title="Show ITM" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={hideBubbleAnimation} title="Hide Bubble" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showBubbleAnimation} title="show Bubble" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />*/}
         {/* <TestStaticPoints points={points.dealerPoints} color={'red'} />*/}

@@ -334,7 +334,8 @@ export const Lotties = {
   FeedbackSuccess: { uri: 'feedback_success.lottie' },
   PokerTvVideoLike: { uri: 'pokertv_video_like.lottie' },
   PokerTvShortsFire: { uri: 'shorts_fire.lottie' },
-  ITMStart: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/game-table/in-the-money.lottie` }
+  ITMStart: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/game-table/in-the-money.lottie` },
+  BubblePhaseStart: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/game-table/bubble-phase.lottie` }
 }
 
 export const getEmojiSource = (lottieId: number, required = false): { uri: string } =>

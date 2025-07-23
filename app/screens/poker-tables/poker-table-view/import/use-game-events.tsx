@@ -117,7 +117,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
   const isOutsEnabled = store.AppStaticConfigStore.isOutsEnabled(table.newGameEngine)
   const { outsTooltipCount = 2 } = store.AppStaticConfigStore.gameTableConfig?.equityConfig || {}
   const megaSplashNotificationThresholdBB = store.AppStaticConfigStore.splashThePotConfig?.megaSplashNotificationThresholdBB || 100
-  const { showPlayerEliminationAnimation = false, isITMAnimationEnabled = false } = store.AppStaticConfigStore.tournamentConfig || {}
+  const { showPlayerEliminationAnimation = false, isITMAnimationEnabled = false, isBubbleAnimationEnabled = false } = store.AppStaticConfigStore.tournamentConfig || {}
   const { duration: tournamentNudgeDuration = 3000, enabled: isTournamentNudgeEnabled = false } = store.AppStaticConfigStore.tournamentConfig?.tournamentNudgeConfig || {}
 
   const play = useCallback((sound: SoundType, force = false, allowInactiveTable = false) => {
@@ -130,7 +130,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     }
   }, [table])
 
-  const playRemoteAudio = useCallback((soundAsset: SoundAssetType, allowInactiveTable = false, isLooping = false): Promise<void> => {
+  const playRemoteAudio = useCallback((soundAsset: SoundAssetType, allowInactiveTable = false, isLooping = false): void => {
     try {
       if (soundAsset) {
         const soundUrl: string = SoundAssets[soundAsset].uri
@@ -2258,6 +2258,18 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
       } else if (event === 'tournament-itm-animation-hide') {
         modals.itmAnimation?.current?.hide()
+      } else if (event === 'tournament-bubble-animation-show') {
+        if (isBubbleAnimationEnabled && !table?.isTableClosed) {
+          try {
+            const dynamicLobbyData: IDynamicLobbyData = await table?.getDynamicLobbyData?.()
+            if (dynamicLobbyData?.isBubbleActive) modals.tourneyBubble?.current?.setTournamentDynamicData(dynamicLobbyData as IDynamicLobbyData)
+            modals.bubbleAnimation?.current?.show()
+          } catch (error) {
+            Logger.error(`UseGameEvents::tournament-bubble-animation-show - error: ${error}`, error)
+          }
+        }
+      } else if (event === 'tournament-bubble-animation-hide') {
+        modals.bubbleAnimation?.current?.hide()
       } else if (event === 'tournament-table-bubble-hide') {
         modals.tourneyBubble?.current?.hide()
       } else if (event === 'table-player-current-rank-update') {

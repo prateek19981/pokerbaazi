@@ -58,6 +58,7 @@ export const gameTableComponentsConfig = {
   trophyInfo: true,
   modalAicPowerUp: true,
   modalITMAnimation: true,
+  modalBubbleAnimation: true,
 
   // Tutorial specific modals
   modalUserTutorialAction: true,

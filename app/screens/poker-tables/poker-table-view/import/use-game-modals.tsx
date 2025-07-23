@@ -68,7 +68,9 @@ import {
   PokerModalTourneyStatistics,
   IPokerModalTourneyStatisticsRef,
   PokerModalITMAnimation,
-  IPokerModalITMAnimationRef
+  IPokerModalITMAnimationRef,
+  PokerModalBubbleAnimation,
+  IPokerModalBubbleAnimationRef
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { PokerTableType, useStores } from '@models'
@@ -125,6 +127,7 @@ export interface Modals {
   interactiveActionButton: RefObject<InteractiveActionRef>
   interactiveMessage: RefObject<PokerModalInteractiveMessageRef>
   itmAnimation: RefObject<IPokerModalITMAnimationRef>
+  bubbleAnimation: RefObject<IPokerModalBubbleAnimationRef>
 }
 
 export interface IuseGameModals extends Modals {
@@ -180,7 +183,8 @@ export const useGameModals = function(table: PokerTableType, points: PlayerPoint
     ritBadge: useRef<RitAnimationRef>(null),
     interactiveActionButton: useRef<InteractiveActionRef>(null),
     interactiveMessage: useRef<PokerModalInteractiveMessageRef>(null),
-    itmAnimation: useRef<IPokerModalITMAnimationRef>(null)
+    itmAnimation: useRef<IPokerModalITMAnimationRef>(null),
+    bubbleAnimation: useRef<IPokerModalBubbleAnimationRef>(null)
   }
 
   const showRaiseActions = useRef(() => {
@@ -282,6 +286,7 @@ export const useGameModals = function(table: PokerTableType, points: PlayerPoint
 
       {/** Tournament Experience Modals */}
       {(Device.isRelease || gameTableComponentsConfig.modalITMAnimation) && (table.newGameEngine && table.isTourney) && <PokerModalITMAnimation ref={modals.itmAnimation} table={table as PokerTableViewNew} points={points} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalBubbleAnimation) && (table.newGameEngine && table.isTourney) && <PokerModalBubbleAnimation ref={modals.bubbleAnimation} table={table as PokerTableViewNew} />}
     </>
   ), [])
 

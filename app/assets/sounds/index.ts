@@ -6,7 +6,8 @@ const STATIC_AUDIO_CONFIG_BASE_URL = `${config.STATIC_ASSETS_BASE_URL}/assets/so
 export const AllSoundAssets = [
   'blindsUp',
   'notification1',
-  'itm'
+  'itm',
+  'bubblePhase'
 ] as const
 
 export type SoundAssetType = (typeof AllSoundAssets)[number]
@@ -21,7 +22,8 @@ export const SoundAssets: TSoundAssets = {
   /** Game */
   blindsUp: { uri: `${STATIC_AUDIO_CONFIG_BASE_URL}/game/blinds-up.mp3`, preload: true },
   notification1: { uri: `${STATIC_AUDIO_CONFIG_BASE_URL}/game/notification-1.mp3`, preload: true },
-  itm: { uri: `${STATIC_AUDIO_CONFIG_BASE_URL}/game/itm.mp3`, preload: false }
+  itm: { uri: `${STATIC_AUDIO_CONFIG_BASE_URL}/game/itm.mp3`, preload: false },
+  bubblePhase: { uri: `${STATIC_AUDIO_CONFIG_BASE_URL}/game/bubble-protection.mp3`, preload: false }
 }
 
 export const preloadRemoteSounds = (): void => {
