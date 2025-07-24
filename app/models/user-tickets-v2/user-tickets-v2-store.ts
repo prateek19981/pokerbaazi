@@ -17,6 +17,7 @@ import {
   SelectedFilters
 } from '@constants'
 import { cloneDeep } from 'lodash'
+import { Device } from '@utils'
 
 interface UserStoreDataProps {
   activeTickets: MyTicketsActiveTicketGroup[]
@@ -36,6 +37,11 @@ interface UserStoreDataProps {
   lastExpiredNudgeId: number
   activeFilterCount: number
   pastFilterCount: number
+}
+
+enum BuildType {
+  STAGE_PROD = 'STAGE-PROD',
+  STAGE_QA = 'QA',
 }
 
 const sortComparators: Record<string, (a: MyTicketsGroupTicketType, b: MyTicketsGroupTicketType) => number> = {
@@ -68,10 +74,18 @@ export const initialData: UserStoreDataProps = {
   pastFilterCount: 0
 }
 
+const getBuildType = (): string => {
+  if (!Device.isRelease) {
+    return Device.isProd ? BuildType.STAGE_PROD : BuildType.STAGE_QA
+  }
+  return ''
+}
+
 const ticketActions = (self) => ({
   getActiveTickets: flow(function *() {
     try {
-      const response = yield Api.getMyTicketList(TicketListType.ACTIVE)
+      const payload = { status: TicketListType.ACTIVE, buildType: getBuildType() }
+      const response = yield Api.getMyTicketList(payload)
       const data = response?.msg?.data
       const isValidArray = Array.isArray(data)
       self.setActiveTickets(isValidArray ? data : [])
@@ -105,7 +119,8 @@ const ticketActions = (self) => ({
 
   getPastTickets: flow(function *() {
     try {
-      const response = yield Api.getMyTicketList(TicketListType.PAST)
+      const payload = { status: TicketListType.PAST, buildType: getBuildType() }
+      const response = yield Api.getMyTicketList(payload)
       const data = response?.msg?.data
       self.setPastTickets(data || [])
       const maxTicketAmount = data.reduce((max, obj) => (obj.ticketAmount > max ? obj.ticketAmount : max), 0)
@@ -150,7 +165,8 @@ const ticketActions = (self) => ({
 
   getOtherTourneyList: flow(function *(ticketAmount: number) {
     try {
-      const response = yield Api.getTicketOtherTourneyList(ticketAmount)
+      const payload = { ticketAmount, buildType: getBuildType() }
+      const response = yield Api.getTicketOtherTourneyList(payload)
       return response?.msg.tournamentList
     } catch (error) {
       Logger.error(`MyTicketsV2Store::getOtherTourneyList - Error in fetching Other Tournaments: ${error}`, error)
