@@ -73,27 +73,36 @@ const ticketActions = (self) => ({
     try {
       const response = yield Api.getMyTicketList(TicketListType.ACTIVE)
       const data = response?.msg?.data
-      if (data[0].toExpire && data[0].ticketGroupId !== self.lastExpiredNudgeId) {
-        self.updateExpiringTicketNudge(true)
-        self.setExpiredNudgeId(data[0].ticketGroupId)
-      }
-      if (data) {
-        self.setActiveTickets(data || [])
-      }
+      const isValidArray = Array.isArray(data)
+      self.setActiveTickets(isValidArray ? data : [])
 
-      const maxTicketAmount = data.reduce((max, obj) => (obj.ticketAmount > max ? obj.ticketAmount : max), 0)
+      if (isValidArray && data.length > 0) {
+        const firstTicket = data[0]
+        if (firstTicket.toExpire && firstTicket.ticketGroupId !== self.lastExpiredNudgeId) {
+          self.updateExpiringTicketNudge(true)
+          self.setExpiredNudgeId(firstTicket.ticketGroupId)
+        }
 
-      const buyInPayload = {
-        min: 0,
-        max: maxTicketAmount
+        const maxTicketAmount = data.reduce((max, obj) => (obj.ticketAmount > max ? obj.ticketAmount : max), 0)
+        const buyInPayload = {
+          min: 0,
+          max: maxTicketAmount
+        }
+        self.setActiveBuyInValues(buyInPayload)
+
+        const filterPayload = {
+          ...self.activeFilters,
+          [MY_TICKETS_FILTER_TYPE.BUY_IN]: buyInPayload
+        }
+
+        self.setActiveFilters(filterPayload)
       }
-      self.setActiveBuyInValues(buyInPayload)
-      const filterPayload = { ...self.activeFilters, [MY_TICKETS_FILTER_TYPE.BUY_IN]: buyInPayload }
-      self.setActiveFilters(filterPayload)
     } catch (error) {
       Logger.error(`MyTicketsV2Store::getActiveTickets - Error in fetching Active Tickets: ${error}`, error)
+      self.setActiveTickets([])
     }
   }),
+
   getPastTickets: flow(function *() {
     try {
       const response = yield Api.getMyTicketList(TicketListType.PAST)
