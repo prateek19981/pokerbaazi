@@ -17,7 +17,7 @@ index e269ab1..8a249a8 100644
  
    cards.forEach((card) => {
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
-index 087f719..b3014b2 100644
+index 9421839..4554b66 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
 @@ -339,7 +339,11 @@ function getDealerSeatIdInfo(this: RoomHandler, params: any) {
@@ -33,6 +33,23 @@ index 087f719..b3014b2 100644
    const response = params.userTurnResponseData
    if (response?.userTurnOptions) {
      const result: any = {
+diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-seat-info.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-seat-info.ts
+index b9eca01..057649c 100644
+--- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-seat-info.ts
++++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-seat-info.ts
+@@ -187,7 +187,11 @@ function showSeatStatus(this:RoomHandler, list: Array<any>, params: any) {
+  * @param this RoomHandler
+  * @param params any
+  */
+-function removeLeftUser(this: RoomHandler, params: any, showEliminationAnimation: boolean = false) {
++function removeLeftUser(this: RoomHandler, params: any, showEliminationAnimation: boolean) {
++  if(showEliminationAnimation === undefined) {
++    showEliminationAnimation = false
++  }
++
+   const user = params.user
+   const gameState: any = {}
+   const handStrength: any = {}
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-set-straddle.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-set-straddle.ts
 index 40b0db6..516c8eb 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-set-straddle.ts
