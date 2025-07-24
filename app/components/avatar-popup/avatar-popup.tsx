@@ -294,23 +294,21 @@ const AvatarPopup = observer((props: IAvatarPopupProps) => {
     }
   }, [currentSelectedAvatarId, onAvatarChange, store.AuthStore.avatarId])
 
-  const ListHeaderComponent = () => {
-    return <CustomView style={styles.ListHeaderContainer}>
+  const ListHeaderComponent = () => <CustomView style={styles.ListHeaderContainer}>
     <CustomView style={styles.HeaderContainer}>
-        <CustomFastText style={styles.StatsHeader}>{'Choose Your Avatar'}</CustomFastText>
-      </CustomView>
-      <IconAvatar
-        showRing={true}
-        style={styles.SelectedAvatar}
-        icon={getAvatarIcon(currentSelectedAvatarId)}
-        activeAvatar={ACTIVE_AVATAR.INTERNAL}
-      />
+      <CustomFastText style={styles.StatsHeader}>{'Choose Your Avatar'}</CustomFastText>
     </CustomView>
-  }
+    <IconAvatar
+      showRing={true}
+      style={styles.SelectedAvatar}
+      icon={getAvatarIcon(currentSelectedAvatarId)}
+      activeAvatar={ACTIVE_AVATAR.INTERNAL}
+    />
+  </CustomView>
 
   return (
     <>
-     <BottomSheetFlatList
+      <BottomSheetFlatList
         data={transformedAvatarList}
         renderItem={renderItem}
         style={styles.ListContainer}

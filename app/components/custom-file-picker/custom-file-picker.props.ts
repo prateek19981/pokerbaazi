@@ -8,4 +8,4 @@ export interface CustomFilePickerProps {
   isDisabled?: boolean
 }
 
-export interface DocumentPickerResponse extends DPR { }
+export type DocumentPickerResponse = DPR

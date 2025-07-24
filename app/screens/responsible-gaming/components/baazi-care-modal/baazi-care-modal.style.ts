@@ -62,7 +62,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.gre7A7,
     textAlignVertical: 'top',
     padding: 0,
-    height: 120,
+    height: 120
   },
   CrossContainer: {
     position: 'absolute',

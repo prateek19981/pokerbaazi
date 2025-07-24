@@ -29,7 +29,7 @@ module.exports = api => {
 
   const plugins = [
     ['@babel/plugin-proposal-decorators', { legacy: true }],
-    ["@babel/plugin-transform-optional-catch-binding"],
+    ['@babel/plugin-transform-optional-catch-binding'],
     ['module-resolver', { extensions: ['.ts', '.tsx'], alias: aliases }],
     ['babel-plugin-css-modules-transform', {
       'extensions': ['.css'],

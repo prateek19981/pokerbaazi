@@ -9,7 +9,7 @@ export const CustomFilePicker = memo((props: CustomFilePickerProps) => {
   const pickerHandler = async () => {
     const fileOptions = {
       type: props.type,
-      allowMultiSelection: false,
+      allowMultiSelection: false
     }
     const res = await pick(fileOptions)
     props.pickedFile(res)

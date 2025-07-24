@@ -5,7 +5,7 @@ import { useTheme } from '@theme'
 import { ButtonType, CustomFastText, CustomLottieView, CustomPressable, ScreenHeader } from '@components'
 import { MaintenanceDataInterface } from '@services'
 import { Lotties } from '@assets'
-import {restartApp} from '@services'
+import { restartApp } from '@services'
 
 import { makeStyles } from './app-launch-maintenance.styles'
 import { useFocusEffect } from '@react-navigation/native'

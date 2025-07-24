@@ -53,7 +53,7 @@
     "@baazi-games/pb-hand-replayer": "2.1.67",
     "@baazi-games/pb-trophy-cabinet": "1.0.64",
     "@baazi-games/poker-rush": "0.0.10",
-    "@baazi-games/poker-shots": "1.0.88",
+    "@baazi-games/poker-shots": "1.0.89",
     "@baazi-games/rn-components-swipe-modal": "0.2.15",
     "@baazi-games/rn-icomoon": "0.0.32",
     "@baazi-games/rn-services-logger": "0.1.15",
@@ -225,13 +225,13 @@
     "babel-plugin-module-resolver": "5.0.2",
     "babel-plugin-transform-remove-console": "6.9.4",
     "babel-preset-expo": "13.2.0",
-    "eslint": "9.25.0",
+    "eslint": "9.31.0",
     "eslint-config-expo": "9.2.0",
     "eslint-config-standard": "17.1.0",
     "eslint-plugin-prettier": "5.2.1",
-    "eslint-plugin-react": "7.36.1",
-    "eslint-plugin-react-hooks": "4.6.2",
-    "eslint-plugin-react-native": "4.1.0",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "eslint-plugin-react-native": "5.0.0",
     "globals": "15.9.0",
     "husky": "9.1.6",
     "jest": "29.7.0",
@@ -255,6 +255,6 @@
     "sharp-cli": "5.1.0",
     "solidarity": "3.0.4",
     "typescript": "5.8.3",
-    "typescript-eslint": "8.6.0"
+    "typescript-eslint": "8.38.0"
   }
 }

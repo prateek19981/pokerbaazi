@@ -9,9 +9,7 @@ import { Lotties } from '@assets'
 import Reanimated, { StretchInY } from 'react-native-reanimated'
 import { StatusBar, View } from 'react-native'
 
-interface AppLaunchMainProps { }
-
-export const AppLaunchNetworkError: FunctionComponent<AppLaunchMainProps> = () => {
+export const AppLaunchNetworkError: FunctionComponent = () => {
   const styles = makeStyles(darkColors, true)
 
   const _restartApp = () => {

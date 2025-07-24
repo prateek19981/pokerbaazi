@@ -4,7 +4,7 @@ import { config } from '@config'
 const HaptikChatBot = NativeModules.HaptikChatBot
 
 export const ChatBot = {
-  startChat: (uuid, userName, mobile, email, customData = {}, launchMessage = "") => {
+  startChat: (uuid, userName, mobile, email, customData = {}, launchMessage = '') => {
     HaptikChatBot.startChat({
       uuid: String(uuid),
       userName: String(userName),
@@ -21,7 +21,5 @@ export const ChatBot = {
     // HaptikChatBot.startChatGuest()
   },
 
-  logout: () => {
-    return HaptikChatBot.logout()
-  }
+  logout: () => HaptikChatBot.logout()
 }

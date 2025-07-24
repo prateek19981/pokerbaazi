@@ -67,7 +67,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<GuestLoginMobileNum
     keyboardHideListener: null
   }).current
 
-  const imageStyle = useAnimatedStyle(() => ({opacity: 1 - keyboardStatus.value }))
+  const imageStyle = useAnimatedStyle(() => ({ opacity: 1 - keyboardStatus.value }))
 
   const imageLogoStyle = useAnimatedStyle(() => ({ opacity: keyboardStatus.value }))
 

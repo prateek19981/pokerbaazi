@@ -7,9 +7,7 @@ import { styles } from './home-navigation-modal.styles'
 import { ModalAnimation, ModalType, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { AllGames } from './components'
 
-export interface ModalProps {}
-
-export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer(() => {
+export const HomeNavigationModal: React.FunctionComponent = observer(() => {
   const store = useStores()
 
   const { showAllGamesModal } = store.AppStateStore

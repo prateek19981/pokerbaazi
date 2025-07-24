@@ -106,7 +106,7 @@ const StatsListHeaderComponent: FC<IStatsListHeader> = (props) => {
   )
 }
 
-const StatsItemSeparator: FC<{isDark?: boolean}> = ({ isDark = true }) => {
+const StatsItemSeparator: FC<{ isDark?: boolean }> = ({ isDark = true }) => {
   const styleColors = isDark ? darkColors : { ...colors, ...pokerTableLightColors }
   const styles = makeStyles(styleColors, isDark)
   return <View style={styles.InfoContainerSeparator} />

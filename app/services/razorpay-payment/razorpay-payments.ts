@@ -15,7 +15,7 @@ export const RazorpayPayment = {
   key: undefined,
   orderDetails: {
     txnId: '',
-    amount: 0,
+    amount: 0
   },
   customerDetails: {
     id: '',
@@ -91,7 +91,7 @@ export const RazorpayPayment = {
   netBanking: (orderId, bank) => {
     const payload = {
       order_id: orderId,
-      bank,
+      bank
     }
     return RazorpayPayment.process(RazorpayPaymentMethods.NetBanking, payload)
   },
@@ -99,7 +99,7 @@ export const RazorpayPayment = {
   wallet: (orderId, wallet) => {
     const payload = {
       order_id: orderId,
-      wallet,
+      wallet
     }
     return RazorpayPayment.process(RazorpayPaymentMethods.Wallet, payload)
   },
@@ -110,7 +110,7 @@ export const RazorpayPayment = {
       card: {
         cvv
       },
-      token: savedCardToken,
+      token: savedCardToken
     }
     return RazorpayPayment.process(RazorpayPaymentMethods.Card, payload)
   },
@@ -125,7 +125,7 @@ export const RazorpayPayment = {
         number: cardNo,
         expiry_month: expiryMonth,
         expiry_year: expiryYear,
-        cvv,
+        cvv
       }
     }
     return RazorpayPayment.process(RazorpayPaymentMethods.Card, payload)
@@ -133,8 +133,8 @@ export const RazorpayPayment = {
 
   upiIntent: (orderId, app) => {
     const payload = {
-      order_id: orderId,
-      upi_app_package_name: app,
+      'order_id': orderId,
+      'upi_app_package_name': app,
       '_[flow]': 'intent'
     }
     return RazorpayPayment.process(RazorpayPaymentMethods.UPI, payload)

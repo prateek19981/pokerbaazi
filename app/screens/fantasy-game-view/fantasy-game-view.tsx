@@ -33,13 +33,13 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
       const { goBack = () => {} } = webViewRef.current || {}
       goBack && goBack()
     } else {
-      Alert.alert("Hold on!", translate('commonMessages.exitFantasyCricket'), [
+      Alert.alert('Hold on!', translate('commonMessages.exitFantasyCricket'), [
         {
-          text: "Cancel",
+          text: 'Cancel',
           onPress: () => null,
-          style: "cancel"
+          style: 'cancel'
         },
-        { text: "YES", onPress: () => navigation.goBack() }
+        { text: 'YES', onPress: () => navigation.goBack() }
       ])
     }
     return true
@@ -75,8 +75,8 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
     try {
       const message = event.nativeEvent.data
 
-      const fantasyMessage = message.split("#")[0]
-      const extraParam = message.split("#")[1] ? message.split("#")[1] : ''
+      const fantasyMessage = message.split('#')[0]
+      const extraParam = message.split('#')[1] ? message.split('#')[1] : ''
       if (fantasyMessage) {
         switch (fantasyMessage) {
           case 'bbExitApp':
@@ -113,14 +113,12 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
     }
   }
 
-  const FantasyGameLoader = () => {
-    return (
-      <View style={styles.Loader}>
-        <CustomLottieView style={styles.FantasyGameLoader} source={fantasyGameLoader} autoPlay loop />
-        <CustomText style={styles.FantasyGameLoaderText}>Loading Fantasy Cricket...</CustomText>
-      </View>
-    )
-  }
+  const FantasyGameLoader = () => (
+    <View style={styles.Loader}>
+      <CustomLottieView style={styles.FantasyGameLoader} source={fantasyGameLoader} autoPlay loop />
+      <CustomText style={styles.FantasyGameLoaderText}>Loading Fantasy Cricket...</CustomText>
+    </View>
+  )
 
   return gameUrl
     ? <CustomKeyboardAvoidingView behavior={'padding'} style={styles.Container}>

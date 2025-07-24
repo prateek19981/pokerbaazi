@@ -40,38 +40,36 @@ export const Shield = {
     return Shield.sessionId
   },
 
-  sendShieldAttributes: async (screenName = '', userId: string, username: string, method: string, deviceParams: ObjectType) => {
+  sendShieldAttributes: async (screenName, userId: string, username: string, method: string, deviceParams: ObjectType) => {
     if (Device.isFull) {
       if (await Shield.isSDKReady()) {
         const data = {
           user_id: String(userId || ''),
           username: String(username || ''),
-          method: String(method || ''),
+          method: String(method || '')
         }
-        ShieldFraud.sendAttributes(screenName, data)
+        ShieldFraud.sendAttributes(screenName || '', data)
       }
     }
   },
 
-  getShieldLatestDeviceResult: async (): Promise<ShieldDeviceResultType> => {
-    return new Promise((resolve) => {
-      ShieldFraud.isSDKready(async (isReady: boolean) => {
-        if (isReady) {
-          const onSuccess = (data: ShieldDeviceResultType | string) => {
-            try {
-              if (typeof data === 'string') data = JSON.parse(data)
-              resolve(data as ShieldDeviceResultType)
-            } catch (error) {
-              resolve(null)
-              Logger.error(`ShieldModule: getShieldLatestDeviceResult ${error}`, error)
-            }
+  getShieldLatestDeviceResult: (): Promise<ShieldDeviceResultType> => new Promise((resolve) => {
+    ShieldFraud.isSDKready((isReady: boolean) => {
+      if (isReady) {
+        const onSuccess = (data: ShieldDeviceResultType | string) => {
+          try {
+            if (typeof data === 'string') data = JSON.parse(data)
+            resolve(data as ShieldDeviceResultType)
+          } catch (error) {
+            resolve(null)
+            Logger.error(`ShieldModule: getShieldLatestDeviceResult ${error}`, error)
           }
-          const onError = (error: ObjectType) => {
-            Logger.log(`ShieldModule: getShieldLatestDeviceScore ${error} `)
-          }
-          ShieldFraud.getLatestDeviceResult().then(onSuccess).catch(onError)
         }
-      })
+        const onError = (error: ObjectType) => {
+          Logger.log(`ShieldModule: getShieldLatestDeviceScore ${error} `)
+        }
+        ShieldFraud.getLatestDeviceResult().then(onSuccess).catch(onError)
+      }
     })
-  }
+  })
 }

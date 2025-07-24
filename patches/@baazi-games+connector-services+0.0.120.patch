@@ -17,7 +17,7 @@ index e269ab1..8a249a8 100644
  
    cards.forEach((card) => {
 diff --git a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
-index 1f2c72f..9932e44 100644
+index 087f719..b3014b2 100644
 --- a/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
 +++ b/node_modules/@baazi-games/connector-services/connector-sfs/methods/game-table/table-init.ts
 @@ -339,7 +339,11 @@ function getDealerSeatIdInfo(this: RoomHandler, params: any) {

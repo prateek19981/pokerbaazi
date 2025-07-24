@@ -24,9 +24,9 @@ export const TablePauseButton = observer((props: TablePauseButtonProps) => {
       title: 'pause',
       modalContainerStyle: {
         top: Device.tableHeight + 1.25 * Device.tableShift + 4 * Device.tableScale - Math.ceil(12 * Device.tableScale),
-        left: Device.tableWidth / 2 - (110 * Device.tableScale),
+        left: Device.tableWidth / 2 - (110 * Device.tableScale)
       },
-      customImageName: 'image_right_arrow_tooltip',
+      customImageName: 'image_right_arrow_tooltip'
     })
   }
 
@@ -58,16 +58,18 @@ export const TablePauseButton = observer((props: TablePauseButtonProps) => {
     }
   }, [isAppMinimized])
 
-  return table?.showControllerButton ? (
-    <CustomTouchableOpacity
-      activeOpacity={0.5}
-      style={styles.TablePauseButton}
-      onPress={handlePress}
-      onLongPress={handleLongPress}
-      onPressOut={handlePressOut}
-      delayLongPress={500}
-    >
-      <CustomImage source={images[!playing ? 'image_pause_button' : 'image_play_gameplay_button']} style={styles.PauseButton} />
-    </CustomTouchableOpacity>
-  ) : null
+  return table?.showControllerButton
+    ? (
+      <CustomTouchableOpacity
+        activeOpacity={0.5}
+        style={styles.TablePauseButton}
+        onPress={handlePress}
+        onLongPress={handleLongPress}
+        onPressOut={handlePressOut}
+        delayLongPress={500}
+      >
+        <CustomImage source={images[!playing ? 'image_pause_button' : 'image_play_gameplay_button']} style={styles.PauseButton} />
+      </CustomTouchableOpacity>
+    )
+    : null
 })

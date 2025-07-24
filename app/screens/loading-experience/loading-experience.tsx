@@ -23,28 +23,22 @@ export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = obse
   const listing = achievementsConfig.map(() => useSharedValue(0, true))
   const listingImage = achievementsConfig.map(() => useSharedValue(0, true))
 
-  const progressStyle = useAnimatedStyle(() => {
-    return {
-      backgroundColor: isProPlayer ? colors.palette.blue8FF : colors.palette.white357,
-      width: `${interpolate(progress.value, [0, 1], [0, 100])}%`,
-    }
-  })
+  const progressStyle = useAnimatedStyle(() => ({
+    backgroundColor: isProPlayer ? colors.palette.blue8FF : colors.palette.white357,
+    width: `${interpolate(progress.value, [0, 1], [0, 100])}%`
+  }))
 
   const ContainerBackgroundStyle = (index) =>
-    useAnimatedStyle(() => {
-      return {
-        opacity: listing[index].value,
-        transform: [{ translateY: interpolate(listing[index].value, [0, 1], [20, 0]) }],
-      }
-    })
+    useAnimatedStyle(() => ({
+      opacity: listing[index].value,
+      transform: [{ translateY: interpolate(listing[index].value, [0, 1], [20, 0]) }]
+    }))
 
   const ListingItemImageStyle = (index) =>
-    useAnimatedStyle(() => {
-      return {
-        opacity: listingImage[index].value,
-        transform: [{ translateY: interpolate(listingImage[index].value, [0, 0.5, 0.7, 1], [-80, 20, -10, 0]) }],
-      }
-    })
+    useAnimatedStyle(() => ({
+      opacity: listingImage[index].value,
+      transform: [{ translateY: interpolate(listingImage[index].value, [0, 0.5, 0.7, 1], [-80, 20, -10, 0]) }]
+    }))
 
   useEffect(() => {
     (async () => {
@@ -86,24 +80,22 @@ export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = obse
           {translate(isProPlayer ? 'tutorial.loadingExperience' : 'tutorial.loadingTutorial')}
         </CustomText>
       </View>
-      <Animated.View style={[styles.Progress, !AndroidUtils.isDeprecatedAndroid() && progressStyle]}></Animated.View>
+      <Animated.View style={[styles.Progress, !AndroidUtils.isDeprecatedAndroid() && progressStyle]} />
 
       <View style={styles.ListContainer}>
-        {achievementsConfig.map((item, index) => {
-          return (
-            <Animated.View key={index} style={ContainerBackgroundStyle(index)}>
-              <CustomImageBackground source={images['achievements_badge_bg']} style={styles.AchievementBadgeBg} contentFit={'contain'}>
-                <Animated.View style={ListingItemImageStyle(index)}>
-                  <CustomImage source={images[item.image_name]} style={styles.ListingImage} contentFit={'contain'} />
-                </Animated.View>
-                <View>
-                  <CustomText style={styles.ListingTitle}>{item.title}</CustomText>
-                  <CustomText style={styles.ListingSubtitle}>{item.subtitle.toUpperCase()}</CustomText>
-                </View>
-              </CustomImageBackground>
-            </Animated.View>
-          )
-        })}
+        {achievementsConfig.map((item, index) => (
+          <Animated.View key={index} style={ContainerBackgroundStyle(index)}>
+            <CustomImageBackground source={images.achievements_badge_bg} style={styles.AchievementBadgeBg} contentFit={'contain'}>
+              <Animated.View style={ListingItemImageStyle(index)}>
+                <CustomImage source={images[item.image_name]} style={styles.ListingImage} contentFit={'contain'} />
+              </Animated.View>
+              <View>
+                <CustomText style={styles.ListingTitle}>{item.title}</CustomText>
+                <CustomText style={styles.ListingSubtitle}>{item.subtitle.toUpperCase()}</CustomText>
+              </View>
+            </CustomImageBackground>
+          </Animated.View>
+        ))}
       </View>
     </CustomImageBackground>
   )

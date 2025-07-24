@@ -45,7 +45,7 @@ export const TutorialStartScreen = observer(() => {
   }
 
   useFocusEffect(useCallback(() => {
-      buttonAnimationRef.current?.animateButton()
+    buttonAnimationRef.current?.animateButton()
   }, []))
 
   useEffect(() => {
@@ -70,8 +70,8 @@ export const TutorialStartScreen = observer(() => {
     }
 
     if (store.PokerTables.openTables.length) {
-      Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
-        { text: translate(`commonMessages.continue`), onPress: () => {} },
+      Alert.alert(translate('tutorial.alreadyJoined'), translate('tutorial.alreadyActiveTable'), [
+        { text: translate('commonMessages.continue'), onPress: () => {} }
       ])
       return
     }
@@ -89,10 +89,10 @@ export const TutorialStartScreen = observer(() => {
           numberOfSeats: 5,
           isSitOutDummyTable: false,
           isDummy: true,
-          showTutorial: true,
-        },
+          showTutorial: true
+        }
       ],
-      disableAnimation: true,
+      disableAnimation: true
     })
 
     buttonAnimationRef.current?.resetAnimation()
@@ -101,7 +101,7 @@ export const TutorialStartScreen = observer(() => {
     trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_STARTED, store.AuthStore, {
       source: userClicked ? 'manual' : 'auto',
       screen_number: tutorialScreenNo,
-      language: appLanguage,
+      language: appLanguage
     })
   }
 
@@ -119,14 +119,14 @@ export const TutorialStartScreen = observer(() => {
   }).current
 
   return (
-    <CustomImageBackground source={images['image_start_tutorial_background']} style={styles.ImageBackground}>
+    <CustomImageBackground source={images.image_start_tutorial_background} style={styles.ImageBackground}>
       <CustomTouchableOpacity onPress={onClosePress} style={styles.CloseImageContainer}>
-        <CustomImage source={images['image_close']} style={styles.CloseImage} />
+        <CustomImage source={images.image_close} style={styles.CloseImage} />
       </CustomTouchableOpacity>
 
       <View style={styles.Container}>
         <View style={styles.LearnPokerContainer}>
-          <CustomImage source={images['image_learn_poker']} style={styles.LearnPoker} contentFit={'contain'} />
+          <CustomImage source={images.image_learn_poker} style={styles.LearnPoker} contentFit={'contain'} />
           <CustomText style={styles.whilePlayingText}>WHILE PLAYING</CustomText>
         </View>
         <View style={styles.LearnInHindi}>

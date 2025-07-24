@@ -288,7 +288,7 @@ export const Lotties = {
 
   CircleIconAlert: { uri: 'circle_icon_alert.lottie' },
 
-  NPSDuring: {uri: `${LOTTIES_REMOTE_PATH}/other/nps_during.lottie` },
+  NPSDuring: { uri: `${LOTTIES_REMOTE_PATH}/other/nps_during.lottie` },
 
   InviteLetter: require('./json/invite.json'),
 

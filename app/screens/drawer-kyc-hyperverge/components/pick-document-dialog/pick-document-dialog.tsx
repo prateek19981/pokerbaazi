@@ -35,7 +35,7 @@ export const PickDocumentDialog: React.FunctionComponent<BannedStateDialogProps>
       enableSwipe={true}
     >
       <CustomView style={styles.DetailsContainer}>
-        <CustomText style={styles.InfoDetailText}>{`Choose documents from`}</CustomText>
+        <CustomText style={styles.InfoDetailText}>{'Choose documents from'}</CustomText>
 
         <CustomView style={styles.Row}>
           <CustomImagePicker
