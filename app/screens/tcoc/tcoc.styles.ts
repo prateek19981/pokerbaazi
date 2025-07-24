@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
 
   BannerImageContainer: {
     paddingHorizontal: 16,
-    marginBottom: 24
+    marginBottom: 7
   },
 
   BannerImage: {

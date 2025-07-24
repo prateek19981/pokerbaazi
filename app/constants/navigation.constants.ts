@@ -242,6 +242,21 @@ export const FooterTabsMain: TabItemsData = {
       width: 20
     }
   },
+  Tcoc: {
+    iconActive: 'pokershots-active',
+    iconInactive: 'pokershots-inactive',
+    key: 'nps-home',
+    label: 'Tcoc',
+    isDark: true,
+    isLottie: true,
+    lottieLight: Lotties.TcocUnSelected,
+    lottieDark: Lotties.TcocSelected,
+    lottieSpeed: 1,
+    lottieStyle: {
+      height: 20,
+      width: 20
+    }
+  },
   Winners: {
     iconActive: 'footer-winners-active',
     iconInactive: 'footer-winners-inactive',

@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
 
   Title: {
     marginHorizontal: 8,
-    color: colors.palette.yellowE1C,
+    color: colors.palette.blueF9,
     fontSize: 20,
     fontFamily: fonts.bold,
     textTransform: 'uppercase',

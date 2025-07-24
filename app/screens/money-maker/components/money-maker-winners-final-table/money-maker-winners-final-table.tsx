@@ -3,7 +3,7 @@ import { CustomFastText, CustomFlatList, CustomImage, CustomImageBackground, Cus
 import { ACTIVE_AVATAR } from '@constants'
 import { useStores } from '@models'
 import { colors } from '@theme'
-import { Logger } from '@services'
+import { DATE_FORMAT, formatDate, Logger } from '@services'
 import { translate } from '@translate'
 import { convertNumberToCommasKLC } from '@utils'
 import React, { JSX, useCallback, useEffect, useState } from 'react'
@@ -35,13 +35,14 @@ interface FinalTableListData {
   tournamentName?: string
   prize?: number
   finalTableWinners?: Array<MoneyMakerFinalTableItemProps>
+  date?: string
 }
 
 export const MoneyMakerWinnersFinalTable = (props: MoneyMakerWinnersFinalTableProps): JSX.Element => {
   const { tournamentId = 0 } = props.route.params || {}
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const [data, setData] = useState<FinalTableListData>({ finalTableWinners: [], prize: 0, tournamentName: '' })
-  const { finalTableWinners = [], prize = 0, tournamentName = '' } = data || {}
+  const { finalTableWinners = [], tournamentName = '', date } = data || {}
   const store = useStores()
 
   const fetchData = async (): Promise<void> => {
@@ -89,7 +90,7 @@ export const MoneyMakerWinnersFinalTable = (props: MoneyMakerWinnersFinalTablePr
   ), [])
 
   return (
-    <CustomImageBackground source={getImage('image_the_moneymaker_final_table')} style={styles.SceneContainer}>
+    <CustomImageBackground source={getImage('image_tcoc_final_table')} style={styles.SceneContainer}>
       <ScreenHeader containerStyle={{ backgroundColor: colors.transparent }} title={'Final Table'} />
       <>
         {isLoading
@@ -100,16 +101,15 @@ export const MoneyMakerWinnersFinalTable = (props: MoneyMakerWinnersFinalTablePr
             ? (
               <CustomView style={styles.Container}>
                 <CustomView style={styles.TitleContainer}>
-                  <CustomImage style={styles.Arrow} source={getImage('image_the_moneymaker_final_table_star')} />
+                  <CustomImage style={styles.Arrow} source={getImage('image_tcoc_start')} />
                   <CustomFastText style={styles.Title}>
                     {tournamentName}
                   </CustomFastText>
-                  <CustomImage style={styles.Arrow} source={getImage('image_the_moneymaker_final_table_star')} />
+                  <CustomImage style={styles.Arrow} source={getImage('image_tcoc_start')} />
                 </CustomView>
                 <CustomView style={styles.PrizeContainer}>
-                  <CustomFastText style={styles.PrizeText}>{'Prize Pool: '}</CustomFastText>
-                  <CustomFastText style={[styles.PrizeText, styles.PrizeAmount]}>
-                    {`${translate('common.rupee')}${convertNumberToCommasKLC(prize)}`}
+                  <CustomFastText style={styles.PrizeText}>
+                    { formatDate(date, DATE_FORMAT.DD_Mmm_YYYY) }
                   </CustomFastText>
                 </CustomView>
                 <CustomView style={styles.ListContainer}>

@@ -25,10 +25,13 @@ import {
   NPSLinearVideo,
   NpsFooter
 } from '../nps/components'
-
 import { styles } from './tcoc.styles'
 import SeatSelection from './components/seat-selection/seat-selection'
 import NetInfo from '@react-native-community/netinfo'
+import { TcocLeaderBaord } from './components/leaderboard/leaderboard'
+import { DailyWinners } from './components/daily-winners/daily-winners'
+import { PokerTvPlayerWrapper } from './components/poker-tv-players-wrapper/poker-tv-player-wrapper'
+import { MidBannerDefault } from './components/mid-video-banner/mid-video-banner-default'
 
 type NPSProps = object
 
@@ -45,7 +48,11 @@ export enum TCOCSectionName {
   ShortVideo = 'tcocShorts',
   ForMoreUpdate= 'ForMoreUpdate',
   MidVideoBanner = 'midVideoBanner',
-  TermsAndConditon = 'tcocTermsAndConditon'
+  TermsAndConditon = 'tcocTermsAndConditon',
+  LeaderBoard = 'tcocLeaderBaord',
+  DailyWinners = 'tcocDailyWinners',
+  MeetPlayers= 'meetPlayers',
+  HallOfFame = 'tcocHallOfFame'
 }
 
 export const TCOC: React.FunctionComponent<NPSProps> = observer((props) => {
@@ -129,6 +136,10 @@ export const TCOC: React.FunctionComponent<NPSProps> = observer((props) => {
         return (
           <AllTimeHighlights sectionTitle={data.sectionTitle} sectionDesc={data.sectionDesc} seasons={data.seasons}/>
         )
+      case TCOCSectionName.LeaderBoard:
+        return (
+          <TcocLeaderBaord data={data} />
+        )
       case TCOCSectionName.HighlightBanner:
         return (
           <CustomView  style={styles.BannerImageContainer} >
@@ -142,11 +153,27 @@ export const TCOC: React.FunctionComponent<NPSProps> = observer((props) => {
             sectionTitle={data.sectionTitle}
           />
         )
+      case TCOCSectionName.HallOfFame:
+        return (
+          <MidBannerDefault
+            testID={'learn-mid-video-banner'}
+            source='Learn'
+            description={data.sectionDesc}
+            title={data.sectionTitle}
+            seasons={data.seasons}
+            isYtVideo={false}
+            isMidVideoBannerVisible={true}
+          />
+        )
       case TCOCSectionName.OpenSeatBanner:
         return (
           <CustomView style={styles.Seperator24}>
             <SeatSelection list={data.list} />
           </CustomView>
+        )
+      case TCOCSectionName.MeetPlayers:
+        return (
+          <PokerTvPlayerWrapper title={data.sectionTitle} count={data.count}/>
         )
       case TCOCSectionName.LinearVideo:
         return (
@@ -158,6 +185,8 @@ export const TCOC: React.FunctionComponent<NPSProps> = observer((props) => {
         )
       case TCOCSectionName.TermsAndConditon:
         return <NpsFooter title={data.sectionTitle} pageUrl={data.pageUrl}/>
+      case TCOCSectionName.DailyWinners:
+        return <DailyWinners title={data.sectionTitle} description={data.sectionDesc} />
       default:
         return null
     }

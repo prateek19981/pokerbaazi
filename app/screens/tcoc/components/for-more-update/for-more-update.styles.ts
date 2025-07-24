@@ -1,4 +1,4 @@
-import { createStyleSheet, fonts } from '@theme'
+import { createStyleSheet, fonts, palette } from '@theme'
 import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
 
 export const makeStyles = createStyleSheet((colors) => ({
@@ -63,8 +63,8 @@ export const makeStyles = createStyleSheet((colors) => ({
   } as ViewStyle,
 
   seprator: {
-    height: 1,
-    backgroundColor: colors.palette.grey010,
+    height: 0.5,
+    backgroundColor: palette.grey08,
     width: '100%'
   } as ViewStyle,
 

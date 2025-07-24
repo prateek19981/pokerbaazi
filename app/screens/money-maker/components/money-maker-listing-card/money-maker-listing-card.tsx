@@ -9,9 +9,11 @@ import moment from 'moment'
 import React, { useCallback, useMemo } from 'react'
 import { MoneyMakerWinnerTile } from '../money-maker-winner-tile'
 import { styles } from './money-maker-listing-card.styles'
+import { ViewStyle } from 'react-native'
 
 interface MoneyMakerListingCardProps {
   tournamentName: string
+  cardContainerStyle: ViewStyle
   date: string
   listType: 'CAROUSEL' | 'LIST'
   tournamentId: string
@@ -29,7 +31,7 @@ interface MoneyMakerListingCardProps {
 }
 
 export const MoneyMakerListingCard: React.FC<MoneyMakerListingCardProps> = observer((props) => {
-  const { tournamentName = '', tournamentId, date = '', winnersList, listType } = props
+  const { tournamentName = '', tournamentId, date = '', winnersList, listType, cardContainerStyle } = props
 
   const navigation = useNavigation()
   const store = useStores()
@@ -110,7 +112,7 @@ export const MoneyMakerListingCard: React.FC<MoneyMakerListingCardProps> = obser
   }, [winnersList])
 
   return (
-    <CustomShadowedView style={styles.Container}>
+    <CustomShadowedView style={[styles.Container, cardContainerStyle, { backgroundColor: palette.blue12B, borderColor: palette.grey4C }]}>
       <CustomView style={listType === 'LIST' ? styles.TitleContainer : styles.TitleContainerCarousel}>
         <CustomFastText numberOfLines={2} style={styles.TournamentName}>
           {tournamentName}
@@ -125,7 +127,7 @@ export const MoneyMakerListingCard: React.FC<MoneyMakerListingCardProps> = obser
           trackEventCleverTap(TRACK_EVENTS.MONEYMAKER_FT_CLICKED, store.AuthStore, { tournament_name: tournamentName } )
           navigation.navigate('MoneyMakerWinnersFinalTable', { tournamentId: tournamentId })
         }}
-        title={'View Final Table'}
+        title={'Visit Final Table'}
         style={styles.FinalTableButton}
         titleStyle={styles.ButtonTitle}
       />

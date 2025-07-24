@@ -26,6 +26,8 @@ interface PokerTvPlayersProps {
   imageContainerStyle?: ViewStyle
   textContainerStyle?: ViewStyle
   count?: number
+  placeholder?: string
+  clickEvent?: string
 }
 
 export const PokerTvPlayers: React.FC<PokerTvPlayersProps> = observer((props) => {
@@ -38,7 +40,9 @@ export const PokerTvPlayers: React.FC<PokerTvPlayersProps> = observer((props) =>
     textContainerStyle = {},
     groupId,
     groupType,
-    count = 0
+    placeholder,
+    count = 0,
+    clickEvent = TRACK_EVENTS.POKER_TV_HOME_SCREEN_ITEM_CLICKED
   } = props
   const store = useStores()
   const selectedTab = store.PokerTvStore.selectedTab
@@ -48,7 +52,8 @@ export const PokerTvPlayers: React.FC<PokerTvPlayersProps> = observer((props) =>
   const navigateToPlayerScreen = (): void => {
     const params: any = {
       title,
-      selectedTab: selectedTab
+      selectedTab: selectedTab,
+      placeholder
     }
     if (groupId) { params.groupId = groupId}
     if (groupType) { params.groupType = groupType}
@@ -62,7 +67,7 @@ export const PokerTvPlayers: React.FC<PokerTvPlayersProps> = observer((props) =>
         source: screenName,
         player_name: item?.name
       })
-      trackEventCleverTap(TRACK_EVENTS.POKER_TV_HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
+      trackEventCleverTap(clickEvent, store.AuthStore, {
         source: screenName,
         section_name: title,
         player_name: item?.name,

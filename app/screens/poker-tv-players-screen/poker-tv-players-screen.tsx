@@ -19,6 +19,7 @@ interface PokerTvPlayersScreenProps {
       groupType?: 'category' | 'player' | 'tag' | null
       groupId?: number
       selectedTab?: 'poker_tv' | 'learn'
+      placeholder?: string
     }
   }
 }
@@ -35,7 +36,7 @@ const ListEmptyComponent: React.FC<{ searchQuery: string }> = React.memo(({ sear
 ))
 
 export const PokerTvPlayersScreen: FC<PokerTvPlayersScreenProps> = observer((props) => {
-  const { title = '', groupType = null, groupId = null, selectedTab = 'poker_tv' } = props.route.params || {}
+  const { title = '', groupType = null, groupId = null, selectedTab = 'poker_tv', placeholder } = props.route.params || {}
   const { colors } = useTheme()
   const store = useStores()
   const [searchQuery, setSearchQuery] = useState('')
@@ -141,7 +142,7 @@ export const PokerTvPlayersScreen: FC<PokerTvPlayersScreenProps> = observer((pro
                     onChangeText={onChangeText}
                     style={styles.InputStyle}
                     keyboardType={'default'}
-                    placeholder={translate('pokerTv.playerInputPlaceholder')}
+                    placeholder={ placeholder || translate('pokerTv.playerInputPlaceholder')}
                     placeholderTextColor={colors.palette.gre7A7}
                     autoCorrect={false}
                     onFocus={setFocus}

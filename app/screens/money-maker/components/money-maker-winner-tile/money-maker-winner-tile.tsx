@@ -34,7 +34,7 @@ const rankConfig = {
     medalImage: getImage('image_the_moneymaker_rank_one'),
     ringImage: getImage('gold_ring'),
     gradientColors: [colors.palette.brown2D, colors.palette.brown5A],
-    showMedal: true,
+    showMedal: false,
     medalSource: images.medal_rank_1
   },
   '2': {
@@ -84,7 +84,7 @@ const DefaultRankCard = ({ state, onPress, winnerName, winnerId, avatarId, activ
           </CustomView>
         </CustomView>
       </CustomView>
-      {isDeal && <CustomImage style={styles.DealIcon} resizeMode={'cover'} source={getImage('image_the_moneymaker_deal')} />}
+      {isDeal && <CustomImage style={styles.DealIcon} resizeMode={'cover'} source={getImage('image_tcoc_deal_icon')} />}
     </CustomLinearGradient>
   </CustomTouchableOpacity>
 )
@@ -159,7 +159,7 @@ const TopRankCard = ({
               </CustomView>
             </CustomView>
           </CustomView>
-          {isDeal && <CustomImage style={styles.DealIcon} resizeMode={'cover'} source={getImage('image_the_moneymaker_deal')} />}
+          {isDeal && <CustomImage style={styles.DealIcon} resizeMode={'cover'} source={getImage('image_tcoc_deal_done')} />}
           {config.showMedal && <CustomImage style={styles.GoldenMedal} source={config.medalSource} />}
         </CustomView>
       </CustomLinearGradient>
@@ -173,7 +173,7 @@ export const MoneyMakerWinnerTile: React.FC<MoneyMakerWinnerTileProps> = observe
   const store = useStores()
 
   const onPress = useCallback(() => {
-    trackEventCleverTap(TRACK_EVENTS.MONEYMAKER_USER_CLICKED, store.AuthStore, { username: winnerName, user_id: winnerId } )
+    trackEventCleverTap(TRACK_EVENTS.TCOC_HOMESCREEN_ITEM_CLICKED, store.AuthStore, { tournament_username: winnerName, tournament_userId: winnerId } )
     navigation.navigate('DrawerMyCareer', { userId: winnerId, userName: winnerName, from: 'MoneyMakerWinnerTile' })
   }, [winnerId, winnerName])
 

@@ -84,6 +84,7 @@ import { AwardsAndTrophiesModel } from '../trophy-cabinet'
 import { AICModel } from '../aic'
 import { PSLModel } from '../psl'
 import { UserTicketsV2Modal } from '../user-tickets-v2'
+import { TcocLeaderboardModel } from '../tcoc-leaderboard/tcoc-leaderboard'
 
 const rootStoreProps = {
   VersionStore: types.optional(VersionModel, {}),
@@ -156,6 +157,7 @@ const rootStoreProps = {
   BuyinModalStore: types.optional(BuyinModalModel, {}),
   TimerStore: types.optional(TimerModel, {}),
   PoyLeaderboardStore: types.optional(PoyLeaderboardModel, {}),
+  TcocLeaderboardStore: types.optional(TcocLeaderboardModel, {}),
   NPCStore: types.optional(NPCModel, {}),
   OfcRewardsStore: types.optional(OfcRewardsModel, {}),
 

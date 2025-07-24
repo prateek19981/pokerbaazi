@@ -187,6 +187,8 @@ export const AllScreens = [
   'MoneyMakerWinnersFinalTable',
   'MoneyMakerWinnersGallery',
   'Tcoc',
+  'TcocLeaderboard',
+  'TcocDailyWinners',
   'GameCareer',
   'GameCareerSkillLeaderboard',
   'GameCareerPlayerRank',
@@ -490,6 +492,10 @@ const getScreenResource = (key: ScreenType): JSX.Element | null => {
       return require('./poker-tv-series-group/poker-tv-series-group').PokerTvSeriesGroup
     case 'MyTicketTourneyList':
       return require('./my-ticket-tourney-list/my-ticket-tourney-list').MyTicketTourneyList
+    case 'TcocLeaderboard':
+      return require('./tcoc/components/leaderboard/leaderboard-info').TcocLeaderboardInfo
+    case 'TcocDailyWinners':
+      return require('./tcoc-daily-winners/tcoc-daily-winners').TcocDailyWinners
     default:
       return null
   }

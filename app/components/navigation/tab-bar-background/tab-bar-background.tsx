@@ -20,7 +20,7 @@ const TabBarBackgroundComponent: React.FunctionComponent<TabBarBackgroundProps> 
   const { isDark } = useTheme()
   const store = useStores()
   const { tabItem } = props
-  const { isRound } = store.AppStaticConfigStore.bottomTabsDesignConfig
+  const { isRound } = store.AppStaticConfigStore.bottomTabsDesignConfigV2
   React.useEffect(() => {
     store.NPSStore.setActiveTabData(tabItem)
   }, [tabItem])

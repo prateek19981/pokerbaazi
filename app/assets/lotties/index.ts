@@ -223,9 +223,10 @@ export const Lotties = {
   FooterLearnPoker: { uri: 'footer_learn_poker.lottie' },
   FooterPokerShots: { uri: 'footer_poker_shots.lottie' },
   PokerShotsV2: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/poker-shots/pokershot.lottie` },
+  TcocSelected: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/tcoc-bottom-tabs/tcoc-selected.lottie` },
+  TcocUnSelected: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/tcoc-bottom-tabs/tcoc-unselected.lottie` },
   NPSHomeLight: { uri: 'nps_active.lottie' },
   NPSHomeDark: { uri: 'nps_inactive.lottie' },
-
   /** Others */
   AppUpdates: { uri: 'update.lottie' },
   AppMaintenance: { uri: 'maintenance.lottie' },

@@ -178,6 +178,18 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore): JSX.Element =
       )
     }
 
+    case 'Tcoc': {
+      return (
+        <LobbyTabs.Screen
+          key={tabItem.name}
+          name="TcocBottom"
+          getComponent={() => getScreen('Tcoc')}
+          options={{ ...getTabOptions(FooterTabsMain.Tcoc, null), ...(tabItem.options || {}) }}
+          listeners={mainTabBarListeners}
+        />
+      )
+    }
+
     case 'UpgradeMsite' : {
       return (
         <LobbyTabs.Screen
@@ -218,7 +230,7 @@ const LobbyTabsNavigator = !Device.isFull
   ? null
   : observer((props) => {
     const store = useStores()
-    const homeBottomTabs = store.AppStaticConfigStore.bottomTabsConfigV5.tabs || DEFAULT_TABS
+    const homeBottomTabs = store.AppStaticConfigStore.bottomTabsConfigV6.tabs || DEFAULT_TABS
 
     return (
       <LobbyTabs.Navigator
@@ -559,6 +571,8 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="PokerTvDiscoverResults" getComponent={() => getScreen('PokerTvDiscoverResults')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PokerTvPlayersScreen" getComponent={() => getScreen('PokerTvPlayersScreen')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="Tcoc" getComponent={() => getScreen('Tcoc')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="TcocLeaderboard" getComponent={() => getScreen('TcocLeaderboard')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="TcocDailyWinners" getComponent={() => getScreen('TcocDailyWinners')} options={styles.mainScreenConfig} />
 
           {/*IPM Tournament Winners*/}
           <LobbyStack.Screen name="TournamentWinners" getComponent={() => getScreen('TournamentWinners')} options={styles.mainScreenConfig} />

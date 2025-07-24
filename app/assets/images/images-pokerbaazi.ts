@@ -2909,11 +2909,26 @@ export const remoteImageMap: Record<string, { uri: string } | null> = {
   'image_the_moneymaker_glory_banner': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/the-moneymaker-2025/money-maker-glory-banner.webp`),
 
   // TCOC
-  'image_tcoc_middlebanner': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/middlebanner.webp`),
+  'image_tcoc_middlebanner': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/middle-banner.webp`),
+  'image_tcoc_middlebanner_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/midvideobanner-bg.webp`),
   'image_tcoc_more_section_instagram': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/more-section-instagram.webp`),
   'image_tcoc_more_section_youtube': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/more-section-youtube.webp`),
-  'image_tcoc_opencircuit': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/opencircuit.webp`)
-
+  'image_tcoc_opencircuit': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/open-circuit.webp`),
+  'image_tcoc_daily_tournaments_winner': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/tcoc-daily-tournaments-winner.webp`),
+  'image_tcoc_daily_winners': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/tcoc-daily-winners.webp`),
+  'image_tcoc_deal_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/tcoc-deal-icon.webp`),
+  'image_tcoc_final_table': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/tcoc-final-table.webp`),
+  'image_tcoc_leaderboard_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/tcoc-leaderboard-bg.webp`),
+  'image_tcoc_leaderboard_first_prize_info': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/tcoc-leaderboard-first-prize-info.webp`),
+  'image_tcoc_leaderboard_header': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/tcoc-leaderboard-header.webp`),
+  'image_tcoc_leaderboard_rank_1': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/tcoc-leaderboard-rank-1.webp`),
+  'image_tcoc_start': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/tcoc-start.webp`),
+  'image_tcoc_winning_amount_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/tcoc-winning-amount-bg.webp`),
+  'image_tcoc_circuit_hall_of_fame': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/tcoc-circuit-hall-of-fame.webp`),
+  'image_tcoc_deal_done': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/tcoc-deal-done.webp`),
+  'image_tcoc_leaderboard_main_bg': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/tcoc-leaderboard-main-bg.webp`),
+  'image_tcoc_leaderboard_points': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/tcoc-leaderboard-points.webp`),
+  'image_tcoc_money': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/tcoc/tcoc-money.webp`)
 }
 
 export type RemoteImageType = (keyof typeof remoteImageMap)

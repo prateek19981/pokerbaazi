@@ -43,7 +43,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   Date: {
-    color: colors.palette.orange,
+    color: colors.palette.grey9D,
     fontSize: 12
   } as TextStyle,
 

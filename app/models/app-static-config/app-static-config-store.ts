@@ -18,7 +18,7 @@ import { allinOrFoldGameConfig } from './allin-fold-game-config'
 import { appInboxConfig } from './app-inbox-config'
 import { appReviewConfig } from './app-review-config'
 import { badBeatCounterConfig } from './bad-beat-counter-config'
-import { bottomTabsConfigV2, bottomTabsConfigV3, bottomTabsConfigV4, bottomTabsConfigV5, bottomTabsDesignConfig } from './bottom-tabs-config'
+import { bottomTabsConfigV2, bottomTabsConfigV3, bottomTabsConfigV4, bottomTabsConfigV5, bottomTabsDesignConfig, bottomTabsConfigV6, bottomTabsDesignConfigV2 } from './bottom-tabs-config'
 import { cashGameConfig } from './cash-game-config'
 import { bombPotConfig } from './bomb-pot-config'
 import { interactiveRitConfig } from './interactive-rit-config'
@@ -133,10 +133,12 @@ export const AppStaticConfigData = {
   },
   biometricsConfig,
   bottomTabsDesignConfig,
+  bottomTabsDesignConfigV2,
   bottomTabsConfigV2,
   bottomTabsConfigV3,
   bottomTabsConfigV4,
   bottomTabsConfigV5,
+  bottomTabsConfigV6,
   cashGameConfig,
   bombPotConfig,
   interactiveRitConfig,
@@ -426,9 +428,11 @@ export const AppStaticConfigModel = types
     biometricsConfig: types.frozen(AppStaticConfigData.biometricsConfig),
     bottomTabsConfigV2: types.frozen(AppStaticConfigData.bottomTabsConfigV2),
     bottomTabsDesignConfig: types.frozen(AppStaticConfigData.bottomTabsDesignConfig),
+    bottomTabsDesignConfigV2: types.frozen(AppStaticConfigData.bottomTabsDesignConfigV2),
     bottomTabsConfigV3: types.frozen(AppStaticConfigData.bottomTabsConfigV3),
     bottomTabsConfigV4: types.frozen(AppStaticConfigData.bottomTabsConfigV4),
     bottomTabsConfigV5: types.frozen(AppStaticConfigData.bottomTabsConfigV5),
+    bottomTabsConfigV6: types.frozen(AppStaticConfigData.bottomTabsConfigV6),
     cashGameConfig: types.frozen(AppStaticConfigData.cashGameConfig),
     bombPotConfig: types.frozen(AppStaticConfigData.bombPotConfig),
     interactiveRitConfig: types.frozen(AppStaticConfigData.interactiveRitConfig),
