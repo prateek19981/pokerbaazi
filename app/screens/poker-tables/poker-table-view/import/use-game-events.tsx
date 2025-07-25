@@ -1846,7 +1846,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         } else {
           if (isTournamentNudgeEnabled && !table?.isTableClosed) {
             blocks.tourneyMicroNotification?.current?.show(type, data, tournamentNudgeDuration)
-            if ([TourneyMicroNotificationType.PAY_JUMP, TourneyMicroNotificationType.YOUR_ARE_IN_ITM].includes(type)) {
+            if ([TourneyMicroNotificationType.PAY_JUMP, TourneyMicroNotificationType.YOUR_ARE_IN_ITM, TourneyMicroNotificationType.LATE_REG_FINISHED].includes(type)) {
               play('delightWinning', false, true)
             }
           }

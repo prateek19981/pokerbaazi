@@ -436,6 +436,9 @@ export const useGameTests = (_points: PlayerPoints, blocks, modals, table?: Poke
   const hideBubbleAnimation = (): void => {
     table?.c?.fireAnimationEvent('tournament-bubble-animation-hide', { })
   }
+  const lateRegFinishedMicro = (): void => {
+    table?.c?.fireAnimationEvent('table-tourney-notification-show', { type: 'LATE_REG_FINISHED' })
+  }
 
   const showFTAnimation = (): void => {
     const breakTimer: ITourneyBreakData = {
@@ -476,6 +479,7 @@ export const useGameTests = (_points: PlayerPoints, blocks, modals, table?: Poke
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showBubbleAnimation} title="show Bubble" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={hideFTAnimation} title="Hide FT" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showFTAnimation} title="Show FT" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={lateRegFinishedMicro} title="Show Late Reg Finished" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} />*/}
         {/* <TestStaticPoints points={points.dealerPoints} color={'red'} />*/}

@@ -36,6 +36,11 @@ export const IconSize = {
   ARROW: {
     height: 158,
     width: 21
+  } as ImageStyle,
+  TICKET: {
+    height: 30,
+    width: 30,
+    marginBottom: 7
   } as ImageStyle
 }
 
@@ -142,6 +147,19 @@ export const styles = StyleSheet.create({
     flexDirection: 'column-reverse'
   } as ViewStyle,
 
+  TitleWrapper: {
+    height: 15 * Device.tableScale,
+    maxWidth: 300 * Device.tableScale,
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TicketIcon: {
+    width: 15 * Device.tableScale,
+    height: 15 * Device.tableScale,
+    marginRight: 3
+  } as ImageStyle,
+
   TitleText: {
     width: '100%',
     maxWidth: 300 * Device.tableScale,
@@ -155,7 +173,7 @@ export const styles = StyleSheet.create({
     maxWidth: 300 * Device.tableScale,
     fontSize: 10 * Device.tableScale,
     lineHeight: 12 * Device.tableScale,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: colors.palette.greyFCC
   } as TextStyle
 })
