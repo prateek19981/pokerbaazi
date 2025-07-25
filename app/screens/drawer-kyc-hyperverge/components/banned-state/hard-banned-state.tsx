@@ -1,7 +1,7 @@
-import React, { useCallback, useState } from 'react'
 import { observer } from 'mobx-react-lite'
+import React, { useCallback, useState, useRef, useEffect } from 'react'
 
-import { config } from '@config'
+import { getImage } from '@assets'
 import {
   CustomButton,
   CustomImage,
@@ -10,16 +10,18 @@ import {
   CustomTouchableOpacity,
   CustomView,
   DocumentPickerResponse,
+  getFileLocalUri,
+  deleteLocallySavedFile,
   ImagePickerResponse
 } from '@components'
+import { config } from '@config'
+import { useStores } from '@models'
 import { useTheme } from '@theme'
-
-import { makeStyles } from './hard-banned-state.styles'
 import { deeplinkNavigate, Device, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Linking, TouchableWithoutFeedback, View } from 'react-native'
-import { useStores } from '@models'
+
 import { PickDocumentDialog } from '../pick-document-dialog/pick-document-dialog'
-import { getImage } from '@assets'
+import { makeStyles } from './hard-banned-state.styles'
 
 export enum ADDITIONAL_DOCS {
   ELECTRICITY_BILL = 'Electricity Bill',
@@ -86,8 +88,17 @@ export const HardBannedState: React.FC = observer(() => {
 
   const [isPickDocumentVisible, setIsPickDocumentVisible] = useState(false)
   const [isLoading, setLoading] = useState(false)
+  const localSavedFileUri = useRef('')
+
+  const deleteLocalSavedFile = (): void => {
+    if (localSavedFileUri.current) {
+      deleteLocallySavedFile(localSavedFileUri.current)
+      localSavedFileUri.current = ''
+    }
+  }
 
   const resetState = (): void => {
+    deleteLocalSavedFile()
     setPickedFile(null)
     setFileError('')
   }
@@ -121,18 +132,25 @@ export const HardBannedState: React.FC = observer(() => {
 
   const getFileType = (file: DocumentPickerResponse): string => (file.type ? file.type.split('/').pop() : file.name.split('.').pop()).toLowerCase()
 
-  const pickFileHandler = (file): void => {
+  const pickFileHandler = async (file, saveFileLocally = false): void => {
     setFileError('')
+    deleteLocalSavedFile()
     setIsPickDocumentVisible(false)
     const fileSize = (file.size * 0.000001).toFixed(2)
-    setPickedFile(file)
     const permittedTypes = ['jpg', 'jpeg', 'png', 'heic', 'pdf']
     const fileType = getFileType(file)
     if (Number(fileSize) > maxFileSize) {
       setFileError(`File size is greater than ${maxFileSize} MB`)
     } else if (!permittedTypes.includes(fileType)) {
       setFileError('File type is not supported')
+    } else if (saveFileLocally) {
+      const copyResult = await getFileLocalUri(file)
+      if (copyResult?.localUri) {
+        file.uri = copyResult.localUri
+        localSavedFileUri.current = copyResult.localUri
+      }
     }
+    setPickedFile(file)
   }
 
   const imageHandler = (response: ImagePickerResponse): void => {
@@ -147,14 +165,14 @@ export const HardBannedState: React.FC = observer(() => {
     }
   }
 
-  const fileHandler = (response: [DocumentPickerResponse]): void => {
+  const fileHandler = (response: [DocumentPickerResponse]) => {
     trackEventCleverTap(TRACK_EVENTS.KYC_ALT_UPLOAD_BUTTON_CLICKED, store?.AuthStore, {
       kyc_type: reKycStatus ? 'rekyc' : 'new',
       rekyc_count: reKycCount
     })
     if (response.length) {
       const file = response[0]
-      pickFileHandler(file)
+      pickFileHandler(file, Device.isAndroid)
     }
   }
 
@@ -199,6 +217,9 @@ export const HardBannedState: React.FC = observer(() => {
     }
     Device.isAndroid && setShowSelectList(false)
   }
+
+  useEffect(() => () => deleteLocalSavedFile(), [])
+
   return (
     <>
       <CustomView style={styles.BannedState}>
