@@ -74,6 +74,9 @@ export const BubbleLottie: FC<IBubbleLottieProps> = (props) => {
 
   useEffect(() => {
     loadBubbleSound()
+    return (): void => {
+      bubbleSoundRef.current?.stopAsync()
+    }
   }, [])
 
   return (

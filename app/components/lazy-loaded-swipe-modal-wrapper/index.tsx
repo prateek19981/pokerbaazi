@@ -2,12 +2,13 @@ import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useSta
 
 export interface ILazyLoadedModalWrapperRef {
   show: (...args) => void
-  hide: () => void
+  hide: (...args) => void
+  isVisible: () => boolean
 }
 
 export interface ILazyLoadedModalWrapperProps {
   onShow?: (...args) => void
-  onHide?: () => void
+  onHide?: (...args) => void
 }
 
 export interface ILazyLoadedModalChildProps {
@@ -40,8 +41,8 @@ export const createLazyLoadedModal = <P, R extends ILazyLoadedModalWrapperRef>(
       setVisible(false)
     }).current
 
-    const _hide = useRef(() => {
-      compRef.current?.hide?.()
+    const _hide = useRef((...args) => {
+      compRef.current?.hide?.(...args)
     }).current
 
     const _show = useRef((...args) => {
@@ -56,7 +57,9 @@ export const createLazyLoadedModal = <P, R extends ILazyLoadedModalWrapperRef>(
       setVisible(true)
     }).current
 
-    useImperativeHandle(ref, () => ({ ...(compRef.current ?? {}), show: _show, hide: _hide }) as R)
+    const _isVisible = (): boolean => visible
+
+    useImperativeHandle(ref, () => ({ ...(compRef.current ?? {}), show: _show, hide: _hide, isVisible: _isVisible }) as R)
 
     if (needCustomShow) {
       useEffect(() => {

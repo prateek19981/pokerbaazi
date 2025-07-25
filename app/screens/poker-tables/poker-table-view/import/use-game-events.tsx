@@ -1329,9 +1329,11 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
             }
             : undefined
         }
-
         if (showTournamentWinnerPopups) {
           if (table?.newGameEngine) {
+            // HIDES BUBBLE AND ITM ANIMATION ON WINNER-POPUP-SHOW
+            modals.itmAnimation?.current?.hide()
+            modals.bubbleAnimation?.current?.hide()
             modals.winnerPopupNew?.current?.show(response)
           } else {
             modals.winnerPopup?.current?.show(response)
@@ -1798,7 +1800,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-tourney-notification-show') {
         const { type = TourneyMicroNotificationType.NONE, data = {} } = params
         if (type === TourneyMicroNotificationType.YOUR_ARE_IN_ITM && isITMAnimationEnabled) {
-          if (!table?.isTableClosed) {
+          const isWinnerPopupVisible = modals.winnerPopupNew?.current?.isVisible?.()
+          if (!table?.isTableClosed && !isWinnerPopupVisible) {
+            modals.bubbleAnimation?.current?.hide()
             modals.itmAnimation?.current?.show()
           }
         } else {
@@ -2278,7 +2282,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'tournament-itm-animation-hide') {
         modals.itmAnimation?.current?.hide()
       } else if (event === 'tournament-bubble-animation-show') {
-        if (isBubbleAnimationEnabled && !table?.isTableClosed) {
+        const isWinnerPopupVisible = modals.winnerPopupNew?.current?.isVisible?.()
+        if (isBubbleAnimationEnabled && !table?.isTableClosed && !isWinnerPopupVisible) {
           modals.bubbleAnimation?.current?.show()
         }
       } else if (event === 'tournament-bubble-animation-hide') {

@@ -4,6 +4,7 @@ import { SwipeModalRef } from '@baazi-games/rn-components-swipe-modal'
 
 import {
   AppLogo,
+  createLazyLoadedModal,
   CustomFastText,
   CustomImage,
   CustomImageBackground,
@@ -149,8 +150,8 @@ const FooterTextComponent = memo(({ winnerData }: { winnerData: WinnerDataInterf
 
 const ReanimatedViewShot = Reanimated.createAnimatedComponent(ViewShot)
 
-export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopupNewProps, ref: ForwardedRef<PokerModalWinnerPopupNewRef>) => {
-  const { table } = props
+const PokerModalWinnerPopupNewComp = forwardRef((props: PokerModalWinnerPopupNewProps, ref: ForwardedRef<PokerModalWinnerPopupNewRef>) => {
+  const { table, onModalUnmount } = props
   const store = useStores()
 
   const { multidayWinnerInfo = '' } = store.AppStaticConfigStore?.messageConfig?.tableTourneyMessages ?? {}
@@ -170,8 +171,7 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
   const onGraphQLQueryError = useRef(() => {
     Logger.error('WinnerPopupNew::onGraphQLQueryError', new Error('Error in fetching tourney listing from tourney details'))
   }).current
-  const tourneyLobby = (table as PokerTableViewNew).getTourneyLobby()
-  const { parentTourney, fetchParentSattyData } = useParentSattyListGraphQL(table.tourneyId, tourneyLobby, onGraphQLQueryError)
+  const { fetchParentSattyData } = useParentSattyListGraphQL(table.tourneyId, null, onGraphQLQueryError, true)
   const navigation = useNavigation()
 
   const logoContainerStyle = useAnimatedStyle(() => ({
@@ -195,6 +195,7 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
     setWinnerData(InitialWinnerDataNew)
     setIsSharing(false)
     sharing.value = 0
+    onModalUnmount()
   }).current
 
   const getTrackEventName = useRef((winnerPopupType: string, isFree: boolean = false, isSng: boolean = false) => {
@@ -249,11 +250,8 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
   const show = useCallback( async (data: WinnerDataInterface) => {
     try {
       if (data?.isChildTournament || data?.ticketId) {
-        let parentTourneyCustom: TourneyType | undefined = parentTourney
-        if (!parentTourney) {
-          const response = await fetchParentSattyData(table.tourneyId)
-          parentTourneyCustom = response?.data?.listLinkedTournaments?.parent
-        }
+        const response = await fetchParentSattyData(table.tourneyId)
+        const parentTourneyCustom = response?.data?.listLinkedTournaments?.parent
         const parentServerUrl = parentTourneyCustom && parentTourneyCustom.serverUrl ? parentTourneyCustom?.serverUrl.split(';')[0] : ''
         // Connect parent tournament's comm server in case satty and parent are on diff servers
         if (parentServerUrl && parentServerUrl !== table.tourneyInfo?.serverUrl) {
@@ -275,7 +273,7 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
       ...data,
       handStrength: getFormattedPokerHandStrengthByString(String(data?.handStrength || '')).handStrength
     })
-  }, [table, parentTourney])
+  }, [table])
 
   useEffect(() => {
     const { winnerPopupType, winAmount, ticket, bounty } = winnerData
@@ -595,5 +593,7 @@ export const PokerModalWinnerPopupNew = forwardRef((props: PokerModalWinnerPopup
     </SwipeModal>
   )
 })
+
+export const PokerModalWinnerPopupNew = createLazyLoadedModal(PokerModalWinnerPopupNewComp, true)
 
 PokerModalWinnerPopupNew.displayName = 'PokerModalWinnerNewPopup'

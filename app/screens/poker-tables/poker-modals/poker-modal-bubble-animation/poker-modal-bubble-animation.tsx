@@ -54,7 +54,7 @@ const PokerModalBubbleAnimComp = forwardRef((props: IPokerModalBubbleAnimCompPro
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  return  <CustomView style={styles.Container}>
+  return  <CustomView style={styles.Container} pointerEvents='none'>
     <BubbleLottie animVal={anim} onAnimationAssetsLoaded={onAnimationAssetsLoaded} onLottieFailure={hide} table={table} />
   </CustomView>
 

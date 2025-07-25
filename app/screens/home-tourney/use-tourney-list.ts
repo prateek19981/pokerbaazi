@@ -245,11 +245,17 @@ interface UseParentSattyListGraphQLType {
   fetchParentSattyData: (tournamentId?: number) => Promise<ApolloQueryResult<IParentSattyQueryDataResponse>>
 }
 
-export const useParentSattyListGraphQL = (tourneyId: number, tourneyDetails: TTourneyDetailsV2Type | null, onError: FunctionType): UseParentSattyListGraphQLType => {
+export const useParentSattyListGraphQL = (
+  tourneyId: number,
+  tourneyDetails: TTourneyDetailsV2Type | null,
+  onError: FunctionType,
+  skipOnMount?: boolean
+): UseParentSattyListGraphQLType => {
   const { data, error, refetch } = useQuery<IParentSattyQueryDataResponse>(QUERY_MAP.LINKED_TOURNEYS, {
     variables: { TournamentId: tourneyId, ...getQueryVariables(false) },
     errorPolicy: 'ignore',
-    fetchPolicy: 'no-cache'
+    fetchPolicy: 'no-cache',
+    skip: skipOnMount ?? false
   })
 
   const { satelliteList, parentTourney } = useMemo(() => {
@@ -266,7 +272,9 @@ export const useParentSattyListGraphQL = (tourneyId: number, tourneyDetails: TTo
     }
   }, [data?.listLinkedTournaments])
 
-  const fetchParentSattyData = useRef(async (tournamentId?: number) => await refetch({ TournamentId: tournamentId || tourneyId, ...getQueryVariables(false) })).current
+  const fetchParentSattyData = useRef(
+    async (tournamentId?: number) => await refetch({ TournamentId: tournamentId || tourneyId, ...getQueryVariables(false) })
+  ).current
 
   useEffect(() => {
     if (error) {

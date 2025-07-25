@@ -1,7 +1,8 @@
 import { PokerTableType } from '@models'
 import { WinnerDataInterface, WinnerPopupType } from '../poker-modal-winner-popup/poker-modal-winner-popup.types'
+import { ILazyLoadedModalChildProps } from '@components'
 
-export interface PokerModalWinnerPopupNewProps {
+export interface PokerModalWinnerPopupNewProps extends ILazyLoadedModalChildProps {
   table: PokerTableType
 }
 
