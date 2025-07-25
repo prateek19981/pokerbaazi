@@ -20,6 +20,7 @@ import { MyTicketsRefundModalParams, RefundModalRefProps, MyTicketsResponseType 
 import { IRefundModal, RefundDataConfig, TicketCounterProps, TicketOperation } from './refund-modal.props'
 import { translate } from '@translate'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { TicketListType } from '@services'
 
 export const InitialTicketData: MyTicketsRefundModalParams = {
   refundAmount: 0,
@@ -138,8 +139,8 @@ const RefundModalComponent = forwardRef<SwipeModalRef, IRefundModal>((props, ref
       ticketRefundCount: refundData.noOfTickets
     }
     const res = await store.UserTicketsV2Store.updateTicketRefundStatus(payload)
-    const { totalTicketCount: totalCount, usedTicketCount: usedCount, refundedTicketCount: refundedCount, expiredTicketCount: expiredCount } = res.ticketData
-    const showBtn = totalCount === (usedCount + refundedCount + expiredCount)
+    const { ticketStatus } = res.ticketData
+    const showBtn = ticketStatus === TicketListType.PAST
     hide()
     onUpdate({
       code: res.status as MyTicketsResponseType,

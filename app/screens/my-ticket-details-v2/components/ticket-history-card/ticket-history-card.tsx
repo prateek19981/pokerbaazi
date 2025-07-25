@@ -11,22 +11,26 @@ interface TicketHistoryCardProps {
   index: number
 }
 
-const statusStyleMap: Record<MY_TICKETS_TICKET_STATUS, { backgroundColor: string; color: string }> = {
+const statusStyleMap: Record<MY_TICKETS_TICKET_STATUS, { backgroundColor: string; color: string; text: string }> = {
   [MY_TICKETS_TICKET_STATUS.REFUNDED]: {
     backgroundColor: colors.palette.blueF4,
-    color: colors.palette.blue67
+    color: colors.palette.blue67,
+    text: 'Refunded'
   },
   [MY_TICKETS_TICKET_STATUS.USED]: {
     backgroundColor: colors.palette.greenF1F,
-    color: colors.palette.green376
+    color: colors.palette.green376,
+    text: 'Used'
   },
   [MY_TICKETS_TICKET_STATUS.REGISTERED]: {
     backgroundColor: colors.palette.greenF1F,
-    color: colors.palette.green376
+    color: colors.palette.green376,
+    text: 'Used'
   },
   [MY_TICKETS_TICKET_STATUS.EXPIRED]: {
     backgroundColor: colors.palette.redFAF3,
-    color: colors.palette.redAE3
+    color: colors.palette.redAE3,
+    text: 'Expired'
   }
 }
 
@@ -49,7 +53,7 @@ export const TicketHistoryCard: React.FunctionComponent<TicketHistoryCardProps> 
             : null
         }
         <CustomView style={[styles.TicketStatus, { backgroundColor: styleConfig.backgroundColor }]}>
-          <CustomFastText style={[styles.TicketStatusText, { color: styleConfig.color }]}>{item?.status === MY_TICKETS_TICKET_STATUS.REGISTERED ? 'Used' : item?.status}</CustomFastText>
+          <CustomFastText style={[styles.TicketStatusText, { color: styleConfig.color }]}>{item?.status === MY_TICKETS_TICKET_STATUS.REGISTERED ? 'Used' : styleConfig.text}</CustomFastText>
         </CustomView>
       </CustomView>
       <CustomView style={styles.TicketNameContainer}>
