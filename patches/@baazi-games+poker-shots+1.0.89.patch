@@ -1,0 +1,18 @@
+diff --git a/node_modules/@baazi-games/poker-shots/app/components/more-info-modal/more-info-modal.tsx b/node_modules/@baazi-games/poker-shots/app/components/more-info-modal/more-info-modal.tsx
+index 6fd28f3..af9c12f 100644
+--- a/node_modules/@baazi-games/poker-shots/app/components/more-info-modal/more-info-modal.tsx
++++ b/node_modules/@baazi-games/poker-shots/app/components/more-info-modal/more-info-modal.tsx
+@@ -112,8 +112,11 @@ export const MoreInfoModal = forwardRef(() => {
+       return true
+     }
+ 
+-    BackHandler.addEventListener('hardwareBackPress', onBackPress)
+-    return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress)
++    const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress)
++
++    return () => {
++      subscription?.remove?.()
++    }
+   }, [showMoreFilterModal, hideModal])
+ 
+   return (
