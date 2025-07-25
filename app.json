@@ -10,15 +10,15 @@
       "url": "https://u.expo.dev/bbf9486b-9e2c-400b-860b-624f496de0b3"
     },
     "android": {
-      "runtimeVersion": "4.163.0"
+      "runtimeVersion": "4.168.0"
     },
     "ios": {
-      "runtimeVersion": "4.163.0"
+      "runtimeVersion": "4.168.0"
     },
     "newArchEnabled": false,
     "plugins": [
-    "expo-asset",
-    "expo-font"
-  ]
+      "expo-asset",
+      "expo-font"
+    ]
   }
 }
