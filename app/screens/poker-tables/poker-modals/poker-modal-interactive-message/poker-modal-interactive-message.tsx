@@ -17,23 +17,24 @@ export const InitialInteractiveMessage = {
 }
 
 export interface PokerModalInteractiveMessageRef {
-  show: (id: number, text: string, time?: number, runId?: number) => Promise<void>
-  hide: () => Promise<void>
+  show: (id: number, text: string, time?: number, runId?: number) => void
+  hide: () => void
 }
 
 export const PokerModalInteractiveMessage = forwardRef((_props, ref: Ref<PokerModalInteractiveMessageRef>) => {
   const messageRef = useRef<InteractiveMessageRef>(null)
   const [messageData, setMessageData] = useState<InteractiveMessageData>(InitialInteractiveMessage)
-  const show = async (id: number, text: string, time: number = 0, runId: number | null = null): Promise<void> => {
-    if (messageData.message) {
-      await messageRef.current?.hide()
-    }
+  const show = (id: number, text: string, time: number = 0, runId: number | null = null): void => {
+    // if (messageData.message) {
+    //   messageRef.current?.hide()
+    // }
     setMessageData({ message: text, id, time, runId })
   }
 
-  const hide = async (): Promise<void> => {
+  const hide = (): void => {
     if (messageData.id === GAME_MESSAGES.INTERACTIVE_RIT_DECIDED) return
-    await messageRef.current?.hide()
+    messageRef.current?.hide()
+    setMessageData(InitialInteractiveMessage)
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))

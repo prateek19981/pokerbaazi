@@ -23,3 +23,11 @@ export const RIT_GRADIENT_COLOR_SCHEME = [
   colors.palette.blackT30,
   colors.palette.transparent
 ]
+
+export const HOLE_CARDS_GRADIENT_COLOR_SCHEME = [
+  colors.palette.transparent,
+  colors.palette.white006,
+  colors.palette.white008,
+  colors.palette.white006,
+  colors.palette.transparent
+]
