@@ -92,13 +92,6 @@ android {
   ndkVersion rootProject.ext.ndkVersion
   compileSdk rootProject.ext.compileSdkVersion
 
-  packagingOptions {
-        pickFirst 'lib/arm64-v8a/libreactnative.so'
-        pickFirst 'lib/x86_64/libreactnative.so'
-        pickFirst 'lib/armeabi-v7a/libreactnative.so'
-        pickFirst 'lib/x86/libreactnative.so'
-    }
-
   namespace 'com.baazigames.pokerbaazi'
   defaultConfig {
     applicationId 'com.baazigames'

@@ -3139,7 +3139,7 @@ PODS:
     - React-Core
   - react-native-performance-stats (0.2.3):
     - React-Core
-  - react-native-quick-crypto (0.7.6):
+  - react-native-quick-crypto (0.7.7):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -4557,7 +4557,7 @@ SPEC CHECKSUMS:
   react-native-pager-view: a5cb6089a5a1f5694f71848e479f4be060f8ac95
   react-native-performance: ff93f8af3b2ee9519fd7879896aa9b8b8272691d
   react-native-performance-stats: 6b797310a9f72412b8f9f010e0cf1de0274d1c42
-  react-native-quick-crypto: 57edb4078e106d85f69fc5b051560ffe247e7abc
+  react-native-quick-crypto: 811d5b49c1b8589881bafcafcdf299c0307f9ee0
   react-native-razorpay: 0272dd684bc9148828c54a72e05059e3e2e8b813
   react-native-saf-x: 0674418b3dc3279fadfbf346880702d01c1f9035
   react-native-safe-area-context: 8870dc3e45c8d241336cd8ee3fa3fc76f3a040ac
