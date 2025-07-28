@@ -1,10 +1,12 @@
 import { TrophyAndCabinet } from '@baazi-games/pb-trophy-cabinet/src/screens/trophy-and-cabinet/trouphy-and-cabinate'
 import { StoreRef, useStores } from '@models'
 import { Api } from '@services'
-import { generateBranchObjectLink, REDIRECTION_TYPE, trackEventCleverTap } from '@utils'
-import { Audio } from 'expo-av'
+import { ExpoAudioPlayer, generateBranchObjectLink, REDIRECTION_TYPE, trackEventCleverTap, Sound } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { useCallback, useRef } from 'react'
+import { SoundAssets } from '@assets'
+import { Logger } from '@baazi-games/rn-services-logger'
+import { useFocusEffect } from '@react-navigation/core'
 
 interface TrophyCabinetWrapperProps {
   route: {
@@ -21,7 +23,7 @@ export const TrophyCabinetWrapper: React.FC<TrophyCabinetWrapperProps> = observe
   const welcomeUrl = StoreRef?.store?.AppStaticConfigStore?.trophyCabinetConfig?.welcomeUrl || ''
   const isSelfUser = userId === store.AuthStore.userId
   const trophiesTutorialCount = store?.AppStateStore?.fsUserData?.trophiesTutorialCount || 0
-  const soundRef = useRef<Audio.Sound | null>(null)
+  const soundRef = useRef<Sound>(undefined)
 
   const updateTutorialTrophiesCount = (): void => {
     store.AppStateStore.updateUserFireStoreData({ trophiesTutorialCount: trophiesTutorialCount + 1 })
@@ -31,36 +33,31 @@ export const TrophyCabinetWrapper: React.FC<TrophyCabinetWrapperProps> = observe
     try {
       if (name === 'cleanUp' && soundRef.current) {
         await soundRef.current.unloadAsync()
-        soundRef.current = null
+        soundRef.current = undefined
         return
       }
 
-      const newSound = new Audio.Sound()
-      let looping = false
-
       switch (name) {
-        case 'background':
-          {
-            looping = true
-            await newSound.loadAsync(require('./assets/bg-music.mp3'), { shouldPlay: true, isLooping: looping, volume: 0.08 })
-            soundRef.current = newSound
-          }
+        case 'background': {
+          const soundObject = await ExpoAudioPlayer.loadSound(SoundAssets.trophyCabinetBgMusic.uri, true, true, { volume: 0.08 })
+          soundRef.current = soundObject?.sound
           break
+        }
         case 'pick':
-          await newSound.loadAsync(require('./assets/trophy_picked.mp3'), { shouldPlay: true, volume: 1 })
+          await ExpoAudioPlayer.loadSound(SoundAssets.trophyCabinetPicked.uri, true, false, { volume: 1 })
           break
         case 'dropMetal':
-          await newSound.loadAsync(require('./assets/drop_on_metal.mp3'), { shouldPlay: true, volume: 1 })
+          await ExpoAudioPlayer.loadSound(SoundAssets.trophyCabinetDropOnMetal.uri, true, false, { volume: 1 })
           break
         case 'dropWood':
-          await newSound.loadAsync(require('./assets/trophy_dropped_on_wooden_cabinet.mp3'), { shouldPlay: true, volume: 1 })
+          await ExpoAudioPlayer.loadSound(SoundAssets.trophyCabinetDropOnWooden.uri, true, false, { volume: 1 })
           break
         default:
-          console.log(`Invalid sound name: ${name}`)
+          Logger.log(`TrophyCabinetWrapper::loadAndPlaySound - Invalid sound name: ${name}`)
           return
       }
     } catch (error) {
-      console.log('Error playing sound:', error)
+      Logger.error(`TrophyCabinetWrapper::loadAndPlaySound - Error playing sound ${name}`, error)
     }
   }, [])
 
@@ -94,6 +91,13 @@ export const TrophyCabinetWrapper: React.FC<TrophyCabinetWrapperProps> = observe
     const response = await Api.getAwardDetails(payload)
     return response.msg
   }
+
+  useFocusEffect(() => {
+    store.AudioPlayerStore.setPlaying(false)
+    return (): void => {
+      store.AudioPlayerStore.setPlaying()
+    }
+  })
 
   return (
     <TrophyAndCabinet

@@ -1,17 +1,18 @@
 import { fonts } from '@theme'
 import { StyleSheet, ViewStyle, TextStyle, ImageStyle } from 'react-native'
-import { Device } from '@utils'
-
-export const SPECIAL_SERIES_TAB_BAR_HEIGHT = Device.isAndroid ? 59 : 79
 
 export const makeStyles = (colors: any) => StyleSheet.create({
+
   ContainerMini: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
     borderRadius: 20,
-    borderColor: colors.inverseBlackWhiteColor,
-    backgroundColor: colors.inverseWhiteBlackColor,
+    padding: 4,
+    paddingRight: 6,
+    borderColor: colors.inverseWhiteBlackColor,
+    justifyContent: 'center',
+    gap: 4
   } as ViewStyle,
 
   ContainerLarge: {
@@ -25,30 +26,22 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   TitleTextMini: {
     fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.inverseBlackWhiteColor,
-    marginHorizontal: 10
+    fontFamily: fonts.medium,
+    color: colors.inverseWhiteBlackColor
   } as TextStyle,
 
   CircularWrapper: {
+    height: 20,
+    width: 20,
     borderRadius: 20,
-    overflow: 'hidden',
-    backgroundColor: colors.palette.black00
+    overflow: 'hidden'
   } as ViewStyle,
 
   MusicControlIcon: {
-    height: 10,
-    width: 10,
+    height: 20,
+    width: 20,
+    position: 'absolute'
   } as ImageStyle,
-
-  MusicControlButton: {
-    position: 'absolute',
-    zIndex: 100,
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: '100%',
-    height: '100%'
-  } as ViewStyle,
 
   AnimatedProgress: {
     backgroundColor: colors.palette.black00,
@@ -56,7 +49,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
 
   SpecialSeriesMusicElement: {
-    width: '100%',
+    width: '100%'
   } as ViewStyle,
 
   Icon: {
@@ -101,14 +94,14 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     top: 15,
     right: 15,
     bottom: 15,
-    left: 15,
+    left: 15
   },
 
   HitSlopText: {
     left: 0,
     right: 8,
     top: 10,
-    bottom: 10,
+    bottom: 10
   }
 
 })

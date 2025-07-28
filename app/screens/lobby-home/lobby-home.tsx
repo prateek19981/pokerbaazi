@@ -23,7 +23,7 @@ import {
   TRACE_TYPE,
   trackScreenView
 } from '@utils'
-import { PokerTableType, useStores } from '@models'
+import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { CleverTap, getFirebaseNotificationToken, Logger, PubSubService, RNChangeIconService } from '@services'
@@ -54,7 +54,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const isInitialDataFetched = useRef(false)
   const isExitingApp = useRef(false)
   const isFocused = useIsFocused()
-  const { homeMusicConfig, fullHomeConfig, missionsConfig, myTicketsConfig } = store.AppStaticConfigStore
+  const { homeMusicConfig, fullHomeConfig, missionsConfig, myTicketsConfig, specialThemeAnthemConfigV2 } = store.AppStaticConfigStore
   const homeConfigTheme = fullHomeConfig?.homeConfig?.theme?.lightTheme || {}
   const { isBiometricVerified } = store.BiometricsStore
   const { isTournamentsDataAvailable } = store.TrophyCabinetStore
@@ -138,7 +138,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     if (isHomeAudioPlayed || !(homeMusicConfig.enabled && homeMusicConfig.audioUrl && store.AudioPlayerStore.playOnLaunch))
       store.AICStore.shouldShowInviteModal()
 
-    if (store.TrophyCabinetStore?.shouldShowVideoPopUp){
+    if (store.TrophyCabinetStore?.shouldShowVideoPopUp) {
       store.TrophyCabinetStore?.setIsTrophyVideoVisible(true)
     }
   }
@@ -158,12 +158,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }
 
   const playHomeMusic = useCallback(async (): Promise<void> => {
-    if (homeMusicConfig.enabled && homeMusicConfig.audioUrl && store.AudioPlayerStore.playOnLaunch) {
-      await ExpoAudioPlayer.load(homeMusicConfig.audioUrl, false, false)
-      if (store.AudioPlayerStore.playHomeLaunchSound){
-        ExpoAudioPlayer.play()
-        ExpoAudioPlayer.setProgressListener((progress) => {
-          if (progress.didJustFinish) {
+    console.log('playHomeMusic', JSON.stringify({ homeMusicConfig, specialThemeAnthemConfigV2 }, null, 2))
+    if (homeMusicConfig.enabled && homeMusicConfig.audioUrl && store.AudioPlayerStore.playOnLaunch && !specialThemeAnthemConfigV2.enabled) {
+      if (store.AudioPlayerStore.playHomeLaunchSound) {
+        await ExpoAudioPlayer.loadSound(homeMusicConfig.audioUrl, homeMusicConfig.autoPlay, homeMusicConfig.loop)
+        ExpoAudioPlayer.setSoundProgressListener(homeMusicConfig.audioUrl, (progress) => {
+          if (progress.isLoaded && progress.didJustFinish) {
             setIsHomeAudioPlayed(true)
             store.AICStore.shouldShowInviteModal()
           }
@@ -207,7 +207,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   useEffect(() => {
     (async (): Promise<void> => {
       if (isBiometricVerified) {
-        playHomeMusic()
         trackScreenView('Home')
         subscriptions.current.push(initBranch())
 
@@ -233,6 +232,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
         // Init plotline
         initPlotline(navigation, store)
+        playHomeMusic()
       }
       else setIsHomeAudioPlayed(true)
     })()
@@ -240,7 +240,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   useEffect(() => {
     if (isBiometricVerified) {
-      if (store.AppStaticConfigStore?.winnersModuleConfig?.enabled && Boolean(store.AppStateStore.fsUserData)){
+      if (store.AppStaticConfigStore?.winnersModuleConfig?.enabled && Boolean(store.AppStateStore.fsUserData)) {
         store.TournamentWinnersStore.shouldShowConfigWinnerModal()
         store.TournamentWinnersStore.shouldShowWinnerModal()
         store.TournamentWinnersStore.shouldShowGoatWinnerModal()

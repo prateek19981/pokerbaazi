@@ -15,6 +15,7 @@ import { RAFLangToggle, ShareButtonsFooter } from './components'
 import { ReferralErrorScreen } from './components/referral-error-screen'
 
 import { styles } from './refer-a-friend.styles'
+import { useFocusEffect } from '@react-navigation/core'
 
 export const ReferAFriend: React.FC<any> = observer((props) => {
   const { isTab = false } = props?.route?.params || {}
@@ -56,6 +57,13 @@ export const ReferAFriend: React.FC<any> = observer((props) => {
       },
     []
   )
+
+  useFocusEffect(() => {
+    store.AudioPlayerStore.setPlaying(false)
+    return (): void => {
+      store.AudioPlayerStore.setPlaying()
+    }
+  })
 
   const trackQuestionMarkClicked = useRef(() => {
     try {

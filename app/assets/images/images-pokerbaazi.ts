@@ -161,6 +161,9 @@ export const AllImages = [
   'image_rit_badge',
   'image_rit_plus_one_badge',
 
+  'image_play_icon_black',
+  'image_pause_icon_black',
+
   // Table list common icons
   'icon_interactive_rit_disabled',
   'icon_turbo',
@@ -2490,6 +2493,9 @@ export const remoteImageMap: Record<string, { uri: string } | null> = {
 
   'image_play_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/audio-player-component/play.png`),
   'image_pause_icon': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/components/audio-player-component/pause.png`),
+
+  'image_play_icon_black': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/home-music/play-black.webp`),
+  'image_pause_icon_black': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/home-music/pause-black.webp`),
 
   'image_time_bomb': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-sit-and-go/time-bomb/time-bomb.webp`),
   'image_first_position_win': getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/screens/home-sit-and-go/1st/1st.webp`),

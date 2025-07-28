@@ -73,7 +73,7 @@ export const PokerShots = observer((props: PokerShotsProps) => {
       const authToken = await getNewFirebaseToken()
       webViewRef.current?.postMessage(JSON.stringify({ authToken }))
     }
-    store.AudioPlayerStore.setForcePause(!!params.videoIsPlaying)
+    store.AudioPlayerStore.setPlaying(!params.videoIsPlaying)
 
     if (params.redirectionType) {
       deeplinkNavigate(params)
@@ -95,7 +95,7 @@ export const PokerShots = observer((props: PokerShotsProps) => {
 
   const initializePokerShots = (): void => {
     store.UserStore.updatePokerShotsLastLogin()
-    if (enabledV2){
+    if (enabledV2) {
       PokerShotsConfig.init({
         initApi: false,
         ErrorHandler: ErrorHandler,

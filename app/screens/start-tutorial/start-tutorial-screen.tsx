@@ -31,8 +31,8 @@ export const TutorialStartScreen = observer(() => {
 
   const { appLanguage } = store.AppStateStore
 
-  const pauseThemeAudio = (pause: boolean) => {
-    store.AudioPlayerStore.setForcePause(pause)
+  const playThemeAudio = (play?: boolean) => {
+    store.AudioPlayerStore.setPlaying(play)
   }
 
   const hide = () => {
@@ -40,7 +40,7 @@ export const TutorialStartScreen = observer(() => {
     buttonAnimationRef.current?.resetAnimation()
     navigation.navigate('LobbyNavigator')
     // play audio player if start tutorial screen closes
-    pauseThemeAudio(false)
+    playThemeAudio()
     return true
   }
 
@@ -55,7 +55,7 @@ export const TutorialStartScreen = observer(() => {
     Keyboard.dismiss()
     const backHandler = BackHandler.addEventListener('hardwareBackPress', hide)
     // pause audio player if already playing
-    pauseThemeAudio(true)
+    playThemeAudio(false)
     return () => {
       backHandler.remove()
     }
@@ -123,7 +123,6 @@ export const TutorialStartScreen = observer(() => {
       <CustomTouchableOpacity onPress={onClosePress} style={styles.CloseImageContainer}>
         <CustomImage source={images.image_close} style={styles.CloseImage} />
       </CustomTouchableOpacity>
-
       <View style={styles.Container}>
         <View style={styles.LearnPokerContainer}>
           <CustomImage source={images.image_learn_poker} style={styles.LearnPoker} contentFit={'contain'} />

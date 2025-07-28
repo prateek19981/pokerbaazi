@@ -1,4 +1,4 @@
-import { getImage } from '@assets'
+import { getImage, SoundAssets } from '@assets'
 import { Icon } from '@baazi-games/rn-icomoon'
 import {
   CustomImage,
@@ -14,14 +14,14 @@ import { useNavigation } from '@react-navigation/core'
 import { useIsFocused } from '@react-navigation/native'
 import { styles } from '@screens'
 import { palette } from '@theme'
-import { ExpoAudioPlayer, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { Audio } from 'expo-av'
+import { ExpoAudioPlayer, TRACK_EVENTS, trackEventCleverTap, Sound } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator } from 'react-native'
 import RNVideo from 'react-native-video'
 import { hasNonZeroTrophyId } from './trophy-and-cabinet-component/cabinet-utils.ts'
 import { MainComponent } from './trophy-and-cabinet-component/main-component'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 interface TrophyAndCabinetProps {
   route: {
@@ -45,7 +45,7 @@ export const TrophyAndCabinet: React.FC<TrophyAndCabinetProps> = observer(({ rou
   const [hasPlayedBefore, setHasPlayedBefore] = useState(false)
   const [duration, setDuration] = useState(0)
 
-  const soundRef = useRef<null | Audio.Sound>(null)
+  const soundRef = useRef<Sound>(undefined)
   const videoRef = useRef(null)
 
   const isSelfUser = userId === store.AuthStore.userId
@@ -79,16 +79,11 @@ export const TrophyAndCabinet: React.FC<TrophyAndCabinetProps> = observer(({ rou
 
   const loadBackgroundAudio = useCallback(async () => {
     try {
-      if (soundRef.current) {
-        await soundRef.current.unloadAsync()
-      }
-      const audioSound = await ExpoAudioPlayer.loadLocalAudio(require('./assets/bg-music.mp3'), true)
-      soundRef.current = audioSound
-      await soundRef.current.setIsLoopingAsync(true)
-      await soundRef.current.setVolumeAsync(0.08)
-      await soundRef.current.playAsync()
+      await soundRef.current?.unloadAsync()
+      const soundObject = await ExpoAudioPlayer.loadSound(SoundAssets.trophyCabinetBgMusic.uri, true, true, { volume: 0.08 })
+      soundRef.current = soundObject?.sound
     } catch (error) {
-      console.error('Error loading background audio, retrying...', error)
+      Logger.error('TrophyAndCabinet::loadBackgroundAudio - Error loading background audio, retrying...', error)
       setTimeout(loadBackgroundAudio, 1000)
     }
   }, [userId])

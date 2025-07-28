@@ -154,7 +154,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       if (soundAsset) {
         const soundUrl: string = SoundAssets[soundAsset].uri
         if (soundUrl && (table.isAudible || (allowInactiveTable && table.isSoundAllowed)) && !store.isAppMinimized) {
-          ExpoAudioPlayer.loadAndPlayRemote(soundUrl, true, isLooping)
+          ExpoAudioPlayer.loadSound(soundUrl, true, isLooping)
         }
       }
     } catch (err) {

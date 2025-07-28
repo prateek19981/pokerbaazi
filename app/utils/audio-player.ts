@@ -1,83 +1,71 @@
-import { Logger } from '@services'
 import { Audio } from 'expo-av'
-import { AVPlaybackSource, AVPlaybackStatus } from 'expo-av/src/AV'
-import { Sound } from 'expo-av/build/Audio'
-const playerInstance = new Audio.Sound()
+import { AVPlaybackStatus, AVPlaybackStatusToSet } from 'expo-av/src/AV'
+import { SoundObject } from 'expo-av/build/Audio'
+import { Logger } from '@services'
 
-const loadedSounds = {}
-const loadedRemoteSounds: { [key: string]: Sound } = {}
-const localSounds: Audio.Sound[] = []
+const loadedSounds: { [key: string]: SoundObject } = {}
 
-const AudioPlayer = {
+export const ExpoAudioPlayer = {
 
-  playerInstance,
+  loadSound: async (audioUrl: string | number, autoPlay = true, isLooping = false, options: AVPlaybackStatusToSet = {}): Promise<SoundObject | undefined> => {
 
-  load: async (audioUrl: string, isLooping = false, autoPlay = false): Promise<AVPlaybackStatus> => {
-    if (!loadedSounds[audioUrl]) {
-      loadedSounds[audioUrl] = await playerInstance.loadAsync({ uri: audioUrl }, { shouldPlay: autoPlay, isLooping })
+    if (!loadedSounds[audioUrl]?.status?.isLoaded) {
+      const source =  typeof audioUrl === 'string' ? { uri: audioUrl } : audioUrl
+      const soundObject  = await Audio.Sound.createAsync(source, { isLooping, ...(options || {}) })
+      if (soundObject.status.isLoaded) loadedSounds[audioUrl] = soundObject
+    }
+
+    if (loadedSounds[audioUrl]?.sound) {
+      await loadedSounds[audioUrl].sound.stopAsync?.()
+      await loadedSounds[audioUrl].sound.setIsLoopingAsync?.(isLooping)
+      if (autoPlay) {
+        await loadedSounds[audioUrl].sound.playAsync?.()
+      }
     }
     return loadedSounds[audioUrl]
   },
 
-  loadAndPlayRemote: async (audioUrl: string, shouldPlay = true, isLooping = false): Promise<Sound | null> => {
-    if (!loadedRemoteSounds[audioUrl]) {
-      const { sound } = await Audio.Sound.createAsync({ uri: audioUrl }, { isLooping })
-      if (sound) {
-        loadedRemoteSounds[audioUrl] = sound
-      }
-    }
-    if (loadedRemoteSounds[audioUrl]) {
-      await loadedRemoteSounds[audioUrl].stopAsync?.()
-      await loadedRemoteSounds[audioUrl].setIsLoopingAsync?.(isLooping)
-      if (shouldPlay) {
-        await loadedRemoteSounds[audioUrl].playAsync?.()
-      }
-    }
-    return loadedRemoteSounds[audioUrl]
+  playSound: async (audioUrl: string | number): Promise<void> => {
+    await loadedSounds[audioUrl].sound.playAsync?.()
   },
 
-  play: (): void => {
-    playerInstance.playAsync()
+  pauseSound: async (audioUrl: string | number): Promise<void> => {
+    await loadedSounds[audioUrl]?.sound?.pauseAsync()
   },
 
-  pause: (): void => {
-    playerInstance.pauseAsync()
+  stopSound: async (audioUrl: string | number): Promise<void> => {
+    await loadedSounds[audioUrl]?.sound?.stopAsync()
   },
 
-  stop: (): void => {
+  getCurrentSoundStatus: async (audioUrl: string | number): Promise<AVPlaybackStatus | void> => await loadedSounds[audioUrl]?.sound?.getStatusAsync(),
+
+  setSoundProgressListener: (audioUrl: string | number, progressListener: ((status: AVPlaybackStatus) => void) | null): void => {
+    loadedSounds[audioUrl]?.sound?.setOnPlaybackStatusUpdate(progressListener)
+  },
+
+  removeSoundProgressListener: (audioUrl: string | number): void => {
+    loadedSounds[audioUrl]?.sound?.setOnPlaybackStatusUpdate(null)
+  },
+
+  pauseAllSounds: async (): Promise<void> => {
     try {
-      playerInstance.stopAsync()
+      for (const soundObject of Object.values(loadedSounds)) {
+        await soundObject.sound?.pauseAsync()
+      }
     } catch (e) {
       Logger.log('Error in Stopping audio: ', e)
     }
   },
 
-  stopAllLocalSounds: async (): Promise<void> => {
+  stopAllSounds: async (): Promise<void> => {
     try {
-      for (const sound of localSounds) {
-        await sound.stopAsync()
-        await sound.unloadAsync()
+      for (const soundObject of Object.values(loadedSounds)) {
+        await soundObject.sound?.stopAsync()
       }
-      localSounds.length = 0 // to remove all existing locally loaded audios
     } catch (e) {
       Logger.log('Error in Stopping audio: ', e)
     }
-  },
-
-  setProgressListener: (progressListener: ((status: AVPlaybackStatus) => void) | null): void => {
-    playerInstance.setOnPlaybackStatusUpdate(progressListener)
-  },
-
-  removeProgressListener: (): void => {
-    playerInstance.setOnPlaybackStatusUpdate(null)
-  },
-
-  // To Play Local Files (JS Bundle)
-  loadLocalAudio: async (audioURL: AVPlaybackSource, isLooping = false): Promise<Sound> => {
-    const { sound } = await Audio.Sound.createAsync(audioURL, { isLooping })
-    localSounds.push(sound)
-    return sound
   }
 }
 
-export const ExpoAudioPlayer = AudioPlayer
+export * from 'expo-av/build/Audio'

@@ -7,7 +7,7 @@ export const makeStyles = createStyleSheet((colors, _isDark) => ({
 
   Container: {
     borderBottomWidth: 0,
-    paddingHorizontal: 21,
+    paddingHorizontal: 16,
     borderBottomColor: colors.palette.white,
     backgroundColor: colors.headerColor,
     paddingTop: Device.statusBarHeight,
@@ -23,6 +23,7 @@ export const makeStyles = createStyleSheet((colors, _isDark) => ({
   ContainerRight: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'flex-end',
     height: '100%'
   } as ViewStyle,
 

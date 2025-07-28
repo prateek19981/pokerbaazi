@@ -2,7 +2,7 @@ import { CustomLottieView, CustomLottieViewRef, CustomView } from '@components'
 import { FC, useEffect, useRef } from 'react'
 import { styles } from './ft-lottie.styles'
 import { Lotties, SoundAssets } from '@assets'
-import { ExpoAudioPlayer } from '@utils'
+import { ExpoAudioPlayer, Sound } from '@utils'
 import Reanimated, {
   Extrapolation,
   interpolate,
@@ -11,7 +11,6 @@ import Reanimated, {
   useAnimatedStyle
 } from 'react-native-reanimated'
 import { Logger } from '@baazi-games/rn-services-logger'
-import { Sound } from 'expo-av/build/Audio'
 import { useStores } from '@models'
 import { PokerTableViewNew } from '../../../../../../models/poker-tables/poker-table-view-new'
 import {
@@ -30,7 +29,7 @@ export const FTLottie: FC<IFTLottieProps> = (props) => {
   const { animVal, onAnimationAssetsLoaded, table } = props
   const store = useStores()
   const lottieRef = useRef<CustomLottieViewRef>(null)
-  const ftSoundRef = useRef<null | Sound>(null)
+  const ftSoundRef = useRef<Sound>(undefined)
   const loadingState = useRef({
     isLottieLoaded: false,
     isSoundLoaded: false
@@ -62,7 +61,8 @@ export const FTLottie: FC<IFTLottieProps> = (props) => {
   const loadFTSound = useRef(async () => {
     try {
       if (table?.isSoundAllowed && !store.isAppMinimized) {
-        ftSoundRef.current = await ExpoAudioPlayer.loadAndPlayRemote(SoundAssets.ft.uri, false, false)
+        const soundObject = await ExpoAudioPlayer.loadSound(SoundAssets.ft.uri, false, false)
+        ftSoundRef.current = soundObject?.sound
       }
       loadingState.isSoundLoaded = true
       startFTAnimation()

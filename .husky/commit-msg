@@ -12,7 +12,8 @@ BRANCH_DESCRIPTION="[a-z0-9]+(-[a-z0-9]+)*$"
 
 BRANCH_NAME_PATTERN="^$BRANCH_POD$BRANCH_TYPE$BRANCH_DESCRIPTION"
 
-if ! [[ $BRANCH_NAME =~ $BRANCH_NAME_PATTERN ]]; then
+if ! [[ $BRANCH_NAME =~ $BRANCH_NAME_PATTERN ]] && ! [[ $BRANCH_NAME == 'HEAD' ]];
+then
   echo " "
   echo "🚨 Your commit was rejected due to branching name! 😡😡😡"
   echo "ℹ️ Branch name should follow the following template"

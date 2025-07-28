@@ -402,8 +402,8 @@ const pokerTableModelHooks = (self) => ({
    * Looping through all of the game table events passed.
    * @param gameplay : { array of game table events }
    */
-  handleGamePlayEvents: async(gameplay, timestamp) => {
-    const { appLanguage } = self.rootStore.AppStateStore
+  handleGamePlayEvents: async (gameplay, timestamp) => {
+    const { appLanguage } = self.rootStore.AppStateStore ?? {}
     const languagePreferred = appLanguage === AppLanguage.HINDI ? 'hindi' : 'english'
 
     try {
@@ -590,7 +590,7 @@ const pokerTableModelHooks = (self) => ({
         self.room.fireAnimationEvent('table-show-your-seat-image', event.params)
         self.room.fireAnimationEvent('tutorial-table-player-show', { seatId: 0 })
         break
-      case 'game.user_seats' :
+      case 'game.user_seats':
         if (event.hideOnReset) {
           self.room.fireAnimationEvent('tutorial-table-players-visiblity', { visibility: false, seatId: 1 })
           self.room.fireAnimationEvent('tutorial-table-players-visiblity', { visibility: false, seatId: 2 })
@@ -598,13 +598,13 @@ const pokerTableModelHooks = (self) => ({
           self.room.fireAnimationEvent('tutorial-table-players-visiblity', { visibility: false, seatId: 4 })
         }
         break
-      case 'game.game_start' :
+      case 'game.game_start':
         self.room.fireAnimationEvent('table-dealer-hide')
         break
-      case 'game.hole_cards' :
+      case 'game.hole_cards':
         self.room.fireAnimationEvent('table-reset-deal-cards')
         break
-      case 'game.show_arrows' :
+      case 'game.show_arrows':
         self.room.fireAnimationEvent('table-hide-lotties', event.params)
         break
       case 'game.table_show_card_preview':
@@ -748,7 +748,7 @@ const pokerTableModelHooks = (self) => ({
     self.room.fireAnimationEvent('table-show-hand-ranking-arrow', { show: false })
   },
 
-  initialize: function() {
+  initialize: function () {
     self.dummyTableInit()
   },
 
@@ -756,7 +756,7 @@ const pokerTableModelHooks = (self) => ({
     destroy(self)
   },
 
-  exit: function() {
+  exit: function () {
     try {
       // add exit functionality
       // self.c.leaveSeat()

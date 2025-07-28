@@ -91,7 +91,7 @@ export const ShortsPlayer = forwardRef<FlatList, ShortsPlayerProps>(
     const [shouldPlay, setShouldPlay] = useState<boolean>(true)
     const [showFireLottie, setShowFireLottie] = useState(false)
     const [fireCount, setFireCount] = useState(item?.fireCount || 0)
-    const [isBackgroudState, setIsBackgroudState] = useState(false)
+    const [isBackgroundState, setIsBackgroundState] = useState(false)
     const minimumLikeCount = store.AppStaticConfigStore.pokerTvConfig?.minimumLikeCount || 100
     const tagsData = (item?.tags || []).slice(0, 3)
     const isVisibleOnPause = Boolean(!shouldPlay && !loading && isCurrentlyVisible)
@@ -100,12 +100,12 @@ export const ShortsPlayer = forwardRef<FlatList, ShortsPlayerProps>(
 
     const appStateChangeHandler = (e): void => {
       if (e === 'background' || e === 'inactive'){
-        setIsBackgroudState(true)
+        setIsBackgroundState(true)
       } else {
-        setIsBackgroudState(false)
+        setIsBackgroundState(false)
       }
       setShouldPlay(false)
-      playerRef?.current?.pauseVideo?.()
+      playerRef.current?.pauseVideo?.()
     }
 
     const handleFinishPlaying = (): void => {
@@ -113,14 +113,13 @@ export const ShortsPlayer = forwardRef<FlatList, ShortsPlayerProps>(
         ref?.current?.scrollToIndex({
           index: index + 1
         })
-      else playerRef?.current?.seekTo(0, true)
+      else playerRef.current?.seekTo(0, true)
     }
 
-    const stopHomeAudio = async (state): Promise<void> => {
+    const stopHomeAudio = async (state: string): Promise<void> => {
       try {
         if (state === 'buffering' || state === 'unstarted' || state === 'playing') {
-          await ExpoAudioPlayer.stop()
-          await ExpoAudioPlayer.stopAllLocalSounds()
+          await ExpoAudioPlayer.pauseAllSounds()
         }
       } catch (e) {
         Logger.log('[poker tv] shorts player, audio stopping error', JSON.stringify(e))
@@ -130,14 +129,14 @@ export const ShortsPlayer = forwardRef<FlatList, ShortsPlayerProps>(
     const onStateChange = (state): void => {
       // stopping any background audio , in case of deeplink navigation.
       stopHomeAudio(state)
-      if (isBackgroudState){
-        playerRef?.current?.pauseVideo?.()
+      if (isBackgroundState){
+        playerRef.current?.pauseVideo?.()
         setShouldPlay(false)
       }
       else if (state === 'ended') {
         handleFinishPlaying()
       } else if (!isCurrentlyVisible) {
-        playerRef?.current?.pauseVideo?.()
+        playerRef.current?.pauseVideo?.()
         setShouldPlay(false)
       }
     }
@@ -231,7 +230,7 @@ export const ShortsPlayer = forwardRef<FlatList, ShortsPlayerProps>(
 
     const handleShareShorts = async (): Promise<void> => {
       const shareData = isFromNps ? shareNpsTemplate : shareTemplate
-      playerRef?.current?.pauseVideo?.()
+      playerRef.current?.pauseVideo?.()
       setShouldPlay(false)
       await getBranchData()
       const shareOptions = {
@@ -270,9 +269,9 @@ export const ShortsPlayer = forwardRef<FlatList, ShortsPlayerProps>(
           screen_name: 'PokerTvShorts'
         })
         postShortUserActivity(item?.id)
-        playerRef?.current?.playVideo?.()
+        playerRef.current?.playVideo?.()
         setShouldPlay(true)
-      } else if (!isCurrentlyVisible) playerRef?.current?.seekTo(0, true)
+      } else if (!isCurrentlyVisible) playerRef.current?.seekTo(0, true)
     }, [isCurrentlyVisible])
 
     useEffect(() => {
@@ -283,7 +282,7 @@ export const ShortsPlayer = forwardRef<FlatList, ShortsPlayerProps>(
     }, [])
 
     return (
-      <Pressable disabled={loading || isBackgroudState} onPress={handlePlayPause}>
+      <Pressable disabled={loading || isBackgroundState} onPress={handlePlayPause}>
         <View pointerEvents="none">
           <YoutubeIframe
             ref={playerRef}

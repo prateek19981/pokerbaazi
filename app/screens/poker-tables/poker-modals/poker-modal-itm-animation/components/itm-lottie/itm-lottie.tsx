@@ -20,7 +20,7 @@ export const ITMLottie: FC<IITMLottieProps> = (props) => {
   const { animVal, onAnimationAssetsLoaded, table } = props
   const store = useStores()
   const lottieRef = useRef<CustomLottieViewRef>(null)
-  const itmSoundRef = useRef<null | Sound>(null)
+  const itmSoundRef = useRef<Sound>(undefined)
   const loadingState = useRef({
     isLottieLoaded: false,
     isSoundLoaded: false
@@ -51,7 +51,8 @@ export const ITMLottie: FC<IITMLottieProps> = (props) => {
   const loadITMSound = useRef(async () => {
     try {
       if (table?.isSoundAllowed && !store.isAppMinimized) {
-        itmSoundRef.current = await ExpoAudioPlayer.loadAndPlayRemote(SoundAssets.itm.uri, false, false)
+        const soundObject = await ExpoAudioPlayer.loadSound(SoundAssets.itm.uri, false, false)
+        itmSoundRef.current = soundObject?.sound
       }
       loadingState.isSoundLoaded = true
       startITMAnimation()

@@ -66,7 +66,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           trackEventCleverTap(params.eventName, store.AuthStore, params.eventParams || {})
         }
       }
-      store.AudioPlayerStore.setForcePause(params.videoIsPlaying)
+      store.AudioPlayerStore.setPlaying(!params.videoIsPlaying)
 
       if (params.redirectionType) {
         deeplinkNavigate(params)
@@ -93,13 +93,13 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
       trackEventCleverTap(TRACK_EVENTS.HOW_PLAY_POKER_CLICKED, store.AuthStore)
     }
     return () => {
-      store.AudioPlayerStore.setForcePause(false)
+      store.AudioPlayerStore.setPlaying(true)
     }
   }, [])
 
   const CrossIconComponent = () => (
     <CustomTouchableOpacity style={styles.CrossContainer} onPress={navigation.goBack}>
-      <Icon name={'header-cross'} size={24} color={isDarkBg ? colors.palette.white : colors.palette.black00}/>
+      <Icon name={'header-cross'} size={24} color={isDarkBg ? colors.palette.white : colors.palette.black00} />
     </CustomTouchableOpacity>
   )
 
@@ -125,10 +125,10 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           containerStyle={{ backgroundColor: headerColor }}
           backButtonColor={isDarkBg ? colors.palette.white : colors.palette.black00}
           titleColor={isDarkBg ? colors.palette.white : colors.palette.black00}
-          rightComponent={showCross ? <CrossIconComponent/> : undefined}
+          rightComponent={showCross ? <CrossIconComponent /> : undefined}
         />
       )}
-      <StatusBar barStyle={isDarkBg ? 'light-content' : 'dark-content'} translucent={true}/>
+      <StatusBar barStyle={isDarkBg ? 'light-content' : 'dark-content'} translucent={true} />
       <View style={[styles.WebViewContainer, { backgroundColor }]}>
         <ProgressWebView
           ref={webViewRef}
@@ -143,11 +143,11 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           onMessage={handleBrowserMessage}
           style={[styles.WebView, { backgroundColor }]}
           androidLayerType={'hardware'}
-          onLoadEnd={() => setLoading(false) }
-          onLoadError={() => setLoading(false) }
+          onLoadEnd={() => setLoading(false)}
+          onLoadError={() => setLoading(false)}
           allowsFullscreenVideo={true}
           // For media autoplay
-          mediaPlaybackRequiresUserAction={ false }
+          mediaPlaybackRequiresUserAction={false}
           webviewDebuggingEnabled={!Device.isRelease}
           allowsInlineMediaPlayback={true}
           renderLoading={() => null}
@@ -155,7 +155,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
         {
           isLoading
             ? (
-              <LoadProgress visible={true} containerStyle={[styles.BrowserView, { backgroundColor }]}/>
+              <LoadProgress visible={true} containerStyle={[styles.BrowserView, { backgroundColor }]} />
             )
             : null
         }

@@ -59,18 +59,18 @@ const HeaderRightComponent = observer(() => {
           navigation.navigate('CashierAddCash')
         }}
       />
-      <HomeNotificationBell/>
+      <HomeNotificationBell />
     </View>
   )
 })
 
 const HeaderCenterComponent = React.memo(
-  ({ specialThemeAnthemConfig }: { specialThemeAnthemConfig: { enabled: boolean; audioUri: string; audioTitle: string; isLooping: boolean; imageUri: string } }) => {
-    if (specialThemeAnthemConfig?.enabled && specialThemeAnthemConfig.audioUri) {
+  ({ specialThemeAnthemConfigV2 }: { specialThemeAnthemConfigV2: { enabled: boolean; audioUri: string; audioTitle: string; isLooping: boolean; imageUri: string } }) => {
+    if (specialThemeAnthemConfigV2?.enabled && specialThemeAnthemConfigV2.audioUri) {
       return (
         <>
-          <CustomAudio.Player audioUri={specialThemeAnthemConfig.audioUri} isLooping={specialThemeAnthemConfig.isLooping} />
-          <CustomAudio.Progress title={specialThemeAnthemConfig.audioTitle} imageUri={specialThemeAnthemConfig.imageUri} />
+          <CustomAudio.Player audioUri={specialThemeAnthemConfigV2.audioUri} isLooping={specialThemeAnthemConfigV2.isLooping} />
+          <CustomAudio.Progress title={specialThemeAnthemConfigV2.audioTitle} imageUri={specialThemeAnthemConfigV2.imageUri} />
         </>
       )
     } else {
@@ -88,7 +88,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   const { isRefreshing, onRefresh, isLoading } = props
 
-  const { fullHomeConfig, specialThemeAnthemConfig, supportConfig, pslConfig } = store.AppStaticConfigStore
+  const { fullHomeConfig, specialThemeAnthemConfigV2, supportConfig, pslConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
   const { isM0M3User, appLanguage, appSessionCount, userPartiallyBannedStateId } = store.AppStateStore
   const { ftdFeaturedCode } = store.UserStore
@@ -137,10 +137,10 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         true
       )
       !Device.isFull &&
-      trackCustomBranchEvent(TRACK_EVENTS.VIDEO_VIEWED, {
-        VIDEO_NAME: data?.redirectionParams?.extraParams?.title || data?.name,
-        VIDEO_URL: data?.redirectionParams?.redirectionUrl
-      })
+        trackCustomBranchEvent(TRACK_EVENTS.VIDEO_VIEWED, {
+          VIDEO_NAME: data?.redirectionParams?.extraParams?.title || data?.name,
+          VIDEO_URL: data?.redirectionParams?.redirectionUrl
+        })
     }
 
     const bannerName = isHeader ? 'Section header' : data.name || ''
@@ -174,7 +174,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   }
 
   const onPSLFloatingButtonPress = useRef((homePSLIndex: number): void => {
-    homeScrollRef.current?.scrollToIndex?.({index: homePSLIndex, viewPosition: 0.5 })
+    homeScrollRef.current?.scrollToIndex?.({ index: homePSLIndex, viewPosition: 0.5 })
   }).current
 
   const checkPSLWidgetFocus = useRef((posY: number, layoutHeight: number) => {
@@ -228,7 +228,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       return null
     }
 
-    if (item.stateIds && !item.stateIds.includes(userPartiallyBannedStateId)){
+    if (item.stateIds && !item.stateIds.includes(userPartiallyBannedStateId)) {
       return null
     }
 
@@ -251,17 +251,18 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       <Reanimated.View style={[styles.HeaderBackground, headerAnimatedStyle]} />
       <ScreenHeader
         rightComponent={<HeaderRightComponent />}
-        centerComponent={<HeaderCenterComponent specialThemeAnthemConfig={specialThemeAnthemConfig} />}
+        centerComponent={<HeaderCenterComponent specialThemeAnthemConfigV2={specialThemeAnthemConfigV2} />}
         avatarImage={avatarImage}
-        activeAvatar= {activeAvatar}
+        activeAvatar={activeAvatar}
         avatarExternalImage={avatarExternalImage}
         containerStyle={styles.HeaderContainer}
-        showUsername={!specialThemeAnthemConfig?.enabled}
-        leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
+        showUsername={true}
+        isSpecialThemeEnabled={specialThemeAnthemConfigV2?.enabled}
+        leftContainerStyle={specialThemeAnthemConfigV2?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
         barStyle={isDark ? 'light-content' : 'dark-content'}
       />
     </View>
-  ), [avatarImage, activeAvatar, avatarExternalImage, specialThemeAnthemConfig?.enabled, isDark])
+  ), [avatarImage, activeAvatar, avatarExternalImage, specialThemeAnthemConfigV2?.enabled, isDark])
 
   return (
     <View style={styles.ImageContainer}>
@@ -288,9 +289,9 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
                 keyExtractor={keyExtractor}
                 onScrollToIndexFailed={onScrollToIndexFailed}
               />
-              {showSupportButtonHome ? <ContactSupportMenu isCallEnabled={supportCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible}/> : null}
-              <HomeScreenNudges onMissionNudgePress={onMissionNudgePress}/>
-              {isFloatingButtonEnabled ? <HomeFloatingPSLButton onPress={onPSLFloatingButtonPress}/> : null}
+              {showSupportButtonHome ? <ContactSupportMenu isCallEnabled={supportCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible} /> : null}
+              <HomeScreenNudges onMissionNudgePress={onMissionNudgePress} />
+              {isFloatingButtonEnabled ? <HomeFloatingPSLButton onPress={onPSLFloatingButtonPress} /> : null}
             </>
           )
       }

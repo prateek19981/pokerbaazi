@@ -21,7 +21,7 @@ export const BubbleLottie: FC<IBubbleLottieProps> = (props) => {
   const { animVal, onAnimationAssetsLoaded, onLottieFailure, table } = props
   const store = useStores()
   const lottieRef = useRef<CustomLottieViewRef>(null)
-  const bubbleSoundRef = useRef<null | Sound>(null)
+  const bubbleSoundRef = useRef<Sound>(undefined)
   const loadingState = useRef({
     isLottieLoaded: false,
     isSoundLoaded: false
@@ -52,7 +52,8 @@ export const BubbleLottie: FC<IBubbleLottieProps> = (props) => {
   const loadBubbleSound = useRef(async (): Promise<void> => {
     try {
       if (table?.isSoundAllowed && !store.isAppMinimized) {
-        bubbleSoundRef.current = await ExpoAudioPlayer.loadAndPlayRemote(SoundAssets.bubblePhase.uri, false, false)
+        const soundObject = await ExpoAudioPlayer.loadSound(SoundAssets.bubblePhase.uri, false, false)
+        bubbleSoundRef.current = soundObject?.sound
       }
       loadingState.isSoundLoaded = true
       startITMAnimation()

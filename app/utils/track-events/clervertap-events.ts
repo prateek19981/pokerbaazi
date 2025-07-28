@@ -52,12 +52,14 @@ export const trackEventCleverTap = async (eventName: string, authDetails: any, e
   facebookEvent && trackCustomEventFB(eventName, authDetails, extraParams)
 }
 
-export const trackEventCleverTapWithJustExtraParams = (eventName: string, authDetails: any, extraParams: any = {}, firebaseEvent = true, plotlineEvent = false) => {
+export const trackEventCleverTapWithJustExtraParams = (eventName: string, authDetails: any, extraParams: any = {}, firebaseEvent = true, plotlineEvent = false, facebookEvent = false) => {
   Logger.log(`CleverTapEvents::trackEventCleverTapWithJustExtraParams - eventName: ${eventName}`)
 
   CleverTap.recordEvent(eventName, extraParams)
   firebaseEvent && trackCustomEventFirebaseWithJustEventData(eventName, authDetails, extraParams)
   plotlineEvent && trackPlotlineEvent(eventName, extraParams)
+  facebookEvent && trackCustomEventFB(eventName, authDetails, extraParams)
+
 }
 
 export const trackClevertapScreenViewedEvent = (eventName: string, authDetails: any, extraParams: any = {}, firebaseEvent = true) => {

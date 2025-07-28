@@ -296,10 +296,9 @@ export const PokerTvVideoDetails: React.FC<PokerTvVideoDetailsProps> = observer(
     navigation.dispatch(pushAction)
   }
 
-  const stopAppLaunchSound = async (): Promise<void> => {
+  const stopAppLaunchSound = (): void => {
     try {
-      ExpoAudioPlayer.stop()
-      await ExpoAudioPlayer.stopAllLocalSounds()
+      ExpoAudioPlayer.pauseAllSounds()
     } catch (e) {
       Logger.log('Error in stopping audio', JSON.stringify(e))
     }

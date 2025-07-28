@@ -5,7 +5,7 @@ import Reanimated, { runOnJS, useAnimatedScrollHandler, useSharedValue } from 'r
 import { observer } from 'mobx-react-lite'
 
 import { CardView, ContactSupportMenu, CustomImage, CustomText, CustomTouchableOpacity, HeaderAddCashButton, Icon, IconAvatar, PulsatingDot, ScreenHeader, Switch, CustomPressable, CustomImageBackground } from '@components'
-import { Device, images, parseBool, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { Device, images, parseBool, TRACK_EVENTS, trackEventCleverTap, trackEventCleverTapWithJustExtraParams } from '@utils'
 import { palette, useTheme } from '@theme'
 import { config } from '@config'
 import { useStores } from '@models'
@@ -48,6 +48,7 @@ const RightComponent = observer(({ item }: MenuComponentType) => {
   const onToggleSwitchHandler = (value: boolean, item: { key: string }): void => {
     if (item.key === 'play-app-music') {
       store.AudioPlayerStore.setPlayOnLaunch(value)
+      trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.APP_HOMEPAGE_MUSIC_CONTROL, { state: value ? 'active' : 'inactive' })
     }
   }
 
@@ -167,7 +168,7 @@ const ProfileSection = observer(({ menuSection, handleNavigate }: MenuComponentT
         <CustomImageBackground source={aicMemberData?.aicActiveMember ? getImage('image_aic_more_bg') : null} style={styles.ProfileAicContainer} resizeMode='stretch'>
           <View style={styles.ProfileAvatarInformationContainer}>
             <View style={styles.ProfileAvatarContainer}>
-              <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} showAic={aicMemberData?.aicActiveMember}/>
+              <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} showAic={aicMemberData?.aicActiveMember} />
             </View>
             <View style={styles.ProfileInformationContainer}>
               <CustomText style={styles.UserNickName}>{userNickname}</CustomText>
@@ -219,7 +220,7 @@ export const AppSettingsMain = observer(() => {
         }
       ])
     } else if (item.key === 'poker-school' && Device.isAndroid) {
-      Linking.openURL(item.navigationParams.uri).then(() => { })
+      Linking.openURL(item.navigationParams.uri).then(() => {})
     } else if (item.navigateTo) {
       if (item.key === 'responsible-gaming') {
         trackEventCleverTap(TRACK_EVENTS.RG_SECTION_CLICKED, store.AuthStore, { source: 'more-settings' })
@@ -258,7 +259,7 @@ export const AppSettingsMain = observer(() => {
               <HeaderAddCashButton />
             )
             : (
-              <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree}/>
+              <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} />
             )
         }
         centerComponent={<></>}

@@ -55,7 +55,7 @@ const PokerTVSeriesGroupTitle: React.FC<{ title: string; scrollY: SharedValue<nu
 }
 const tabs: TabItem[] = [
   { name: POKER_TV_SERIES_LISTING_TABS.videos.name, label: POKER_TV_SERIES_LISTING_TABS.videos.label },
-  { name: POKER_TV_SERIES_LISTING_TABS.shorts.name, label: POKER_TV_SERIES_LISTING_TABS.shorts.label },
+  { name: POKER_TV_SERIES_LISTING_TABS.shorts.name, label: POKER_TV_SERIES_LISTING_TABS.shorts.label }
 ]
 export const PokerTvSeriesGroup: React.FC<PokerTvSeriesGroupProps> = observer((props) => {
   const { groupId, title = '', groupType = 'category', from = 'poker_tv', tab = 'VideosSeries', defaultSeriesId, defaultSubSeriesId } = props.route.params || {}
@@ -158,8 +158,7 @@ export const PokerTvSeriesGroup: React.FC<PokerTvSeriesGroupProps> = observer((p
 
   const stopAppLaunchSound = async (): Promise<void> => {
     try {
-      await ExpoAudioPlayer.stop()
-      await ExpoAudioPlayer.stopAllLocalSounds()
+      await ExpoAudioPlayer.pauseAllSounds()
     } catch (e) {
       Logger.log('Error in stopping audio', JSON.stringify(e))
     }
@@ -215,62 +214,68 @@ export const PokerTvSeriesGroup: React.FC<PokerTvSeriesGroupProps> = observer((p
 
   return (
     <CustomView style={styles.ScreenContainer}>
-      {isLoading ? (
-        <ListingGroupLoader />
-      ) : !groupData?.id ? (
-        store?.PokerTvStore?.hasInternet ? (
-          <PokerTvError buttonTitle={translate('pokerTv.reload')} onPress={reloadData} showHeader={true} />
-        ) : (
-          <PokerTvNetworkError onRetry={reloadData} />
+      {isLoading
+        ? (
+          <ListingGroupLoader />
         )
-      ) : (
-        <>
-          {seriesId && subSeriesId
-            ? (
-              <CustomView style={styles.ScreenContainer}>
-                <ReanimatedScrollView onScroll={onScroll} style={styles.ScreenContainer} contentContainerStyle={styles.ContentContainerStyle}>
-                  <PokerTvSeriesGroupTopBanner
-                    setIsSubseriesModalVisible={setIsSubseriesModalVisible}
-                    title={String(groupData?.name) || title}
-                    groupId={Number(groupData?.id) || groupId}
-                    defaultSubSeriesId={defaultSubSeriesIdForShare}
-                    tab={selectedTab.name}
-                    groupData={groupData}
-                    groupType={groupType}
-                    selectedSeries={selectedSeries}
-                    shouldAutoPause={shouldAutoPause}
-                    hasLiked={groupData?.hasLiked}
-                    totalLikeCount={groupData?.likeCount}
-                    fallbackShareLink={groupData?.url}
-                  />
-                  <CustomView>
-                    <TabBarTabs groupType={groupType} tabs={tabs} onPressTab={onPressTabs} selectedIndex={tabSelectedIndex} />
-                    <PokerTvSeriesGroupTabScreens
-                      setDefaultSubSeriesIdForShare={setDefaultSubSeriesIdForShare}
-                      tabName={selectedTab.name}
-                      groupName={String(groupData?.name) || title}
-                      groupId={groupId}
-                      groupType={groupType}
-                      section={from}
-                      seriesId={seriesId}
-                      subSeriesId={subSeriesId}
-                    />
+        : !groupData?.id
+          ? (
+            store?.PokerTvStore?.hasInternet
+              ? (
+                <PokerTvError buttonTitle={translate('pokerTv.reload')} onPress={reloadData} showHeader={true} />
+              )
+              : (
+                <PokerTvNetworkError onRetry={reloadData} />
+              )
+          )
+          : (
+            <>
+              {seriesId && subSeriesId
+                ? (
+                  <CustomView style={styles.ScreenContainer}>
+                    <ReanimatedScrollView onScroll={onScroll} style={styles.ScreenContainer} contentContainerStyle={styles.ContentContainerStyle}>
+                      <PokerTvSeriesGroupTopBanner
+                        setIsSubseriesModalVisible={setIsSubseriesModalVisible}
+                        title={String(groupData?.name) || title}
+                        groupId={Number(groupData?.id) || groupId}
+                        defaultSubSeriesId={defaultSubSeriesIdForShare}
+                        tab={selectedTab.name}
+                        groupData={groupData}
+                        groupType={groupType}
+                        selectedSeries={selectedSeries}
+                        shouldAutoPause={shouldAutoPause}
+                        hasLiked={groupData?.hasLiked}
+                        totalLikeCount={groupData?.likeCount}
+                        fallbackShareLink={groupData?.url}
+                      />
+                      <CustomView>
+                        <TabBarTabs groupType={groupType} tabs={tabs} onPressTab={onPressTabs} selectedIndex={tabSelectedIndex} />
+                        <PokerTvSeriesGroupTabScreens
+                          setDefaultSubSeriesIdForShare={setDefaultSubSeriesIdForShare}
+                          tabName={selectedTab.name}
+                          groupName={String(groupData?.name) || title}
+                          groupId={groupId}
+                          groupType={groupType}
+                          section={from}
+                          seriesId={seriesId}
+                          subSeriesId={subSeriesId}
+                        />
+                      </CustomView>
+                      <FooterComponent from={from} groupData={groupData} groupType={groupType} groupId={groupId} />
+                    </ReanimatedScrollView>
+                    <Animated.View style={[styles.InititalHeaderStyles, animatedHeaderBackgroundStyle]}>
+                      <ScreenHeader
+                        centerComponent={<PokerTVSeriesGroupTitle scrollY={scrollY} title={String(groupData?.name) || title} />}
+                        containerStyle={styles.ScreenHeaderContainerStyles}
+                      />
+                    </Animated.View>
                   </CustomView>
-                  <FooterComponent from={from} groupData={groupData} groupType={groupType} groupId={groupId} />
-                </ReanimatedScrollView>
-                <Animated.View style={[styles.InititalHeaderStyles, animatedHeaderBackgroundStyle]}>
-                  <ScreenHeader
-                    centerComponent={<PokerTVSeriesGroupTitle scrollY={scrollY} title={String(groupData?.name) || title} />}
-                    containerStyle={styles.ScreenHeaderContainerStyles}
-                  />
-                </Animated.View>
-              </CustomView>
-            )
-            : (
-              <PokerTvError />
-            )}
-        </>
-      )}
+                )
+                : (
+                  <PokerTvError />
+                )}
+            </>
+          )}
       {!!groupData?.id && (
         <SubseriesModalComponent
           isVisible={isSubseriesModalVisible}

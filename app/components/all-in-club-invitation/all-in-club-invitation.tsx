@@ -1,4 +1,4 @@
-import { getAvatarIcon, getImage, Lotties } from '@assets'
+import { getAvatarIcon, getImage, Lotties, SoundAssets } from '@assets'
 import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { Icon } from '@baazi-games/rn-icomoon'
 import { AicBenefitsModalType } from '@constants'
@@ -7,7 +7,6 @@ import { useNavigation } from '@react-navigation/native'
 import { AicBenefitsResponse } from '@screens'
 import { colors } from '@theme'
 import { Device, ExpoAudioPlayer, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { Audio } from 'expo-av'
 import { observer } from 'mobx-react-lite'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { LayoutChangeEvent, ScrollView } from 'react-native'
@@ -31,6 +30,7 @@ import { GradientText } from '../gradient-text'
 import { IconAvatar } from '../icon-avatar'
 import { AICBenefits } from './aic-benefits'
 import { makeStyles } from './all-in-club-invitation.styles'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 const INVITATION_TYPE = {
   ADMIN: 'system',
@@ -85,7 +85,6 @@ export const AllInClubInvitation: React.FC = observer(() => {
     scrollViewRef?.current?.scrollTo({ x: 0, y: benefitsOffset.current.y + benefitsOffset.current.height + 230, animated: true })
   }
 
-  const soundRef = useRef<null | Audio.Sound>(null)
   const onModalClose = (): void => {
     updateShowInviteModal(false)
     deleteAicInviteData()
@@ -247,14 +246,14 @@ export const AllInClubInvitation: React.FC = observer(() => {
     })
   }
 
-  const loadBackgroundAudio = useCallback(async (): Promise<void> => {
+  const loadBackgroundAudio = useCallback((): void => {
     try {
-      soundRef.current = await ExpoAudioPlayer.loadLocalAudio(require('./assets/aic-invite.mp3'), false)
-      await soundRef.current.playAsync()
+      ExpoAudioPlayer.loadSound(SoundAssets.aicInvite.uri, true)
     } catch (error) {
-      console.error('Error loading background audio, retrying...', error)
+      Logger.error('AllInClubInvitation::loadBackgroundAudio - Error loading background audio, retrying...', error)
     }
   }, [])
+
   const fetchBenefitData = async (): Promise<void> => {
     const result = await getAicBenefits()
     result && setBenefitsData(result)

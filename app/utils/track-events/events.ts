@@ -777,6 +777,9 @@ export const TRACK_EVENTS = {
   MY_TICKETS_REFUND_ACTION_CLICKED: 'ticket_refund_action_clicked',
   MY_TICKETS_DETAILS_OTHER_TOURNAMENT_CLICKED: 'ticket_details_other_tournament_clicked',
 
+  APP_HOMEPAGE_MUSIC: 'app_homepage_music',
+  APP_HOMEPAGE_MUSIC_CONTROL: 'app_homepage_music_control',
+
   ...PERSONALISED_TARGET_EVENTS,
   ...PERSONALISED_TARGET_EVENTS_V2,
   ...TRUECALLER_EVENTS,

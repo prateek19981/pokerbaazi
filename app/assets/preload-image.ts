@@ -119,6 +119,8 @@ export const APP_LAUNCH_PRELOAD_REMOTE_IMAGES: { [s: string]: ImageType[] } = {
     'aic_power_up_avatar_ring',
     'aic_self_power_up_border',
     'aic_power_up_glow',
-    'aic_power_up_rocket'
+    'aic_power_up_rocket',
+    'image_play_icon_black',
+    'image_pause_icon_black'
   ]
 }

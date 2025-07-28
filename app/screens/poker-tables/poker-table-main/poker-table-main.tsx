@@ -207,7 +207,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       store.setIsTableOpening(false)
       store.PokerTables.setOpenTablesInProgress(true)
 
-      store.AudioPlayerStore.setForcePause(true)
+      store.AudioPlayerStore.setPlaying(false)
 
       const openTableIds = props?.route?.params?.openTableIds?.filter((id) => id) || []
       ErrorHandler.addBreadcrumb(`PokerTableMain::OPENING_TABLES, roomIds:  ${openTableIds.map((id) => id.roomId).join(', ')}`)
@@ -228,7 +228,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       }
 
       return (): void => {
-        store.AudioPlayerStore.setForcePause(false)
+        store.AudioPlayerStore.setPlaying()
       }
     }, [props?.route?.params?.openTableIds])
   )

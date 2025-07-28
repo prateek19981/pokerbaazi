@@ -1,4 +1,3 @@
-import { Device } from '@baazi-games/rn-utils-device/index'
 import {
   CustomImage,
   CustomImageBackground, CustomLinearGradient,
@@ -15,9 +14,9 @@ import { observer } from 'mobx-react-lite'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Image, View } from 'react-native'
 import { styles } from './trophy-events.styles'
-import { ExpoAudioPlayer, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { Audio } from 'expo-av'
-import { getImage } from '@assets'
+import { ExpoAudioPlayer, TRACK_EVENTS, trackEventCleverTap, Sound } from '@utils'
+import { getImage, SoundAssets } from '@assets'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 interface trophyListType {
   tournamentName: string
@@ -30,25 +29,26 @@ export const TrophyEvents = observer(() => {
   const [isLoading, setIsLoading] = useState(true)
   const isFocused = useIsFocused()
 
-  const soundRef = useRef<null | Audio.Sound>(null)
+  const soundRef = useRef<Sound>(undefined)
+
+  const clearSound = async (): Promise<void> => {
+    if (soundRef.current) {
+      await soundRef.current.stopAsync()
+      await soundRef.current.unloadAsync()
+    }
+  }
 
   const loadBackgroundAudio = useCallback(async () => {
     try {
-      if (soundRef.current) {
-        await soundRef.current.unloadAsync().catch(() => {}) // Catch errors
-      }
-
-      soundRef.current = await ExpoAudioPlayer.loadLocalAudio(require('../trophy-and-cabinets/assets/bg-music.mp3'), true)
-      await soundRef.current.setIsLoopingAsync(true)
-      await soundRef.current.setVolumeAsync(0.08)
-      await soundRef.current.playAsync()
+      const soundObject = await ExpoAudioPlayer.loadSound(SoundAssets.trophyCabinetBgMusic.uri, true, true, { volume: 0.08 })
+      soundRef.current = soundObject?.sound
     } catch (error) {
-      console.error('Error loading background audio, retrying...', error)
+      Logger.error('TrophyEvents::loadBackgroundAudio - Error loading background audio, retrying...', error)
 
       // Prevent infinite retry loops by limiting retries
       setTimeout(() => {
         if (isFocused) {
-          loadBackgroundAudio().catch(() => {})
+          loadBackgroundAudio()
         }
       }, 1000)
     }
@@ -56,13 +56,9 @@ export const TrophyEvents = observer(() => {
 
   useEffect(() => {
     if (isFocused) {
-      loadBackgroundAudio().catch(() => {})
-    }
-    return () => {
-      if (soundRef.current) {
-        soundRef.current.stopAsync().catch(() => {}) // Prevent unhandled promise rejection
-        soundRef.current.unloadAsync().catch(() => {}) // Prevent unhandled promise rejection
-      }
+      loadBackgroundAudio()
+    } else {
+      clearSound()
     }
   }, [isFocused])
 
@@ -80,7 +76,7 @@ export const TrophyEvents = observer(() => {
   const trophyList: trophyListType[] = allTrophies.marquee
   const featuredList: trophyListType[] = allTrophies.featured
 
-  const onPressTournamentLobby = () => {
+  const onPressTournamentLobby = (): void => {
     trackEventCleverTap(TRACK_EVENTS.TROPHY_VISIT_TOURNAMENT_LOBBY_CLICKED, StoreRef.store?.AuthStore)
     navigation.navigate('HomeTourney', { shouldGoBack: true })
   }
@@ -119,7 +115,7 @@ export const TrophyEvents = observer(() => {
                     <CustomImage source={getImage('golden_streak')} style={styles.GoldenStreakRotated} />
                   </CustomView>
                   <View style={styles.BoxContainer}>
-                    {trophyList.map((trophy, key) => (
+                    {trophyList.map((trophy) => (
                       <View key={`marquee-box-${trophy?.tournamentName}`} style={styles.Box}>
                         <CustomImage source={getImage('trophy_image_box')} style={styles.BoxImage} />
                         <CustomView style={styles.BoxImageContainer}>
@@ -139,7 +135,7 @@ export const TrophyEvents = observer(() => {
                     <CustomImage source={getImage('golden_streak')} style={styles.GoldenStreakRotated} />
                   </CustomView>
                   <View style={styles.BoxContainer}>
-                    {featuredList.map((trophy, key) => (
+                    {featuredList.map((trophy) => (
                       <View key={`featured-box-${trophy?.tournamentName}`} style={styles.Box}>
                         <CustomImage source={getImage('trophy_image_box')} style={styles.BoxImage} />
                         <CustomView style={styles.BoxImageContainer}>

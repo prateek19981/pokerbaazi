@@ -45,7 +45,7 @@ import { sessionConfig } from './session-config'
 import { snowfallConfig } from './snowfall-config'
 import { socialMediaConfig } from './social-media-config'
 import { specialSeriesConfig } from './special-series-config'
-import { specialThemeAnthemConfig } from './special-theme-anthem-config'
+import { specialThemeAnthemConfigV2 } from './special-theme-anthem-config'
 import { splashThePotConfig } from './splash-the-pot-config'
 import { festivitiesConfig } from './festivities-config'
 import { statesConfig } from './states-config'
@@ -186,7 +186,7 @@ export const AppStaticConfigData = {
   snowfallConfig,
   socialMediaConfig,
   specialSeriesConfig,
-  specialThemeAnthemConfig,
+  specialThemeAnthemConfigV2,
   superHoldemGameConfig,
   supportConfig,
   throwableConfig,
@@ -482,7 +482,7 @@ export const AppStaticConfigModel = types
     snowfallConfig: types.frozen(AppStaticConfigData.snowfallConfig),
     socialMediaConfig: types.frozen(AppStaticConfigData.socialMediaConfig),
     specialSeriesConfig: types.frozen(AppStaticConfigData.specialSeriesConfig),
-    specialThemeAnthemConfig: types.frozen(AppStaticConfigData.specialThemeAnthemConfig),
+    specialThemeAnthemConfigV2: types.frozen(AppStaticConfigData.specialThemeAnthemConfigV2),
     superHoldemGameConfig: types.frozen(AppStaticConfigData.superHoldemGameConfig),
     supportConfig: types.frozen(AppStaticConfigData.supportConfig),
     throwableConfig: types.frozen(AppStaticConfigData.throwableConfig),

@@ -5,15 +5,15 @@ import { Audio, InterruptionModeIOS } from 'expo-av'
 
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { ExpoAudioPlayer, images } from '@utils'
+import { ExpoAudioPlayer, images, SoundObject, TRACK_EVENTS, trackEventCleverTapWithJustExtraParams } from '@utils'
 
 import { CircularProgress } from '../circular-progress'
-import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { CustomImage, CustomPressable, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { makeStyles } from './audio-player-component.style'
 
 interface MusicPlaceholderProps {
-  audioUri: string,
+  audioUri: string
   isLooping?: boolean
 }
 
@@ -25,52 +25,58 @@ export const PlayerComponent = observer(forwardRef((props: MusicPlaceholderProps
 
   const { shouldPlayAudio, playOnLaunch } = store.AudioPlayerStore
 
+  const audioRef = useRef<SoundObject>(undefined)
   const isLoaded = useRef(false)
   const isPlayingAudio = useRef(false)
 
-  const playAudio = useRef(ExpoAudioPlayer.play).current
+  const playAudio = useRef(() => ExpoAudioPlayer.playSound(audioUri)).current
 
-  const pauseAudio = useRef(ExpoAudioPlayer.pause).current
+  const pauseAudio = useRef(() => ExpoAudioPlayer.pauseSound(audioUri)).current
 
-  const stopAudio = useRef(ExpoAudioPlayer.stop).current
+  const stopAudio = useRef(() => ExpoAudioPlayer.stopSound(audioUri)).current
 
-  const loadAudio = async (audioUrl) => {
-    const result = await ExpoAudioPlayer.load(audioUrl, isLooping)
-    if (result.isLoaded && isPlayingAudio.current) {
+  const loadAudio = async (audioUrl: string): Promise<void> => {
+    audioRef.current = await ExpoAudioPlayer.loadSound(audioUrl, false, isLooping, { volume: 0.3 })
+    const status = audioRef.current?.status
+    if (status?.isLoaded && audioRef.current && isPlayingAudio.current) {
       isLoaded.current = true
-      store.AudioPlayerStore.setTotalDuration(result.durationMillis)
+      store.AudioPlayerStore.setTotalDuration(status.durationMillis || 0)
       playAudio()
     }
   }
 
-  const setProgressListener = () => {
-    ExpoAudioPlayer.setProgressListener((progress) => {
-      if (progress.didJustFinish) {
-        stopAudio()
-        store.AudioPlayerStore.setCurrentTime(0)
-        store.AudioPlayerStore.setPlaying(false)
-      } else {
-        store.AudioPlayerStore.setCurrentTime(progress.positionMillis)
+  const setProgressListener = (): void => {
+    audioRef.current?.sound?.setOnPlaybackStatusUpdate((progress) => {
+      if (progress.isLoaded) {
+        if (progress.didJustFinish) {
+          stopAudio()
+          store.AudioPlayerStore.setCurrentTime(0)
+          store.AudioPlayerStore.setPlaying(false)
+        } else {
+          store.AudioPlayerStore.setCurrentTime(progress.positionMillis)
+        }
       }
     })
   }
 
-  const removeProgressListener = () => {
-    ExpoAudioPlayer.removeProgressListener()
+  const removeProgressListener = (): void => {
+    ExpoAudioPlayer.removeSoundProgressListener(audioUri)
   }
 
   useEffect(() => {
-    if (shouldPlayAudio && audioUri) {
-      isPlayingAudio.current = true
-      isLoaded.current ? playAudio() : loadAudio(audioUri)
-      setProgressListener()
-    } else {
-      isPlayingAudio.current = false
-      if (isLoaded.current) {
-        pauseAudio()
-        removeProgressListener()
+    (async (): Promise<void> => {
+      if (shouldPlayAudio && audioUri) {
+        isPlayingAudio.current = true
+        isLoaded.current ? playAudio() : await loadAudio(audioUri)
+        setProgressListener()
+      } else {
+        isPlayingAudio.current = false
+        if (isLoaded.current) {
+          pauseAudio()
+          removeProgressListener()
+        }
       }
-    }
+    })()
   }, [shouldPlayAudio, audioUri])
 
   useEffect(() => {
@@ -78,7 +84,7 @@ export const PlayerComponent = observer(forwardRef((props: MusicPlaceholderProps
       store.AudioPlayerStore.setPlaying(true)
     }
 
-    return () => {
+    return (): void => {
       removeProgressListener()
       store.AudioPlayerStore.setPlaying(false)
       store.AudioPlayerStore.setCurrentTime(0)
@@ -107,13 +113,15 @@ export const ProgressComponent = observer((props: ProgressComponentProps) => {
   const styles = makeStyles(colors)
 
   const { type = 'mini', title = 'POKER', imageUri, onPress } = props
-  const { isPlaying, totalDuration, currentTime } = store.AudioPlayerStore
+  const { isPlaying, playOnLaunch, totalDuration, currentTime } = store.AudioPlayerStore
 
   const isMiniPlayer = type === 'mini'
 
   const animatedCircularRef = useRef(null)
 
-  const togglePlayingStatus = () => {
+  const togglePlayingStatus = (): void => {
+    trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.APP_HOMEPAGE_MUSIC, { state: isPlaying ? 'pause' : 'play' })
+    store.AudioPlayerStore.setHardAction(!isPlaying)
     store.AudioPlayerStore.setPlaying(!isPlaying)
   }
 
@@ -121,30 +129,30 @@ export const ProgressComponent = observer((props: ProgressComponentProps) => {
     animatedCircularRef.current?.animate((currentTime / totalDuration) * 100, 1, Easing.quad)
   }, [currentTime, totalDuration])
 
+  useEffect(() => {
+    store.AudioPlayerStore.setPlaying(playOnLaunch)
+  }, [])
+
   if (isMiniPlayer) {
     return (
-      <View style={styles.ContainerMini}>
-        <CustomTouchableOpacity onPress={togglePlayingStatus} style={styles.CircularWrapper}>
-          <View style={styles.MusicControlButton}>
-            <CustomImage
-              source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon']}
-              style={styles.MusicControlIcon}
-              contentFit={'contain'}
-            />
-          </View>
+      <CustomPressable onPress={onPress || togglePlayingStatus} style={styles.ContainerMini}>
+        <View style={styles.CircularWrapper}>
+          <CustomImage
+            source={images[isPlaying ? 'image_pause_icon_black' : 'image_play_icon_black']}
+            style={styles.MusicControlIcon}
+            contentFit={'contain'}
+          />
           <CircularProgress
             ref={animatedCircularRef}
-            size={14}
+            size={10}
             width={2}
             value={0}
-            tintColor={colors.palette.orange}
+            tintColor={colors.palette.blue06}
             backgroundColor={colors.palette.whiteO1}
           />
-        </CustomTouchableOpacity>
-        <CustomTouchableOpacity hitSlop={styles.HitSlopText} onPress={onPress}>
-          <CustomText style={styles.TitleTextMini}>{title}</CustomText>
-        </CustomTouchableOpacity>
-      </View>
+        </View>
+        <CustomText style={styles.TitleTextMini}>{title}</CustomText>
+      </CustomPressable>
     )
   } else {
     return (
@@ -177,5 +185,5 @@ export const CustomAudio = {
 
 CustomAudio.Manager.setAudioModeAsync({
   playsInSilentModeIOS: false,
-  interruptionModeIOS: InterruptionModeIOS.MixWithOthers,
+  interruptionModeIOS: InterruptionModeIOS.MixWithOthers
 })

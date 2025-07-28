@@ -1,4 +1,6 @@
 export const homeMusicConfig = {
-  enabled: true,
-  audioUrl: 'https://media.pokerbaazicdn.com/web/NPS_Final.mp3'
+  enabled: false,
+  audioUrl: 'https://media.pokerbaazicdn.com/web/NPS_Final.mp3',
+  loop: false,
+  autoPlay: true
 }
