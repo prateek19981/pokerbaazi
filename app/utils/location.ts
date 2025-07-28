@@ -1,3 +1,4 @@
+import { ErrorHandler } from '@services'
 import { checkLocationPermission } from './permission-generic'
 import Geolocation from '@react-native-community/geolocation'
 
@@ -11,6 +12,7 @@ export const checkLocationAndGetLatLong = (): Promise<{ latitude: number; longit
             resolve({ latitude, longitude, permissionBlocked: false })
           },
           (error) => {
+            ErrorHandler.addBreadcrumb(`checkLocationAndGetLatLong Geolocation.getCurrentPosition, error: ${JSON.stringify(error)}`)
             resolve({ latitude: 0, longitude: 0, permissionBlocked: false })
           },
           { enableHighAccuracy: false, timeout: 10000 }
@@ -23,6 +25,7 @@ export const checkLocationAndGetLatLong = (): Promise<{ latitude: number; longit
 
       checkLocationPermission(granted, blocked)
     } catch (error) {
+      ErrorHandler.addBreadcrumb(`checkLocationAndGetLatLong, catch error: ${JSON.stringify(error)}`)
       resolve({ latitude: 0, longitude: 0, permissionBlocked: false })
     }
   })

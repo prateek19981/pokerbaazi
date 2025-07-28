@@ -316,10 +316,16 @@ const authSessionActions = (self: any) => ({
       latitude: latitude,
       longitude: longitude
     }
+    ErrorHandler.addBreadcrumb(`AuthStore::setLatLongOnTheServer, Sending request permissionBlocked=${self.permissionBlocked}, params: ${JSON.stringify(params)}`)
 
     const latLongAPIRes = yield Api.gameLoginLocationLatLongCheck(params)
 
     ErrorHandler.addBreadcrumb(`AuthStore::setLatLongOnTheServer, data: ${JSON.stringify(latLongAPIRes)}`)
+
+    if (latitude === 0 || longitude === 0){
+      const error = new Error('AuthStore::setLatLongOnTheServer, with zero lat/long ,data: ' + JSON.stringify(latLongAPIRes))
+      ErrorHandler.error(error, 'setLatLongOnTheServer with zero lat/long')
+    }
 
     if (latLongAPIRes?.kind === 'ok') {
       const {
@@ -379,9 +385,15 @@ const authSessionActions = (self: any) => ({
         isLocationRequired = false,
         state = '',
         stateId = 0,
-        bannedType = ''
+        bannedType = '',
+        errorCode = ''
       } = locationResult?.msg || {}
 
+      if (errorCode === 'PAC0422120'){
+        console.log('errorCodeerrorCodeerrorCodeerrorCodeerrorCode', errorCode)
+        const error = new Error('AuthStore::checkFraudUser, data: ' + JSON.stringify(locationResult))
+        ErrorHandler.error(error, 'checkFraudUser:: PAC0422120')
+      }
       self.isLocationRequired = isLocationRequired
       if ((!isDeviceParamsAllowed || bannedType === BannedType.HARD) && !isLocationRequired){
         self.bannedType = bannedType
