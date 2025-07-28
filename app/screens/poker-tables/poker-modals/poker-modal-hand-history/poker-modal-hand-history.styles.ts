@@ -4,6 +4,8 @@ import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { TOURNEY_MODAL_WIDTH } from '../constants'
 
+const GAME_TYPE_BADGE_HEIGHT = 20
+
 export const styles = StyleSheet.create({
   ModalContainer: {
     flex: 1,
@@ -76,6 +78,11 @@ export const styles = StyleSheet.create({
 
   StakeContainer: {
     width: '50%'
+  } as ViewStyle,
+
+  StakeContentContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
   } as ViewStyle,
 
   StakeText: {
@@ -202,6 +209,29 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: colors.palette.black0E1
-  } as ViewStyle
+  } as ViewStyle,
+
+  GameTypeBadge: {
+    paddingHorizontal: 6,
+    marginLeft: 6,
+    height: GAME_TYPE_BADGE_HEIGHT,
+    borderRadius: 4,
+    borderCurve: 'continuous',
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  FakeGameTypeBadge: {
+    height: GAME_TYPE_BADGE_HEIGHT
+  } as ViewStyle,
+
+  GameTypeBadgeText: {
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.medium,
+    textTransform: 'uppercase'
+  } as TextStyle
 
 })

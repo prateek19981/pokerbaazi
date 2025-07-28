@@ -13,9 +13,15 @@ import React, {
 } from 'react'
 import { View } from 'react-native'
 import { CustomFastText, CustomImage, CustomTouchableOpacity, GenericErrorLottie, LoadProgressV2, SwipeModal } from '@components'
-import { GameVariants, RAISE_A_BUG_NAVIGATION_FROM } from '@constants'
+import { GameVariantColorPresets, GameVariants, RAISE_A_BUG_NAVIGATION_FROM } from '@constants'
 import { PokerTableType, useStores } from '@models'
-import { images, TRACK_EVENTS, trackCustomEventFirebase, transformGameActionHandHistory } from '@utils'
+import {
+  convertNumberToCommasKLC,
+  images,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  transformGameActionHandHistory
+} from '@utils'
 import { useNavigation } from '@react-navigation/core'
 import { cloneDeep } from 'lodash'
 import { HandDetail, HandSummary, HandTagging } from './components'
@@ -63,6 +69,13 @@ const isEqual = (array1: string[], array2: string[]): boolean => {
     }
   }
   return true
+}
+
+const getStakesText = (smallBlind: number, bigBlind: number): string => {
+  if (smallBlind && bigBlind) {
+    return `${convertNumberToCommasKLC(smallBlind, true, false, true)}/${convertNumberToCommasKLC(bigBlind, true, false, true)}`
+  }
+  return '-'
 }
 
 export const PokerModalHandHistory = memo(
@@ -382,14 +395,22 @@ export const PokerModalHandHistory = memo(
                 </View>
                 <View style={styles.HeaderContainer}>
                   <View style={styles.StakeContainer}>
-                    <CustomFastText style={styles.StakeText}>Stakes</CustomFastText>
-                    <CustomFastText style={[styles.StakeText, styles.IdText]}>
-                      {`${data.handHistory[handIndex]?.smallBlind}/${data.handHistory[handIndex]?.bigBlind} ${data.gameId ? GameVariants[data.gameId].toUpperCase() : ''}`}
-                    </CustomFastText>
+                    <CustomFastText style={styles.StakeText}>{table?.isTourney ? 'Blinds' : 'Stakes'}</CustomFastText>
+                    <View style={styles.StakeContentContainer}>
+                      <CustomFastText style={[styles.StakeText, styles.IdText]}>
+                        {getStakesText(data.handHistory[handIndex]?.smallBlind || 0, data.handHistory[handIndex]?.bigBlind || 0)}
+                      </CustomFastText>
+                      <View style={[styles.GameTypeBadge, GameVariantColorPresets[data.gameId || 1]]}>
+                        <CustomFastText style={styles.GameTypeBadgeText}>{GameVariants[data.gameId || 1] || GameVariants[1]}</CustomFastText>
+                      </View>
+                    </View>
                   </View>
                   <View style={styles.IdContainer}>
                     <CustomFastText style={styles.StakeText}>Hand ID</CustomFastText>
-                    <CustomFastText style={[styles.StakeText, styles.IdText]}>{`${data.handHistory[handIndex]?.handId || ''}`}</CustomFastText>
+                    <View style={styles.StakeContentContainer}>
+                      <CustomFastText style={[styles.StakeText, styles.IdText]}>{`${data.handHistory[handIndex]?.handId || ''}`}</CustomFastText>
+                      <View style={styles.FakeGameTypeBadge} />
+                    </View>
                   </View>
                 </View>
                 <View style={styles.TabContainer}>
