@@ -59,7 +59,9 @@ export const sounds = {
   money: { file: 'money.mp3', title: 'Money', icon: '', count: 1 },
   sinLove: { file: 'sin_love.mp3', title: 'SinLove', icon: '', count: 1 },
   sorry: { file: 'sorry.mp3', title: 'Sorry', icon: '', count: 1 },
-  youAreDead: { file: 'you_are_dead.mp3', title: 'You are Dead', icon: '', count: 1 }
+  youAreDead: { file: 'you_are_dead.mp3', title: 'You are Dead', icon: '', count: 1 },
+  clap: { file: 'clap.mp3', title: 'Clap', icon: '', count: 1 },
+  skullBlast: { file: 'skull_blast.mp3', title: 'Skull Blast', icon: '', count: 1 }
 }
 
 export type SoundType = keyof typeof sounds

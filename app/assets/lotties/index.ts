@@ -67,7 +67,9 @@ export const Emojis = {
   Emoji1003: { uri: 'emoji_lottie_1003.lottie' },
   Emoji1004: { uri: 'emoji_lottie_1004.lottie' },
   Emoji1005: { uri: 'emoji_lottie_1005.lottie' },
-  Emoji1006: { uri: 'emoji_lottie_1006.lottie' }
+  Emoji1006: { uri: 'emoji_lottie_1006.lottie' },
+  Emoji1007: { uri: 'emoji_lottie_1007.lottie' },
+  Emoji1008: { uri: 'emoji_lottie_1008.lottie' }
 }
 
 export const Throwables = {
@@ -88,6 +90,8 @@ export const Throwables = {
   Emoji114: { uri: 'emoji_lottie_114.lottie' },
   Emoji115: { uri: 'emoji_lottie_115.lottie' },
   Emoji116: { uri: 'emoji_lottie_116.lottie' },
+  Emoji117: { uri: 'emoji_lottie_117.lottie' },
+  Emoji118: { uri: 'emoji_lottie_118.lottie' },
 
   // AIC Throwables
   Emoji2001: { uri: 'emoji_lottie_2001.lottie' },
@@ -107,7 +111,6 @@ export const SplashLotties = {
   SplashPotMega: { uri: 'splash_pot_mega_mobile_v5.lottie' },
   SplashPotWinner: { uri: 'splash_pot_winner.lottie' },
   SplashPotWinnerPopup: { uri: 'splash_pot_popup.lottie' },
-  SplashPot10thAnniversary: { uri: 'splash_pb_10th_anniversary.lottie' },
   SplashModalHeader: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/splash-stats/splash-modal-header.lottie` }
 }
 

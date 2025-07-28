@@ -5,6 +5,7 @@ export const tableThemeConfig = {
     { key: 'theme3', name: 'Arena', isActive: false },
     { key: 'theme4', name: 'Modern', isActive: false },
     { key: 'theme5', name: 'Space', isActive: false },
-    { key: 'theme6', name: 'Zen Mode', isActive: false }
+    { key: 'theme6', name: 'Zen Mode', isActive: false },
+    { key: 'theme7', name: 'Dusk Hall', isActive: false }
   ]
 }

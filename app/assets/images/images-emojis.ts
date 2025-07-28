@@ -64,6 +64,8 @@ export const AllEmojiImages = [
   'emoji_image_1004',
   'emoji_image_1005',
   'emoji_image_1006',
+  'emoji_image_1007',
+  'emoji_image_1008',
 
   'emoji_image_100',
   'emoji_image_101',
@@ -82,6 +84,8 @@ export const AllEmojiImages = [
   'emoji_image_114',
   'emoji_image_115',
   'emoji_image_116',
+  'emoji_image_117',
+  'emoji_image_118',
   'emoji_image_200',
 
   // AIC Throwables
@@ -163,6 +167,8 @@ const getEmojiResource = (key: EmojiImageType): CustomImageSource => {
     case 'emoji_image_1004': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-1004.webp`)
     case 'emoji_image_1005': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-1005.webp`)
     case 'emoji_image_1006': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-1006.webp`)
+    case 'emoji_image_1007': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-1007.webp`)
+    case 'emoji_image_1008': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-1008.webp`)
 
     case 'emoji_image_100': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-100.webp`)
     case 'emoji_image_101': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-101.webp`)
@@ -181,6 +187,8 @@ const getEmojiResource = (key: EmojiImageType): CustomImageSource => {
     case 'emoji_image_114': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-114.webp`)
     case 'emoji_image_115': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-115.webp`)
     case 'emoji_image_116': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-116.webp`)
+    case 'emoji_image_117': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-117.webp`)
+    case 'emoji_image_118': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-118.webp`)
 
     case 'emoji_image_200': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-200.webp`)
 
@@ -282,6 +290,8 @@ export const EmojiPreset: IUserInfoEmojiPreset = {
     { image: 'emoji_image_1004', id: 1004, count: 0 } as IEmojiPreset,
     { image: 'emoji_image_1005', id: 1005, count: 0 } as IEmojiPreset,
     { image: 'emoji_image_1006', id: 1006, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_1007', id: 1007, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_1008', id: 1008, count: 0 } as IEmojiPreset,
 
     { image: 'emoji_image_99998', id: 99998, count: 0 } as IEmojiPreset
   ],
@@ -303,6 +313,8 @@ export const EmojiPreset: IUserInfoEmojiPreset = {
     { image: 'emoji_image_112', id: 112, count: 0 } as IEmojiPreset,
     { image: 'emoji_image_115', id: 115, count: 0 } as IEmojiPreset,
     { image: 'emoji_image_116', id: 116, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_117', id: 117, count: 0 } as IEmojiPreset,
+    { image: 'emoji_image_118', id: 118, count: 0 } as IEmojiPreset,
     { image: 'emoji_image_200', id: 200, count: 0 } as IEmojiPreset,
 
     // AIC Throwables
