@@ -18,13 +18,13 @@ import {
 } from '@components'
 
 import { PokerTvMoreVideos, PokerTvVideoDetailPlayers, PokerTvYoutubeIframeRef, PokerTvYoutubeIframe, TagsRow } from './components'
-import { PokerTvVideoDetailsProps, Video } from './poker-tv-video-details.props'
+import { PokerTvVideoDetailsProps, TPokerTvVideoGroupType, Video } from './poker-tv-video-details.props'
 import { translate } from '@translate'
 import { TRACK_EVENTS, trackEventCleverTap, REDIRECTION_TYPE, generateBranchObjectLink, RNShare, ExpoAudioPlayer } from '@utils'
 import { POKER_TV_TABS, SNACKBAR_STATUS, shareTemplate, shareNpsTemplate, POKER_TV_TAB_NAME } from '@constants'
 import { useStores } from '@models'
 import { LoaderVideoDetails, PokerTvError } from '../poker-tv-home/components'
-import { convertNumberToCommasKLC, Logger } from '@services'
+import { convertNumberToCommasKLC, Logger, TVideoFeedbackList } from '@services'
 import { palette } from '@theme'
 import { AppLanguage } from './../../../app/models/app-state'
 import { Lotties } from '@assets'
@@ -68,10 +68,10 @@ export const PokerTvVideoDetails: React.FC<PokerTvVideoDetailsProps> = observer(
   const [play, setPlay] = useState(true)
   const [errorDetails, setErrorDetails] = useState(false)
 
-  const subSeriesIdToUse = videoSubSeriesId || subSeriesId
-  const groupIdToUse = videoGroupId || groupId
-  const groupTypeToUse = videoGroupType || groupType
-  const selectedTabToUse = selectedTabSection || selectedTab
+  const subSeriesIdToUse: number = videoSubSeriesId || subSeriesId
+  const groupIdToUse: number | undefined = videoGroupId || groupId
+  const groupTypeToUse: string | TPokerTvVideoGroupType | undefined = videoGroupType || groupType
+  const selectedTabToUse: string = selectedTabSection || selectedTab
 
   const { appLanguage } = store.AppStateStore
   const pokerTvVideoFeedbackConfig = store.AppStaticConfigStore?.pokerTvFeedbackConfig?.videoFeedback
@@ -96,7 +96,7 @@ export const PokerTvVideoDetails: React.FC<PokerTvVideoDetailsProps> = observer(
     })
   }
 
-  const checkShowFeedbackCta = () => {
+  const checkShowFeedbackCta = (): void => {
     const currentTime = Date.now()
     const visibilityGapInMs = videoFeedback?.visibilityGap * 60 * 60 * 1000
 
@@ -106,7 +106,7 @@ export const PokerTvVideoDetails: React.FC<PokerTvVideoDetailsProps> = observer(
     setShowFeedback(showFeedbackCta)
   }
 
-  const onLikePress = async () => {
+  const onLikePress = async (): Promise<void> => {
     const type = 'video'
     const hasLiked = !isLiked
     const id = videoId
@@ -131,16 +131,16 @@ export const PokerTvVideoDetails: React.FC<PokerTvVideoDetailsProps> = observer(
     const firestoreVideoFeedbackList = store.AppStateStore?.pokerTvVideoFeedbackList || {}
     const videoData = firestoreVideoFeedbackList[videoId] || { visibilityCount: 0, lastSeenTimestamp: 0 }
     const updatedVideoData = {
-      visibilityCount: videoData?.visibilityCount + 1,
+      visibilityCount: (videoData?.visibilityCount || 0) + 1,
       lastSeenTimestamp: Date.now()
     }
 
-    const updatedFeedbackList = {
+    const updatedFeedbackList: TVideoFeedbackList = {
       ...firestoreVideoFeedbackList,
-      [videoId]: updatedVideoData
+      [String(videoId)]: updatedVideoData
     }
 
-    const newData: ObjectType = {
+    const newData: { videoFeedbackList: TVideoFeedbackList } = {
       videoFeedbackList: updatedFeedbackList
     }
 
@@ -171,7 +171,7 @@ export const PokerTvVideoDetails: React.FC<PokerTvVideoDetailsProps> = observer(
   const getBranchData = async (): Promise<void> => {
     if (!branchLinkRef.current) {
       const webUrl = video?.url
-      let customControlParams
+      let customControlParams: ObjectType | undefined
       if (webUrl) {
         customControlParams = {
           $fallback_url: webUrl,
@@ -286,7 +286,7 @@ export const PokerTvVideoDetails: React.FC<PokerTvVideoDetailsProps> = observer(
     }
   }
 
-  const onPressUpcomingVideo = (item): void => {
+  const onPressUpcomingVideo = (item: ObjectType): void => {
     const pushAction = StackActions.push('PokerTvVideoDetails', {
       video: { id: item?.id },
       subSeriesId: subSeriesIdToUse,
@@ -298,14 +298,14 @@ export const PokerTvVideoDetails: React.FC<PokerTvVideoDetailsProps> = observer(
 
   const stopAppLaunchSound = async (): Promise<void> => {
     try {
-      await ExpoAudioPlayer.stop()
+      ExpoAudioPlayer.stop()
       await ExpoAudioPlayer.stopAllLocalSounds()
     } catch (e) {
       Logger.log('Error in stopping audio', JSON.stringify(e))
     }
   }
 
-  const getVideoDetails = async (videoId, subSeriesIdToUse, groupIdToUse, groupTypeToUse, isBannerVideo): Promise<void> => {
+  const getVideoDetails = async (videoId: number, subSeriesIdToUse: number, groupIdToUse: number | undefined, groupTypeToUse: string | TPokerTvVideoGroupType | undefined, isBannerVideo: boolean): Promise<void> => {
     setUnmountPlayer(true)
     setShowOverlay(true)
     setIsLoading(true)

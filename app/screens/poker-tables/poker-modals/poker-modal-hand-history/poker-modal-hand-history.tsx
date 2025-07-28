@@ -1,5 +1,16 @@
 import { getImage } from '@assets'
-import React, { forwardRef, JSX, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, {
+  forwardRef,
+  JSX,
+  memo,
+  Ref,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState
+} from 'react'
 import { View } from 'react-native'
 import { CustomFastText, CustomImage, CustomTouchableOpacity, GenericErrorLottie, LoadProgressV2, SwipeModal } from '@components'
 import { GameVariants, RAISE_A_BUG_NAVIGATION_FROM } from '@constants'
@@ -22,6 +33,7 @@ import { PokerGameUtils } from '../../poker-table-main/utils'
 import { HandReplayButton } from '../../../poker-table-replayer'
 import { RaiseABugIngressButton } from '../../../raise-a-bug/components'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { PokerTableHandHistoryItemModel } from '../../poker-table-main/poker-table-main-state.props'
 
 const ARROW_IN_ACTIVE_OPACITY = 0.2
 
@@ -30,6 +42,28 @@ const Loader = (): JSX.Element => (
     <LoadProgressV2 isForceDark={true} showLoaderText={false} />
   </View>
 )
+
+const isEqual = (array1: string[], array2: string[]): boolean => {
+  if (array1 === array2) {
+    return true
+  }
+  if (array1 == null || array2 == null) {
+    return false
+  }
+  if (array1.length !== array2.length) {
+    return false
+  }
+
+  const newA = [...array1].sort((a, b) => a > b ? -1 : 1)
+  const newB = [...array2].sort((a, b) => a > b ? -1 : 1)
+
+  for (let i = 0; i < newA.length; ++i) {
+    if (newA[i] !== newB[i]) {
+      return false
+    }
+  }
+  return true
+}
 
 export const PokerModalHandHistory = memo(
   forwardRef((_props: PokerModalHandHistoryProps, ref: Ref<PokerModalHandHistoryRef>) => {
@@ -40,6 +74,10 @@ export const PokerModalHandHistory = memo(
     const handHistoryModalRef = useRef<SwipeModalRef>(null)
     const isModalOpen = useRef<boolean>(false)
     const handHistoryData = useRef<PokerModalHandHistoryDataRef | null>(null)
+
+    const [uniqueHandIds, setUniqueHandIds] = useState<string[]>([])
+    const uniqueHandIdsRef = useRef<string[]>([])
+    const [currentHandId, setCurrentHandId] = useState<string>('')
 
     const navigation = useNavigation()
 
@@ -91,9 +129,23 @@ export const PokerModalHandHistory = memo(
       })
     }, [data.handHistory, handIndex, navigation, store.AppStaticConfigStore, store.AuthStore, store.PokerTables.activeTable])
 
+    const putUniqueHandIds = useRef((handsData: PokerModalHandHistoryDataRef) => {
+      const handIdList: string[] = handsData?.handHistory?.length
+        ? handsData.handHistory
+          .map((hand: PokerTableHandHistoryItemModel) => (hand?.handId && !hand?.isCurrentHand) ? String(hand.handId) : '')
+          .filter((handId) => handId !== '')
+        : []
+
+      if (!isEqual(handIdList, uniqueHandIdsRef.current)) {
+        setUniqueHandIds([...handIdList])
+        uniqueHandIdsRef.current = [...handIdList]
+      }
+    }).current
+
     const putData = useRef((isFirstOpen = true) => {
       if (isModalOpen.current && handHistoryData.current) {
         setData(handHistoryData.current)
+        putUniqueHandIds(handHistoryData.current)
         if (isFirstOpen && handHistoryData.current.handHistory[0]?.isCurrentHand) {
           setSelectedTab(TAB_ITEMS.CURRENT_HAND)
         }
@@ -139,6 +191,10 @@ export const PokerModalHandHistory = memo(
 
       isModalOpen.current = false
       handHistoryData.current = null
+
+      setCurrentHandId('')
+      setUniqueHandIds([])
+      uniqueHandIdsRef.current = []
     }).current
 
     const onModalShow = useRef(() => {
@@ -178,7 +234,6 @@ export const PokerModalHandHistory = memo(
     const selectedHandHistory = data?.handHistory?.[handIndex]
     const isUserPartOfHand =
       selectedHandHistory?.playerDetails?.some((player) => player?.username === store?.AuthStore?.userNickname) || false
-    const handIdList: string[] = data?.handHistory?.map((item) => String(item?.handId || '')).filter((handId) => handId !== '') || []
     const disableHandTagging = !enabledV2 || table?.isOFC || table?.isTableAllInFold || table?.isSuperHoldem || table?.isPrivateTable || selectedHandHistory?.isCurrentHand
 
     const gameInfo = {
@@ -260,6 +315,10 @@ export const PokerModalHandHistory = memo(
       )
     }, [data?.handHistory, handIndex, selectedTab])
 
+    useEffect(() => {
+      setCurrentHandId(String(data?.handHistory?.[handIndex]?.handId || ''))
+    }, [data?.handHistory, handIndex])
+
     if (selectedTab === TAB_ITEMS.NONE) {
       return null
     }
@@ -310,10 +369,10 @@ export const PokerModalHandHistory = memo(
                     {!disableHandTagging
                       ? (
                         <HandTagging
-                          handIdList={handIdList}
+                          handIdList={uniqueHandIds}
                           isTourney={table?.isTourney}
                           isUserPartOfHand={isUserPartOfHand}
-                          currentHandId={String(data?.handHistory?.[handIndex]?.handId || '')}
+                          currentHandId={currentHandId}
                         />
                       )
                       : null

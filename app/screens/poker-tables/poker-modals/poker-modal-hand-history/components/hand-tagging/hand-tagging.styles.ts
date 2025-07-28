@@ -1,20 +1,7 @@
-import { colors, fonts } from '@theme'
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors } from '@theme'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
-  HandTagTooltipContainer: {
-    backgroundColor: colors.palette.white,
-    borderColor: colors.palette.white14,
-    borderWidth: 0.5,
-    borderRadius: 5
-  } as ViewStyle,
-
-  HandTagToolTipText: {
-    fontSize: 10,
-    fontFamily: fonts.medium,
-    color: colors.palette.black
-  } as TextStyle,
-
   HandTagButton: {
     marginRight: 8,
     height: 32,

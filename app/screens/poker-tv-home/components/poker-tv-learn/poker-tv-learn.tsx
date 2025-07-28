@@ -25,6 +25,7 @@ import {
   PokerTvError
 } from '../../components'
 import { Portal } from '@gorhom/portal'
+import { TPokerTvFeedback } from '@services'
 
 const TranslateButton = memo(({ appLanguage, onPress }: { onPress: FunctionType; appLanguage: AppLanguage }) => {
   const tabBarHeight = useBottomTabBarHeight()
@@ -94,7 +95,7 @@ export const PokerTvLearn: React.FC = observer(() => {
 
   const onSubmitPokerTvFeedback = (review: string, rating: number, lowRatingSelected?: boolean): void => {
     const existingFeedback = store.AppStateStore?.pokerTvFeedback || {}
-    const newData = {
+    const newData: { pokerTvFeedback: TPokerTvFeedback } = {
       pokerTvFeedback: {
         ...existingFeedback,
         feedbackSubmitted: true
@@ -116,108 +117,105 @@ export const PokerTvLearn: React.FC = observer(() => {
     }
   }
 
-  const renderItem = useCallback(
-    ({ item }) => {
-      /** currentSection, config's item.sectionKey === apiData's section id
+  const renderItem = useCallback(({ item }) => {
+    /** currentSection, config's item.sectionKey === apiData's section id
        *  only additional of series is flexible.
        */
 
-      const currentSection = learnSectionData?.find((section: ObjectType) => section?.id === item?.sectionKey)
-      const data = currentSection?.data
-      const configData = item?.data
-      const execpetions = item?.sectionKey !== 'midVideoBanner'
-      if (!data && execpetions) {
+    const currentSection = learnSectionData?.find((section: ObjectType) => section?.id === item?.sectionKey)
+    const data = currentSection?.data
+    const configData = item?.data
+    const exceptions = item?.sectionKey !== 'midVideoBanner'
+    if (!data && exceptions) {
+      return null
+    }
+    const sectionLayoutType: SECTION_LAYOUT_TYPE = item?.sectionLayoutType
+    // upto this point we have data to map upon
+    switch (sectionLayoutType) {
+      case SECTION_LAYOUT_TYPE.TOP_BANNER:
+        return (
+          <TopBanners
+            logParams={{ source: 'Learn' }}
+            video={data?.video}
+            bannerImages={data?.banners}
+            isTopBannerVisible={isTopBannerVisible}
+          />
+        )
+      case SECTION_LAYOUT_TYPE.CATEGORY:
+        return (
+          <PokerTvLearnCategory
+            screenName='Learn'
+            tab={POKER_TV_SECTIONS.learn}
+            category={data?.categoryData}
+            title={item.sectionTitle}
+            configData={configData}
+          />
+        )
+      case SECTION_LAYOUT_TYPE.MID_VIDEO_BANNER:
+        return (
+          <MidBanner
+            testID={'learn-mid-video-banner'}
+            source='Learn'
+            backgroundImage={item.data?.backgroundImage}
+            description={item.sectionDesc}
+            title={item.sectionTitle}
+            params={item.data?.params}
+            video={item.data?.video}
+            isYtVideo={item.data?.isYtVideo}
+            ytVideo={item.data?.ytVideo}
+            isMidVideoBannerVisible={isMidVideoBannerVisible}
+          />
+        )
+      case SECTION_LAYOUT_TYPE.SHORTS_HORIZONTAL:
+        return (
+          <PokerTvMediaHorizontalList
+            screenName='Learn'
+            testID={`learn-home-section-${configData?.testID}`}
+            series={data}
+            configData={item}
+          />
+        )
+      case SECTION_LAYOUT_TYPE.VIDEO_HORIZONTAL:
+        return (
+          <PokerTvMediaHorizontalList
+            screenName='Learn'
+            testID={`learn-home-section-${configData?.testID}`}
+            series={data}
+            configData={item}
+          />
+        )
+      case SECTION_LAYOUT_TYPE.VIDEO_GRID:
+        return (
+          <PokerTvMediaGridList
+            screenName='Learn'
+            testID={`learn-home-section-${configData?.testID}`}
+            series={data}
+            configData={item}
+          />
+        )
+      case SECTION_LAYOUT_TYPE.VIDEO_VERTICAL:
+        return (
+          <PokerTvMediaVerticalList
+            screenName='Learn'
+            testID={`learn-home-section-${configData?.testID}`}
+            series={data}
+            configData={item}
+          />
+        )
+      case SECTION_LAYOUT_TYPE.TAGS:
+        return (
+          <DiscoverByTag
+            testID={`learn-home-section-${configData?.testID}`}
+            tags={data?.tagsData}
+            configData={configData}
+            sectionTitle={item?.sectionTitle}
+            screenName='Learn'
+          />
+        )
+      default:
         return null
-      }
-      const sectionLayoutType: SECTION_LAYOUT_TYPE = item?.sectionLayoutType
-      // upto this point we have data to map upon
-      switch (sectionLayoutType) {
-        case SECTION_LAYOUT_TYPE.TOP_BANNER:
-          return (
-            <TopBanners
-              logParams={{ source: 'Learn' }}
-              video={data?.video}
-              bannerImages={data?.banners}
-              isTopBannerVisible={isTopBannerVisible}
-            />
-          )
-        case SECTION_LAYOUT_TYPE.CATEGORY:
-          return (
-            <PokerTvLearnCategory
-              screenName='Learn'
-              tab={POKER_TV_SECTIONS.learn}
-              category={data?.categoryData}
-              title={item.sectionTitle}
-              configData={configData}
-            />
-          )
-        case SECTION_LAYOUT_TYPE.MID_VIDEO_BANNER:
-          return (
-            <MidBanner
-              testID={'learn-mid-video-banner'}
-              source='Learn'
-              backgroundImage={item.data?.backgroundImage}
-              description={item.sectionDesc}
-              title={item.sectionTitle}
-              params={item.data?.params}
-              video={item.data?.video}
-              isYtVideo={item.data?.isYtVideo}
-              ytVideo={item.data?.ytVideo}
-              isMidVideoBannerVisible={isMidVideoBannerVisible}
-            />
-          )
-        case SECTION_LAYOUT_TYPE.SHORTS_HORIZONTAL:
-          return (
-            <PokerTvMediaHorizontalList
-              screenName='Learn'
-              testID={`learn-home-section-${configData?.testID}`}
-              series={data}
-              configData={item}
-            />
-          )
-        case SECTION_LAYOUT_TYPE.VIDEO_HORIZONTAL:
-          return (
-            <PokerTvMediaHorizontalList
-              screenName='Learn'
-              testID={`learn-home-section-${configData?.testID}`}
-              series={data}
-              configData={item}
-            />
-          )
-        case SECTION_LAYOUT_TYPE.VIDEO_GRID:
-          return (
-            <PokerTvMediaGridList
-              screenName='Learn'
-              testID={`learn-home-section-${configData?.testID}`}
-              series={data}
-              configData={item}
-            />
-          )
-        case SECTION_LAYOUT_TYPE.VIDEO_VERTICAL:
-          return (
-            <PokerTvMediaVerticalList
-              screenName='Learn'
-              testID={`learn-home-section-${configData?.testID}`}
-              series={data}
-              configData={item}
-            />
-          )
-        case SECTION_LAYOUT_TYPE.TAGS:
-          return (
-            <DiscoverByTag
-              testID={`learn-home-section-${configData?.testID}`}
-              tags={data?.tagsData}
-              configData={configData}
-              sectionTitle={item?.sectionTitle}
-              screenName='Learn'
-            />
-          )
-        default:
-          return null
-      }
-    },
-    [learnSectionData, configData, isMidVideoBannerVisible, isTopBannerVisible ]
-  )
+    }
+  }, [learnSectionData, isMidVideoBannerVisible, isTopBannerVisible])
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)

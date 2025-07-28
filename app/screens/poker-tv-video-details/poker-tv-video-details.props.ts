@@ -1,5 +1,7 @@
 import { AVAILABLE_LANG, POKER_VIDEO_DETAILS_FROM_TYPE } from '../../constants/poker-tv.constants'
 
+export type TPokerTvVideoGroupType = 'player' | 'category' | 'tag'
+
 export interface PokerTvVideoDetailsProps {
   route: {
     params: {
@@ -11,7 +13,7 @@ export interface PokerTvVideoDetailsProps {
       sectionTitle: string
       selectedTabSection?: 'poker_tv' | 'learn' // Note: only use this prop in case of deeplink,
       isFromNps?: boolean
-      groupType?: 'player'|'category'|'tag'
+      groupType?: TPokerTvVideoGroupType
       groupId?: number
       isBannerVideo?: boolean
     }

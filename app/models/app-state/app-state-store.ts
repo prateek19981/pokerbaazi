@@ -12,9 +12,11 @@ import {
   FirestoreNPCTopRankers,
   FirestoreUserDataType,
   FirestoreUserDataTypeKeys,
-  Logger
+  Logger,
+  TPokerTvFeedback,
+  TVideoFeedbackList
 } from '@services'
-import { DATE_FORMAT, formatDate, timeLeft, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { customClearTimeout, DATE_FORMAT, formatDate, timeLeft, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 import moment from 'moment'
 import { DURATION_BLOCKS } from '../../screens/poker-tables/poker-table-view/poker-table-view.config.ts'
@@ -111,7 +113,6 @@ type AppStatePropsType = ModelProperties & {
   selectedNGECashEnvironment: string
   selectedNGETourneyEnvironment: string
   debugNewTourneyDetailsDesign: boolean
-  gameTableHandTaggingInfoTooltipCount: number
   pokerTvTransitionTimestamp: number
   pokerTvRecentSearches: Array<string>
   learnRecentSearches: Array<string>
@@ -163,7 +164,7 @@ type AppStateVolatileType = {
   totalPlayersNGE: number
   totalPlayersNGECash: number
   openModalCount: number
-  timerid: ReturnType<typeof setTimeout> | null
+  timerid: Timeout
 }
 
 type AppStateViewsType = {
@@ -217,8 +218,8 @@ type AppStateViewsType = {
   totalPlayers: number
   modalSeenStatus: ModalSeenData
   pokerTvSearchRecommendationCount: number
-  pokerTvFeedback: Record<string, any>
-  pokerTvVideoFeedbackList: Record<string, any>
+  pokerTvFeedback: TPokerTvFeedback
+  pokerTvVideoFeedbackList: TVideoFeedbackList
 }
 
 type AppStateActionsType = ModelActions & {
@@ -296,7 +297,6 @@ type AppStateActionsType = ModelActions & {
   setCurrentlyActiveListenerTutorial: (value: string) => void
   setTutorialMiniJourneyEvent: (value: string) => void
   incrementBadBeatPageVisitCount: () => void
-  incrementGameTableHandTaggingInfoTooltipCount: () => void
   setBadBeatPageVisitCount: (value: number) => void
   setShowAllGamesModal: (value: boolean) => void
   setNudgeModalData: (value: ObjectType[]) => void
@@ -341,7 +341,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
       return
     }
     self.openModalCount += 1
-    clearTimeout(self.timerid)
+    customClearTimeout(self.timerid)
     if (self.openModalCount >= 1) {
       Plotline.setShouldDisablePlotline(true)
     }
@@ -351,7 +351,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
       return
     }
     self.openModalCount = Math.max(0, self.openModalCount - 1)
-    clearTimeout(self.timerid)
+    customClearTimeout(self.timerid)
     if (self.openModalCount == 0) {
       self.timerid = setTimeout(() => {
         Plotline.setShouldDisablePlotline(false)
@@ -949,10 +949,6 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.badBeatPageVisitCount += 1
   },
 
-  incrementGameTableHandTaggingInfoTooltipCount: (): void => {
-    self.gameTableHandTaggingInfoTooltipCount += 1
-  },
-
   setBadBeatPageVisitCount: (value: number): void => {
     self.badBeatPageVisitCount = value
   },
@@ -1106,7 +1102,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.totalPlayersOGE = value || 0
   },
 
-  addPokerTvRecentSearch(query: string) {
+  addPokerTvRecentSearch: (query: string): void => {
     if (!self.pokerTvRecentSearches.includes(query)) {
       self.pokerTvRecentSearches.unshift(query)
       if (self.pokerTvRecentSearches.length > 5) {
@@ -1115,7 +1111,7 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     }
   },
 
-  addLearnRecentSearch(query: string) {
+  addLearnRecentSearch: (query: string): void => {
     if (!self.learnRecentSearches.includes(query)) {
       self.learnRecentSearches.unshift(query)
       if (self.learnRecentSearches.length > 5) {
@@ -1188,7 +1184,6 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.nudgeModalData = []
     self.outageDismissedScreens = []
     self.completedTxnNudgeModalData = []
-    self.gameTableHandTaggingInfoTooltipCount = 0
   }
 })
 
@@ -1415,12 +1410,12 @@ const appStateViews = (self: AppStateModelType): AppStateViewsType => ({
     return self.fsUserData?.pokerTvVideoRecommendation || 0
   },
 
-  get pokerTvFeedback(): Record<string, any> {
-    return self.fsUserData?.pokerTvFeedback || {}
+  get pokerTvFeedback(): TPokerTvFeedback {
+    return self.fsUserData?.pokerTvFeedback || ({} as unknown as TPokerTvFeedback)
   },
 
-  get pokerTvVideoFeedbackList(): Record<string, any> {
-    return self.fsUserData?.videoFeedbackList || {}
+  get pokerTvVideoFeedbackList(): TVideoFeedbackList {
+    return self.fsUserData?.videoFeedbackList || ({} as unknown as TVideoFeedbackList)
   }
 
 })
@@ -1470,7 +1465,6 @@ export const AppStateModel = types
     selectedNGETourneyEnvironment: Device.isProd ? 'prod' : 'multi-cluster',
     selfLastFireLikes: types.map(types.number),
     debugNewTourneyDetailsDesign: false,
-    gameTableHandTaggingInfoTooltipCount: 0,
 
     // START: Temporary for dynamic board card delays and speeds
     flopFlip: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_FLIP,
@@ -1527,5 +1521,5 @@ export const AppStateModel = types
     totalPlayersNGECash: 0,
     totalPlayersOGE: 0,
     openModalCount: 0,
-    timerid: null as ReturnType<typeof setTimeout> | null
+    timerid: null
   }))

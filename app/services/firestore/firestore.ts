@@ -3,6 +3,20 @@ import firestore, { FirebaseFirestoreTypes } from '@react-native-firebase/firest
 import { StoreRef } from '@models'
 import { ErrorHandler, Logger } from '../index'
 
+export type TPokerTvFeedback = {
+  visibilityCount: number
+  lastSeenTimestamp?: number
+  segmentName: string
+  feedbackSubmitted?: boolean
+}
+
+export type TVideoFeedbackList = {
+  [videoId: string]: {
+    visibilityCount: number
+    lastSeenTimestamp: number
+  }
+}
+
 export type FirestoreUserDataType = {
   appSessionCount?: number
   aofBuyInCount?: number
@@ -130,18 +144,8 @@ export type FirestoreUserDataType = {
   modalSeenData?: {
     ofcDate?: string
   }
-  pokerTvFeedback?: {
-    visibilityCount: number
-    lastSeenTimestamp?: number
-    segmentName: string
-    feedbackSubmitted?: boolean
-  }
-  videoFeedbackList?: {
-    [videoId: string]: {
-      visibilityCount: number
-      lastSeenTimestamp: number
-    }
-  }
+  pokerTvFeedback?: TPokerTvFeedback
+  videoFeedbackList?: TVideoFeedbackList
   pokerTvVideoRecommendation?: number
   tourneyRegisterRequest?: { [key: number]: number }
 }
