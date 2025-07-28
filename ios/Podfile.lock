@@ -3114,7 +3114,7 @@ PODS:
     - React-Core
   - react-native-otp-verify (1.1.8):
     - React-Core
-  - react-native-pager-view (6.8.1):
+  - react-native-pager-view (6.3.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -4554,7 +4554,7 @@ SPEC CHECKSUMS:
   react-native-mmkv: 3c0891cce2d6a496b8cb4757c6399d2ea2548ad2
   react-native-netinfo: f0a9899081c185db1de5bb2fdc1c88c202a059ac
   react-native-otp-verify: b524a7f44b691644bea08376d6a4782a2df57e09
-  react-native-pager-view: a5cb6089a5a1f5694f71848e479f4be060f8ac95
+  react-native-pager-view: 85439d26476505d62d36b7ebae9f69cb433048ab
   react-native-performance: ff93f8af3b2ee9519fd7879896aa9b8b8272691d
   react-native-performance-stats: 6b797310a9f72412b8f9f010e0cf1de0274d1c42
   react-native-quick-crypto: 811d5b49c1b8589881bafcafcdf299c0307f9ee0
