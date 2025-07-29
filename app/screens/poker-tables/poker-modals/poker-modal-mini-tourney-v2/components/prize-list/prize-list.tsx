@@ -97,7 +97,7 @@ export const PrizeList: FunctionComponent<PrizeListProps> = memo((props) => {
     setLoading(true)
     if (tourneyLobby) {
       if (dynamicLobbyData.isMultiDay && !dynamicLobbyData?.isFinalDay) {
-        fetchParentSattyData()
+        await fetchParentSattyData()
         setClubbedPrizeList([])
       } else {
         const combinedPrizeListData: ICombinedPrizeListData | undefined = await tourneyLobby.getPrizeListNew()
