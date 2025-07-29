@@ -2,6 +2,7 @@ import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { Z_INDEX_BLOCKS } from '../../../../poker-table-view.config'
 import { colors } from '@theme'
 import { PLAYER_WIDTH } from '../../block-player.styles'
+import { TABS_BUTTON_BG_COLOR } from '../../../../../poker-tables.constants'
 
 export const AVATAR_CONTAINER_SIZE = PLAYER_WIDTH
 export const AVATAR_RING_WIDTH = PLAYER_WIDTH
@@ -31,12 +32,15 @@ export const styles = StyleSheet.create({
     width: AVATAR_SIZE,
     height: AVATAR_SIZE,
     borderRadius: AVATAR_SIZE / 2,
+    backgroundColor: TABS_BUTTON_BG_COLOR,
     overflow: 'hidden'
   },
 
   Avatar: {
     width: AVATAR_SIZE,
-    height: AVATAR_SIZE
+    height: AVATAR_SIZE,
+    borderRadius: AVATAR_SIZE / 2,
+    backgroundColor: TABS_BUTTON_BG_COLOR
   }
 
 })

@@ -1,10 +1,9 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
-import { getAvatarIcon, getAvatarImage, getImage } from '@assets'
-import { CustomImage, CustomView } from '@components'
+import { getAvatarIcon, getAvatarImage, getDefaultImage, getImage } from '@assets'
+import { CustomImage, CustomImageSource, CustomView } from '@components'
 import { ACTIVE_AVATAR } from '@constants'
-import { images } from '@utils'
 import { DURATION_BLOCKS } from '../../../../poker-table-view.config'
 import { getAvatarRingImageName, SeatAvatarProps, SeatAvatarRef } from './seat-avatar.props'
 import { styles } from './seat-avatar.styles'
@@ -15,7 +14,7 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
 
   const [leaderboardRank, setLeaderboardRank] = useState<number>(0)
   const [isAicActiveMember, setIsAicActiveMember] = useState<boolean>(false)
-  const [seatAvatarImage, setSeatAvatarImage] = useState(getAvatarImage(getAvatarIcon(avatar)))
+  const [seatAvatarImage, setSeatAvatarImage] = useState<CustomImageSource>(getAvatarImage(getAvatarIcon(avatar)))
   const avatarIdRef = useRef<number>(0)
 
   const avatarStyle = useAnimatedStyle(() => {
@@ -38,7 +37,7 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
 
   const onImageLoadError = useRef((): void => {
     // setting up the default avatar in case of any image load error
-    setSeatAvatarImage(images[getAvatarIcon(1)])
+    setSeatAvatarImage(getDefaultImage('default_avatar'))
   }).current
 
   const getLbRank = useCallback(() => leaderboardRank, [leaderboardRank])
