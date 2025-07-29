@@ -113,7 +113,7 @@ const PopupText = memo(({ winnerData }: { winnerData: WinnerDataInterface }): JS
     text = 'Congratulations You Won'
   } else if (winnerData.winnerPopupType === WinnerPopupType.BIG_HAND_STRENGTH) {
     text = 'Congratulations You Hit'
-  } else if (winnerData.isMultiDay) {
+  } else if (winnerData.isMultiDay && winnerData.isChildTournament) {
     text = 'Congratulations'
   }
   if (!text) {
