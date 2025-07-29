@@ -7,6 +7,13 @@ import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 const dateFormat = DATE_FORMAT.YYYY_MM_DD
+interface HandHistoryRequest {
+  game_type: string
+  internal_ref_no: string
+  offset?: number
+  tournament_id?: number
+  sort_by?: string
+}
 
 const initialSessionData = {
   totalRecords: 0,
@@ -116,7 +123,7 @@ export const GamingHistoryModel = types
     })
   }))
   .actions((self) => ({
-    getHandHistory: flow(function *(gameType: string, internalRef: string, increaseOffset = false) {
+    getHandHistory: flow(function *(gameType: string, internalRef: string, increaseOffset = false, tournamentId?: number) {
       try {
         if (increaseOffset) {
           self.offsets[internalRef] = self.offsets[internalRef] + 1
@@ -124,11 +131,14 @@ export const GamingHistoryModel = types
           self.offsets[internalRef] = 0
         }
 
-        const payload = {
+        const payload: HandHistoryRequest = {
           game_type: gameType,
           internal_ref_no: internalRef,
           offset: self.offsets[internalRef],
           sort_by: self.sessionSelectedFilters[gameType]?.sessionSortByWinningsHighToLow ? HAND_HISTORY_WINNINGS_FILTER_VALUES.HIGH : HAND_HISTORY_WINNINGS_FILTER_VALUES.LOW
+        }
+        if (tournamentId) {
+          payload.tournament_id = tournamentId
         }
 
         const data = yield Api.getHandHistory(payload)

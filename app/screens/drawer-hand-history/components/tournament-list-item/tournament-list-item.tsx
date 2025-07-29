@@ -10,6 +10,11 @@ import { getImage, SVGS } from '@assets'
 import { TOURNAMENT_RANKS } from '@constants'
 import { TOURNAMENT_PRIZE_TYPE, TOURNAMENT_TYPE_MAP } from '@baazi-games/connector-services'
 
+enum CHIP_NAME {
+  CASH = 'CASH',
+  TICKET = 'TICKET'
+}
+
 interface TournamentItemProps {
   rank: number
   buyIn: number
@@ -25,6 +30,7 @@ interface TournamentItemProps {
   isTicket?: boolean
   totalNoOfEntries?: number
   tournamentType?: TOURNAMENT_TYPE_MAP
+  entryType?: CHIP_NAME
 }
 const TICKET_ONLY_TOURNAMENTS = [TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT]
 export const TournamentListItem = (props: TournamentItemProps) => {
@@ -40,17 +46,21 @@ export const TournamentListItem = (props: TournamentItemProps) => {
     isHeader = false,
     isTicket,
     totalNoOfEntries = 1,
-    tournamentType = TOURNAMENT_TYPE_MAP.DEFAULT
+    tournamentType = TOURNAMENT_TYPE_MAP.DEFAULT,
+    entryType = CHIP_NAME.CASH
   } = props
   const isWinning = +winLoss > 0
   const isWinningAmountZero = +winLoss === 0
 
+  const isTicketOnlyTournament = entryType === CHIP_NAME.TICKET
   const isBuyInTypeTicket = TICKET_ONLY_TOURNAMENTS.includes(tournamentType)
   const winType = isBuyInTypeTicket ? TOURNAMENT_PRIZE_TYPE.POINTS : TOURNAMENT_PRIZE_TYPE.MONEY
   const buyInLabel = isBuyInTypeTicket ? 'Ticket' : props.buyInLabel
   const buyIn = isBuyInTypeTicket ? 0 : props.buyIn
 
   const buyInInfo =
+  isTicketOnlyTournament
+    ? 'TICKET' :
     totalNoOfEntries > 1
       ? `${convertNumberToCommasKLC(buyIn / totalNoOfEntries, true)}(${totalNoOfEntries})`
       : `${convertNumberToCommasKLC(buyIn, true)}`
@@ -136,11 +146,13 @@ export const TournamentListItem = (props: TournamentItemProps) => {
       <CustomView style={styles.MainBottomContainer}>
         <CustomView style={styles.FlexContainer}>
           <VerticalItemInfo
-            image={isBuyInTypeTicket ? getImage('tournament_ticket') : images.image_cash_new}
+            image={isBuyInTypeTicket || isTicketOnlyTournament ? getImage('tournament_ticket') : images.image_cash_new}
             information={buyInInfo}
             label={buyInLabel}
-            primaryColor={colors.palette.black212}
-            secondaryColor={colors.palette.greyDEE}
+            primaryColor={isTicketOnlyTournament
+              ? colors.palette.orange
+              : colors.palette.black212}
+            secondaryColor={isTicketOnlyTournament ? colors.palette.gold32 : colors.palette.greyDEE}
           />
           <VerticalItemInfo
             icon={

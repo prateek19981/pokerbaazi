@@ -24,6 +24,7 @@ interface NavigationItem {
   gameType: string
   totalNoOfHands: number
   totalNoOfEntries: number
+  tournamentId?: number
 }
 
 interface DrawerHandHistorySessionProps {
@@ -114,7 +115,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
   const [isLoading, setLoading] = useState<boolean>(true)
   const [isLoadingMore, setLoadingMore] = useState<boolean>(false)
 
-  const { internalRef, gameType, totalNoOfHands, totalNoOfEntries } = props?.route?.params?.item || {}
+  const { internalRef, gameType, totalNoOfHands, totalNoOfEntries, tournamentId } = props?.route?.params?.item || {}
 
   const { sessionData, sessionSelectedFilters } = store.GamingHistoryStore
   const { miniGamesTypeId, hands, bigBlind, totalRecords, tableId, gameVariant, gameName } = sessionData[internalRef] || {}
@@ -171,7 +172,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
     if (isLoadingMore) return
     if (filteredHands?.length && totalRecords > filteredHands?.length) {
       setLoadingMore(true)
-      await store.GamingHistoryStore.getHandHistory(gameType, internalRef, true)
+      await store.GamingHistoryStore.getHandHistory(gameType, internalRef, true, tournamentId)
       setLoadingMore(false)
     }
   }
@@ -179,7 +180,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
   useEffect(() => {
     ;(async (): Promise<void> => {
       setLoading(true)
-      await store.GamingHistoryStore.getHandHistory(gameType, internalRef)
+      await store.GamingHistoryStore.getHandHistory(gameType, internalRef, false, tournamentId)
       setLoading(false)
     })()
   }, [internalRef, sessionSelectedFilters])
