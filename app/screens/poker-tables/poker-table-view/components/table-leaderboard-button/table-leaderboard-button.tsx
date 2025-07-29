@@ -506,7 +506,6 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
             -UP_DOWN_ARROW_HEIGHT,
             -UP_DOWN_ARROW_HEIGHT,
             -UP_DOWN_ARROW_HEIGHT * 1.3,
-            -UP_DOWN_ARROW_HEIGHT * 1.3,
             -UP_DOWN_ARROW_HEIGHT * 1.3
           ]
         )
@@ -524,7 +523,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
         LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_COMPLETE,
         LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
       ],
-      [0, 1, 1, 1, 1, 1, 0]
+      [0, 1, 1, 1, 1, 1, 0, 0]
     )
   }))
 
@@ -551,7 +550,6 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
             UP_DOWN_ARROW_HEIGHT + TABLE_LEADERBOARD_BUTTON_SIZE / 1.7,
             UP_DOWN_ARROW_HEIGHT + TABLE_LEADERBOARD_BUTTON_SIZE / 1.8,
             UP_DOWN_ARROW_HEIGHT * 1.4,
-            UP_DOWN_ARROW_HEIGHT * 1.4,
             UP_DOWN_ARROW_HEIGHT * 1.4
           ]
         )
@@ -569,7 +567,7 @@ export const TableLeaderboardButton = observer((props: TableTopUpProps) => {
         LB_RANK_CHANGE_ANIMATION_TIMELINE.ANIMATE_ARROWS_COMPLETE,
         LB_RANK_CHANGE_ANIMATION_TIMELINE.RESET
       ],
-      [0, 0, 1, 1, 1, 1, 0]
+      [0, 0, 1, 1, 1, 1, 0, 0]
     )
   }))
 
