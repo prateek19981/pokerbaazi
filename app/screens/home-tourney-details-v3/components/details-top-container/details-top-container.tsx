@@ -1,6 +1,6 @@
 import { getImage } from '@assets'
 import { DEFAULT_BLIND_LEVEL, DEFAULT_DYNAMIC_DATA, IBlindStructureData, IDynamicLobbyData } from '@baazi-games/connector-services'
-import { EBuyinBreakupTypes, IBuyinBreakupData, ITableListData, ITourneySubscriptionData, IUserTourneyStatus, TOURNAMENT_PRIZE_TYPE } from '@baazi-games/connector-services/connector-sfs/constants.ts'
+import { EBuyinBreakupTypes, IBuyinBreakupData, ITourneySubscriptionData, IUserTourneyStatus, TOURNAMENT_PRIZE_TYPE } from '@baazi-games/connector-services/connector-sfs/constants.ts'
 import { AICBuyinModal, AicDiscountChip, CustomFastText, CustomImage, CustomImageBackground, CustomPressable, CustomShadowedView, CustomText, CustomTouchableOpacity, CustomView, Icon, onPressInfo } from '@components'
 import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
@@ -15,7 +15,7 @@ import {
   trackEventCleverTap
 } from '@utils'
 import { observer } from 'mobx-react-lite'
-import React, { FC, useCallback, useMemo } from 'react'
+import React, { FC, useCallback, useMemo, JSX } from 'react'
 import { View } from 'react-native'
 import { TTourneyDetailsV2Type } from '../../../../models/home-tourney-v2'
 import { getCurrentLevel, getTimeContainerTagValues, getTimeHeading, getTransformedBuyinBreakup } from '../../utils/helper'
@@ -216,9 +216,19 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
     )
   }
 
-  const onBuyinInfoPress = (): void => {
-    onPressInfo(BuyinBreakup, false, 'Buy-in')
-  }
+  const RegistrationModal = (): JSX.Element => (
+    <View style={styles.BuyinBreakupContainer}>
+      <CustomFastText style={styles.RegistrationText}>Registration through qualifiers only</CustomFastText>
+    </View>
+  )
+
+  const onBuyinInfoPress = useCallback((): void => {
+    if (isEntryTicket) {
+      onPressInfo(RegistrationModal, false, 'Buy-in')
+    } else {
+      onPressInfo(BuyinBreakup, false, 'Buy-in')
+    }
+  }, [isEntryTicket, BuyinBreakup])
 
   const openAicBuyinModal = useCallback((): void => {
     if (isAICMember) return

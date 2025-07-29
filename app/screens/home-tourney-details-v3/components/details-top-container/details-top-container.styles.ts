@@ -337,6 +337,14 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
     fontFamily: fonts.semibold,
     fontSize: 12,
     lineHeight: 14
+  } as TextStyle,
+
+  RegistrationText: {
+    flex: 1,
+    color: colors.palette.grey4D5,
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    textAlign: 'center'
   } as TextStyle
 
 }))
