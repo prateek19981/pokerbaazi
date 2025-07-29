@@ -393,7 +393,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
           : null}
         <View style={isDiscounted ? styles.AICBuyinPrizeInfoContainer : styles.BuyinPrizeInfoContainer}>
           <CustomView style={styles.RowContainer}>
-            <CustomTouchableOpacity onPress={onBuyinInfoPress} disabled={isEntryTicket} style={styles.TimeSecondItem}>
+            <CustomTouchableOpacity onPress={onBuyinInfoPress} disabled={isEntryTicket && !isMultiDayFinalTourney} style={styles.TimeSecondItem}>
               <View style={styles.TimeSecondItemLeft}>
                 <View style={isDiscounted ? styles.AICBuyinPrizeInfoInnerContainer : styles.BuyinPrizeInfoInnerContainer}>
                   <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[0].imageStyle]} source={buyInContent[0].image} />
@@ -431,7 +431,7 @@ export const DetailsTopContainer: FC<IDetailsTopContainerProps> = observer((prop
               <CustomPressable onPress={showEntriesModal} disabled={!isMultiDayFinalTourney} style={styles.TimeSecondItemRight}>
                 <View style={styles.BuyinPrizeInfoInnerContainer}>
                   <CustomImage style={[styles.BuyinPrizeInfoImage, buyInContent[2].imageStyle]} source={buyInContent[2].image} />
-                  <CustomFastText style={[styles.TextParagraph, buyInContent[2].valueStyle]}>{isMultiDayFinalTourney ? entriesCount : `${buyInContent[2].value}`}</CustomFastText>
+                  <CustomFastText style={[styles.TextParagraph, buyInContent[2].valueStyle]}>{isMultiDayFinalTourney ? tournamentStatus === TOURNEY_LIST_STATUS.STARTED ? `${remainingPlayerCount}/${entriesCount}` : entriesCount : `${buyInContent[2].value}`}</CustomFastText>
                 </View>
                 <View style={styles.BuyinLabelContainer}>
                   <CustomFastText style={styles.TextMinion}>{isMultiDayFinalTourney ? `${uniquePlayerCount + reentryRebuyCount} Total` : `${buyInContent[2].label}`}</CustomFastText>
