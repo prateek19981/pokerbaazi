@@ -81,11 +81,11 @@ def enableProguardInReleaseBuilds = true
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
 def getVersionCode = { ->
-  return project.hasProperty('versionCode') ? versionCode.toInteger() : 260
+  return project.hasProperty('versionCode') ? versionCode.toInteger() : 261
 }
 
 def getVersionName = { ->
-  return project.hasProperty('versionName') ? versionName : "4.169.0"
+  return project.hasProperty('versionName') ? versionName : "4.170.0"
 }
 
 android {
