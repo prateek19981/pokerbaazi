@@ -2,7 +2,7 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-const MODAL_WIDTH = Device.screenWidth / 2
+const MODAL_WIDTH = Device.screenWidth / 1.7
 const CONTAINER_MARGIN_TOP = Device.isIOS ? Device.statusBarHeight * 1.5 : Device.statusBarHeight * 3
 const IMAGE_SIZE = 24
 const LINE_HEIGHT = 50
