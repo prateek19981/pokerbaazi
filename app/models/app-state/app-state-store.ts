@@ -123,6 +123,11 @@ type AppStatePropsType = ModelProperties & {
   turnFlip: number
   // END: Temporary for dynamic board card delays and speeds
 
+  // START: Temporary urls for design team emoji and throwable
+  designTestEmojiUri: string
+  designTestThrowableUri: string
+  // END: Temporary urls for design team emoji and throwable
+
   // App configs
   configVersion: number
 }
@@ -326,10 +331,15 @@ type AppStateActionsType = ModelActions & {
   setFlopDelay: (value: number) => void
   setFlopSpread: (value: number) => void
   setTurnFlip: (value: number) => void
+  // END: Temporary for dynamic board card delays and speeds
+
+  // START: Temporary urls for design team emoji and throwable
+  setDesignTestEmojiUri: (uri: string) => void
+  setDesignTestThrowableUri: (uri: string) => void
+  // END: Temporary urls for design team emoji and throwable
 
   onModalOpen: (tag?: string) => void
   onModalClose: (tag?: string) => void
-  // END: Temporary for dynamic board card delays and speeds
 }
 
 export type AppStateModelType = RootViewsType & AppStatePropsType & AppStateVolatileType & AppStateViewsType & AppStateActionsType
@@ -375,6 +385,16 @@ const appStateActions = (self: AppStateModelType): AppStateActionsType => ({
     self.turnFlip = value
   },
   // END: Temporary for dynamic board card delays and speeds
+
+  // START: Temporary urls for design team emoji and throwable
+  setDesignTestEmojiUri: (uri: string): void => {
+    self.designTestEmojiUri = uri
+  },
+
+  setDesignTestThrowableUri: (uri: string): void => {
+    self.designTestThrowableUri = uri
+  },
+  // END: Temporary urls for design team emoji and throwable
 
   toggleDebugNewTourneyDetailsDesign: (): void => {
     self.debugNewTourneyDetailsDesign = !self.debugNewTourneyDetailsDesign
@@ -1472,6 +1492,11 @@ export const AppStateModel = types
     flopSpread: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD,
     turnFlip: DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP,
     // END: Temporary for dynamic board card delays and speeds
+
+    // START: Temporary urls for design team emoji and throwable
+    designTestEmojiUri: '',
+    designTestThrowableUri: '',
+    // END: Temporary urls for design team emoji and throwable
 
     pokerTvTransitionTimestamp: 0,
     pokerTvRecentSearches: types.array(types.string),

@@ -92,6 +92,9 @@ export const AllEmojiImages = [
   'emoji_image_2005',
   'emoji_image_2006',
 
+  'emoji_image_99998',
+  'emoji_image_99999',
+
   'emoji_image_new_tag'
 ] as const
 
@@ -189,6 +192,9 @@ const getEmojiResource = (key: EmojiImageType): CustomImageSource => {
     case 'emoji_image_2005': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-2005.webp`)
     case 'emoji_image_2006': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-2006.webp`)
 
+    case 'emoji_image_99998': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-99998.webp`)
+    case 'emoji_image_99999': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-99999.webp`)
+
     case 'emoji_image_new_tag': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/emoji-images/emoji-image-new-tag.webp`)
   }
 }
@@ -275,7 +281,9 @@ export const EmojiPreset: IUserInfoEmojiPreset = {
     { image: 'emoji_image_1003', id: 1003, count: 0 } as IEmojiPreset,
     { image: 'emoji_image_1004', id: 1004, count: 0 } as IEmojiPreset,
     { image: 'emoji_image_1005', id: 1005, count: 0 } as IEmojiPreset,
-    { image: 'emoji_image_1006', id: 1006, count: 0 } as IEmojiPreset
+    { image: 'emoji_image_1006', id: 1006, count: 0 } as IEmojiPreset,
+
+    { image: 'emoji_image_99998', id: 99998, count: 0 } as IEmojiPreset
   ],
   throwingObjects: [
     { image: 'emoji_image_113', id: 113, count: 0 } as IEmojiPreset,
@@ -303,7 +311,9 @@ export const EmojiPreset: IUserInfoEmojiPreset = {
     { image: 'emoji_image_2003', id: 2003, count: 0 } as IEmojiPreset,
     { image: 'emoji_image_2004', id: 2004, count: 0 } as IEmojiPreset,
     { image: 'emoji_image_2005', id: 2005, count: 0 } as IEmojiPreset,
-    { image: 'emoji_image_2006', id: 2006, count: 0 } as IEmojiPreset
+    { image: 'emoji_image_2006', id: 2006, count: 0 } as IEmojiPreset,
+
+    { image: 'emoji_image_99999', id: 99999, count: 0 } as IEmojiPreset
   ],
   tutorialThrowObjects: [
     { image: 'emoji_image_103', id: 103, count: 0 } as IEmojiPreset,

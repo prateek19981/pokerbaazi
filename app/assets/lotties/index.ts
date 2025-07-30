@@ -1,4 +1,6 @@
 import { config } from '@config'
+import { StoreRef } from '@models'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const STATIC_LOTTIES_CONFIG_BASE_URL = `${config.STATIC_ASSETS_BASE_URL}/assets/lotties`
 const LOTTIES_REMOTE_PATH = `${config.STATIC_IMAGE_CONFIG_BASE_URL}/assets/lotties`
@@ -339,5 +341,13 @@ export const Lotties = {
   BubblePhaseStart: { uri: `${STATIC_LOTTIES_CONFIG_BASE_URL}/game-table/bubble-phase.lottie` }
 }
 
-export const getEmojiSource = (lottieId: number, required = false): { uri: string } =>
-  Lotties[`Emoji${lottieId}`] || (required ? Lotties.Emoji20 : null)
+export const getEmojiSource = (lottieId: number, required = false): { uri: string } => {
+  if (!Device.isRelease) {
+    if (lottieId === 99998) {
+      return { uri: StoreRef.store?.AppStateStore?.designTestEmojiUri || '' }
+    } else if (lottieId === 99999) {
+      return { uri: StoreRef.store?.AppStateStore?.designTestThrowableUri || '' }
+    }
+  }
+  return Lotties[`Emoji${lottieId}`] || (required ? Lotties.Emoji20 : null)
+}

@@ -76,7 +76,9 @@ enum ResetCountType {
   FLOP_FLIP_SPEED = 'flop-slip-speed',
   FLOP_DELAY = 'flop-delay',
   FLOP_SPREAD_SPEED = 'flop-spread-speed',
-  TURN_FLIP_SPEED = 'turn-slip-speed'
+  TURN_FLIP_SPEED = 'turn-slip-speed',
+  DESIGN_EMOJI_URI = 'design-emoji-uri',
+  DESIGN_THROWABLE_URI = 'design-throwable-uri',
 }
 
 const BoardCardsSpeedItems: ResetCountType[] = [
@@ -86,8 +88,14 @@ const BoardCardsSpeedItems: ResetCountType[] = [
   ResetCountType.TURN_FLIP_SPEED
 ]
 
+const DesignTestingEmojiThrowableUriItems: ResetCountType[] = [
+  ResetCountType.DESIGN_EMOJI_URI,
+  ResetCountType.DESIGN_THROWABLE_URI
+]
+
 const ResetCountItems: ResetCountType[] = [
   ...BoardCardsSpeedItems,
+  ...DesignTestingEmojiThrowableUriItems,
   ResetCountType.SESSION,
   ResetCountType.AOF_INFO,
   ResetCountType.RABBIT_TAP,
@@ -170,7 +178,7 @@ export const AppDebug = observer(() => {
   const [nativeData, setNativeData] = useState<CTUserSegment | null>(null)
 
   const { biometricsConfig, ngeEnvConfig, gameTableComponentsConfig } = store.AppStaticConfigStore
-  const { isM0M3User, appSessionCount, resetNotificationValues, selectedNGECashEnvironment, selectedNGETourneyEnvironment, debugNewTourneyDetailsDesign, flopFlip, flopDelay, flopSpread, turnFlip } = store.AppStateStore
+  const { isM0M3User, appSessionCount, resetNotificationValues, selectedNGECashEnvironment, selectedNGETourneyEnvironment, debugNewTourneyDetailsDesign, flopFlip, flopDelay, flopSpread, turnFlip, designTestEmojiUri, designTestThrowableUri } = store.AppStateStore
   const { displaySegments, userConfigSegment } = store.AppConfigStore
   const {
     showResourceUsageModal,
@@ -201,6 +209,13 @@ export const AppDebug = observer(() => {
   const flopSpreadValueRef = useRef(flopSpread || DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD)
   const turnFlipValueRef = useRef(turnFlip || DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP)
   // END: Temporary for dynamic board card delays and speeds
+
+  // START: Temporary urls for design team emoji and throwable
+  const designTestEmojiUriRef = useRef<TextInput>(null)
+  const designTestThrowableUriRef = useRef<TextInput>(null)
+  const designTestEmojiUriValueRef = useRef<string>(designTestEmojiUri || '')
+  const designTestThrowableUriValueRef = useRef<string>(designTestThrowableUri || '')
+  // END: Temporary urls for design team emoji and throwable
 
   const navigateTo = useRef((item: MenuItem) => {
     deeplinkNavigate(item)
@@ -459,6 +474,22 @@ export const AppDebug = observer(() => {
       onPress: store.DebuggerStore.toggleNetworkLogging,
       value: networkLoggingEnabled
     },
+    // START: Temporary urls for design team emoji and throwable
+    {
+      key: ResetCountType.DESIGN_EMOJI_URI,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Emoji URL',
+      onPress: undefined,
+      value: undefined
+    },
+    {
+      key: ResetCountType.DESIGN_THROWABLE_URI,
+      type: DebugMenuItem.TOGGLE,
+      title: 'Throwable URL',
+      onPress: undefined,
+      value: undefined
+    },
+    // END: Temporary urls for design team emoji and throwable
     // START: Temporary for dynamic board card delays and speeds
     {
       key: ResetCountType.FLOP_FLIP_SPEED,
@@ -952,6 +983,16 @@ export const AppDebug = observer(() => {
   }
   // END: Temporary for dynamic board card delays and speeds
 
+  // START: Temporary urls for design team emoji and throwable
+  const handleDesignTestEmojiUriChange = (text: string): void => {
+    designTestEmojiUriValueRef.current = String(text)
+  }
+
+  const handleDesignTestThrowableUriChange = (text: string): void => {
+    designTestThrowableUriValueRef.current = String(text)
+  }
+  // END: Temporary urls for design team emoji and throwable
+
   const onPressAppSessionCountSave = (): void => {
     store.AppStateStore.setAppSessionCount(Number(appSessionCountValueRef.current))
     store.AppStaticConfigStore.fetchAppStaticConfig(true, store.AppStateStore.userSessionType, store.AppStateStore.userSessionType)
@@ -1034,6 +1075,32 @@ export const AppDebug = observer(() => {
     turnFlipRef.current?.setNativeProps({ text: `${DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP}` })
   }
   // END: Temporary for dynamic board card delays and speeds
+
+  // START: Temporary urls for design team emoji and throwable
+  const onPressDesignTestEmojiUriSave = (): void => {
+    const newUri = String(designTestEmojiUriValueRef.current || '')
+    store.AppStateStore.setDesignTestEmojiUri(newUri)
+    Alert.alert('New Emoji URL', newUri)
+  }
+
+  const onPressDesignTestEmojiUriReset = (): void => {
+    designTestEmojiUriValueRef.current = ''
+    store.AppStateStore.setDesignTestEmojiUri('')
+    designTestEmojiUriRef.current?.setNativeProps({ text: '' })
+  }
+
+  const onPressDesignTestThrowableUriSave = (): void => {
+    const newUri = String(designTestThrowableUriValueRef.current || '')
+    store.AppStateStore.setDesignTestThrowableUri(newUri)
+    Alert.alert('New Throwable URL', newUri)
+  }
+
+  const onPressDesignTestThrowableUriReset = (): void => {
+    designTestThrowableUriValueRef.current = ''
+    store.AppStateStore.setDesignTestThrowableUri('')
+    designTestThrowableUriRef.current?.setNativeProps({ text: '' })
+  }
+  // END: Temporary urls for design team emoji and throwable
 
   useEffect((): void => {
     if (activeTab === DebugTabsType.SEGMENT) {
@@ -1165,6 +1232,49 @@ export const AppDebug = observer(() => {
         </View>
       )
       // END: Temporary for dynamic board card delays and speeds
+    } else if (DesignTestingEmojiThrowableUriItems.includes(props.type as ResetCountType)) {
+      // START: Temporary urls for design team emoji and throwable
+      let placeholder: string = ''
+      let onChangeText: ((text: string) => void) | undefined = undefined
+      let onPressSave: (() => void) | undefined = undefined
+      let onPressReset: (() => void) | undefined = undefined
+      let textInputRef: (RefObject<TextInput>) | null = null
+      switch (props.type as ResetCountType) {
+        case ResetCountType.DESIGN_EMOJI_URI:
+          placeholder = String(designTestEmojiUriValueRef.current)
+          onChangeText = handleDesignTestEmojiUriChange
+          onPressSave = onPressDesignTestEmojiUriSave
+          onPressReset = onPressDesignTestEmojiUriReset
+          textInputRef = designTestEmojiUriRef
+          break
+        case ResetCountType.DESIGN_THROWABLE_URI:
+          placeholder = String(designTestThrowableUriValueRef.current)
+          onChangeText = handleDesignTestThrowableUriChange
+          onPressSave = onPressDesignTestThrowableUriSave
+          onPressReset = onPressDesignTestThrowableUriReset
+          textInputRef = designTestThrowableUriRef
+          break
+      }
+      return (
+        <View style={styles.AppSessionContainer}>
+          <CustomTextInput
+            ref={textInputRef}
+            placeholder={placeholder}
+            onChangeText={onChangeText}
+            style={styles.FlopSpeedInput}
+            keyboardType={'default'}
+            maxLength={200}
+            placeholderTextColor={colors.inverseBlackWhiteColor}
+          />
+          <CustomPressable onPress={onPressSave} style={styles.FlopSave}>
+            <CustomFastText style={styles.FlopSaveResetText}>Save</CustomFastText>
+          </CustomPressable>
+          <CustomPressable onPress={onPressReset} style={[styles.FlopSave, styles.FlopReset]}>
+            <CustomFastText style={styles.FlopSaveResetText}>Reset</CustomFastText>
+          </CustomPressable>
+        </View>
+      )
+      // END: Temporary urls for design team emoji and throwable
     }
 
     return (
