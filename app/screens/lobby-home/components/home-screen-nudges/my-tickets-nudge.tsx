@@ -54,7 +54,7 @@ export const MyTicketsNudge = observer((props: { onCloseNudge: FunctionType; typ
       <>
         <CustomPressable animated={false} onPress={handleToNavigateMyTickets} style={styles.MyTicketsNudgeContainer}>
           <CustomImage style={styles.MyTicketsNudgeImage} source={getImage('image_ticket_nudge_ticket')} />
-          <CustomText style={styles.MyTicketsNudgeText}>{isNewTicket ? 'You\'ve recieved new tickets' : 'Ticket expiring soon'}</CustomText>
+          <CustomText style={styles.MyTicketsNudgeText}>{isNewTicket ? 'You\'ve received new tickets' : 'Ticket expiring soon'}</CustomText>
           <CustomImage style={styles.RightArrowImage} source={getImage('image_ticket_nudge_right_icon')} />
         </CustomPressable>
 

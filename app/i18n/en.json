@@ -1588,6 +1588,7 @@
     "noResultsFound": "No results found.",
     "noPastTickets": "No Past Tickets",
     "noPastTicketsDesc": "You don't have any tickets currently",
-    "noActiveTickets": "No Tickets Assigned"
+    "noActiveTickets": "No Tickets Assigned",
+    "nudgeTitle": "You've received new tickets"
   }
 }

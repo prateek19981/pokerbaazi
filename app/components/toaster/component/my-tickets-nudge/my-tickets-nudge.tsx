@@ -8,6 +8,7 @@ import { styles } from './my-tickets-nudge.styles'
 import { colors } from '@theme'
 import { CustomFastText, CustomImage, CustomTouchableOpacity } from '@components'
 import { getImage } from '@assets'
+import { translate } from '@translate'
 
 const CustomBlurView = Device.isIOS ? BlurView : View
 
@@ -75,7 +76,7 @@ export const MyTicketsNudge = (props: MyTicketsNudgeProps): JSX.Element => {
         <CustomTouchableOpacity onPress={handlePress} style={styles.ContainerPress}>
           <CustomImage source={getImage('image_ticket_nudge_ticket')} resizeMode='contain' style={styles.Image} />
           <View style={styles.Line} />
-          <CustomFastText style={styles.Message}>You Got New Tickets</CustomFastText>
+          <CustomFastText style={styles.Message}>{translate('myTickets.nudgeTitle')}</CustomFastText>
         </CustomTouchableOpacity>
       </CustomBlurView>
     </SwipeModal>
