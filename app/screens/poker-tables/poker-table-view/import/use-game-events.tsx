@@ -644,7 +644,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
 
       const theme: CurrentTheme = table.tableThemeSettings
 
-      const { showTourneyStatsOnBreak = false } = store.AppStaticConfigStore.tournamentConfig || {}
+      const { showTourneyStatsOnBreakV2 = false } = store.AppStaticConfigStore.tournamentConfig || {}
 
       const shouldAnimate: boolean = table.isActive
 
@@ -1790,7 +1790,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           playRemoteAudio('notification1', true, false)
         }
 
-        if (showTourneyStatsOnBreak && params.gameTableMessagesDetails?.id === TOURNEY_MESSAGES.BREAK_STARTING) {
+        if (showTourneyStatsOnBreakV2 && params.gameTableMessagesDetails?.id === TOURNEY_MESSAGES.BREAK_STARTING) {
           modals.tourneyStatistics.current?.show(0)
         }
 
@@ -1813,7 +1813,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-tourney-break-new-show') {
         const tourneyBreakData: ITourneyBreakData = params.breakTimer
         modals.tourneyBreakNew?.current?.show(tourneyBreakData)
-        if (tourneyBreakData?.showTourneyStats && showTourneyStatsOnBreak) {
+        if (tourneyBreakData?.showTourneyStats && showTourneyStatsOnBreakV2) {
           modals.tourneyStatistics.current?.show(tourneyBreakData?.timeLeft || 0)
         }
 

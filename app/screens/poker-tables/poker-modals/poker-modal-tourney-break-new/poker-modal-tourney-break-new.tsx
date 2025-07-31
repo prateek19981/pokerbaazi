@@ -52,7 +52,7 @@ export interface PokerModalTourneyBreakNewProps {
 export const PokerModalTourneyBreakNew = memo(forwardRef((props: PokerModalTourneyBreakNewProps, ref: ForwardedRef<PokerModalTourneyBreakNewRef>) => {
   const { modals } = props
   const store = useStores()
-  const { showTourneyStatsOnBreak = false } = store.AppStaticConfigStore.tournamentConfig || {}
+  const { showTourneyStatsOnBreakV2 = false } = store.AppStaticConfigStore.tournamentConfig || {}
   const timerRef = useRef<TimerNewRef>(null)
 
   const [isVisible, setIsVisible] = useState<boolean>(false)
@@ -64,7 +64,7 @@ export const PokerModalTourneyBreakNew = memo(forwardRef((props: PokerModalTourn
   const [isTimerLayout, setIsTimerLayout] = useState<boolean>(false)
   const [renderCount, setRenderCount] = useState<number>(0)
 
-  const showTourneyStats = showTourneyStatsOnBreak && !isFTBreak
+  const showTourneyStats = showTourneyStatsOnBreakV2 && !isFTBreak
 
   const hide = useRef((): void => {
     setHeaderText('')

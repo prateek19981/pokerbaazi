@@ -37,6 +37,7 @@ import { colors } from '@theme'
 import { getImage, Lotties } from '@assets'
 import { ICareerSkillCardProps } from '../poker-modal-user-info/components/career-skill-card/career-skill-card'
 import { ICareerSkillBoardProps } from '../poker-modal-user-info/components/career-skill-board/career-skill-board'
+import { useStores } from '@models'
 
 let ChipLeadersComponent: FC<IChipLeaderProps> | null = null
 let CurrentTableStatsComponent: FC<ICurrentTableStatsProps> | null = null
@@ -72,6 +73,7 @@ export interface IPokerModalTourneyStatisticsProps {
 
 export const PokerModalTourneyStatistics = memo(forwardRef((props: IPokerModalTourneyStatisticsProps, ref: ForwardedRef<IPokerModalTourneyStatisticsRef>) => {
   const { table } = props
+  const store = useStores()
 
   const tourneyStatisticsModalRef = useRef<SwipeModalRef>(null)
 
@@ -88,16 +90,19 @@ export const PokerModalTourneyStatistics = memo(forwardRef((props: IPokerModalTo
   const [renderCount, setRenderCount] = useState<number>(0)
   const [skillScoreUserId, setSkillScoreUserId] = useState<number>(0)
   const [showSkillBoard, setShowSkillBoard] = useState<boolean>(false)
+  const [showCareerDataInTourneyStats, setShowCareerDataInTourneyStats] = useState<boolean>(false)
 
   const timerRef = useRef<TimerNewRef>(null)
 
   const getData = useRef(async (): Promise<void> => {
     try {
       const tourneyLobby: TTourneyDetailsV2Type | null = table?.getTourneyLobby()
-      const result = await PokerGameUtils.getTourneyStatisticsData(tourneyLobby, table)
+      const { showCareerDataInTourneyStats: showCareerData = false } = store.AppStaticConfigStore?.tournamentConfig || {}
+      const result = await PokerGameUtils.getTourneyStatisticsData(tourneyLobby, table, showCareerData)
       const dynamicLobbyData: IDynamicLobbyData = tourneyLobby?.dynamicLobbyData
         ? (tourneyLobby.dynamicLobbyData as IDynamicLobbyData)
         : DEFAULT_DYNAMIC_DATA
+      setShowCareerDataInTourneyStats(showCareerData ?? false)
       setIsMultiDayChild(dynamicLobbyData?.isMultiDay && !dynamicLobbyData?.isFinalDay)
       setPrizeType(dynamicLobbyData?.prizeType ?? TOURNAMENT_PRIZE_TYPE.MONEY)
       setIsPSLTourney(dynamicLobbyData?.tournamentTypeId === TOURNAMENT_TYPE_MAP.PSL_FREEZEOUT)
@@ -151,18 +156,20 @@ export const PokerModalTourneyStatistics = memo(forwardRef((props: IPokerModalTo
   const TourneyStatisticsTabs = useMemo(
     () => (
       <View style={styles.TabContainer}>
-        {TabItems.map((item: TOURNEY_STATISTICS_TAB_ITEMS) => (
-          <CustomTouchableOpacity
-            onPress={() => setSelectedTab(item)}
-            key={`tourney-statistics-tab-${item}`}
-            style={[styles.TabLabelContainer, item === selectedTab ? styles.TabLabelContainerActive : {}]}
-          >
-            <CustomFastText style={[styles.TabLabelText, item === selectedTab ? styles.TabLabelTextActive : {}]}>{item}</CustomFastText>
-          </CustomTouchableOpacity>
-        ))}
+        {TabItems.map((item: TOURNEY_STATISTICS_TAB_ITEMS) => (item === TOURNEY_STATISTICS_TAB_ITEMS.CURRENT_TABLE && !showCareerDataInTourneyStats)
+          ? null
+          : (
+            <CustomTouchableOpacity
+              onPress={() => setSelectedTab(item)}
+              key={`tourney-statistics-tab-${item}`}
+              style={[styles.TabLabelContainer, item === selectedTab ? styles.TabLabelContainerActive : {}]}
+            >
+              <CustomFastText style={[styles.TabLabelText, item === selectedTab ? styles.TabLabelTextActive : {}]}>{item}</CustomFastText>
+            </CustomTouchableOpacity>
+          ))}
       </View>
     ),
-    [selectedTab]
+    [selectedTab, showCareerDataInTourneyStats]
   )
 
   const TourneyStatisticsContent = useMemo(() => {
@@ -181,6 +188,7 @@ export const PokerModalTourneyStatistics = memo(forwardRef((props: IPokerModalTo
               prizeType={prizeType}
               isMultiDayChild={isMultiDayChild}
               onUserPress={onUserPress}
+              showCareerDataInTourneyStats={showCareerDataInTourneyStats}
             />
           )
         }
@@ -189,7 +197,7 @@ export const PokerModalTourneyStatistics = memo(forwardRef((props: IPokerModalTo
         if (CurrentTableStatsComponent === null) {
           CurrentTableStatsComponent = require('./components/current-table-stats/current-table-stats').CurrentTableStats
         }
-        if (CurrentTableStatsComponent) {
+        if (CurrentTableStatsComponent && showCareerDataInTourneyStats) {
           return <CurrentTableStatsComponent data={currentTableStatsData} onUserPress={onUserPress} />
         }
         return null
@@ -197,7 +205,7 @@ export const PokerModalTourneyStatistics = memo(forwardRef((props: IPokerModalTo
       default:
         return null
     }
-  }, [selectedTab, chipLeaderData, chipLeaderSelfData, table, isPSLTourney, prizeType, isMultiDayChild, onUserPress, currentTableStatsData])
+  }, [selectedTab, chipLeaderData, chipLeaderSelfData, table, isPSLTourney, prizeType, isMultiDayChild, onUserPress, currentTableStatsData, showCareerDataInTourneyStats])
 
   const onTimerLayout = useRef(() => {
     setIsTimerLayout(true)

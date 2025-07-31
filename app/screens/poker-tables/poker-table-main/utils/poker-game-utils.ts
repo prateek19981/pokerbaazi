@@ -674,14 +674,14 @@ export const PokerGameUtils = {
     return specialTourneyImages.default ? { uri: specialTourneyImages.default } : getImage('tournament_icon_default')
   },
 
-  getTourneyStatisticsData: async (tourneyLobby: TTourneyDetailsV2Type | null, table: PokerTableViewNew): Promise<{ chipLeadersData: IChipLeaderData[]; chipLeadersSelfData: IChipLeaderData | null; tableStatsData: ICurrentTableStatsData[] }> => {
+  getTourneyStatisticsData: async (tourneyLobby: TTourneyDetailsV2Type | null, table: PokerTableViewNew, showCareerDataInTourneyStats: boolean): Promise<{ chipLeadersData: IChipLeaderData[]; chipLeadersSelfData: IChipLeaderData | null; tableStatsData: ICurrentTableStatsData[] }> => {
     const chipLeadersData: IChipLeaderData[] = []
     let chipLeadersSelfData: IChipLeaderData | null = null
     const tableStatsData: ICurrentTableStatsData[] = []
     try {
       if (tourneyLobby) {
         const gameState: GameState | undefined = table?.c?.gameState
-        const userIds: number[] = gameState?.userSeats?.length ? gameState?.userSeats?.map((item) => Number(item.userId)) : []
+        const userIds: number[] = (showCareerDataInTourneyStats && gameState?.userSeats?.length) ? gameState?.userSeats?.map((item) => Number(item.userId)) : []
 
         const promiseRequests = [
           new Promise((resolve) => tourneyLobby.getRankListNew().then(resolve)),
@@ -694,7 +694,7 @@ export const PokerGameUtils = {
         let topRanks: IRankListData[] = []
         if (rankList?.length) {
           topRanks = [...rankList].filter((item) => item.rank >= 1 && item.rank <= ChipsLeadersMaxRank)
-          if (topRanks?.length) {
+          if (showCareerDataInTourneyStats && topRanks?.length) {
             topRanks.forEach((item) => {
               userIds.push(Number(item.userId))
             })
@@ -738,8 +738,8 @@ export const PokerGameUtils = {
           }
 
           // Current Table Stats
-          if (userIds?.length) {
-            gameState?.userSeats.forEach((user) => {
+          if (gameState?.userSeats?.length) {
+            gameState.userSeats.forEach((user) => {
               const userRankRow = rankList?.find((rankListRow) => rankListRow.userId === user.userId)
               const userStatsRow = careerStatsData?.[user.userId]
               tableStatsData.push({
