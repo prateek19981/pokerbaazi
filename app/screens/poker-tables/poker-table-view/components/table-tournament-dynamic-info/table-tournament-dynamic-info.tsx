@@ -64,7 +64,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   const [nextPrizeAmount, setNextPrizeAmount] = useState<number>(0)
   const [nextPayJumpAmount, setNextPayJumpAmount] = useState<number>(0)
   const [nextPayJumpRank, setNextPayJumpRank] = useState<number>(0)
-  const [averageStack, setAverageStack] = useState<string>('')
+  const [averageStack, setAverageStack] = useState<number>(0)
   const [smallBlind, setSmallBlind] = useState<number>(0)
   const [bigBlind, setBigBlind] = useState<number>(0)
   const [ante, setAnte] = useState<number>(0)
@@ -79,7 +79,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   const [remainingPlayerCount, setRemainingPlayerCount] = useState<number>(0)
   const prizeType = useRef<TOURNAMENT_PRIZE_TYPE>(TOURNAMENT_PRIZE_TYPE.MONEY)
 
-  const animatedValue = useSharedValue(0, true)
+  const animatedValue = useSharedValue(0)
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: interpolate(animatedValue.value, InputRange, ScaleRange, Extrapolation.CLAMP) }],
@@ -154,11 +154,7 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
         setNextPayJumpAmount(0)
       }
 
-      if (data.averageStack && table?.c?.gameState?.gameBigBlind) {
-        setAverageStack(PokerGameUtils.getFormattedGameBalance(data.averageStack, table?.c?.gameState?.gameBigBlind, table?.isStackBB))
-      } else {
-        setAverageStack('')
-      }
+      setAverageStack(data.averageStack || 0)
       setPaidPlaces(data.paidPlaces || 0)
       setRemainingPlayerCount(data.remainingPlayerCount || 0)
       if (data.uniquePlayerCount && data.reentryRebuyCount) {
@@ -247,11 +243,12 @@ export const TableTournamentDynamicInfo = forwardRef((props: TableTournamentDyna
   }, [ngeTourneyFeatures, nextPayJumpAmount, nextPayJumpRank, currentStage])
 
   const AverageStackText = useMemo(() => {
-    if (ngeTourneyFeatures && averageStack && [TOURNAMENT_STAGE.LATE_REG_FINISHED].includes(currentStage as TOURNAMENT_STAGE)) {
-      return <CustomFastText style={styles.TableName}>{`Avg. Stack: ${averageStack}`}</CustomFastText>
+    if (ngeTourneyFeatures && averageStack && bigBlind && [TOURNAMENT_STAGE.LATE_REG_FINISHED].includes(currentStage as TOURNAMENT_STAGE)) {
+      const text = PokerGameUtils.getFormattedGameBalance(averageStack, bigBlind, table?.isStackBB)
+      return <CustomFastText style={styles.TableName}>{`Avg. Stack: ${text}`}</CustomFastText>
     }
     return null
-  }, [ngeTourneyFeatures, averageStack, currentStage])
+  }, [ngeTourneyFeatures, averageStack, currentStage, bigBlind])
 
   const rankText: string = useMemo((): string => {
     let text: string = ''
