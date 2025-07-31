@@ -97,8 +97,9 @@ export const makeStyles = (colors: any, isDark: boolean): StyleSheet.NamedStyles
       borderRadius: 8
     } as ViewStyle,
 
-    BuyInButtonEmptyView: {
-      marginTop: 60
+    BuyInButtonDisable: {
+      opacity: 0.3,
+      backgroundColor: colors.palette.grey71
     } as ViewStyle,
 
     BuyInButtonText: {

@@ -1,5 +1,5 @@
 import { SVGS } from '@assets'
-import { CustomFastText, CustomPressable, CustomText, CustomView, ModalAnimation, ModalType, SwipeModal } from '@components'
+import { CustomFastText, CustomPressable, CustomText, ModalAnimation, ModalType, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
@@ -70,23 +70,31 @@ export const ModalResponsibleGaming = observer(() => {
     deeplinkNavigate({ redirectionType: REDIRECTION_TYPE.CHAT_BOT })
   }
 
-  const PokerBreakView = (): React.JSX.Element => (
-    <View style={styles.PokerBreakContainer}>
-      <SVGS.PokerBreakClock />
-      <CustomText style={styles.PokerBreakTagline}>{'You\'re on a Poker Break'}</CustomText>
-      <CustomText style={styles.PokerBreakTime}>{store?.AppStateStore?.pokerBreakDate}</CustomText>
-      <CustomText style={styles.GamePlayDisabledTagline}>{translate('pokerTable.gameplayDisabledTagline')}</CustomText>
-      {(store?.AppStateStore?.isRevertAllowed || store?.AppStateStore?.pokerBreakCount < 2)
-        ? (
-          <CustomPressable testID="revert-poker-break-button" animated={true} style={styles.BuyInButton} onPress={onRevertPokerBreak}>
-            <CustomFastText style={styles.BuyInButtonText}>{translate('pokerTable.revertPokerBreak')}</CustomFastText>
-          </CustomPressable>
-        )
-        : (
-          <CustomView style={styles.BuyInButtonEmptyView} />
-        )}
-    </View>
-  )
+  const PokerBreakView = (): React.JSX.Element => {
+    const isRevertDisabled = !store.AppStateStore.isRevertAllowed && store.AppStateStore.pokerBreakCount < 2
+    const shouldShowButton = store.AppStateStore.isRevertAllowed || isRevertDisabled
+
+    return (
+      <View style={styles.PokerBreakContainer}>
+        <SVGS.PokerBreakClock />
+        <CustomText style={styles.PokerBreakTagline}>{'You\'re on a Poker Break'}</CustomText>
+        <CustomText style={styles.PokerBreakTime}>{store?.AppStateStore?.pokerBreakDate}</CustomText>
+        <CustomText style={styles.GamePlayDisabledTagline}>{translate('pokerTable.gameplayDisabledTagline')}</CustomText>
+
+        <CustomPressable
+          testID="revert-poker-break-button"
+          disabled={isRevertDisabled}
+          animated={true}
+          style={[styles.BuyInButton, isRevertDisabled ? styles.BuyInButtonDisable : {}]}
+          onPress={shouldShowButton ? onRevertPokerBreak : store.AppStateStore.hideRGModal}
+        >
+          <CustomFastText style={styles.BuyInButtonText}>
+            {shouldShowButton ? translate('pokerTable.revertPokerBreak') : translate('pokerTable.ok')}
+          </CustomFastText>
+        </CustomPressable>
+      </View>
+    )
+  }
 
   const BlockedUserView = (): React.JSX.Element => (
     <View style={styles.PokerBreakContainer}>
