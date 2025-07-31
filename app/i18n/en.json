@@ -445,6 +445,8 @@
     "dealDone": "Deal was made on the final table",
     "dealHigherRank": "Supports deal-making on the final table. Tournament will continue once a deal has been made successfully so that the players may play for a higher rank",
     "dealAwardedRank": "Supports deal-making on the final table. Tournament will be finished as soon as a deal is reached. Players will be awarded the rank at the time of deal",
+    "blindRollbackDetails": "To ensure optimal gameplay, blinds at the Final Table will be adjusted (rolled back or rolled forward) if the tournament has __MIN_PLAYERS__ or more entries and the average stack at the Final Table is either below __MIN_BB__ big blinds or above __MAX_BB__ big blinds",
+    "ftBreakDetails": "Once the Final Table is formed, players will get a __DURATION_IN_MIN__ minute break",
     "canNotOpenEmptyTable": "Can not open empty table!",
     "doesNotSupportNinePlayer": "Current app does not support 9-player tables!",
     "nonEmptyTableNotFound": "Could not pick a non-empty random table!",

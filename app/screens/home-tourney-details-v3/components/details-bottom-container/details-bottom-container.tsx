@@ -2,6 +2,7 @@ import { getImage } from '@assets'
 import {
   DEFAULT_BLIND_LEVEL,
   DEFAULT_DYNAMIC_DATA,
+  DEFAULT_FT_FEATURES,
   DEFAULT_META_DATA,
   IBlindStructureData,
   IClubbedPrizeListData,
@@ -11,7 +12,7 @@ import {
 import { CustomFastText, CustomImage, CustomShadowedView, CustomText, CustomTouchableOpacity, CustomView, onPressInfo } from '@components'
 import { COIN_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, getFormattedPrize, parseString } from '@utils'
+import { convertNumberToCommasKLC, getFormattedPrize } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { FC, JSX, useCallback, useMemo } from 'react'
 import { View } from 'react-native'
@@ -26,6 +27,8 @@ const QUALIFYING_STACK_MODAL_ID = 'QUALIFYING_STACK_MODAL_ID'
 interface IDetailsBottomContainerProps {
   tourneyDetails: TTourneyDetailsV2Type
   showBubbleProtectionModal: () => void
+  showBlindsRollbackModal: () => void
+  showFTBreakModal: () => void
 }
 
 export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer((props) => {
@@ -35,7 +38,7 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
 
   const messageConfig = store.AppStaticConfigStore.messageConfig
 
-  const { tourneyDetails, showBubbleProtectionModal } = props
+  const { tourneyDetails, showBubbleProtectionModal, showBlindsRollbackModal, showFTBreakModal } = props
 
   const stakeDetails: IBlindStructureData[] = useMemo(
     () => (tourneyDetails?.stakeDetails || []) as IBlindStructureData[],
@@ -67,7 +70,8 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     isFinalDay = false,
     multiDayType = 0,
     finalLevelBlinds,
-    averageStack
+    averageStack,
+    finalTableFeatures = DEFAULT_FT_FEATURES
   } = dynamicLobbyData
 
   const isMultiDayFinalTourney = isMultiDay && isFinalDay
@@ -165,7 +169,7 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
     rowContents.push({
       label: 'Qualifying Stack',
       showInfoIcon: true,
-      value: multiDayType === 1 ? 'Highest Stack' : multiDayType === 2 ? 'Stack Accumulater' : '',
+      value: multiDayType === 1 ? 'Highest Stack' : multiDayType === 2 ? 'Stack Accumulator' : '',
       onInfoIconPress: showQualifyingStackModal
     })
   }
@@ -249,6 +253,28 @@ export const DetailsBottomContainer: FC<IDetailsBottomContainerProps> = observer
         : `₹${convertNumberToCommasKLC(clubbedPrizeList[clubbedPrizeList.length - 1].amount, true, true, true)}`,
       label: 'Minimum Cash'
     })
+  }
+
+  if (finalTableFeatures?.blindsUpdate?.isEnabled) {
+    rowContents.push({
+      value: 'Yes',
+      label: 'Final Table Blind Rollback',
+      showInfoIcon: true,
+      onInfoIconPress: showBlindsRollbackModal
+    })
+  }
+
+  if (finalTableFeatures?.ftBreak?.isEnabled && finalTableFeatures?.ftBreak?.duration) {
+    const minutes = Math.floor(finalTableFeatures.ftBreak.duration / 60)
+    if (minutes) {
+      const ftBreakValue = `Yes (${minutes ? `${minutes} min${minutes > 1 ? 's' : ''}` : ''})`
+      rowContents.push({
+        value: ftBreakValue,
+        label: 'Final Table Break',
+        showInfoIcon: true,
+        onInfoIconPress: showFTBreakModal
+      })
+    }
   }
 
   if (tournamentMinPlayers) {

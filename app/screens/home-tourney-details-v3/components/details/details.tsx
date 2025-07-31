@@ -143,7 +143,7 @@ export const Details: React.FunctionComponent<TabScreenProps> = observer((props)
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { tourneyDetails, onScrollListener, getTourneyDetails, showBubbleProtectionModal } = props
+  const { tourneyDetails, onScrollListener, getTourneyDetails, showBubbleProtectionModal, showBlindsRollbackModal, showFTBreakModal } = props
 
   const [isRefreshing, setIsRefreshing] = useState(false)
 
@@ -176,7 +176,7 @@ export const Details: React.FunctionComponent<TabScreenProps> = observer((props)
       <DetailsTopContainer tourneyDetails={tourneyDetails} />
       <SatelliteToComponent tourneyDetails={tourneyDetails} />
       <PauseMessageDialog styles={styles} tourneyDetails={tourneyDetails}/>
-      <DetailsBottomContainer tourneyDetails={tourneyDetails} showBubbleProtectionModal={showBubbleProtectionModal} />
+      <DetailsBottomContainer tourneyDetails={tourneyDetails} showBubbleProtectionModal={showBubbleProtectionModal} showBlindsRollbackModal={showBlindsRollbackModal} showFTBreakModal={showFTBreakModal} />
     </ReanimatedScrollView>
   )
 })

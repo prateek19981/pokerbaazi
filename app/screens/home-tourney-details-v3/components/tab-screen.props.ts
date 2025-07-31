@@ -10,5 +10,7 @@ export interface TabScreenProps {
   onScrollListener: (e: NativeSyntheticEvent<NativeScrollEvent>) => void
   getTourneyDetails: (requests?: TOURNEY_REQUESTS[], forceFetch?: boolean) => Promise<void>
   showBubbleProtectionModal: () => void
+  showBlindsRollbackModal: () => void
+  showFTBreakModal: () => void
   showBubbleRefundModal: () => void
 }

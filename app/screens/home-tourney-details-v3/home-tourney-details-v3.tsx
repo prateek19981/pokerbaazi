@@ -1,5 +1,6 @@
 import {
   DEFAULT_DYNAMIC_DATA,
+  DEFAULT_FT_FEATURES,
   IDynamicLobbyData,
   ITicketsData,
   ITourneySubscriptionData,
@@ -44,6 +45,8 @@ import { PokerBreakContainer } from './components/poker-break-container/poker-br
 import { makeStyles } from './home-tourney-details-v3.styles'
 
 const BUBBLE_PROTECTION_ID = 'BUBBLE_PROTECTION_INFO_POPUP'
+const BLINDS_ROLLBACK_ID = 'BLINDS_ROLLBACK_INFO_POPUP'
+const FT_BREAK_ID = 'FT_BREAK_INFO_POPUP'
 
 export interface IRegFeedback {
   buttons: Array<{ label: string; handler: () => void }>
@@ -152,7 +155,8 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     tourneyStartTimestamp = 0,
     isMultiDay = false,
     isFinalDay = false,
-    tournamentStatus = -1
+    tournamentStatus = -1,
+    finalTableFeatures = DEFAULT_FT_FEATURES
   } = dynamicLobbyData
 
   const discountData: ITourneySubscriptionData = tourneyDetails?.discountData
@@ -186,9 +190,60 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
     })
   }).current
 
+  const onBlindsRollbackViewMore = useRef((): void => {
+    store.ToasterStore?.removeBottomSheetDialog(BLINDS_ROLLBACK_ID)
+    navigation.navigate('MSite', {
+      screen: 'Final Table Blind Rollback',
+      mSiteFileName: MSITE_PAGES.BLIND_ROLLBACK
+    })
+  }).current
+
+  const onFTBreakViewMore = useRef((): void => {
+    store.ToasterStore?.removeBottomSheetDialog(FT_BREAK_ID)
+  }).current
+
+  const BlindsRollbackModal = useCallback(() => {
+    if (finalTableFeatures?.blindsUpdate?.isEnabled) {
+      const text: string = translate('tourney.blindRollbackDetails')
+        ?.replace('__MIN_PLAYERS__', `${finalTableFeatures?.blindsUpdate.minPlayer || 1}`)
+        ?.replace('__MIN_BB__', `${finalTableFeatures?.blindsUpdate.minBb || 1}`)
+        ?.replace('__MAX_BB__', `${finalTableFeatures?.blindsUpdate.maxBb || 1}`)
+      return (
+        <View style={styles.BubbleProtectionContainer}>
+          <CustomFastText style={styles.BubbleProtectionText}>{text}</CustomFastText>
+        </View>
+      )
+    }
+    return null
+  }, [finalTableFeatures?.blindsUpdate?.isEnabled, finalTableFeatures?.blindsUpdate?.maxBb, finalTableFeatures?.blindsUpdate?.minBb, finalTableFeatures?.blindsUpdate?.minPlayer])
+
+  const FTBreakModal = useCallback(() => {
+    if (finalTableFeatures?.ftBreak?.isEnabled && finalTableFeatures?.ftBreak?.duration) {
+      const text: string = translate('tourney.ftBreakDetails')?.replace('__DURATION_IN_MIN__', `${Math.floor((finalTableFeatures.ftBreak.duration || 60) / 60)}`)
+      return (
+        <View style={styles.BubbleProtectionContainer}>
+          <CustomFastText style={styles.BubbleProtectionText}>{text}</CustomFastText>
+        </View>
+      )
+    }
+    return null
+  }, [finalTableFeatures?.ftBreak.duration, finalTableFeatures?.ftBreak?.isEnabled])
+
   const showBubbleProtectionModal = useRef((): void => {
     onPressInfo(BubbleProtectionModal, false, 'Bubble Protection', BUBBLE_PROTECTION_ID, [{ title: 'View Details', onPress: onBubbleViewMore }])
   }).current
+
+  const showBlindsRollbackModal = useCallback((): void => {
+    if (finalTableFeatures?.blindsUpdate?.isEnabled) {
+      onPressInfo(BlindsRollbackModal, false, 'Final Table Blind Rollback', BLINDS_ROLLBACK_ID, [{ title: 'View Details', onPress: onBlindsRollbackViewMore }])
+    }
+  }, [BlindsRollbackModal, finalTableFeatures?.blindsUpdate?.isEnabled, onBlindsRollbackViewMore])
+
+  const showFTBreakModal = useCallback((): void => {
+    if (finalTableFeatures?.ftBreak?.isEnabled) {
+      onPressInfo(FTBreakModal, false, 'Final Table Break', FT_BREAK_ID, [{ title: 'Understood', onPress: onFTBreakViewMore }])
+    }
+  }, [FTBreakModal, finalTableFeatures?.ftBreak?.isEnabled, onFTBreakViewMore])
 
   const showBubbleRefundModal = useRef((): void => {
     onPressInfo(BubbleRefundModal, false, 'Bubble Protection Refund', BUBBLE_PROTECTION_ID, [{ title: 'View Details', onPress: onBubbleViewMore }])
@@ -436,6 +491,8 @@ export const HomeTourneyDetailsV3: FC<HomeTourneyDetailsWrapperProps> = observer
                     getTourneyDetails={getTourneyDetails}
                     headerLeftComponent={<HeaderLeftComponent onBackButtonPress={onBackButtonPress} />}
                     showBubbleProtectionModal={showBubbleProtectionModal}
+                    showBlindsRollbackModal={showBlindsRollbackModal}
+                    showFTBreakModal={showFTBreakModal}
                     showBubbleRefundModal={showBubbleRefundModal}
                     {...props}
                   />
