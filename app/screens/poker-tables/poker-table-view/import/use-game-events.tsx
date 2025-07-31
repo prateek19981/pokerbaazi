@@ -537,6 +537,57 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     }
   }
 
+  const refreshBBData = () => {
+    if (!table.isTableExiting && table.isAlive) {
+      try {
+        const gameState = table?.c?.gameState
+        const usersBalance = gameState?.userSeats?.map(user => {
+          const balance = PokerGameUtils.getFormattedGameBalance(user.stake, gameState?.gameBigBlind, table?.isStackBB)
+          return { seatId: user.seatId, balance }
+        })
+
+        if (blocks.bankChips?.current && blocks.userChips?.current) {
+
+          const userChips = chipsRef?.current?.map(user => {
+            const amount = PokerGameUtils.getFormattedGameBalance(user.amount, gameState?.gameBigBlind, table?.isStackBB)
+            return { ...user, amount }
+          })
+
+          const pots = getPots([...potsRef.current], [], [], [], gameState?.gameBigBlind || 1, table?.isStackBB || false)
+          const totalPotAmount = PokerGameUtils.getFormattedGameBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB)
+          const splashPotAmount = PokerGameUtils.getFormattedGameBalance(gameState?.gameSplashPotAmount, gameState?.gameBigBlind, table?.isStackBB)
+          const totalPotAmountRounded = PokerGameUtils.getFormattedGameBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB, true)
+          const hideTotalPot = gameState?.gameTotalPotAmount === 0
+          sharedComponents.tableTabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmountRounded, hideTotalPot || !gameState?.userSeated)
+          const splashTabType: SPLASH_TAB_TYPE = Number(gameState?.gameSplashPotAmount) > 0
+            ? SPLASH_TAB_TYPE.DROPPED
+            : SPLASH_TAB_TYPE.NONE
+          sharedComponents.tableTabs?.current?.updateSplashTab(table.tableIndex, splashTabType)
+          blocks.userChips?.current?.betChips(userChips)
+
+          blocks.bankChips?.current?.updateTotalPotAmount(totalPotAmount, splashPotAmount, gameState?.ngeGameConfig?.isCurrentHandBombPot)
+          !gameState?.isHandFinished && blocks.bankChips?.current?.updatePotsAmounts(pots)
+        }
+
+        if (modals.raiseAction?.current && !modals.raiseAction?.current?.isRaiseActionVisible() && !table.isTableAllInFold) {
+          modals.playerAction?.current?.updateCallAmountText()
+          modals.raiseAction?.current?.updateStack()
+        }
+
+        if (modals.advanceAction?.current) {
+          modals.advanceAction?.current?.updateCallAmountText()
+        }
+
+        //  blocks.player?.current?.balance(usersBalance)
+        usersBalance?.forEach(({ seatId, balance }) => {
+          blocks.player?.current?.getByIndex(seatId)?.setBalance(balance)
+        })
+      } catch (error) {
+        Logger.error(`UseGameEvents::disposer2 - betChips,  error: ${error}`, error)
+      }
+    }
+  }
+
   useEffect(() => {
     applyTableTheme()
     onSnapshot(store.PokerTables.pokerTableSettings.tableThemeSettings, applyTableTheme)
@@ -544,54 +595,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
     const disposer1 = autorun(() => {
 
       ((_) => {
-        if (!table.isTableExiting && table.isAlive) {
-          try {
-            const gameState = table?.c?.gameState
-            const usersBalance = gameState?.userSeats?.map(user => {
-              const balance = PokerGameUtils.getFormattedGameBalance(user.stake, gameState?.gameBigBlind, table?.isStackBB)
-              return { seatId: user.seatId, balance }
-            })
-
-            if (blocks.bankChips?.current && blocks.userChips?.current) {
-
-              const userChips = chipsRef?.current?.map(user => {
-                const amount = PokerGameUtils.getFormattedGameBalance(user.amount, gameState?.gameBigBlind, table?.isStackBB)
-                return { ...user, amount }
-              })
-
-              const pots = getPots([...potsRef.current], [], [], [], gameState?.gameBigBlind || 1, table?.isStackBB || false)
-              const totalPotAmount = PokerGameUtils.getFormattedGameBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB)
-              const splashPotAmount = PokerGameUtils.getFormattedGameBalance(gameState?.gameSplashPotAmount, gameState?.gameBigBlind, table?.isStackBB)
-              const totalPotAmountRounded = PokerGameUtils.getFormattedGameBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB, true)
-              const hideTotalPot = gameState?.gameTotalPotAmount === 0
-              sharedComponents.tableTabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmountRounded, hideTotalPot || !gameState?.userSeated)
-              const splashTabType: SPLASH_TAB_TYPE = Number(gameState?.gameSplashPotAmount) > 0
-                ? SPLASH_TAB_TYPE.DROPPED
-                : SPLASH_TAB_TYPE.NONE
-              sharedComponents.tableTabs?.current?.updateSplashTab(table.tableIndex, splashTabType)
-              blocks.userChips?.current?.betChips(userChips)
-
-              blocks.bankChips?.current?.updateTotalPotAmount(totalPotAmount, splashPotAmount, gameState?.ngeGameConfig?.isCurrentHandBombPot)
-              !gameState?.isHandFinished && blocks.bankChips?.current?.updatePotsAmounts(pots)
-            }
-
-            if (modals.raiseAction?.current && !modals.raiseAction?.current?.isRaiseActionVisible() && !table.isTableAllInFold) {
-              modals.playerAction?.current?.updateCallAmountText()
-              modals.raiseAction?.current?.updateStack()
-            }
-
-            if (modals.advanceAction?.current) {
-              modals.advanceAction?.current?.updateCallAmountText()
-            }
-
-            //  blocks.player?.current?.balance(usersBalance)
-            usersBalance?.forEach(({ seatId, balance }) => {
-              blocks.player?.current?.getByIndex(seatId)?.setBalance(balance)
-            })
-          } catch (error) {
-            Logger.error(`UseGameEvents::disposer2 - betChips,  error: ${error}`, error)
-          }
-        }
+        refreshBBData()
       })(`${table.isStackBB} ${table.c?.gameState?.gameBigBlind}`)
     })
 
@@ -1987,6 +1991,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       } else if (event === 'table-block-user') {
         modals.buyIn?.current?.hide()
         modals.commonMessage?.current?.show(params)
+      } else if (event === 'table-refresh-bb-data') {
+        refreshBBData()
       } else if (event === 'table-details-set-config') {
         blocks.detailsNew?.current?.setNGEGameConfig(params)
       } else if (event === 'table-details-set-data') {
