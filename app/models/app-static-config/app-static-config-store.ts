@@ -106,7 +106,7 @@ import { pokershotConfig } from './poker-shot-config'
 import { pokerTableSpecifications } from './table-specifications-config'
 import { pokerTableSpecificationsV2 } from './table-specifications-config-v2'
 import { lobbyFeatureSpecifications } from './lobby-feature-specifications-config'
-import { lobbyFeatureSpecificationsV2 } from './lobby-feature-specifications-config-v2'
+import { lobbyFeatureSpecificationsV3 } from './lobby-feature-specifications-config-v3'
 import { ticketRefundConfig } from './ticket-refund-config'
 import { moneyMakerConfig } from './money-maker-config'
 import { messageConfig } from './message-config'
@@ -233,7 +233,7 @@ export const AppStaticConfigData = {
   pokerTableSpecifications,
   pokerTableSpecificationsV2,
   lobbyFeatureSpecifications,
-  lobbyFeatureSpecificationsV2,
+  lobbyFeatureSpecificationsV3,
   ticketRefundConfig,
   messageConfig,
   pbUpgradeConfig,
@@ -524,7 +524,7 @@ export const AppStaticConfigModel = types
     pokershotConfig: types.frozen(AppStaticConfigData.pokershotConfig),
     // shuffledConfig: types.frozen(AppStaticConfigData.shuffledConfig),
     lobbyFeatureSpecifications: types.frozen(AppStaticConfigData.lobbyFeatureSpecifications),
-    lobbyFeatureSpecificationsV2: types.frozen(AppStaticConfigData.lobbyFeatureSpecificationsV2),
+    lobbyFeatureSpecificationsV3: types.frozen(AppStaticConfigData.lobbyFeatureSpecificationsV3),
     pokerTableSpecifications: types.frozen(AppStaticConfigData.pokerTableSpecifications),
     pokerTableSpecificationsV2: types.frozen(AppStaticConfigData.pokerTableSpecificationsV2),
     ticketRefundConfig: types.frozen(AppStaticConfigData.ticketRefundConfig),

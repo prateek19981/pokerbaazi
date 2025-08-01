@@ -3,7 +3,7 @@ import { BottomSheetFlatList } from '@gorhom/bottom-sheet'
 import { StoreRef } from '@models'
 import React, { JSX, memo, useCallback } from 'react'
 import { View } from 'react-native'
-import { LOBBY_TABLE_SPECIFICATIONS_KEY, LobbyFeatureSpecificationsInterface } from '../../screens/poker-tables/poker-modals/poker-modal-stats/components'
+import { LOBBY_TABLE_SPECIFICATIONS_KEY, LobbyFeatureSpecificationsInterface, LobbyFeatureSpecificationsV3Interface } from '../../screens/poker-tables/poker-modals/poker-modal-stats/components'
 import { CustomFastText, CustomImage, CustomView } from '../custom-native-components'
 import { styles } from './cash-games-features-info-popup.styles'
 import { useStores } from '@models'
@@ -69,7 +69,7 @@ const StatsItemSeparator = (): JSX.Element => <View style={styles.InfoContainerS
 export const CashGamesFeaturesInfoPopup = memo(() => {
   const store = useStores()
   const lobbyFeatureSpecifications = store.AppStaticConfigStore?.lobbyFeatureSpecifications as LobbyFeatureSpecificationsInterface[]
-  const lobbyFeatureSpecificationsV2 = store.AppStaticConfigStore?.lobbyFeatureSpecificationsV2 as LobbyFeatureSpecificationsInterface[]
+  const lobbyFeatureSpecificationsV3 = store.AppStaticConfigStore?.lobbyFeatureSpecificationsV3 as LobbyFeatureSpecificationsV3Interface
 
   const { isNewEvIRitUiEnabled } = store.AppStaticConfigStore?.newEvIRitConfig || {}
 
@@ -82,7 +82,7 @@ export const CashGamesFeaturesInfoPopup = memo(() => {
       </View>
       <View style={styles.Container}>
         <BottomSheetFlatList
-          data={isNewEvIRitUiEnabled ? lobbyFeatureSpecificationsV2 : lobbyFeatureSpecifications}
+          data={isNewEvIRitUiEnabled ? lobbyFeatureSpecificationsV3?.specifications : lobbyFeatureSpecifications}
           renderItem={renderItem}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.ContentContainer}

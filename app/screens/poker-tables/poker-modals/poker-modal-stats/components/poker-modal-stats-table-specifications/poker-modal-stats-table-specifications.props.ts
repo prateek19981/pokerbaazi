@@ -140,6 +140,10 @@ export interface LobbyFeatureSpecificationsInterface {
   contents?: Content[]
 }
 
+export interface LobbyFeatureSpecificationsV3Interface {
+  specifications: LobbyFeatureSpecificationsInterface[]
+}
+
 export interface ExtraInfoProps {
   extraInfoData: {
     [key: string]: {
