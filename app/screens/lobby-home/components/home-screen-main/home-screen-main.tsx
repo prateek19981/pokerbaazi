@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import Reanimated, { runOnJS, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 
-import { ContactSupportMenu, CustomAudio, HeaderAddCashButton, ReanimatedFlatList, ScreenHeader } from '@components'
+import { ContactSupportMenu, CustomAudio, CustomPlotlineWidget, HeaderAddCashButton, ReanimatedFlatList, ScreenHeader } from '@components'
 import {
   AppHaptics,
   AudioPlayer,
@@ -69,8 +69,10 @@ const HeaderCenterComponent = React.memo(
     if (specialThemeAnthemConfigV2?.enabled && specialThemeAnthemConfigV2.audioUri) {
       return (
         <>
+          <CustomPlotlineWidget testID={'home_header_music_component_top'} />
           <CustomAudio.Player audioUri={specialThemeAnthemConfigV2.audioUri} isLooping={specialThemeAnthemConfigV2.isLooping} />
           <CustomAudio.Progress title={specialThemeAnthemConfigV2.audioTitle} imageUri={specialThemeAnthemConfigV2.imageUri} />
+          <CustomPlotlineWidget testID={'home_header_music_component_bottom'} />
         </>
       )
     } else {
