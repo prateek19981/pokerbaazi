@@ -1,10 +1,31 @@
 [
   {
+    "time": "2025-08-01T10:44:54.875Z",
+    "version": "4.172.0+release.soft",
+    "showUpdateNudge": false,
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.172.0.apk"
+  },
+  {
     "time": "2025-08-01T04:35:54.814Z",
     "version": "4.171.0+release.soft",
     "showUpdateNudge": false,
     "changes": [
-      "Performance improvements & bug fixes"
+      "🆕 August 2025 Release – Smarter Gameplay. Sharper Tables. More Vibes",
+      "💬 New Dealer Chat: Showcases current hand action – view player moves during the hand in real time",
+      "🔁 Interactive RIT & RIT+1: Now live on PLO-6 (5-Max) tables",
+      "🃏 Card Sorting for PLO Tables: Card suits are now auto-sorted with the highest-ranked cards shown first",
+      "🎯 Wholesome Final Table Experience: Blind rollback, a 2-minute break, and a fresh visual experience",
+      "💥 New Interactions for ITM and Prize Bubble: Enhanced animations and in-game feedback during key moments",
+      "⏸️ Tournament Summary: Displayed during scheduled breaks for quick status updates",
+      "🗨️ Redesigned Tournament Messages: Cleaner, more informative in-game messages",
+      "📂 New “My Tickets” Section: View and manage all your tournament tickets—active or expired—in one convenient place",
+      "💰 Refund Unused Tickets: Eligible tickets can now be refunded instantly",
+      "🔔 Stay Updated: Get notified when tickets are issued or nearing expiry",
+      "😄 Fresh Table Fun: New emojis and throwables to spice up your sessions"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.171.0.apk"
