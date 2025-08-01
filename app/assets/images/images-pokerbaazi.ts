@@ -1351,7 +1351,7 @@ const getImageResource = (key: ImageType): { uri: string } | null => {
 
     // Interactive-RIT
     case 'rit_interactive': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/rit-interactive.webp`)
-    case 'run_it_once': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive/run-it-once.webp`)
+    case 'run_it_once': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/run-it-once.webp`)
     case 'rit': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/rit.webp`)
     case 'rit_plus_one': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/rit-plus-one.webp`)
     case 'image_rit_badge': return getRemoteSource(`${STATIC_IMAGE_CONFIG_BASE_URL}/interactive-rit/run-it-twice-badge.webp`)

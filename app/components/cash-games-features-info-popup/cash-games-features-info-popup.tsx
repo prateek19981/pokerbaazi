@@ -5,7 +5,6 @@ import React, { JSX, memo, useCallback } from 'react'
 import { View } from 'react-native'
 import { LOBBY_TABLE_SPECIFICATIONS_KEY, LobbyFeatureSpecificationsInterface } from '../../screens/poker-tables/poker-modals/poker-modal-stats/components'
 import { CustomFastText, CustomImage, CustomView } from '../custom-native-components'
-import { BottomSheetDialogProps } from '../toaster/component/bottom-sheet/bottom-sheet'
 import { styles } from './cash-games-features-info-popup.styles'
 import { useStores } from '@models'
 
@@ -67,7 +66,7 @@ const FeatureRow = memo((props: IFeatureRowProps) => {
 
 const StatsItemSeparator = (): JSX.Element => <View style={styles.InfoContainerSeparator} />
 
-const CashGamesFeaturesInfoPopup = memo(() => {
+export const CashGamesFeaturesInfoPopup = memo(() => {
   const store = useStores()
   const lobbyFeatureSpecifications = store.AppStaticConfigStore?.lobbyFeatureSpecifications as LobbyFeatureSpecificationsInterface[]
   const lobbyFeatureSpecificationsV2 = store.AppStaticConfigStore?.lobbyFeatureSpecificationsV2 as LobbyFeatureSpecificationsInterface[]
@@ -94,20 +93,3 @@ const CashGamesFeaturesInfoPopup = memo(() => {
     </View>
   )
 })
-
-const BottomSheetData: BottomSheetDialogProps = {
-  header: '',
-  message: '',
-  children: <CashGamesFeaturesInfoPopup />,
-  enableDynamicSizing: false,
-  snapPoints: [540],
-  handleIndicatorStyle: styles.BottomSheetHandleIndicatorStyle,
-  backgroundStyle: styles.BottomSheetBackgroundStyle,
-  animationConfigs: { duration: 300 },
-  containerStyle: styles.BottomSheetContainerStyle,
-  handleComponent: null
-}
-
-export const onPressCashGamesFeaturesInfo = (): void => {
-  StoreRef.store?.ToasterStore.showBottomSheetDialog(BottomSheetData)
-}
