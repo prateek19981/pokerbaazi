@@ -53,7 +53,7 @@ export const PokerModalMiniTourneyV2 = memo(forwardRef((_props: IPokerModalMiniT
   const tourneyHeaderDataRef = useRef<ITourneyHeaderData | null>(null)
   const tourneyLobby = useRef<TTourneyDetailsV2Type | null>(null)
 
-  const keyboard = useAnimatedKeyboard()
+  const keyboard = useAnimatedKeyboard({ isNavigationBarTranslucentAndroid: true, isStatusBarTranslucentAndroid: true })
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: -keyboard?.height?.value || 0 }]
