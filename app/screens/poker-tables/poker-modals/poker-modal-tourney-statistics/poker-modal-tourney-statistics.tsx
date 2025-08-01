@@ -97,7 +97,7 @@ export const PokerModalTourneyStatistics = memo(forwardRef((props: IPokerModalTo
   const getData = useRef(async (): Promise<void> => {
     try {
       const tourneyLobby: TTourneyDetailsV2Type | null = table?.getTourneyLobby()
-      const { showCareerDataInTourneyStats: showCareerData = false } = store.AppStaticConfigStore?.tournamentConfig || {}
+      const { showCareerDataInTourneyStatsV2: showCareerData = false } = store.AppStaticConfigStore?.tournamentConfig || {}
       const result = await PokerGameUtils.getTourneyStatisticsData(tourneyLobby, table, showCareerData)
       const dynamicLobbyData: IDynamicLobbyData = tourneyLobby?.dynamicLobbyData
         ? (tourneyLobby.dynamicLobbyData as IDynamicLobbyData)

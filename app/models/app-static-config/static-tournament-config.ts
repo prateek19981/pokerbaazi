@@ -36,6 +36,7 @@ export const tournamentConfig = {
   showTourneyStatsOnBreak: false,
   showTourneyStatsOnBreakV2: false,
   showCareerDataInTourneyStats: false,
+  showCareerDataInTourneyStatsV2: false,
   tournamentNudgeConfig: {
     enabled: false,
     paidPlacesAway: 5,

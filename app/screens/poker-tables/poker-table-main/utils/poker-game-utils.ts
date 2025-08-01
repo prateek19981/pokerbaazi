@@ -700,7 +700,7 @@ export const PokerGameUtils = {
             })
           }
         }
-        const careerStatsData = await PokerModalUserInfoUtils.getCareerStats(userIds)
+        const careerStatsData = await PokerModalUserInfoUtils.getPOYWinningsStats(userIds)
 
         if (rankList?.length) {
           // Chip Leaders Data

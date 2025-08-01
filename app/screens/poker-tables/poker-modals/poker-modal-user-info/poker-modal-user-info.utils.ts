@@ -1,5 +1,5 @@
 import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
-import { DefaultCareerData, StoreRef } from '@models'
+import { DefaultCareerData, DefaultPOYWinningsStats, StoreRef } from '@models'
 import {
   CareerStatsInterface,
   CareerStatsType,
@@ -11,8 +11,8 @@ import {
   ShotsGameStatsInterface,
   ShotsGameStatsUserData,
   ShotsOFPGameStatsInterface,
-  ShotsOFPGameStatsUserData
-
+  ShotsOFPGameStatsUserData,
+  IPOYWinningsStats
 } from '@services'
 import {
   BadBeatSummaryData,
@@ -134,6 +134,15 @@ export const PokerModalUserInfoUtils = {
     }
 
     return (await StoreRef.store.MyCareerStore.getCareerStats(userIds, filter, careerStatsTypes, npsYear, forceRefresh)) as CareerStatsInterface
+  },
+
+  getPOYWinningsStats: async (userIds: Array<number>): Promise<IPOYWinningsStats> => {
+    if (!userIds?.length || !StoreRef.store) {
+      return {
+        [0]: DefaultPOYWinningsStats
+      } as IPOYWinningsStats
+    }
+    return (await StoreRef.store.MyCareerStore.getPOYWinningsStats(userIds)) as IPOYWinningsStats
   },
 
   getSkillScoreLeaderboardData: async (): Promise<ISkillScoreLeaderboardData> => (

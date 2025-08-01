@@ -10,12 +10,14 @@ import {
   getPokerStatsKey,
   ICareerStatsLastUpdated,
   ISkillScoreLeaderboardData,
+  IPOYWinningsStats,
   SHOTS_GAME_STATS_GAME_TYPE,
   ShotsGameStatsRequest,
   ShotsGameStatsUserData,
   ShotsOFPGameStatsRequest,
   ShotsOFPGameStatsUserData,
   TournamentScoreInterface,
+  UserPOYWinningsStatsData,
   UserCareerStatsData
 } from '@services'
 import { flow, types } from 'mobx-state-tree'
@@ -55,7 +57,18 @@ export const DefaultCareerData: UserCareerStatsData = {
   biggestScore: 0,
   recentActivities: [],
   topScoresCash: [],
-  topScores: []
+  topScores: [],
+  skillScoreTournamentPlayed: 0,
+  skillScoreTPlayedPercentile: 0,
+  skillScoreRankDiff: 0,
+  skillScoreScoreDiff: 0
+}
+
+export const DefaultPOYWinningsStats: UserPOYWinningsStatsData = {
+  userId: 0,
+  totalWinnings: 0,
+  skillScore: 0,
+  skillScoreRank: 0
 }
 
 export const MyCareerModel = types
@@ -330,6 +343,22 @@ export const MyCareerModel = types
         }
       }
       return finalData[filter]
+    }),
+
+    getPOYWinningsStats: flow(function *(userIds: number[]) {
+      if (userIds?.length) {
+        try {
+          const { msg } = yield Api.getPOYWinningsStats({ userIds })
+          const usersData: IPOYWinningsStats = msg?.usersData as IPOYWinningsStats
+          if (usersData) {
+            return usersData
+          }
+        } catch (error) {
+          self.rootStore.onApiError({ error, defaultError: 'getPOYWinningsStats', sentryLogText: 'getPOYWinningsStats' })
+          Logger.error(`Error in getPOYWinningsStats error - ${error}`, error)
+        }
+      }
+      return { [0]: { ...DefaultPOYWinningsStats } } as IPOYWinningsStats
     }),
 
     getSkillScoreLeaderboardData: flow(function *() {
