@@ -50,7 +50,7 @@ import { StatusLabelsRef } from '../blocks/block-player/status-labels/status-lab
 import { IBlockPlaceholderData } from './use-game-blocks'
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
 
-import { getImage, SoundAssetType, SoundAssets, CardType } from '@assets'
+import { getImage, SoundAssetType, SoundAssets } from '@assets'
 import { CurrentTheme } from '../../../../models/poker-tables/poker-table-view-new'
 import { MESSAGE_TYPE } from '../../poker-modals/poker-modal-chat/poker-modal-chat.props'
 import { PokerModalUserInfoUtils } from '../../poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
@@ -457,18 +457,6 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
       }
     })()
 
-    if (params.playerInfoResponseData && !params.playerInfoResponseData?.playerCards) {
-      const message = {
-        id: GAME_MESSAGES.HOLE_CARDS_REVEAL_INFO,
-        message: 'Hole cards will be revealed on your turn',
-        time: 0,
-        runId: null
-      }
-      table.c?.fireAnimationEvent('table-interactive-message-show', message)
-    } else {
-      table.c?.fireAnimationEvent('table-interactive-message-hide', {})
-    }
-
     const isCurrentUserFolded = seats.find(user => params.userSeatId === user.seatId && user.state === 'fold')
     if (isCurrentUserFolded) {
       blocks.dealCards?.current?.dimCards(params.userSeatId, false)
@@ -605,7 +593,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         const gameState = table?.c?.gameState
         if (gameState) {
           const currentUser = gameState?.userSeats.find(user => user.seatId === gameState?.userSeatId)
-          if (currentUser?.cards && currentUser?.cards?.length > 0 && !currentUser?.cards?.every((card: CardType) => card === 'CB')) {
+          if (currentUser?.cards && currentUser?.cards?.length > 0) {
             sharedComponents.tableTabs?.current?.showTabCards(table.tableIndex, currentUser.cards)
           } else {
             sharedComponents.tableTabs?.current?.hideTabCards(table.tableIndex)
@@ -1468,14 +1456,9 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
 
         statusClean(false, true)
-        const setTableTabCards = () => {
-          userCards = userCards.find(({ seatId, cards }) => (!(seatId === gameState?.userSeatId && cards.includes('CB'))))
-          if (userCards?.cards?.length && !userCards?.cards?.every((card: CardType) => card === 'CB')) {
-            sharedComponents.tableTabs?.current?.showTabCards(table.tableIndex, userCards?.cards)
-          }
-        }
-        blocks.dealCards?.current?.openCards(theme.frontCardType, theme.backCardType, true, params.isShowDown, shouldAnimate, userCards, gameState?.userSeatId, params.areCardsDealtAlready ? setTableTabCards : undefined)
+        blocks.dealCards?.current?.openCards(theme.frontCardType, theme.backCardType, true, params.isShowDown, shouldAnimate, userCards, gameState?.userSeatId)
       } else if (event === 'table-deal-cards-deal-cards') {
+
         // Leaderboard winning animation
         if (table.lbWinnerData && gameState?.showLbWinnerAnimation) {
           const showLbWinnerAnimation = ((table.lbWinnerData.timestamp || 0) + (store.AppStaticConfigStore.leaderboardConfig.resetWinnerDataTime || 300000)) > Date.now()
@@ -1483,7 +1466,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
         }
         play('cardsDeal')
         const setTableTabCards = () => {
-          if (params.userCards.length && !params.userCards?.every((card: CardType) => card === 'CB')) {
+          if (params.userCards.length) {
             sharedComponents.tableTabs?.current?.showTabCards(table.tableIndex, params.userCards)
           }
         }
@@ -2134,9 +2117,7 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           messageId: params?.gameHandId
         })
       } else if (event === 'table-player-tab-cards-show') {
-        if (params.userCards.length && !params.userCards?.every((card: CardType) => card === 'CB')) {
-          sharedComponents.tableTabs?.current?.showTabCards(table.tableIndex, params.userCards)
-        }
+        sharedComponents.tableTabs?.current?.showTabCards(table.tableIndex, params.userCards)
       } else if (event === 'table-player-tab-cards-hide') {
         sharedComponents.tableTabs?.current?.hideTabCards(table.tableIndex)
       } else if (event === 'table-chat-message') { // Confirm this logic

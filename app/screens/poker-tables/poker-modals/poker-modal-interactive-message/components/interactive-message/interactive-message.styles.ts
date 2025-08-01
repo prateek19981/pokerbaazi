@@ -2,7 +2,6 @@ import { StyleSheet, ImageStyle, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../../../poker-table-view/poker-table-view.config'
-import { actionBottomPlacement } from '../../../constants'
 
 const TIME_CONTAINER_HEIGHT = 22
 const TIME_CONTAINER_WIDTH = TIME_CONTAINER_HEIGHT * 7.2
@@ -19,20 +18,12 @@ export const styles = StyleSheet.create({
     zIndex: Z_INDEX_MODALS.CHAT
   } as ViewStyle,
 
-  HoleCardsRevealInfoContainer: {
-    bottom: actionBottomPlacement
-  } as ViewStyle,
-
   InteractiveMessageContainer: {
     minWidth: '90%',
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: 9
-  } as ViewStyle,
-
-  HoleCardsMessageContainer: {
-    paddingVertical: 20
   } as ViewStyle,
 
   MessageText: {

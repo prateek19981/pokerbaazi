@@ -2,7 +2,7 @@ import React, { FC, forwardRef, JSX, Ref, useCallback, useEffect, useImperativeH
 import { animateTiming } from '@utils'
 import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import LinearGradient from 'react-native-linear-gradient'
-import { HOLE_CARDS_GRADIENT_COLOR_SCHEME, RIT_GRADIENT_COLOR_SCHEME, RIT_GRADIENT_END, RIT_GRADIENT_START } from '../../../constants'
+import { RIT_GRADIENT_COLOR_SCHEME, RIT_GRADIENT_END, RIT_GRADIENT_START } from '../../../constants'
 import { styles } from './interactive-message.styles'
 import { CustomFastText, CustomImageBackground, CustomImage } from '@components'
 import { InitialInteractiveMessage, InteractiveMessageData } from '../../poker-modal-interactive-message'
@@ -68,7 +68,7 @@ const InteractiveMessageTime: FC<InteractiveTimeMessageProps> = (props: Interact
 
   return (
     <CustomImageBackground contentFit={'contain'} source={getImage('image_interactive_timer_background')} style={styles.TimeInfoContainer}>
-      {showEv ? <CustomImage style={styles.RitInfo} contentFit={'contain'} source={getImage('ev_cashout')} /> : null}
+      {showEv ?  <CustomImage style={styles.RitInfo} contentFit={'contain'} source={getImage('ev_cashout')} /> : null }
       {showInteractiveType ? <CustomImage style={styles.RitInfo} contentFit={'contain'} source={getImage(InteractiveMessageConfig[runId]?.image)} /> : null}
       <CustomFastText style={[styles.TimeLeft, showInteractiveType && styles.TimeLeftRIT, remainingPercentage <= TIME_SLOTS[0] && styles.TimeLeftWarning, remainingPercentage <= TIME_SLOTS[1] && styles.TimeLeftHazard]}>{remainingTime}s</CustomFastText>
     </CustomImageBackground>
@@ -83,6 +83,15 @@ export const InteractiveMessage = forwardRef((props: InteractiveMessageProps, re
   const animatedStyle = useAnimatedStyle(() => ({
     opacity: animatedValue.value
   }))
+
+  // const hide = useCallback(async (): Promise<void> => {
+  //   await animateTiming(animatedValue, 0, { duration: RIT_MESSAGE_DURATION }, (finished) => {
+  //     if (finished) {
+  //       cancelAnimation(animatedValue)
+  //       setMessageData(InitialInteractiveMessage)
+  //     }
+  //   })
+  // }, [animatedValue, setMessageData])
 
   const hide = useCallback((): void => {
     animateTiming(animatedValue, 0)
@@ -105,19 +114,13 @@ export const InteractiveMessage = forwardRef((props: InteractiveMessageProps, re
 
   useImperativeHandle(ref, () => ({ hide }))
 
-  const holeCardsRevealInfoMessage = messageData.id === GAME_MESSAGES.HOLE_CARDS_REVEAL_INFO
-
   return (
-    <Reanimated.View pointerEvents='none' style={[
-      styles.Container,
-      holeCardsRevealInfoMessage && styles.HoleCardsRevealInfoContainer,
-      animatedStyle
-    ]}>
+    <Reanimated.View pointerEvents='none' style={[styles.Container, animatedStyle]}>
       <LinearGradient
         start={RIT_GRADIENT_START}
         end={RIT_GRADIENT_END}
-        colors={holeCardsRevealInfoMessage ? HOLE_CARDS_GRADIENT_COLOR_SCHEME : RIT_GRADIENT_COLOR_SCHEME}
-        style={[styles.InteractiveMessageContainer, holeCardsRevealInfoMessage && styles.HoleCardsMessageContainer]}
+        colors={RIT_GRADIENT_COLOR_SCHEME}
+        style={styles.InteractiveMessageContainer}
       >
         <CustomFastText style={[styles.MessageText, !!messageData.time && styles.MessageTextWithTime]}>{messageData.message}</CustomFastText>
       </LinearGradient>

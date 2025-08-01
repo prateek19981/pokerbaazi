@@ -457,10 +457,9 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
 
     showCardDetailsValue.current = false
     const seatIds = userSeats.map((seat: any) => seat.seatId).sort()
-    const currentUserCards = userSeats.find((seat: any) => seat.seatId === userCurrentSeatId)?.cards || []
 
     if (!seatIds.length) {
-      return
+      return null
     }
 
     dealing.value = 0
@@ -548,12 +547,6 @@ export const BlockDealCards = forwardRef((props: BlockDealCardsProps, ref: Ref<B
       await animateTiming(dealing, 1, { duration, easing: Easing.linear }, end)
 
     } else {
-      if (userCurrentSeatId !== -1 && currentUserCards?.every((card: CardType) => card === 'CB')) {
-        const seat = seatValues?.[userCurrentSeatId]
-        seat.openBool.value = 1
-        seat.openProgress.value = 1
-        seat.openValue = true
-      }
       dealing.value = 1
       end()
     }

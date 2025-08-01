@@ -111,7 +111,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     const requestedKey = action.key === selectedKey ? -1 : action.key
     setSelectedKey(requestedKey)
     table.c.setUserAdvanceAction(requestedKey, action.amount)
-    if (action.key === ACTION_ID.Call) {
+    if (action.key  === ACTION_ID.Call) {
       prevAdvancedCallAmount.current = action.amount
     }
   }, [selectedKey])
@@ -167,6 +167,8 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
       // setIsVisible(true)
       animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION, delay: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DELAY })
       isVisible.current = true
+    } else {
+      actionContainerPosition.value = SHOW_ACTION_POSITION
     }
   }).current
 

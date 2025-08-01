@@ -25,15 +25,13 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
 
   const gameState = table?.c?.gameState
 
-  const start = useRef((show: boolean) => {
-    if (isVisible.current === show) return
-
+  const start = useCallback((show: boolean) => {
     isVisible.current = show
     containerRef.current?.setNativeProps(isVisible.current ? showStyle : hideStyle)
     if (!isVisible.current) {
       setChecked(false)
     }
-  }).current
+  }, [])
 
   const show = useRef(async (data) => {
     setChecked(data?.gamePostBlind)
