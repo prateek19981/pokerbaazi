@@ -203,6 +203,7 @@ export const CashierMain: React.FC = observer(() => {
     if (aicMember && (isMembershipNearExpiry || aicMemberData?.isPowerActive)) height += 52
     return [Device.screenHeight - (height + HEADER_HEIGHT), Device.screenHeight - HEADER_HEIGHT]
   }, [commission, aicMember, isMembershipNearExpiry, aicMemberData])
+
   const renderItem = useCallback(
     ({ item }) => {
       switch (item) {
@@ -295,6 +296,11 @@ export const CashierMain: React.FC = observer(() => {
           handleIndicatorStyle={styles.HandleIndicatorStyle}
           ref={bottomSheetRef}
           onAnimate={onAnimate}
+          // ⚠️ Known Issue: When the FlatList content changes,
+          // the BottomSheet may momentarily close and due to a conflict with enableDynamicSizing={true},
+          // it causes sheet to abruptly collapse or flicker.
+          // https://github.com/gorhom/react-native-bottom-sheet/issues/2068
+          enableDynamicSizing={false}
         >
           <BottomSheetFlatList
             ref={bottomSheetFlatListRef}

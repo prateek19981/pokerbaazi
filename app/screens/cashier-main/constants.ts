@@ -111,7 +111,7 @@ export const CASHIER_SECTIONS = [
   'OTHER_SECTION',
   'FOOTER_IMAGE'
 ]
-export const CASHIER_LOADING_SECTIONS = ['LOADING']
+export const CASHIER_LOADING_SECTIONS = new Array(5).fill('LOADING')
 
 export const getTitle = (bonusType: string): string => {
   switch (bonusType) {
