@@ -246,7 +246,7 @@ export const FooterTabsMain: TabItemsData = {
     iconActive: 'pokershots-active',
     iconInactive: 'pokershots-inactive',
     key: 'nps-home',
-    label: 'Tcoc',
+    label: 'The Circuit',
     isDark: true,
     isLottie: true,
     lottieLight: Lotties.TcocUnSelected,

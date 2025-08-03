@@ -60,7 +60,7 @@ export const TCOC: React.FunctionComponent<NPSProps> = observer((props) => {
   const store = useStores()
   const scrollY = useSharedValue(0, true)
   const scrollViewRef = useRef(null)
-  const { showBackButton = false } = props?.route?.params || {}
+  const { showBackButton = true } = props?.route?.params || {}
   const onScrollListener = useAnimatedScrollHandler(({ contentOffset: { y } }) => {
     scrollY.value = y
   })

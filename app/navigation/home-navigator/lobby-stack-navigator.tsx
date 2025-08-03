@@ -183,6 +183,7 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore): JSX.Element =
         <LobbyTabs.Screen
           key={tabItem.name}
           name="TcocBottom"
+          initialParams={{ showBackButton: false }}
           getComponent={() => getScreen('Tcoc')}
           options={{ ...getTabOptions(FooterTabsMain.Tcoc, null), ...(tabItem.options || {}) }}
           listeners={mainTabBarListeners}

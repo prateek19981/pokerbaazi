@@ -86,7 +86,7 @@ export const WinnersDefault: React.FunctionComponent<WinnersDefaultProps> = obse
       {isOpenInOtherScreen && (
         <>
           <CustomImage source={getImage('image_tcoc_leaderboard_header')} style={styles.HeaderGradient} resizeMode="stretch" />
-          <CustomText style={styles.TopText}>{'TCOC Leaderboard'}</CustomText>
+          <CustomText style={styles.TopText}>{'Leaderboard'}</CustomText>
         </>
       )}
       <View style={[styles.AvatarInfo, isOpenInOtherScreen && styles.AvatarInfoHome]}>

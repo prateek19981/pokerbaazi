@@ -89,7 +89,7 @@ export const TcocLeaderboardInfo: React.FunctionComponent<TcocLeaderboardInfoPro
   const CenterComponent: ReactNode = useMemo(
     () => (
       <CustomView style={styles.TitleContainer}>
-        <CustomText style={styles.Title}>TCOC Leaderboard</CustomText>
+        <CustomText style={styles.Title}>Leaderboard</CustomText>
       </CustomView>
     ),
     []
