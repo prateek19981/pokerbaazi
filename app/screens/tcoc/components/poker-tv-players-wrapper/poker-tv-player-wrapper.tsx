@@ -6,6 +6,7 @@ import { TRACK_EVENTS } from '@utils'
 interface PokerTvPlayerWrapperProps {
   title: string
   count: number
+  groupId: number
 }
 
 interface PlayerData {
@@ -15,13 +16,13 @@ interface PlayerData {
   totalCount: number
 }
 
-export const PokerTvPlayerWrapper: React.FC<PokerTvPlayerWrapperProps> = ({ title, count }) => {
+export const PokerTvPlayerWrapper: React.FC<PokerTvPlayerWrapperProps> = ({ title, count, groupId = 1 }) => {
   const [players, setPlayers] = useState<PlayerData[]>([])
   const store = useStores()
 
   useEffect(() => {
     const fetchData = async () => {
-      const data = await store.PokerTvStore.fetchPokerTvPlayersData('category', 1, 'poker_tv', 'en')
+      const data = await store.PokerTvStore.fetchPokerTvPlayersData('category', groupId, 'poker_tv', 'en')
       if (data){
         setPlayers(data)
       }
@@ -39,6 +40,8 @@ export const PokerTvPlayerWrapper: React.FC<PokerTvPlayerWrapperProps> = ({ titl
       count={count}
       placeholder='Search by Players'
       clickEvent={TRACK_EVENTS.TCOC_HOMESCREEN_ITEM_CLICKED}
+      groupId={groupId}
+      groupType='category'
     />
   )
 }

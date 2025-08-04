@@ -156,9 +156,6 @@ export const MidBannerDefault: React.FC<VideoBannerInterface> = (props) => {
           <CustomView style={styles.OverlayTitleContainer}>
             <CustomFastText style={styles.OverlayTitle} numberOfLines={1}>{currentSeasonData?.title || ''}</CustomFastText>
           </CustomView>
-          <CustomTouchableOpacity onPress={handleMute} style={styles.MuteButtonContainer}>
-            {isMute ? <SVGS.Mute width={24} height={24} /> : <SVGS.UnMute width={24} height={24} />}
-          </CustomTouchableOpacity>
           <CustomTouchableOpacity onPress={handleZoom} style={styles.ZoomButtonContainer}>
             { <SVGS.ExpandIcon width={22} height={22} />}
           </CustomTouchableOpacity>

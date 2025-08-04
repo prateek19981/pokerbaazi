@@ -173,7 +173,7 @@ export const TCOC: React.FunctionComponent<NPSProps> = observer((props) => {
         )
       case TCOCSectionName.MeetPlayers:
         return (
-          <PokerTvPlayerWrapper title={data.sectionTitle} count={data.count}/>
+          <PokerTvPlayerWrapper title={data.sectionTitle} count={data.count} groupId={data.groupId}/>
         )
       case TCOCSectionName.LinearVideo:
         return (
