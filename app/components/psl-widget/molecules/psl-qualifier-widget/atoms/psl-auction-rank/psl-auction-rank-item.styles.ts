@@ -33,7 +33,10 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 16,
     color: colors.palette.grey313,
-    textAlign: 'center',
+    textAlign: 'center'
+  } as TextStyle,
+
+  SubTitleMargin: {
     marginBottom: 28
   } as TextStyle,
 

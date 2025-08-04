@@ -72,20 +72,22 @@ export const PSLAuctionRankItem: FC = observer(() => {
   return (
     <CustomView style={styles.MainContainer}>
       <CustomText style={styles.Title}>{title}</CustomText>
-      <CustomText style={styles.SubTitle}>{description}</CustomText>
-      <CustomView style={styles.RankView}>
-        <CustomView style={styles.RankDescRow}>
-          <Icon name="star-solid" size={12} color={colors.palette.yellow366} />
-          <CustomText style={styles.RankDescText} numberOfLines={1}>
-            {rankHeading ?? auctionRankItem.rankHeading}
+      <CustomText style={[styles.SubTitle, userRank ? styles.SubTitleMargin : null]}>{description}</CustomText>
+      {userRank
+        ? <CustomView style={styles.RankView}>
+          <CustomView style={styles.RankDescRow}>
+            <Icon name="star-solid" size={12} color={colors.palette.yellow366} />
+            <CustomText style={styles.RankDescText} numberOfLines={1}>
+              {rankHeading ?? auctionRankItem.rankHeading}
+            </CustomText>
+            <Icon name="star-solid" size={12} color={colors.palette.yellow366} />
+          </CustomView>
+          <CustomText style={styles.RankText}>
+            {userRank}
+            <CustomText style={styles.TotalParticipantText}>{`/${totalParticipation}`}</CustomText>
           </CustomText>
-          <Icon name="star-solid" size={12} color={colors.palette.yellow366} />
         </CustomView>
-        <CustomText style={styles.RankText}>
-          {userRank}
-          <CustomText style={styles.TotalParticipantText}>{`/${totalParticipation}`}</CustomText>
-        </CustomText>
-      </CustomView>
+        : null}
       {
         disclaimer
           ? <CustomText style={styles.DisclaimerText}>{disclaimer}</CustomText>
