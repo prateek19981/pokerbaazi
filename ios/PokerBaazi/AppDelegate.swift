@@ -146,4 +146,8 @@ class AppDelegate: RCTAppDelegate, UNUserNotificationCenterDelegate {
     Messaging.messaging().apnsToken = deviceToken
   }
 
+  override func customize(_ rootView: RCTRootView!) {
+    SplashScreenManager.shared.initWith(rootView)
+  }
+
 }
