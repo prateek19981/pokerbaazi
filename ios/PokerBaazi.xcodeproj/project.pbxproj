@@ -334,7 +334,7 @@
 		D92811492DA583A400C1444D /* loader.lottie in Resources */ = {isa = PBXBuildFile; fileRef = D92811462DA583A400C1444D /* loader.lottie */; };
 		D928114A2DA583A400C1444D /* new_tag.lottie in Resources */ = {isa = PBXBuildFile; fileRef = D92811472DA583A400C1444D /* new_tag.lottie */; };
 		D93799DF2D6473F800B906F4 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = D93799DD2D6473F800B906F4 /* Expo.plist */; };
-		D9A26EFE2DB78AD600993A81 /* AppBootSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D9A26EFD2DB78AD600993A81 /* AppBootSplash.storyboard */; };
+		D9A26EFE2DB78AD600993A81 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D9A26EFD2DB78AD600993A81 /* SplashScreen.storyboard */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -706,7 +706,7 @@
 		D92811462DA583A400C1444D /* loader.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = loader.lottie; sourceTree = "<group>"; };
 		D92811472DA583A400C1444D /* new_tag.lottie */ = {isa = PBXFileReference; lastKnownFileType = file; path = new_tag.lottie; sourceTree = "<group>"; };
 		D93799DD2D6473F800B906F4 /* Expo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
-		D9A26EFD2DB78AD600993A81 /* AppBootSplash.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = AppBootSplash.storyboard; sourceTree = "<group>"; };
+		D9A26EFD2DB78AD600993A81 /* SplashScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = SplashScreen.storyboard; sourceTree = "<group>"; };
 		E7A9AB33E2C5FED50628C9C8 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F67480FA0DF95FF51722DA47 /* Pods_PokerBaazi.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_PokerBaazi.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -750,7 +750,7 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				2435BC7A2B1389E70090483B /* PokerBaazi-Bridging-Header.h */,
-				D9A26EFD2DB78AD600993A81 /* AppBootSplash.storyboard */,
+				D9A26EFD2DB78AD600993A81 /* SplashScreen.storyboard */,
 			);
 			name = PokerBaazi;
 			sourceTree = "<group>";
@@ -1502,7 +1502,7 @@
 				B75093EA2A3247BE0020800E /* h1d28_en.mp3 in Resources */,
 				B75093A52A3247BE0020800E /* h2d4_hi.mp3 in Resources */,
 				AF2BDBA82D5F03CD00ACF724 /* npc_glorify_crown.lottie in Resources */,
-				D9A26EFE2DB78AD600993A81 /* AppBootSplash.storyboard in Resources */,
+				D9A26EFE2DB78AD600993A81 /* SplashScreen.storyboard in Resources */,
 				2480DCE32BA02C6C00E4E1EE /* emoji_lottie_7.lottie in Resources */,
 				B75093D12A3247BE0020800E /* h1d26_en.mp3 in Resources */,
 				BB7F135A2C3FDED2003EB3FF /* splash_pot_tease_mobile_v4.lottie in Resources */,
@@ -2181,6 +2181,7 @@
 				HAPTIK_BUSINESS_ID = 5443;
 				HAPTIK_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.card-games";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.5;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2248,6 +2249,7 @@
 				HAPTIK_BUSINESS_ID = 5443;
 				HAPTIK_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.card-games";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.5;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2406,6 +2408,7 @@
 				HAPTIK_BUSINESS_ID = 5443;
 				HAPTIK_CLIENT_ID = 38023584df5cc87000cf436d3c0a4f4ee2b6b861;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.card-games";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.5;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -3078,6 +3081,7 @@
 				HAPTIK_BUSINESS_ID = 5443;
 				HAPTIK_CLIENT_ID = 38023584df5cc87000cf436d3c0a4f4ee2b6b861;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.card-games";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.5;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -3236,6 +3240,7 @@
 				HAPTIK_BUSINESS_ID = 5443;
 				HAPTIK_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.card-games";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.5;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
