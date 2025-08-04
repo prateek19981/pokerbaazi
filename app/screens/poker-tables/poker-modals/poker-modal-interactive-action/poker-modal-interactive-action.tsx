@@ -89,9 +89,12 @@ const InteractiveButtonComponentOld = observer((props: InteractiveActionButtonPr
 
   useEffect(() => {
     ritTimeRef?.current?.start(actionData.duration, hide)
-    actionContainerPosition.value = HIDE_ACTION_POSITION
-    animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION })
-  }, [actionContainerPosition, actionData.duration, hide])
+    animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION }, (finished: boolean) => {
+      if (finished) {
+        actionContainerPosition.value = SHOW_ACTION_POSITION
+      }
+    })
+  }, [actionData.duration, hide])
 
   const isAcceptReject = actionData.buttons.length < 3
   const evCashoutAmount = actionData.evCashoutDetails?.evCashoutAmount
@@ -204,11 +207,14 @@ const InteractiveButtonComponent = observer((props: InteractiveActionButtonProps
   }, [actionContainerPosition, actionData?.evCashoutDetails?.evCashoutPot, actionData.id, onHide, table.c])
 
   useEffect(() => {
-    actionContainerPosition.value = HIDE_ACTION_POSITION
-    animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION })
-  }, [actionContainerPosition, actionData.duration, hide])
+    animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION }, (finished: boolean) => {
+      if (finished) {
+        actionContainerPosition.value = SHOW_ACTION_POSITION
+      }
+    })
+  }, [])
 
-  const onAnimationLoaded = () => {
+  const onAnimationLoaded = (): void => {
     interactiveTimerLottieRef.current?.play(undefined, undefined, TIMER_LOTTIE_SPEED / actionData.duration)
   }
 
