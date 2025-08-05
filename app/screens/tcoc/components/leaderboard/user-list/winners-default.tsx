@@ -1,5 +1,5 @@
 import { getAvatarIcon, getAvatarImage, getImage } from '@assets'
-import { CustomFastText, CustomImage, CustomText, CustomTouchableOpacity, CustomView, Icon, UpDownArrow } from '@components'
+import { CustomFastText, CustomImage, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { ACTIVE_AVATAR } from '@constants'
 import { useStores } from '@models'
 import { formatDate } from '@services'
@@ -119,7 +119,6 @@ export const WinnersDefault: React.FunctionComponent<WinnersDefaultProps> = obse
               </CustomView>
               <CustomView style={styles.RowStyle}>
                 <CustomFastText style={styles.PoyInfoValue}>{topUsers?.points}</CustomFastText>
-                <UpDownArrow jumpValue={topUsers?.scoreJump} />
               </CustomView>
             </CustomView>
           </CustomView>

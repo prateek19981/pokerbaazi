@@ -1,4 +1,4 @@
-import { isPreCase, SNACKBAR_STATUS } from '@constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { Api, Logger } from '@services'
 import { flow, types } from 'mobx-state-tree'
 
@@ -53,7 +53,7 @@ export const TcocLeaderboardModel = types
     fetchTcocLeaderboardUserLists: flow(function *(leaderboardId: string) {
       try {
         const params = { leaderboard_id: leaderboardId }
-        const { msg } = yield Api.getCommonLeaderboardUsers(params)
+        const { msg } = yield Api.getLeaderboardUsers(params)
         self.userList = msg?.userList
         self.isUserListFetched = true
         self.currentUser = msg?.currentUserData

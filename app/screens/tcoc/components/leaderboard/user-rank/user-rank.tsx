@@ -1,4 +1,4 @@
-import { CustomFastText, CustomLinearGradient, CustomTouchableOpacity, CustomView, Icon, UpDownArrow } from '@components'
+import { CustomFastText, CustomLinearGradient, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { convertNumberToCommasKLC } from '@utils'
@@ -58,7 +58,6 @@ export const UserRank = (props: UserRankProps) => {
           <CustomView style={styles.LinearGradientContentContainer}>
             <CustomView style={styles.RankBox}>
               <CustomFastText style={styles.TextParagraph}>{rank ? `${rank}` : 'NA'}</CustomFastText>
-              {rank ? <UpDownArrow jumpValue={rankJump} /> : null}
             </CustomView>
 
             <View style={styles.SecondItemRowContent}>
@@ -76,7 +75,6 @@ export const UserRank = (props: UserRankProps) => {
                 ? (
                   <>
                     <CustomFastText style={styles.TextPrimaryBlack}>{convertNumberToCommasKLC(points, true, false)}</CustomFastText>
-                    <UpDownArrow jumpValue={scoreJump} />
                   </>
                 )
                 : (

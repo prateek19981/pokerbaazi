@@ -1,5 +1,5 @@
 import { getImage, ImageType } from '@assets'
-import { CardView, CustomFastText, CustomImage, CustomTouchableOpacity, CustomView, UpDownArrow } from '@components'
+import { CardView, CustomFastText, CustomImage, CustomTouchableOpacity, CustomView } from '@components'
 import { translate } from '@translate'
 import { convertNumberToCommasKLC } from '@utils'
 import React, { FC, memo, useMemo } from 'react'
@@ -64,7 +64,7 @@ export const ListItem: React.FunctionComponent<ListItemProps> = memo((props: Lis
           <CustomTouchableOpacity activeOpacity={0.9} style={styles.UserInnerContainer} onPress={() => onPressHandler(userId, username)}>
             <CustomView style={styles.RankBox}>
               <CustomFastText style={styles.TextParagraph}>{rank > 3 ? rank : ' '}</CustomFastText>
-              <UpDownArrow jumpValue={rankJump} />
+              <CustomView style={styles.DummyRankView}/>
             </CustomView>
 
             <View style={styles.SecondItemRowContent}>
@@ -79,7 +79,6 @@ export const ListItem: React.FunctionComponent<ListItemProps> = memo((props: Lis
             </View>
             <View style={styles.ThirdItemRowContent}>
               <CustomFastText style={styles.TextPrimaryBlack}>{convertNumberToCommasKLC(points, true, false)}</CustomFastText>
-              <UpDownArrow jumpValue={scoreJump} />
             </View>
             <View style={styles.FourthItemRowContent}>
               <CustomFastText style={styles.TextPrimaryLevel}>

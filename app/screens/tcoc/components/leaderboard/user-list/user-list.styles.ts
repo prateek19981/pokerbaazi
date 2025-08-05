@@ -61,9 +61,7 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
   } as ViewStyle,
 
   TextParagraph: {
-    marginTop: 4,
     fontSize: 14,
-    lineHeight: 16,
     color: colors.palette.white,
     fontFamily: fonts.bold
   } as TextStyle,
@@ -343,5 +341,9 @@ export const makeStyles = createStyleSheet((colors, isDark) => ({
   } as ViewStyle,
   BgBlack: {
     backgroundColor: palette.black00
+  } as ViewStyle,
+
+  DummyRankView: {
+    width: 16
   } as ViewStyle
 }))

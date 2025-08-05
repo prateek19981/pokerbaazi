@@ -49,9 +49,11 @@ export interface TcocLeaderboardInfoProps {
 export const TcocLeaderboardInfo: React.FunctionComponent<TcocLeaderboardInfoProps> = observer((props) => {
 
   const { colors, isDark } = useTheme()
-  const { calledFromPoyHomeScreen, isModal, route, leaderboardId, modalType1, modalType2 } = props
+  const { calledFromPoyHomeScreen, isModal, route, modalType1, modalType2 } = props
 
   const { goBackRoute, calledFromTxnScreen = false, goBackRouteParams } = route?.params || {}
+
+  const leaderboardId = props?.leaderboardId || route?.params?.leaderboardId || ''
 
   const styles = makeStyles(colors, isDark)
 
@@ -153,7 +155,7 @@ export const TcocLeaderboardInfo: React.FunctionComponent<TcocLeaderboardInfoPro
       </CustomView>
       { calledFromPoyHomeScreen && (userList?.length > 0)
         ? <CustomButton
-          onPress={() => { navigation.navigate('TcocLeaderboard') }}
+          onPress={() => { navigation.navigate('TcocLeaderboard', { leaderboardId }) }}
           title={'View Leaderboard'}
           type="solid"
           style={styles.ViewButton}
