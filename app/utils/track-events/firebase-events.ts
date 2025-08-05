@@ -1,7 +1,7 @@
 import analytics from '@react-native-firebase/analytics'
 import { DATE_FORMAT, getFormattedDate } from '@baazi-games/js-common-utils'
 
-import { Logger } from '@services'
+import { Logger, ServerTime } from '@services'
 import { convertValuesToString, parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
 import { getCommonParams } from '../oauth-params'
@@ -14,6 +14,8 @@ export const setFireBaseUserProperty = (key: string, value: string): Promise<voi
 export const trackCustomEventFirebase = async (eventName: string, authDetails: UserType | AuthStore, eventData: ObjectType = {}): Promise<void> => {
   Logger.log(`FirebaseEvents::trackCustomEventFirebase - eventName: ${eventName}`)
   const deviceParams = await getCommonParams()
+  const currTime = ServerTime.getInstance().getCurrentTime()
+
   try {
     const data = {
       ...convertValuesToString(eventData),
@@ -22,7 +24,7 @@ export const trackCustomEventFirebase = async (eventName: string, authDetails: U
       user_ID: parseString((authDetails?.userId)),
       user_login_status: parseString(authDetails.isLoggedIn),
       user_registration_status: parseString(authDetails.isLoggedIn),
-      hit_timestamp: parseString(getFormattedDate(Date.now(), DATE_FORMAT.E_LLL_dd_yyyy_HH_mm_ss_z))
+      hit_timestamp: parseString(getFormattedDate(currTime, DATE_FORMAT.E_LLL_dd_yyyy_HH_mm_ss_z))
     }
 
     if (authDetails?.userId) {

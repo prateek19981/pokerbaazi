@@ -37,7 +37,8 @@ import {
   ErrorHandler,
   ConnectorService,
   getNewFirebaseToken,
-  getDecodedTokenResult
+  getDecodedTokenResult,
+  ServerTime
 } from '@services'
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
@@ -136,6 +137,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         }
       },
       onResponse: (response: APIResponse): void => {
+        ServerTime.getInstance().setNetworkTimeWithLatencyCompensation(response)
         try {
           const extraParams = {
             metadata: true,
