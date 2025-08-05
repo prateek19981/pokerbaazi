@@ -114,13 +114,21 @@ export const PSLTimeLabel: FC<IPSLTimeLabel> = ({
   }
 
   // RE-FETCH TIME DURATION
-  if (remainsDays + remainsHours + remainsMinutes <= 0) {
-    if (status === 'LATE_REG' && remainsSeconds <= 0) {
-      refreshStatus()
-    } else {
-      setTimeout(refreshStatus, 60 * 1000)
+  useEffect(() => {
+    let timerCleanup
+    if (remainsDays + remainsHours + remainsMinutes <= 0) {
+      if (status === 'LATE_REG' && remainsSeconds <= 0) {
+        refreshStatus()
+      } else {
+        timerCleanup = setTimeout(refreshStatus, 60 * 1000)
+      }
     }
-  }
+    return () => {
+      if (timerCleanup) {
+        clearTimeout(timerCleanup)
+      }
+    }
+  }, [])
 
   return (
     <CustomView style={styles.ItemContainer}>
