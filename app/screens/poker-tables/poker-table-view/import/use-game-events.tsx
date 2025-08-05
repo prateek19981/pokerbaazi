@@ -1782,7 +1782,8 @@ export const useGameEvents = (table: PokerTableType, points: PlayerPoints, block
           modals.festivities.current?.show()
         }
       } else if (event === 'table-tourney-message-hide') {
-        modals.tourneyMessage?.current?.hide()
+        const excludeMessageIds = params?.gameTableMessagesDetails?.excludeMessageIds?.length ? params.gameTableMessagesDetails.excludeMessageIds : undefined
+        modals.tourneyMessage?.current?.hide(undefined, excludeMessageIds)
       } else if (event === 'table-tourney-message-hide-bubble') {
         modals.tourneyMessage?.current?.hideBubble()
       } else if (event === 'table-tourney-message-hide-rebuy') {

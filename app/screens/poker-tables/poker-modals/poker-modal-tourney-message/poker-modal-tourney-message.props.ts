@@ -20,7 +20,7 @@ export interface TourneyMessageDataInterface {
 
 export interface PokerModalTourneyMessageRef {
   show: (data: TourneyMessageInterface) => Promise<void>
-  hide: (forceHide?: boolean) => void
+  hide: (forceHide?: boolean, excludeMessageIds?: number[]) => void
   hideBubble: () => void
   hideRebuy: () => void
 }

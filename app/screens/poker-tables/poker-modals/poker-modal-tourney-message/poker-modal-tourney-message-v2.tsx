@@ -139,7 +139,9 @@ const PokerModalTourneyMessageComponent = forwardRef((props: PokerModalTourneyMe
     customClearTimeout(autoHideRef.current)
   }).current
 
-  const hide = useRef((forceHide = false) => {
+  const hide = useRef((forceHide = false, excludeMessageIds?: number[]) => {
+    // To overide/supersede hide functionality for certain messageIds for certain scenario
+    if (excludeMessageIds?.length && tourneyMessageDataRef.current?.messageId && excludeMessageIds.includes(tourneyMessageDataRef.current.messageId)) return
     const shouldReset = (forceHide || ![TOURNEY_MESSAGES.HAND_FOR_HAND, TOURNEY_MESSAGES.BLINDS_UP, TOURNEY_MESSAGES.TABLE_SHIFTED].includes(tourneyMessageDataRef.current?.messageId)) && tourneyMessageDataRef.current?.isVisible
     if (shouldReset) {
       reset()
