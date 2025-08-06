@@ -462,7 +462,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       <TdsFreeWithdrawalInfoModal
         headerImage={getImage('image_total_savings')}
         title={'What is TDS free withdrawals?'}
-        subTitle={'TDS-free withdrawals are money withdrawals on which no tax is deducted at source, as they fall within the exempted limit set by the government.'}
+        subTitle={'TDS-Free Withdrawals refer to the portion of funds you can withdraw from your PB Wallet without incurring any TDS (Tax Deducted at Source), based on your cumulative deposits and opening balance for the current financial year.'}
         isVisible={isInfoModalVisible}
         onModalHide={() => setIsInfoModalVisible(false)}
       />
