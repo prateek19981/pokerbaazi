@@ -15,199 +15,91 @@ const LOGO_WIDTH = 200
 const LOGO_HEIGHT = LOGO_WIDTH / (863 / 240)
 
 export const styles = StyleSheet.create({
-  BackgroundImageContainer: {
-    width: '100%',
-    height: '100%',
-    backgroundColor: colors.palette.blue04,
-  } as ViewStyle,
 
-  LoginContainer: {
-    backgroundColor: colors.cardViewBackgroundColor,
-    paddingTop: PADDING_TOP,
-    paddingBottom: PADDING_BOTTOM,
-    zIndex: 90,
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  } as ViewStyle,
+  // TermsComponent
 
-  Container: {
-    flex: 1,
-  } as ViewStyle,
-
-  KeyboardContainer: {
-    flex: 1,
-  } as ViewStyle,
-
-  ScreenHeader: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    zIndex: 9999,
-    backgroundColor: colors.palette.transparent,
-  } as ViewStyle,
-
-  StartButtonContainer: {
+  FooterContainer: {
     marginTop: SPACING,
-    borderRadius: BORDER_RADIUS,
-    height: BUTTON_HEIGHT,
-    width: BUTTON_WIDTH,
-    backgroundColor: colors.palette.green04,
-    justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
+    justifyContent: 'center'
   } as ViewStyle,
-
-  NextText: {
-    color: colors.palette.white,
-    fontSize: 16,
-    fontFamily: fonts.medium,
-  } as TextStyle,
-
-  SubmitIcon: { width: 16, height: 16, marginRight: 10 },
-  DisabledTitleStyle: { color: colors.palette.white },
-  LoginWithPhoneNumber: {
-    alignSelf: 'center',
-    marginTop: 27,
-  } as ViewStyle,
-
-  LoginText: {
-    color: colors.palette.blue01,
-    fontSize: 14,
-    lineHeight: 16.8,
-    fontFamily: fonts.medium
-  } as TextStyle,
 
   RegisterBtnHitSlop: {
     bottom: 15,
-    top: 15,
+    top: 15
   },
 
   NotMemberText: {
-    color: colors.palette.grey646,
+    color: colors.palette.grey9D9D,
     fontFamily: fonts.medium,
     fontSize: 12,
+    textAlign: 'center'
   } as TextStyle,
 
   RegisterText: {
     color: colors.palette.blue04,
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.semibold
   } as TextStyle,
+
+  // FooterComponent
 
   BottomActionContainer: {
     marginTop: SPACING,
     width: BUTTON_WIDTH,
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   LeftActionContainer: {
     flexDirection: 'column',
     justifyContent: 'space-between',
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as ViewStyle,
 
   RightActionContainer: {
     flexDirection: 'column',
     justifyContent: 'space-between',
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as ViewStyle,
 
   ContactTextOne: {
     fontSize: 12,
     color: colors.palette.blue04,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   ContactTextTwo: {
     fontSize: 15,
     color: colors.palette.blue04,
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.semibold
   } as TextStyle,
 
   LeftAlign: {
-    textAlign: 'left',
+    textAlign: 'left'
   } as TextStyle,
 
   RightAlign: {
-    textAlign: 'right',
+    textAlign: 'right'
   } as TextStyle,
 
-  Absolute: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    bottom: 0,
-    right: 0,
-  },
-  Transparent: {
-    backgroundColor: colors.palette.white
-  },
+  // PhoneComponent
 
-  BgImageContainer: {
-    flex: 1,
-    justifyContent: 'flex-end',
-    alignItems: 'center',
+  NumberInputContainer: {
+    width: BUTTON_WIDTH,
+    marginTop: 6
   } as ViewStyle,
 
-  BgImage: {
-    width: 175,
-    height: 255,
-  },
-
-  ActivityIndicator: {
-    marginBottom: 40,
-  } as ViewStyle,
-
-  BrandLogoContainer: {
-    height: '100%',
-    width: '100%',
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-  } as ViewStyle,
-
-  BrandLogoContainerMB: {
-    marginBottom: 50
-  } as ViewStyle,
-
-  BrandLogoContainerMB0: {
-    marginBottom: 0
-  } as ViewStyle,
-
-  TitleImage: {
-    height: '85%',
-    width: '100%',
-  },
-
-  TitleLogoContainer: {
-    position: 'absolute',
-    height: '100%',
-    width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  TitleLogo: {
-    height: LOGO_HEIGHT,
-    width: LOGO_WIDTH,
-  },
-
-  MainLogo: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center'
-  } as ViewStyle,
-
-  LogoImage: {
-    width: 54,
-    height: 54,
-    marginRight: 10,
-  } as ImageStyle,
-
-  SubLogoText: {
-    color: colors.palette.white,
+  NumberInput: {
+    paddingLeft: CC_WIDTH + 10,
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
+    fontSize: 18,
     fontFamily: fonts.medium,
-    fontSize: 20,
-    marginTop: 10,
+    color: colors.palette.blue04,
+    backgroundColor: colors.palette.greyFA,
+    borderWidth: 1,
+    borderColor: colors.palette.greyE6
   } as TextStyle,
 
   CountryCodeContainer: {
@@ -226,44 +118,22 @@ export const styles = StyleSheet.create({
   CountryCode: {
     fontSize: 18,
     fontFamily: fonts.medium,
-    color: colors.palette.blue04,
+    color: colors.palette.blue04
   } as TextStyle,
 
-  NumberInputContainer: {
-    width: BUTTON_WIDTH,
-    marginTop: 6,
-  } as ViewStyle,
-
-  NumberInput: {
-    paddingLeft: CC_WIDTH + 10,
-    borderRadius: BORDER_RADIUS,
-    height: BUTTON_HEIGHT,
-    fontSize: 18,
-    fontFamily: fonts.medium,
-    color: colors.palette.blue04,
-    backgroundColor: colors.palette.greyFA,
-    borderWidth: 1,
-    borderColor: colors.palette.greyE6,
-  } as TextStyle,
-
-  FooterContainer: {
-    marginTop: SPACING,
-    alignItems: 'center',
-    flexDirection: 'row',
-    justifyContent: 'center',
-  },
+  // InviteComponent
 
   InviteCodeContainer: {
     alignItems: 'flex-end',
     justifyContent: 'center',
     width: BUTTON_WIDTH,
-    height: 20,
+    height: 20
   } as ViewStyle,
 
   InviteCodePressable: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   InviteCodeHitSlop: {
@@ -282,8 +152,29 @@ export const styles = StyleSheet.create({
 
   CancelIcon: {
     height: 16,
-    width: 16,
-  },
+    width: 16
+  } as ImageStyle,
+
+  // SubmitComponent
+
+  StartButtonContainer: {
+    marginTop: SPACING,
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
+    width: BUTTON_WIDTH,
+    backgroundColor: colors.palette.green04,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  NextText: {
+    color: colors.palette.white,
+    fontSize: 16,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  // HelperComponent
 
   ReceiveOTPContainer: {
     flexDirection: 'row',
@@ -291,21 +182,125 @@ export const styles = StyleSheet.create({
     width: BUTTON_WIDTH,
     height: 20,
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   HelperText: {
     fontFamily: fonts.medium,
-    fontSize: 12,
+    fontSize: 12
   } as TextStyle,
 
   DescriptiveText: {
     textAlign: 'left',
-    color: colors.palette.grey646,
+    color: colors.palette.grey646
   } as TextStyle,
 
   ErrorText: {
     textAlign: 'right',
-    color: colors.palette.red4E,
+    color: colors.palette.red4E
   } as TextStyle,
+
+  // ImageComponent
+
+  BgImageContainer: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  BrandLogoContainer: {
+    height: '100%',
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'flex-end'
+  } as ViewStyle,
+
+  BrandLogoContainerMB: {
+    marginBottom: 50
+  } as ViewStyle,
+
+  BrandLogoContainerMB0: {
+    marginBottom: 0
+  } as ViewStyle,
+
+  TitleImage: {
+    height: '85%',
+    width: '100%'
+  } as ImageStyle,
+
+  TitleLogoContainer: {
+    position: 'absolute',
+    height: '100%',
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  TitleLogo: {
+    height: LOGO_HEIGHT,
+    width: LOGO_WIDTH
+  } as ImageStyle,
+
+  SubLogoText: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 20,
+    marginTop: 10
+  } as TextStyle,
+
+  ActivityIndicator: {
+    marginBottom: 40
+  } as ViewStyle,
+  //////////
+  BackgroundImageContainer: {
+    width: '100%',
+    height: '100%',
+    backgroundColor: colors.palette.blue04
+  } as ViewStyle,
+
+  KeyboardContainer: {
+    flex: 1
+  } as ViewStyle,
+
+  ScreenHeader: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    zIndex: 9999,
+    backgroundColor: colors.palette.transparent
+  } as ViewStyle,
+
+  Container: {
+    flex: 1
+  } as ViewStyle,
+
+  LoginContainer: {
+    backgroundColor: colors.cardViewBackgroundColor,
+    paddingTop: PADDING_TOP,
+    paddingBottom: PADDING_BOTTOM,
+    zIndex: 90,
+    alignItems: 'center',
+    justifyContent: 'space-between'
+  } as ViewStyle
+
+  // LoginText: {
+  //   color: colors.palette.blue01,
+  //   fontSize: 14,
+  //   lineHeight: 16.8,
+  //   fontFamily: fonts.medium
+  // } as TextStyle,
+  //
+  // MainLogo: {
+  //   flexDirection: 'row',
+  //   justifyContent: 'center',
+  //   alignItems: 'center'
+  // } as ViewStyle,
+  //
+  // LogoImage: {
+  //   width: 54,
+  //   height: 54,
+  //   marginRight: 10
+  // } as ImageStyle,
+  //
+
 })

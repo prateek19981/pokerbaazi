@@ -50,6 +50,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<GuestLoginMobileNum
   const isFocused = useIsFocused()
 
   const { referralCode = '' } = store.AuthStore
+  const { guestScreensConfig } = store.AppStaticConfigStore
 
   const [isLoading, setLoading] = useState<boolean>(false)
   const [mobile, setMobile] = useState('')
@@ -60,7 +61,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<GuestLoginMobileNum
 
   const { signUpCode = '' } = route?.params || {}
 
-  const keyboardStatus = useSharedValue(0, true)
+  const keyboardStatus = useSharedValue(0)
 
   const listeners = useRef<KeyboardListeners>({
     keyboardShowListener: null,
@@ -216,11 +217,12 @@ export const GuestLoginMobileNumber: React.FunctionComponent<GuestLoginMobileNum
   const TermsComponent = useMemo(() => (
     <CustomTouchableOpacity style={styles.FooterContainer} hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
       <CustomFastText style={styles.NotMemberText}>
-        {'By registering, I agree to PokerBaazi’s'}
+        {guestScreensConfig?.addictiveWarningMessage}{'\n'}
+        {guestScreensConfig?.tncAgreementMessage}
         <CustomFastText style={[styles.NotMemberText, styles.RegisterText]}>{' T&Cs'}</CustomFastText>
       </CustomFastText>
     </CustomTouchableOpacity>
-  ), [onPressTermsAndConditions])
+  ), [onPressTermsAndConditions, guestScreensConfig])
 
   const FooterComponent = useMemo(() => (
     <View style={styles.BottomActionContainer} pointerEvents={'box-none'}>
@@ -308,7 +310,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<GuestLoginMobileNum
 
   const TrueCallerLoadingComponent = useMemo(() => (
     <View style={styles.ActivityIndicator}>
-      <ActivityIndicator animating={true} hidesWhenStopped={true} color={colors.palette.white} size="large" />
+      <ActivityIndicator animating={true} hidesWhenStopped={true} color={colors.palette.white} size={'large'} />
     </View>
   ), [])
 
@@ -336,7 +338,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<GuestLoginMobileNum
 
   return (
     <View style={styles.BackgroundImageContainer}>
-      <Container style={styles.KeyboardContainer} behavior={'padding'} keyboardVerticalOffset={-StatusBar?.currentHeight || 0}>
+      <Container style={styles.KeyboardContainer} behavior={'padding'} keyboardVerticalOffset={-(StatusBar?.currentHeight || 0)}>
         <ScreenHeader containerStyle={styles.ScreenHeader} centerComponent={<></>} />
         <View style={styles.Container}>
           {ImageComponent}

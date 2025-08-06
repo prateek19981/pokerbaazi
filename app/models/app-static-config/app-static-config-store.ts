@@ -119,6 +119,7 @@ import { appIconConfig } from './app-icon-config'
 import { pokerTvFeedbackConfig } from './poker-tv-feedback-config'
 import { myTicketsConfig } from './my-tickets-config'
 import { newEvIRitConfig } from './new-ev-irit-config'
+import { guestScreensConfig } from './guest-screens-config'
 
 export const AppStaticConfigData = {
   poyLeaderboardConfig,
@@ -242,7 +243,8 @@ export const AppStaticConfigData = {
   appIconConfig,
   pokerTvFeedbackConfig,
   myTicketsConfig,
-  newEvIRitConfig
+  newEvIRitConfig,
+  guestScreensConfig
 }
 
 export enum AppTheme {
@@ -276,7 +278,7 @@ const DefaultAvatarGroups: TAvatarGroups = {
 }
 
 const staticConfigActions = (self): ModelActions => ({
-  fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
+  fetchConfig: flow(function *(segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
       const response = yield Api.getAppStaticConfig({ segmentKey, isRelease: Device.isRelease })
       const data = JSON.parse(JSON.stringify(response?.msg).replace(/\\\\n/g, '\\n'))
@@ -303,7 +305,7 @@ const staticConfigActions = (self): ModelActions => ({
     }
   }),
 
-  fetchErrorsConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
+  fetchErrorsConfig: flow(function *(segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
       const response = yield Api.getErrorsConfig({ segmentKey, isRelease: Device.isRelease })
       const data = response?.msg
@@ -315,7 +317,7 @@ const staticConfigActions = (self): ModelActions => ({
     }
   }),
 
-  fetchDefaultAppStaticConfig: flow(function* () {
+  fetchDefaultAppStaticConfig: flow(function *() {
     yield Promise.all([
       new Promise((resolve) => self.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve)),
       new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve))
@@ -330,7 +332,7 @@ const staticConfigActions = (self): ModelActions => ({
     self.isDefaultConfigFetched = true
   }),
 
-  fetchAppStaticConfig: flow(function* (force = false, forceUserConfigSegment = '', forceUserBannerSegment = '') {
+  fetchAppStaticConfig: flow(function *(force = false, forceUserConfigSegment = '', forceUserBannerSegment = '') {
     try {
       if (!self.isDefaultConfigFetched || force) {
         yield self.fetchDefaultAppStaticConfig()
@@ -397,7 +399,7 @@ const staticConfigActions = (self): ModelActions => ({
     ).replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)
   },
 
-  getMSiteConfig: flow(function* (mSiteConfigFileName) {
+  getMSiteConfig: flow(function *(mSiteConfigFileName) {
     try {
       const response = yield Api.getMSiteStaticConfig({ mSiteConfigFileName })
       return response?.msg
@@ -536,7 +538,8 @@ export const AppStaticConfigModel = types
     appIconConfig: types.frozen(AppStaticConfigData.appIconConfig),
     pokerTvFeedbackConfig: types.frozen(AppStaticConfigData.pokerTvFeedbackConfig),
     myTicketsConfig: types.frozen(AppStaticConfigData.myTicketsConfig),
-    newEvIRitConfig: types.frozen(AppStaticConfigData.newEvIRitConfig)
+    newEvIRitConfig: types.frozen(AppStaticConfigData.newEvIRitConfig),
+    guestScreensConfig: types.frozen(AppStaticConfigData.guestScreensConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,
