@@ -1,15 +1,12 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { CustomText, CustomView, SwipeModal } from '@components'
 import { Portal } from '@gorhom/portal'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { styles } from './info-modal.styles'
 import { ModalType1Data, ModalType2Data } from '../leaderboard'
+import { BackHandler } from 'react-native'
 
-interface InfoModalProps{
-  modalType1: ModalType1Data
-  modalType2: ModalType2Data
-}
 interface ModalType1Props {
   modalType1: ModalType1Data
 }
@@ -38,10 +35,11 @@ export const ModalType2: React.FC<ModalType2Props> = ({ modalType2 }) => (
   </CustomView>
 )
 
-export const InfoModal: React.FC<InfoModalProps> = observer(({ modalType1, modalType2 }) => {
+export const InfoModal: React.FC = observer(() => {
   const store = useStores()
   const { isListInfoModal1Open, isListInfoModal2Open, updateIsListInfoModal1Open, updateIsListInfoModal2Open } = store.TcocLeaderboardStore
 
+  const { modalType1Data, modalType2Data } = store.TcocLeaderboardStore
   // Determine if either modal is open
   const isVisible = isListInfoModal1Open || isListInfoModal2Open
 
@@ -49,6 +47,20 @@ export const InfoModal: React.FC<InfoModalProps> = observer(({ modalType1, modal
     if (isListInfoModal1Open) updateIsListInfoModal1Open(false)
     if (isListInfoModal2Open) updateIsListInfoModal2Open(false)
   }
+
+  useEffect(() => {
+    const onBackPress = () => {
+      if (isVisible) {
+        hideModal()
+        return true
+      }
+      return false
+    }
+
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', onBackPress)
+
+    return () => backHandler.remove()
+  }, [isVisible])
 
   return (
     <Portal>
@@ -62,10 +74,10 @@ export const InfoModal: React.FC<InfoModalProps> = observer(({ modalType1, modal
         animationOffset={-350}
       >
         {isListInfoModal1Open && (
-          <ModalType1 modalType1={modalType1}/>
+          <ModalType1 modalType1={modalType1Data}/>
         )}
         {isListInfoModal2Open && (
-          <ModalType2 modalType2={modalType2}/>
+          <ModalType2 modalType2={modalType2Data}/>
         )}
       </SwipeModal>
     </Portal>

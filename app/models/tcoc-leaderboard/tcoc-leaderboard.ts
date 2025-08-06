@@ -3,6 +3,7 @@ import { Api, Logger } from '@services'
 import { flow, types } from 'mobx-state-tree'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
+import { ModalType1Data, ModalType2Data } from '../../screens/tcoc/components/leaderboard/leaderboard'
 
 export const TcocLeaderboardModel = types
   .model('TcocLeaderboard')
@@ -41,9 +42,26 @@ export const TcocLeaderboardModel = types
     endDate: '',
     name: '',
     isListInfoModal1Open: false,
-    isListInfoModal2Open: false
+    isListInfoModal2Open: false,
+    modalType1Data: {
+      title: '',
+      description1: '',
+      description2: '',
+      formula: ''
+    } as ModalType1Data,
+
+    modalType2Data: {
+      title: '',
+      description: ''
+    } as ModalType2Data
   }))
   .actions((self) => ({
+    setModalType1Data: (data: ModalType1Data): void => {
+      self.modalType1Data = data
+    },
+    setModalType2Data: (data: ModalType2Data): void => {
+      self.modalType2Data = data
+    },
     updateIsListInfoModal1Open: (value): void => {
       self.isListInfoModal1Open = value
     },

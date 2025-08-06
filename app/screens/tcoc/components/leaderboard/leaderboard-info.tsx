@@ -49,11 +49,14 @@ export interface TcocLeaderboardInfoProps {
 export const TcocLeaderboardInfo: React.FunctionComponent<TcocLeaderboardInfoProps> = observer((props) => {
 
   const { colors, isDark } = useTheme()
-  const { calledFromPoyHomeScreen, isModal, route, modalType1, modalType2 } = props
+  const { calledFromPoyHomeScreen, isModal, route } = props
 
   const { goBackRoute, calledFromTxnScreen = false, goBackRouteParams } = route?.params || {}
 
   const leaderboardId = props?.leaderboardId || route?.params?.leaderboardId || ''
+
+  const modalType1 = props?.modalType1 || route?.params?.modalType1 || {}
+  const modalType2 = props?.modalType2 || route?.params?.modalType2 || {}
 
   const styles = makeStyles(colors, isDark)
 
@@ -86,6 +89,8 @@ export const TcocLeaderboardInfo: React.FunctionComponent<TcocLeaderboardInfoPro
 
   useEffect(() => {
     refreshUserList()
+    store.TcocLeaderboardStore.setModalType1Data(modalType1)
+    store.TcocLeaderboardStore.setModalType2Data(modalType2)
   }, [])
 
   const CenterComponent: ReactNode = useMemo(
@@ -155,7 +160,7 @@ export const TcocLeaderboardInfo: React.FunctionComponent<TcocLeaderboardInfoPro
       </CustomView>
       { calledFromPoyHomeScreen && (userList?.length > 0)
         ? <CustomButton
-          onPress={() => { navigation.navigate('TcocLeaderboard', { leaderboardId }) }}
+          onPress={() => { navigation.navigate('TcocLeaderboard', { leaderboardId, modalType1, modalType2 }) }}
           title={'View Leaderboard'}
           type="solid"
           style={styles.ViewButton}
@@ -163,8 +168,6 @@ export const TcocLeaderboardInfo: React.FunctionComponent<TcocLeaderboardInfoPro
         />
         : null}
       <InfoModal
-        modalType1={modalType1}
-        modalType2={modalType2}
       />
     </>
   )
