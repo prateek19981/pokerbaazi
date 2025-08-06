@@ -132,7 +132,8 @@ export const pslConfig = {
     qualifierListEmptyHeading: 'Registration for qualifiers will begin soon.',
     qualifierListEmptyDescription: 'Come back later for more details!',
     pslDisclaimer: 'Subject to retained players from the previous season',
-    auctionInfoTitle: 'On Aug 19'
+    auctionInfoTitle: 'On Aug 19',
+    hiddenTabs: ['']
   },
   claimSheet: {
     title: 'Join the PSL Season 7 for FREE',

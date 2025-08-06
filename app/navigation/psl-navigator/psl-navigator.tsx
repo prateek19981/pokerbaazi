@@ -3,7 +3,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { colors } from '@theme'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
-import React, { FC, useRef } from 'react'
+import React, { FC, useMemo, useRef } from 'react'
 import { StyleSheet } from 'react-native'
 import { useSharedValue } from 'react-native-reanimated'
 import { ITabBarLogicalRef, ITabBarRef, TabBar, TabBarLogical } from './components'
@@ -59,7 +59,8 @@ export const PSLTopNav: FC<IPSLTabBarProps> = observer((props) => {
   const store = useStores()
   const tabBarRef = useRef<ITabBarRef | null>(null)
   const tabBarLogicalRef = useRef<ITabBarLogicalRef | null>(null)
-
+  const hiddenPslTabs = store.AppStaticConfigStore.pslConfig?.pslHome?.hiddenTabs ?? []
+  const visiblePslTabs = useMemo(() => pslTabs.filter((tab) => !hiddenPslTabs.includes(tab.name)), [])
   const onTabBarPress = useRef((routeName: PSLHomeTabName): void => {
     tabBarLogicalRef.current?.onPress(routeName)
   }).current
@@ -75,7 +76,7 @@ export const PSLTopNav: FC<IPSLTabBarProps> = observer((props) => {
         sceneContainerStyle={{ backgroundColor: colors.screenBackgroundColorHigh }}
         initialRouteName={initialTab}
       >
-        {pslTabs.map(({ name, component: Screen }) => {
+        {visiblePslTabs.map(({ name, component: Screen }) => {
           const onTabChange = (): void => {
             trackEventCleverTap(TRACK_EVENTS.SCREEN_VIEWED, store.AuthStore,  {
               screenName: 'PSL Home Screen',
@@ -88,7 +89,7 @@ export const PSLTopNav: FC<IPSLTabBarProps> = observer((props) => {
           </Tab.Screen>
         })}
       </Tab.Navigator>
-      <TabBar initialTab={initialTab} onPress={onTabBarPress} ref={tabBarRef} pslTabs={pslTabs} scrollY={scrollY} />
+      <TabBar initialTab={initialTab} onPress={onTabBarPress} ref={tabBarRef} pslTabs={visiblePslTabs} scrollY={scrollY} />
     </>
   )
 })
