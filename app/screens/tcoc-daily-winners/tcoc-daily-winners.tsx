@@ -43,6 +43,7 @@ export const TcocDailyWinners: React.FC = () => {
   const [tournaments, setTournaments] = useState<Tournament[]>([])
   const [selectedDate, setSelectedDate] = useState(yesterday)
   const [npsStartDate, setNpsStartDate] = useState(yesterday)
+  const [error, setError] = useState(false)
 
   const scrollY = useSharedValue(0)
   const onScroll = useAnimatedScrollHandler({
@@ -58,8 +59,10 @@ export const TcocDailyWinners: React.FC = () => {
       setTournaments(data?.msg?.list)
       setNpsStartDate(data?.msg?.startDate)
       setIsLoading(false)
+      setError(false)
     }
     catch (error){
+      setError(true)
       console.log('Error in fetch tournamnet winners', error)
     }
   }
@@ -107,8 +110,8 @@ export const TcocDailyWinners: React.FC = () => {
           : !tournaments.length
             ?
             <GenericErrorLottie
-              detail={translate('nps.finalTable.noDataTitle')}
-              info={translate('nps.finalTable.noDataInfo')}
+              detail={error ? translate('nps.finalTable.noDataTitle') : translate('tcoc.dailyWinnerInfo')}
+              info={error ? translate('tcoc.dailyWinnerNoDataInfo') : ''}
               containerStyle={styles.ErrorContainerStyle}
               style={styles.ErrorImage}
               errorDetailStyle={styles.ErrorDetailStyle}

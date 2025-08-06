@@ -80,7 +80,7 @@ export const NPSModel = types
       try {
         const staticConfigResponse = yield Api.getAppStaticConfig({ segmentKey: 'nps-users', isRelease: Device.isRelease })
         const data = JSON.parse(JSON.stringify(staticConfigResponse?.msg).replace(/\\\\n/g, '\\n'))
-        self.npsHomeSectionsConfig = data?.tcoc || []
+        self.npsHomeSectionsConfig = data?.tcoc_during || []
         self.phaseWiseSectionsMapping = data?.phaseWiseSectionsMapping || {}
         self.npsHomeSectionsConfig = [...self.npsHomeSectionsConfig].sort(
           (a: Record<string, never>, b: Record<string, never>) => a.order - b.order

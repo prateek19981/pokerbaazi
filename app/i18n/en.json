@@ -1241,6 +1241,9 @@
     "recentClaimsMultipleTourney": "You already have a ticket to __TOURNAMENT_1__. A refund of __PRIZE_1__ __PRIZE_TYPE_1__ has been credited to your wallet",
     "allMilestonesAchieved": "All Milestones Completed!"
   },
+  "tcoc": {
+    "dailyWinnerInfo":"Winner details will be available after the day's tournaments conclude."
+  },
   "nps": {
     "npsPodiumRules": "NPS Podium Rules",
     "npsPodiumStatement1": "Each NPS Tournament will give Gold, Silver and Bronze medals to its top 3 Finishers.",
