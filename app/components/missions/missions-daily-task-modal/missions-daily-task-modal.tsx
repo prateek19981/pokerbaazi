@@ -67,6 +67,7 @@ export const MissionsDailyTaskModal = observer(() => {
         enablePanDownToClose={true}
         snapPoints={['100%']}
         onChange={handleSheetChange}
+        enableDynamicSizing={false}
       >
         <CustomTouchableOpacity onPress={onClose} style={styles.AbsoluteBackdrop} />
         <CustomView style={styles.Container} >

@@ -210,6 +210,7 @@ export const ShareTrophyModal = observer((props: ShareModalProps) => {
           backgroundStyle={styles.ContainerBackground}
           handleIndicatorStyle={styles.HandleIndicatorStyle}
           enablePanDownToClose={true}
+          enableDynamicSizing={false}
           snapPoints={['100%']}
           onClose={onClose}
           onAnimate={(fromIndex, toIndex) => {

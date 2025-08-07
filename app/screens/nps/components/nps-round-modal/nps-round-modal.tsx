@@ -277,6 +277,7 @@ export const NpsRoundModal: React.FC<NpsRoundModalProps> = observer((props) => {
       snapPoints={snapPoints}
       backgroundStyle={styles.ScrollContainer}
       ref={bottomSheetRef}
+      enableDynamicSizing={false}
     >
       <BottomSheetScrollView nestedScrollEnabled showsVerticalScrollIndicator={false}>
         <CustomView style={styles.Header}>
