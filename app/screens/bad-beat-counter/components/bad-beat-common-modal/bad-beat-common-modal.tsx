@@ -27,7 +27,6 @@ export const BadBeatCommonModal: React.FC = observer(() => {
   const { thumbnail, title, descriptions, videoUrl } = badBeatCommonModalVisibility?.data || {}
 
   const closeBannerModal = useRef(() => {
-    store.AudioPlayerStore.setPlaying()
     trackEventCleverTap(TRACK_EVENTS.BAD_BEAT_POPUP_CLICKED, store.AuthStore, {}, true, true)
     setBadBeatCommonModalVisibility(false, {})
     setShowVideo(false)

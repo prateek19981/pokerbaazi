@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { KeyboardAvoidingView, Linking, View } from 'react-native'
+import React, { JSX, useEffect, useRef, useState } from 'react'
+import { ColorValue, KeyboardAvoidingView, Linking, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import ProgressWebView from 'react-native-progress-webview'
 import { WebView as RNWebView } from 'react-native-webview'
@@ -16,7 +16,38 @@ import { MESSAGE_TYPE } from '@constants'
 import { makeStyles } from './browser-view.styles'
 
 interface BrowserViewProps {
-  route?: any
+  route: {
+    params: {
+      uri: string
+      method: 'GET'
+      headers: ObjectTypeString
+      body: string
+      title: string
+      showHeader: boolean
+      headerColor: ColorValue
+      backgroundColor: ColorValue
+      injectedJavaScript: string
+      avoidKeyboard: boolean
+      showCross: boolean
+      goBackRoute: string
+      goBackRouteParams: ObjectType
+      onNavigationStateChange: FunctionType
+      onBackButtonPress: FunctionType
+    }
+  }
+}
+
+const CrossIconComponent = ({ isDarkBg }): JSX.Element => {
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const navigation = useNavigation()
+
+  return (
+    <CustomTouchableOpacity style={styles.CrossContainer} onPress={navigation.goBack}>
+      <Icon name={'header-cross'} size={24} color={isDarkBg ? colors.palette.white : colors.palette.black00} />
+    </CustomTouchableOpacity>
+  )
 }
 
 export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }) => {
@@ -51,7 +82,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
 
   const isDarkBg = tinycolor(headerColor).getBrightness() <= 128
 
-  const handleBrowserMessage = ({ nativeEvent: { data: message } }) => {
+  const handleBrowserMessage = ({ nativeEvent: { data: message } }): void => {
     try {
       const params: DeeplinkNavigationDataType = JSON.parse(message)
 
@@ -66,7 +97,6 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           trackEventCleverTap(params.eventName, store.AuthStore, params.eventParams || {})
         }
       }
-      store.AudioPlayerStore.setPlaying(!params.videoIsPlaying)
 
       if (params.redirectionType) {
         deeplinkNavigate(params)
@@ -77,7 +107,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     }
   }
 
-  const onHeaderBackPress = () => {
+  const onHeaderBackPress = (): void => {
     if (onBackButtonPress) {
       onBackButtonPress()
     } else if (goBackRoute) {
@@ -88,22 +118,12 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
   }
 
   useEffect(() => {
-
     if (uri === config.HOW_TO_PLAY_POKER) {
       trackEventCleverTap(TRACK_EVENTS.HOW_PLAY_POKER_CLICKED, store.AuthStore)
     }
-    return () => {
-      store.AudioPlayerStore.setPlaying(true)
-    }
   }, [])
 
-  const CrossIconComponent = () => (
-    <CustomTouchableOpacity style={styles.CrossContainer} onPress={navigation.goBack}>
-      <Icon name={'header-cross'} size={24} color={isDarkBg ? colors.palette.white : colors.palette.black00} />
-    </CustomTouchableOpacity>
-  )
-
-  const onShouldStartLoadHandler = (event) => {
+  const onShouldStartLoadHandler = (event: { url: string }): boolean => {
     if (!event || !event.url) return false
     if (event.url.startsWith('http') || event.url.startsWith('www')) {
       return true
@@ -115,7 +135,9 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     }
   }
 
-  return uri ? (
+  if (!uri) return null
+
+  return (
     <ContainerView behavior={'padding'} style={[styles.Container, { backgroundColor }]}>
       {parseBool(showHeader) && (
         <ScreenHeader
@@ -125,7 +147,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           containerStyle={{ backgroundColor: headerColor }}
           backButtonColor={isDarkBg ? colors.palette.white : colors.palette.black00}
           titleColor={isDarkBg ? colors.palette.white : colors.palette.black00}
-          rightComponent={showCross ? <CrossIconComponent /> : undefined}
+          rightComponent={showCross ? <CrossIconComponent isDarkBg={isDarkBg}/> : undefined}
         />
       )}
       <StatusBar barStyle={isDarkBg ? 'light-content' : 'dark-content'} translucent={true} />
@@ -161,5 +183,5 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
         }
       </View>
     </ContainerView>
-  ) : null
+  )
 }

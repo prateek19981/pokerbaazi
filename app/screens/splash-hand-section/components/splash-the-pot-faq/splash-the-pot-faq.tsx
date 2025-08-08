@@ -1,46 +1,76 @@
 import React, { useCallback, useState } from 'react'
+import { View, ScrollView } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import Accordion from 'react-native-collapsible/Accordion'
+
+import { CustomFastText, CustomText, Icon, CustomYoutubeIframe, CustomTouchableOpacity } from '@components'
+import {  TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { palette, useTheme } from '@theme'
 import { useStores } from '@models'
-import { makeStyles } from './splash-the-pot-faq.styles'
-import { View, ScrollView } from 'react-native'
-import { CustomFastText, CustomText, Icon, CustomYoutubeIframe, CustomTouchableOpacity } from '@components'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Logger } from '@services'
 
-const FaqVideoComponent = (props) => {
-  const { styles, videoId } = props
+import { makeStyles } from './splash-the-pot-faq.styles'
+
+type FaqVideoComponentProps = {
+  videoId: string
+}
+
+type SectionType = {
+  title: string
+  content: string
+}
+
+const FaqVideoComponent: React.FC<FaqVideoComponentProps> = (props) => {
+  const { videoId } = props
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
   const [onVideoError, setOnVideoError] = useState(false)
+  const [loaded, setLoaded] = useState(false)
 
   const title = 'SplashThePOT'
 
-  const onErrorCustom = () => {
+  const onErrorCustom = (): void => {
     setOnVideoError(true)
   }
 
-  const onVideoReload = () => {
+  const onVideoReload = (): void => {
     setOnVideoError(false)
   }
 
+  const onChangeState = (): void => {
+    setLoaded(true)
+  }
+
+  console.log('FaqVideoComponent', videoId, onVideoError)
+
   return (
-    <>
+    <View style={styles.VideoContainer}>
       {onVideoError
         ? (
           <View style={styles.VideoErrorContainer}>
-            <View style={styles.VideoError}>
-              <CustomTouchableOpacity style={styles.ButtonContainer} onPress={onVideoReload}>
-                <CustomText style={styles.ButtonText}>Reload</CustomText>
-              </CustomTouchableOpacity>
-            </View>
+            <CustomTouchableOpacity style={styles.ButtonContainer} onPress={onVideoReload}>
+              <CustomText style={styles.ButtonText}>Reload</CustomText>
+            </CustomTouchableOpacity>
           </View>
         )
         : videoId
           ? (
-            <CustomYoutubeIframe title={title} videoId={videoId} play={true} mute={true} onErrorCustom={onErrorCustom} />
+            <>
+              <CustomYoutubeIframe
+                title={title}
+                videoId={videoId}
+                play={true}
+                mute={true}
+                onErrorCustom={onErrorCustom}
+                onChangeStateCustom={onChangeState}
+                height={'100%'}
+                width={'100%'}
+              />
+              {loaded ? null : <View style={styles.VideoLoading}/>}
+            </>
           )
           : null}
-    </>
+    </View>
   )
 }
 
@@ -55,27 +85,27 @@ export const SplashThePotFaq = observer(() => {
 
   const videoId = faqConfig.faqVideoId
 
-  const renderHeader = useCallback((section: ObjectType, index: number, isActive: boolean) => {
+  const renderHeader = useCallback((section: SectionType, index: number, isActive: boolean) => {
     const borderBottomWidth = isActive || index === faqConfig?.faqs?.length - 1 ? 0 : 1
     const transformStyle = { transform: [{ rotate: `${isActive ? -90 : 90}deg` }] }
     return (
       <View style={[styles.QuestionContainer, { borderBottomWidth }]}>
         <CustomFastText style={styles.QuestionText}>{section.title}</CustomFastText>
-        <Icon name={'more-arrow'} style={[styles.ExpandIcon, transformStyle]} size={16} color={palette.black80}/>
+        <Icon name={'more-arrow'} style={[styles.ExpandIcon, transformStyle]} size={16} color={palette.black80} />
       </View>
     )
-  }, [faqConfig])
+  }, [faqConfig?.faqs?.length, styles.ExpandIcon, styles.QuestionContainer, styles.QuestionText])
 
-  const renderContent = useCallback((section: ObjectType, index: number, isActive: boolean) => {
+  const renderContent = useCallback((section: SectionType, index: number, isActive: boolean) => {
     const borderBottomWidth = isActive && index !== faqConfig?.faqs?.length - 1 ? 1 : 0
     return (
       <View style={[styles.AnswerContainer, { borderBottomWidth }]}>
         <CustomFastText style={styles.AnswerText}>{section.content}</CustomFastText>
       </View>
     )
-  }, [faqConfig])
+  }, [faqConfig?.faqs?.length, styles.AnswerContainer, styles.AnswerText])
 
-  const updateSections = (indexes: number[]) => {
+  const updateSections = (indexes: number[]): void => {
     try {
       if (indexes.length) {
         const question = faqConfig?.faqs?.[indexes[0]]?.title
@@ -97,7 +127,7 @@ export const SplashThePotFaq = observer(() => {
   return (
     <>
       <ScrollView style={styles.FAQContainer} showsVerticalScrollIndicator={false}>
-        <FaqVideoComponent styles={styles} videoId={videoId} />
+        <FaqVideoComponent videoId={videoId} />
         <View style={styles.TitleContainer}>
           <CustomText style={styles.TitleText}>Frequently Asked Questions</CustomText>
         </View>

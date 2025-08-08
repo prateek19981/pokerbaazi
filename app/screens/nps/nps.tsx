@@ -102,14 +102,14 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
     setOtherIngress(backBtn)
   }, [activeTabData])
 
-  const handleAudioEnd = async (): Promise<void> => {
+  const handleAudioEnd = useCallback(async (): Promise<void> => {
     store.NPSStore.setPlayAudio(false)
     if (npsSoundRef.current) {
       await npsSoundRef.current.stopAsync()
       await npsSoundRef.current.unloadAsync()
       npsSoundRef.current = undefined
     }
-  }
+  }, [store.NPSStore])
 
   const loadAudio = useCallback(async () => {
     const soundObject = await ExpoAudioPlayer.loadSound(npsMusicConfig.audioUrl, true, false)
@@ -119,11 +119,10 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
         handleAudioEnd()
       }
     })
-  }, [])
+  }, [handleAudioEnd, npsMusicConfig.audioUrl])
 
   useEffect(() => {
     if (npsMusicConfig.enabled && playAudio && playOnLaunch) {
-      store.AudioPlayerStore.setPlayHomeLaunchSound(false)
       loadAudio()
     }
     return (): void => {
@@ -281,8 +280,7 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
             return <NpsMyPerformance sectionTitle={sectionTitle} />
           case NPSSectionType.NpsContenders: // Get all occurrences of NpsContenders in the sections array
           {
-            const allNpsContenders = npsHomeSectionsConfig.filter(
-              (section: any) => section?.sectionGridType === NPSSectionType.NpsContenders
+            const allNpsContenders = npsHomeSectionsConfig.filter((section: { sectionGridType: string }) => section?.sectionGridType === NPSSectionType.NpsContenders
             )
 
             if (isCurrentStateHero) {
@@ -334,9 +332,7 @@ export const NPS: React.FunctionComponent<NPSProps> = observer(() => {
       }
 
       return null // If no match, return null
-    },
-    [isCurrentStateHero, currentStateHero, userList, npsPhase]
-  )
+    }, [phaseWiseSectionsMapping, npsPhase, isNPSPostEnabled, currentStateHero, scrollY, npsHomeSectionsConfig, isCurrentStateHero, userList])
 
   const onRefresh = async (): Promise<void> => {
     setIsRefreshing(true)

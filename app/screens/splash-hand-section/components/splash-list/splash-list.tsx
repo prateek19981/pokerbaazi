@@ -1,26 +1,26 @@
+import React, { JSX, RefObject, useCallback, useEffect, useRef, useState } from 'react'
+import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+
 import { CustomFlashList, CustomShimmerPlaceholder, CustomView, LoadProgress } from '@components'
-import { config } from '@config'
 import { SPLASH_HAND_SECTION_TABS } from '@constants'
+import { config } from '@config'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { observer } from 'mobx-react-lite'
-import React, { RefObject, useCallback, useEffect, useRef, useState } from 'react'
-import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl, View } from 'react-native'
-import { SplashDistributionModalRef } from '../splash-distribution-modal'
 
+import { SplashDistributionModalRef } from '../splash-distribution-modal'
 import { SplashListItem } from '../splash-list-item'
 import { SplashItemSize } from '../splash-list-item/splash-list-item.styles'
-
 import { makeStyles } from './splash-list.styles'
 
 interface SplashListComponentProps {
-  splashModalRef: RefObject<SplashDistributionModalRef>
+  splashModalRef: RefObject<SplashDistributionModalRef | null>
   tabKey: string
   onScrollListener: (e: NativeSyntheticEvent<NativeScrollEvent>) => void
   tabFocused: boolean
 }
 
-const Loader = () => {
+const Loader = (): JSX.Element => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   return config.ENABLE_SHIMMER_PLACEHOLDER
@@ -49,6 +49,7 @@ export const SplashList = observer((props: SplashListComponentProps) => {
   const styles = makeStyles(colors)
 
   const fetchData = useCallback(async (isRefreshing = false) => {
+
     const loaderSetter = isRefreshing ? setRefreshing : setFetchingData
     loaderSetter(true)
     const fetchList = tabKey === SPLASH_HAND_SECTION_TABS.splashWinners.tabKey
@@ -56,7 +57,8 @@ export const SplashList = observer((props: SplashListComponentProps) => {
       : store.SplashHandLeaderboardStore.fetchUserSplashList
     await fetchList()
     loaderSetter(false)
-  }, [tabKey])
+
+  }, [store.SplashHandLeaderboardStore.fetchGlobalSplashList, store.SplashHandLeaderboardStore.fetchUserSplashList, tabKey])
 
   const onRefresh = useRef(() => {
     fetchData(true)
@@ -70,7 +72,7 @@ export const SplashList = observer((props: SplashListComponentProps) => {
 
   const renderItem = useRef(({ item, index }) => (
     <SplashListItem
-      onPressShowDistributionModal={splashModalRef.current?.show || (() => {})}
+      onPressShowDistributionModal={splashModalRef.current?.show}
       isGlobalList={tabKey === SPLASH_HAND_SECTION_TABS.splashWinners.tabKey}
       isBiggestSplash={tabKey === SPLASH_HAND_SECTION_TABS.splashWinners.tabKey && index === 0}
       handTime={item?.handTime}

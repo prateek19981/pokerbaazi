@@ -1,7 +1,9 @@
-import React, { useMemo, useRef } from 'react'
+import React, { JSX, useMemo, useRef } from 'react'
 import { View } from 'react-native'
+import Reanimated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
+import { useNavigation } from '@react-navigation/native'
+import { Device } from '@baazi-games/rn-utils-device'
 
-import { styles } from './home-open-face-htp.styles'
 import {
   CustomFastText,
   CustomImage,
@@ -10,31 +12,28 @@ import {
   IconHeader,
   ScreenHeaderScrollable,
   ScreenHeaderScrollableImage,
-  ScreenHeaderScrollableOverflow,
+  ScreenHeaderScrollableOverflow
 } from '@components'
-import Reanimated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 import { getImage } from '@assets'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { Device } from '@baazi-games/rn-utils-device'
 import { deeplinkNavigate } from '@utils'
-import { useNavigation } from '@react-navigation/native'
 
-const ListHeaderComponent = ({ header }) => {
-  return (
-    <View style={styles.RowContainerHeader}>
-      {header.map(text => (
-        <CustomFastText key={text} style={[styles.EqualWidth, styles.ScoreTextHeader]}>{text}</CustomFastText>
-      ))}
-    </View>
-  )
-}
+import { styles } from './home-open-face-htp.styles'
 
-const HandContent = ({ data }) => {
+const ListHeaderComponent = ({ header }): JSX.Element => (
+  <View style={styles.RowContainerHeader}>
+    {header.map((text: string) => (
+      <CustomFastText key={text} style={[styles.EqualWidth, styles.ScoreTextHeader]}>{text}</CustomFastText>
+    ))}
+  </View>
+)
+
+const HandContent = ({ data }): JSX.Element => {
 
   const renderItem = useRef(({ item, index }) => (
     <View style={styles.RowContainer} key={`${index}`}>
-      {item.map((text, i) => (
+      {item.map((text: string, i: number) => (
         <CustomFastText key={`${text}-${index}-${i}`} style={[styles.EqualWidth, styles.ScoreText]}>{text}</CustomFastText>
       ))}
     </View>
@@ -48,7 +47,7 @@ const HandContent = ({ data }) => {
       </View>
       <CustomShadowedView style={styles.ScoresContainerShadow}>
         <ListHeaderComponent header={data.header} />
-        {data.content.map((item, index) => renderItem({ item, index }))}
+        {data.content.map((item: string[], index: number) => renderItem({ item, index }))}
       </CustomShadowedView>
     </View>
   )
@@ -56,26 +55,25 @@ const HandContent = ({ data }) => {
 
 const FANTASY_IMAGE_WIDTH = Math.min(Device.screenWidth - 32, 400)
 
-export const HomeOpenFaceHtp = () => {
+export const HomeOpenFaceHtp = (): JSX.Element => {
 
   const navigation = useNavigation()
   const store = useStores()
   const { ofcHowToPlay } = store.AppStaticConfigStore.ofcGameConfig || {}
 
-  const scrollY = useSharedValue(0, true)
+  const scrollY = useSharedValue(0)
 
   const onScrollListener = useAnimatedScrollHandler(({ contentOffset: { y } }) => {
     scrollY.value = y
   })
 
-  const fantasyImageSizeStyle = useMemo(() => {
-    return {
-      width: FANTASY_IMAGE_WIDTH,
-      height: FANTASY_IMAGE_WIDTH * (ofcHowToPlay?.fantasyImageRatio || 1.8)
-    }
-  }, [ofcHowToPlay?.fantasyImageRatio])
+  const fantasyImageSizeStyle = useMemo(() => ({
+    width: FANTASY_IMAGE_WIDTH,
+    height: FANTASY_IMAGE_WIDTH * (ofcHowToPlay?.fantasyImageRatio || 1.8)
+  }), [ofcHowToPlay?.fantasyImageRatio])
 
   const onVideoPress = useRef(() => {
+    store.AudioPlayerStore.setPlaying(false)
     if (ofcHowToPlay?.videoImageRedirection) {
       deeplinkNavigate(ofcHowToPlay.videoImageRedirection)
     }
@@ -103,21 +101,21 @@ export const HomeOpenFaceHtp = () => {
         <CustomTouchableOpacity activeOpacity={1} onPress={onBannerPress}>
           <ScreenHeaderScrollableImage
             scrollY={scrollY}
-            imageSource={{ uri: ofcHowToPlay.headerImageUri || "" }}
+            imageSource={{ uri: ofcHowToPlay.headerImageUri || '' }}
             imageRatio={ofcHowToPlay.headerImageRatio}
             imageContainerStyle={styles.HeaderImageContainer}
           />
         </CustomTouchableOpacity>
         <View style={styles.ListContainer}>
-          <CustomFastText style={styles.IntroText}>{ofcHowToPlay.introText || ""}</CustomFastText>
+          <CustomFastText style={styles.IntroText}>{ofcHowToPlay.introText || ''}</CustomFastText>
           <CustomShadowedView>
             <CustomTouchableOpacity style={styles.OFCVideoContainer} onPress={onVideoPress}>
-              <CustomImage source={{ uri: ofcHowToPlay.videoImageUri || "" }} style={styles.VideoImage} contentFit={'cover'} />
+              <CustomImage source={{ uri: ofcHowToPlay.videoImageUri || '' }} style={styles.VideoImage} contentFit={'cover'} />
             </CustomTouchableOpacity>
           </CustomShadowedView>
           <HandContent data={ofcHowToPlay.middleBottomRowData} />
           <HandContent data={ofcHowToPlay.topRowData} />
-          <CustomImage source={{ uri: ofcHowToPlay.fantasyImageUri || "" }} style={[styles.FantasyExplainImage, fantasyImageSizeStyle]} contentFit={'contain'} />
+          <CustomImage source={{ uri: ofcHowToPlay.fantasyImageUri || '' }} style={[styles.FantasyExplainImage, fantasyImageSizeStyle]} contentFit={'contain'} />
         </View>
       </Reanimated.ScrollView>
       <ScreenHeaderScrollable

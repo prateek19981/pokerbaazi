@@ -1,34 +1,36 @@
 import React, { FC, useCallback, useEffect, useRef, useState } from 'react'
-import { CustomButton, CustomFastText, CustomImage, CustomImageBackground, CustomImagePreload, CustomPressable, CustomText, CustomView, Icon, ReanimatedCarousel, SwipeModal } from '@components'
-import { getImage } from '@assets'
-import { styles } from './daily-winner.styles'
-import Reanimated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { Device } from '@utils'
 import { StyleProp, StyleSheet, ViewStyle } from 'react-native'
-import { MoneyMakerWinnerTile } from '../../../../screens/money-maker/components'
+import Reanimated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
+
+import { CustomButton, CustomFastText, CustomImage, CustomText, CustomView, ReanimatedCarousel } from '@components'
+import { getImage } from '@assets'
+import { Device } from '@utils'
 import { Api } from '@services'
+import { ACTIVE_AVATAR } from '@constants'
+
+import { MoneyMakerWinnerTile } from '../../../../screens/money-maker/components'
+import { styles } from './daily-winner.styles'
 
 export interface DailyWinnersProps {
   title: string
   description: string
 }
-export interface TabItem {
-  tabId: string
-  tabText: string
-  bannerLink: string
-  bsTabText: string
-  bsBannerLink: string
+
+type WinnerType = {
+  amount: string
+  userId: number
+  username: string
+  rank: number
+  state: string
+  image: number
+  activeAvatar: ACTIVE_AVATAR
+  avatarExternalImage: string
+  dealDone: boolean
 }
 
-export interface TabProps {
-  item: TabItem
-  onPress: (item: TabItem) => void
-  isSelected?: boolean
-}
-
-const carouselHeight =  465
+const carouselHeight = 465
 
 const Pagination = ({ section, activeIndex }): React.JSX.Element => {
   const totalPages = section.length
@@ -61,11 +63,7 @@ const Pagination = ({ section, activeIndex }): React.JSX.Element => {
 }
 
 export const DailyWinners: FC<DailyWinnersProps> = (props) => {
-
-  const {
-    title,
-    description
-  } = props
+  const { title, description } = props
 
   const navigation = useNavigation()
   const [activeIndex, setActiveIndex] = useState<number>(0)
@@ -73,7 +71,6 @@ export const DailyWinners: FC<DailyWinnersProps> = (props) => {
   const lastHandledIndexRef = useRef(lastHandledIndex)
   const lastIndexRef = useRef<number | null>(null)
   const scrollY = useSharedValue(0)
-  const [loading, setLoading] = useState(true)
   const [data, setData] = useState([])
   const carouselContainerStyle = useAnimatedStyle(() => {
     const translateY = interpolate(
@@ -97,43 +94,49 @@ export const DailyWinners: FC<DailyWinnersProps> = (props) => {
   }
   const width = Device.screenWidth
 
-  const onProgressChange = useCallback((_: number, absoluteProgress: number) => {
-    const newActiveIndex = Math.round(absoluteProgress) % data.length
-    if (newActiveIndex !== lastHandledIndexRef.current) {
-      if (newActiveIndex !== activeIndex) {
-        setActiveIndex(newActiveIndex)
+  const onProgressChange = useCallback(
+    (_: number, absoluteProgress: number) => {
+      const newActiveIndex = Math.round(absoluteProgress) % data.length
+      if (newActiveIndex !== lastHandledIndexRef.current) {
+        if (newActiveIndex !== activeIndex) {
+          setActiveIndex(newActiveIndex)
+        }
+        lastIndexRef.current = newActiveIndex
+        lastHandledIndexRef.current = newActiveIndex
+        setLastHandledIndex(newActiveIndex)
       }
-      lastIndexRef.current = newActiveIndex
-      lastHandledIndexRef.current = newActiveIndex
-      setLastHandledIndex(newActiveIndex)
-    }
-  }, [activeIndex, lastHandledIndex, data])
+    },
+    [activeIndex, data]
+  )
 
   const renderItem = ({ item, index }): React.JSX.Element => {
-
     const winners = item?.winners
     const tournamentId = item?.tournamentId
     return (
       <CustomView style={styles.CardContainer}>
         <CustomView style={styles.TournamentNameCont}>
-          <CustomFastText numberOfLines={1} style={styles.TournamentName}>{item?.tournamentName}</CustomFastText>
+          <CustomFastText numberOfLines={1} style={styles.TournamentName}>
+            {item?.tournamentName}
+          </CustomFastText>
           <CustomFastText numberOfLines={1} style={styles.Date}>
             {moment(item?.date).format('Do MMM')}
           </CustomFastText>
         </CustomView>
-        {winners.map((item) => <MoneyMakerWinnerTile
-          key={index}
-          prizeAmount={item.amount}
-          winnerId={item.userId}
-          winnerName={item.username}
-          rank={item.rank}
-          state={item.state}
-          avatarId={item.image}
-          activeAvatar={item.activeAvatar}
-          avatarExternalImage={item.avatarExternalImage}
-          isDeal={item.dealDone}
-          isCarousel={false}
-        />)}
+        {winners.map((item: WinnerType) => (
+          <MoneyMakerWinnerTile
+            key={index}
+            prizeAmount={item.amount}
+            winnerId={item.userId}
+            winnerName={item.username}
+            rank={item.rank}
+            state={item.state}
+            avatarId={item.image}
+            activeAvatar={item.activeAvatar}
+            avatarExternalImage={item.avatarExternalImage}
+            isDeal={item.dealDone}
+            isCarousel={false}
+          />
+        ))}
         <CustomButton
           onPress={() => {
             navigation.navigate('MoneyMakerWinnersFinalTable', { tournamentId: tournamentId })
@@ -144,16 +147,13 @@ export const DailyWinners: FC<DailyWinnersProps> = (props) => {
         />
       </CustomView>
     )
-
   }
 
   useEffect(() => {
-    const fetchData = async () => {
+    const fetchData = async (): Promise<void> => {
       try {
-        setLoading(true)
         const data = await Api.getTcocTournamentWinners({ tournament_type: 'tcoc' })
         setData(data?.msg?.list)
-        setLoading(false)
       } catch (error) {
         console.log('Error =', error)
       }
@@ -162,15 +162,13 @@ export const DailyWinners: FC<DailyWinnersProps> = (props) => {
     fetchData()
   }, [])
 
-  if (Array.isArray(data) && data.length == 0){
+  if (Array.isArray(data) && data.length == 0) {
     return null
   }
 
   return (
-    <CustomView
-      style={styles.Container}
-    >
-      <CustomImage resizeMode='stretch' source={getImage('image_tcoc_daily_winners')} style={StyleSheet.absoluteFillObject} />
+    <CustomView style={styles.Container}>
+      <CustomImage resizeMode="stretch" source={getImage('image_tcoc_daily_winners')} style={StyleSheet.absoluteFillObject} />
       <CustomView style={styles.Container1}>
         <CustomText style={styles.Text1}>{title}</CustomText>
         <CustomText style={styles.Text2}>{description}</CustomText>
@@ -193,7 +191,9 @@ export const DailyWinners: FC<DailyWinnersProps> = (props) => {
       </Reanimated.View>
       {data.length > 1 ? <Pagination section={data} activeIndex={activeIndex} /> : null}
       <CustomButton
-        onPress={() => { navigation.navigate('TcocDailyWinners')}}
+        onPress={() => {
+          navigation.navigate('TcocDailyWinners')
+        }}
         title={'View All'}
         style={styles.ViewAllEventButton}
         titleStyle={styles.ViewAllEventButtonText}

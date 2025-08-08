@@ -13,7 +13,7 @@ const snackbarOptions = {
 }
 
 const referralViews = (self) => ({
-  isModalSeenToday: () => {
+  isModalSeenToday: (): boolean => {
     if (self.modalLastSeenDay === '') return false
     return self.modalLastSeenDay === formatDate(new Date(), DATE_FORMAT.DD_MM_YYYY)
   }
@@ -32,7 +32,7 @@ const referralActions = (self) => ({
     }
   }),
 
-  updateModalLastSeenDay: () => {
+  updateModalLastSeenDay: (): void => {
     self.modalLastSeenDay = formatDate(new Date(), DATE_FORMAT.DD_MM_YYYY)
   },
 
@@ -46,7 +46,7 @@ const referralActions = (self) => ({
       [key: string]: boolean | string | number
     }
     rafStatus: string
-  }) => {
+  }): void => {
     if (data) self.referralCode = data
   },
 
@@ -68,7 +68,6 @@ const referralActions = (self) => ({
 
       self.isReferree = isReferree
       self.isReferrer = isReferrer
-
     } catch (error) {
       self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: error?.message || '' }, snackbarOptions)
       Logger.log('[RAF] ~ fetchRefreeReferrerInfo error:', JSON.stringify(error))
@@ -78,12 +77,11 @@ const referralActions = (self) => ({
   fetchRefreeReferrerEarning: flow(function *() {
     try {
       const { msg } = yield Api.getRefreeReferrerEarning()
-      const { reward, isRewardForReferrer, rafRewardInfo, isDailyReward  } = msg || {}
+      const { reward, isRewardForReferrer, rafRewardInfo, isDailyReward } = msg || {}
       self.isDailyReward = isDailyReward
       self.homeReward = reward
       self.isRewardForReferrer = isRewardForReferrer
       self.rafRewardInfo = rafRewardInfo
-
     } catch (error) {
       self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: error?.message || '' }, snackbarOptions)
       Logger.log('[RAF] ~ fetchRefreeReferrerEarning error:', JSON.stringify(error))
@@ -103,31 +101,32 @@ const referralActions = (self) => ({
       Logger.log('[RAF] ~ fetchReferredByInfo error:', JSON.stringify(error))
     }
   }),
-  setSelectedFilter: (filter: RAF_FILTER_ID) => {
+  setSelectedFilter: (filter: RAF_FILTER_ID): void => {
     self.selectedFilter = filter
   },
 
-  updateWeeklyActiveList: (payload, data) => {
+  updateWeeklyActiveList: (
+    payload: { page_number: number },
+    data: { referralList: ObjectType[]; expiredReferralList: ObjectType[]; hasNext: boolean }
+  ): void => {
     const { referralList, expiredReferralList, hasNext } = data
     self.weeklyActiveReferralList = [...self.weeklyActiveReferralList, ...referralList, ...expiredReferralList]
     self.currentPageActive = payload?.page_number
     self.hasNextActive = hasNext
-    Boolean(self.weeklyActiveReferralList.length === 0 || self.weeklyActiveReferralList[0]?.isExpired) && self.setSelectedFilter(RAF_FILTER_ID.INACTIVE)
+    Boolean(self.weeklyActiveReferralList.length === 0 || self.weeklyActiveReferralList[0]?.isExpired) &&
+      self.setSelectedFilter(RAF_FILTER_ID.INACTIVE)
   },
 
-  updateWeeklyInactiveList: (payload, data) => {
+  updateWeeklyInactiveList: (payload: { page_number: number }, data: { referralList: ObjectType[]; expiredReferralList: ObjectType[]; hasNext: boolean }): void => {
     const { referralList, expiredReferralList, hasNext } = data
     self.weeklyInactiveReferralList = [...self.weeklyInactiveReferralList, ...referralList, ...expiredReferralList]
     self.currentPageInactive = payload?.page_number
     self.hasNextInactive = hasNext
-    Boolean(self.weeklyInactiveReferralList.length === 0 || self.weeklyInactiveReferralList[0]?.isExpired) && self.setSelectedFilter(RAF_FILTER_ID.ACTIVE)
+    Boolean(self.weeklyInactiveReferralList.length === 0 || self.weeklyInactiveReferralList[0]?.isExpired) &&
+      self.setSelectedFilter(RAF_FILTER_ID.ACTIVE)
   },
 
-  fetchWeeklyReferrals: flow(function *(payload: {
-    weekly_active: boolean
-    page_number: number
-    page_size: number
-  }) {
+  fetchWeeklyReferrals: flow(function *(payload: { weekly_active: boolean; page_number: number; page_size: number }) {
     try {
       Logger.log('[RAF]', 'fetchWeeklyReferrals payload', JSON.stringify(payload))
       payload.page_size = PAGE_SIZE
@@ -141,7 +140,6 @@ const referralActions = (self) => ({
       } else {
         self.updateWeeklyInactiveList(payload, msg)
       }
-
     } catch (error) {
       self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: error?.message || '' }, snackbarOptions)
       Logger.log('[RAF] ~ fetchWeeklyReferrals:', JSON.stringify(error))
@@ -157,7 +155,6 @@ const referralActions = (self) => ({
       self.totalRewardLimit = totalRewardLimit
       self.rewardBanner = rewardBanner
       self.rewardSlabs = rewardSlabs
-
     } catch (error: any) {
       if (error?.code === 'RAEO000002') {
         self.blockedMessage = translate('referAndEarn.emptyScreenRAFAffiliate')
@@ -195,8 +192,7 @@ const referralActions = (self) => ({
       self.blockedMessageCode = null
       self.bonusPercent = bonusPercent
       self.lifetimeEarningLimitReached = lifetimeEarningLimitReached
-      self.maxEarningLimit =  maxEarningLimit
-
+      self.maxEarningLimit = maxEarningLimit
     } catch (error: any) {
       if (error?.code === 'RAEO000002') {
         self.blockedMessage = translate('referAndEarn.emptyScreenRAFAffiliate')
@@ -213,13 +209,13 @@ const referralActions = (self) => ({
     }
   }),
 
-  updateFocusedRAFTab: (tablabel: FOCUSED_TAB_LABEL| '') => {
-    Logger.log('[RAF] : tab changed ', tablabel)
-    self.rafFocusedTab = tablabel
+  updateFocusedRAFTab: (tabLabel: FOCUSED_TAB_LABEL | ''): void => {
+    Logger.log('[RAF] : tab changed ', tabLabel)
+    self.rafFocusedTab = tabLabel
   },
 
   /** reset entire store  */
-  clearStore: function() {
+  clearStore: (): void =>  {
     self.referralCode = {}
 
     self.isBlocked = false
@@ -263,12 +259,12 @@ const referralActions = (self) => ({
     self.selectedFilter = RAF_FILTER_ID.ACTIVE
     self.showNoReferralOnHome = false
     self.whatsappInstalledStatus = WHATSAPP_INSTALLED_STATUS.NOT_CHECKED
-    self.nextDisplayDateContactPermission = Date.now(),
+    self.nextDisplayDateContactPermission = Date.now()
     self.permissionGranted = false
   },
 
   /** clear data of active and inactive referral list. */
-  clearListData: function() {
+  clearListData: (): void  => {
     self.totalActiveReferrals = 0
     self.totalExpiredReferrals = 0
     self.weeklyActiveReferralList = []
@@ -281,7 +277,7 @@ const referralActions = (self) => ({
   },
 
   /** clear list on filter change */
-  clearWeeklyInactiveList: () => {
+  clearWeeklyInactiveList: (): void => {
     if (self.weeklyInactiveReferralList.length) {
       self.weeklyInactiveReferralList = []
       self.currentPageInactive = 1
@@ -290,7 +286,7 @@ const referralActions = (self) => ({
   },
 
   /** clear list on filter change */
-  clearWeeklyActiveList: () => {
+  clearWeeklyActiveList: (): void => {
     if (self.weeklyActiveReferralList.length) {
       self.weeklyActiveReferralList = []
       self.currentPageActive = 1
@@ -298,24 +294,24 @@ const referralActions = (self) => ({
     }
   },
 
-  clearRefreeReferrerEarning: function() {
+  clearRefreeReferrerEarning: function (): void {
     self.homeReward = 0
     self.isRewardForReferrer = false
   },
 
-  setShowNoReferralOnHome: function(value) {
+  setShowNoReferralOnHome: function (value: boolean): void {
     self.showNoReferralOnHome = value
   },
 
-  setPermissionAskedOnce: function(value: boolean) {
+  setPermissionAskedOnce: function (value: boolean): void {
     self.permissionAskedOnce = value
   },
 
-  setPermissionSheetShownEarlier: function(value: boolean) {
+  setPermissionSheetShownEarlier: function (value: boolean): void {
     self.permissionSheetShownEarlier = value
   },
 
-  setLastSessionPermissionStatus: function (value: string){
+  setLastSessionPermissionStatus: function (value: string): void {
     self.lastSessionPermissionStatus = value
   }
 })
@@ -357,7 +353,7 @@ export const ReferralModel = types
 
     // reward info no referral
     totalRewardLimit: 0,
-    rewardBanner: null,
+    rewardBanner: null as ({ value: number } | null),
     rewardSlabs: [],
 
     // reward target info with referral

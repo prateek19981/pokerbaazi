@@ -4,6 +4,7 @@ import { useTheme } from '@theme'
 import { deeplinkNavigate } from '@utils'
 import React, { useCallback } from 'react'
 import { makeStyles } from './what-is-poy.styles'
+import { useStores } from '@models'
 
 export interface WhatIsPoyProps {
   title: string
@@ -16,7 +17,10 @@ export interface WhatIsPoyProps {
 }
 export const WhatIsPoy: React.FC<WhatIsPoyProps> = (props) => {
   const { title, subtitle, isVideoVisible, videoImageUri, videoImageRatio, sectionRedirection, setWhatElementY } = props
+  const store = useStores()
+
   const onVideoPress = (): void => {
+    store.AudioPlayerStore.setPlaying(false)
     if (sectionRedirection) {
       deeplinkNavigate(sectionRedirection)
     }

@@ -38,7 +38,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const [value, onChangeText] = useState<number|string>(amount + '')
+  const [value, onChangeText] = useState<number | string>(amount + '')
   const [isLimitExceeded, setIsLimitExceeded] = useState(false)
   const [isLimitExceededInitiallly, setIsLimitExceededInitiallly] = useState(false)
   const [isValidDepositAmount, setIsValidDepositAmount] = useState(false)
@@ -89,14 +89,12 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
     const lastFourCard2 = card2?.last_four_digit
     const card2Expiry = card2?.expiry_month + '/' + card2?.expiry_year?.slice(2, 4)
 
-    if (lastFourCard1 === lastFourCard2 && card1?.expiry === card2Expiry) {
-      return true // Cards have the same last 4 digits, expiry date, and name on card
-    }
+    // Cards have the same last 4 digits, expiry date, and name on card
+    return lastFourCard1 === lastFourCard2 && card1?.expiry === card2Expiry
 
-    return false
   }
 
-  const getPaymentMode = (mode, modeDetails, upis, banks, wallets, savedCards): null|string => {
+  const getPaymentMode = (mode, modeDetails, upis, banks, wallets, savedCards): null | string => {
     switch (getPaymentModeKey(mode)) {
       case PaymentMethodSections.UPI:
         return upis.find((element) => element.packageName === modeDetails?.payer_app_name)
@@ -233,7 +231,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
     })
   }
 
-  const handleDeposit = async (): Promise<void | null>  => {
+  const handleDeposit = async (): Promise<void | null> => {
     switch (paymentModeKey) {
       case PaymentMethodSections.UPI:
         store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.UPI)
@@ -402,7 +400,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
                 tintColor={colors.palette.redF27}
                 backgroundColor={colors.palette.greyD3D}
               />}
-              <SVGS.RupeeEllipse style={styles.RupeeEllipseIcon}/>
+              <SVGS.RupeeEllipse style={styles.RupeeEllipseIcon} />
               <CustomView style={styles.CompleteKycInfo}>
                 <CustomText style={styles.NudgeHeading}>{`You are about to reach your ${isCountLimitAboutToReach ? typeCount : typeAmount} deposit ${isCountLimitAboutToReach ? 'count' : 'limit'}`}</CustomText>
                 <CustomText style={styles.NudgeSubHeading}>{isCountLimitAboutToReach ? `${availableCount - consumedCount}/${availableCount} remaining` : `₹${consumed} out of ₹${available} deposited already`}</CustomText>
@@ -411,7 +409,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
             </CustomTouchableOpacity>
             : reKycStatus
               ? (
-                <ReKycStrip reKycStatus={reKycStatus} reKycDate={reKycDate} store={store}/>
+                <ReKycStrip reKycStatus={reKycStatus} reKycDate={reKycDate} store={store} />
               )
               : null}
         {tdsApplicableComponent()}
@@ -427,7 +425,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
               </CustomText>
             </CustomView>
           </CustomView>
-          <AddCashCardView gatewayFeeComponent={gatewayFeeComponent} setShowDepositBreakupModal={setShowDepositBreakupModal} isDepositLoading={isDepositLoading} setIsDepositLoading={setIsDepositLoading} paymentMode={paymentMode} appliedCodeError={appliedCodeError} isKycVerified={!(!kycStatus || !isKycDone)} isValidDepositAmount={isValidDepositAmount} isLimitExceeded={isLimitExceeded} isLimitExceededInitiallly={isLimitExceededInitiallly} value={value} onChangeText={onChangeText} amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} amountPlaceholder={placeHolderText} isPokerBreakActive={isPokerBreakActive} pokerBreakEndTime={pokerBreakEndTime} setRgStatus={setRgStatus} isAccountBlocked={isAccountBlocked}/>
+          <AddCashCardView gatewayFeeComponent={gatewayFeeComponent} setShowDepositBreakupModal={setShowDepositBreakupModal} isDepositLoading={isDepositLoading} setIsDepositLoading={setIsDepositLoading} paymentMode={paymentMode} appliedCodeError={appliedCodeError} isKycVerified={!(!kycStatus || !isKycDone)} isValidDepositAmount={isValidDepositAmount} isLimitExceeded={isLimitExceeded} isLimitExceededInitiallly={isLimitExceededInitiallly} value={value} onChangeText={onChangeText} amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} amountPlaceholder={placeHolderText} isPokerBreakActive={isPokerBreakActive} pokerBreakEndTime={pokerBreakEndTime} setRgStatus={setRgStatus} isAccountBlocked={isAccountBlocked} />
           {banners ? <TinyCarouselReanimated items={banners} from={'CashierAddCash'} showHowToPlay={false} showLb={false} paginationStyle={styles.PaginationStyle} /> : null}
           {
             promoCards?.length
@@ -474,7 +472,7 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
             <CustomText style={styles.PaySecurelyText}>{'PAY SECURELY USING'}</CustomText>
             {isDark ? <SVGS.PaymentMethodsDark /> : <SVGS.PaymentMethods />}
           </CustomView>
-          <CustomImage source={getImage('image_cashier_footer')} style={styles.FooterImage}/>
+          <CustomImage source={getImage('image_cashier_footer')} style={styles.FooterImage} />
         </CustomView>
       </CustomScrollView>
 
@@ -489,8 +487,8 @@ export const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, i
           netPayAmount={netPayAmount}
           gstBonus={gstRefundedByUs}
           show={(isValidDepositAmount) && paymentMode && !appliedCodeError}
-          isPaymentEnabled = {!(paymentModeKey === PaymentMethodSections.CARD && (paymentMode?.cvvLessSupport ? false : !cvv))}
-          isValidDepositAmount = {isValidDepositAmount}
+          isPaymentEnabled={!(paymentModeKey === PaymentMethodSections.CARD && (paymentMode?.cvvLessSupport ? false : !cvv))}
+          isValidDepositAmount={isValidDepositAmount}
           isDepositLoading={isDepositLoading}
           selectedAicPackage={isAicMembershipAdded ? selectedAicPackage : null}
           addToWalletAmount={parseInt(value) || 0}

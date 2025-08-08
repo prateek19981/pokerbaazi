@@ -157,9 +157,9 @@ export const GamingHistoryModel = types
       }
     }),
 
-    getHandHistoryDetail: flow(function *(gameType: string, handId: string, gameId: string, tournamentTypeId: string) {
+    getHandHistoryDetail: flow(function *(gameType: string, handId: string | null, gameId: string | null, tournamentTypeId?: string) {
       try {
-        const payload: any = {}
+        const payload: ObjectType = {}
 
         if (gameType) payload.game_type = gameType
         if (handId) payload.hand_id = handId

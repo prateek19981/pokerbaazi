@@ -70,7 +70,7 @@ export const PokerTvVideoDetails: React.FC<PokerTvVideoDetailsProps> = observer(
 
   const subSeriesIdToUse: number = videoSubSeriesId || subSeriesId
   const groupIdToUse: number | undefined = videoGroupId || groupId
-  const groupTypeToUse: string | TPokerTvVideoGroupType | undefined = videoGroupType || groupType
+  const groupTypeToUse: TPokerTvVideoGroupType = (videoGroupType || groupType) as TPokerTvVideoGroupType
   const selectedTabToUse: string = selectedTabSection || selectedTab
 
   const { appLanguage } = store.AppStateStore
@@ -195,10 +195,10 @@ export const PokerTvVideoDetails: React.FC<PokerTvVideoDetailsProps> = observer(
     }
   }
 
-  const onErrorCustom = (e): void => {
+  const onErrorCustom = (error: string): void => {
     setUnmountPlayer(true)
     setPlay(false)
-    store?.PokerTvStore?.hasInternet && Logger.log(`Error in playing videoId:${videoId} youtubeid:${video?.youtubeId}`, 'pokerTvYoutubePlayer', e)
+    store?.PokerTvStore?.hasInternet && Logger.log(`Error in playing videoId:${videoId} youtubeid:${video?.youtubeId}`, 'pokerTvYoutubePlayer', error)
     store.ToasterStore.showSnackbar({
       status: SNACKBAR_STATUS.ERROR,
       error: 'pokerTv.errorPlayingVideo'
@@ -215,23 +215,23 @@ export const PokerTvVideoDetails: React.FC<PokerTvVideoDetailsProps> = observer(
       setPlay(false)
     }, 100)
   }
-  const onVideoUnstarted = (): void => {
+  const onVideoUnstarted = useCallback((): void => {
     !showOverlay && setShowOverlay(true)
-  }
-  const onVideoBuffer = (): void => {
-    setPlay(true)
-  }
-  const onVideoPlay = (): void => {
+  }, [showOverlay])
+
+  const onVideoBuffer = useRef((): void => setPlay(true)).current
+
+  const onVideoPlay = useCallback((): void => {
     setPlay(true)
     showOverlay && setShowOverlay(false)
-  }
-  const onVideoPause = (): void => {
-    setPlay(false)
-  }
-  const onVideoEnd = (): void => {
+  }, [showOverlay])
+
+  const onVideoPause = useRef((): void => setPlay(false)).current
+
+  const onVideoEnd = useCallback((): void => {
     setPlay(false)
     resetPlay()
-  }
+  }, [])
 
   const onChangeStateCustom = useCallback((state: PLAYER_STATES) => {
     switch (state) {
@@ -253,7 +253,7 @@ export const PokerTvVideoDetails: React.FC<PokerTvVideoDetailsProps> = observer(
       default:
         break
     }
-  }, [])
+  }, [onVideoBuffer, onVideoEnd, onVideoPause, onVideoPlay, onVideoUnstarted])
 
   const onSharePress = async (): Promise<void> => {
     const shareData = isFromNps ? shareNpsTemplate : shareTemplate
@@ -350,7 +350,6 @@ export const PokerTvVideoDetails: React.FC<PokerTvVideoDetailsProps> = observer(
   }, [videoId, subSeriesIdToUse, groupIdToUse, groupTypeToUse, isBannerVideo])
 
   useEffect(() => {
-    store.AudioPlayerStore.setPlayHomeLaunchSound(false)
     stopAppLaunchSound()
   }, [])
 

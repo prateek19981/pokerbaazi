@@ -7,6 +7,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   WebViewContent: {
-    height: Device.screenHeight, flex: 0
+    height: Device.screenHeight,
+    flex: 0
   } as ViewStyle
 })

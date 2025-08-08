@@ -6,23 +6,22 @@ import { observer } from 'mobx-react-lite'
 import React, { useCallback, useRef } from 'react'
 import { SoundAssets } from '@assets'
 import { Logger } from '@baazi-games/rn-services-logger'
-import { useFocusEffect } from '@react-navigation/core'
 
 interface TrophyCabinetWrapperProps {
   route: {
     params: {
       userId?: number
-      userName?: number
+      userName?: string
     }
   }
 }
 
 export const TrophyCabinetWrapper: React.FC<TrophyCabinetWrapperProps> = observer(({ route }) => {
   const store = useStores()
-  const { userId = StoreRef?.store?.AuthStore.userId, userName } = route.params
-  const welcomeUrl = StoreRef?.store?.AppStaticConfigStore?.trophyCabinetConfig?.welcomeUrl || ''
+  const { userId = store.AuthStore.userId, userName } = route.params
+  const welcomeUrl = store.AppStaticConfigStore.trophyCabinetConfig?.welcomeUrl || ''
   const isSelfUser = userId === store.AuthStore.userId
-  const trophiesTutorialCount = store?.AppStateStore?.fsUserData?.trophiesTutorialCount || 0
+  const trophiesTutorialCount = store.AppStateStore.fsUserData?.trophiesTutorialCount || 0
   const soundRef = useRef<Sound>(undefined)
 
   const updateTutorialTrophiesCount = (): void => {
@@ -61,7 +60,7 @@ export const TrophyCabinetWrapper: React.FC<TrophyCabinetWrapperProps> = observe
     }
   }, [])
 
-  const triggerEvent = (eventName: string, extraParams: any = {}, type?: string): void => {
+  const triggerEvent = (eventName: string, extraParams: ObjectType = {}): void => {
     trackEventCleverTap(eventName, store.AuthStore, extraParams)
   }
 
@@ -73,31 +72,24 @@ export const TrophyCabinetWrapper: React.FC<TrophyCabinetWrapperProps> = observe
     })
   }
 
-  const fetchUserCabinet = async () => {
+  const fetchUserCabinet = async (): Promise<string> => {
     const response = await Api.getUserCabinetArrangement()
     return response.msg
   }
 
-  const fetchOtherUserCabinet = async (payload: any) => {
+  const fetchOtherUserCabinet = async (payload: ObjectType): Promise<string> => {
     const response = await Api.getOtherUserCabinetArrangement(payload)
     return response.msg
   }
 
-  const postUserCabinetArrangement = async (payload: any) => {
+  const postUserCabinetArrangement = async (payload: ObjectType): Promise<void> => {
     await Api.postUserCabinetArrangement(payload)
   }
 
-  const fetchTournamentAwardDetails = async (payload: any) => {
+  const fetchTournamentAwardDetails = async (payload: ObjectType): Promise<string> => {
     const response = await Api.getAwardDetails(payload)
     return response.msg
   }
-
-  useFocusEffect(() => {
-    store.AudioPlayerStore.setPlaying(false)
-    return (): void => {
-      store.AudioPlayerStore.setPlaying()
-    }
-  })
 
   return (
     <TrophyAndCabinet

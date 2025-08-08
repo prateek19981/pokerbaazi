@@ -1503,7 +1503,7 @@ export const AppStateModel = types
     learnRecentSearches: types.array(types.string)
   })
   .volatile(() => ({
-    fsUserData: null,
+    fsUserData: null as (FirestoreUserDataType | null),
     isGameAuthNetworkError: false,
     isSplashVisible: true,
     showHowToPlayPokerModal: false,

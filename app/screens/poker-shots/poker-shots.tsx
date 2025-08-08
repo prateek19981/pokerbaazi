@@ -29,7 +29,7 @@ export const PokerShots = observer((props: PokerShotsProps) => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const currentTabBarHeight = (() => { try { return useBottomTabBarHeight() ?? 0 } catch { return 0 } })()
+  const currentTabBarHeight = ((): number => { try { return useBottomTabBarHeight() ?? 0 } catch { return 0 } })()
 
   const [tabBarHeight, setTabBarHeight] = useState(currentTabBarHeight)
 
@@ -42,7 +42,7 @@ export const PokerShots = observer((props: PokerShotsProps) => {
   const styles = makeStyles(colors, isDark)
 
   const webViewRef = useRef<WebView>(null)
-  const isLoaded = useSharedValue(0, true)
+  const isLoaded = useSharedValue(0)
 
   const uri = config.POKER_SHOTS_URL.replace('__SCREEN__', screenName)
     .replace('__USER_ID__', store.AuthStore.userId)
@@ -54,7 +54,7 @@ export const PokerShots = observer((props: PokerShotsProps) => {
     store.UserStore.updatePokerShotsLastLogin()
   })
 
-  const handlePokerShotEvents = async (params: DeeplinkNavigationDataType): Promise<void> => {
+  const handlePokerShotEvents = useCallback(async (params: DeeplinkNavigationDataType): Promise<void> => {
     if (params.type === MESSAGE_TYPE.GO_BACK) {
       if (webViewRef.current?.canGoBack) {
         webViewRef.current.goBack()
@@ -73,21 +73,20 @@ export const PokerShots = observer((props: PokerShotsProps) => {
       const authToken = await getNewFirebaseToken()
       webViewRef.current?.postMessage(JSON.stringify({ authToken }))
     }
-    store.AudioPlayerStore.setPlaying(!params.videoIsPlaying)
 
     if (params.redirectionType) {
       deeplinkNavigate(params)
     }
-  }
+  }, [navigation, store.AuthStore.userTypeInfo])
 
-  const handleBrowserMessage = ({ nativeEvent: { data: message } }): void => {
+  const handleBrowserMessage = useCallback(({ nativeEvent: { data: message } }): void => {
     try {
       const params: DeeplinkNavigationDataType = JSON.parse(message)
       handlePokerShotEvents(params)
     } catch (error) {
       Logger.error('Pokershots::handleBrowserMessage - error: ', error)
     }
-  }
+  }, [handlePokerShotEvents])
 
   const onLoadingFinished = useRef(() => {
     isLoaded.value = withTiming(1, { duration: 1000 })
@@ -156,5 +155,5 @@ export const PokerShots = observer((props: PokerShotsProps) => {
         </View>
       )
     }
-  }, [uri, enabledV2, value, tabBarHeight])
+  }, [enabledV2, styles.Container, styles.WebView, styles.Header, styles.WebViewContainer, value, tabBarHeight, webViewAnimatedStyle, uri, handleBrowserMessage, onLoadingFinished])
 })

@@ -1,19 +1,18 @@
 import { types } from 'mobx-state-tree'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
+import { ExpoAudioPlayer } from '@utils'
 
 export const AudioPlayerModel = types
   .model({
     playOnLaunch: types.optional(types.boolean, true)
   })
   .volatile(() => ({
-    hardAction: undefined as boolean | undefined,
     isPlaying: false,
     title: '',
     totalDuration: 0,
     currentTime: 0,
-    forcePause: false,
-    playHomeLaunchSound: true
+    forcePause: false
   }))
   .extend(withRootStore)
   .views(self => ({
@@ -34,15 +33,9 @@ export const AudioPlayerModel = types
       }
     },
 
-    setPlaying: (isPlaying?: boolean): void => {
+    setPlaying: (isPlaying: boolean): void => {
       if (isPlaying !== self.isPlaying) {
-        self.isPlaying = isPlaying ?? self.hardAction ?? true
-      }
-    },
-
-    setHardAction: (hardAction: boolean): void => {
-      if (hardAction !== self.hardAction) {
-        self.hardAction = hardAction
+        self.isPlaying = isPlaying
       }
     },
 
@@ -68,8 +61,11 @@ export const AudioPlayerModel = types
       self.playOnLaunch = value
     },
 
-    setPlayHomeLaunchSound: (value: boolean): void => {
-      self.playHomeLaunchSound = value
+    checkAudioPlayPauseOnScreen: (currentRouteName: string): void => {
+      if (self.rootStore.AppStaticConfigStore.specialThemeAnthemConfigV2?.pauseOnScreens?.includes(currentRouteName)) {
+        ExpoAudioPlayer.pauseSound(self.rootStore.AppStaticConfigStore.specialThemeAnthemConfigV2.audioUri)
+        self.isPlaying = false
+      }
     }
 
   }))

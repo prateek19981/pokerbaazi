@@ -3,11 +3,11 @@ import { Easing, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { Audio, InterruptionModeIOS } from 'expo-av'
 
+import { ExpoAudioPlayer, images, SoundObject, TRACK_EVENTS, trackEventCleverTapWithJustExtraParams } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { ExpoAudioPlayer, images, SoundObject, TRACK_EVENTS, trackEventCleverTapWithJustExtraParams } from '@utils'
 
-import { CircularProgress } from '../circular-progress'
+import { CircularProgress, CircularProgressRef } from '../circular-progress'
 import { CustomImage, CustomPressable, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import { makeStyles } from './audio-player-component.style'
@@ -117,11 +117,10 @@ export const ProgressComponent = observer((props: ProgressComponentProps) => {
 
   const isMiniPlayer = type === 'mini'
 
-  const animatedCircularRef = useRef(null)
+  const animatedCircularRef = useRef<CircularProgressRef>(null)
 
   const togglePlayingStatus = (): void => {
     trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.APP_HOMEPAGE_MUSIC, { state: isPlaying ? 'pause' : 'play' })
-    store.AudioPlayerStore.setHardAction(!isPlaying)
     store.AudioPlayerStore.setPlaying(!isPlaying)
   }
 

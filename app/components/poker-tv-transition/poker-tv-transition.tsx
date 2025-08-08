@@ -36,7 +36,7 @@ export const PokerTvTransition: React.FC = observer(() => {
   }
 
   useEffect(() => {
-    store.AudioPlayerStore.setPlayHomeLaunchSound(false)
+    store.AudioPlayerStore.setPlaying(false)
     pokerTvAudioConfig?.enabled && playTransitionAudio()
     return (): void => {
       pokerTvAudioConfig?.enabled && handleAudioEnd()

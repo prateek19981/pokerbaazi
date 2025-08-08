@@ -5,6 +5,7 @@ import { Alert, BackHandler, Keyboard, View } from 'react-native'
 
 import {
   CustomAnimatedButtonWithLottie,
+  CustomAnimatedButtonWithLottieRef,
   CustomImage,
   CustomImageBackground,
   CustomImagePreload,
@@ -27,20 +28,14 @@ export const TUTORIAL_START_SCREEN = 'TutorialStartScreen'
 export const TutorialStartScreen = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
-  const buttonAnimationRef = useRef(null)
+  const buttonAnimationRef = useRef<CustomAnimatedButtonWithLottieRef>(null)
 
   const { appLanguage } = store.AppStateStore
 
-  const playThemeAudio = (play?: boolean) => {
-    store.AudioPlayerStore.setPlaying(play)
-  }
-
-  const hide = () => {
+  const hide = (): boolean => {
     store.setShowPendingAppModals()
     buttonAnimationRef.current?.resetAnimation()
     navigation.navigate('LobbyNavigator')
-    // play audio player if start tutorial screen closes
-    playThemeAudio()
     return true
   }
 
@@ -54,14 +49,12 @@ export const TutorialStartScreen = observer(() => {
     // keyboard dismiss added in a particular case of signup -> auto read otp -> redirected to new user flow journey
     Keyboard.dismiss()
     const backHandler = BackHandler.addEventListener('hardwareBackPress', hide)
-    // pause audio player if already playing
-    playThemeAudio(false)
-    return () => {
+    return (): void => {
       backHandler.remove()
     }
   }, [])
 
-  const startTutorial = (userClicked?: boolean) => {
+  const startTutorial = (userClicked?: boolean): void => {
     const { tutorialCompleted, appLanguage } = store.AppStateStore
     const { tutorialScreenNo } = store.UserStore
 
@@ -71,7 +64,7 @@ export const TutorialStartScreen = observer(() => {
 
     if (store.PokerTables.openTables.length) {
       Alert.alert(translate('tutorial.alreadyJoined'), translate('tutorial.alreadyActiveTable'), [
-        { text: translate('commonMessages.continue'), onPress: () => {} }
+        { text: translate('commonMessages.continue'), onPress: (): null => null }
       ])
       return
     }

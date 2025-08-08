@@ -1,7 +1,8 @@
-import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
-import { Animated, Keyboard, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
+import React, { FunctionComponent, JSX, useCallback, useEffect, useMemo, useRef } from 'react'
+import { Keyboard, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 
 import { CustomText, FilterButtonsNew, ScreenHeader } from '@components'
@@ -54,11 +55,11 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
 
   const splashModalRef = useRef<SplashDistributionModalRef>(null)
 
-  const translateY = useRef(new Animated.Value(tabName === SPLASH_HAND_SECTION_TABS.faqs.name ? FILTERS_CONTAINER_HEIGHT : 0)).current
+  const translateY = useSharedValue(tabName === SPLASH_HAND_SECTION_TABS.faqs.name ? FILTERS_CONTAINER_HEIGHT : 0)
   const isFiltersVisible = useRef(true)
   const scrollYPosition = useRef(0)
 
-  const onBackButtonPress = () => {
+  const onBackButtonPress = (): void => {
     if (goBackRoute) {
       navigation.navigate(goBackRoute, goBackRouteParams)
     }
@@ -68,33 +69,37 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
   const showFilters = useRef(() => {
     if (!isFiltersVisible.current) {
       isFiltersVisible.current = true
-      translateY.setValue(0)
+      translateY.value = withTiming(0,  { duration: 0 })
     }
   }).current
 
   const hideFilters = useRef(() => {
     if (isFiltersVisible.current) {
       isFiltersVisible.current = false
-      translateY.setValue(-FILTERS_CONTAINER_HEIGHT)
+      translateY.value = withTiming(-FILTERS_CONTAINER_HEIGHT,  { duration: 0 })
     }
   }).current
 
+  const filtersAnimatedStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: translateY.value }]
+  }))
+
   useFocusEffect(useCallback(() => {
-    trackEventCleverTap(TRACK_EVENTS.SCREEN_VIEWED, store.AuthStore, { screen_name: 'SplashHandSection' }).then(() => {})
-  }, []))
+    trackEventCleverTap(TRACK_EVENTS.SCREEN_VIEWED, store.AuthStore, { screen_name: 'SplashHandSection' })
+  }, [store.AuthStore]))
 
   const AnimatedFilters = useMemo(() => (
     <View style={styles.FiltersContainer} pointerEvents={'box-none'}>
-      <Animated.View style={[styles.FiltersAnimatedContainer, { transform: [{ translateY }] }]}>
+      <Reanimated.View style={[styles.FiltersAnimatedContainer, filtersAnimatedStyle]}>
         <FilterButtonsNew
           filterDetails={filterDetails}
           showViewAll={false}
           filters={SPLASH_HAND_FILTERS}
           eventName={TRACK_EVENTS.STP_GAME_FILTER_CLICKED}
         />
-      </Animated.View>
+      </Reanimated.View>
     </View>
-  ), [])
+  ), [filterDetails, filtersAnimatedStyle, styles.FiltersAnimatedContainer, styles.FiltersContainer])
 
   const onScrollListener = useRef((e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const newScrollYPosition = e?.nativeEvent?.contentOffset?.y
@@ -106,20 +111,12 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
       if (direction === 'up') {
         if (isFiltersVisible.current) {
           isFiltersVisible.current = false
-          Animated.timing(translateY, {
-            toValue: -FILTERS_CONTAINER_HEIGHT,
-            useNativeDriver: true,
-            duration: 500
-          }).start()
+          translateY.value = withTiming(-FILTERS_CONTAINER_HEIGHT,  { duration: 500 })
         }
       } else if (direction === 'down') {
         if (!isFiltersVisible.current) {
           isFiltersVisible.current = true
-          Animated.timing(translateY, {
-            toValue: 0,
-            useNativeDriver: true,
-            duration: 500
-          }).start()
+          translateY.value = withTiming(0,  { duration: 500 })
         }
       }
       scrollYPosition.current = newScrollYPosition
@@ -130,18 +127,18 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
 
   const getTabOptions = useCallback((label: string) => ({
     tabBarItemStyle: [styles.TabBarItem],
-    tabBarLabel: ({ focused }) => <CustomText style={[styles.LabelStyle, {
+    tabBarLabel: ({ focused }): JSX.Element => <CustomText style={[styles.LabelStyle, {
       color: focused
         ? colors.bottomTabNavigatorIconColorActive
         : colors.bottomTabNavigatorIconColorInactive,
       fontWeight: focused ? LABEL_FONT_WEIGHT_FOCUSSED : LABEL_FONT_WEIGHT_UNFOCUSSED
     }]}>{label}</CustomText>
-  }), [])
+  }), [colors.bottomTabNavigatorIconColorActive, colors.bottomTabNavigatorIconColorInactive, styles.LabelStyle, styles.TabBarItem])
 
   const renderTab = useRef((tab: ISplashTabs) => {
     const isFaqTab = tab.tabKey === SPLASH_HAND_SECTION_TABS.faqs.tabKey
     trackEventCleverTap(TRACK_EVENTS.STP_TABS_CLICKED, store.AuthStore, { tab_name: tab.name })
-    return (props: { navigation: { isFocused: () => boolean } }) => {
+    return (props: { navigation: { isFocused: () => boolean } }): JSX.Element | null => {
       if (props.navigation.isFocused()) {
         !isFaqTab ? showFilters() : hideFilters()
         if (isFaqTab) {
@@ -160,7 +157,7 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
     }
   }).current
 
-  useEffect(() => () => {
+  useEffect(() => (): void => {
     store.SplashHandLeaderboardStore.clearList()
   }, [])
 
@@ -176,11 +173,7 @@ export const SplashHandSection: FunctionComponent<SplashHandSectionProps> = obse
             initialRouteName={tabName}
           >
             {TABS.map((tab: ISplashTabs) => (
-              <Tab.Screen
-                name={tab.name}
-                key={tab.tabKey}
-                options={getTabOptions(tab.label)}
-              >
+              <Tab.Screen name={tab.name} key={tab.tabKey} options={getTabOptions(tab.label)}>
                 {renderTab(tab)}
               </Tab.Screen>
             ))}

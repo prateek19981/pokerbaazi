@@ -159,19 +159,18 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const playHomeMusic = useCallback(async (): Promise<void> => {
     console.log('playHomeMusic', JSON.stringify({ homeMusicConfig, specialThemeAnthemConfigV2 }, null, 2))
-    if (homeMusicConfig.enabled && homeMusicConfig.audioUrl && store.AudioPlayerStore.playOnLaunch && !specialThemeAnthemConfigV2.enabled) {
-      if (store.AudioPlayerStore.playHomeLaunchSound) {
-        await ExpoAudioPlayer.loadSound(homeMusicConfig.audioUrl, homeMusicConfig.autoPlay, homeMusicConfig.loop)
-        ExpoAudioPlayer.setSoundProgressListener(homeMusicConfig.audioUrl, (progress) => {
-          if (progress.isLoaded && progress.didJustFinish) {
-            setIsHomeAudioPlayed(true)
-            store.AICStore.shouldShowInviteModal()
-          }
-        })
-      }
+    // Only play home music if special theme anthem is not enabled to prevent double audio
+    if (homeMusicConfig.enabled && homeMusicConfig.audioUrl && store.AudioPlayerStore.playOnLaunch && !specialThemeAnthemConfigV2?.enabled) {
+      await ExpoAudioPlayer.loadSound(homeMusicConfig.audioUrl, homeMusicConfig.autoPlay, homeMusicConfig.loop)
+      ExpoAudioPlayer.setSoundProgressListener(homeMusicConfig.audioUrl, (progress) => {
+        if (progress.isLoaded && progress.didJustFinish) {
+          setIsHomeAudioPlayed(true)
+          store.AICStore.shouldShowInviteModal()
+        }
+      })
     }
     else setIsHomeAudioPlayed(true)
-  }, [homeMusicConfig])
+  }, [homeMusicConfig, setIsHomeAudioPlayed, specialThemeAnthemConfigV2, store.AICStore, store.AudioPlayerStore.playOnLaunch])
 
   const navigateToAic = useRef((): void => {
     navigation.navigate('AICScreen')

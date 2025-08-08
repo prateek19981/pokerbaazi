@@ -9,21 +9,32 @@ import { translate } from '@translate'
 import { Logger, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
 import React, { useEffect, useRef, useState } from 'react'
-import { BackHandler, View } from 'react-native'
+import { BackHandler, NativeEventSubscription, View } from 'react-native'
 import { ReferAndEarnNavigator } from '../../navigation/refer-and-earn-navigator'
 import { RAFLangToggle, ShareButtonsFooter } from './components'
 import { ReferralErrorScreen } from './components/referral-error-screen'
 
 import { styles } from './refer-a-friend.styles'
-import { useFocusEffect } from '@react-navigation/core'
 
-export const ReferAFriend: React.FC<any> = observer((props) => {
-  const { isTab = false } = props?.route?.params || {}
+type ReferAFriendProps = {
+  route: {
+    params: {
+      isTab: boolean
+    }
+  }
+}
+
+export const ReferAFriend: React.FC<ReferAFriendProps> = observer((props) => {
+
+  const isReferralStack = !props.route?.params?.isTab
+
   const navigation = useNavigation()
   const store = useStores()
-  const isReferralStack = !isTab
-  const isAppLanguageEnglish = store.AppStateStore?.isAppLanguageEnglish
   const [isLoading, setIsLoading] = useState(true)
+  const backHandlerRef = useRef<NativeEventSubscription | null>(null)
+
+  const isAppLanguageEnglish = store.AppStateStore.isAppLanguageEnglish
+
   const {
     isReferree,
     rewardBanner,
@@ -34,14 +45,14 @@ export const ReferAFriend: React.FC<any> = observer((props) => {
     showNoReferralOnHome,
     setShowNoReferralOnHome,
     clearListData
-  } = store?.ReferralStore || {}
+  } = store.ReferralStore || {}
 
   const showFooterTextInHindi =
     (showNoReferralOnHome || (!showNoReferralOnHome && !isReferrer)) &&
     !isAppLanguageEnglish &&
     rafFocusedTab !== FOCUSED_TAB_LABEL.RAF_REFERED_BY
 
-  const onBackButtonPress = () => {
+  const onBackButtonPress = (): void => {
     if (showNoReferralOnHome) {
       setShowNoReferralOnHome(false)
     } else {
@@ -52,18 +63,11 @@ export const ReferAFriend: React.FC<any> = observer((props) => {
   useEffect(
     () =>
       // clear list data
-      () => {
+      (): void => {
         clearListData()
       },
     []
   )
-
-  useFocusEffect(() => {
-    store.AudioPlayerStore.setPlaying(false)
-    return (): void => {
-      store.AudioPlayerStore.setPlaying()
-    }
-  })
 
   const trackQuestionMarkClicked = useRef(() => {
     try {
@@ -110,36 +114,27 @@ export const ReferAFriend: React.FC<any> = observer((props) => {
 
   useEffect(() => {
     setIsLoading(true)
-    let backHandler
-    const backAction = () => {
+    const backAction = (): boolean => {
       setShowNoReferralOnHome(false)
       return true
     }
 
     if (showNoReferralOnHome) {
-      backHandler = BackHandler.addEventListener('hardwareBackPress', backAction)
+      backHandlerRef.current = BackHandler.addEventListener('hardwareBackPress', backAction)
     } else {
-      backHandler?.remove()
+      backHandlerRef.current?.remove()
     }
     setIsLoading(false)
 
     // cleanup
-    return () => {
+    return (): void => {
       setIsLoading(false)
-      backHandler?.remove()
+      backHandlerRef.current?.remove()
     }
   }, [showNoReferralOnHome])
 
-  const onBlockedTrackEvent = () => {
-    trackEventCleverTap(
-      TRACK_EVENTS.RAF_BLOCKED_SCREEN,
-      store.AuthStore,
-      {
-        reason: blockedMessage
-      },
-      true,
-      true
-    )
+  const onBlockedTrackEvent = (): void => {
+    trackEventCleverTap(TRACK_EVENTS.RAF_BLOCKED_SCREEN, store.AuthStore, { reason: blockedMessage }, true, true)
   }
 
   if (isLoading) {
@@ -181,7 +176,7 @@ export const ReferAFriend: React.FC<any> = observer((props) => {
             : (
               <RAFWithoutReferral />
             )}
-      {(isReferree || isReferralStack || isReferrer || showNoReferralOnHome) && rewardBanner?.value > 0 && (
+      {(isReferree || isReferralStack || isReferrer || showNoReferralOnHome) && (rewardBanner?.value || 0) > 0 && (
         <ShareButtonsFooter
           showHindiText={showFooterTextInHindi}
           style={!isReferralStack ? styles.BottomPaddingFooter : styles.NoBottomPaddingFooter}

@@ -3,7 +3,6 @@ import { PokerTvTopNavigator } from '../../navigation/poker-tv-navigator'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import NetInfo from '@react-native-community/netinfo'
-import { useFocusEffect } from '@react-navigation/core'
 
 interface PokerTvHomeProps {
   route: {
@@ -31,13 +30,6 @@ export const PokerTvHome = observer((props: PokerTvHomeProps) => {
 
     return (): void => unsubscribe()
   }, [])
-
-  useFocusEffect(() => {
-    store.AudioPlayerStore.setPlaying(false)
-    return (): void => {
-      store.AudioPlayerStore.setPlaying()
-    }
-  })
 
   return (
     <PokerTvTopNavigator tab={tab} />

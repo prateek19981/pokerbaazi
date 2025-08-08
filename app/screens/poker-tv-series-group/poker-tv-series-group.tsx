@@ -199,7 +199,6 @@ export const PokerTvSeriesGroup: React.FC<PokerTvSeriesGroupProps> = observer((p
   useEffect(() => {
     initialSetup()
     fetchData()
-    store.AudioPlayerStore.setPlayHomeLaunchSound(false)
     stopAppLaunchSound()
     return (): void => {
       clearSelectedSubSeriesStored()

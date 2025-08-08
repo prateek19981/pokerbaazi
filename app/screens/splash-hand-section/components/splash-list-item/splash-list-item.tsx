@@ -38,7 +38,7 @@ export interface Winner {
 }
 
 export interface SplashListItemProps {
-  onPressShowDistributionModal: (data: SplashDistributionProps) => void
+  onPressShowDistributionModal?: (data: SplashDistributionProps) => void
   isGlobalList: boolean
   isBiggestSplash: boolean
   handTime: string
@@ -275,7 +275,7 @@ const SplashListItemComponent: FC<SplashListItemProps> = (props) => {
                 <CustomTouchableOpacity
                   hitSlop={{ top: 10, right: 10, bottom: 10, left: 10 }}
                   style={styles.MorePlayersContainer}
-                  onPress={() => onPressShowDistributionModal({
+                  onPress={() => onPressShowDistributionModal?.({
                     winners: winners,
                     splashSharedUsers: splashSharedUsers,
                     splashSharedAmount: splashSharedAmount

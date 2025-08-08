@@ -422,7 +422,7 @@ const rootNavStateActions = (self: any) => {
           trackScreenView(currentRouteName)
           trackClevertapScreenViewedEvent(TRACK_EVENTS.SCREEN_VIEWED, self.AuthStore, { screen_name: currentRouteName })
         }
-
+        self.AudioPlayerStore.checkAudioPlayPauseOnScreen(currentRouteName)
         trackPlotlineScreenViewedEvent(currentRouteName)
       }
       if (currentRouteName === TUTORIAL_TABLE_JOINED) currentRouteName = 'PokerTableMain'
