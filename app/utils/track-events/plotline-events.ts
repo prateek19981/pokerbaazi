@@ -13,7 +13,7 @@ export const PLOTLINE_EVENTS = {
   TUTORIAL_POKER_LEVEL_SELECTED: 'tutorial_poker_level_selected',
   GAME_TABLE_BUY_IN: 'buyin',
   HOME_SCREEN_LOADED: 'home_screen_loaded',
-  MY_BAD_BEATS_UNLOCKED: 'my_bad_beats_unlocked',
+  MY_BAD_BEATS_UNLOCKED: 'my_bad_beats_unlocked'
 }
 
 const handlePlotlineAutoScroll = (store: any, params: any) => {
@@ -39,8 +39,8 @@ const handlePlotlineDeeplink = (navigation: any, store: any, params: any) => {
         signUpCode: '',
         inviteCode: '',
         showHeader: true,
-        extraParams: {},
-      },
+        extraParams: {}
+      }
     }
     plotlineDeepLinkItem.redirectionType = params.redirection_type
     plotlineDeepLinkItem.redirectionParams.redirectionUrl = params.redirection_url || ''
@@ -70,7 +70,7 @@ const handlePlotlineDeeplink = (navigation: any, store: any, params: any) => {
   }
 }
 
-export const initPlotline = async (navigation: any, store: any) => {
+export const initPlotline = (navigation: any, store: any) => {
   Plotline.init(Device.plotlineKey, String(store.AuthStore.userId))
   Plotline.identify({ appType: Device.appType })
   Plotline.setPlotlineRedirectListener((keyValuePairs) => {
@@ -82,7 +82,10 @@ export const initPlotline = async (navigation: any, store: any) => {
   })
 
   Plotline.setPlotlineEventsListener((eventName, properties) => {
-    trackEventCleverTap(eventName, store.AuthStore, properties, false)
+    const excludedEvents = ['Plotline Enabled', 'Plotline Disabled']
+    if (!excludedEvents.includes(eventName)) {
+      trackEventCleverTap(eventName, store.AuthStore, properties, false)
+    }
   })
 }
 
